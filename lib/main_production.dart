@@ -1,4 +1,4 @@
-import 'package:walkwing/app/app.dart';
+import 'package:walkwing/main.dart';
 import 'package:walkwing/bootstrap.dart';
 
 void main() {
