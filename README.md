@@ -37,38 +37,6 @@ lib
 └─── main.dart
 ```
 
-### Key Principles
-
-1. **UI Layer (`ui/`)**
-   - Contains all UI-related code
-   - Follows feature-first organization
-   - Each feature has its own widgets, view models, and bindings
-
-2. **Data Layer (`data/`)**
-   - Handles data operations
-   - Contains repositories and services
-   - Includes data models (DTOs)
-
-3. **Domain Layer (`domain/`)**
-   - Optional for simpler apps
-   - Contains business logic and models
-   - Independent of UI and data layers
-
-4. **Core (`core/`)**
-   - App-wide utilities and configurations
-   - Constants and helper functions
-
-5. **Testing**
-   - Tests mirror the source structure
-   - Separate `testing/` folder for test helpers
-   - Each layer has its own tests
-
-### GetX Implementation
-
-- Bindings are placed in feature-specific `bindings/` folders
-- View models (GetX controllers) in feature-specific `view_model/` folders
-- Routes and pages configured in `routes/`
-
 ### Style Guide
 
 - Feature folders use snake_case
