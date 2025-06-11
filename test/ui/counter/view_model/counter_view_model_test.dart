@@ -1,26 +1,26 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:walkwing/ui/counter/view_model/counter_view_model.dart';
+import 'package:walkwing/app/controllers/counter_controller.dart';
 
 void main() {
   group('CounterViewModel', () {
-    late CounterViewModel viewModel;
+    late CounterController counterController;
 
     setUp(() {
-      viewModel = CounterViewModel();
+      counterController = CounterController();
     });
 
     test('initial count is 0', () {
-      expect(viewModel.count.value, equals(0));
+      expect(counterController.count.value, equals(0));
     });
 
     test('increment increases count by 1', () {
-      viewModel.increment();
-      expect(viewModel.count.value, equals(1));
+      counterController.increment();
+      expect(counterController.count.value, equals(1));
     });
 
     test('decrement decreases count by 1', () {
-      viewModel.decrement();
-      expect(viewModel.count.value, equals(-1));
+      counterController.decrement();
+      expect(counterController.count.value, equals(-1));
     });
   });
 }

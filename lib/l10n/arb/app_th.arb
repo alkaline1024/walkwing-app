@@ -1,7 +1,21 @@
 {
     "@@locale": "th",
+    "annoymousName": "สมชาย",
+    "@annoymousName": {
+        "description": "Default name used when no user is logged in."
+    },
     "counterAppBarTitle": "นับเลข",
     "@counterAppBarTitle": {
-        "description": "Texto mostrado en la AppBar de la página del contador"
+        "description": "ตัวอย่างข้อความที่แสดงใน AppBar ของหน้า Counter"
+    },
+    "greeting": "สวัสดี, {name}!",
+    "@greeting": {
+        "description": "สวัสดีตามด้วยชื่อ.",
+        "placeholders": {
+            "name": {
+                "type": "String",
+                "example": "สมชาย"
+            }
+        }
     }
 }

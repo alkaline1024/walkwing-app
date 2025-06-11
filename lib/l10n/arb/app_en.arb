@@ -1,7 +1,21 @@
 {
     "@@locale": "en",
+    "annoymousName": "John Doe",
+    "@annoymousName": {
+        "description": "Default name used when no user is logged in."
+    },
     "counterAppBarTitle": "Counter",
     "@counterAppBarTitle": {
         "description": "Text shown in the AppBar of the Counter Page"
+    },
+    "greeting": "Hi, {name}!",
+    "@greeting": {
+        "description": "Greet the user by their name.",
+        "placeholders": {
+            "name": {
+                "type": "String",
+                "example": "Jane"
+            }
+        }
     }
 }

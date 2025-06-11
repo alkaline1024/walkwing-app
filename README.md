@@ -6,35 +6,59 @@ Walk without waste app
 
 ## Project Structure
 
-```
+```tree
 lib
-├─┬─ ui
-│ ├─┬─ core
-│ │ ├─┬─ widgets
-│ │ └─── themes
-│ └─┬─ <FEATURE NAME>
-│   ├─┬─ view_model
-│   │ └─── <view_model class>.dart
-│   └─┬─ widgets
-│     ├── <feature name>_screen.dart
-│     └── <other widgets>
-├─┬─ domain
-│ └─┬─ models
-│   └─── <model name>.dart
-├─┬─ data
-│ ├─┬─ repositories
-│ │ └─── <repository class>.dart
-│ ├─┬─ services
-│ │ └─── <service class>.dart
-│ └─┬─ model
-│   └─── <api model class>.dart
-├─── boostrap.dart
-├─── config
-├─── utils
-├─── routing
-├─── main_production.dart
-├─── main_development.dart
-└─── main.dart
+├── app
+│   ├── bindings
+│   │   ├── counter_binding.dart
+│   │   ├── home_binding.dart
+│   │   └── unknown_route_binding.dart
+│   ├── config
+│   │   └── app_information.dart
+│   ├── controllers
+│   │   ├── counter_controller.dart
+│   │   ├── home_controller.dart
+│   │   ├── main_controller.dart
+│   │   ├── navigation_controller.dart
+│   │   └── unknown_route_controller.dart
+│   ├── data
+│   │   ├── failures
+│   │   ├── helpers
+│   │   ├── models
+│   │   ├── provider
+│   │   │   ├── local
+│   │   │   └── repositories
+│   │   └── services
+│   │       ├── dependency_injection.dart
+│   │       └── theme_service.dart
+│   ├── routes
+│   │   ├── app_pages.dart
+│   │   └── app_routes.dart
+│   └── ui
+│       ├── global_widgets
+│       ├── layouts
+│       │   └── main
+│       │       ├── main_layout.dart
+│       │       └── widgets
+│       ├── pages
+│       │   ├── counter
+│       │   │   └── page.dart
+│       │   ├── home_page
+│       │   │   └── home_page.dart
+│       │   └── unknown_route_page
+│       │       └── unknown_route_page.dart
+│       ├── theme
+│       │   └── themes.dart
+│       └── utils
+├── bootstrap.dart
+├── l10n
+│   ├── arb
+│   │   ├── app_en.arb
+│   │   └── app_th.arb
+│   └── l10n.dart
+├── main.dart
+├── main_development.dart
+└── main_production.dart
 ```
 
 ### Style Guide
