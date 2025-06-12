@@ -60,7 +60,7 @@ dev_dependencies:
 flutter:
   assets:
     - assets/icons/
-    - assets/image/
+    - assets/images/
     - assets/animation/
   uses-material-design: true
   generate: true

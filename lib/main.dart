@@ -22,7 +22,7 @@ class App extends StatelessWidget {
           themeMode: ThemeService.instance.themeMode,
           locale: const Locale('en'),
           fallbackLocale: const Locale('en'),
-          initialRoute: AppRoutes.COUNTER,
+          initialRoute: AppRoutes.INIT,
           unknownRoute: AppPages.unknownRoutePage,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -33,7 +33,7 @@ class App extends StatelessWidget {
         );
       },
       //! Must change it to true if you want to use the ScreenUtil
-      designSize: const Size(411, 823),
+      designSize: const Size(375, 812),
     );
   }
 }

@@ -6,10 +6,6 @@ import 'package:get/get.dart';
 import 'package:walkwing/app/data/services/dependency_injection.dart';
 
 Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
-  FlutterError.onError = (details) {
-    log(details.exceptionAsString(), stackTrace: details.stack);
-  };
-
   // Setup GetX error handling
   Get.config(
     enableLog: true,
