@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:developer';
+
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:walkwing/app/data/services/dependency_injection.dart';
 
 Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
   FlutterError.onError = (details) {
@@ -20,7 +22,8 @@ Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
     },
   );
 
-  // Add cross-flavor configuration here
+  WidgetsFlutterBinding.ensureInitialized();
+  await DependecyInjection.init();
 
   runApp(await builder());
 }
