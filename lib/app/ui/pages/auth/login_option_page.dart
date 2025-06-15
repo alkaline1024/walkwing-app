@@ -1,15 +1,12 @@
-import 'dart:developer';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-class LoginMethods extends StatelessWidget {
-  const LoginMethods({super.key});
+class LoginOptionPage extends StatelessWidget {
+  const LoginOptionPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    log(MediaQuery.sizeOf(context).width.toString());
     return const Scaffold(
       body: SafeArea(
         child: Padding(
@@ -100,7 +97,10 @@ class _LoginButtonList extends StatelessWidget {
           text: 'Continue with Line',
           icon: CupertinoIcons.padlock_solid,
         ),
-        _LoginButton(text: 'Sign Up', icon: CupertinoIcons.person_add_solid),
+        _LoginButton(
+          text: 'Sign Up',
+          icon: CupertinoIcons.person_add_solid,
+        ),
         _LoginButton(
           text: 'Login',
           icon: CupertinoIcons.arrow_right_circle_fill,
@@ -121,27 +121,25 @@ class _LoginButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 40,
-      margin: const EdgeInsets.only(bottom: 8),
-      clipBehavior: Clip.antiAlias,
-      decoration: ShapeDecoration(
-        color: const Color(0xFF1F292B),
+    return ElevatedButton.icon(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: const Color(0xFF1F292B),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(4),
         ),
+        minimumSize: const Size.fromHeight(40),
       ),
-      child: TextButton.icon(
-        onPressed: () {},
-        icon: Icon(icon, color: Theme.of(context).colorScheme.surface),
-        label: Text(
-          text,
-          textAlign: TextAlign.center,
-          style: GoogleFonts.robotoCondensed(
-            fontWeight: FontWeight.w400,
-            color: const Color(0xFFF7F9FB),
-            fontSize: 16,
-          ),
+      onPressed: () {
+        // Get.to(());
+      },
+      icon: Icon(icon, color: Theme.of(context).colorScheme.surface),
+      label: Text(
+        text,
+        textAlign: TextAlign.center,
+        style: GoogleFonts.robotoCondensed(
+          fontWeight: FontWeight.w400,
+          color: const Color(0xFFF7F9FB),
+          fontSize: 16,
         ),
       ),
     );

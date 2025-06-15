@@ -9,24 +9,22 @@ class CounterPage extends GetView<CounterController> {
 
   @override
   Widget build(BuildContext context) {
-    final counterController = Get.find<CounterController>();
     final l10n = context.l10n;
     return MainLayout(
       child: Scaffold(
-        // appBar: AppBar(title: Text('logged_in'.trParams({'name': 'john'}))),
         appBar: AppBar(title: Text(l10n.counterAppBarTitle)),
-        body: Center(child: CounterText(counterController: counterController)),
+        body: Center(child: CounterText(count: controller.count)),
         floatingActionButton: Column(
           mainAxisAlignment: MainAxisAlignment.end,
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             FloatingActionButton(
-              onPressed: counterController.increment,
+              onPressed: controller.increment,
               child: const Icon(Icons.add),
             ),
             const SizedBox(height: 8),
             FloatingActionButton(
-              onPressed: counterController.decrement,
+              onPressed: controller.decrement,
               child: const Icon(Icons.remove),
             ),
           ],
@@ -37,9 +35,9 @@ class CounterPage extends GetView<CounterController> {
 }
 
 class CounterText extends StatelessWidget {
-  const CounterText({required this.counterController, super.key});
+  const CounterText({required this.count, super.key});
 
-  final CounterController counterController;
+  final RxInt count;
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +52,7 @@ class CounterText extends StatelessWidget {
         ),
         Obx(
           () => Text(
-            '${counterController.count}',
+            '$count',
             style: theme.textTheme.displayLarge,
           ),
         ),
