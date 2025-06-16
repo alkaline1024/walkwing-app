@@ -1,13 +1,14 @@
 import 'dart:developer';
 
 import 'package:logger/logger.dart';
+import 'package:walkwing/app/config/app_information.dart';
 
 Logger get logger => Log.instance;
 
 class Log extends Logger {
   Log._()
       : super(
-          level: Level.debug,
+          level: AppInformation.logLevel,
           output: DeveloperConsoleOutput(),
           filter: ProductionFilter(), // or use any other filter
         );
