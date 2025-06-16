@@ -1,6 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:walkwing/app/routes/app_routes.dart';
 
 class LoginOptionPage extends StatelessWidget {
   const LoginOptionPage({super.key});
@@ -81,29 +83,34 @@ class _LoginButtonList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Column(
+    return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _LoginButton(
           text: 'Continue with WhatsApp',
           icon: CupertinoIcons.padlock_solid,
+          onPressed: () {},
         ),
         _LoginButton(
           text: 'Continue with Google',
           icon: CupertinoIcons.padlock_solid,
+          onPressed: () {},
         ),
         _LoginButton(
           text: 'Continue with Line',
           icon: CupertinoIcons.padlock_solid,
+          onPressed: () {},
         ),
         _LoginButton(
           text: 'Sign Up',
           icon: CupertinoIcons.person_add_solid,
+          onPressed: () {},
         ),
         _LoginButton(
           text: 'Login',
           icon: CupertinoIcons.arrow_right_circle_fill,
+          onPressed: () async => await Get.toNamed(AppRoutes.USERNAME_LOGIN),
         ),
       ],
     );
@@ -113,11 +120,13 @@ class _LoginButtonList extends StatelessWidget {
 class _LoginButton extends StatelessWidget {
   const _LoginButton({
     required this.text,
+    this.onPressed,
     this.icon,
   });
 
   final String text;
   final IconData? icon;
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -129,9 +138,7 @@ class _LoginButton extends StatelessWidget {
         ),
         minimumSize: const Size.fromHeight(40),
       ),
-      onPressed: () {
-        // Get.to(());
-      },
+      onPressed: onPressed,
       icon: Icon(icon, color: Theme.of(context).colorScheme.surface),
       label: Text(
         text,
