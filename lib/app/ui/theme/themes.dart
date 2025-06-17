@@ -1,56 +1,49 @@
 import 'package:flutter/material.dart';
+import 'package:walkwing/app/ui/theme/colors.dart';
 
 class Themes {
-  final lightTheme = ThemeData.light().copyWith(
-    primaryColor: const Color(0xFF01DF71),
-    scaffoldBackgroundColor: const Color(0xFFF7F9FB),
-    colorScheme: const ColorScheme.light().copyWith(
-      primary: const Color(0xFF01DF71),
-      onPrimary: Colors.white,
-      secondary: const Color(0xFF8BC34A),
-      onSecondary: Colors.white,
-      surface: Colors.white,
-      onSurface: Colors.black,
-      error: Colors.red,
-      onError: Colors.white,
+  static const _textTheme = TextTheme(
+    headlineLarge: TextStyle(fontSize: 32, fontWeight: FontWeight.w500),
+    headlineSmall: TextStyle(fontSize: 18, fontWeight: FontWeight.w400),
+    titleMedium: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
+    bodyLarge: TextStyle(fontSize: 18, fontWeight: FontWeight.w400),
+    bodyMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.w400),
+    bodySmall: TextStyle(
+      fontSize: 14,
+      fontWeight: FontWeight.w400,
+      color: AppColors.grey3,
     ),
-    cardColor: Colors.white,
-    shadowColor: Colors.grey,
-    inputDecorationTheme: InputDecorationTheme(
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(8),
-      ),
+    labelSmall: TextStyle(
+      fontSize: 10,
+      fontWeight: FontWeight.w500,
+      color: AppColors.grey3,
     ),
-    cardTheme: CardTheme(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(8),
-      ),
+    labelLarge: TextStyle(
+      fontSize: 18,
+      fontWeight: FontWeight.w400,
+      color: AppColors.grey3,
     ),
   );
 
+  static const _inputDecorationTheme = InputDecorationTheme(
+    hintStyle: TextStyle(
+      // grey3 works for both light and dark themes
+      color: AppColors.grey3,
+      fontSize: 18,
+      fontWeight: FontWeight.w400,
+    ),
+  );
+
+  final lightTheme = ThemeData.light().copyWith(
+    colorScheme: AppColors.lightColorScheme,
+    textTheme: _textTheme,
+    inputDecorationTheme: _inputDecorationTheme,
+  );
+
   final darkTheme = ThemeData.dark().copyWith(
-    primaryColor: const Color(0xFF5FD18A),
-    scaffoldBackgroundColor: const Color(0xFF181622),
-    colorScheme: const ColorScheme.dark(
-      primary: Color(0xFF5FD18A),
-      onPrimary: Color(0xFF181622),
-      secondary: Color(0xFFE2F0D9),
-      onSecondary: Color(0xFF46443B),
-      surface: Color(0xFF2F2D3C),
-      onSurface: Color(0xFFF5F5F5),
-      error: Color(0xFFCD3D31),
-      onError: Color(0xFFFBEAEA),
-    ),
-    shadowColor: Colors.grey,
-    inputDecorationTheme: InputDecorationTheme(
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(8),
-      ),
-    ),
-    cardTheme: CardTheme(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(8),
-      ),
-    ),
+    colorScheme: AppColors.darkColorScheme,
+    textTheme: _textTheme,
+    scaffoldBackgroundColor: Colors.black,
+    inputDecorationTheme: _inputDecorationTheme,
   );
 }

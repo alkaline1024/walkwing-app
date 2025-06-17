@@ -24,7 +24,7 @@ class ThemeService {
       case false:
         return ThemeMode.light;
       default:
-        return ThemeMode.system;
+        return ThemeMode.dark;
     }
   }
 }

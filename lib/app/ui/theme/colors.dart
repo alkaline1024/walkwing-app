@@ -1,0 +1,34 @@
+import 'package:flutter/material.dart';
+
+abstract final class AppColors {
+  static const black1 = Color(0xFF101010);
+  static const white1 = Color(0xFFF7F9FB);
+  static const grey1 = Color(0xFFF2F2F2);
+  static const grey2 = Color(0xFF4D4D4D);
+  static const grey3 = Color(0xFFA4A4A4);
+  static const whiteTransparent = Color(
+    0x4DFFFFFF,
+  ); // Figma rgba(255, 255, 255, 0.3)
+  static const blackTransparent = Color(0x4D000000);
+
+  static const lightColorScheme = ColorScheme.light(
+    primary: AppColors.black1,
+    onPrimary: AppColors.white1,
+    secondary: AppColors.black1,
+    onSecondary: AppColors.white1,
+    onSurface: AppColors.black1,
+    error: Colors.white,
+    onError: Colors.red,
+  );
+
+  static const darkColorScheme = ColorScheme.dark(
+    primary: Color(0xFF01DF71),
+    onPrimary: Color(0xFF100C1A),
+    secondary: Color(0xFFE9B10D),
+    onSecondary: Color(0xFF010516),
+    surface: Color(0xFF1F292B),
+    onSurface: Color(0xFFF7F9FB),
+    error: Colors.red,
+    onError: Colors.white,
+  );
+}

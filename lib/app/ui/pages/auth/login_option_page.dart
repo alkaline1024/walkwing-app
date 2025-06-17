@@ -9,17 +9,15 @@ class LoginOptionPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 24),
-          child: Column(
-            children: [
-              _Header(),
-              Spacer(),
-              _LoginButtonList(),
-            ],
-          ),
+    return const SafeArea(
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 24),
+        child: Column(
+          children: [
+            _Header(),
+            Spacer(),
+            _LoginButtonList(),
+          ],
         ),
       ),
     );
@@ -60,17 +58,19 @@ class _HeaderText extends StatelessWidget {
         Text(
           'Welcome to',
           style: GoogleFonts.staatliches(
-            color: theme.primaryColor,
+            color: theme.colorScheme.primary,
             fontSize: 24,
             fontWeight: FontWeight.w400,
+            height: 0.8,
           ),
         ),
         Text(
           'WalkWing',
           style: GoogleFonts.staatliches(
-            fontWeight: FontWeight.w400,
+            color: theme.colorScheme.primary,
             fontSize: 48,
-            color: theme.primaryColor,
+            fontWeight: FontWeight.w400,
+            height: 1,
           ),
         ),
       ],
@@ -132,20 +132,20 @@ class _LoginButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return ElevatedButton.icon(
       style: ElevatedButton.styleFrom(
-        backgroundColor: const Color(0xFF1F292B),
+        backgroundColor: Theme.of(context).colorScheme.surface,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(4),
+          borderRadius: BorderRadius.circular(14),
         ),
-        minimumSize: const Size.fromHeight(40),
+        padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
       ),
       onPressed: onPressed,
-      icon: Icon(icon, color: Theme.of(context).colorScheme.surface),
+      icon: Icon(icon, color: Theme.of(context).colorScheme.onSurface),
       label: Text(
         text,
         textAlign: TextAlign.center,
         style: GoogleFonts.robotoCondensed(
           fontWeight: FontWeight.w400,
-          color: const Color(0xFFF7F9FB),
+          color: Theme.of(context).colorScheme.onSurface,
           fontSize: 16,
         ),
       ),
