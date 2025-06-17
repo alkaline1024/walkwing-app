@@ -1,34 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:walkwing/app/ui/theme/colors.dart';
 
 class Themes {
-  static const _textTheme = TextTheme(
-    headlineLarge: TextStyle(fontSize: 32, fontWeight: FontWeight.w500),
-    headlineSmall: TextStyle(fontSize: 18, fontWeight: FontWeight.w400),
-    titleMedium: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
-    bodyLarge: TextStyle(fontSize: 18, fontWeight: FontWeight.w400),
-    bodyMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.w400),
-    bodySmall: TextStyle(
-      fontSize: 14,
-      fontWeight: FontWeight.w400,
-      color: AppColors.grey3,
-    ),
-    labelSmall: TextStyle(
-      fontSize: 10,
-      fontWeight: FontWeight.w500,
-      color: AppColors.grey3,
-    ),
-    labelLarge: TextStyle(
-      fontSize: 18,
-      fontWeight: FontWeight.w400,
-      color: AppColors.grey3,
-    ),
-  );
-
   static const _inputDecorationTheme = InputDecorationTheme(
     hintStyle: TextStyle(
-      // grey3 works for both light and dark themes
-      color: AppColors.grey3,
+      color: AppColors.grey400,
       fontSize: 18,
       fontWeight: FontWeight.w400,
     ),
@@ -36,14 +13,16 @@ class Themes {
 
   final lightTheme = ThemeData.light().copyWith(
     colorScheme: AppColors.lightColorScheme,
-    textTheme: _textTheme,
+    textTheme:
+        GoogleFonts.robotoCondensedTextTheme(ThemeData.light().textTheme),
     inputDecorationTheme: _inputDecorationTheme,
   );
 
   final darkTheme = ThemeData.dark().copyWith(
     colorScheme: AppColors.darkColorScheme,
-    textTheme: _textTheme,
+    textTheme: GoogleFonts.robotoCondensedTextTheme(ThemeData.dark().textTheme),
     scaffoldBackgroundColor: Colors.black,
     inputDecorationTheme: _inputDecorationTheme,
+    cardTheme: const CardThemeData(color: AppColors.card),
   );
 }
