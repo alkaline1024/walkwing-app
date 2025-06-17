@@ -28,7 +28,7 @@ class AppPages {
     ),
     GetPage(
       name: AppRoutes.USERNAME_LOGIN,
-      page: () => const UsernameLoginPage(),
+      page: UsernameLoginPage.new,
       binding: UsernameLoginBinding(),
       transition: _defaultTransition,
     ),

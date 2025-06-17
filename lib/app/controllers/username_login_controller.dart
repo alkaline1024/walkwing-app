@@ -9,6 +9,9 @@ class UsernameLoginController extends GetxController {
   }) : _usernameAuthRepository = usernameAuthRepository;
 
   final UsernameAuthRepository _usernameAuthRepository;
+  final username = ''.obs;
+  final password = ''.obs;
+  final isLoading = false.obs;
 
   Future<Result<void>> login((String, String) credentials) async {
     final (username, password) = credentials;
