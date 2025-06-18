@@ -9,12 +9,10 @@ class UsernameLoginController extends GetxController {
   }) : _usernameAuthRepository = usernameAuthRepository;
 
   final UsernameAuthRepository _usernameAuthRepository;
-  final username = ''.obs;
-  final password = ''.obs;
-  final isLoading = false.obs;
+  RxBool isLoading = false.obs;
 
-  Future<Result<void>> login((String, String) credentials) async {
-    final (username, password) = credentials;
+  Future<Result<void>> login(String username, String password) async {
+    isLoading.value = true;
     final result = await _usernameAuthRepository.login(
       username: username,
       password: password,
@@ -22,6 +20,7 @@ class UsernameLoginController extends GetxController {
     if (result is Error<void>) {
       logger.e('Login failed! ${result.error}');
     }
+    isLoading.value = false;
     return result;
   }
 }

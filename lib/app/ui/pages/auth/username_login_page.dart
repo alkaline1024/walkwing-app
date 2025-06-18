@@ -7,15 +7,14 @@ import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 
 class UsernameLoginPage extends GetView<UsernameLoginController> {
   UsernameLoginPage({super.key});
-  final GlobalKey<FormBuilderState> loginFormKey =
-      GlobalKey<FormBuilderState>();
+  final _formKey = GlobalKey<FormBuilderState>();
 
   @override
   Widget build(BuildContext context) {
     return MainLayout(
       title: 'Login',
       child: FormBuilder(
-        key: loginFormKey,
+        key: _formKey,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -28,10 +27,13 @@ class UsernameLoginPage extends GetView<UsernameLoginController> {
                   children: [
                     TextFormField(
                       controller: controller,
-                      name: 'Email',
+                      name: 'email',
                       required: true,
                       placeHolder: 'Enter your email',
-                      onChanged: (val) => controller.username.value = val ?? '',
+                      // TODO(karn): turn on after have email as username
+                      // additionalValidators: [
+                      //   FormBuilderValidators.email(),
+                      // ],
                     ),
                     TextFormField(
                       controller: controller,
@@ -50,8 +52,17 @@ class UsernameLoginPage extends GetView<UsernameLoginController> {
                               child: SubmitButton(
                                 controller: controller,
                                 title: 'Login',
-                                onPressed: () =>
-                                    controller.isLoading.value = true,
+                                onPressed: () {
+                                  _formKey.currentState?.saveAndValidate();
+                                  if (_formKey.currentState!.isValid) {
+                                    controller.login(
+                                      _formKey.currentState!.value['email']
+                                          .toString(),
+                                      _formKey.currentState!.value['password']
+                                          .toString(),
+                                    );
+                                  }
+                                },
                               ),
                             ),
                     ),
@@ -102,7 +113,7 @@ class TextFormField extends StatelessWidget {
   const TextFormField({
     required this.controller,
     required this.name,
-    required this.onChanged,
+    this.onChanged,
     this.required = false,
     this.obscureText = false,
     this.placeHolder,
@@ -119,7 +130,7 @@ class TextFormField extends StatelessWidget {
   final Key? fieldKey;
   // FormBuilderTextField use String type
   final List<FormFieldValidator<String>>? additionalValidators;
-  final ValueChanged<String?> onChanged;
+  final ValueChanged<String?>? onChanged;
 
   @override
   Widget build(BuildContext context) {
