@@ -17,5 +17,9 @@
                 "example": "Jane"
             }
         }
+    },
+    "login": "Login",
+    "@login": {
+        "description": "Text for the login button."
     }
 }

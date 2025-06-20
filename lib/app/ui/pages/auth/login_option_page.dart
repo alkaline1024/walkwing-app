@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
+import 'package:walkwing/l10n/l10n.dart';
 
 class LoginOptionPage extends StatelessWidget {
   const LoginOptionPage({super.key});
@@ -83,6 +84,7 @@ class _LoginButtonList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -108,7 +110,7 @@ class _LoginButtonList extends StatelessWidget {
           onPressed: () {},
         ),
         _LoginButton(
-          text: 'Login',
+          text: l10n.login,
           icon: CupertinoIcons.arrow_right_circle_fill,
           onPressed: () async => await Get.toNamed(AppRoutes.USERNAME_LOGIN),
         ),

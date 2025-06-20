@@ -11,8 +11,9 @@ class UsernameLoginPage extends GetView<UsernameLoginController> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return MainLayout(
-      title: 'Login',
+      title: l10n.login,
       child: FormBuilder(
         key: _formKey,
         child: Column(
@@ -51,8 +52,8 @@ class UsernameLoginPage extends GetView<UsernameLoginController> {
                               width: double.infinity,
                               child: SubmitButton(
                                 controller: controller,
-                                title: 'Login',
-                                onPressed: () {
+                                title: l10n.login,
+                                onPressed: () async {
                                   _formKey.currentState?.saveAndValidate();
                                   if (_formKey.currentState!.isValid) {
                                     controller.login(

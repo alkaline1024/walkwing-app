@@ -17,5 +17,9 @@
                 "example": "สมชาย"
             }
         }
+    },
+    "login": "เข้าสู่ระบบ",
+    "@login": {
+        "description": "Text for the login button."
     }
 }
