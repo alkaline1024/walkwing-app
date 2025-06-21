@@ -4,6 +4,9 @@ import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/username_login_controller.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
+import 'package:walkwing/app/utils/logger.dart';
+import 'package:walkwing/app/utils/result.dart';
+import 'package:walkwing/l10n/l10n.dart';
 
 class UsernameLoginPage extends GetView<UsernameLoginController> {
   UsernameLoginPage({super.key});
@@ -56,12 +59,20 @@ class UsernameLoginPage extends GetView<UsernameLoginController> {
                                 onPressed: () async {
                                   _formKey.currentState?.saveAndValidate();
                                   if (_formKey.currentState!.isValid) {
-                                    controller.login(
+                                    final result = await controller.login(
                                       _formKey.currentState!.value['email']
                                           .toString(),
                                       _formKey.currentState!.value['password']
                                           .toString(),
                                     );
+                                    if (result is Ok) {
+                                      logger.d('ok');
+                                    } else if (result is Error) {
+                                      _formKey.currentState?.fields['password']
+                                          ?.invalidate(
+                                        result.error.toString(),
+                                      );
+                                    }
                                   }
                                 },
                               ),

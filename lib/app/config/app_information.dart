@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:logger/logger.dart';
 
 class AppInformation {
@@ -11,5 +10,4 @@ class AppInformation {
   static const googleMapsKey = '';
   static const googleMapsKeyURL = '';
   static const logLevel = Level.debug;
-  static Dio dio = Dio(BaseOptions(baseUrl: apiURI));
 }

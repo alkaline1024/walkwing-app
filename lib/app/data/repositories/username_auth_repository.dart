@@ -26,7 +26,7 @@ class UsernameAuthRepository {
         _isAuthenticated = result.value != null;
       case Error<String?>():
         logger.e(
-          'Failed to fech Token from SharedPreferences',
+          'Failed to fech Token from Storage',
           error: result.error,
         );
     }
@@ -63,8 +63,8 @@ class UsernameAuthRepository {
         // Save token using GetStorage
         return _getStorageService.saveAccessToken(_accessToken);
       case Error<LoginResponseModel>():
-        logger.e('Error logging in: ${result.error}');
-        return Result.error(result.error);
+        logger.e('Error logging in: $result');
+        return result;
     }
   }
 
