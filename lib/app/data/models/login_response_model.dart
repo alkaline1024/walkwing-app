@@ -46,7 +46,6 @@ abstract class UserInfo with _$UserInfo {
     @JsonKey(name: 'is_completed_signup') required bool isCompletedSignup,
     @JsonKey(name: 'is_verify') required bool isVerify,
     @JsonKey(name: 'last_login_date') required DateTime lastLoginDate,
-    @JsonKey(name: 'user_setting') required UserSetting userSetting,
     @JsonKey(name: 'wallet') required String wallet,
     @JsonKey(name: 'health_tracker') required String healthTracker,
   }) = _UserInfo;
@@ -68,17 +67,6 @@ abstract class Address with _$Address {
 
   factory Address.fromJson(Map<String, dynamic> json) =>
       _$AddressFromJson(json);
-}
-
-@freezed
-abstract class UserSetting with _$UserSetting {
-  const factory UserSetting({
-    @JsonKey(name: 'current_event') required CurrentEvent currentEvent,
-    @JsonKey(name: 'updated_date') required DateTime updatedDate,
-  }) = _UserSetting;
-
-  factory UserSetting.fromJson(Map<String, dynamic> json) =>
-      _$UserSettingFromJson(json);
 }
 
 @freezed

@@ -63,7 +63,6 @@ class UsernameAuthRepository {
         // Save token using GetStorage
         return _getStorageService.saveAccessToken(_accessToken);
       case Error<LoginResponseModel>():
-        logger.e('Error logging in: $result');
         return result;
     }
   }

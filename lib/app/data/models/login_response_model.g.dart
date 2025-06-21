@@ -43,8 +43,6 @@ _UserInfo _$UserInfoFromJson(Map<String, dynamic> json) => _UserInfo(
       isCompletedSignup: json['is_completed_signup'] as bool,
       isVerify: json['is_verify'] as bool,
       lastLoginDate: DateTime.parse(json['last_login_date'] as String),
-      userSetting:
-          UserSetting.fromJson(json['user_setting'] as Map<String, dynamic>),
       wallet: json['wallet'] as String,
       healthTracker: json['health_tracker'] as String,
     );
@@ -66,7 +64,6 @@ Map<String, dynamic> _$UserInfoToJson(_UserInfo instance) => <String, dynamic>{
       'is_completed_signup': instance.isCompletedSignup,
       'is_verify': instance.isVerify,
       'last_login_date': instance.lastLoginDate.toIso8601String(),
-      'user_setting': instance.userSetting,
       'wallet': instance.wallet,
       'health_tracker': instance.healthTracker,
     };
@@ -87,18 +84,6 @@ Map<String, dynamic> _$AddressToJson(_Address instance) => <String, dynamic>{
       'country': instance.country,
       'state': instance.state,
       'zip_code': instance.zipCode,
-    };
-
-_UserSetting _$UserSettingFromJson(Map<String, dynamic> json) => _UserSetting(
-      currentEvent:
-          CurrentEvent.fromJson(json['current_event'] as Map<String, dynamic>),
-      updatedDate: DateTime.parse(json['updated_date'] as String),
-    );
-
-Map<String, dynamic> _$UserSettingToJson(_UserSetting instance) =>
-    <String, dynamic>{
-      'current_event': instance.currentEvent,
-      'updated_date': instance.updatedDate.toIso8601String(),
     };
 
 _CurrentEvent _$CurrentEventFromJson(Map<String, dynamic> json) =>

@@ -1,6 +1,8 @@
 import 'package:dio/dio.dart';
+import 'package:get/get.dart';
 import 'package:walkwing/app/data/models/login_request_model.dart';
 import 'package:walkwing/app/data/models/login_response_model.dart';
+import 'package:walkwing/app/data/services/dio_service.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
@@ -18,6 +20,7 @@ class AuthApiClient {
   AuthApiClient({required Dio httpClient}) : _httpClient = httpClient;
 
   final Dio _httpClient;
+  final DioService _dioService = Get.find<DioService>();
 
   Future<Result<LoginResponseModel>> login(
     LoginRequestModel loginRequest,
@@ -26,11 +29,13 @@ class AuthApiClient {
       final response = await _httpClient.post<Map<String, dynamic>>(
         '/auth/sign-in',
         data: loginRequest.toJson(), // Send model as JSON
-        options: Options(
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-          },
+        options: _dioService.noAuth(
+          Options(
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json',
+            },
+          ),
         ),
       );
 

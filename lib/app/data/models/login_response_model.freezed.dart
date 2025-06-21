@@ -313,8 +313,6 @@ mixin _$UserInfo {
   bool get isVerify;
   @JsonKey(name: 'last_login_date')
   DateTime get lastLoginDate;
-  @JsonKey(name: 'user_setting')
-  UserSetting get userSetting;
   @JsonKey(name: 'wallet')
   String get wallet;
   @JsonKey(name: 'health_tracker')
@@ -362,8 +360,6 @@ mixin _$UserInfo {
                 other.isVerify == isVerify) &&
             (identical(other.lastLoginDate, lastLoginDate) ||
                 other.lastLoginDate == lastLoginDate) &&
-            (identical(other.userSetting, userSetting) ||
-                other.userSetting == userSetting) &&
             (identical(other.wallet, wallet) || other.wallet == wallet) &&
             (identical(other.healthTracker, healthTracker) ||
                 other.healthTracker == healthTracker));
@@ -371,32 +367,30 @@ mixin _$UserInfo {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hashAll([
-        runtimeType,
-        username,
-        firstName,
-        lastName,
-        isActive,
-        id,
-        createdDate,
-        updatedDate,
-        address,
-        phone,
-        countryCode,
-        email,
-        gender,
-        birthdate,
-        isCompletedSignup,
-        isVerify,
-        lastLoginDate,
-        userSetting,
-        wallet,
-        healthTracker
-      ]);
+  int get hashCode => Object.hash(
+      runtimeType,
+      username,
+      firstName,
+      lastName,
+      isActive,
+      id,
+      createdDate,
+      updatedDate,
+      address,
+      phone,
+      countryCode,
+      email,
+      gender,
+      birthdate,
+      isCompletedSignup,
+      isVerify,
+      lastLoginDate,
+      wallet,
+      healthTracker);
 
   @override
   String toString() {
-    return 'UserInfo(username: $username, firstName: $firstName, lastName: $lastName, isActive: $isActive, id: $id, createdDate: $createdDate, updatedDate: $updatedDate, address: $address, phone: $phone, countryCode: $countryCode, email: $email, gender: $gender, birthdate: $birthdate, isCompletedSignup: $isCompletedSignup, isVerify: $isVerify, lastLoginDate: $lastLoginDate, userSetting: $userSetting, wallet: $wallet, healthTracker: $healthTracker)';
+    return 'UserInfo(username: $username, firstName: $firstName, lastName: $lastName, isActive: $isActive, id: $id, createdDate: $createdDate, updatedDate: $updatedDate, address: $address, phone: $phone, countryCode: $countryCode, email: $email, gender: $gender, birthdate: $birthdate, isCompletedSignup: $isCompletedSignup, isVerify: $isVerify, lastLoginDate: $lastLoginDate, wallet: $wallet, healthTracker: $healthTracker)';
   }
 }
 
@@ -422,12 +416,10 @@ abstract mixin class $UserInfoCopyWith<$Res> {
       @JsonKey(name: 'is_completed_signup') bool isCompletedSignup,
       @JsonKey(name: 'is_verify') bool isVerify,
       @JsonKey(name: 'last_login_date') DateTime lastLoginDate,
-      @JsonKey(name: 'user_setting') UserSetting userSetting,
       @JsonKey(name: 'wallet') String wallet,
       @JsonKey(name: 'health_tracker') String healthTracker});
 
   $AddressCopyWith<$Res> get address;
-  $UserSettingCopyWith<$Res> get userSetting;
 }
 
 /// @nodoc
@@ -458,7 +450,6 @@ class _$UserInfoCopyWithImpl<$Res> implements $UserInfoCopyWith<$Res> {
     Object? isCompletedSignup = null,
     Object? isVerify = null,
     Object? lastLoginDate = null,
-    Object? userSetting = null,
     Object? wallet = null,
     Object? healthTracker = null,
   }) {
@@ -527,10 +518,6 @@ class _$UserInfoCopyWithImpl<$Res> implements $UserInfoCopyWith<$Res> {
           ? _self.lastLoginDate
           : lastLoginDate // ignore: cast_nullable_to_non_nullable
               as DateTime,
-      userSetting: null == userSetting
-          ? _self.userSetting
-          : userSetting // ignore: cast_nullable_to_non_nullable
-              as UserSetting,
       wallet: null == wallet
           ? _self.wallet
           : wallet // ignore: cast_nullable_to_non_nullable
@@ -549,16 +536,6 @@ class _$UserInfoCopyWithImpl<$Res> implements $UserInfoCopyWith<$Res> {
   $AddressCopyWith<$Res> get address {
     return $AddressCopyWith<$Res>(_self.address, (value) {
       return _then(_self.copyWith(address: value));
-    });
-  }
-
-  /// Create a copy of UserInfo
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $UserSettingCopyWith<$Res> get userSetting {
-    return $UserSettingCopyWith<$Res>(_self.userSetting, (value) {
-      return _then(_self.copyWith(userSetting: value));
     });
   }
 }
@@ -583,7 +560,6 @@ class _UserInfo implements UserInfo {
       @JsonKey(name: 'is_completed_signup') required this.isCompletedSignup,
       @JsonKey(name: 'is_verify') required this.isVerify,
       @JsonKey(name: 'last_login_date') required this.lastLoginDate,
-      @JsonKey(name: 'user_setting') required this.userSetting,
       @JsonKey(name: 'wallet') required this.wallet,
       @JsonKey(name: 'health_tracker') required this.healthTracker});
   factory _UserInfo.fromJson(Map<String, dynamic> json) =>
@@ -638,9 +614,6 @@ class _UserInfo implements UserInfo {
   @JsonKey(name: 'last_login_date')
   final DateTime lastLoginDate;
   @override
-  @JsonKey(name: 'user_setting')
-  final UserSetting userSetting;
-  @override
   @JsonKey(name: 'wallet')
   final String wallet;
   @override
@@ -694,8 +667,6 @@ class _UserInfo implements UserInfo {
                 other.isVerify == isVerify) &&
             (identical(other.lastLoginDate, lastLoginDate) ||
                 other.lastLoginDate == lastLoginDate) &&
-            (identical(other.userSetting, userSetting) ||
-                other.userSetting == userSetting) &&
             (identical(other.wallet, wallet) || other.wallet == wallet) &&
             (identical(other.healthTracker, healthTracker) ||
                 other.healthTracker == healthTracker));
@@ -703,32 +674,30 @@ class _UserInfo implements UserInfo {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hashAll([
-        runtimeType,
-        username,
-        firstName,
-        lastName,
-        isActive,
-        id,
-        createdDate,
-        updatedDate,
-        address,
-        phone,
-        countryCode,
-        email,
-        gender,
-        birthdate,
-        isCompletedSignup,
-        isVerify,
-        lastLoginDate,
-        userSetting,
-        wallet,
-        healthTracker
-      ]);
+  int get hashCode => Object.hash(
+      runtimeType,
+      username,
+      firstName,
+      lastName,
+      isActive,
+      id,
+      createdDate,
+      updatedDate,
+      address,
+      phone,
+      countryCode,
+      email,
+      gender,
+      birthdate,
+      isCompletedSignup,
+      isVerify,
+      lastLoginDate,
+      wallet,
+      healthTracker);
 
   @override
   String toString() {
-    return 'UserInfo(username: $username, firstName: $firstName, lastName: $lastName, isActive: $isActive, id: $id, createdDate: $createdDate, updatedDate: $updatedDate, address: $address, phone: $phone, countryCode: $countryCode, email: $email, gender: $gender, birthdate: $birthdate, isCompletedSignup: $isCompletedSignup, isVerify: $isVerify, lastLoginDate: $lastLoginDate, userSetting: $userSetting, wallet: $wallet, healthTracker: $healthTracker)';
+    return 'UserInfo(username: $username, firstName: $firstName, lastName: $lastName, isActive: $isActive, id: $id, createdDate: $createdDate, updatedDate: $updatedDate, address: $address, phone: $phone, countryCode: $countryCode, email: $email, gender: $gender, birthdate: $birthdate, isCompletedSignup: $isCompletedSignup, isVerify: $isVerify, lastLoginDate: $lastLoginDate, wallet: $wallet, healthTracker: $healthTracker)';
   }
 }
 
@@ -756,14 +725,11 @@ abstract mixin class _$UserInfoCopyWith<$Res>
       @JsonKey(name: 'is_completed_signup') bool isCompletedSignup,
       @JsonKey(name: 'is_verify') bool isVerify,
       @JsonKey(name: 'last_login_date') DateTime lastLoginDate,
-      @JsonKey(name: 'user_setting') UserSetting userSetting,
       @JsonKey(name: 'wallet') String wallet,
       @JsonKey(name: 'health_tracker') String healthTracker});
 
   @override
   $AddressCopyWith<$Res> get address;
-  @override
-  $UserSettingCopyWith<$Res> get userSetting;
 }
 
 /// @nodoc
@@ -794,7 +760,6 @@ class __$UserInfoCopyWithImpl<$Res> implements _$UserInfoCopyWith<$Res> {
     Object? isCompletedSignup = null,
     Object? isVerify = null,
     Object? lastLoginDate = null,
-    Object? userSetting = null,
     Object? wallet = null,
     Object? healthTracker = null,
   }) {
@@ -863,10 +828,6 @@ class __$UserInfoCopyWithImpl<$Res> implements _$UserInfoCopyWith<$Res> {
           ? _self.lastLoginDate
           : lastLoginDate // ignore: cast_nullable_to_non_nullable
               as DateTime,
-      userSetting: null == userSetting
-          ? _self.userSetting
-          : userSetting // ignore: cast_nullable_to_non_nullable
-              as UserSetting,
       wallet: null == wallet
           ? _self.wallet
           : wallet // ignore: cast_nullable_to_non_nullable
@@ -885,16 +846,6 @@ class __$UserInfoCopyWithImpl<$Res> implements _$UserInfoCopyWith<$Res> {
   $AddressCopyWith<$Res> get address {
     return $AddressCopyWith<$Res>(_self.address, (value) {
       return _then(_self.copyWith(address: value));
-    });
-  }
-
-  /// Create a copy of UserInfo
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $UserSettingCopyWith<$Res> get userSetting {
-    return $UserSettingCopyWith<$Res>(_self.userSetting, (value) {
-      return _then(_self.copyWith(userSetting: value));
     });
   }
 }
@@ -1145,201 +1096,6 @@ class __$AddressCopyWithImpl<$Res> implements _$AddressCopyWith<$Res> {
           : zipCode // ignore: cast_nullable_to_non_nullable
               as String,
     ));
-  }
-}
-
-/// @nodoc
-mixin _$UserSetting {
-  @JsonKey(name: 'current_event')
-  CurrentEvent get currentEvent;
-  @JsonKey(name: 'updated_date')
-  DateTime get updatedDate;
-
-  /// Create a copy of UserSetting
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $UserSettingCopyWith<UserSetting> get copyWith =>
-      _$UserSettingCopyWithImpl<UserSetting>(this as UserSetting, _$identity);
-
-  /// Serializes this UserSetting to a JSON map.
-  Map<String, dynamic> toJson();
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is UserSetting &&
-            (identical(other.currentEvent, currentEvent) ||
-                other.currentEvent == currentEvent) &&
-            (identical(other.updatedDate, updatedDate) ||
-                other.updatedDate == updatedDate));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, currentEvent, updatedDate);
-
-  @override
-  String toString() {
-    return 'UserSetting(currentEvent: $currentEvent, updatedDate: $updatedDate)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $UserSettingCopyWith<$Res> {
-  factory $UserSettingCopyWith(
-          UserSetting value, $Res Function(UserSetting) _then) =
-      _$UserSettingCopyWithImpl;
-  @useResult
-  $Res call(
-      {@JsonKey(name: 'current_event') CurrentEvent currentEvent,
-      @JsonKey(name: 'updated_date') DateTime updatedDate});
-
-  $CurrentEventCopyWith<$Res> get currentEvent;
-}
-
-/// @nodoc
-class _$UserSettingCopyWithImpl<$Res> implements $UserSettingCopyWith<$Res> {
-  _$UserSettingCopyWithImpl(this._self, this._then);
-
-  final UserSetting _self;
-  final $Res Function(UserSetting) _then;
-
-  /// Create a copy of UserSetting
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? currentEvent = null,
-    Object? updatedDate = null,
-  }) {
-    return _then(_self.copyWith(
-      currentEvent: null == currentEvent
-          ? _self.currentEvent
-          : currentEvent // ignore: cast_nullable_to_non_nullable
-              as CurrentEvent,
-      updatedDate: null == updatedDate
-          ? _self.updatedDate
-          : updatedDate // ignore: cast_nullable_to_non_nullable
-              as DateTime,
-    ));
-  }
-
-  /// Create a copy of UserSetting
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $CurrentEventCopyWith<$Res> get currentEvent {
-    return $CurrentEventCopyWith<$Res>(_self.currentEvent, (value) {
-      return _then(_self.copyWith(currentEvent: value));
-    });
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _UserSetting implements UserSetting {
-  const _UserSetting(
-      {@JsonKey(name: 'current_event') required this.currentEvent,
-      @JsonKey(name: 'updated_date') required this.updatedDate});
-  factory _UserSetting.fromJson(Map<String, dynamic> json) =>
-      _$UserSettingFromJson(json);
-
-  @override
-  @JsonKey(name: 'current_event')
-  final CurrentEvent currentEvent;
-  @override
-  @JsonKey(name: 'updated_date')
-  final DateTime updatedDate;
-
-  /// Create a copy of UserSetting
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  _$UserSettingCopyWith<_UserSetting> get copyWith =>
-      __$UserSettingCopyWithImpl<_UserSetting>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$UserSettingToJson(
-      this,
-    );
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _UserSetting &&
-            (identical(other.currentEvent, currentEvent) ||
-                other.currentEvent == currentEvent) &&
-            (identical(other.updatedDate, updatedDate) ||
-                other.updatedDate == updatedDate));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, currentEvent, updatedDate);
-
-  @override
-  String toString() {
-    return 'UserSetting(currentEvent: $currentEvent, updatedDate: $updatedDate)';
-  }
-}
-
-/// @nodoc
-abstract mixin class _$UserSettingCopyWith<$Res>
-    implements $UserSettingCopyWith<$Res> {
-  factory _$UserSettingCopyWith(
-          _UserSetting value, $Res Function(_UserSetting) _then) =
-      __$UserSettingCopyWithImpl;
-  @override
-  @useResult
-  $Res call(
-      {@JsonKey(name: 'current_event') CurrentEvent currentEvent,
-      @JsonKey(name: 'updated_date') DateTime updatedDate});
-
-  @override
-  $CurrentEventCopyWith<$Res> get currentEvent;
-}
-
-/// @nodoc
-class __$UserSettingCopyWithImpl<$Res> implements _$UserSettingCopyWith<$Res> {
-  __$UserSettingCopyWithImpl(this._self, this._then);
-
-  final _UserSetting _self;
-  final $Res Function(_UserSetting) _then;
-
-  /// Create a copy of UserSetting
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $Res call({
-    Object? currentEvent = null,
-    Object? updatedDate = null,
-  }) {
-    return _then(_UserSetting(
-      currentEvent: null == currentEvent
-          ? _self.currentEvent
-          : currentEvent // ignore: cast_nullable_to_non_nullable
-              as CurrentEvent,
-      updatedDate: null == updatedDate
-          ? _self.updatedDate
-          : updatedDate // ignore: cast_nullable_to_non_nullable
-              as DateTime,
-    ));
-  }
-
-  /// Create a copy of UserSetting
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $CurrentEventCopyWith<$Res> get currentEvent {
-    return $CurrentEventCopyWith<$Res>(_self.currentEvent, (value) {
-      return _then(_self.copyWith(currentEvent: value));
-    });
   }
 }
 

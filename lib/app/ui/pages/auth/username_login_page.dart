@@ -4,6 +4,7 @@ import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/username_login_controller.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
+import 'package:walkwing/app/utils/exception_helper.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 import 'package:walkwing/l10n/l10n.dart';
@@ -15,6 +16,7 @@ class UsernameLoginPage extends GetView<UsernameLoginController> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final theme = Theme.of(context);
     return MainLayout(
       title: l10n.login,
       child: FormBuilder(
@@ -68,9 +70,12 @@ class UsernameLoginPage extends GetView<UsernameLoginController> {
                                     if (result is Ok) {
                                       logger.d('ok');
                                     } else if (result is Error) {
-                                      _formKey.currentState?.fields['password']
-                                          ?.invalidate(
-                                        result.error.toString(),
+                                      Get.snackbar(
+                                        'Failed to Login',
+                                        exceptionToMessage(result.error),
+                                        snackPosition: SnackPosition.BOTTOM,
+                                        backgroundColor:
+                                            theme.colorScheme.error,
                                       );
                                     }
                                   }
