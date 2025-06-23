@@ -8,6 +8,8 @@ import 'package:walkwing/app/ui/pages/auth/username_login_page.dart';
 import 'package:walkwing/app/ui/pages/counter/counter_page.dart';
 import 'package:walkwing/app/ui/pages/home/home_page.dart';
 import 'package:walkwing/app/ui/pages/intro/intro_page.dart';
+import 'package:walkwing/app/ui/pages/registration/registration_controller.dart';
+import 'package:walkwing/app/ui/pages/registration_page.dart';
 import 'package:walkwing/app/ui/pages/unknown_route/unknown_route_page.dart';
 
 const _defaultTransition = Transition.native;
@@ -47,6 +49,12 @@ class AppPages {
     GetPage(
       name: AppRoutes.INTRO,
       page: () => const IntroPage(),
+      transition: _defaultTransition,
+    ),
+    GetPage(
+      name: AppRoutes.REGISTRATION,
+      page: () => const RegistrationPage(),
+      binding: BindingsBuilder.put(RegistrationController.new),
       transition: _defaultTransition,
     ),
   ];

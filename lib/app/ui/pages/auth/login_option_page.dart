@@ -107,7 +107,7 @@ class _LoginButtonList extends StatelessWidget {
         _LoginButton(
           text: 'Sign Up',
           icon: CupertinoIcons.person_add_solid,
-          onPressed: () {},
+          onPressed: () async => await Get.toNamed(AppRoutes.REGISTRATION),
         ),
         _LoginButton(
           text: l10n.login,

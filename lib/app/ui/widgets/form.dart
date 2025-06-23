@@ -7,11 +7,15 @@ class AppTextFormField extends StatelessWidget {
   const AppTextFormField({
     required this.name,
     this.onChanged,
+    this.onSaved,
     this.required = false,
     this.obscureText = false,
     this.placeHolder,
     this.fieldKey,
     this.additionalValidators,
+    this.readOnly = false,
+    this.onTap,
+    this.controller,
     super.key,
   });
 
@@ -23,6 +27,10 @@ class AppTextFormField extends StatelessWidget {
   // FormBuilderTextField use String type
   final List<FormFieldValidator<String>>? additionalValidators;
   final ValueChanged<String?>? onChanged;
+  final ValueChanged<String?>? onSaved;
+  final bool readOnly;
+  final VoidCallback? onTap;
+  final TextEditingController? controller;
 
   @override
   Widget build(BuildContext context) {
@@ -51,6 +59,10 @@ class AppTextFormField extends StatelessWidget {
             filled: true,
           ),
           onChanged: onChanged,
+          onSaved: onSaved,
+          readOnly: readOnly,
+          onTap: onTap,
+          controller: controller,
           validator: FormBuilderValidators.compose([
             if (required) FormBuilderValidators.required(),
             ...?additionalValidators,
