@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:walkwing/app/ui/theme/colors.dart';
 
 class SubmitButton extends StatelessWidget {
   const SubmitButton({
@@ -23,7 +24,40 @@ class SubmitButton extends StatelessWidget {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(4),
         ),
-        padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
+      ),
+      onPressed: enabled ? onPressed : null,
+      icon: icon ?? const SizedBox.shrink(),
+      label: Text(
+        title,
+        style: const TextStyle(fontSize: 16),
+      ),
+    );
+  }
+}
+
+class AbortButton extends StatelessWidget {
+  const AbortButton({
+    required this.title,
+    required this.onPressed,
+    this.icon,
+    this.enabled = true,
+    super.key,
+  });
+
+  final String title;
+  final VoidCallback? onPressed;
+  final Icon? icon;
+  final bool enabled;
+
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton.icon(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: AppColors.grey400,
+        foregroundColor: Colors.black,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(4),
+        ),
       ),
       onPressed: enabled ? onPressed : null,
       icon: icon ?? const SizedBox.shrink(),

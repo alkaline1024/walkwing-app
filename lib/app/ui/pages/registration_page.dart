@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/ui/layouts/noauth/noauth_layout.dart';
 import 'package:walkwing/app/ui/pages/registration/registration_controller.dart';
-import 'package:walkwing/app/ui/widgets/button.dart' show SubmitButton;
+import 'package:walkwing/app/ui/widgets/button.dart'
+    show AbortButton, SubmitButton;
 import 'package:walkwing/app/ui/widgets/form.dart';
 
 class RegistrationPage extends StatelessWidget {
@@ -140,9 +141,9 @@ class _RegistrationFormState extends State<_RegistrationForm> {
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              OutlinedButton(
+              AbortButton(
                 onPressed: () => Navigator.of(context).maybePop(),
-                child: const Text('Cancel'),
+                title: 'Cancel',
               ),
               const SizedBox(width: 8),
               Obx(
