@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:walkwing/app/data/services/get_storage_service.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/global_widgets/button.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
@@ -20,7 +21,10 @@ class IntroPage extends StatelessWidget {
             Align(
               alignment: Alignment.bottomCenter,
               child: Button(
-                onPressed: () => Get.toNamed<void>(AppRoutes.HOME),
+                onPressed: () {
+                  Get.find<GetStorageService>().setShowIntro(false);
+                  Get.offAllNamed<void>(AppRoutes.HOME);
+                },
                 title: 'Continue',
               ),
             ),

@@ -4,12 +4,12 @@ import 'package:walkwing/app/utils/result.dart';
 
 class GetStorageService {
   static const _accessTokenKey = 'ACCESS_TOKEN';
+  static const _showIntroKey = 'SHOW_INTRO';
   final GetStorage _storage = GetStorage();
 
   Result<String?> fetchAccessToken() {
     try {
       final token = _storage.read<String>(_accessTokenKey);
-      logger.i('Got token from GetStorage');
       return Result.ok(token);
     } on Exception catch (e) {
       logger.w(
@@ -37,5 +37,13 @@ class GetStorageService {
       );
       return Result.error(e);
     }
+  }
+
+  bool getShowIntro() {
+    return _storage.read<bool>(_showIntroKey) ?? true;
+  }
+
+  void setShowIntro(bool value) {
+    _storage.write(_showIntroKey, value);
   }
 }

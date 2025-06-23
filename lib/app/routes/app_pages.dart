@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 import 'package:walkwing/app/bindings/counter_binding.dart';
 import 'package:walkwing/app/bindings/home_binding.dart';
-import 'package:walkwing/app/bindings/username_login_binding.dart';
+import 'package:walkwing/app/middlewares/auth_guard.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/pages/auth/login_option_page.dart';
 import 'package:walkwing/app/ui/pages/auth/username_login_page.dart';
@@ -24,13 +24,12 @@ class AppPages {
     GetPage(
       name: AppRoutes.LOGIN_OPTION,
       page: () => const LoginOptionPage(),
-      // binding: CounterBinding(),
+      middlewares: [AuthGuard()],
       transition: _defaultTransition,
     ),
     GetPage(
       name: AppRoutes.USERNAME_LOGIN,
       page: UsernameLoginPage.new,
-      binding: UsernameLoginBinding(),
       transition: _defaultTransition,
     ),
     GetPage(

@@ -28,15 +28,17 @@ class AuthController extends GetxController {
     return result;
   }
 
-  Future<void> logout() async {
+  Result<void> logout() {
     isLoading.value = true;
     try {
       _authRepository.logout();
       logger.i('User logged out');
-    } catch (e) {
+    } on Exception catch (e) {
       logger.e('Failed to log out', error: e);
+      return Result.error(e);
     } finally {
       isLoading.value = false;
     }
+    return const Result.ok(null);
   }
 }
