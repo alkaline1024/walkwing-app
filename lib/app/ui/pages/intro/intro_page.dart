@@ -22,7 +22,7 @@ class IntroPage extends StatelessWidget {
               alignment: Alignment.bottomCenter,
               child: Button(
                 onPressed: () {
-                  Get.find<GetStorageService>().setShowIntro(false);
+                  Get.find<GetStorageService>().setShowIntro(value: false);
                   Get.offAllNamed<void>(AppRoutes.HOME);
                 },
                 title: 'Continue',

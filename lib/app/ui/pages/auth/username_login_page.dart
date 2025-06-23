@@ -25,11 +25,10 @@ class UsernameLoginPage extends GetView<AuthController> {
       if (result is Ok) {
         final storage = Get.find<GetStorageService>();
         if (storage.getShowIntro()) {
-          // First time: show intro, then set flag to false
-          storage.setShowIntro(false);
+          // First time show intro, then set flag to false
+          storage.setShowIntro(value: false);
           await Get.offAllNamed<void>(AppRoutes.INTRO);
         } else {
-          // Not first time: go to home
           await Get.offAllNamed<void>(AppRoutes.HOME);
         }
       } else if (result is Error) {

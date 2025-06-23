@@ -29,5 +29,6 @@ class DependecyInjection {
           authRepository: Get.find(),
         ),
       );
+    Get.find<GetStorageService>().setShowIntro(value: true);
   }
 }

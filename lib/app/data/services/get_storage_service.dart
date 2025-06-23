@@ -43,7 +43,7 @@ class GetStorageService {
     return _storage.read<bool>(_showIntroKey) ?? true;
   }
 
-  void setShowIntro(bool value) {
+  void setShowIntro({required bool value}) {
     _storage.write(_showIntroKey, value);
   }
 }
