@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:walkwing/app/controllers/username_login_controller.dart';
+import 'package:walkwing/app/controllers/auth_controller.dart';
 import 'package:walkwing/app/data/repositories/username_auth_repository.dart';
 import 'package:walkwing/app/data/services/api/auth_api_client.dart';
 import 'package:walkwing/app/data/services/dio_service.dart';
@@ -16,7 +16,7 @@ class UsernameLoginBinding implements Bindings {
         ),
       )
       ..lazyPut(
-        () => UsernameLoginController(
+        () => AuthController(
           usernameAuthRepository: Get.find(),
         ),
       );

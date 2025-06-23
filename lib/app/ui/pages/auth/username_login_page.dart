@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
-import 'package:walkwing/app/controllers/username_login_controller.dart';
+import 'package:walkwing/app/controllers/auth_controller.dart';
 import 'package:walkwing/app/ui/global_widgets/button.dart';
 import 'package:walkwing/app/ui/global_widgets/form.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
@@ -10,7 +10,7 @@ import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 import 'package:walkwing/l10n/l10n.dart';
 
-class UsernameLoginPage extends GetView<UsernameLoginController> {
+class UsernameLoginPage extends GetView<AuthController> {
   UsernameLoginPage({super.key});
   final _formKey = GlobalKey<FormBuilderState>();
 
