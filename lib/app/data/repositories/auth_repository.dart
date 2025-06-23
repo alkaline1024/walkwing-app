@@ -5,8 +5,8 @@ import 'package:walkwing/app/data/services/get_storage_service.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
-class UsernameAuthRepository {
-  UsernameAuthRepository({
+class AuthRepository {
+  AuthRepository({
     required AuthApiClient authApiClient,
     required GetStorageService getStorageService,
   })  : _authApiClient = authApiClient,
@@ -53,7 +53,7 @@ class UsernameAuthRepository {
         .login(LoginRequestModel(username: username, password: password));
     switch (result) {
       case Ok<LoginResponseModel>():
-        logger.i('User logged in');
+        logger.d('User logged in');
         // Set auth status
         _isAuthenticated = true;
         _accessToken = result.value.accessToken;
@@ -68,15 +68,13 @@ class UsernameAuthRepository {
   }
 
   Result<void> logout() {
-    logger.i('User logged out');
+    logger.d('User logged out');
     // Clear stored auth token
     final result = _getStorageService.saveAccessToken(null);
     if (result is Error<void>) {
       logger.e('Failed to clear stored auth token');
     }
-    // Clear token in ApiClient
     _accessToken = null;
-    // Clear authenticated status
     _isAuthenticated = false;
     return result;
   }

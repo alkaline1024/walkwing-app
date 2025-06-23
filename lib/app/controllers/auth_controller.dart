@@ -1,21 +1,21 @@
 import 'package:dio/dio.dart';
 import 'package:get/get.dart';
-import 'package:walkwing/app/data/repositories/username_auth_repository.dart';
+import 'package:walkwing/app/data/repositories/auth_repository.dart';
 import 'package:walkwing/app/utils/dio_error_helper.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
 class AuthController extends GetxController {
   AuthController({
-    required UsernameAuthRepository usernameAuthRepository,
-  }) : _usernameAuthRepository = usernameAuthRepository;
+    required AuthRepository authRepository,
+  }) : _authRepository = authRepository;
 
-  final UsernameAuthRepository _usernameAuthRepository;
+  final AuthRepository _authRepository;
   RxBool isLoading = false.obs;
 
   Future<Result<void>> login(String username, String password) async {
     isLoading.value = true;
-    final result = await _usernameAuthRepository.login(
+    final result = await _authRepository.login(
       username: username,
       password: password,
     );
@@ -26,5 +26,17 @@ class AuthController extends GetxController {
       return Result.error(Exception(msg));
     }
     return result;
+  }
+
+  Future<void> logout() async {
+    isLoading.value = true;
+    try {
+      _authRepository.logout();
+      logger.i('User logged out');
+    } catch (e) {
+      logger.e('Failed to log out', error: e);
+    } finally {
+      isLoading.value = false;
+    }
   }
 }
