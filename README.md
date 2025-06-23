@@ -6,41 +6,50 @@ Walk without waste app
 
 ## Project Structure
 
-```lib
+```tree
+lib
 ├── app
 │   ├── bindings
 │   │   ├── counter_binding.dart
 │   │   ├── home_binding.dart
-│   │   ├── unknown_route_binding.dart
-│   │   └── username_login_binding.dart
+│   │   └── unknown_route_binding.dart
 │   ├── config
 │   │   └── app_information.dart
 │   ├── controllers
+│   │   ├── auth_controller.dart
 │   │   ├── counter_controller.dart
 │   │   ├── home_controller.dart
 │   │   ├── main_controller.dart
 │   │   ├── navigation_controller.dart
-│   │   ├── unknown_route_controller.dart
-│   │   └── username_login_controller.dart
+│   │   └── unknown_route_controller.dart
 │   ├── data
 │   │   ├── models
 │   │   ├── repositories
 │   │   └── services
+│   ├── middlewares
+│   │   └── auth_guard.dart
 │   ├── routes
 │   │   ├── app_pages.dart
 │   │   └── app_routes.dart
 │   ├── ui
-│   │   ├── global_widgets
 │   │   ├── layouts
 │   │   ├── pages
-│   │   └── theme
+│   │   ├── theme
+│   │   └── widgets
 │   └── utils
+│       ├── dio_error_helper.dart
+│       ├── exception_helper.dart
+│       ├── logger.dart
+│       └── result.dart
 ├── bootstrap.dart
 ├── l10n
 │   ├── arb
 │   │   ├── app_en.arb
 │   │   └── app_th.arb
 │   ├── generated
+│   │   ├── app_localizations.dart
+│   │   ├── app_localizations_en.dart
+│   │   └── app_localizations_th.dart
 │   └── l10n.dart
 ├── main.dart
 ├── main_development.dart
