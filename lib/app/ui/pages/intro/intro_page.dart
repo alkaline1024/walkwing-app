@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/data/services/get_storage_service.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
-import 'package:walkwing/app/ui/global_widgets/button.dart';
 import 'package:walkwing/app/ui/layouts/noauth/noauth_layout.dart';
+import 'package:walkwing/app/ui/widgets/button.dart';
 
 class IntroPage extends StatelessWidget {
   const IntroPage({super.key});
