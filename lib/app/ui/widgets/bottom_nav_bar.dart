@@ -1,0 +1,95 @@
+import 'package:flutter/material.dart';
+
+class BottomNavBar extends StatelessWidget {
+  const BottomNavBar({super.key, this.currentIndex = 0, this.onTap});
+
+  final int currentIndex;
+  final ValueChanged<int>? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      decoration: const BoxDecoration(
+        color: Color(0xFF1F292B),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          _NavBarItem(
+            icon: Icons.home,
+            label: 'Home',
+            active: currentIndex == 0,
+            onTap: () => onTap?.call(0),
+          ),
+          _NavBarItem(
+            icon: Icons.emoji_events,
+            label: 'Campaigns',
+            active: currentIndex == 1,
+            onTap: () => onTap?.call(1),
+          ),
+          _NavBarItem(
+            icon: Icons.sports_martial_arts,
+            label: 'Challenges',
+            active: currentIndex == 2,
+            onTap: () => onTap?.call(2),
+          ),
+          _NavBarItem(
+            icon: Icons.confirmation_num,
+            label: 'Gashapons',
+            active: currentIndex == 3,
+            onTap: () => onTap?.call(3),
+          ),
+          _NavBarItem(
+            icon: Icons.store,
+            label: 'Shops',
+            active: currentIndex == 4,
+            onTap: () => onTap?.call(4),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _NavBarItem extends StatelessWidget {
+  const _NavBarItem({
+    required this.icon,
+    required this.label,
+    this.active = false,
+    this.onTap,
+  });
+  final IconData icon;
+  final String label;
+  final bool active;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            decoration: BoxDecoration(
+              color: active ? const Color(0xFF01DF71) : Colors.transparent,
+              borderRadius: BorderRadius.circular(30),
+            ),
+            padding: const EdgeInsets.all(8),
+            child: Icon(icon, color: active ? Colors.black : Colors.white),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 12,
+              color: active ? const Color(0xFF01DF71) : Colors.white,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
