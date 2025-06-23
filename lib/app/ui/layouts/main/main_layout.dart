@@ -7,29 +7,41 @@ export 'package:flutter_screenutil/flutter_screenutil.dart';
 class MainLayout extends GetView<MainController> {
   const MainLayout({
     required this.child,
-    this.title,
+    required this.title,
     super.key,
   });
   final Widget child;
-  final String? title;
+  final String title;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: title != null
-          ? AppBar(
-              title: Text(
-                title!,
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.w400,
-                  color: Theme.of(context).colorScheme.primary,
-                ),
+      appBar: AppBar(
+        title: Text(
+          title,
+          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.w600,
+                color: const Color(0xFF01DF71),
               ),
-              centerTitle: true,
-              elevation: 0,
-            )
-          : null,
+        ),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.backpack_outlined),
+            color: Colors.white,
+            onPressed: () {},
+          ),
+          IconButton(
+            icon: const Icon(Icons.notifications_none),
+            color: Colors.white,
+            onPressed: () {},
+          ),
+          IconButton(
+            icon: const Icon(Icons.account_circle_outlined),
+            color: Colors.white,
+            onPressed: () {},
+          ),
+        ],
+      ),
       body: child,
     );
   }

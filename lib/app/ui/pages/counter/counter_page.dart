@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/counter_controller.dart';
-import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
+import 'package:walkwing/app/ui/layouts/noauth/noauth_layout.dart';
 import 'package:walkwing/l10n/l10n.dart';
 
 class CounterPage extends GetView<CounterController> {
@@ -10,7 +10,8 @@ class CounterPage extends GetView<CounterController> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return MainLayout(
+    return NoauthLayout(
+      title: 'counter',
       child: Scaffold(
         appBar: AppBar(title: Text(l10n.counterAppBarTitle)),
         body: Center(child: CounterText(count: controller.count)),

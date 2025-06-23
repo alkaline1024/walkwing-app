@@ -10,9 +10,9 @@ class BottomNavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      decoration: const BoxDecoration(
-        color: Color(0xFF1F292B),
-        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -74,7 +74,9 @@ class _NavBarItem extends StatelessWidget {
         children: [
           Container(
             decoration: BoxDecoration(
-              color: active ? const Color(0xFF01DF71) : Colors.transparent,
+              color: active
+                  ? Theme.of(context).colorScheme.primary
+                  : Colors.transparent,
               borderRadius: BorderRadius.circular(30),
             ),
             padding: const EdgeInsets.all(8),
@@ -85,7 +87,8 @@ class _NavBarItem extends StatelessWidget {
             label,
             style: TextStyle(
               fontSize: 12,
-              color: active ? const Color(0xFF01DF71) : Colors.white,
+              color:
+                  active ? Theme.of(context).colorScheme.primary : Colors.white,
             ),
           ),
         ],

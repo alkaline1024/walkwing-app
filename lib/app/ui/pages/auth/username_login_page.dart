@@ -6,7 +6,7 @@ import 'package:walkwing/app/data/services/get_storage_service.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/global_widgets/button.dart';
 import 'package:walkwing/app/ui/global_widgets/form.dart';
-import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
+import 'package:walkwing/app/ui/layouts/noauth/noauth_layout.dart';
 import 'package:walkwing/app/utils/exception_helper.dart';
 import 'package:walkwing/app/utils/result.dart';
 import 'package:walkwing/l10n/l10n.dart';
@@ -47,7 +47,7 @@ class UsernameLoginPage extends GetView<AuthController> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return MainLayout(
+    return NoauthLayout(
       title: l10n.login,
       child: FormBuilder(
         key: _formKey,

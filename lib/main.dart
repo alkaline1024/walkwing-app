@@ -32,7 +32,7 @@ class App extends StatelessWidget {
           supportedLocales: AppLocalizations.supportedLocales,
           getPages: AppPages.pages,
           builder: (_, child) {
-            return MainLayout(child: child!);
+            return Scaffold(body: child);
           },
         );
       },
