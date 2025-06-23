@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/auth_controller.dart';
+import 'package:walkwing/app/data/services/get_storage_service.dart';
+import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/global_widgets/button.dart';
 import 'package:walkwing/app/ui/global_widgets/form.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/utils/exception_helper.dart';
-import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 import 'package:walkwing/l10n/l10n.dart';
 
@@ -14,10 +15,39 @@ class UsernameLoginPage extends GetView<AuthController> {
   UsernameLoginPage({super.key});
   final _formKey = GlobalKey<FormBuilderState>();
 
+  Future<void> _login(BuildContext context) async {
+    _formKey.currentState?.saveAndValidate();
+    if (_formKey.currentState!.isValid) {
+      final result = await controller.login(
+        _formKey.currentState!.value['email'].toString(),
+        _formKey.currentState!.value['password'].toString(),
+      );
+      if (result is Ok) {
+        final storage = Get.find<GetStorageService>();
+        if (storage.getShowIntro()) {
+          // First time: show intro, then set flag to false
+          storage.setShowIntro(false);
+          await Get.offAllNamed<void>(AppRoutes.INTRO);
+        } else {
+          // Not first time: go to home
+          await Get.offAllNamed<void>(AppRoutes.HOME);
+        }
+      } else if (result is Error) {
+        if (context.mounted) {
+          Get.snackbar(
+            'Failed to Login',
+            exceptionToMessage(result.error),
+            snackPosition: SnackPosition.BOTTOM,
+            backgroundColor: Theme.of(context).colorScheme.error,
+          );
+        }
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     return MainLayout(
       title: l10n.login,
       child: FormBuilder(
@@ -56,28 +86,7 @@ class UsernameLoginPage extends GetView<AuthController> {
                               width: double.infinity,
                               child: Button(
                                 title: l10n.login,
-                                onPressed: () async {
-                                  _formKey.currentState?.saveAndValidate();
-                                  if (_formKey.currentState!.isValid) {
-                                    final result = await controller.login(
-                                      _formKey.currentState!.value['email']
-                                          .toString(),
-                                      _formKey.currentState!.value['password']
-                                          .toString(),
-                                    );
-                                    if (result is Ok) {
-                                      logger.d('ok');
-                                    } else if (result is Error) {
-                                      Get.snackbar(
-                                        'Failed to Login',
-                                        exceptionToMessage(result.error),
-                                        snackPosition: SnackPosition.BOTTOM,
-                                        backgroundColor:
-                                            theme.colorScheme.error,
-                                      );
-                                    }
-                                  }
-                                },
+                                onPressed: () => _login(context),
                               ),
                             ),
                     ),
