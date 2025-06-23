@@ -2,6 +2,7 @@
 class AppRoutes {
   static const LOGIN_OPTION = '/auth/option';
   static const USERNAME_LOGIN = '/auth/sign-in';
+  static const INTRO = '/intro';
   static const HOME = '/';
   static const UNKNOWN = '/404';
   static const COUNTER = '/counter';

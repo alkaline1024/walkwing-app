@@ -7,6 +7,7 @@ import 'package:walkwing/app/ui/pages/auth/login_option_page.dart';
 import 'package:walkwing/app/ui/pages/auth/username_login_page.dart';
 import 'package:walkwing/app/ui/pages/counter/counter_page.dart';
 import 'package:walkwing/app/ui/pages/home/home_page.dart';
+import 'package:walkwing/app/ui/pages/intro/intro_page.dart';
 import 'package:walkwing/app/ui/pages/unknown_route/unknown_route_page.dart';
 
 const _defaultTransition = Transition.native;
@@ -42,6 +43,11 @@ class AppPages {
       name: AppRoutes.COUNTER,
       page: () => const CounterPage(),
       binding: CounterBinding(),
+      transition: _defaultTransition,
+    ),
+    GetPage(
+      name: AppRoutes.INTRO,
+      page: () => const IntroPage(),
       transition: _defaultTransition,
     ),
   ];
