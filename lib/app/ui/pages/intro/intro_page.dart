@@ -20,7 +20,7 @@ class IntroPage extends StatelessWidget {
             ),
             Align(
               alignment: Alignment.bottomCenter,
-              child: Button(
+              child: SubmitButton(
                 onPressed: () {
                   Get.find<GetStorageService>().setShowIntro(value: false);
                   Get.offAllNamed<void>(AppRoutes.HOME);

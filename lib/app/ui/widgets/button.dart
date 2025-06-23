@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
 
-class Button extends StatelessWidget {
-  const Button({
+class SubmitButton extends StatelessWidget {
+  const SubmitButton({
     required this.title,
     required this.onPressed,
     this.icon,
+    this.enabled = true,
     super.key,
   });
 
   final String title;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final Icon? icon;
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
@@ -23,8 +25,8 @@ class Button extends StatelessWidget {
         ),
         padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
       ),
-      onPressed: onPressed,
-      icon: icon,
+      onPressed: enabled ? onPressed : null,
+      icon: icon ?? const SizedBox.shrink(),
       label: Text(
         title,
         style: const TextStyle(fontSize: 16),

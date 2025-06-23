@@ -83,7 +83,7 @@ class UsernameLoginPage extends GetView<AuthController> {
                           ? const CircularProgressIndicator()
                           : SizedBox(
                               width: double.infinity,
-                              child: Button(
+                              child: SubmitButton(
                                 title: l10n.login,
                                 onPressed: () => _login(context),
                               ),
