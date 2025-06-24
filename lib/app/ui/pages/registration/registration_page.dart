@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:walkwing/app/controllers/registration_controller.dart';
 import 'package:walkwing/app/ui/layouts/noauth/noauth_layout.dart';
-import 'package:walkwing/app/ui/pages/registration/registration_controller.dart';
 import 'package:walkwing/app/ui/widgets/button.dart'
     show AbortButton, SubmitButton;
 import 'package:walkwing/app/ui/widgets/form.dart';
