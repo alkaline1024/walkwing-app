@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:get/get.dart';
+import 'package:walkwing/app/ui/theme/colors.dart';
 
 class AppTextFormField extends StatelessWidget {
   const AppTextFormField({
@@ -67,6 +68,88 @@ class AppTextFormField extends StatelessWidget {
             if (required) FormBuilderValidators.required(),
             ...?additionalValidators,
           ]),
+        ),
+      ],
+    );
+  }
+}
+
+class AppDropdownButtonFormField<T> extends StatelessWidget {
+  const AppDropdownButtonFormField({
+    required this.label,
+    required this.items,
+    this.value,
+    this.hint,
+    this.required = false,
+    this.onChanged,
+    this.onSaved,
+    this.validator,
+    this.autovalidate = false,
+    this.decoration,
+    this.onTap,
+    super.key,
+  });
+  final String label;
+  final bool required;
+  final List<DropdownMenuItem<T>> items;
+  final T? value;
+  final Widget? hint;
+  final ValueChanged<T?>? onChanged;
+  final FormFieldSetter<T>? onSaved;
+  final FormFieldValidator<T>? validator;
+  final bool autovalidate;
+  final InputDecoration? decoration;
+  final void Function()? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              label.capitalizeFirst!,
+              style: const TextStyle(color: Colors.white),
+            ),
+            if (required)
+              const Text(' *', style: TextStyle(color: Colors.red))
+            else
+              const SizedBox(),
+          ],
+        ),
+        DropdownButtonFormField<T>(
+          items: items.map((item) {
+            return DropdownMenuItem<T>(
+              value: item.value,
+              child: DefaultTextStyle(
+                style: const TextStyle(color: Colors.black),
+                child: item.child,
+              ),
+            );
+          }).toList(),
+          value: value,
+          hint: hint != null
+              ? DefaultTextStyle(
+                  style: const TextStyle(color: AppColors.grey400),
+                  child: hint!,
+                )
+              : null,
+          onChanged: onChanged,
+          onSaved: onSaved,
+          validator: validator,
+          autovalidateMode: autovalidate
+              ? AutovalidateMode.always
+              : AutovalidateMode.disabled,
+          onTap: onTap,
+          style: const TextStyle(color: Colors.black),
+          dropdownColor: Colors.white,
+          decoration: decoration ??
+              const InputDecoration(
+                filled: true,
+                fillColor: Colors.white,
+              ),
         ),
       ],
     );

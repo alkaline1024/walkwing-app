@@ -6,8 +6,6 @@ class AppInformation {
   static const apiURI = 'http://localhost:8080/api/v1';
   static const appIdAndroid = '';
   static const appIdIos = '';
-  static const masterAdminEmail = '';
-  static const googleMapsKey = '';
-  static const googleMapsKeyURL = '';
+  static const phoneCountryCode = ['+66', '+44', '+86', '+91'];
   static const logLevel = Level.debug;
 }

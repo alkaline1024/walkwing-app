@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:walkwing/app/config/app_information.dart';
 import 'package:walkwing/app/controllers/registration_controller.dart';
 import 'package:walkwing/app/ui/layouts/noauth/noauth_layout.dart';
 import 'package:walkwing/app/ui/widgets/button.dart'
@@ -76,12 +77,11 @@ class _RegistrationFormState extends State<_RegistrationForm> {
             children: [
               Expanded(
                 flex: 2,
-                child: DropdownButtonFormField(
-                  decoration: const InputDecoration(
-                    labelText: 'Country Code',
-                    border: OutlineInputBorder(),
-                  ),
-                  items: ['+1', '+44', '+86', '+91']
+                child: AppDropdownButtonFormField(
+                  label: 'Country Code',
+                  required: true,
+                  hint: const Text('+66'),
+                  items: AppInformation.phoneCountryCode
                       .map(
                         (code) =>
                             DropdownMenuItem(value: code, child: Text(code)),
@@ -104,11 +104,10 @@ class _RegistrationFormState extends State<_RegistrationForm> {
             ],
           ),
           const SizedBox(height: 16),
-          DropdownButtonFormField(
-            decoration: const InputDecoration(
-              labelText: 'Gender',
-              border: OutlineInputBorder(),
-            ),
+          AppDropdownButtonFormField(
+            label: 'Gender',
+            required: true,
+            hint: const Text('Select Gender'),
             items: ['Male', 'Female', 'Other']
                 .map((g) => DropdownMenuItem(value: g, child: Text(g)))
                 .toList(),
