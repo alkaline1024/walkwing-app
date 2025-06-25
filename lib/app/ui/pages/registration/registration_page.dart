@@ -47,7 +47,7 @@ class _RegistrationFormState extends State<_RegistrationForm> {
           AppTextFormField(
             name: 'username',
             required: true,
-            placeHolder: 'Enter your username',
+            hintText: 'Enter your username',
             onChanged: (val) {},
             onSaved: (v) => controller.username.value = v ?? '',
           ),
@@ -55,21 +55,21 @@ class _RegistrationFormState extends State<_RegistrationForm> {
           AppTextFormField(
             name: 'first_name',
             required: true,
-            placeHolder: 'Enter your first name',
+            hintText: 'Enter your first name',
             onSaved: (v) => controller.firstName.value = v ?? '',
           ),
           const SizedBox(height: 16),
           AppTextFormField(
             name: 'last_name',
             required: true,
-            placeHolder: 'Enter your last name',
+            hintText: 'Enter your last name',
             onSaved: (v) => controller.lastName.value = v ?? '',
           ),
           const SizedBox(height: 16),
           AppTextFormField(
             name: 'email',
             required: true,
-            placeHolder: 'Enter your email',
+            hintText: 'Enter your email',
             onSaved: (v) => controller.email.value = v ?? '',
           ),
           const SizedBox(height: 16),
@@ -97,7 +97,7 @@ class _RegistrationFormState extends State<_RegistrationForm> {
                 child: AppTextFormField(
                   name: 'phone',
                   required: true,
-                  placeHolder: 'Enter your phone number',
+                  hintText: 'Enter your phone number',
                   onSaved: (v) => controller.phone.value = v ?? '',
                 ),
               ),
@@ -118,7 +118,7 @@ class _RegistrationFormState extends State<_RegistrationForm> {
           AppTextFormField(
             name: 'birth_date',
             required: true,
-            placeHolder: 'Select your birth date',
+            hintText: 'Select your birth date',
             readOnly: true,
             onTap: () async {
               final picked = await showDatePicker(

@@ -11,7 +11,7 @@ class AppTextFormField extends StatelessWidget {
     this.onSaved,
     this.required = false,
     this.obscureText = false,
-    this.placeHolder,
+    this.hintText,
     this.fieldKey,
     this.additionalValidators,
     this.readOnly = false,
@@ -21,7 +21,7 @@ class AppTextFormField extends StatelessWidget {
   });
 
   final String name;
-  final String? placeHolder;
+  final String? hintText;
   final bool required;
   final bool obscureText;
   final Key? fieldKey;
@@ -55,7 +55,7 @@ class AppTextFormField extends StatelessWidget {
           obscureText: obscureText,
           style: const TextStyle(color: Colors.black),
           decoration: InputDecoration(
-            hintText: placeHolder,
+            hintText: hintText,
             fillColor: Colors.white,
             filled: true,
           ),

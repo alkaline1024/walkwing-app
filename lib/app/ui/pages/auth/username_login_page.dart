@@ -64,7 +64,7 @@ class UsernameLoginPage extends GetView<AuthController> {
                     const AppTextFormField(
                       name: 'email',
                       required: true,
-                      placeHolder: 'Enter your email',
+                      hintText: 'Enter your email',
                       // TODO(karn): turn on after have email as username
                       // additionalValidators: [
                       //   FormBuilderValidators.email(),
@@ -74,7 +74,7 @@ class UsernameLoginPage extends GetView<AuthController> {
                       name: 'password',
                       required: true,
                       obscureText: true,
-                      placeHolder: 'Enter your password',
+                      hintText: 'Enter your password',
                       onChanged: (val) {},
                     ),
                     const SizedBox(height: 12),
