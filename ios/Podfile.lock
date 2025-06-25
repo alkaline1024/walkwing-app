@@ -2,7 +2,7 @@ PODS:
   - device_info_plus (0.0.1):
     - Flutter
   - Flutter (1.0.0)
-  - health (13.0.1):
+  - health (13.1.1):
     - Flutter
   - location (0.0.1):
     - Flutter
@@ -48,7 +48,7 @@ EXTERNAL SOURCES:
 SPEC CHECKSUMS:
   device_info_plus: 21fcca2080fbcd348be798aa36c3e5ed849eefbe
   Flutter: e0871f40cf51350855a761d2e70bf5af5b9b5de7
-  health: baba490832ec11dcced57cbce365e5853298a9f1
+  health: 0488159eaa0cb4551cb066fe469c6a647416ca1a
   location: 155caecf9da4f280ab5fe4a55f94ceccfab838f8
   MTBBarcodeScanner: f453b33c4b7dfe545d8c6484ed744d55671788cb
   path_provider_foundation: 080d55be775b7414fd5a5ef3ac137b97b097e564
