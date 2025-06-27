@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:walkwing/app/controllers/auth_controller.dart';
+import 'package:walkwing/app/controllers/health_controller.dart';
 import 'package:walkwing/app/controllers/main_controller.dart';
 import 'package:walkwing/app/controllers/navigation_controller.dart';
 import 'package:walkwing/app/data/repositories/auth_repository.dart';
@@ -17,6 +18,7 @@ class DependecyInjection {
       ..put<DioService>(DioService())
       ..put<NavigationController>(NavigationController())
       ..put<MainController>(MainController())
+      ..put<HealthController>(HealthController())
       ..put(AuthApiClient(httpClient: Get.find<DioService>().client))
       ..put(
         AuthRepository(
