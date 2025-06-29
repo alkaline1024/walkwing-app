@@ -63,6 +63,7 @@ class UsernameLoginPage extends GetView<AuthController> {
                   children: [
                     const AppTextFormField(
                       name: 'email',
+                      label: 'email',
                       required: true,
                       hintText: 'Enter your email',
                       // TODO(karn): turn on after have email as username
@@ -72,6 +73,7 @@ class UsernameLoginPage extends GetView<AuthController> {
                     ),
                     AppTextFormField(
                       name: 'password',
+                      label: 'password',
                       required: true,
                       obscureText: true,
                       hintText: 'Enter your password',

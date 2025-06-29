@@ -7,6 +7,7 @@ import 'package:walkwing/app/ui/theme/colors.dart';
 class AppTextFormField extends StatelessWidget {
   const AppTextFormField({
     required this.name,
+    required this.label,
     this.onChanged,
     this.onSaved,
     this.required = false,
@@ -21,6 +22,7 @@ class AppTextFormField extends StatelessWidget {
   });
 
   final String name;
+  final String label;
   final String? hintText;
   final bool required;
   final bool obscureText;
@@ -41,7 +43,7 @@ class AppTextFormField extends StatelessWidget {
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(name.capitalizeFirst!),
+            Text(label.capitalizeFirst!),
             if (required)
               const Text(' *', style: TextStyle(color: Colors.red))
             else
