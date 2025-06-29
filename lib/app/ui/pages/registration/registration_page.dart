@@ -1,6 +1,7 @@
+import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:get/get.dart';
-import 'package:walkwing/app/config/app_information.dart';
 import 'package:walkwing/app/controllers/registration_controller.dart';
 import 'package:walkwing/app/ui/layouts/noauth/noauth_layout.dart';
 import 'package:walkwing/app/ui/widgets/button.dart'
@@ -43,6 +44,7 @@ class _RegistrationFormState extends State<_RegistrationForm> {
       key: _formKey,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 16,
         children: [
           AppTextFormField(
             name: 'username',
@@ -51,44 +53,70 @@ class _RegistrationFormState extends State<_RegistrationForm> {
             onChanged: (val) {},
             onSaved: (v) => controller.username.value = v ?? '',
           ),
-          const SizedBox(height: 16),
           AppTextFormField(
             name: 'first_name',
             required: true,
             hintText: 'Enter your first name',
             onSaved: (v) => controller.firstName.value = v ?? '',
           ),
-          const SizedBox(height: 16),
           AppTextFormField(
             name: 'last_name',
             required: true,
             hintText: 'Enter your last name',
             onSaved: (v) => controller.lastName.value = v ?? '',
           ),
-          const SizedBox(height: 16),
           AppTextFormField(
             name: 'email',
             required: true,
             hintText: 'Enter your email',
             onSaved: (v) => controller.email.value = v ?? '',
+            additionalValidators: [
+              FormBuilderValidators.email(),
+            ],
           ),
-          const SizedBox(height: 16),
+          AppTextFormField(
+            name: 'contry',
+            required: true,
+            hintText: 'Enter your contry',
+            onSaved: (v) => controller.email.value = v ?? '',
+          ),
           Row(
             children: [
               Expanded(
                 flex: 2,
-                child: AppDropdownButtonFormField(
-                  label: 'Country Code',
-                  required: true,
-                  hint: const Text('+66'),
-                  items: AppInformation.phoneCountryCode
-                      .map(
-                        (code) =>
-                            DropdownMenuItem(value: code, child: Text(code)),
-                      )
-                      .toList(),
-                  onChanged: (v) => controller.countryCode.value = v ?? '',
-                  validator: (v) => v == null || v.isEmpty ? 'Required' : null,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Row(
+                      children: [
+                        Text('Country Code'),
+                        Text(' *', style: TextStyle(color: Colors.red)),
+                      ],
+                    ),
+                    Container(
+                      decoration: const BoxDecoration(
+                        color: Colors.white,
+                        borderRadius:
+                            BorderRadius.vertical(top: Radius.circular(4)),
+                      ),
+                      child: CountryCodePicker(
+                        searchDecoration: const InputDecoration(
+                          hintText: 'Search country',
+                          border: OutlineInputBorder(),
+                        ),
+                        onChanged: (v) => controller.countryCode.value =
+                            v.dialCode.toString(),
+                        initialSelection: 'TH',
+                        favorite: const ['TH'],
+                        alignLeft: true,
+                        showFlag: false,
+                        showFlagDialog: true,
+                        dialogBackgroundColor: Colors.black,
+                        textStyle: const TextStyle(color: Colors.black),
+                        barrierColor: Colors.black54,
+                      ),
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(width: 8),
@@ -103,7 +131,6 @@ class _RegistrationFormState extends State<_RegistrationForm> {
               ),
             ],
           ),
-          const SizedBox(height: 16),
           AppDropdownButtonFormField(
             label: 'Gender',
             required: true,
@@ -112,9 +139,7 @@ class _RegistrationFormState extends State<_RegistrationForm> {
                 .map((g) => DropdownMenuItem(value: g, child: Text(g)))
                 .toList(),
             onChanged: (v) => controller.gender.value = v ?? '',
-            validator: (v) => v == null || v.isEmpty ? 'Required' : null,
           ),
-          const SizedBox(height: 16),
           AppTextFormField(
             name: 'birth_date',
             required: true,

@@ -83,7 +83,7 @@ class AppDropdownButtonFormField<T> extends StatelessWidget {
     this.required = false,
     this.onChanged,
     this.onSaved,
-    this.validator,
+    this.additionalValidators,
     this.autovalidate = false,
     this.decoration,
     this.onTap,
@@ -96,7 +96,7 @@ class AppDropdownButtonFormField<T> extends StatelessWidget {
   final Widget? hint;
   final ValueChanged<T?>? onChanged;
   final FormFieldSetter<T>? onSaved;
-  final FormFieldValidator<T>? validator;
+  final List<FormFieldValidator<T>>? additionalValidators;
   final bool autovalidate;
   final InputDecoration? decoration;
   final void Function()? onTap;
@@ -138,7 +138,10 @@ class AppDropdownButtonFormField<T> extends StatelessWidget {
               : null,
           onChanged: onChanged,
           onSaved: onSaved,
-          validator: validator,
+          validator: FormBuilderValidators.compose([
+            if (required) FormBuilderValidators.required(),
+            ...?additionalValidators,
+          ]),
           autovalidateMode: autovalidate
               ? AutovalidateMode.always
               : AutovalidateMode.disabled,
