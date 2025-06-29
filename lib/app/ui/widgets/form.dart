@@ -19,6 +19,7 @@ class AppTextFormField extends StatelessWidget {
     this.readOnly = false,
     this.onTap,
     this.controller,
+    this.autovalidateMode,
     super.key,
   });
 
@@ -35,6 +36,7 @@ class AppTextFormField extends StatelessWidget {
   final bool readOnly;
   final VoidCallback? onTap;
   final TextEditingController? controller;
+  final AutovalidateMode? autovalidateMode;
 
   @override
   Widget build(BuildContext context) {
@@ -67,6 +69,7 @@ class AppTextFormField extends StatelessWidget {
           readOnly: readOnly,
           onTap: onTap,
           controller: controller,
+          autovalidateMode: autovalidateMode,
           validator: FormBuilderValidators.compose([
             if (required) FormBuilderValidators.required(),
             ...?additionalValidators,
@@ -87,7 +90,7 @@ class AppDropdownButtonFormField<T> extends StatelessWidget {
     this.onChanged,
     this.onSaved,
     this.additionalValidators,
-    this.autovalidate = false,
+    this.autovalidateMode,
     this.decoration,
     this.onTap,
     super.key,
@@ -100,7 +103,7 @@ class AppDropdownButtonFormField<T> extends StatelessWidget {
   final ValueChanged<T?>? onChanged;
   final FormFieldSetter<T>? onSaved;
   final List<FormFieldValidator<T>>? additionalValidators;
-  final bool autovalidate;
+  final AutovalidateMode? autovalidateMode;
   final InputDecoration? decoration;
   final void Function()? onTap;
 
@@ -145,9 +148,7 @@ class AppDropdownButtonFormField<T> extends StatelessWidget {
             if (required) FormBuilderValidators.required(),
             ...?additionalValidators,
           ]),
-          autovalidateMode: autovalidate
-              ? AutovalidateMode.always
-              : AutovalidateMode.disabled,
+          autovalidateMode: autovalidateMode,
           onTap: onTap,
           style: const TextStyle(color: Colors.black),
           dropdownColor: Colors.white,
