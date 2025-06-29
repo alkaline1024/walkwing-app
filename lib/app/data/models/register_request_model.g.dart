@@ -16,7 +16,7 @@ _RegisterRequestModel _$RegisterRequestModelFromJson(
       email: json['email'] as String,
       firstName: json['first_name'] as String,
       lastName: json['last_name'] as String,
-      birthdate: DateTime.parse(json['birthdate'] as String),
+      birthdate: json['birthdate'] as String,
       gender: json['gender'] as String,
       address: Address.fromJson(json['address'] as Map<String, dynamic>),
     );
@@ -31,7 +31,7 @@ Map<String, dynamic> _$RegisterRequestModelToJson(
       'email': instance.email,
       'first_name': instance.firstName,
       'last_name': instance.lastName,
-      'birthdate': instance.birthdate.toIso8601String(),
+      'birthdate': instance.birthdate,
       'gender': instance.gender,
       'address': instance.address,
     };

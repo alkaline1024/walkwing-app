@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:walkwing/app/ui/theme/colors.dart';
 
 class AppTextFormField extends StatelessWidget {
@@ -30,7 +31,7 @@ class AppTextFormField extends StatelessWidget {
   // FormBuilderTextField use String type
   final List<FormFieldValidator<String>>? additionalValidators;
   final ValueChanged<String?>? onChanged;
-  final ValueChanged<String?>? onSaved;
+  final FormFieldSetter<String>? onSaved;
   final bool readOnly;
   final VoidCallback? onTap;
   final TextEditingController? controller;
@@ -155,6 +156,69 @@ class AppDropdownButtonFormField<T> extends StatelessWidget {
                 filled: true,
                 fillColor: Colors.white,
               ),
+        ),
+      ],
+    );
+  }
+}
+
+class AppDateTimePickerFormField extends StatelessWidget {
+  const AppDateTimePickerFormField({
+    required this.label,
+    this.name,
+    this.hintText,
+    this.required = false,
+    this.dateFormat,
+    this.onChanged,
+    this.onSaved,
+    this.additionalValidators,
+    this.inputType = InputType.both,
+    super.key,
+  });
+  final String label;
+  final String? name;
+  final bool required;
+  final String? hintText;
+  final DateFormat? dateFormat;
+  final ValueChanged<DateTime?>? onChanged;
+  final FormFieldSetter<DateTime>? onSaved;
+  final List<FormFieldValidator<DateTime>>? additionalValidators;
+  final InputType inputType;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              label.capitalizeFirst!,
+              style: const TextStyle(color: Colors.white),
+            ),
+            if (required)
+              const Text(' *', style: TextStyle(color: Colors.red))
+            else
+              const SizedBox(),
+          ],
+        ),
+        FormBuilderDateTimePicker(
+          name: name ?? label,
+          inputType: inputType,
+          format: dateFormat,
+          style: const TextStyle(color: Colors.black),
+          decoration: InputDecoration(
+            fillColor: Colors.white,
+            filled: true,
+            hintText: hintText,
+          ),
+          validator: FormBuilderValidators.compose([
+            if (required) FormBuilderValidators.required(),
+            ...?additionalValidators,
+          ]),
+          onSaved: onSaved,
+          onChanged: onChanged,
         ),
       ],
     );

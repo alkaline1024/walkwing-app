@@ -87,7 +87,7 @@ class AuthRepository {
     required String email,
     required String firstName,
     required String lastName,
-    required DateTime birthdate,
+    required String birthdate,
     required String gender,
     required Address address,
   }) async {

@@ -17,7 +17,7 @@ abstract class RegisterRequestModel with _$RegisterRequestModel {
     @JsonKey(name: 'email') required String email,
     @JsonKey(name: 'first_name') required String firstName,
     @JsonKey(name: 'last_name') required String lastName,
-    @JsonKey(name: 'birthdate') required DateTime birthdate,
+    @JsonKey(name: 'birthdate') required String birthdate,
     @JsonKey(name: 'gender') required String gender,
     @JsonKey(name: 'address') required Address address,
   }) = _RegisterRequestModel;

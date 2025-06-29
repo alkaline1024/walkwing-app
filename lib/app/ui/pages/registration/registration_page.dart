@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:walkwing/app/controllers/registration_controller.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/noauth/noauth_layout.dart';
@@ -93,7 +94,7 @@ class _RegistrationForm extends GetView<RegistrationController> {
             hintText: 'Enter your username',
             onSaved: (v) => controller.username.value = v ?? '',
             additionalValidators: [
-              FormBuilderValidators.username(minLength: 5),
+              FormBuilderValidators.username(minLength: 6),
             ],
           ),
           AppTextFormField(
@@ -102,7 +103,7 @@ class _RegistrationForm extends GetView<RegistrationController> {
             required: true,
             obscureText: true,
             hintText: 'Enter your password',
-            onSaved: (v) => controller.username.value = v ?? '',
+            onSaved: (v) => controller.password.value = v ?? '',
           ),
           AppTextFormField(
             name: 'first_name',
@@ -159,6 +160,7 @@ class _RegistrationForm extends GetView<RegistrationController> {
             required: true,
             hintText: 'Enter your zip code',
             onSaved: (v) => controller.subdistrict.value = v ?? '',
+            additionalValidators: [FormBuilderValidators.numeric()],
           ),
           AppTextFormField(
             name: 'phoneNumber',
@@ -179,26 +181,15 @@ class _RegistrationForm extends GetView<RegistrationController> {
                 .toList(),
             onChanged: (v) => controller.gender.value = v ?? '',
           ),
-          // AppTextFormField(
-          //   name: 'birth_date',
-          //   label: 'birth_date',
-          //   required: true,
-          //   hintText: 'dd/mm/yyyy',
-          //   readOnly: true,
-          //   onTap: () async {
-          //     final picked = await showDatePicker(
-          //       context: context,
-          //       initialDate: DateTime(2000),
-          //       firstDate: DateTime(1900),
-          //       lastDate: DateTime.now(),
-          //     );
-          //     if (picked != null) {
-          //       controller.birthDate.value =
-          //           '${picked.day.toString().padLeft(2, '0')}/${picked.month.toString().padLeft(2, '0')}/${picked.year}';
-          //     }
-          //   },
-          //   onSaved: (v) => controller.birthDate.value = v ?? '',
-          // ),
+          AppDateTimePickerFormField(
+            label: 'birthDate',
+            inputType: InputType.date,
+            required: true,
+            hintText: 'dd/mm/yyyy',
+            dateFormat: DateFormat('dd/MM/yyyy'),
+            onSaved: (v) => controller.birthDate.value =
+                v != null ? DateFormat('yyyy-MM-dd').format(v) : '',
+          ),
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [

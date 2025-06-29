@@ -30,7 +30,7 @@ mixin _$RegisterRequestModel {
   @JsonKey(name: 'last_name')
   String get lastName;
   @JsonKey(name: 'birthdate')
-  DateTime get birthdate;
+  String get birthdate;
   @JsonKey(name: 'gender')
   String get gender;
   @JsonKey(name: 'address')
@@ -95,7 +95,7 @@ abstract mixin class $RegisterRequestModelCopyWith<$Res> {
       @JsonKey(name: 'email') String email,
       @JsonKey(name: 'first_name') String firstName,
       @JsonKey(name: 'last_name') String lastName,
-      @JsonKey(name: 'birthdate') DateTime birthdate,
+      @JsonKey(name: 'birthdate') String birthdate,
       @JsonKey(name: 'gender') String gender,
       @JsonKey(name: 'address') Address address});
 
@@ -158,7 +158,7 @@ class _$RegisterRequestModelCopyWithImpl<$Res>
       birthdate: null == birthdate
           ? _self.birthdate
           : birthdate // ignore: cast_nullable_to_non_nullable
-              as DateTime,
+              as String,
       gender: null == gender
           ? _self.gender
           : gender // ignore: cast_nullable_to_non_nullable
@@ -221,7 +221,7 @@ class _RegisterRequestModel implements RegisterRequestModel {
   final String lastName;
   @override
   @JsonKey(name: 'birthdate')
-  final DateTime birthdate;
+  final String birthdate;
   @override
   @JsonKey(name: 'gender')
   final String gender;
@@ -295,7 +295,7 @@ abstract mixin class _$RegisterRequestModelCopyWith<$Res>
       @JsonKey(name: 'email') String email,
       @JsonKey(name: 'first_name') String firstName,
       @JsonKey(name: 'last_name') String lastName,
-      @JsonKey(name: 'birthdate') DateTime birthdate,
+      @JsonKey(name: 'birthdate') String birthdate,
       @JsonKey(name: 'gender') String gender,
       @JsonKey(name: 'address') Address address});
 
@@ -359,7 +359,7 @@ class __$RegisterRequestModelCopyWithImpl<$Res>
       birthdate: null == birthdate
           ? _self.birthdate
           : birthdate // ignore: cast_nullable_to_non_nullable
-              as DateTime,
+              as String,
       gender: null == gender
           ? _self.gender
           : gender // ignore: cast_nullable_to_non_nullable

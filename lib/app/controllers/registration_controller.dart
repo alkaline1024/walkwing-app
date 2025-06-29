@@ -48,7 +48,7 @@ class RegistrationController extends GetxController {
       email: email.toString(),
       firstName: firstName.toString(),
       lastName: lastName.toString(),
-      birthdate: DateTime.utc(2002, 04, 02),
+      birthdate: birthDate.toString(),
       gender: gender.toString(),
       address: Address(
         address1: address1.toString(),
