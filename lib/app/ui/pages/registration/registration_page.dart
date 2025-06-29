@@ -1,5 +1,6 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/registration_controller.dart';
@@ -8,7 +9,7 @@ import 'package:walkwing/app/ui/widgets/button.dart'
     show AbortButton, SubmitButton;
 import 'package:walkwing/app/ui/widgets/form.dart';
 
-class RegistrationPage extends StatelessWidget {
+class RegistrationPage extends GetView<RegistrationController> {
   const RegistrationPage({super.key});
 
   @override
@@ -17,11 +18,28 @@ class RegistrationPage extends StatelessWidget {
       title: 'Registration',
       child: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+        physics: const ClampingScrollPhysics(),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             // Registration Form
-            _RegistrationForm(),
+            Stack(
+              children: [
+                _RegistrationForm(),
+                Obx(
+                  () => controller.isLoading.value
+                      ? Positioned.fill(
+                          child: ColoredBox(
+                            color: Colors.black.withValues(alpha: .4),
+                            child: const Center(
+                              child: CircularProgressIndicator(),
+                            ),
+                          ),
+                        )
+                      : const SizedBox.shrink(),
+                ),
+              ],
+            ),
           ],
         ),
       ),
@@ -29,18 +47,12 @@ class RegistrationPage extends StatelessWidget {
   }
 }
 
-class _RegistrationForm extends StatefulWidget {
-  @override
-  State<_RegistrationForm> createState() => _RegistrationFormState();
-}
-
-class _RegistrationFormState extends State<_RegistrationForm> {
-  final _formKey = GlobalKey<FormState>();
-  final RegistrationController controller = Get.find();
+class _RegistrationForm extends GetView<RegistrationController> {
+  final _formKey = GlobalKey<FormBuilderState>();
 
   @override
   Widget build(BuildContext context) {
-    return Form(
+    return FormBuilder(
       key: _formKey,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -48,25 +60,36 @@ class _RegistrationFormState extends State<_RegistrationForm> {
         children: [
           AppTextFormField(
             name: 'username',
+            label: 'username',
             required: true,
             hintText: 'Enter your username',
-            onChanged: (val) {},
+            onSaved: (v) => controller.username.value = v ?? '',
+          ),
+          AppTextFormField(
+            name: 'password',
+            label: 'password',
+            required: true,
+            obscureText: true,
+            hintText: 'Enter your password',
             onSaved: (v) => controller.username.value = v ?? '',
           ),
           AppTextFormField(
             name: 'first_name',
+            label: 'first name',
             required: true,
             hintText: 'Enter your first name',
             onSaved: (v) => controller.firstName.value = v ?? '',
           ),
           AppTextFormField(
             name: 'last_name',
+            label: 'last name',
             required: true,
             hintText: 'Enter your last name',
             onSaved: (v) => controller.lastName.value = v ?? '',
           ),
           AppTextFormField(
             name: 'email',
+            label: 'email',
             required: true,
             hintText: 'Enter your email',
             onSaved: (v) => controller.email.value = v ?? '',
@@ -76,6 +99,7 @@ class _RegistrationFormState extends State<_RegistrationForm> {
           ),
           AppTextFormField(
             name: 'contry',
+            label: 'contry',
             required: true,
             hintText: 'Enter your contry',
             onSaved: (v) => controller.email.value = v ?? '',
@@ -106,6 +130,8 @@ class _RegistrationFormState extends State<_RegistrationForm> {
                         ),
                         onChanged: (v) => controller.countryCode.value =
                             v.dialCode.toString(),
+                        onInit: (v) =>
+                            controller.initCountrycode(v!.dialCode.toString()),
                         initialSelection: 'TH',
                         favorite: const ['TH'],
                         alignLeft: true,
@@ -124,9 +150,13 @@ class _RegistrationFormState extends State<_RegistrationForm> {
                 flex: 5,
                 child: AppTextFormField(
                   name: 'phone',
+                  label: 'phone',
                   required: true,
                   hintText: 'Enter your phone number',
                   onSaved: (v) => controller.phone.value = v ?? '',
+                  additionalValidators: [
+                    FormBuilderValidators.phoneNumber(),
+                  ],
                 ),
               ),
             ],
@@ -140,28 +170,26 @@ class _RegistrationFormState extends State<_RegistrationForm> {
                 .toList(),
             onChanged: (v) => controller.gender.value = v ?? '',
           ),
-          AppTextFormField(
-            name: 'birth_date',
-            required: true,
-            hintText: 'Select your birth date',
-            readOnly: true,
-            onTap: () async {
-              final picked = await showDatePicker(
-                context: context,
-                initialDate: DateTime(2000),
-                firstDate: DateTime(1900),
-                lastDate: DateTime.now(),
-              );
-              if (picked != null) {
-                controller.birthDate.value =
-                    '${picked.day.toString().padLeft(2, '0')}/${picked.month.toString().padLeft(2, '0')}/${picked.year}';
-                setState(() {});
-              }
-            },
-            controller: TextEditingController(text: controller.birthDate.value),
-            onSaved: (v) => controller.birthDate.value = v ?? '',
-          ),
-          const SizedBox(height: 32),
+          // AppTextFormField(
+          //   name: 'birth_date',
+          //   label: 'birth_date',
+          //   required: true,
+          //   hintText: 'Select your birth date',
+          //   readOnly: true,
+          //   onTap: () async {
+          //     final picked = await showDatePicker(
+          //       context: context,
+          //       initialDate: DateTime(2000),
+          //       firstDate: DateTime(1900),
+          //       lastDate: DateTime.now(),
+          //     );
+          //     if (picked != null) {
+          //       controller.birthDate.value =
+          //           '${picked.day.toString().padLeft(2, '0')}/${picked.month.toString().padLeft(2, '0')}/${picked.year}';
+          //     }
+          //   },
+          //   onSaved: (v) => controller.birthDate.value = v ?? '',
+          // ),
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [

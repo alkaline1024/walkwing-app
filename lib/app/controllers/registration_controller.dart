@@ -23,14 +23,9 @@ class RegistrationController extends GetxController {
     // TODO: Show success or error
   }
 
-  void reset() {
-    username.value = '';
-    firstName.value = '';
-    lastName.value = '';
-    email.value = '';
-    countryCode.value = '';
-    phone.value = '';
-    gender.value = '';
-    birthDate.value = '';
+  void initCountrycode(String code) {
+    if (countryCode.value == '') {
+      countryCode.value = code;
+    }
   }
 }
