@@ -1,5 +1,5 @@
 import 'package:walkwing/app/data/models/login_request_model.dart';
-import 'package:walkwing/app/data/models/login_response_model.dart';
+import 'package:walkwing/app/data/models/register_request_model.dart';
 import 'package:walkwing/app/data/services/api/auth_api_client.dart';
 import 'package:walkwing/app/data/services/get_storage_service.dart';
 import 'package:walkwing/app/utils/logger.dart';
@@ -52,7 +52,7 @@ class AuthRepository {
     final result = await _authApiClient
         .login(LoginRequestModel(username: username, password: password));
     switch (result) {
-      case Ok<LoginResponseModel>():
+      case Ok():
         logger.d('User logged in');
         // Set auth status
         _isAuthenticated = true;
@@ -62,7 +62,7 @@ class AuthRepository {
         //   ..d(_accessToken);
         // Save token using GetStorage
         return _getStorageService.saveAccessToken(_accessToken);
-      case Error<LoginResponseModel>():
+      case Error():
         return result;
     }
   }
@@ -77,5 +77,40 @@ class AuthRepository {
     _accessToken = null;
     _isAuthenticated = false;
     return result;
+  }
+
+  Future<Result<void>> register({
+    required String username,
+    required String password,
+    required String phone,
+    required String countryCode,
+    required String email,
+    required String firstName,
+    required String lastName,
+    required DateTime birthdate,
+    required String gender,
+    required Address address,
+  }) async {
+    final result = await _authApiClient.register(
+      RegisterRequestModel(
+        username: username,
+        password: password,
+        phone: phone,
+        countryCode: countryCode,
+        email: email,
+        firstName: firstName,
+        lastName: lastName,
+        birthdate: birthdate,
+        gender: gender,
+        address: address,
+      ),
+    );
+    switch (result) {
+      case Ok():
+        logger.d('User Registered');
+        return const Result.ok(null);
+      case Error():
+        return result;
+    }
   }
 }

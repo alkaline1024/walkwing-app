@@ -4,10 +4,13 @@ import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/registration_controller.dart';
+import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/noauth/noauth_layout.dart';
 import 'package:walkwing/app/ui/widgets/button.dart'
     show AbortButton, SubmitButton;
 import 'package:walkwing/app/ui/widgets/form.dart';
+import 'package:walkwing/app/utils/exception_helper.dart';
+import 'package:walkwing/app/utils/result.dart';
 
 class RegistrationPage extends GetView<RegistrationController> {
   const RegistrationPage({super.key});
@@ -50,6 +53,31 @@ class RegistrationPage extends GetView<RegistrationController> {
 class _RegistrationForm extends GetView<RegistrationController> {
   final _formKey = GlobalKey<FormBuilderState>();
 
+  Future<void> _submit(BuildContext context) async {
+    _formKey.currentState?.saveAndValidate();
+    if (_formKey.currentState!.isValid) {
+      final result = await controller.register();
+      if (context.mounted) {
+        if (result is Ok) {
+          Get.snackbar(
+            'Successfully registered',
+            'continue to login',
+            snackPosition: SnackPosition.BOTTOM,
+            backgroundColor: Theme.of(context).colorScheme.primary,
+          );
+          await Get.offAllNamed<void>(AppRoutes.USERNAME_LOGIN);
+        } else if (result is Error) {
+          Get.snackbar(
+            'Failed to Login',
+            exceptionToMessage(result.error),
+            snackPosition: SnackPosition.BOTTOM,
+            backgroundColor: Theme.of(context).colorScheme.error,
+          );
+        }
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return FormBuilder(
@@ -64,6 +92,9 @@ class _RegistrationForm extends GetView<RegistrationController> {
             required: true,
             hintText: 'Enter your username',
             onSaved: (v) => controller.username.value = v ?? '',
+            additionalValidators: [
+              FormBuilderValidators.username(minLength: 5),
+            ],
           ),
           AppTextFormField(
             name: 'password',
@@ -116,18 +147,25 @@ class _RegistrationForm extends GetView<RegistrationController> {
             onSaved: (v) => controller.district.value = v ?? '',
           ),
           AppTextFormField(
-            name: 'subdistrict',
+            name: 'subDistrict',
             label: 'subdistrict',
             required: true,
             hintText: 'Enter your subdistrict',
             onSaved: (v) => controller.subdistrict.value = v ?? '',
           ),
           AppTextFormField(
-            name: 'phone',
-            label: 'phone',
+            name: 'zipCode',
+            label: 'zip code',
+            required: true,
+            hintText: 'Enter your zip code',
+            onSaved: (v) => controller.subdistrict.value = v ?? '',
+          ),
+          AppTextFormField(
+            name: 'phoneNumber',
+            label: 'phone number',
             required: true,
             hintText: 'Enter your phone number',
-            onSaved: (v) => controller.phone.value = v ?? '',
+            onSaved: (v) => controller.phoneNumber.value = v ?? '',
             additionalValidators: [
               FormBuilderValidators.phoneNumber(),
             ],
@@ -136,7 +174,7 @@ class _RegistrationForm extends GetView<RegistrationController> {
             label: 'Gender',
             required: true,
             hint: const Text('Select Gender'),
-            items: ['Male', 'Female', 'Other']
+            items: controller.genderlist
                 .map((g) => DropdownMenuItem(value: g, child: Text(g)))
                 .toList(),
             onChanged: (v) => controller.gender.value = v ?? '',
@@ -145,7 +183,7 @@ class _RegistrationForm extends GetView<RegistrationController> {
           //   name: 'birth_date',
           //   label: 'birth_date',
           //   required: true,
-          //   hintText: 'Select your birth date',
+          //   hintText: 'dd/mm/yyyy',
           //   readOnly: true,
           //   onTap: () async {
           //     final picked = await showDatePicker(
@@ -175,12 +213,7 @@ class _RegistrationForm extends GetView<RegistrationController> {
                       controller.isLoading.value ? 'Submitting...' : 'Submit',
                   onPressed: controller.isLoading.value
                       ? null
-                      : () {
-                          if (_formKey.currentState?.validate() ?? false) {
-                            _formKey.currentState?.save();
-                            controller.submit();
-                          }
-                        },
+                      : () => _submit(context),
                   enabled: !controller.isLoading.value,
                 ),
               ),

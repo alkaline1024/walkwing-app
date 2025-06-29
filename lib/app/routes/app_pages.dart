@@ -54,7 +54,9 @@ class AppPages {
     GetPage(
       name: AppRoutes.REGISTRATION,
       page: () => const RegistrationPage(),
-      binding: BindingsBuilder.put(RegistrationController.new),
+      binding: BindingsBuilder.put(
+        () => RegistrationController(authRepository: Get.find()),
+      ),
       transition: _defaultTransition,
     ),
   ];
