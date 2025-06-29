@@ -97,68 +97,39 @@ class _RegistrationForm extends GetView<RegistrationController> {
               FormBuilderValidators.email(),
             ],
           ),
-          AppTextFormField(
-            name: 'contry',
-            label: 'contry',
+          const _CountryPicker(
+            label: 'Country',
             required: true,
-            hintText: 'Enter your contry',
-            onSaved: (v) => controller.email.value = v ?? '',
           ),
-          Row(
-            children: [
-              Expanded(
-                flex: 2,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Row(
-                      children: [
-                        Text('Country Code'),
-                        Text(' *', style: TextStyle(color: Colors.red)),
-                      ],
-                    ),
-                    Container(
-                      decoration: const BoxDecoration(
-                        color: Colors.white,
-                        borderRadius:
-                            BorderRadius.vertical(top: Radius.circular(4)),
-                      ),
-                      child: CountryCodePicker(
-                        searchDecoration: const InputDecoration(
-                          hintText: 'Search country',
-                          border: OutlineInputBorder(),
-                        ),
-                        onChanged: (v) => controller.countryCode.value =
-                            v.dialCode.toString(),
-                        onInit: (v) =>
-                            controller.initCountrycode(v!.dialCode.toString()),
-                        initialSelection: 'TH',
-                        favorite: const ['TH'],
-                        alignLeft: true,
-                        showFlag: false,
-                        showFlagDialog: true,
-                        dialogBackgroundColor: Colors.black,
-                        textStyle: const TextStyle(color: Colors.black),
-                        barrierColor: Colors.black54,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                flex: 5,
-                child: AppTextFormField(
-                  name: 'phone',
-                  label: 'phone',
-                  required: true,
-                  hintText: 'Enter your phone number',
-                  onSaved: (v) => controller.phone.value = v ?? '',
-                  additionalValidators: [
-                    FormBuilderValidators.phoneNumber(),
-                  ],
-                ),
-              ),
+          AppTextFormField(
+            name: 'province',
+            label: 'province',
+            required: true,
+            hintText: 'Enter your province',
+            onSaved: (v) => controller.province.value = v ?? '',
+          ),
+          AppTextFormField(
+            name: 'district',
+            label: 'district',
+            required: true,
+            hintText: 'Enter your district',
+            onSaved: (v) => controller.district.value = v ?? '',
+          ),
+          AppTextFormField(
+            name: 'subdistrict',
+            label: 'subdistrict',
+            required: true,
+            hintText: 'Enter your subdistrict',
+            onSaved: (v) => controller.subdistrict.value = v ?? '',
+          ),
+          AppTextFormField(
+            name: 'phone',
+            label: 'phone',
+            required: true,
+            hintText: 'Enter your phone number',
+            onSaved: (v) => controller.phone.value = v ?? '',
+            additionalValidators: [
+              FormBuilderValidators.phoneNumber(),
             ],
           ),
           AppDropdownButtonFormField(
@@ -217,6 +188,52 @@ class _RegistrationForm extends GetView<RegistrationController> {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _CountryPicker extends GetView<RegistrationController> {
+  const _CountryPicker({required this.label, this.required = false});
+  final String label;
+
+  final bool required;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Text(label),
+            if (required)
+              const Text(' *', style: TextStyle(color: Colors.red))
+            else
+              const SizedBox(),
+          ],
+        ),
+        Container(
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(4)),
+          ),
+          child: CountryCodePicker(
+            searchDecoration: const InputDecoration(
+              hintText: 'Search country',
+              border: OutlineInputBorder(),
+            ),
+            onChanged: controller.updateCountry,
+            onInit: controller.updateCountry,
+            initialSelection: 'TH',
+            favorite: const ['TH'],
+            alignLeft: true,
+            showDropDownButton: true,
+            dialogBackgroundColor: Colors.black,
+            textStyle: const TextStyle(color: Colors.black),
+            barrierColor: Colors.black54,
+          ),
+        ),
+      ],
     );
   }
 }

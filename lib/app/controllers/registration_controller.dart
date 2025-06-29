@@ -1,3 +1,4 @@
+import 'package:country_code_picker/country_code_picker.dart';
 import 'package:get/get.dart';
 
 class RegistrationController extends GetxController {
@@ -7,6 +8,10 @@ class RegistrationController extends GetxController {
   final lastName = ''.obs;
   final email = ''.obs;
   final countryCode = ''.obs;
+  final country = ''.obs;
+  final province = ''.obs;
+  final district = ''.obs;
+  final subdistrict = ''.obs;
   final phone = ''.obs;
   final gender = ''.obs;
   final birthDate = ''.obs;
@@ -23,9 +28,10 @@ class RegistrationController extends GetxController {
     // TODO: Show success or error
   }
 
-  void initCountrycode(String code) {
-    if (countryCode.value == '') {
-      countryCode.value = code;
+  void updateCountry(CountryCode? code) {
+    if (code != null) {
+      countryCode.value = code.dialCode.toString();
+      country.value = code.name.toString();
     }
   }
 }
