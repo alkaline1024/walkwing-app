@@ -1,5 +1,4 @@
 import 'package:dio/dio.dart';
-import 'package:get/get.dart';
 import 'package:walkwing/app/config/app_information.dart';
 import 'package:walkwing/app/data/models/login_request_model.dart';
 import 'package:walkwing/app/data/models/login_response_model.dart';
@@ -7,7 +6,6 @@ import 'package:walkwing/app/data/models/refresh_token/refresh_token_request_mod
 import 'package:walkwing/app/data/models/refresh_token/refresh_token_response_model.dart';
 import 'package:walkwing/app/data/models/register_request_model.dart';
 import 'package:walkwing/app/data/models/user_response_model.dart';
-import 'package:walkwing/app/data/services/dio_service.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
@@ -22,10 +20,11 @@ void _logError(DioException e) {
 }
 
 class AuthApiClient {
-  AuthApiClient({required Dio httpClient}) : _httpClient = httpClient;
+  AuthApiClient({Dio? httpClient})
+      : _httpClient = httpClient ??
+            Dio(BaseOptions(baseUrl: AppInformation.apiURI)); // new DIO no auth
 
   final Dio _httpClient;
-  final DioService _dioService = Get.find<DioService>();
 
   Future<Result<LoginResponseModel>> login(
     LoginRequestModel loginRequest,
@@ -34,14 +33,6 @@ class AuthApiClient {
       final response = await _httpClient.post<Map<String, dynamic>>(
         '/auth/sign-in',
         data: loginRequest.toJson(), // Send model as JSON
-        options: _dioService.noAuth(
-          Options(
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json',
-            },
-          ),
-        ),
       );
 
       if (response.statusCode == 200) {
@@ -66,14 +57,6 @@ class AuthApiClient {
       final response = await _httpClient.post<Map<String, dynamic>>(
         '/auth/sign-up',
         data: request.toJson(), // Send model as JSON
-        options: _dioService.noAuth(
-          Options(
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json',
-            },
-          ),
-        ),
       );
 
       if (response.statusCode == 200) {

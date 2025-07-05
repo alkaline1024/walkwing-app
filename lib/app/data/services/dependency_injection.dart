@@ -19,7 +19,7 @@ class DependecyInjection {
       ..put<NavigationController>(NavigationController())
       ..put<MainController>(MainController())
       ..put<HealthController>(HealthController())
-      ..put(AuthApiClient(httpClient: Get.find<DioService>().client))
+      ..put(AuthApiClient())
       ..put(
         AuthRepository(
           authApiClient: Get.find(),
