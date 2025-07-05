@@ -1,46 +1,50 @@
 import 'package:dio/dio.dart';
-import 'package:get/get.dart';
 import 'package:walkwing/app/config/app_information.dart';
-import 'package:walkwing/app/data/services/get_storage_service.dart';
+import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
+
+/// Adds the `Authentication` header to a header configuration.
+typedef AuthHeader = String? Function();
+typedef FetchRefreshToken = Future<Result<void>> Function();
 
 class DioService {
   DioService() : _dio = Dio(BaseOptions(baseUrl: AppInformation.apiURI)) {
     _dio.interceptors.add(
-      InterceptorsWrapper(
+      QueuedInterceptorsWrapper(
         onRequest: (options, handler) async {
           // Check if access token header should be skipped
           final skipToken = options.extra['skipAccessToken'] == true;
           if (!skipToken) {
-            final storageService = Get.find<GetStorageService>();
-            final result = storageService.fetchAccessToken();
-            if (result is Ok<String?> && result.value != null) {
-              options.headers['Authorization'] = 'Bearer ${result.value}';
+            final authHeader = _authHeader?.call();
+            if (authHeader != null) {
+              options.headers['Authorization'] = authHeader;
             }
           }
           return handler.next(options);
         },
         onResponse: (response, handler) {
+          logger.d('[onResponse] '
+              '${response.requestOptions.path} | time:'
+              '${DateTime.now().toIso8601String()}'
+              '\n\tStatus: ${response.statusCode}'
+              '\n\tData: ${response.data}');
           return handler.next(response);
         },
         onError: (DioException e, handler) async {
           // If 401, try to refresh token and retry
-          if (e.response?.statusCode == 401 && !_isRefreshing) {
-            _isRefreshing = true;
-            try {
-              final newToken = await _refreshToken();
-              if (newToken != null) {
-                Get.find<GetStorageService>().saveAccessToken(newToken);
-                // Retry original request with new token
-                final opts = e.requestOptions;
-                opts.headers['Authorization'] = 'Bearer $newToken';
-                final cloneReq = await _dio.fetch<dynamic>(opts);
-                return handler.resolve(cloneReq);
+          if (_isUnauthorized(e)) {
+            await _fetchRefreshToken?.call();
+            final authHeader = _authHeader?.call();
+            if (authHeader != null) {
+              // retry the request
+              final clonedRequest =
+                  _cloneRequestWithAuthHeader(e.requestOptions, authHeader);
+              try {
+                final response = await _dio.fetch(clonedRequest);
+                return handler.resolve(response);
+              } catch (e) {
+                return handler.next(e as DioException);
               }
-            } catch (err) {
-              // Token refresh failed, forward error
-            } finally {
-              _isRefreshing = false;
             }
           }
           return handler.next(e);
@@ -49,21 +53,38 @@ class DioService {
     );
   }
 
+  AuthHeader? _authHeader;
+  FetchRefreshToken? _fetchRefreshToken;
+
   final Dio _dio;
-  bool _isRefreshing = false;
+  // _isRefreshing flag is no longer needed with QueuedInterceptorsWrapper
 
   Dio get client => _dio;
+
+  // ignore: avoid_setters_without_getters
+  set authHeader(AuthHeader? authHeader) {
+    _authHeader = authHeader;
+  }
+
+  // ignore: avoid_setters_without_getters
+  set refreshAccessToken(FetchRefreshToken? refreshToken) {
+    _fetchRefreshToken = refreshToken;
+  }
+
+  bool _isUnauthorized(DioException err) {
+    return err.response?.statusCode == 401;
+  }
 
   /// Call this to make a request without access token header
   Options noAuth([Options? options]) =>
       (options ?? Options()).copyWith(extra: {'skipAccessToken': true});
 
-  /// Implement your token refresh logic here
-  Future<String?> _refreshToken() async {
-    // TODO: Implement refresh token logic (API call, etc.)
-    // Example:
-    // final response = await _dio.post('/auth/refresh', ...);
-    // return response.data['accessToken'];
-    return null;
+  RequestOptions _cloneRequestWithAuthHeader(
+    RequestOptions requestOptions,
+    String authHeader,
+  ) {
+    final newHeaders = Map<String, dynamic>.from(requestOptions.headers);
+    newHeaders['Authorization'] = authHeader;
+    return requestOptions.copyWith(headers: newHeaders);
   }
 }

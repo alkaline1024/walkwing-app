@@ -24,6 +24,7 @@ class DependecyInjection {
         AuthRepository(
           authApiClient: Get.find(),
           getStorageService: Get.find(),
+          dioService: Get.find(),
         ),
       )
       ..put(
