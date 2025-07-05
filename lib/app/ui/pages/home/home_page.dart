@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:walkwing/app/controllers/auth_controller.dart';
 import 'package:walkwing/app/controllers/health_controller.dart';
 import 'package:walkwing/app/controllers/home_controller.dart';
+import 'package:walkwing/app/controllers/username_login_controller.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
@@ -13,7 +13,7 @@ class HomePage extends GetView<HomeController> {
   const HomePage({super.key});
 
   void _logout() {
-    final authController = Get.find<AuthController>();
+    final authController = Get.find<UsernameLoginController>();
     final result = authController.logout();
     switch (result) {
       case Ok():

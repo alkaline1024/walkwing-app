@@ -5,8 +5,8 @@ import 'package:walkwing/app/utils/dio_error_helper.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
-class AuthController extends GetxController {
-  AuthController({
+class UsernameLoginController extends GetxController {
+  UsernameLoginController({
     required AuthRepository authRepository,
   }) : _authRepository = authRepository;
 

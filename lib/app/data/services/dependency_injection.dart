@@ -1,9 +1,9 @@
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:walkwing/app/controllers/auth_controller.dart';
 import 'package:walkwing/app/controllers/health_controller.dart';
 import 'package:walkwing/app/controllers/main_controller.dart';
 import 'package:walkwing/app/controllers/navigation_controller.dart';
+import 'package:walkwing/app/controllers/username_login_controller.dart';
 import 'package:walkwing/app/data/repositories/auth_repository.dart';
 import 'package:walkwing/app/data/services/api/auth_api_client.dart';
 import 'package:walkwing/app/data/services/dio_service.dart';
@@ -27,7 +27,7 @@ class DependecyInjection {
         ),
       )
       ..put(
-        AuthController(
+        UsernameLoginController(
           authRepository: Get.find(),
         ),
       );

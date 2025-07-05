@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
-import 'package:walkwing/app/controllers/auth_controller.dart';
+import 'package:walkwing/app/controllers/username_login_controller.dart';
 import 'package:walkwing/app/data/services/get_storage_service.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/noauth/noauth_layout.dart';
@@ -11,7 +11,7 @@ import 'package:walkwing/app/utils/exception_helper.dart';
 import 'package:walkwing/app/utils/result.dart';
 import 'package:walkwing/l10n/l10n.dart';
 
-class UsernameLoginPage extends GetView<AuthController> {
+class UsernameLoginPage extends GetView<UsernameLoginController> {
   UsernameLoginPage({super.key});
   final _formKey = GlobalKey<FormBuilderState>();
 
