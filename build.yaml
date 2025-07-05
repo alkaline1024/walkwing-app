@@ -1,0 +1,10 @@
+targets:
+  $default:
+    builders:
+      swagger_dart_code_generator:
+        options:
+          input_folder: "lib/swaggers/"
+          output_folder: "lib/app/swagger_generated_code"
+          input_urls:
+            - url: "http://localhost:8080/openapi.json"
+              file_name: "walkwingapi.json"

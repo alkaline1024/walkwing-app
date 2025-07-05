@@ -144,7 +144,7 @@ class HomePage extends GetView<HomeController> {
                                   SubmitButton(
                                     icon: const Icon(Icons.waving_hand_sharp),
                                     title: 'Claim your coins',
-                                    onPressed: _logout,
+                                    onPressed: controller.test,
                                   ),
                                 ],
                               ),
@@ -220,7 +220,7 @@ class HomePage extends GetView<HomeController> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'Total Coins Earned (Carbon Coins + WW Coins)',
+                                  'Total Coins Earned(Carbon Coins + WW Coins)',
                                   style: TextStyle(
                                     fontSize: 16,
                                     color: Colors.white,

@@ -1,0 +1,392 @@
+import 'package:json_annotation/json_annotation.dart';
+import 'package:collection/collection.dart';
+
+enum BackOfficeUserRoles {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('admin')
+  admin('admin'),
+  @JsonValue('shop_partner')
+  shopPartner('shop_partner');
+
+  final String? value;
+
+  const BackOfficeUserRoles(this.value);
+}
+
+enum BannerPosition {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('1')
+  value_1('1'),
+  @JsonValue('2')
+  value_2('2');
+
+  final String? value;
+
+  const BannerPosition(this.value);
+}
+
+enum BannerStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('draft')
+  draft('draft'),
+  @JsonValue('publish')
+  publish('publish'),
+  @JsonValue('disactive')
+  disactive('disactive');
+
+  final String? value;
+
+  const BannerStatus(this.value);
+}
+
+enum ChallengeStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('draft')
+  draft('draft'),
+  @JsonValue('publish')
+  publish('publish'),
+  @JsonValue('disactive')
+  disactive('disactive');
+
+  final String? value;
+
+  const ChallengeStatus(this.value);
+}
+
+enum CreateBackOfficeUserInfoRoles {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('admin')
+  admin('admin'),
+  @JsonValue('shop_partner')
+  shopPartner('shop_partner');
+
+  final String? value;
+
+  const CreateBackOfficeUserInfoRoles(this.value);
+}
+
+enum CreateOrUpdateHighlightStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('draft')
+  draft('draft'),
+  @JsonValue('publish')
+  publish('publish');
+
+  final String? value;
+
+  const CreateOrUpdateHighlightStatus(this.value);
+}
+
+enum CreateOrUpdateTagStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('draft')
+  draft('draft'),
+  @JsonValue('publish')
+  publish('publish'),
+  @JsonValue('disactive')
+  disactive('disactive');
+
+  final String? value;
+
+  const CreateOrUpdateTagStatus(this.value);
+}
+
+enum CreatePopupStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('draft')
+  draft('draft'),
+  @JsonValue('publish')
+  publish('publish'),
+  @JsonValue('disactive')
+  disactive('disactive');
+
+  final String? value;
+
+  const CreatePopupStatus(this.value);
+}
+
+enum EditShippingInfoStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('to_ship')
+  toShip('to_ship'),
+  @JsonValue('shipped')
+  shipped('shipped'),
+  @JsonValue('received')
+  received('received');
+
+  final String? value;
+
+  const EditShippingInfoStatus(this.value);
+}
+
+enum GashaponItemItemType {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('normal')
+  normal('normal'),
+  @JsonValue('badge')
+  badge('badge');
+
+  final String? value;
+
+  const GashaponItemItemType(this.value);
+}
+
+enum GashaponItemItemFormat {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('physical')
+  physical('physical'),
+  @JsonValue('digital')
+  digital('digital');
+
+  final String? value;
+
+  const GashaponItemItemFormat(this.value);
+}
+
+enum GashaponItemDeliveryMethod {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('none')
+  none('none'),
+  @JsonValue('shipping')
+  shipping('shipping');
+
+  final String? value;
+
+  const GashaponItemDeliveryMethod(this.value);
+}
+
+enum GashaponMachineStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('draft')
+  draft('draft'),
+  @JsonValue('publish')
+  publish('publish'),
+  @JsonValue('disactive')
+  disactive('disactive');
+
+  final String? value;
+
+  const GashaponMachineStatus(this.value);
+}
+
+enum HighlightStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('draft')
+  draft('draft'),
+  @JsonValue('publish')
+  publish('publish');
+
+  final String? value;
+
+  const HighlightStatus(this.value);
+}
+
+enum IntroductionMediaType {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('image')
+  image('image'),
+  @JsonValue('video')
+  video('video');
+
+  final String? value;
+
+  const IntroductionMediaType(this.value);
+}
+
+enum IntroductionStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('draft')
+  draft('draft'),
+  @JsonValue('publish')
+  publish('publish'),
+  @JsonValue('disactive')
+  disactive('disactive');
+
+  final String? value;
+
+  const IntroductionStatus(this.value);
+}
+
+enum PopupStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('draft')
+  draft('draft'),
+  @JsonValue('publish')
+  publish('publish'),
+  @JsonValue('disactive')
+  disactive('disactive');
+
+  final String? value;
+
+  const PopupStatus(this.value);
+}
+
+enum RedeemInfoMethod {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('self_redeem')
+  selfRedeem('self_redeem'),
+  @JsonValue('scan')
+  scan('scan');
+
+  final String? value;
+
+  const RedeemInfoMethod(this.value);
+}
+
+enum ShippingInfoStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('to_ship')
+  toShip('to_ship'),
+  @JsonValue('shipped')
+  shipped('shipped'),
+  @JsonValue('received')
+  received('received');
+
+  final String? value;
+
+  const ShippingInfoStatus(this.value);
+}
+
+enum ShopCategories {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('food')
+  food('food'),
+  @JsonValue('tree')
+  tree('tree'),
+  @JsonValue('pet')
+  pet('pet'),
+  @JsonValue('general')
+  general('general'),
+  @JsonValue('technology')
+  technology('technology');
+
+  final String? value;
+
+  const ShopCategories(this.value);
+}
+
+enum ShopStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('draft')
+  draft('draft'),
+  @JsonValue('publish')
+  publish('publish'),
+  @JsonValue('disactive')
+  disactive('disactive');
+
+  final String? value;
+
+  const ShopStatus(this.value);
+}
+
+enum ShopItemStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('draft')
+  draft('draft'),
+  @JsonValue('publish')
+  publish('publish'),
+  @JsonValue('disactive')
+  disactive('disactive');
+
+  final String? value;
+
+  const ShopItemStatus(this.value);
+}
+
+enum SocialMediaType {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('email')
+  email('email'),
+  @JsonValue('phone')
+  phone('phone'),
+  @JsonValue('x')
+  x('x'),
+  @JsonValue('tiktok')
+  tiktok('tiktok'),
+  @JsonValue('facebook')
+  facebook('facebook'),
+  @JsonValue('instragram')
+  instragram('instragram'),
+  @JsonValue('other')
+  other('other');
+
+  final String? value;
+
+  const SocialMediaType(this.value);
+}
+
+enum TagStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('draft')
+  draft('draft'),
+  @JsonValue('publish')
+  publish('publish'),
+  @JsonValue('disactive')
+  disactive('disactive');
+
+  final String? value;
+
+  const TagStatus(this.value);
+}
+
+enum UpdateBackOfficeUserInfoRoles {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('admin')
+  admin('admin'),
+  @JsonValue('shop_partner')
+  shopPartner('shop_partner');
+
+  final String? value;
+
+  const UpdateBackOfficeUserInfoRoles(this.value);
+}
