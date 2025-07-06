@@ -187,8 +187,7 @@ class _RegistrationForm extends GetView<RegistrationController> {
             required: true,
             hintText: 'dd/mm/yyyy',
             dateFormat: DateFormat('dd/MM/yyyy'),
-            onSaved: (v) => controller.birthDate.value =
-                v != null ? DateFormat('yyyy-MM-dd').format(v) : '',
+            onSaved: (v) => controller.birthDate.value = v ?? DateTime.now(),
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.end,

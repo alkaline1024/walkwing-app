@@ -1,6 +1,9 @@
+import 'dart:convert';
+
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/health_controller.dart';
-import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
+import 'package:walkwing/app/data/models/error_response_model.dart';
+import 'package:walkwing/app/data/services/api/api_client.dart';
 import 'package:walkwing/app/utils/logger.dart';
 
 class HomeController extends GetxController {
@@ -21,17 +24,27 @@ class HomeController extends GetxController {
   }
 
   Future<void> test() async {
-    final api = Walkwingapi.create();
+    final api = ApiClient().api;
+    // final api = Walkwingapi.create(baseUrl: Uri.parse('http://localhost:8080'));
+    final me = await api.apiV1AuthMeGet();
+    logger
+      ..d(me.body)
+      ..d(
+        ErrorResponseModel.fromJson(
+          json.decode(me.bodyString) as Map<String, dynamic>,
+        ),
+      );
+    // final response = await api.apiV1AuthSignInPost(
+    //   body: const SignIn(username: 'user123', password: 'user'),
+    // );
 
-    final response = await api.apiV1AuthSignInPost(
-      body: const SignIn(username: 'user123', password: 'user'),
-    );
-    if (response.isSuccessful) {
-      logger
-        ..d(response.body?.accessToken)
-        ..d('response.bodyBytes: ${response.bodyBytes}')
-        ..d('response.bodyBytes: ${response.bodyOrThrow}')
-        ..d('response.bodyBytes: ${response.bodyString}');
-    }
+    // logger.d(response);
+    // if (response.isSuccessful) {
+    //   logger
+    //     ..d(response.body?.accessToken)
+    //     ..d('response.bodyBytes: ${response.bodyBytes}')
+    //     ..d('response.bodyBytes: ${response.bodyOrThrow}')
+    //     ..d('response.bodyBytes: ${response.bodyString}');
+    // }
   }
 }

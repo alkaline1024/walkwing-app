@@ -144,7 +144,8 @@ class HomePage extends GetView<HomeController> {
                                   SubmitButton(
                                     icon: const Icon(Icons.waving_hand_sharp),
                                     title: 'Claim your coins',
-                                    onPressed: controller.test,
+                                    // onPressed: controller.test,
+                                    onPressed: _logout,
                                   ),
                                 ],
                               ),

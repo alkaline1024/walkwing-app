@@ -1,10 +1,6 @@
 import 'package:chopper/chopper.dart';
-import 'package:walkwing/app/data/models/login_request_model.dart';
-import 'package:walkwing/app/data/models/login_response_model.dart';
 import 'package:walkwing/app/data/models/refresh_token/refresh_token_request_model.dart';
 import 'package:walkwing/app/data/models/refresh_token/refresh_token_response_model.dart';
-import 'package:walkwing/app/data/models/register_request_model.dart';
-import 'package:walkwing/app/data/models/user_response_model.dart';
 import 'package:walkwing/app/data/services/api/walkwing_api_client.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/exception_helper.dart';
@@ -14,24 +10,13 @@ import 'package:walkwing/app/utils/result.dart';
 class AuthApiClient {
   final Walkwingapi _api = WalkwingApiClient().api;
 
-  Future<Result<LoginResponseModel>> login(
-    LoginRequestModel loginRequest,
+  Future<Result<SignInResponse>> login(
+    SignIn request,
   ) async {
     try {
-      final response = await _api.client.send(
-        Request(
-          'POST',
-          Uri.parse('/auth/sign-in'),
-          _api.client.baseUrl,
-          body: loginRequest.toJson(),
-        ),
-      );
+      final response = await _api.apiV1AuthSignInPost(body: request);
       if (response.isSuccessful && response.body != null) {
-        return Result.ok(
-          LoginResponseModel.fromJson(
-            response.body! as Map<String, dynamic>,
-          ),
-        );
+        return Result.ok(response.body!);
       } else {
         return Result.error(
           AppException(response.error.toString()),
@@ -42,22 +27,13 @@ class AuthApiClient {
     }
   }
 
-  Future<Result<UserResponseModel>> register(
-    RegisterRequestModel request,
+  Future<Result<User>> register(
+    SignUp request,
   ) async {
     try {
-      final response = await _api.client.send(
-        Request(
-          'POST',
-          Uri.parse('/auth/sign-up'),
-          _api.client.baseUrl,
-          body: request.toJson(),
-        ),
-      );
+      final response = await _api.apiV1AuthSignUpPost(body: request);
       if (response.isSuccessful && response.body != null) {
-        return Result.ok(
-          UserResponseModel.fromJson(response.body! as Map<String, dynamic>),
-        );
+        return Result.ok(response.body!);
       } else {
         return Result.error(
           AppException('Register error: ${response.error ?? response.body}'),

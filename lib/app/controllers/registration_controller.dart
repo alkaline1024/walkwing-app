@@ -1,9 +1,8 @@
 import 'package:country_code_picker/country_code_picker.dart';
-import 'package:dio/dio.dart';
 import 'package:get/get.dart';
-import 'package:walkwing/app/data/models/register_request_model.dart';
 import 'package:walkwing/app/data/repositories/auth_repository.dart';
-import 'package:walkwing/app/utils/dio_error_helper.dart';
+import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
+import 'package:walkwing/app/utils/exception_helper.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
@@ -30,7 +29,7 @@ class RegistrationController extends GetxController {
   final zipCode = ''.obs;
   final phoneNumber = ''.obs;
   final gender = ''.obs;
-  final birthDate = ''.obs;
+  final birthDate = DateTime.now().obs;
   final address1 = ''.obs;
   final address2 = ''.obs;
 
@@ -39,7 +38,6 @@ class RegistrationController extends GetxController {
 
   Future<Result<void>> register() async {
     isLoading.value = true;
-    logger.d(username.toString());
     final result = await _authRepository.register(
       username: username.toString(),
       password: password.toString(),
@@ -48,7 +46,7 @@ class RegistrationController extends GetxController {
       email: email.toString(),
       firstName: firstName.toString(),
       lastName: lastName.toString(),
-      birthdate: birthDate.toString(),
+      birthdate: birthDate.value,
       gender: gender.toString(),
       address: Address(
         address1: address1.toString(),
@@ -62,9 +60,9 @@ class RegistrationController extends GetxController {
     isLoading.value = false;
     // TODO: handle more errors
     if (result is Error) {
-      final msg = extractErrorDetail(result.error as DioException);
-      logger.e(msg, error: result.error);
-      return Result.error(Exception(msg));
+      final detail = extractErrorDetail(result.error);
+      logger.e(detail, error: result.error);
+      return Result.error(Exception(detail));
     }
     return result;
   }

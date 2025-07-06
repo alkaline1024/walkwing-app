@@ -1,7 +1,6 @@
-import 'package:dio/dio.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/data/repositories/auth_repository.dart';
-import 'package:walkwing/app/utils/dio_error_helper.dart';
+import 'package:walkwing/app/utils/exception_helper.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
@@ -21,9 +20,9 @@ class UsernameLoginController extends GetxController {
     );
     isLoading.value = false;
     if (result is Error<void>) {
-      final msg = extractErrorDetail(result.error as DioException);
-      logger.e(msg, error: result.error);
-      return Result.error(Exception(msg));
+      final detail = extractErrorDetail(result.error);
+      logger.e(detail, error: result.error);
+      return Result.error(Exception(detail));
     }
     return result;
   }

@@ -1,8 +1,7 @@
-import 'package:walkwing/app/data/models/login_request_model.dart';
 import 'package:walkwing/app/data/models/refresh_token/refresh_token_request_model.dart';
-import 'package:walkwing/app/data/models/register_request_model.dart';
 import 'package:walkwing/app/data/services/api/auth_api_client.dart';
 import 'package:walkwing/app/data/services/get_storage_service.dart';
+import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
@@ -79,7 +78,7 @@ class AuthRepository {
     required String password,
   }) async {
     final result = await _authApiClient
-        .login(LoginRequestModel(username: username, password: password));
+        .login(SignIn(username: username, password: password));
     switch (result) {
       case Ok():
         return _setAuthTokensAndPersist(
@@ -111,12 +110,12 @@ class AuthRepository {
     required String email,
     required String firstName,
     required String lastName,
-    required String birthdate,
+    required DateTime birthdate,
     required String gender,
     required Address address,
   }) async {
     final result = await _authApiClient.register(
-      RegisterRequestModel(
+      SignUp(
         username: username,
         password: password,
         phone: phone,
