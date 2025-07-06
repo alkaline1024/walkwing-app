@@ -14,10 +14,10 @@ String exceptionToMessage(Object error) {
 
 class AppException implements Exception {
   AppException(this.message);
-  final String message;
+  final Object message;
 
   @override
-  String toString() => message; // no "Exception:" prefix
+  String toString() => message.toString(); // no "Exception:" prefix
 }
 
 /// Extracts the `detail` message from a DioException with ErrorResponseModel.

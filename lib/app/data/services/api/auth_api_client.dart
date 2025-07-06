@@ -16,7 +16,7 @@ class AuthApiClient {
         return Result.ok(response.body!);
       } else {
         return Result.error(
-          AppException(response.error.toString()),
+          AppException(response.error!),
         );
       }
     } catch (e) {
@@ -33,7 +33,7 @@ class AuthApiClient {
         return Result.ok(response.body!);
       } else {
         return Result.error(
-          AppException('Register error: ${response.error ?? response.body}'),
+          AppException(response.error!),
         );
       }
     } catch (e) {
@@ -50,9 +50,7 @@ class AuthApiClient {
         return Result.ok(response.body!);
       } else {
         return Result.error(
-          AppException(
-            'Refresh token error: ${response.error ?? response.body}',
-          ),
+          AppException(response.error!),
         );
       }
     } catch (e) {
