@@ -157,163 +157,171 @@ class HomePage extends GetView<HomeController> {
                         ),
                         // Claim missed coins
                         Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 16,
-                          ),
-                          child: Container(
-                            width: double.infinity,
-                            decoration: const BoxDecoration(
-                              color: Colors.black,
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(16)),
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 16,
-                                vertical: 16,
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            spacing: 16,
+                            children: [
+                              Container(
+                                width: double.infinity,
+                                decoration: const BoxDecoration(
+                                  color: Colors.black,
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(16)),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 16,
+                                    vertical: 16,
+                                  ),
+                                  child: Row(
+                                    spacing: 16,
+                                    children: [
+                                      const Expanded(
+                                        child: Text(
+                                          'Missed a day? Claim past coins',
+                                          style: TextStyle(fontSize: 12),
+                                        ),
+                                      ),
+                                      SubmitButton(
+                                        title: 'Claim Missed Coins',
+                                        fontSize: 14,
+                                        onPressed: () {},
+                                      ),
+                                    ],
+                                  ),
+                                ),
                               ),
-                              child: Row(
+                              // Stats Cards
+                              const Column(
                                 spacing: 16,
                                 children: [
-                                  const Expanded(
-                                    child: Text(
-                                      'Missed a day? Claim past coins',
-                                      style: TextStyle(fontSize: 12),
-                                    ),
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: _StatCard(
+                                          title: 'Carbon Coins (24CC)',
+                                          value: '10,000',
+                                          icon: Icons.monetization_on,
+                                          color: Color(0xFFDEDEDE),
+                                        ),
+                                      ),
+                                      SizedBox(width: 12),
+                                      Expanded(
+                                        child: _StatCard(
+                                          title: 'Daily Carbon Reduction (g)',
+                                          value: '10,000',
+                                          icon: Icons.eco,
+                                          color: Color(0xFFA4B9BE),
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                  SubmitButton(
-                                    title: 'Claim Missed Coins',
-                                    fontSize: 14,
-                                    onPressed: () {},
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: _StatCard(
+                                          title: 'WW Coins ( 24WW)',
+                                          value: '10,000',
+                                          icon: Icons.monetization_on,
+                                          color: Color(0xFFDEDEDE),
+                                        ),
+                                      ),
+                                      SizedBox(width: 12),
+                                      Expanded(
+                                        child: _StatCard(
+                                          title: 'Calories Burned Today (Cal)',
+                                          value: '200',
+                                          icon: Icons.local_fire_department,
+                                          color: Color(0xFFDCF34D),
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ],
                               ),
-                            ),
-                          ),
-                        ),
-                        // Stats Cards
-                        const Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 16,
-                          ),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                child: _StatCard(
-                                  title: 'Carbon Coins (24CC)',
-                                  value: '10,000',
-                                  icon: Icons.monetization_on,
-                                  color: Color(0xFFDEDEDE),
+                              // Total Coins Earned
+                              Container(
+                                width: double.infinity,
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFF1F292B),
+                                  borderRadius: BorderRadius.circular(16),
                                 ),
-                              ),
-                              SizedBox(width: 12),
-                              Expanded(
-                                child: _StatCard(
-                                  title: 'Daily Carbon Reduction (g)',
-                                  value: '10,000',
-                                  icon: Icons.eco,
-                                  color: Color(0xFFA4B9BE),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 16),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                child: _StatCard(
-                                  title: 'WW Coins ( 24WW)',
-                                  value: '10,000',
-                                  icon: Icons.monetization_on,
-                                  color: Color(0xFFDEDEDE),
-                                ),
-                              ),
-                              SizedBox(width: 12),
-                              Expanded(
-                                child: _StatCard(
-                                  title: 'Calories Burned Today (Cal)',
-                                  value: '200',
-                                  icon: Icons.local_fire_department,
-                                  color: Color(0xFFDCF34D),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        // Total Coins Earned
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 16,
-                          ),
-                          child: Container(
-                            width: double.infinity,
-                            decoration: BoxDecoration(
-                              color: const Color(0xFF1F292B),
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            padding: const EdgeInsets.all(16),
-                            child: const Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Total Coins Earned(Carbon Coins + WW Coins)',
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: Colors.white,
-                                  ),
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                                SizedBox(width: 8),
-                                Row(
+                                padding: const EdgeInsets.all(16),
+                                child: const Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Expanded(
-                                      child: Text(
-                                        '10,000',
-                                        style: TextStyle(
-                                          fontSize: 30,
+                                    Text(
+                                      'Total Coins Earned(Carbon Coins + WW Coins)',
+                                      style: TextStyle(
+                                        fontSize: 16,
+                                        color: Colors.white,
+                                      ),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                    SizedBox(width: 8),
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Text(
+                                            '10,000',
+                                            style: TextStyle(
+                                              fontSize: 30,
+                                              color: Color(0xFF01DF71),
+                                            ),
+                                          ),
+                                        ),
+                                        Icon(
+                                          Icons.monetization_on,
+                                          size: 40,
                                           color: Color(0xFF01DF71),
                                         ),
-                                      ),
-                                    ),
-                                    Icon(
-                                      Icons.monetization_on,
-                                      size: 40,
-                                      color: Color(0xFF01DF71),
+                                      ],
                                     ),
                                   ],
                                 ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        // Highlight Challenges
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Text(
-                                'Highlight Challenges',
-                                style: TextStyle(
-                                  fontSize: 18,
-                                  color: Color(0xFF010516),
-                                ),
                               ),
-                              const SizedBox(height: 8),
+                              // Highlight Challenges
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const Text(
+                                    'Highlight Challenges',
+                                    style: TextStyle(
+                                      fontSize: 18,
+                                      color: Color(0xFF010516),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Container(
+                                    width: double.infinity,
+                                    height: 80,
+                                    decoration: BoxDecoration(
+                                      color: Colors.grey[200],
+                                      borderRadius: BorderRadius.circular(16),
+                                    ),
+                                    child: const Center(
+                                      child: Text(
+                                        'Challenge Name',
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                          color: Color(0xFF010516),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              // Advertisement
                               Container(
                                 width: double.infinity,
-                                height: 80,
+                                height: 63,
                                 decoration: BoxDecoration(
-                                  color: Colors.grey[200],
-                                  borderRadius: BorderRadius.circular(16),
+                                  color: Colors.grey[300],
+                                  borderRadius: BorderRadius.circular(4),
                                 ),
                                 child: const Center(
                                   child: Text(
-                                    'Challenge Name',
+                                    'Advertise',
                                     style: TextStyle(
                                       fontSize: 14,
                                       color: Color(0xFF010516),
@@ -321,34 +329,10 @@ class HomePage extends GetView<HomeController> {
                                   ),
                                 ),
                               ),
+                              const SizedBox(height: 16),
                             ],
                           ),
                         ),
-                        // Advertisement
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 16,
-                          ),
-                          child: Container(
-                            width: double.infinity,
-                            height: 63,
-                            decoration: BoxDecoration(
-                              color: Colors.grey[300],
-                              borderRadius: BorderRadius.circular(4),
-                            ),
-                            child: const Center(
-                              child: Text(
-                                'Advertise',
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  color: Color(0xFF010516),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 16),
                       ],
                     ),
                   ),
