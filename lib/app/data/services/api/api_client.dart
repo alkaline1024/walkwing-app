@@ -58,7 +58,7 @@ class ApiAuthenticator implements Authenticator {
     Response response, [
     Request? originalRequest,
   ]) async {
-    logger.d('response.statusCode: ${response.statusCode}\n'
+    logger.t('response.statusCode: ${response.statusCode}\n'
         'request Retry-Count: ${request.headers['Retry-Count'] ?? 0}\n'
         '$originalRequest');
 

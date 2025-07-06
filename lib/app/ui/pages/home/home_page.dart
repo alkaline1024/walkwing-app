@@ -75,11 +75,13 @@ class HomePage extends GetView<HomeController> {
                                     ),
                                   ),
                                   const SizedBox(width: 12),
-                                  const Text(
-                                    'Welcome, Username',
-                                    style: TextStyle(
-                                      fontSize: 14,
-                                      color: Colors.white,
+                                  Obx(
+                                    () => Text(
+                                      'Welcome, ${controller.username}',
+                                      style: const TextStyle(
+                                        fontSize: 14,
+                                        color: Colors.white,
+                                      ),
                                     ),
                                   ),
                                 ],

@@ -12,10 +12,12 @@ class UserRepository {
   final Walkwingapi _api;
   User? _user;
 
+  User? get user => _user;
+
   Future<Result<void>> fetchUserInfo() async {
     final response = await _api.apiV1AuthMeGet();
     if (response.isSuccessful) {
-      logger.d(User.fromJson(response.body!.toJson()));
+      logger.t(response.body!.toJson());
       _user = response.body;
       return const Result.ok(null);
     } else {

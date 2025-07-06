@@ -12,6 +12,8 @@ class HomeController extends GetxController {
   final HealthController _healthController;
   final UserRepository _userRepository;
 
+  final username = ''.obs;
+
   @override
   Future<void> onInit() async {
     super.onInit();
@@ -29,5 +31,6 @@ class HomeController extends GetxController {
 
   Future<void> _fetchUserInfo() async {
     await _userRepository.fetchUserInfo();
+    username.value = _userRepository.user!.username.toString();
   }
 }

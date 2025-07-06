@@ -6,5 +6,5 @@ class AppInformation {
   static const apiURI = 'http://localhost:8080';
   static const appIdAndroid = '';
   static const appIdIos = '';
-  static const logLevel = Level.debug;
+  static const logLevel = Level.trace;
 }
