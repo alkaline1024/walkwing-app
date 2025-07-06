@@ -2,28 +2,21 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:chopper/chopper.dart';
-import 'package:get/get.dart' as getx;
+import 'package:walkwing/app/config/app_information.dart';
 import 'package:walkwing/app/data/repositories/auth_repository.dart';
-import 'package:walkwing/app/data/services/api/walkwing_api_client.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/logger.dart';
 
-/// Refactored ApiClient using Chopper and Walkwingapi singleton
 class ApiClient {
-  factory ApiClient() {
-    return _instance;
-  }
-
-  ApiClient._internal() {
-    api = WalkwingApiClient(
-      authenticator: ApiAuthenticator(getx.Get.find()),
-      interceptors: [
-        AuthInterceptor(getx.Get.find()),
-      ],
-    ).api;
-  }
-  static final ApiClient _instance = ApiClient._internal();
-  late final Walkwingapi api;
+  ApiClient({
+    required Authenticator authenticator,
+    required List<Interceptor> interceptors,
+  }) : api = Walkwingapi.create(
+          baseUrl: Uri.parse(AppInformation.apiURI),
+          authenticator: authenticator,
+          interceptors: interceptors,
+        );
+  final Walkwingapi api;
 }
 
 class AuthInterceptor implements Interceptor {
@@ -35,7 +28,6 @@ class AuthInterceptor implements Interceptor {
   FutureOr<Response<BodyType>> intercept<BodyType>(
     Chain<BodyType> chain,
   ) async {
-    logger.i(_repo.authHeader);
     final request = applyHeader(
       chain.request,
       'authorization',
@@ -67,7 +59,8 @@ class ApiAuthenticator implements Authenticator {
     Request? originalRequest,
   ]) async {
     logger.d('response.statusCode: ${response.statusCode}\n'
-        'request Retry-Count: ${request.headers['Retry-Count'] ?? 0}');
+        'request Retry-Count: ${request.headers['Retry-Count'] ?? 0}\n'
+        '$originalRequest');
 
     // 401
     if (response.statusCode == HttpStatus.unauthorized) {

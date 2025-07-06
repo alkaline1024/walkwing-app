@@ -8,6 +8,7 @@ class HomeBinding implements Bindings {
     Get.put<HomeController>(
       HomeController(
         healthController: Get.find<HealthController>(),
+        userRepository: Get.find(),
       ),
     );
   }

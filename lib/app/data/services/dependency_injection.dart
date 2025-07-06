@@ -5,6 +5,8 @@ import 'package:walkwing/app/controllers/main_controller.dart';
 import 'package:walkwing/app/controllers/navigation_controller.dart';
 import 'package:walkwing/app/controllers/username_login_controller.dart';
 import 'package:walkwing/app/data/repositories/auth_repository.dart';
+import 'package:walkwing/app/data/repositories/user_repository.dart';
+import 'package:walkwing/app/data/services/api/api_client.dart';
 import 'package:walkwing/app/data/services/api/auth_api_client.dart';
 import 'package:walkwing/app/data/services/get_storage_service.dart';
 
@@ -14,9 +16,6 @@ class DependecyInjection {
 
     Get
       ..put<GetStorageService>(GetStorageService())
-      ..put<NavigationController>(NavigationController())
-      ..put<MainController>(MainController())
-      ..put<HealthController>(HealthController())
       ..put(AuthApiClient())
       ..put(
         AuthRepository(
@@ -24,6 +23,16 @@ class DependecyInjection {
           getStorageService: Get.find(),
         ),
       )
+      ..put(
+        ApiClient(
+          authenticator: ApiAuthenticator(Get.find()),
+          interceptors: [AuthInterceptor(Get.find())],
+        ),
+      )
+      ..put<UserRepository>(UserRepository(apiClient: Get.find()))
+      ..put<NavigationController>(NavigationController())
+      ..put<MainController>(MainController())
+      ..put<HealthController>(HealthController())
       ..put(
         UsernameLoginController(
           authRepository: Get.find(),

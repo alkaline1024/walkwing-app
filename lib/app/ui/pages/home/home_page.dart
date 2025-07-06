@@ -36,7 +36,7 @@ class HomePage extends GetView<HomeController> {
       child: ColoredBox(
         color: Colors.white, // Set screen background to white
         child: RefreshIndicator(
-          onRefresh: healthController.fetchTotalSteps,
+          onRefresh: controller.fetchAll,
           child: SafeArea(
             bottom: false,
             child: Column(
@@ -76,7 +76,7 @@ class HomePage extends GetView<HomeController> {
                                   ),
                                   const SizedBox(width: 12),
                                   const Text(
-                                    'Username',
+                                    'Welcome, Username',
                                     style: TextStyle(
                                       fontSize: 14,
                                       color: Colors.white,
@@ -144,7 +144,6 @@ class HomePage extends GetView<HomeController> {
                                   SubmitButton(
                                     icon: const Icon(Icons.waving_hand_sharp),
                                     title: 'Claim your coins',
-                                    // onPressed: controller.test,
                                     onPressed: _logout,
                                   ),
                                 ],

@@ -1,11 +1,16 @@
-import 'package:walkwing/app/data/services/api/walkwing_api_client.dart';
+import 'package:walkwing/app/config/app_information.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/exception_helper.dart';
 import 'package:walkwing/app/utils/result.dart';
 
 /// AuthApiClient using Chopper/Walkwingapi
 class AuthApiClient {
-  final Walkwingapi _api = WalkwingApiClient().api;
+  AuthApiClient({Walkwingapi? api})
+      : _api = api ??
+            Walkwingapi.create(
+              baseUrl: Uri.parse(AppInformation.apiURI),
+            );
+  final Walkwingapi _api;
 
   Future<Result<SignInResponse>> login(
     SignIn request,
