@@ -1,4 +1,3 @@
-import 'package:walkwing/app/data/models/refresh_token/refresh_token_request_model.dart';
 import 'package:walkwing/app/data/services/api/auth_api_client.dart';
 import 'package:walkwing/app/data/services/get_storage_service.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
@@ -29,7 +28,7 @@ class AuthRepository {
   String? _accessToken;
   String? _refreshToken;
 
-  String? _authHeader() => _accessToken != null ? 'Bearer $_accessToken' : null;
+  String? get accessToken => _accessToken;
 
   /// Fetch access token from storage
   void _fetchAccessToken() {
@@ -60,8 +59,7 @@ class AuthRepository {
     }
   }
 
-  String? get authHeader =>
-      _accessToken != null ? 'Bearer $_accessToken' : null;
+  String get authHeader => _accessToken != null ? 'Bearer $_accessToken' : '';
 
   bool get isAuthenticated {
     // Status is cached
@@ -137,7 +135,7 @@ class AuthRepository {
     }
   }
 
-  Future<Result<void>> _refreshAccessToken({
+  Future<Result<void>> refreshAccessToken({
     String grantType = 'refresh_token',
   }) async {
     _fetchRefreshToken();
@@ -145,7 +143,7 @@ class AuthRepository {
       return Result.error(Exception('Refresh token not exists'));
     }
     final result = await _authApiClient.refreshToken(
-      RefreshTokenRequestModel(
+      RefreshToken(
         grantType: grantType,
         refreshToken: _refreshToken!,
       ),
@@ -159,7 +157,6 @@ class AuthRepository {
         );
       case Error():
         logger.e('Failed to refresh token', error: result.error);
-        logout();
         return result;
     }
   }

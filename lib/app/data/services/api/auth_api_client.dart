@@ -1,6 +1,3 @@
-import 'package:chopper/chopper.dart';
-import 'package:walkwing/app/data/models/refresh_token/refresh_token_request_model.dart';
-import 'package:walkwing/app/data/models/refresh_token/refresh_token_response_model.dart';
 import 'package:walkwing/app/data/services/api/walkwing_api_client.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/exception_helper.dart';
@@ -44,24 +41,13 @@ class AuthApiClient {
     }
   }
 
-  Future<Result<RefreshTokenResponseModel>> refreshToken(
-    RefreshTokenRequestModel request,
+  Future<Result<AccessTokenResponse>> refreshToken(
+    RefreshToken request,
   ) async {
     try {
-      final response = await _api.client.send(
-        Request(
-          'POST',
-          Uri.parse('/auth/refresh-token'),
-          _api.client.baseUrl,
-          body: request.toJson(),
-        ),
-      );
+      final response = await _api.apiV1AuthRefreshTokenPost(body: request);
       if (response.isSuccessful && response.body != null) {
-        return Result.ok(
-          RefreshTokenResponseModel.fromJson(
-            response.body! as Map<String, dynamic>,
-          ),
-        );
+        return Result.ok(response.body!);
       } else {
         return Result.error(
           AppException(
