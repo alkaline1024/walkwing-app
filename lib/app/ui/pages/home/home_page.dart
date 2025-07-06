@@ -12,6 +12,7 @@ import 'package:walkwing/app/utils/result.dart';
 class HomePage extends GetView<HomeController> {
   const HomePage({super.key});
 
+  // ignore: unused_element
   void _logout() {
     final authController = Get.find<UsernameLoginController>();
     final result = authController.logout();
@@ -25,6 +26,44 @@ class HomePage extends GetView<HomeController> {
           snackPosition: SnackPosition.BOTTOM,
         );
     }
+  }
+
+  void _claimCoins(BuildContext context) {
+    Get.defaultDialog(
+      title: 'Coin Claimed!',
+      barrierDismissible: false,
+      backgroundColor: Theme.of(context).colorScheme.surface,
+      contentPadding: const EdgeInsets.all(16),
+      content: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const Text(
+            'Congratulations!!',
+            style: TextStyle(fontSize: 16),
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Text(
+                'You’re receive ',
+                style: TextStyle(fontSize: 16),
+              ),
+              Text(
+                'xxx WW Coins',
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.primary,
+                  fontSize: 16,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+      confirm: SubmitButton(
+        title: 'Back to Homepage',
+        onPressed: () => Get.back(closeOverlays: true),
+      ),
+    );
   }
 
   @override
@@ -148,7 +187,7 @@ class HomePage extends GetView<HomeController> {
                                   SubmitButton(
                                     icon: const Icon(Icons.waving_hand_sharp),
                                     title: 'Claim your coins',
-                                    onPressed: _logout,
+                                    onPressed: () => _claimCoins(context),
                                   ),
                                 ],
                               ),
