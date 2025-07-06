@@ -6,7 +6,9 @@ class SubmitButton extends StatelessWidget {
     required this.title,
     required this.onPressed,
     this.icon,
+    this.fontSize = 16,
     this.enabled = true,
+    this.padding,
     super.key,
   });
 
@@ -14,11 +16,14 @@ class SubmitButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final Icon? icon;
   final bool enabled;
+  final double fontSize;
+  final EdgeInsets? padding;
 
   @override
   Widget build(BuildContext context) {
     return ElevatedButton.icon(
       style: ElevatedButton.styleFrom(
+        padding: padding ?? const EdgeInsets.fromLTRB(16, 8, 16, 8),
         backgroundColor: Theme.of(context).colorScheme.primary,
         foregroundColor: Colors.black,
         shape: RoundedRectangleBorder(
@@ -29,7 +34,7 @@ class SubmitButton extends StatelessWidget {
       icon: icon ?? const SizedBox.shrink(),
       label: Text(
         title,
-        style: const TextStyle(fontSize: 16),
+        style: TextStyle(fontSize: fontSize),
       ),
     );
   }

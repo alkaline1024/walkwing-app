@@ -61,7 +61,7 @@ class HomePage extends GetView<HomeController> {
                             vertical: 16,
                           ),
                           child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                            spacing: 16,
                             children: [
                               Row(
                                 children: [
@@ -86,7 +86,6 @@ class HomePage extends GetView<HomeController> {
                                   ),
                                 ],
                               ),
-                              const SizedBox(height: 16),
                               Row(
                                 children: [
                                   Expanded(
@@ -97,7 +96,7 @@ class HomePage extends GetView<HomeController> {
                                         const Text(
                                           "Today's Steps",
                                           style: TextStyle(
-                                            fontSize: 14,
+                                            fontSize: 24,
                                             color: Colors.white,
                                           ),
                                         ),
@@ -107,40 +106,43 @@ class HomePage extends GetView<HomeController> {
                                             healthController.totalSteps.value
                                                 .toString(),
                                             style: const TextStyle(
-                                              fontSize: 30,
+                                              fontSize: 35,
+                                              fontWeight: FontWeight.w900,
                                               color: Colors.white,
                                             ),
                                           ),
                                         ),
                                         const SizedBox(height: 4),
-                                        const Text(
-                                          'Can be converted into 100 WW '
-                                          'Coins (\u002424WW)',
-                                          style: TextStyle(
-                                            fontSize: 14,
-                                            color: Color(0xFF01DF71),
-                                          ),
+                                        const Row(
+                                          children: [
+                                            Text('Can be converted into '),
+                                            Text(
+                                              '100 WW Coins (\u0024WW)',
+                                              style: TextStyle(
+                                                fontSize: 14,
+                                                color: Color(0xFF01DF71),
+                                              ),
+                                            ),
+                                          ],
                                         ),
                                       ],
                                     ),
                                   ),
                                   const Icon(
                                     Icons.directions_walk,
-                                    size: 48,
+                                    size: 72,
                                     color: Color(0xFF01DF71),
                                   ),
                                 ],
                               ),
-                              const SizedBox(height: 16),
-                              Row(
+                              Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  const Expanded(
-                                    child: Text(
-                                      'Have you received your coin today?',
-                                      style: TextStyle(
-                                        fontSize: 14,
-                                        color: Colors.white,
-                                      ),
+                                  const Text(
+                                    'Did you received your coin today?',
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      color: Colors.white,
                                     ),
                                   ),
                                   SubmitButton(
@@ -153,11 +155,47 @@ class HomePage extends GetView<HomeController> {
                             ],
                           ),
                         ),
+                        // Claim missed coins
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 16,
+                          ),
+                          child: Container(
+                            width: double.infinity,
+                            decoration: const BoxDecoration(
+                              color: Colors.black,
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(16)),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                                vertical: 16,
+                              ),
+                              child: Row(
+                                spacing: 16,
+                                children: [
+                                  const Expanded(
+                                    child: Text(
+                                      'Missed a day? Claim past coins',
+                                      style: TextStyle(fontSize: 12),
+                                    ),
+                                  ),
+                                  SubmitButton(
+                                    title: 'Claim Missed Coins',
+                                    fontSize: 14,
+                                    onPressed: () {},
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
                         // Stats Cards
                         const Padding(
                           padding: EdgeInsets.symmetric(
                             horizontal: 16,
-                            vertical: 16,
                           ),
                           child: Row(
                             children: [
