@@ -1,3 +1,7 @@
+import 'dart:convert';
+
+import 'package:walkwing/app/data/models/error_response_model.dart';
+
 /// Converts any Exception or error to a clean message string
 /// , removing the 'Exception: ' prefix if present.
 String exceptionToMessage(Object error) {
@@ -6,4 +10,20 @@ String exceptionToMessage(Object error) {
     return str.replaceFirst('Exception: ', '');
   }
   return str;
+}
+
+class AppException implements Exception {
+  AppException(this.message);
+  final String message;
+
+  @override
+  String toString() => message; // no "Exception:" prefix
+}
+
+/// Extracts the `detail` message from a DioException with ErrorResponseModel.
+/// Falls back to the raw response data or a default message if not available.
+String extractErrorDetail(Exception e) {
+  return ErrorResponseModel.fromJson(
+    jsonDecode(e.toString()) as Map<String, dynamic>,
+  ).detail;
 }

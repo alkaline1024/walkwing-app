@@ -2,7 +2,6 @@ import 'package:walkwing/app/data/models/login_request_model.dart';
 import 'package:walkwing/app/data/models/refresh_token/refresh_token_request_model.dart';
 import 'package:walkwing/app/data/models/register_request_model.dart';
 import 'package:walkwing/app/data/services/api/auth_api_client.dart';
-import 'package:walkwing/app/data/services/dio_service.dart';
 import 'package:walkwing/app/data/services/get_storage_service.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
@@ -11,13 +10,8 @@ class AuthRepository {
   AuthRepository({
     required AuthApiClient authApiClient,
     required GetStorageService getStorageService,
-    required DioService dioService,
   })  : _authApiClient = authApiClient,
-        _getStorageService = getStorageService,
-        _dioService = dioService {
-    _dioService.authHeader = _authHeader;
-    _dioService.refreshAccessToken = _refreshAccessToken;
-  }
+        _getStorageService = getStorageService;
 
   Result<void> _setAuthTokensAndPersist(
     String accessToken,
@@ -32,7 +26,6 @@ class AuthRepository {
 
   final AuthApiClient _authApiClient;
   final GetStorageService _getStorageService;
-  final DioService _dioService;
   bool? _isAuthenticated;
   String? _accessToken;
   String? _refreshToken;

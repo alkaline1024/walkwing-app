@@ -1,52 +1,44 @@
-import 'package:dio/dio.dart';
-import 'package:walkwing/app/config/app_information.dart';
+import 'package:chopper/chopper.dart';
 import 'package:walkwing/app/data/models/login_request_model.dart';
 import 'package:walkwing/app/data/models/login_response_model.dart';
 import 'package:walkwing/app/data/models/refresh_token/refresh_token_request_model.dart';
 import 'package:walkwing/app/data/models/refresh_token/refresh_token_response_model.dart';
 import 'package:walkwing/app/data/models/register_request_model.dart';
 import 'package:walkwing/app/data/models/user_response_model.dart';
-import 'package:walkwing/app/utils/logger.dart';
+import 'package:walkwing/app/data/services/api/walkwing_api_client.dart';
+import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
+import 'package:walkwing/app/utils/exception_helper.dart';
 import 'package:walkwing/app/utils/result.dart';
 
-// for debug catch exception
-// ignore: unused_element
-void _logError(DioException e) {
-  if (e.response != null) {
-    logger.e(e.response?.data);
-  } else {
-    logger.e(e.message);
-  }
-}
-
+/// AuthApiClient using Chopper/Walkwingapi
 class AuthApiClient {
-  AuthApiClient({Dio? httpClient})
-      : _httpClient = httpClient ??
-            Dio(BaseOptions(baseUrl: AppInformation.apiURI)); // new DIO no auth
-
-  final Dio _httpClient;
+  final Walkwingapi _api = WalkwingApiClient().api;
 
   Future<Result<LoginResponseModel>> login(
     LoginRequestModel loginRequest,
   ) async {
     try {
-      final response = await _httpClient.post<Map<String, dynamic>>(
-        '/auth/sign-in',
-        data: loginRequest.toJson(), // Send model as JSON
+      final response = await _api.client.send(
+        Request(
+          'POST',
+          Uri.parse('/auth/sign-in'),
+          _api.client.baseUrl,
+          body: loginRequest.toJson(),
+        ),
       );
-
-      if (response.statusCode == 200) {
-        return Result.ok(LoginResponseModel.fromJson(response.data!));
-      } else {
-        return Result.error(
-          DioException(
-            message: 'Login error',
-            requestOptions: response.requestOptions,
+      if (response.isSuccessful && response.body != null) {
+        return Result.ok(
+          LoginResponseModel.fromJson(
+            response.body! as Map<String, dynamic>,
           ),
         );
+      } else {
+        return Result.error(
+          AppException(response.error.toString()),
+        );
       }
-    } on DioException catch (e) {
-      return Result.error(e);
+    } catch (e) {
+      return Result.error(Exception(e.toString()));
     }
   }
 
@@ -54,23 +46,25 @@ class AuthApiClient {
     RegisterRequestModel request,
   ) async {
     try {
-      final response = await _httpClient.post<Map<String, dynamic>>(
-        '/auth/sign-up',
-        data: request.toJson(), // Send model as JSON
+      final response = await _api.client.send(
+        Request(
+          'POST',
+          Uri.parse('/auth/sign-up'),
+          _api.client.baseUrl,
+          body: request.toJson(),
+        ),
       );
-
-      if (response.statusCode == 200) {
-        return Result.ok(UserResponseModel.fromJson(response.data!));
+      if (response.isSuccessful && response.body != null) {
+        return Result.ok(
+          UserResponseModel.fromJson(response.body! as Map<String, dynamic>),
+        );
       } else {
         return Result.error(
-          DioException(
-            message: 'Register error',
-            requestOptions: response.requestOptions,
-          ),
+          AppException('Register error: ${response.error ?? response.body}'),
         );
       }
-    } on DioException catch (e) {
-      return Result.error(e);
+    } catch (e) {
+      return Result.error(Exception(e.toString()));
     }
   }
 
@@ -78,24 +72,29 @@ class AuthApiClient {
     RefreshTokenRequestModel request,
   ) async {
     try {
-      final tokenRefreshDio = Dio(BaseOptions(baseUrl: AppInformation.apiURI));
-      final response = await tokenRefreshDio.post<Map<String, dynamic>>(
-        '/auth/refresh-token',
-        data: request.toJson(), // Send model as JSON
+      final response = await _api.client.send(
+        Request(
+          'POST',
+          Uri.parse('/auth/refresh-token'),
+          _api.client.baseUrl,
+          body: request.toJson(),
+        ),
       );
-      tokenRefreshDio.close();
-      if (response.statusCode == 200) {
-        return Result.ok(RefreshTokenResponseModel.fromJson(response.data!));
+      if (response.isSuccessful && response.body != null) {
+        return Result.ok(
+          RefreshTokenResponseModel.fromJson(
+            response.body! as Map<String, dynamic>,
+          ),
+        );
       } else {
         return Result.error(
-          DioException(
-            message: 'Login error',
-            requestOptions: response.requestOptions,
+          AppException(
+            'Refresh token error: ${response.error ?? response.body}',
           ),
         );
       }
-    } on DioException catch (e) {
-      return Result.error(e);
+    } catch (e) {
+      return Result.error(Exception(e.toString()));
     }
   }
 }

@@ -1,21 +1,15 @@
-import 'package:dio/dio.dart';
-import 'package:walkwing/app/config/app_information.dart';
-import 'package:walkwing/app/utils/logger.dart';
+import 'package:walkwing/app/data/services/api/walkwing_api_client.dart';
+import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 
-// for debug catch exception
-// ignore: unused_element
-void _logError(DioException e) {
-  if (e.response != null) {
-    logger.e(e.response?.data);
-  } else {
-    logger.e(e.message);
-  }
-}
-
+/// Refactored ApiClient using Chopper and Walkwingapi singleton
 class ApiClient {
-  ApiClient({Dio? httpClient})
-      : _httpClient = httpClient ??
-            Dio(BaseOptions(baseUrl: AppInformation.apiURI)); // new DIO no auth
+  factory ApiClient() {
+    return _instance;
+  }
 
-  final Dio _httpClient;
+  ApiClient._internal() {
+    api = WalkwingApiClient().api;
+  }
+  static final ApiClient _instance = ApiClient._internal();
+  late final Walkwingapi api;
 }
