@@ -20,11 +20,13 @@ class CounterPage extends GetView<CounterController> {
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             FloatingActionButton(
+              heroTag: 'incrementFab',
               onPressed: controller.increment,
               child: const Icon(Icons.add),
             ),
             const SizedBox(height: 8),
             FloatingActionButton(
+              heroTag: 'decrementFab',
               onPressed: controller.decrement,
               child: const Icon(Icons.remove),
             ),
