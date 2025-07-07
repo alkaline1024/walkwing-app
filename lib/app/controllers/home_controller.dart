@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/health_controller.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
+import 'package:walkwing/app/utils/result.dart';
 
 class HomeController extends GetxController {
   HomeController({
@@ -30,7 +31,9 @@ class HomeController extends GetxController {
   }
 
   Future<void> _fetchUserInfo() async {
-    await _userRepository.fetchUserInfo();
-    username.value = _userRepository.user!.username.toString();
+    final result = await _userRepository.fetchUserInfo();
+    if (result is Ok) {
+      username.value = _userRepository.user!.username.toString();
+    }
   }
 }

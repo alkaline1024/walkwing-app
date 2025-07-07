@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:walkwing/app/controllers/health_controller.dart';
 import 'package:walkwing/app/controllers/home_controller.dart';
+import 'package:walkwing/app/controllers/missed_coins_controller.dart';
 import 'package:walkwing/app/controllers/username_login_controller.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
@@ -45,7 +47,7 @@ class HomePage extends GetView<HomeController> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               const Text(
-                'You’re receive ',
+                "You're receive ",
                 style: TextStyle(fontSize: 16),
               ),
               Text(
@@ -122,6 +124,10 @@ class HomePage extends GetView<HomeController> {
                                         color: Colors.white,
                                       ),
                                     ),
+                                  ),
+                                  TextButton(
+                                    onPressed: _logout,
+                                    child: const Text('logout'),
                                   ),
                                 ],
                               ),
@@ -224,7 +230,8 @@ class HomePage extends GetView<HomeController> {
                                       SubmitButton(
                                         title: 'Claim Missed Coins',
                                         fontSize: 14,
-                                        onPressed: () {},
+                                        onPressed: () =>
+                                            _showMissedCoinsDialog(context),
                                       ),
                                     ],
                                   ),
@@ -436,5 +443,165 @@ class _StatCard extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+void _showMissedCoinsDialog(BuildContext context) {
+  final controller = Get.find<MissedCoinsController>();
+  showDialog(
+    context: context,
+    builder: (context) => MissedCoinsDialog(controller: controller),
+  );
+  controller.fetchMissedDays();
+}
+
+class MissedCoinsDialog extends StatelessWidget {
+  const MissedCoinsDialog({required this.controller, super.key});
+  final MissedCoinsController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      backgroundColor: Theme.of(context).colorScheme.surface,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Obx(() {
+          if (controller.isLoading.value) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          return ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 400),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Padding(
+                  padding: EdgeInsets.only(bottom: 12),
+                  child: Center(
+                    child: Text(
+                      "Don't miss out! Claim your coins,\nfor the last 3 days.",
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                  ),
+                ),
+                ...controller.missedDays.map((day) {
+                  return Card(
+                    margin: const EdgeInsets.symmetric(vertical: 8),
+                    child: Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(12),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: _MissedDayStatus(day: day),
+                          ),
+                          if (day.claimed)
+                            Center(
+                              child: Icon(
+                                Icons.check_circle,
+                                color: Theme.of(context).colorScheme.primary,
+                                size: 32,
+                              ),
+                            )
+                          else
+                            SubmitButton(
+                              title: 'Claim',
+                              onPressed: day.canClaim
+                                  ? () async {
+                                      await controller.claimDay(day);
+                                      await controller.fetchMissedDays();
+                                    }
+                                  : null,
+                            ),
+                        ],
+                      ),
+                    ),
+                  );
+                }),
+                const SizedBox(height: 16),
+                SubmitButton(
+                  title: 'Back to Homepage',
+                  onPressed: () => Navigator.of(context).pop(),
+                ),
+              ],
+            ),
+          );
+        }),
+      ),
+    );
+  }
+}
+
+class _MissedDayStatus extends StatelessWidget {
+  const _MissedDayStatus({required this.day});
+  final StepTransactions day;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          DateFormat('EEEE, MMM d').format(day.date),
+          style: const TextStyle(
+            fontWeight: FontWeight.bold,
+            fontSize: 16,
+          ),
+        ),
+        Text(
+          'Step Walked: ${day.steps}',
+          style: const TextStyle(fontSize: 12),
+        ),
+        _buildStatusText(context),
+      ],
+    );
+  }
+
+  Widget _buildStatusText(BuildContext context) {
+    if (day.claimed) {
+      return RichText(
+        text: TextSpan(
+          style: TextStyle(
+            color: Theme.of(context).colorScheme.primary,
+            fontSize: 12,
+            fontWeight: FontWeight.w400,
+          ),
+          children: <TextSpan>[
+            const TextSpan(text: 'Claimed '),
+            TextSpan(
+              text: '+${day.coins}',
+              style: const TextStyle(fontWeight: FontWeight.bold),
+            ),
+            const TextSpan(text: ' WW Coins '),
+          ],
+        ),
+      );
+    } else if (day.canClaim) {
+      return RichText(
+        text: TextSpan(
+          style: TextStyle(
+            color: Theme.of(context).colorScheme.primary,
+            fontSize: 12,
+            fontWeight: FontWeight.w400,
+          ),
+          children: <TextSpan>[
+            const TextSpan(text: 'Will received '),
+            TextSpan(
+              text: '+${day.coins}',
+              style: const TextStyle(fontWeight: FontWeight.bold),
+            ),
+            const TextSpan(text: ' WW Coin'),
+          ],
+        ),
+      );
+    } else {
+      return const Text(
+        'Cannot convert to WW Coin',
+        style: TextStyle(color: Colors.red, fontSize: 12),
+      );
+    }
   }
 }
