@@ -8,4 +8,5 @@ class AppRoutes {
   static const COUNTER = '/counter';
   static const REGISTRATION = '/auth/registration';
   static const HISTORY = '/history';
+  static const SHOP = '/shop';
 }

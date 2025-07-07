@@ -12,6 +12,8 @@ import 'package:walkwing/app/ui/pages/history/history_page.dart';
 import 'package:walkwing/app/ui/pages/home/home_page.dart';
 import 'package:walkwing/app/ui/pages/intro/intro_page.dart';
 import 'package:walkwing/app/ui/pages/registration/registration_page.dart';
+import 'package:walkwing/app/ui/pages/shop/shop_binding.dart';
+import 'package:walkwing/app/ui/pages/shop/shop_page.dart';
 import 'package:walkwing/app/ui/pages/unknown_route/unknown_route_page.dart';
 
 const _defaultTransition = Transition.native;
@@ -65,6 +67,12 @@ class AppPages {
       name: AppRoutes.HISTORY,
       page: () => const HistoryPage(),
       binding: HistoryBinding(),
+      transition: _defaultTransition,
+    ),
+    GetPage(
+      name: AppRoutes.SHOP,
+      page: () => const ShopPage(),
+      binding: ShopBinding(),
       transition: _defaultTransition,
     ),
   ];

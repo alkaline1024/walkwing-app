@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:walkwing/app/routes/app_routes.dart';
 
 class BottomNavBar extends StatelessWidget {
   const BottomNavBar({super.key, this.currentIndex = 0, this.onTap});
@@ -45,7 +47,7 @@ class BottomNavBar extends StatelessWidget {
             icon: Icons.store,
             label: 'Shops',
             active: currentIndex == 4,
-            onTap: () => onTap?.call(4),
+            onTap: () => Get.toNamed(AppRoutes.SHOP),
           ),
         ],
       ),
