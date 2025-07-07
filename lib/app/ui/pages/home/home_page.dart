@@ -251,28 +251,48 @@ class HomePage extends GetView<HomeController> {
                                     value: '10,000',
                                     icon: Icons.monetization_on,
                                     color: const Color(0xFFDEDEDE),
-                                    onTap: () {},
+                                    onTap: () {
+                                      Get.toNamed(
+                                        AppRoutes.HISTORY,
+                                        arguments: 0, // Carbon coins index
+                                      );
+                                    },
                                   ),
                                   _StatCard(
                                     title: 'Daily Carbon Reduction (g)',
                                     value: '10,000',
                                     icon: Icons.eco,
                                     color: const Color(0xFFA4B9BE),
-                                    onTap: () {},
+                                    onTap: () {
+                                      Get.toNamed(
+                                        AppRoutes.HISTORY,
+                                        arguments: 2, // Carbon reduction index
+                                      );
+                                    },
                                   ),
                                   _StatCard(
                                     title: 'WW Coins (24WW)',
                                     value: '10,000',
                                     icon: Icons.monetization_on,
                                     color: const Color(0xFFDEDEDE),
-                                    onTap: () {},
+                                    onTap: () {
+                                      Get.toNamed(
+                                        AppRoutes.HISTORY,
+                                        arguments: 1, // WW coins index
+                                      );
+                                    },
                                   ),
                                   _StatCard(
                                     title: 'Calories Burned Today (Cal)',
                                     value: '200',
                                     icon: Icons.local_fire_department,
                                     color: const Color(0xFFDCF34D),
-                                    onTap: () {},
+                                    onTap: () {
+                                      Get.toNamed(
+                                        AppRoutes.HISTORY,
+                                        arguments: 3, // Calories burned index
+                                      );
+                                    },
                                   ),
                                 ],
                               ),

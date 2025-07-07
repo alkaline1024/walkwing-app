@@ -7,4 +7,5 @@ class AppRoutes {
   static const UNKNOWN = '/404';
   static const COUNTER = '/counter';
   static const REGISTRATION = '/auth/registration';
+  static const HISTORY = '/history';
 }

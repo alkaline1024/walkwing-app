@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:walkwing/app/bindings/counter_binding.dart';
+import 'package:walkwing/app/bindings/history_binding.dart';
 import 'package:walkwing/app/bindings/home_binding.dart';
 import 'package:walkwing/app/controllers/registration_controller.dart';
 import 'package:walkwing/app/middlewares/auth_guard.dart';
@@ -7,6 +8,7 @@ import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/pages/auth/login_option_page.dart';
 import 'package:walkwing/app/ui/pages/auth/username_login_page.dart';
 import 'package:walkwing/app/ui/pages/counter/counter_page.dart';
+import 'package:walkwing/app/ui/pages/history/history_page.dart';
 import 'package:walkwing/app/ui/pages/home/home_page.dart';
 import 'package:walkwing/app/ui/pages/intro/intro_page.dart';
 import 'package:walkwing/app/ui/pages/registration/registration_page.dart';
@@ -57,6 +59,12 @@ class AppPages {
       binding: BindingsBuilder.put(
         () => RegistrationController(authRepository: Get.find()),
       ),
+      transition: _defaultTransition,
+    ),
+    GetPage(
+      name: AppRoutes.HISTORY,
+      page: () => const HistoryPage(),
+      binding: HistoryBinding(),
       transition: _defaultTransition,
     ),
   ];
