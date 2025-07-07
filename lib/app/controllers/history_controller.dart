@@ -1,5 +1,11 @@
 import 'package:get/get.dart';
 
+class HistoryItem {
+  const HistoryItem({required this.title, required this.coin});
+  final String title;
+  final int coin;
+}
+
 class HistoryController extends GetxController {
   final List<String> categories = const [
     'Carbon coins',
@@ -21,17 +27,38 @@ class HistoryController extends GetxController {
   final Rx<DateTime?> selectedDate = Rx<DateTime?>(DateTime.now());
 
   // Dummy data for demonstration
-  final Map<String, List<String>> data = {
-    'Carbon coins': List.generate(10, (i) => 'Carbon Coin Item 0  ${i + 1}'),
-    'WW coins': List.generate(8, (i) => 'WW Coin Item   ${i + 1}'),
-    'Carbon Reduction': List.generate(5, (i) => 'Category 3 Item   ${i + 1}'),
-    'Calories Burning': List.generate(3, (i) => 'Category 4 Item   ${i + 1}'),
+  final Map<String, List<HistoryItem>> data = {
+    'Carbon coins': List.generate(
+      10,
+      (i) => HistoryItem(
+        title: 'Carbon Coin Item 2${i + 1}',
+        coin: 1000 + i * 10,
+      ),
+    ),
+    'WW coins': List.generate(
+      8,
+      (i) => HistoryItem(title: 'WW Coin Item 2${i + 1}', coin: 2000 + i * 20),
+    ),
+    'Carbon Reduction': List.generate(
+      5,
+      (i) => HistoryItem(
+        title: 'Carbon Reduction Item 2${i + 1}',
+        coin: 3000 + i * 30,
+      ),
+    ),
+    'Calories Burning': List.generate(
+      3,
+      (i) => HistoryItem(
+        title: 'Calories Burning Item 2${i + 1}',
+        coin: 4000 + i * 40,
+      ),
+    ),
   };
 
   set selectedCategory(int index) => selectedCategoryIndex.value = index;
 
   set selectDate(DateTime? date) => selectedDate.value = date;
 
-  List<String> get currentItems =>
+  List<HistoryItem> get currentItems =>
       data[categories[selectedCategoryIndex.value]] ?? [];
 }
