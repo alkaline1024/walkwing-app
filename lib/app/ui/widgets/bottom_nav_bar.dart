@@ -23,7 +23,7 @@ class BottomNavBar extends StatelessWidget {
             icon: Icons.home,
             label: 'Home',
             active: currentIndex == 0,
-            onTap: () => onTap?.call(0),
+            onTap: () => Get.offAllNamed(AppRoutes.HOME),
           ),
           _NavBarItem(
             icon: Icons.emoji_events,
@@ -47,7 +47,7 @@ class BottomNavBar extends StatelessWidget {
             icon: Icons.store,
             label: 'Shops',
             active: currentIndex == 4,
-            onTap: () => Get.toNamed(AppRoutes.SHOP),
+            onTap: () => Get.offAllNamed(AppRoutes.SHOP),
           ),
         ],
       ),
