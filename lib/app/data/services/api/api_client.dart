@@ -37,6 +37,8 @@ class AuthInterceptor implements Interceptor {
 
     final response = await chain.proceed(request);
 
+    if (!response.isSuccessful) logger.e(response.error);
+
     if (response.statusCode == HttpStatus.unauthorized) {
       _repo.logout();
       // Navigate to some login page or just request new token
@@ -62,8 +64,9 @@ class ApiAuthenticator implements Authenticator {
         'request Retry-Count: ${request.headers['Retry-Count'] ?? 0}\n'
         '$originalRequest');
 
-    // 401
-    if (response.statusCode == HttpStatus.unauthorized) {
+    // 401 && 403
+    if (response.statusCode == HttpStatus.unauthorized ||
+        response.statusCode == HttpStatus.forbidden) {
       // Trying to update token only 1 time
       if (request.headers['Retry-Count'] != null) {
         logger.d(
@@ -73,12 +76,12 @@ class ApiAuthenticator implements Authenticator {
       }
 
       try {
-        final newToken = await _refreshToken();
+        final authHeader = await _refreshToken();
 
         return applyHeaders(
           request,
           {
-            HttpHeaders.authorizationHeader: newToken,
+            HttpHeaders.authorizationHeader: authHeader,
             // Setting the retry count to not end up in an infinite loop
             // of unsuccessful updates
             'Retry-Count': '1',
@@ -104,8 +107,8 @@ class ApiAuthenticator implements Authenticator {
     _completer = completer;
 
     _repo.refreshAccessToken().then((_) {
-      // Completing with a new token
-      completer?.complete(_repo.accessToken);
+      // Completing with a new authHeader
+      completer?.complete(_repo.authHeader);
     }).onError((error, stackTrace) {
       // Completing with an error
       completer?.completeError(error ?? 'Refresh token error', stackTrace);
@@ -115,10 +118,8 @@ class ApiAuthenticator implements Authenticator {
   }
 
   @override
-  AuthenticationCallback? get onAuthenticationFailed =>
-      throw UnimplementedError();
+  AuthenticationCallback? get onAuthenticationFailed => null;
 
   @override
-  AuthenticationCallback? get onAuthenticationSuccessful =>
-      throw UnimplementedError();
+  AuthenticationCallback? get onAuthenticationSuccessful => null;
 }

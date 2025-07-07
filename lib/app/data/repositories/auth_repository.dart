@@ -47,6 +47,7 @@ class AuthRepository {
 
   /// Fetch refresh token from storage
   void _fetchRefreshToken() {
+    _refreshToken = null;
     final result = _getStorageService.fetchRefreshToken();
     switch (result) {
       case Ok<String?>():
