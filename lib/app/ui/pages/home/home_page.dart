@@ -238,50 +238,41 @@ class HomePage extends GetView<HomeController> {
                                 ),
                               ),
                               // Stats Cards
-                              const Column(
-                                spacing: 16,
+                              GridView.count(
+                                crossAxisCount: 2,
+                                shrinkWrap: true,
+                                physics: const NeverScrollableScrollPhysics(),
+                                mainAxisSpacing: 16,
+                                crossAxisSpacing: 12,
+                                childAspectRatio: 1.3,
                                 children: [
-                                  Row(
-                                    children: [
-                                      Expanded(
-                                        child: _StatCard(
-                                          title: 'Carbon Coins (24CC)',
-                                          value: '10,000',
-                                          icon: Icons.monetization_on,
-                                          color: Color(0xFFDEDEDE),
-                                        ),
-                                      ),
-                                      SizedBox(width: 12),
-                                      Expanded(
-                                        child: _StatCard(
-                                          title: 'Daily Carbon Reduction (g)',
-                                          value: '10,000',
-                                          icon: Icons.eco,
-                                          color: Color(0xFFA4B9BE),
-                                        ),
-                                      ),
-                                    ],
+                                  _StatCard(
+                                    title: 'Carbon Coins (24CC)',
+                                    value: '10,000',
+                                    icon: Icons.monetization_on,
+                                    color: const Color(0xFFDEDEDE),
+                                    onTap: () {},
                                   ),
-                                  Row(
-                                    children: [
-                                      Expanded(
-                                        child: _StatCard(
-                                          title: 'WW Coins ( 24WW)',
-                                          value: '10,000',
-                                          icon: Icons.monetization_on,
-                                          color: Color(0xFFDEDEDE),
-                                        ),
-                                      ),
-                                      SizedBox(width: 12),
-                                      Expanded(
-                                        child: _StatCard(
-                                          title: 'Calories Burned Today (Cal)',
-                                          value: '200',
-                                          icon: Icons.local_fire_department,
-                                          color: Color(0xFFDCF34D),
-                                        ),
-                                      ),
-                                    ],
+                                  _StatCard(
+                                    title: 'Daily Carbon Reduction (g)',
+                                    value: '10,000',
+                                    icon: Icons.eco,
+                                    color: const Color(0xFFA4B9BE),
+                                    onTap: () {},
+                                  ),
+                                  _StatCard(
+                                    title: 'WW Coins (24WW)',
+                                    value: '10,000',
+                                    icon: Icons.monetization_on,
+                                    color: const Color(0xFFDEDEDE),
+                                    onTap: () {},
+                                  ),
+                                  _StatCard(
+                                    title: 'Calories Burned Today (Cal)',
+                                    value: '200',
+                                    icon: Icons.local_fire_department,
+                                    color: const Color(0xFFDCF34D),
+                                    onTap: () {},
                                   ),
                                 ],
                               ),
@@ -400,47 +391,52 @@ class _StatCard extends StatelessWidget {
     required this.value,
     required this.icon,
     required this.color,
+    required this.onTap,
   });
   final String title;
   final String value;
   final IconData icon;
   final Color color;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Container(
-      // Remove fixed width/height, use constraints for responsiveness
-      constraints: const BoxConstraints(minHeight: 106),
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            title,
-            style: theme.textTheme.bodyMedium
-                ?.copyWith(color: Colors.black, fontSize: 14),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
-          const SizedBox(height: 8),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                value,
-                style: theme.textTheme.titleMedium
-                    ?.copyWith(color: Colors.black, fontSize: 20),
-              ),
-              Icon(icon, size: 32, color: Colors.black),
-            ],
-          ),
-        ],
+    return InkWell(
+      borderRadius: BorderRadius.circular(16),
+      onTap: onTap,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 106),
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              title,
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(color: Colors.black, fontSize: 14),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+            const SizedBox(height: 8),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  value,
+                  style: theme.textTheme.titleMedium
+                      ?.copyWith(color: Colors.black, fontSize: 20),
+                ),
+                Icon(icon, size: 32, color: Colors.black),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
