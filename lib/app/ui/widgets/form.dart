@@ -174,6 +174,7 @@ class AppDateTimePickerFormField extends StatelessWidget {
     this.onSaved,
     this.additionalValidators,
     this.inputType = InputType.both,
+    this.initialDate,
     super.key,
   });
   final String label;
@@ -185,6 +186,7 @@ class AppDateTimePickerFormField extends StatelessWidget {
   final FormFieldSetter<DateTime>? onSaved;
   final List<FormFieldValidator<DateTime>>? additionalValidators;
   final InputType inputType;
+  final DateTime? initialDate;
 
   @override
   Widget build(BuildContext context) {
@@ -218,6 +220,7 @@ class AppDateTimePickerFormField extends StatelessWidget {
             if (required) FormBuilderValidators.required(),
             ...?additionalValidators,
           ]),
+          initialDate: initialDate,
           onSaved: onSaved,
           onChanged: onChanged,
         ),
