@@ -47,14 +47,16 @@ class HomePage extends GetView<HomeController> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               const Text(
-                "You're receive ",
+                "You've received ",
                 style: TextStyle(fontSize: 16),
               ),
-              Text(
-                'xxx WW Coins',
-                style: TextStyle(
-                  color: Theme.of(context).colorScheme.primary,
-                  fontSize: 16,
+              Obx(
+                () => Text(
+                  '${controller.claimableCoinsToday} WW Coins',
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.primary,
+                    fontSize: 16,
+                  ),
                 ),
               ),
             ],
@@ -165,7 +167,7 @@ class HomePage extends GetView<HomeController> {
                                             ),
                                             Obx(
                                               () => Text(
-                                                '${controller.wwCoins.value} '
+                                                '${controller.claimableCoinsToday}'
                                                 'WW Coins (\u0024WW)',
                                                 style: const TextStyle(
                                                   fontSize: 14,
@@ -198,7 +200,10 @@ class HomePage extends GetView<HomeController> {
                                   SubmitButton(
                                     icon: const Icon(Icons.waving_hand_sharp),
                                     title: 'Claim your coins',
-                                    onPressed: () => _claimCoins(context),
+                                    onPressed:
+                                        controller.claimableCoinsToday > 0
+                                            ? () => _claimCoins(context)
+                                            : null,
                                   ),
                                 ],
                               ),
@@ -254,7 +259,7 @@ class HomePage extends GetView<HomeController> {
                                 children: [
                                   Obx(
                                     () => _StatCard(
-                                      title: 'Carbon Coins (24CC)',
+                                      title: 'Carbon Coins (\u0024CC)',
                                       value: controller.carbonCoins.value
                                           .toStringAsFixed(1),
                                       icon: Icons.monetization_on,

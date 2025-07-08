@@ -20,6 +20,7 @@ class HomeController extends GetxController {
   final RxInt calories = 0.obs;
   final RxDouble carbonReduction = 0.0.obs; // in grams
   final RxDouble carbonCoins = 0.0.obs;
+  final RxInt claimedCoinsToday = 0.obs;
 
   static const int stepsPerWWCoin = 100;
   static const int stepsPer50Kcal = 1000;
@@ -28,6 +29,9 @@ class HomeController extends GetxController {
   static const double stepsPerKm = 1312; // average steps per km (approximate)
   static const double co2PerStep = co2PerKm / stepsPerKm;
   static const double gramsPerCarbonCoin = 100;
+
+  int get claimableCoinsToday =>
+      (wwCoins.value - claimedCoinsToday.value).clamp(0, wwCoins.value);
 
   @override
   Future<void> onInit() async {
@@ -48,6 +52,7 @@ class HomeController extends GetxController {
   Future<void> fetchAll() async {
     await _fetchTotalSteps();
     await _fetchUserInfo();
+    await _fetchClaimedCoinsToday();
   }
 
   Future<void> _fetchTotalSteps() async {
@@ -59,5 +64,10 @@ class HomeController extends GetxController {
     if (result is Ok) {
       username.value = _userRepository.user!.username.toString();
     }
+  }
+
+  Future<void> _fetchClaimedCoinsToday() async {
+    final coins = await _userRepository.fetchClaimedCoinsToday();
+    claimedCoinsToday.value = coins;
   }
 }

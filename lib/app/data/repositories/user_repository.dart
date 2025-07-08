@@ -25,4 +25,40 @@ class UserRepository {
       return Result.error(AppException(response.error!));
     }
   }
+
+  /// Fetch the number of coins claimed today from wallet transactions
+  Future<int> fetchClaimedCoinsToday() async {
+    if (_user == null) {
+      await fetchUserInfo();
+    }
+    final walletId = _user?.wallet;
+    if (walletId == null) return 0;
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final tomorrow = today.add(const Duration(days: 1));
+    final startedDate = today.toIso8601String().split('T').first;
+    final endedDate = tomorrow.toIso8601String().split('T').first;
+    final response = await _api.apiV1WalletsWalletIdTransactionsGet(
+      walletId: walletId,
+      startedDate: startedDate,
+      endedDate: endedDate,
+      page: 1,
+      size: 100,
+    );
+    if (response.isSuccessful && response.body != null) {
+      final items = response.body!.items;
+      var sum = 0;
+      for (final tx in items) {
+        if (tx.coins is int) {
+          sum += tx.coins as int;
+        } else if (tx.coins is double) {
+          sum += (tx.coins as double).toInt();
+        } else if (tx.coins != null) {
+          sum += int.tryParse(tx.coins.toString()) ?? 0;
+        }
+      }
+      return sum;
+    }
+    return 0;
+  }
 }
