@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
 import 'package:health/health.dart';
 import 'package:walkwing/app/utils/logger.dart';
@@ -8,6 +9,8 @@ class HealthController extends GetxController {
   final _health = Health();
   final RxInt totalSteps = 0.obs;
   final List<HealthDataType> types = [HealthDataType.STEPS];
+  bool allowManualRecord =
+      dotenv.getBool('HEALTH_ALLOW_MANUAL_RECORD', fallback: false);
   final List<RecordingMethod> recordingMethodFilter = [
     RecordingMethod.manual,
     RecordingMethod.unknown,
@@ -36,7 +39,7 @@ class HealthController extends GetxController {
                 midnight,
                 now,
                 // work only on IOS, have issue on android
-                includeManualEntry: false,
+                includeManualEntry: allowManualRecord,
               ) ??
               0;
         } else if (Platform.isAndroid) {
@@ -66,7 +69,7 @@ class HealthController extends GetxController {
         types: [HealthDataType.STEPS],
         startTime: startTime,
         endTime: endTime,
-        recordingMethodsToFilter: filter,
+        recordingMethodsToFilter: !allowManualRecord ? filter : [],
       );
       dataPoints = _health.removeDuplicates(dataPoints);
       var steps = 0;

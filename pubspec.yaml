@@ -18,6 +18,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   flutter_screenutil: ^5.9.3
+  flutter_dotenv: ^5.1.0
   form_builder_validators: ^11.1.2
   freezed_annotation: ^3.0.0
   get: 4.7.2
@@ -70,5 +71,6 @@ flutter:
     - assets/icons/
     - assets/images/
     - assets/animation/
+    - .env
   uses-material-design: true
   generate: true

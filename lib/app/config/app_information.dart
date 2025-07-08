@@ -1,9 +1,11 @@
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:logger/logger.dart';
 
 class AppInformation {
   static const name = 'walkwing';
   static const title = 'Walkwing';
-  static const apiURI = 'http://localhost:8080';
+  static String get apiURI =>
+      dotenv.get('API_URI', fallback: 'http://localhost:8080');
   static const appIdAndroid = '';
   static const appIdIos = '';
   static const logLevel = Level.trace;
