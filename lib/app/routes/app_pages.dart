@@ -2,10 +2,12 @@ import 'package:get/get.dart';
 import 'package:walkwing/app/bindings/counter_binding.dart';
 import 'package:walkwing/app/bindings/history_binding.dart';
 import 'package:walkwing/app/bindings/home_binding.dart';
+import 'package:walkwing/app/bindings/otp_binding.dart';
 import 'package:walkwing/app/controllers/registration_controller.dart';
 import 'package:walkwing/app/middlewares/auth_guard.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/pages/auth/login_option_page.dart';
+import 'package:walkwing/app/ui/pages/auth/otp_page.dart';
 import 'package:walkwing/app/ui/pages/auth/username_login_page.dart';
 import 'package:walkwing/app/ui/pages/counter/counter_page.dart';
 import 'package:walkwing/app/ui/pages/history/history_page.dart';
@@ -74,6 +76,11 @@ class AppPages {
       page: () => const ShopPage(),
       binding: ShopBinding(),
       transition: _defaultTransition,
+    ),
+    GetPage(
+      name: AppRoutes.OTP,
+      page: () => const OtpPage(),
+      binding: OtpBinding(),
     ),
   ];
 }

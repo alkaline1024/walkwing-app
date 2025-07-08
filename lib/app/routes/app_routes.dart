@@ -1,5 +1,6 @@
 // ignore_for_file: constant_identifier_names
 class AppRoutes {
+  static const OTP = '/auth/otp';
   static const LOGIN_OPTION = '/auth/option';
   static const USERNAME_LOGIN = '/auth/sign-in';
   static const INTRO = '/intro';

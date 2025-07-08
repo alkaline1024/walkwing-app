@@ -131,6 +131,10 @@ class HomePage extends GetView<HomeController> {
                                     onPressed: _logout,
                                     child: const Text('logout'),
                                   ),
+                                  TextButton(
+                                    onPressed: () => Get.toNamed(AppRoutes.OTP),
+                                    child: const Text('OTP'),
+                                  ),
                                 ],
                               ),
                               Row(
