@@ -163,12 +163,14 @@ class HomePage extends GetView<HomeController> {
                                             const Text(
                                               'Can be converted into ',
                                             ),
-                                            Text(
-                                              '${controller.wwCoins.value} '
-                                              'WW Coins (\u0024WW)',
-                                              style: const TextStyle(
-                                                fontSize: 14,
-                                                color: Color(0xFF01DF71),
+                                            Obx(
+                                              () => Text(
+                                                '${controller.wwCoins.value} '
+                                                'WW Coins (\u0024WW)',
+                                                style: const TextStyle(
+                                                  fontSize: 14,
+                                                  color: Color(0xFF01DF71),
+                                                ),
                                               ),
                                             ),
                                           ],
