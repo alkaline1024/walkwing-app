@@ -158,12 +158,15 @@ class HomePage extends GetView<HomeController> {
                                           ),
                                         ),
                                         const SizedBox(height: 4),
-                                        const Row(
+                                        Row(
                                           children: [
-                                            Text('Can be converted into '),
+                                            const Text(
+                                              'Can be converted into ',
+                                            ),
                                             Text(
-                                              '100 WW Coins (\u0024WW)',
-                                              style: TextStyle(
+                                              '${controller.wwCoins.value} '
+                                              'WW Coins (\u0024WW)',
+                                              style: const TextStyle(
                                                 fontSize: 14,
                                                 color: Color(0xFF01DF71),
                                               ),
@@ -239,6 +242,7 @@ class HomePage extends GetView<HomeController> {
                               ),
                               // Stats Cards
                               GridView.count(
+                                padding: EdgeInsets.zero,
                                 crossAxisCount: 2,
                                 shrinkWrap: true,
                                 physics: const NeverScrollableScrollPhysics(),
@@ -246,95 +250,111 @@ class HomePage extends GetView<HomeController> {
                                 crossAxisSpacing: 12,
                                 childAspectRatio: 1.3,
                                 children: [
-                                  _StatCard(
-                                    title: 'Carbon Coins (24CC)',
-                                    value: '10,000',
-                                    icon: Icons.monetization_on,
-                                    color: const Color(0xFFDEDEDE),
-                                    onTap: () {
-                                      Get.toNamed(
-                                        AppRoutes.HISTORY,
-                                        arguments: 0, // Carbon coins index
-                                      );
-                                    },
+                                  Obx(
+                                    () => _StatCard(
+                                      title: 'Carbon Coins (24CC)',
+                                      value: controller.carbonCoins.value
+                                          .toStringAsFixed(1),
+                                      icon: Icons.monetization_on,
+                                      color: const Color(0xFFDEDEDE),
+                                      onTap: () {
+                                        Get.toNamed(
+                                          AppRoutes.HISTORY,
+                                          arguments: 0, // Carbon coins index
+                                        );
+                                      },
+                                    ),
                                   ),
-                                  _StatCard(
-                                    title: 'Daily Carbon Reduction (g)',
-                                    value: '10,000',
-                                    icon: Icons.eco,
-                                    color: const Color(0xFFA4B9BE),
-                                    onTap: () {
-                                      Get.toNamed(
-                                        AppRoutes.HISTORY,
-                                        arguments: 2, // Carbon reduction index
-                                      );
-                                    },
+                                  Obx(
+                                    () => _StatCard(
+                                      title: 'Daily Carbon Reduction (g)',
+                                      value: controller.carbonReduction.value
+                                          .toStringAsFixed(1),
+                                      icon: Icons.eco,
+                                      color: const Color(0xFFA4B9BE),
+                                      onTap: () {
+                                        Get.toNamed(
+                                          AppRoutes.HISTORY,
+                                          arguments:
+                                              2, // Carbon reduction index
+                                        );
+                                      },
+                                    ),
                                   ),
-                                  _StatCard(
-                                    title: 'WW Coins (24WW)',
-                                    value: '10,000',
-                                    icon: Icons.monetization_on,
-                                    color: const Color(0xFFDEDEDE),
-                                    onTap: () {
-                                      Get.toNamed(
-                                        AppRoutes.HISTORY,
-                                        arguments: 1, // WW coins index
-                                      );
-                                    },
+                                  Obx(
+                                    () => _StatCard(
+                                      title: r'WW Coins ($WW)',
+                                      value:
+                                          controller.wwCoins.value.toString(),
+                                      icon: Icons.monetization_on,
+                                      color: const Color(0xFFDEDEDE),
+                                      onTap: () {
+                                        Get.toNamed(
+                                          AppRoutes.HISTORY,
+                                          arguments: 1, // WW coins index
+                                        );
+                                      },
+                                    ),
                                   ),
-                                  _StatCard(
-                                    title: 'Calories Burned Today (Cal)',
-                                    value: '200',
-                                    icon: Icons.local_fire_department,
-                                    color: const Color(0xFFDCF34D),
-                                    onTap: () {
-                                      Get.toNamed(
-                                        AppRoutes.HISTORY,
-                                        arguments: 3, // Calories burned index
-                                      );
-                                    },
+                                  Obx(
+                                    () => _StatCard(
+                                      title: 'Calories Burned Today (Cal)',
+                                      value:
+                                          controller.calories.value.toString(),
+                                      icon: Icons.local_fire_department,
+                                      color: const Color(0xFFDCF34D),
+                                      onTap: () {
+                                        Get.toNamed(
+                                          AppRoutes.HISTORY,
+                                          arguments: 3, // Calories burned index
+                                        );
+                                      },
+                                    ),
                                   ),
                                 ],
                               ),
                               // Total Coins Earned
-                              Container(
-                                width: double.infinity,
-                                decoration: BoxDecoration(
-                                  color: const Color(0xFF1F292B),
-                                  borderRadius: BorderRadius.circular(16),
-                                ),
-                                padding: const EdgeInsets.all(16),
-                                child: const Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      'Total Coins Earned(Carbon Coins + WW Coins)',
-                                      style: TextStyle(
-                                        fontSize: 16,
-                                        color: Colors.white,
+                              Obx(
+                                () => Container(
+                                  decoration: BoxDecoration(
+                                    color: const Color(0xFF1F292B),
+                                    borderRadius: BorderRadius.circular(16),
+                                  ),
+                                  padding: const EdgeInsets.all(16),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      const Text(
+                                        'Total Coins Earned(Carbon Coins + WW Coins)',
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          color: Colors.white,
+                                        ),
+                                        overflow: TextOverflow.ellipsis,
                                       ),
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                    SizedBox(width: 8),
-                                    Row(
-                                      children: [
-                                        Expanded(
-                                          child: Text(
-                                            '10,000',
-                                            style: TextStyle(
-                                              fontSize: 30,
-                                              color: Color(0xFF01DF71),
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: Text(
+                                              (controller.carbonCoins.value +
+                                                      controller.wwCoins.value)
+                                                  .toStringAsFixed(2),
+                                              style: const TextStyle(
+                                                fontSize: 30,
+                                                color: Color(0xFF01DF71),
+                                              ),
                                             ),
                                           ),
-                                        ),
-                                        Icon(
-                                          Icons.monetization_on,
-                                          size: 40,
-                                          color: Color(0xFF01DF71),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
+                                          const Icon(
+                                            Icons.monetization_on,
+                                            size: 40,
+                                            color: Color(0xFF01DF71),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
                               // Highlight Challenges
@@ -426,34 +446,46 @@ class _StatCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(16),
       onTap: onTap,
       child: Container(
-        constraints: const BoxConstraints(minHeight: 106),
+        constraints: const BoxConstraints(minHeight: 120),
         decoration: BoxDecoration(
           color: color,
           borderRadius: BorderRadius.circular(16),
         ),
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
+        child: Stack(
           children: [
-            Text(
-              title,
-              style: theme.textTheme.bodyMedium
-                  ?.copyWith(color: Colors.black, fontSize: 14),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
-            const SizedBox(height: 8),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  value,
-                  style: theme.textTheme.titleMedium
-                      ?.copyWith(color: Colors.black, fontSize: 20),
+            // Header at the top
+            Padding(
+              padding: const EdgeInsets.only(top: 12, left: 16, right: 16),
+              child: Text(
+                title,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: Colors.black,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 13,
                 ),
-                Icon(icon, size: 32, color: Colors.black),
-              ],
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            // Value and icon centered, but with top padding to avoid header
+            Center(
+              child: Padding(
+                padding: const EdgeInsets.only(top: 32, left: 16, right: 16),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      value,
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        color: Colors.black,
+                        fontSize: 28,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    Icon(icon, size: 44, color: Colors.black),
+                  ],
+                ),
+              ),
             ),
           ],
         ),
