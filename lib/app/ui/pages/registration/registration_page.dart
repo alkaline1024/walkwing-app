@@ -388,60 +388,161 @@ class PersonalStepForm extends StatelessWidget {
           const SizedBox(height: _stepSpacing),
           const _CountryPicker(label: 'Country', required: true),
           const SizedBox(height: _stepSpacing),
-          Row(
-            children: [
-              Expanded(
-                child: AppTextFormField(
-                  name: 'province',
-                  label: 'Province',
-                  required: true,
-                  hintText: 'Enter your province',
-                  initialValue: controller.province.value,
-                  onSaved: (v) => controller.province.value = v ?? '',
-                ),
-              ),
-              const SizedBox(width: _stepSpacing),
-              Expanded(
-                child: AppTextFormField(
-                  name: 'district',
-                  label: 'District',
-                  required: true,
-                  hintText: 'Enter your district',
-                  initialValue: controller.district.value,
-                  onSaved: (v) => controller.district.value = v ?? '',
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: _stepSpacing),
-          Row(
-            children: [
-              Expanded(
-                child: AppTextFormField(
-                  name: 'subDistrict',
-                  label: 'Subdistrict',
-                  required: true,
-                  hintText: 'Enter your subdistrict',
-                  initialValue: controller.subdistrict.value,
-                  onSaved: (v) => controller.subdistrict.value = v ?? '',
-                ),
-              ),
-              const SizedBox(width: _stepSpacing),
-              Expanded(
-                child: AppTextFormField(
-                  name: 'zipCode',
-                  label: 'Zip Code',
-                  required: true,
-                  hintText: 'Enter your zip code',
-                  initialValue: controller.zipCode.value,
-                  onSaved: (v) => controller.zipCode.value = v ?? '',
-                  additionalValidators: [
-                    FormBuilderValidators.zipCode(),
-                  ],
-                ),
-              ),
-            ],
-          ),
+          Obx(() {
+            if (controller.isThailand.value) {
+              return Column(
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: AppDropdownButtonFormField<String>(
+                          label: 'Province',
+                          required: true,
+                          items: controller.provinceList
+                              .map(
+                                (p) =>
+                                    DropdownMenuItem(value: p, child: Text(p)),
+                              )
+                              .toList(),
+                          value: controller.province.value.isNotEmpty
+                              ? controller.province.value
+                              : null,
+                          onChanged: controller.updateProvince,
+                        ),
+                      ),
+                      const SizedBox(width: _stepSpacing),
+                      Expanded(
+                        child: AppDropdownButtonFormField<String>(
+                          label: 'District',
+                          required: true,
+                          items: controller.districtList
+                              .map(
+                                (d) =>
+                                    DropdownMenuItem(value: d, child: Text(d)),
+                              )
+                              .toList(),
+                          value: controller.district.value.isNotEmpty
+                              ? controller.district.value
+                              : null,
+                          onChanged: controller.province.value.isNotEmpty
+                              ? controller.updateDistrict
+                              : null,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: _stepSpacing),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: AppDropdownButtonFormField<String>(
+                          label: 'Subdistrict',
+                          required: true,
+                          items: controller.subdistrictList
+                              .map(
+                                (s) =>
+                                    DropdownMenuItem(value: s, child: Text(s)),
+                              )
+                              .toList(),
+                          value: controller.subdistrict.value.isNotEmpty
+                              ? controller.subdistrict.value
+                              : null,
+                          onChanged: controller.district.value.isNotEmpty
+                              ? controller.updateSubdistrict
+                              : null,
+                        ),
+                      ),
+                      const SizedBox(width: _stepSpacing),
+                      Expanded(
+                        child: AppDropdownButtonFormField<String>(
+                          label: 'Zip Code',
+                          required: true,
+                          items: controller.zipCodeList
+                              .map(
+                                (z) =>
+                                    DropdownMenuItem(value: z, child: Text(z)),
+                              )
+                              .toList(),
+                          value: controller.zipCode.value.isNotEmpty
+                              ? controller.zipCode.value
+                              : null,
+                          onChanged: controller.subdistrict.value.isNotEmpty
+                              ? controller.updateZipCode
+                              : null,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              );
+            } else {
+              // Fallback to manual entry for global
+              return Column(
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: AppTextFormField(
+                          name: 'province',
+                          label: 'Province',
+                          required: true,
+                          hintText: 'Enter your province',
+                          initialValue: controller.province.value,
+                          onChanged: (v) => controller.province.value = v ?? '',
+                          onSaved: (v) => controller.province.value = v ?? '',
+                        ),
+                      ),
+                      const SizedBox(width: _stepSpacing),
+                      Expanded(
+                        child: AppTextFormField(
+                          name: 'district',
+                          label: 'District',
+                          required: true,
+                          hintText: 'Enter your district',
+                          initialValue: controller.district.value,
+                          onChanged: (v) => controller.district.value = v ?? '',
+                          onSaved: (v) => controller.district.value = v ?? '',
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: _stepSpacing),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: AppTextFormField(
+                          name: 'subDistrict',
+                          label: 'Subdistrict',
+                          required: true,
+                          hintText: 'Enter your subdistrict',
+                          initialValue: controller.subdistrict.value,
+                          onChanged: (v) =>
+                              controller.subdistrict.value = v ?? '',
+                          onSaved: (v) =>
+                              controller.subdistrict.value = v ?? '',
+                        ),
+                      ),
+                      const SizedBox(width: _stepSpacing),
+                      Expanded(
+                        child: AppTextFormField(
+                          name: 'zipCode',
+                          label: 'Zip Code',
+                          required: true,
+                          hintText: 'Enter your zip code',
+                          initialValue: controller.zipCode.value,
+                          onChanged: (v) => controller.zipCode.value = v ?? '',
+                          onSaved: (v) => controller.zipCode.value = v ?? '',
+                          additionalValidators: [
+                            FormBuilderValidators.zipCode(),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              );
+            }
+          }),
           const SizedBox(height: _stepSpacing),
           AppDropdownButtonFormField(
             label: 'Gender',

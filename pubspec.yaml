@@ -71,6 +71,8 @@ flutter:
     - assets/icons/
     - assets/images/
     - assets/animation/
+    - assets/thailand/geography.json
     - .env
   uses-material-design: true
   generate: true
+  default-flavor: production

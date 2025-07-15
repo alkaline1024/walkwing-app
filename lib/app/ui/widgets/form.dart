@@ -97,6 +97,7 @@ class AppDropdownButtonFormField<T> extends StatelessWidget {
     this.autovalidateMode,
     this.decoration,
     this.onTap,
+    this.isExpanded = false,
     super.key,
   });
   final String label;
@@ -110,6 +111,7 @@ class AppDropdownButtonFormField<T> extends StatelessWidget {
   final AutovalidateMode? autovalidateMode;
   final InputDecoration? decoration;
   final void Function()? onTap;
+  final bool isExpanded;
 
   @override
   Widget build(BuildContext context) {
@@ -130,6 +132,7 @@ class AppDropdownButtonFormField<T> extends StatelessWidget {
           ],
         ),
         DropdownButtonFormField<T>(
+          isExpanded: isExpanded,
           items: items.map((item) {
             return DropdownMenuItem<T>(
               value: item.value,
