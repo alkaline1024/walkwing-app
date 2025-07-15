@@ -23,7 +23,7 @@ class SubmitButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return ElevatedButton.icon(
       style: ElevatedButton.styleFrom(
-        padding: padding ?? const EdgeInsets.fromLTRB(16, 8, 16, 8),
+        padding: padding,
         backgroundColor: Theme.of(context).colorScheme.primary,
         foregroundColor: Colors.black,
         shape: RoundedRectangleBorder(

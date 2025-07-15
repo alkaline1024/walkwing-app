@@ -20,6 +20,7 @@ class AppTextFormField extends StatelessWidget {
     this.onTap,
     this.controller,
     this.autovalidateMode,
+    this.initialValue,
     super.key,
   });
 
@@ -37,6 +38,7 @@ class AppTextFormField extends StatelessWidget {
   final VoidCallback? onTap;
   final TextEditingController? controller;
   final AutovalidateMode? autovalidateMode;
+  final String? initialValue;
 
   @override
   Widget build(BuildContext context) {
@@ -67,6 +69,7 @@ class AppTextFormField extends StatelessWidget {
           onChanged: onChanged,
           onSaved: onSaved,
           readOnly: readOnly,
+          initialValue: initialValue,
           onTap: onTap,
           controller: controller,
           autovalidateMode: autovalidateMode,
@@ -175,6 +178,7 @@ class AppDateTimePickerFormField extends StatelessWidget {
     this.additionalValidators,
     this.inputType = InputType.both,
     this.initialDate,
+    this.initialValue,
     this.decoration,
     super.key,
   });
@@ -188,6 +192,7 @@ class AppDateTimePickerFormField extends StatelessWidget {
   final List<FormFieldValidator<DateTime>>? additionalValidators;
   final InputType inputType;
   final DateTime? initialDate;
+  final DateTime? initialValue;
   final InputDecoration? decoration;
 
   @override
@@ -224,6 +229,7 @@ class AppDateTimePickerFormField extends StatelessWidget {
             ...?additionalValidators,
           ]),
           initialDate: initialDate,
+          initialValue: initialValue,
           onSaved: onSaved,
           onChanged: onChanged,
         ),
