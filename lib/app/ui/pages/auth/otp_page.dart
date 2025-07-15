@@ -4,6 +4,7 @@ import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/otp_controller.dart';
+import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/noauth/noauth_layout.dart';
 
 class OtpPage extends GetView<OtpController> {
@@ -149,7 +150,8 @@ class OtpPage extends GetView<OtpController> {
                             ? () {
                                 if (formKey.currentState?.saveAndValidate() ??
                                     false) {
-                                  // submit logic here
+                                  // TODO: submit logic here
+                                  Get.offAllNamed(AppRoutes.HOME);
                                 }
                               }
                             : null,
