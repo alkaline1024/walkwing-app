@@ -8,6 +8,11 @@ class BottomNavBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int>? onTap;
 
+  void routeTo(String route) {
+    if (Get.currentRoute == route) return;
+    Get.offAllNamed(route);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -23,7 +28,7 @@ class BottomNavBar extends StatelessWidget {
             icon: Icons.home,
             label: 'Home',
             active: currentIndex == 0,
-            onTap: () => Get.offAllNamed(AppRoutes.HOME),
+            onTap: () => routeTo(AppRoutes.HOME),
           ),
           _NavBarItem(
             icon: Icons.emoji_events,
@@ -47,7 +52,7 @@ class BottomNavBar extends StatelessWidget {
             icon: Icons.store,
             label: 'Shops',
             active: currentIndex == 4,
-            onTap: () => Get.offAllNamed(AppRoutes.SHOP),
+            onTap: () => routeTo(AppRoutes.SHOP),
           ),
         ],
       ),
