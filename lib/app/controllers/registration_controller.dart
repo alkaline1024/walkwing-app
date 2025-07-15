@@ -1,6 +1,8 @@
 import 'package:country_code_picker/country_code_picker.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/data/repositories/auth_repository.dart';
+import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/exception_helper.dart';
 import 'package:walkwing/app/utils/logger.dart';
@@ -72,6 +74,26 @@ class RegistrationController extends GetxController {
       countryCode.value = code.dialCode.toString();
       country.value =
           code.code.toString(); // use code bacause name change based on Locale
+    }
+  }
+
+  Future<void> handleRegistrationResult(
+      BuildContext context, Result<void> result) async {
+    if (result is Ok) {
+      Get.snackbar(
+        'Successfully registered',
+        'Continue to OTP verification',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Theme.of(context).colorScheme.primary,
+      );
+      await Get.offAllNamed<void>(AppRoutes.OTP);
+    } else if (result is Error) {
+      Get.snackbar(
+        'Failed to Register',
+        exceptionToMessage(result.error),
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Theme.of(context).colorScheme.error,
+      );
     }
   }
 }

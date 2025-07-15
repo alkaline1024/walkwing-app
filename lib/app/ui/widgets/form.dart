@@ -65,6 +65,7 @@ class AppTextFormField extends StatelessWidget {
             hintText: hintText,
             fillColor: Colors.white,
             filled: true,
+            errorMaxLines: 3,
           ),
           onChanged: onChanged,
           onSaved: onSaved,

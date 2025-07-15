@@ -9,4 +9,9 @@ class AppInformation {
   static const appIdAndroid = '';
   static const appIdIos = '';
   static const logLevel = Level.trace;
+  static const String appFlavor =
+      String.fromEnvironment('FLUTTER_APP_FLAVOR') != ''
+          ? String.fromEnvironment('FLUTTER_APP_FLAVOR')
+          : 'production';
+  static bool get isDevelopment => appFlavor.toLowerCase() == 'development';
 }
