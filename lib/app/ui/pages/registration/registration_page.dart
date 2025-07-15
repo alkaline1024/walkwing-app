@@ -398,6 +398,8 @@ class PersonalStepForm extends StatelessWidget {
                         child: AppDropdownButtonFormField<String>(
                           label: 'Province',
                           required: true,
+                          isExpanded: true,
+                          hint: const Text('Province'),
                           items: controller.provinceList
                               .map(
                                 (p) =>
@@ -415,6 +417,8 @@ class PersonalStepForm extends StatelessWidget {
                         child: AppDropdownButtonFormField<String>(
                           label: 'District',
                           required: true,
+                          isExpanded: true,
+                          hint: const Text('District'),
                           items: controller.districtList
                               .map(
                                 (d) =>
@@ -438,6 +442,8 @@ class PersonalStepForm extends StatelessWidget {
                         child: AppDropdownButtonFormField<String>(
                           label: 'Subdistrict',
                           required: true,
+                          isExpanded: true,
+                          hint: const Text('Subdistrict'),
                           items: controller.subdistrictList
                               .map(
                                 (s) =>
@@ -457,6 +463,8 @@ class PersonalStepForm extends StatelessWidget {
                         child: AppDropdownButtonFormField<String>(
                           label: 'Zip Code',
                           required: true,
+                          isExpanded: true,
+                          hint: const Text('Zip Code'),
                           items: controller.zipCodeList
                               .map(
                                 (z) =>
