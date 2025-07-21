@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -9,6 +11,7 @@ import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 import 'package:walkwing/app/ui/widgets/button.dart';
+import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
 class HomePage extends GetView<HomeController> {
@@ -30,44 +33,62 @@ class HomePage extends GetView<HomeController> {
     }
   }
 
-  void _claimCoins(BuildContext context) {
-    Get.defaultDialog(
-      title: 'Coin Claimed!',
-      barrierDismissible: false,
-      backgroundColor: Theme.of(context).colorScheme.surface,
-      contentPadding: const EdgeInsets.all(16),
-      content: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Text(
-            'Congratulations!!',
-            style: TextStyle(fontSize: 16),
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Text(
-                "You've received ",
-                style: TextStyle(fontSize: 16),
-              ),
-              Obx(
-                () => Text(
-                  '${controller.claimableCoinsToday} WW Coins',
+  Future<void> _claimCoins(BuildContext context) async {
+    unawaited(
+      Get.dialog(
+        const Center(child: CircularProgressIndicator()),
+        barrierDismissible: false,
+      ),
+    );
+    final result = await controller.claimTodayCoins();
+    logger.t(result);
+    if (!context.mounted) return;
+    Get.back(); // Remove loading dialog
+    if (result is Ok<int>) {
+      final coins = result.value;
+      await Get.defaultDialog(
+        title: 'Coin Claimed!',
+        barrierDismissible: false,
+        backgroundColor: Theme.of(context).colorScheme.surface,
+        contentPadding: const EdgeInsets.all(16),
+        content: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Text(
+              'Congratulations!!',
+              style: TextStyle(fontSize: 16),
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Text(
+                  "You've received ",
+                  style: TextStyle(fontSize: 16),
+                ),
+                Text(
+                  '$coins WW Coins',
                   style: TextStyle(
                     color: Theme.of(context).colorScheme.primary,
                     fontSize: 16,
                   ),
                 ),
-              ),
-            ],
-          ),
-        ],
-      ),
-      confirm: SubmitButton(
-        title: 'Back to Homepage',
-        onPressed: () => Get.back(closeOverlays: true),
-      ),
-    );
+              ],
+            ),
+          ],
+        ),
+        confirm: SubmitButton(
+          title: 'Back to Homepage',
+          onPressed: () => Get.back(closeOverlays: true),
+        ),
+      );
+    } else if (result is Error<int>) {
+      Get.snackbar(
+        'Claim Failed',
+        result.error.toString(),
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Theme.of(context).colorScheme.error,
+      );
+    }
   }
 
   @override
@@ -201,13 +222,15 @@ class HomePage extends GetView<HomeController> {
                                       color: Colors.white,
                                     ),
                                   ),
-                                  SubmitButton(
-                                    icon: const Icon(Icons.waving_hand_sharp),
-                                    title: 'Claim your coins',
-                                    onPressed:
-                                        controller.claimableCoinsToday > 0
-                                            ? () => _claimCoins(context)
-                                            : null,
+                                  Obx(
+                                    () => SubmitButton(
+                                      icon: const Icon(Icons.waving_hand_sharp),
+                                      title: 'Claim your coins',
+                                      onPressed:
+                                          controller.claimableCoinsToday > 0
+                                              ? () => _claimCoins(context)
+                                              : null,
+                                    ),
                                   ),
                                 ],
                               ),

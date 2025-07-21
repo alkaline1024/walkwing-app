@@ -33,6 +33,26 @@ class HomeController extends GetxController {
   int get claimableCoinsToday =>
       (wwCoins.value - claimedCoinsToday.value).clamp(0, wwCoins.value);
 
+  /// Claim today's coins and return the number of coins claimed
+  Future<Result<int>> claimTodayCoins() async {
+    final steps = _healthController.totalSteps.value;
+    if (steps <= 0) {
+      return Result.error(Exception('No steps to claim'));
+    }
+    final now = DateTime.now();
+    final midnight = DateTime(now.year, now.month, now.day);
+    // For demo, use speed = 1.0 and sourceId = 'claimed'
+    final result = await _userRepository.claimTodayCoins(
+      steps: steps,
+      speed: 1,
+      sourceId: 'claimed',
+      startedDate: midnight,
+      endedDate: now,
+    );
+    await fetchAll(); // Refresh stats after claiming
+    return result;
+  }
+
   @override
   Future<void> onInit() async {
     super.onInit();

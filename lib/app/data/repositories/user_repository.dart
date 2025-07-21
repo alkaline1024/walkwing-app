@@ -14,10 +14,11 @@ class UserRepository {
 
   User? get user => _user;
 
+  static const int _stepsPerWWCoin = 100;
+
   Future<Result<void>> fetchUserInfo() async {
     final response = await _api.apiV1AuthMeGet();
     if (response.isSuccessful) {
-      logger.t(response.body!.toJson());
       _user = response.body;
       return const Result.ok(null);
     } else {
@@ -46,6 +47,7 @@ class UserRepository {
       size: 100,
     );
     if (response.isSuccessful && response.body != null) {
+      logger.t(response.body!.toJson());
       final items = response.body!.items;
       var sum = 0;
       for (final tx in items) {
@@ -60,5 +62,41 @@ class UserRepository {
       return sum;
     }
     return 0;
+  }
+
+  /// Claim today's coins by creating a health transaction
+  Future<Result<int>> claimTodayCoins({
+    required int steps,
+    required double speed,
+    required String sourceId,
+    required DateTime startedDate,
+    required DateTime endedDate,
+  }) async {
+    if (_user == null) {
+      await fetchUserInfo();
+    }
+    final healthTrackerId = _user?.healthTracker;
+    if (healthTrackerId == null) {
+      return Result.error(Exception('No health tracker ID'));
+    }
+    final body = CreateStepTransaction(
+      steps: steps,
+      speed: speed,
+      sourceId: sourceId,
+      startedDate: startedDate,
+      endedDate: endedDate,
+    );
+    final response = await _api.apiV1HealthsHealthTrackerIdTransactionsPost(
+      healthTrackerId: healthTrackerId,
+      body: body,
+    );
+    if (response.isSuccessful && response.body != null) {
+      // Assume coins = steps ~/ 100 (same as HomeController logic)
+      final coins = steps ~/ _stepsPerWWCoin;
+      return Result.ok(coins);
+    } else {
+      logger.d(AppException(response.error!));
+      return Result.error(AppException(response.error!));
+    }
   }
 }

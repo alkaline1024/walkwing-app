@@ -173,31 +173,3 @@ class _ShopCard extends GetView<ShopController> {
     );
   }
 }
-
-class _NavBarItem extends StatelessWidget {
-  const _NavBarItem({
-    required this.icon,
-    required this.label,
-    required this.isActive,
-  });
-  final IconData icon;
-  final String label;
-  final bool isActive;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, color: isActive ? const Color(0xFF01DF71) : Colors.white),
-        Text(
-          label,
-          style: TextStyle(
-            color: isActive ? const Color(0xFF01DF71) : Colors.white,
-            fontSize: 12,
-          ),
-        ),
-      ],
-    );
-  }
-}
