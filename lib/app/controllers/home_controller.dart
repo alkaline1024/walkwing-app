@@ -63,7 +63,7 @@ class HomeController extends GetxController {
 
   Future<void> fetchAll() async {
     await _fetchTotalSteps();
-    await _fetchUserInfo();
+    await _fetchUser();
     await _fetchClaimedCoinsToday();
     await _userRepository.fetchUserWalletCoins();
     logger
@@ -78,8 +78,8 @@ class HomeController extends GetxController {
     claimableCoinsToday.value = totalSteps / stepsPerWWCoin;
   }
 
-  Future<void> _fetchUserInfo() async {
-    final result = await _userRepository.fetchUserInfo();
+  Future<void> _fetchUser() async {
+    final result = await _userRepository.fetchUser();
     if (result is Ok) {
       username.value = _userRepository.user!.username.toString();
     }

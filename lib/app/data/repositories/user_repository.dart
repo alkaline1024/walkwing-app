@@ -20,7 +20,7 @@ class UserRepository {
 
   static const int _stepsPerWWCoin = 100;
 
-  Future<Result<void>> fetchUserInfo() async {
+  Future<Result<void>> fetchUser() async {
     final response = await _api.apiV1AuthMeGet();
     if (response.isSuccessful) {
       _user = response.body;
@@ -33,9 +33,6 @@ class UserRepository {
 
   /// Fetch the number of coins claimed today from wallet transactions
   Future<int> fetchClaimedCoinsToday() async {
-    if (_user == null) {
-      await fetchUserInfo();
-    }
     final walletId = _user?.wallet;
     if (walletId == null) return 0;
     final now = DateTime.now();
@@ -64,9 +61,6 @@ class UserRepository {
 
   /// Fetch the user's wallet coins (balance) from the wallet API
   Future<double> fetchUserWalletCoins() async {
-    if (_user == null) {
-      await fetchUserInfo();
-    }
     final userId = _user?.id;
     if (userId == null) return 0;
     try {
@@ -94,9 +88,6 @@ class UserRepository {
     required DateTime startedDate,
     required DateTime endedDate,
   }) async {
-    if (_user == null) {
-      await fetchUserInfo();
-    }
     final healthTrackerId = _user?.healthTracker;
     if (healthTrackerId == null) {
       return Result.error(Exception('No health tracker ID'));
