@@ -61,6 +61,22 @@ enum ChallengeStatus {
   const ChallengeStatus(this.value);
 }
 
+enum ChallengePublicViewStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('draft')
+  draft('draft'),
+  @JsonValue('publish')
+  publish('publish'),
+  @JsonValue('disactive')
+  disactive('disactive');
+
+  final String? value;
+
+  const ChallengePublicViewStatus(this.value);
+}
+
 enum CreateBackOfficeUserInfoRoles {
   @JsonValue(null)
   swaggerGeneratedUnknown(null),
@@ -82,11 +98,27 @@ enum CreateOrUpdateHighlightStatus {
   @JsonValue('draft')
   draft('draft'),
   @JsonValue('publish')
-  publish('publish');
+  publish('publish'),
+  @JsonValue('disactive')
+  disactive('disactive');
 
   final String? value;
 
   const CreateOrUpdateHighlightStatus(this.value);
+}
+
+enum CreateOrUpdateTagTagType {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('profile')
+  profile('profile'),
+  @JsonValue('shop')
+  shop('shop');
+
+  final String? value;
+
+  const CreateOrUpdateTagTagType(this.value);
 }
 
 enum CreateOrUpdateTagStatus {
@@ -195,6 +227,22 @@ enum GashaponMachineStatus {
   const GashaponMachineStatus(this.value);
 }
 
+enum GashaponMachinePublicViewStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('draft')
+  draft('draft'),
+  @JsonValue('publish')
+  publish('publish'),
+  @JsonValue('disactive')
+  disactive('disactive');
+
+  final String? value;
+
+  const GashaponMachinePublicViewStatus(this.value);
+}
+
 enum HighlightStatus {
   @JsonValue(null)
   swaggerGeneratedUnknown(null),
@@ -202,11 +250,29 @@ enum HighlightStatus {
   @JsonValue('draft')
   draft('draft'),
   @JsonValue('publish')
-  publish('publish');
+  publish('publish'),
+  @JsonValue('disactive')
+  disactive('disactive');
 
   final String? value;
 
   const HighlightStatus(this.value);
+}
+
+enum HighlightPublicViewStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('draft')
+  draft('draft'),
+  @JsonValue('publish')
+  publish('publish'),
+  @JsonValue('disactive')
+  disactive('disactive');
+
+  final String? value;
+
+  const HighlightPublicViewStatus(this.value);
 }
 
 enum IntroductionMediaType {
@@ -337,6 +403,42 @@ enum ShopItemStatus {
   const ShopItemStatus(this.value);
 }
 
+enum ShopPublicViewCategories {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('food')
+  food('food'),
+  @JsonValue('tree')
+  tree('tree'),
+  @JsonValue('pet')
+  pet('pet'),
+  @JsonValue('general')
+  general('general'),
+  @JsonValue('technology')
+  technology('technology');
+
+  final String? value;
+
+  const ShopPublicViewCategories(this.value);
+}
+
+enum ShopPublicViewStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('draft')
+  draft('draft'),
+  @JsonValue('publish')
+  publish('publish'),
+  @JsonValue('disactive')
+  disactive('disactive');
+
+  final String? value;
+
+  const ShopPublicViewStatus(this.value);
+}
+
 enum SocialMediaType {
   @JsonValue(null)
   swaggerGeneratedUnknown(null),
@@ -351,14 +453,30 @@ enum SocialMediaType {
   tiktok('tiktok'),
   @JsonValue('facebook')
   facebook('facebook'),
-  @JsonValue('instragram')
-  instragram('instragram'),
+  @JsonValue('line')
+  line('line'),
+  @JsonValue('instagram')
+  instagram('instagram'),
   @JsonValue('other')
   other('other');
 
   final String? value;
 
   const SocialMediaType(this.value);
+}
+
+enum TagTagType {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('profile')
+  profile('profile'),
+  @JsonValue('shop')
+  shop('shop');
+
+  final String? value;
+
+  const TagTagType(this.value);
 }
 
 enum TagStatus {
@@ -389,4 +507,54 @@ enum UpdateBackOfficeUserInfoRoles {
   final String? value;
 
   const UpdateBackOfficeUserInfoRoles(this.value);
+}
+
+enum UserSettingLanguage {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('en')
+  en('en'),
+  @JsonValue('th')
+  th('th'),
+  @JsonValue('zh')
+  zh('zh'),
+  @JsonValue('ms')
+  ms('ms');
+
+  final String? value;
+
+  const UserSettingLanguage(this.value);
+}
+
+enum ApiV1UsersSettingsLanguagePostLanguage {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('en')
+  en('en'),
+  @JsonValue('th')
+  th('th'),
+  @JsonValue('zh')
+  zh('zh'),
+  @JsonValue('ms')
+  ms('ms');
+
+  final String? value;
+
+  const ApiV1UsersSettingsLanguagePostLanguage(this.value);
+}
+
+enum ApiV1BackOfficeTagsGetTagType {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('profile')
+  profile('profile'),
+  @JsonValue('shop')
+  shop('shop');
+
+  final String? value;
+
+  const ApiV1BackOfficeTagsGetTagType(this.value);
 }

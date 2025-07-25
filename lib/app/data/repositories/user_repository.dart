@@ -1,3 +1,4 @@
+import 'package:get/get.dart';
 import 'package:walkwing/app/data/services/api/api_client.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/exception_helper.dart';
@@ -11,6 +12,9 @@ class UserRepository {
 
   final Walkwingapi _api;
   User? _user;
+
+  final RxInt wwCoins = 0.obs;
+  final RxDouble carbonCoins = 0.0.obs;
 
   User? get user => _user;
 
@@ -51,17 +55,35 @@ class UserRepository {
       final items = response.body!.items;
       var sum = 0;
       for (final tx in items) {
-        if (tx.coins is int) {
-          sum += tx.coins as int;
-        } else if (tx.coins is double) {
-          sum += (tx.coins as double).toInt();
-        } else if (tx.coins != null) {
-          sum += int.tryParse(tx.coins.toString()) ?? 0;
-        }
+        sum += tx.coins;
       }
       return sum;
     }
     return 0;
+  }
+
+  /// Fetch the user's wallet coins (balance) from the wallet API
+  Future<double> fetchUserWalletCoins() async {
+    if (_user == null) {
+      await fetchUserInfo();
+    }
+    final userId = _user?.id;
+    if (userId == null) return 0;
+    try {
+      final response = await _api.apiV1WalletsGet();
+      if (response.isSuccessful) {
+        wwCoins.value = response.body!.coins;
+        carbonCoins.value = response.body!.carbonCoins;
+        final totalCoins = wwCoins.value + carbonCoins.value;
+        return totalCoins;
+      } else {
+        logger.e(AppException(response.error!));
+        return 0;
+      }
+    } catch (e) {
+      logger.e(e);
+      return 0;
+    }
   }
 
   /// Claim today's coins by creating a health transaction

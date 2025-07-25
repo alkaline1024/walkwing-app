@@ -46,7 +46,6 @@ class HealthController extends GetxController {
           steps =
               await _getStepsWithFilter(midnight, now, recordingMethodFilter);
         }
-        logger.d('totalSteps: $steps');
         totalSteps.value = steps;
       } catch (e) {
         logger.d('Error fetching steps: $e');

@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/health_controller.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
+import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
 class HomeController extends GetxController {
@@ -21,6 +22,7 @@ class HomeController extends GetxController {
   final RxDouble carbonReduction = 0.0.obs; // in grams
   final RxDouble carbonCoins = 0.0.obs;
   final RxInt claimedCoinsToday = 0.obs;
+  final RxDouble claimableCoinsToday = 0.0.obs;
 
   static const int stepsPerWWCoin = 100;
   static const int stepsPer50Kcal = 1000;
@@ -29,9 +31,6 @@ class HomeController extends GetxController {
   static const double stepsPerKm = 1312; // average steps per km (approximate)
   static const double co2PerStep = co2PerKm / stepsPerKm;
   static const double gramsPerCarbonCoin = 100;
-
-  int get claimableCoinsToday =>
-      (wwCoins.value - claimedCoinsToday.value).clamp(0, wwCoins.value);
 
   /// Claim today's coins and return the number of coins claimed
   Future<Result<int>> claimTodayCoins() async {
@@ -56,27 +55,27 @@ class HomeController extends GetxController {
   @override
   Future<void> onInit() async {
     super.onInit();
-    // Listen to totalSteps changes and update stats
-    ever<int>(_healthController.totalSteps, (_) => _updateStats());
+    // Listen to repository's coins
+    ever<int>(_userRepository.wwCoins, (v) => wwCoins.value = v);
+    ever<double>(_userRepository.carbonCoins, (v) => carbonCoins.value = v);
     await fetchAll();
-  }
-
-  void _updateStats() {
-    final steps = _healthController.totalSteps.value;
-    wwCoins.value = steps ~/ stepsPerWWCoin;
-    calories.value = ((steps / stepsPer50Kcal) * kcalPer1000Steps).round();
-    carbonReduction.value = steps * co2PerStep;
-    carbonCoins.value = carbonReduction.value / gramsPerCarbonCoin;
   }
 
   Future<void> fetchAll() async {
     await _fetchTotalSteps();
     await _fetchUserInfo();
     await _fetchClaimedCoinsToday();
+    await _userRepository.fetchUserWalletCoins();
+    logger
+      ..d('claimableCoinsToday: $claimableCoinsToday')
+      ..d('claimedCoinsToday: $claimedCoinsToday')
+      ..d('wwCoins: $wwCoins');
   }
 
   Future<void> _fetchTotalSteps() async {
     await _healthController.fetchTotalSteps();
+    final totalSteps = _healthController.totalSteps;
+    claimableCoinsToday.value = totalSteps / stepsPerWWCoin;
   }
 
   Future<void> _fetchUserInfo() async {

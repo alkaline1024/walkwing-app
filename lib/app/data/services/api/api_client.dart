@@ -2,8 +2,10 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:chopper/chopper.dart';
+import 'package:get/get.dart' as getx;
 import 'package:walkwing/app/config/app_information.dart';
 import 'package:walkwing/app/data/repositories/auth_repository.dart';
+import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/logger.dart';
 
@@ -41,7 +43,7 @@ class AuthInterceptor implements Interceptor {
 
     if (response.statusCode == HttpStatus.unauthorized) {
       _repo.logout();
-      // Navigate to some login page or just request new token
+      await getx.Get.offAllNamed(AppRoutes.HOME);
     }
 
     return response;
@@ -119,7 +121,6 @@ class ApiAuthenticator implements Authenticator {
 
   @override
   AuthenticationCallback? get onAuthenticationFailed => null;
-
   @override
   AuthenticationCallback? get onAuthenticationSuccessful => null;
 }

@@ -68,22 +68,28 @@ abstract class Walkwingapi extends ChopperService {
   Future<chopper.Response> _privacyPolicyGet();
 
   ///Get Published Shops
-  Future<chopper.Response<List<Shop>>> apiV1ShopsGet() {
-    generatedMapping.putIfAbsent(Shop, () => Shop.fromJsonFactory);
+  Future<chopper.Response<List<ShopPublicView>>> apiV1ShopsGet() {
+    generatedMapping.putIfAbsent(
+      ShopPublicView,
+      () => ShopPublicView.fromJsonFactory,
+    );
 
     return _apiV1ShopsGet();
   }
 
   ///Get Published Shops
   @GET(path: '/api/v1/shops')
-  Future<chopper.Response<List<Shop>>> _apiV1ShopsGet();
+  Future<chopper.Response<List<ShopPublicView>>> _apiV1ShopsGet();
 
   ///Get Published Shop By Id
   ///@param shop_id
-  Future<chopper.Response<Shop>> apiV1ShopsShopIdGet({
+  Future<chopper.Response<ShopPublicView>> apiV1ShopsShopIdGet({
     required String? shopId,
   }) {
-    generatedMapping.putIfAbsent(Shop, () => Shop.fromJsonFactory);
+    generatedMapping.putIfAbsent(
+      ShopPublicView,
+      () => ShopPublicView.fromJsonFactory,
+    );
 
     return _apiV1ShopsShopIdGet(shopId: shopId);
   }
@@ -91,7 +97,7 @@ abstract class Walkwingapi extends ChopperService {
   ///Get Published Shop By Id
   ///@param shop_id
   @GET(path: '/api/v1/shops/{shop_id}')
-  Future<chopper.Response<Shop>> _apiV1ShopsShopIdGet({
+  Future<chopper.Response<ShopPublicView>> _apiV1ShopsShopIdGet({
     @Path('shop_id') required String? shopId,
   });
 
@@ -200,23 +206,48 @@ abstract class Walkwingapi extends ChopperService {
     @Path('user_id') required String? userId,
   });
 
+  ///Change User Setting Language
+  ///@param language
+  Future<chopper.Response<User>> apiV1UsersSettingsLanguagePost({
+    required enums.ApiV1UsersSettingsLanguagePostLanguage? language,
+  }) {
+    generatedMapping.putIfAbsent(User, () => User.fromJsonFactory);
+
+    return _apiV1UsersSettingsLanguagePost(
+      language: language?.value?.toString(),
+    );
+  }
+
+  ///Change User Setting Language
+  ///@param language
+  @POST(path: '/api/v1/users/settings/language', optionalBody: true)
+  Future<chopper.Response<User>> _apiV1UsersSettingsLanguagePost({
+    @Query('language') required String? language,
+  });
+
   ///Get Highlight
-  Future<chopper.Response<List<Highlight>>> apiV1HighlightsGet() {
-    generatedMapping.putIfAbsent(Highlight, () => Highlight.fromJsonFactory);
+  Future<chopper.Response<List<HighlightPublicView>>> apiV1HighlightsGet() {
+    generatedMapping.putIfAbsent(
+      HighlightPublicView,
+      () => HighlightPublicView.fromJsonFactory,
+    );
 
     return _apiV1HighlightsGet();
   }
 
   ///Get Highlight
   @GET(path: '/api/v1/highlights')
-  Future<chopper.Response<List<Highlight>>> _apiV1HighlightsGet();
+  Future<chopper.Response<List<HighlightPublicView>>> _apiV1HighlightsGet();
 
   ///Get Highlight By Id
   ///@param highlight_id
-  Future<chopper.Response<Highlight>> apiV1HighlightsHighlightIdGet({
+  Future<chopper.Response<HighlightPublicView>> apiV1HighlightsHighlightIdGet({
     required String? highlightId,
   }) {
-    generatedMapping.putIfAbsent(Highlight, () => Highlight.fromJsonFactory);
+    generatedMapping.putIfAbsent(
+      HighlightPublicView,
+      () => HighlightPublicView.fromJsonFactory,
+    );
 
     return _apiV1HighlightsHighlightIdGet(highlightId: highlightId);
   }
@@ -224,7 +255,7 @@ abstract class Walkwingapi extends ChopperService {
   ///Get Highlight By Id
   ///@param highlight_id
   @GET(path: '/api/v1/highlights/{highlight_id}')
-  Future<chopper.Response<Highlight>> _apiV1HighlightsHighlightIdGet({
+  Future<chopper.Response<HighlightPublicView>> _apiV1HighlightsHighlightIdGet({
     @Path('highlight_id') required String? highlightId,
   });
 
@@ -246,23 +277,18 @@ abstract class Walkwingapi extends ChopperService {
   });
 
   ///Get Current User Wallet
-  ///@param user_id
-  Future<chopper.Response<Wallet>> apiV1WalletsGet({String? userId}) {
+  Future<chopper.Response<Wallet>> apiV1WalletsGet() {
     generatedMapping.putIfAbsent(Wallet, () => Wallet.fromJsonFactory);
 
-    return _apiV1WalletsGet(userId: userId);
+    return _apiV1WalletsGet();
   }
 
   ///Get Current User Wallet
-  ///@param user_id
   @GET(path: '/api/v1/wallets')
-  Future<chopper.Response<Wallet>> _apiV1WalletsGet({
-    @Query('user_id') String? userId,
-  });
+  Future<chopper.Response<Wallet>> _apiV1WalletsGet();
 
   ///Get Wallet Transactions
   ///@param wallet_id
-  ///@param user_id
   ///@param started_date
   ///@param ended_date
   ///@param page Page number
@@ -270,7 +296,6 @@ abstract class Walkwingapi extends ChopperService {
   Future<chopper.Response<CustomizedPageWalletTransaction>>
   apiV1WalletsWalletIdTransactionsGet({
     required String? walletId,
-    String? userId,
     String? startedDate,
     String? endedDate,
     int? page,
@@ -283,7 +308,6 @@ abstract class Walkwingapi extends ChopperService {
 
     return _apiV1WalletsWalletIdTransactionsGet(
       walletId: walletId,
-      userId: userId,
       startedDate: startedDate,
       endedDate: endedDate,
       page: page,
@@ -293,7 +317,6 @@ abstract class Walkwingapi extends ChopperService {
 
   ///Get Wallet Transactions
   ///@param wallet_id
-  ///@param user_id
   ///@param started_date
   ///@param ended_date
   ///@param page Page number
@@ -302,7 +325,6 @@ abstract class Walkwingapi extends ChopperService {
   Future<chopper.Response<CustomizedPageWalletTransaction>>
   _apiV1WalletsWalletIdTransactionsGet({
     @Path('wallet_id') required String? walletId,
-    @Query('user_id') String? userId,
     @Query('started_date') String? startedDate,
     @Query('ended_date') String? endedDate,
     @Query('page') int? page,
@@ -314,7 +336,7 @@ abstract class Walkwingapi extends ChopperService {
   ///@param page Page number
   ///@param size
   Future<chopper.Response<CustomizedPageTag>> apiV1BackOfficeTagsGet({
-    required Object? tagType,
+    required enums.ApiV1BackOfficeTagsGetTagType? tagType,
     int? page,
     int? size,
   }) {
@@ -323,7 +345,11 @@ abstract class Walkwingapi extends ChopperService {
       () => CustomizedPageTag.fromJsonFactory,
     );
 
-    return _apiV1BackOfficeTagsGet(tagType: tagType, page: page, size: size);
+    return _apiV1BackOfficeTagsGet(
+      tagType: tagType?.value?.toString(),
+      page: page,
+      size: size,
+    );
   }
 
   ///Get Tags
@@ -332,7 +358,7 @@ abstract class Walkwingapi extends ChopperService {
   ///@param size
   @GET(path: '/api/v1/back-office/tags')
   Future<chopper.Response<CustomizedPageTag>> _apiV1BackOfficeTagsGet({
-    @Query('tag_type') required Object? tagType,
+    @Query('tag_type') required String? tagType,
     @Query('page') int? page,
     @Query('size') int? size,
   });
@@ -464,21 +490,34 @@ abstract class Walkwingapi extends ChopperService {
 
   ///Update Shop
   ///@param shop_id
+  ///@param delete_shop_image
+  ///@param delete_shop_item_catalog
   Future<chopper.Response<Shop>> apiV1BackOfficeShopsShopIdPut({
     required String? shopId,
+    bool? deleteShopImage,
+    bool? deleteShopItemCatalog,
     required BodyUpdateShopApiV1BackOfficeShopsShopIdPut body,
   }) {
     generatedMapping.putIfAbsent(Shop, () => Shop.fromJsonFactory);
 
-    return _apiV1BackOfficeShopsShopIdPut(shopId: shopId, body: body);
+    return _apiV1BackOfficeShopsShopIdPut(
+      shopId: shopId,
+      deleteShopImage: deleteShopImage,
+      deleteShopItemCatalog: deleteShopItemCatalog,
+      body: body,
+    );
   }
 
   ///Update Shop
   ///@param shop_id
+  ///@param delete_shop_image
+  ///@param delete_shop_item_catalog
   @PUT(path: '/api/v1/back-office/shops/{shop_id}', optionalBody: true)
   @Multipart()
   Future<chopper.Response<Shop>> _apiV1BackOfficeShopsShopIdPut({
     @Path('shop_id') required String? shopId,
+    @Query('delete_shop_image') bool? deleteShopImage,
+    @Query('delete_shop_item_catalog') bool? deleteShopItemCatalog,
     @Part() required BodyUpdateShopApiV1BackOfficeShopsShopIdPut body,
   });
 
@@ -701,15 +740,27 @@ abstract class Walkwingapi extends ChopperService {
   });
 
   ///Get Highlights
-  Future<chopper.Response<List<Highlight>>> apiV1BackOfficeHighlightsGet() {
-    generatedMapping.putIfAbsent(Highlight, () => Highlight.fromJsonFactory);
+  ///@param page Page number
+  ///@param size
+  Future<chopper.Response<CustomizedPageHighlight>>
+  apiV1BackOfficeHighlightsGet({int? page, int? size}) {
+    generatedMapping.putIfAbsent(
+      CustomizedPageHighlight,
+      () => CustomizedPageHighlight.fromJsonFactory,
+    );
 
-    return _apiV1BackOfficeHighlightsGet();
+    return _apiV1BackOfficeHighlightsGet(page: page, size: size);
   }
 
   ///Get Highlights
+  ///@param page Page number
+  ///@param size
   @GET(path: '/api/v1/back-office/highlights')
-  Future<chopper.Response<List<Highlight>>> _apiV1BackOfficeHighlightsGet();
+  Future<chopper.Response<CustomizedPageHighlight>>
+  _apiV1BackOfficeHighlightsGet({
+    @Query('page') int? page,
+    @Query('size') int? size,
+  });
 
   ///Create Highlight
   Future<chopper.Response<Highlight>> apiV1BackOfficeHighlightsPost({
@@ -745,15 +796,11 @@ abstract class Walkwingapi extends ChopperService {
 
   ///Update Highlight
   ///@param highlight_id
-  Future<chopper.Response<CreateOrUpdateHighlight>>
-  apiV1BackOfficeHighlightsHighlightIdPut({
+  Future<chopper.Response<Highlight>> apiV1BackOfficeHighlightsHighlightIdPut({
     required String? highlightId,
     required CreateOrUpdateHighlight? body,
   }) {
-    generatedMapping.putIfAbsent(
-      CreateOrUpdateHighlight,
-      () => CreateOrUpdateHighlight.fromJsonFactory,
-    );
+    generatedMapping.putIfAbsent(Highlight, () => Highlight.fromJsonFactory);
 
     return _apiV1BackOfficeHighlightsHighlightIdPut(
       highlightId: highlightId,
@@ -767,8 +814,7 @@ abstract class Walkwingapi extends ChopperService {
     path: '/api/v1/back-office/highlights/{highlight_id}',
     optionalBody: true,
   )
-  Future<chopper.Response<CreateOrUpdateHighlight>>
-  _apiV1BackOfficeHighlightsHighlightIdPut({
+  Future<chopper.Response<Highlight>> _apiV1BackOfficeHighlightsHighlightIdPut({
     @Path('highlight_id') required String? highlightId,
     @Body() required CreateOrUpdateHighlight? body,
   });
@@ -1101,9 +1147,11 @@ abstract class Walkwingapi extends ChopperService {
 
   ///Update Gashapon Machine
   ///@param gashapon_machine_id
+  ///@param delete_gashapon_machine_image
   Future<chopper.Response<GashaponMachine>>
   apiV1BackOfficeGashaponMachinesGashaponMachineIdPut({
     required String? gashaponMachineId,
+    bool? deleteGashaponMachineImage,
     required BodyUpdateGashaponMachineApiV1BackOfficeGashaponMachinesGashaponMachineIdPut
     body,
   }) {
@@ -1114,12 +1162,14 @@ abstract class Walkwingapi extends ChopperService {
 
     return _apiV1BackOfficeGashaponMachinesGashaponMachineIdPut(
       gashaponMachineId: gashaponMachineId,
+      deleteGashaponMachineImage: deleteGashaponMachineImage,
       body: body,
     );
   }
 
   ///Update Gashapon Machine
   ///@param gashapon_machine_id
+  ///@param delete_gashapon_machine_image
   @PUT(
     path: '/api/v1/back-office/gashapon-machines/{gashapon_machine_id}',
     optionalBody: true,
@@ -1128,6 +1178,7 @@ abstract class Walkwingapi extends ChopperService {
   Future<chopper.Response<GashaponMachine>>
   _apiV1BackOfficeGashaponMachinesGashaponMachineIdPut({
     @Path('gashapon_machine_id') required String? gashaponMachineId,
+    @Query('delete_gashapon_machine_image') bool? deleteGashaponMachineImage,
     @Part()
     required BodyUpdateGashaponMachineApiV1BackOfficeGashaponMachinesGashaponMachineIdPut
     body,
@@ -1181,39 +1232,29 @@ abstract class Walkwingapi extends ChopperService {
 
   ///Get Gashapon Rewards
   ///@param gashapon_machine_id
-  ///@param page Page number
-  ///@param size
-  Future<chopper.Response<CustomizedPageGashaponReward>>
+  Future<chopper.Response<List<GashaponReward>>>
   apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsGet({
     required String? gashaponMachineId,
-    int? page,
-    int? size,
   }) {
     generatedMapping.putIfAbsent(
-      CustomizedPageGashaponReward,
-      () => CustomizedPageGashaponReward.fromJsonFactory,
+      GashaponReward,
+      () => GashaponReward.fromJsonFactory,
     );
 
     return _apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsGet(
       gashaponMachineId: gashaponMachineId,
-      page: page,
-      size: size,
     );
   }
 
   ///Get Gashapon Rewards
   ///@param gashapon_machine_id
-  ///@param page Page number
-  ///@param size
   @GET(
     path:
         '/api/v1/back-office/gashapon-machines/{gashapon_machine_id}/gashapon-rewards',
   )
-  Future<chopper.Response<CustomizedPageGashaponReward>>
+  Future<chopper.Response<List<GashaponReward>>>
   _apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsGet({
     @Path('gashapon_machine_id') required String? gashaponMachineId,
-    @Query('page') int? page,
-    @Query('size') int? size,
   });
 
   ///Create Gashapon Reward
@@ -1436,9 +1477,11 @@ abstract class Walkwingapi extends ChopperService {
 
   ///Update Gashapon Item
   ///@param gashapon_item_id
+  ///@param delete_gashapon_item_image
   Future<chopper.Response<GashaponItem>>
   apiV1BackOfficeGashaponItemsGashaponItemIdPut({
     required String? gashaponItemId,
+    bool? deleteGashaponItemImage,
     required BodyUpdateGashaponItemApiV1BackOfficeGashaponItemsGashaponItemIdPut
     body,
   }) {
@@ -1449,12 +1492,14 @@ abstract class Walkwingapi extends ChopperService {
 
     return _apiV1BackOfficeGashaponItemsGashaponItemIdPut(
       gashaponItemId: gashaponItemId,
+      deleteGashaponItemImage: deleteGashaponItemImage,
       body: body,
     );
   }
 
   ///Update Gashapon Item
   ///@param gashapon_item_id
+  ///@param delete_gashapon_item_image
   @PUT(
     path: '/api/v1/back-office/gashapon-items/{gashapon_item_id}',
     optionalBody: true,
@@ -1463,6 +1508,7 @@ abstract class Walkwingapi extends ChopperService {
   Future<chopper.Response<GashaponItem>>
   _apiV1BackOfficeGashaponItemsGashaponItemIdPut({
     @Path('gashapon_item_id') required String? gashaponItemId,
+    @Query('delete_gashapon_item_image') bool? deleteGashaponItemImage,
     @Part()
     required BodyUpdateGashaponItemApiV1BackOfficeGashaponItemsGashaponItemIdPut
     body,
@@ -2417,6 +2463,23 @@ abstract class Walkwingapi extends ChopperService {
     body,
   });
 
+  ///Get Challenge Leaderboard
+  ///@param challenge_id
+  Future<chopper.Response> apiV1BackOfficeChallengesChallengeIdLeaderboardGet({
+    required String? challengeId,
+  }) {
+    return _apiV1BackOfficeChallengesChallengeIdLeaderboardGet(
+      challengeId: challengeId,
+    );
+  }
+
+  ///Get Challenge Leaderboard
+  ///@param challenge_id
+  @GET(path: '/api/v1/back-office/challenges/{challenge_id}/leaderboard')
+  Future<chopper.Response> _apiV1BackOfficeChallengesChallengeIdLeaderboardGet({
+    @Path('challenge_id') required String? challengeId,
+  });
+
   ///Get Shop Item By Id
   ///@param shop_item_id
   Future<chopper.Response<ShopItem>> apiV1BackOfficeShopItemsShopItemIdGet({
@@ -2632,95 +2695,6 @@ abstract class Walkwingapi extends ChopperService {
     @Query('size') int? size,
   });
 
-  ///Get Published Gashapon Machines
-  Future<chopper.Response<List<GashaponMachine>>> apiV1GashaponMachinesGet() {
-    generatedMapping.putIfAbsent(
-      GashaponMachine,
-      () => GashaponMachine.fromJsonFactory,
-    );
-
-    return _apiV1GashaponMachinesGet();
-  }
-
-  ///Get Published Gashapon Machines
-  @GET(path: '/api/v1/gashapon-machines')
-  Future<chopper.Response<List<GashaponMachine>>> _apiV1GashaponMachinesGet();
-
-  ///Get Published Gashapon Machine By Id
-  ///@param gashapon_machine_id
-  Future<chopper.Response<GashaponMachine>>
-  apiV1GashaponMachinesGashaponMachineIdGet({
-    required String? gashaponMachineId,
-  }) {
-    generatedMapping.putIfAbsent(
-      GashaponMachine,
-      () => GashaponMachine.fromJsonFactory,
-    );
-
-    return _apiV1GashaponMachinesGashaponMachineIdGet(
-      gashaponMachineId: gashaponMachineId,
-    );
-  }
-
-  ///Get Published Gashapon Machine By Id
-  ///@param gashapon_machine_id
-  @GET(path: '/api/v1/gashapon-machines/{gashapon_machine_id}')
-  Future<chopper.Response<GashaponMachine>>
-  _apiV1GashaponMachinesGashaponMachineIdGet({
-    @Path('gashapon_machine_id') required String? gashaponMachineId,
-  });
-
-  ///Get Gashapon Machine Rewards
-  ///@param gashapon_machine_id
-  Future<chopper.Response<List<GashaponRewardWithoutStock>>>
-  apiV1GashaponMachinesGashaponMachineIdRewardsGet({
-    required String? gashaponMachineId,
-  }) {
-    generatedMapping.putIfAbsent(
-      GashaponRewardWithoutStock,
-      () => GashaponRewardWithoutStock.fromJsonFactory,
-    );
-
-    return _apiV1GashaponMachinesGashaponMachineIdRewardsGet(
-      gashaponMachineId: gashaponMachineId,
-    );
-  }
-
-  ///Get Gashapon Machine Rewards
-  ///@param gashapon_machine_id
-  @GET(path: '/api/v1/gashapon-machines/{gashapon_machine_id}/rewards')
-  Future<chopper.Response<List<GashaponRewardWithoutStock>>>
-  _apiV1GashaponMachinesGashaponMachineIdRewardsGet({
-    @Path('gashapon_machine_id') required String? gashaponMachineId,
-  });
-
-  ///Purchase Gashapon Machine
-  ///@param gashapon_machine_id
-  Future<chopper.Response<UserGashaponReward>>
-  apiV1GashaponMachinesGashaponMachineIdPurchasePost({
-    required String? gashaponMachineId,
-  }) {
-    generatedMapping.putIfAbsent(
-      UserGashaponReward,
-      () => UserGashaponReward.fromJsonFactory,
-    );
-
-    return _apiV1GashaponMachinesGashaponMachineIdPurchasePost(
-      gashaponMachineId: gashaponMachineId,
-    );
-  }
-
-  ///Purchase Gashapon Machine
-  ///@param gashapon_machine_id
-  @POST(
-    path: '/api/v1/gashapon-machines/{gashapon_machine_id}/purchase',
-    optionalBody: true,
-  )
-  Future<chopper.Response<UserGashaponReward>>
-  _apiV1GashaponMachinesGashaponMachineIdPurchasePost({
-    @Path('gashapon_machine_id') required String? gashaponMachineId,
-  });
-
   ///Get Step Transactions
   ///@param health_tracker_id
   ///@param started_date
@@ -2863,7 +2837,7 @@ abstract class Walkwingapi extends ChopperService {
 
   ///Auth Google
   Future<chopper.Response<SignInResponse>> apiV1AuthSignInGooglePost({
-    required GoogleSignIn? body,
+    required GoogleBrowserSignIn? body,
   }) {
     generatedMapping.putIfAbsent(
       SignInResponse,
@@ -2876,7 +2850,7 @@ abstract class Walkwingapi extends ChopperService {
   ///Auth Google
   @POST(path: '/api/v1/auth/sign-in/google', optionalBody: true)
   Future<chopper.Response<SignInResponse>> _apiV1AuthSignInGooglePost({
-    @Body() required GoogleSignIn? body,
+    @Body() required GoogleBrowserSignIn? body,
   });
 
   ///Get Line Sign In Url
@@ -2904,6 +2878,24 @@ abstract class Walkwingapi extends ChopperService {
   @POST(path: '/api/v1/auth/sign-in/line', optionalBody: true)
   Future<chopper.Response<SignInResponse>> _apiV1AuthSignInLinePost({
     @Body() required LineSignIn? body,
+  });
+
+  ///Auth Google Mobile
+  Future<chopper.Response<SignInResponse>> apiV1AuthSignInGoogleMobilePost({
+    required GoogleMobileSignIn? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      SignInResponse,
+      () => SignInResponse.fromJsonFactory,
+    );
+
+    return _apiV1AuthSignInGoogleMobilePost(body: body);
+  }
+
+  ///Auth Google Mobile
+  @POST(path: '/api/v1/auth/sign-in/google/mobile', optionalBody: true)
+  Future<chopper.Response<SignInResponse>> _apiV1AuthSignInGoogleMobilePost({
+    @Body() required GoogleMobileSignIn? body,
   });
 
   ///Get Me
@@ -2982,6 +2974,119 @@ abstract class Walkwingapi extends ChopperService {
   @DELETE(path: '/api/v1/auth/{request_id}/cancel_otp')
   Future<chopper.Response> _apiV1AuthRequestIdCancelOtpDelete({
     @Path('request_id') required String? requestId,
+  });
+
+  ///Get Published Gashapon Machines
+  Future<chopper.Response<List<GashaponMachinePublicView>>>
+  apiV1GashaponMachinesGet() {
+    generatedMapping.putIfAbsent(
+      GashaponMachinePublicView,
+      () => GashaponMachinePublicView.fromJsonFactory,
+    );
+
+    return _apiV1GashaponMachinesGet();
+  }
+
+  ///Get Published Gashapon Machines
+  @GET(path: '/api/v1/gashapon-machines')
+  Future<chopper.Response<List<GashaponMachinePublicView>>>
+  _apiV1GashaponMachinesGet();
+
+  ///Get Published Gashapon Machine By Id
+  ///@param gashapon_machine_id
+  Future<chopper.Response<GashaponMachinePublicView>>
+  apiV1GashaponMachinesGashaponMachineIdGet({
+    required String? gashaponMachineId,
+  }) {
+    generatedMapping.putIfAbsent(
+      GashaponMachinePublicView,
+      () => GashaponMachinePublicView.fromJsonFactory,
+    );
+
+    return _apiV1GashaponMachinesGashaponMachineIdGet(
+      gashaponMachineId: gashaponMachineId,
+    );
+  }
+
+  ///Get Published Gashapon Machine By Id
+  ///@param gashapon_machine_id
+  @GET(path: '/api/v1/gashapon-machines/{gashapon_machine_id}')
+  Future<chopper.Response<GashaponMachinePublicView>>
+  _apiV1GashaponMachinesGashaponMachineIdGet({
+    @Path('gashapon_machine_id') required String? gashaponMachineId,
+  });
+
+  ///Get Published Gashapon Machine Image
+  ///@param gashapon_machine_id
+  Future<chopper.Response>
+  apiV1GashaponMachinesGashaponMachineIdGashaponMachineImageGet({
+    required String? gashaponMachineId,
+  }) {
+    return _apiV1GashaponMachinesGashaponMachineIdGashaponMachineImageGet(
+      gashaponMachineId: gashaponMachineId,
+    );
+  }
+
+  ///Get Published Gashapon Machine Image
+  ///@param gashapon_machine_id
+  @GET(
+    path:
+        '/api/v1/gashapon-machines/{gashapon_machine_id}/gashapon-machine-image',
+  )
+  Future<chopper.Response>
+  _apiV1GashaponMachinesGashaponMachineIdGashaponMachineImageGet({
+    @Path('gashapon_machine_id') required String? gashaponMachineId,
+  });
+
+  ///Get Gashapon Machine Rewards
+  ///@param gashapon_machine_id
+  Future<chopper.Response<List<GashaponRewardPublicView>>>
+  apiV1GashaponMachinesGashaponMachineIdRewardsGet({
+    required String? gashaponMachineId,
+  }) {
+    generatedMapping.putIfAbsent(
+      GashaponRewardPublicView,
+      () => GashaponRewardPublicView.fromJsonFactory,
+    );
+
+    return _apiV1GashaponMachinesGashaponMachineIdRewardsGet(
+      gashaponMachineId: gashaponMachineId,
+    );
+  }
+
+  ///Get Gashapon Machine Rewards
+  ///@param gashapon_machine_id
+  @GET(path: '/api/v1/gashapon-machines/{gashapon_machine_id}/rewards')
+  Future<chopper.Response<List<GashaponRewardPublicView>>>
+  _apiV1GashaponMachinesGashaponMachineIdRewardsGet({
+    @Path('gashapon_machine_id') required String? gashaponMachineId,
+  });
+
+  ///Purchase Gashapon Machine
+  ///@param gashapon_machine_id
+  Future<chopper.Response<UserGashaponReward>>
+  apiV1GashaponMachinesGashaponMachineIdPurchasePost({
+    required String? gashaponMachineId,
+  }) {
+    generatedMapping.putIfAbsent(
+      UserGashaponReward,
+      () => UserGashaponReward.fromJsonFactory,
+    );
+
+    return _apiV1GashaponMachinesGashaponMachineIdPurchasePost(
+      gashaponMachineId: gashaponMachineId,
+    );
+  }
+
+  ///Purchase Gashapon Machine
+  ///@param gashapon_machine_id
+  @POST(
+    path: '/api/v1/gashapon-machines/{gashapon_machine_id}/purchase',
+    optionalBody: true,
+  )
+  Future<chopper.Response<UserGashaponReward>>
+  _apiV1GashaponMachinesGashaponMachineIdPurchasePost({
+    @Path('gashapon_machine_id') required String? gashaponMachineId,
   });
 
   ///Get Introductions
@@ -3086,22 +3191,28 @@ abstract class Walkwingapi extends ChopperService {
   });
 
   ///Get Published Challenges
-  Future<chopper.Response<List<Challenge>>> apiV1ChallengesGet() {
-    generatedMapping.putIfAbsent(Challenge, () => Challenge.fromJsonFactory);
+  Future<chopper.Response<List<ChallengePublicView>>> apiV1ChallengesGet() {
+    generatedMapping.putIfAbsent(
+      ChallengePublicView,
+      () => ChallengePublicView.fromJsonFactory,
+    );
 
     return _apiV1ChallengesGet();
   }
 
   ///Get Published Challenges
   @GET(path: '/api/v1/challenges')
-  Future<chopper.Response<List<Challenge>>> _apiV1ChallengesGet();
+  Future<chopper.Response<List<ChallengePublicView>>> _apiV1ChallengesGet();
 
   ///Get Published Challenge By Id
   ///@param challenge_id
-  Future<chopper.Response<Challenge>> apiV1ChallengesChallengeIdGet({
+  Future<chopper.Response<ChallengePublicView>> apiV1ChallengesChallengeIdGet({
     required String? challengeId,
   }) {
-    generatedMapping.putIfAbsent(Challenge, () => Challenge.fromJsonFactory);
+    generatedMapping.putIfAbsent(
+      ChallengePublicView,
+      () => ChallengePublicView.fromJsonFactory,
+    );
 
     return _apiV1ChallengesChallengeIdGet(challengeId: challengeId);
   }
@@ -3109,7 +3220,7 @@ abstract class Walkwingapi extends ChopperService {
   ///Get Published Challenge By Id
   ///@param challenge_id
   @GET(path: '/api/v1/challenges/{challenge_id}')
-  Future<chopper.Response<Challenge>> _apiV1ChallengesChallengeIdGet({
+  Future<chopper.Response<ChallengePublicView>> _apiV1ChallengesChallengeIdGet({
     @Path('challenge_id') required String? challengeId,
   });
 
@@ -3132,11 +3243,11 @@ abstract class Walkwingapi extends ChopperService {
 
   ///Get Challenge Teams
   ///@param challenge_id
-  Future<chopper.Response<List<ChallengeTeam>>>
+  Future<chopper.Response<List<ChallengeTeamPublicView>>>
   apiV1ChallengesChallengeIdChallengeTeamsGet({required String? challengeId}) {
     generatedMapping.putIfAbsent(
-      ChallengeTeam,
-      () => ChallengeTeam.fromJsonFactory,
+      ChallengeTeamPublicView,
+      () => ChallengeTeamPublicView.fromJsonFactory,
     );
 
     return _apiV1ChallengesChallengeIdChallengeTeamsGet(
@@ -3147,7 +3258,7 @@ abstract class Walkwingapi extends ChopperService {
   ///Get Challenge Teams
   ///@param challenge_id
   @GET(path: '/api/v1/challenges/{challenge_id}/challenge-teams')
-  Future<chopper.Response<List<ChallengeTeam>>>
+  Future<chopper.Response<List<ChallengeTeamPublicView>>>
   _apiV1ChallengesChallengeIdChallengeTeamsGet({
     @Path('challenge_id') required String? challengeId,
   });
@@ -3155,14 +3266,14 @@ abstract class Walkwingapi extends ChopperService {
   ///Get Challenge Team By Id
   ///@param challenge_id
   ///@param challenge_team_id
-  Future<chopper.Response<ChallengeTeam>>
+  Future<chopper.Response<ChallengeTeamPublicView>>
   apiV1ChallengesChallengeIdChallengeTeamsChallengeTeamIdGet({
     required String? challengeId,
     required String? challengeTeamId,
   }) {
     generatedMapping.putIfAbsent(
-      ChallengeTeam,
-      () => ChallengeTeam.fromJsonFactory,
+      ChallengeTeamPublicView,
+      () => ChallengeTeamPublicView.fromJsonFactory,
     );
 
     return _apiV1ChallengesChallengeIdChallengeTeamsChallengeTeamIdGet(
@@ -3178,40 +3289,8 @@ abstract class Walkwingapi extends ChopperService {
     path:
         '/api/v1/challenges/{challenge_id}/challenge-teams/{challenge_team_id}',
   )
-  Future<chopper.Response<ChallengeTeam>>
+  Future<chopper.Response<ChallengeTeamPublicView>>
   _apiV1ChallengesChallengeIdChallengeTeamsChallengeTeamIdGet({
-    @Path('challenge_id') required String? challengeId,
-    @Path('challenge_team_id') required String? challengeTeamId,
-  });
-
-  ///Get Challenge Team Members
-  ///@param challenge_id
-  ///@param challenge_team_id
-  Future<chopper.Response<List<ChallengeTeamMember>>>
-  apiV1ChallengesChallengeIdChallengeTeamsChallengeTeamIdMembersGet({
-    required String? challengeId,
-    required String? challengeTeamId,
-  }) {
-    generatedMapping.putIfAbsent(
-      ChallengeTeamMember,
-      () => ChallengeTeamMember.fromJsonFactory,
-    );
-
-    return _apiV1ChallengesChallengeIdChallengeTeamsChallengeTeamIdMembersGet(
-      challengeId: challengeId,
-      challengeTeamId: challengeTeamId,
-    );
-  }
-
-  ///Get Challenge Team Members
-  ///@param challenge_id
-  ///@param challenge_team_id
-  @GET(
-    path:
-        '/api/v1/challenges/{challenge_id}/challenge-teams/{challenge_team_id}/members',
-  )
-  Future<chopper.Response<List<ChallengeTeamMember>>>
-  _apiV1ChallengesChallengeIdChallengeTeamsChallengeTeamIdMembersGet({
     @Path('challenge_id') required String? challengeId,
     @Path('challenge_team_id') required String? challengeTeamId,
   });
@@ -3247,6 +3326,96 @@ abstract class Walkwingapi extends ChopperService {
   _apiV1ChallengesChallengeIdChallengeTeamsChallengeTeamIdJoinPost({
     @Path('challenge_id') required String? challengeId,
     @Path('challenge_team_id') required String? challengeTeamId,
+  });
+
+  ///Get Challenge Gashapon Machines
+  ///@param challenge_id
+  Future<chopper.Response<List<GashaponMachinePublicView>>>
+  apiV1ChallengesChallengeIdGashaponMachinesGet({
+    required String? challengeId,
+  }) {
+    generatedMapping.putIfAbsent(
+      GashaponMachinePublicView,
+      () => GashaponMachinePublicView.fromJsonFactory,
+    );
+
+    return _apiV1ChallengesChallengeIdGashaponMachinesGet(
+      challengeId: challengeId,
+    );
+  }
+
+  ///Get Challenge Gashapon Machines
+  ///@param challenge_id
+  @GET(path: '/api/v1/challenges/{challenge_id}/gashapon-machines')
+  Future<chopper.Response<List<GashaponMachinePublicView>>>
+  _apiV1ChallengesChallengeIdGashaponMachinesGet({
+    @Path('challenge_id') required String? challengeId,
+  });
+
+  ///Get User Challenge Progress
+  ///@param challenge_id
+  Future<chopper.Response<UserChallengeProgressPublicView>>
+  apiV1ChallengesChallengeIdUserChallengeProgressGet({
+    required String? challengeId,
+  }) {
+    generatedMapping.putIfAbsent(
+      UserChallengeProgressPublicView,
+      () => UserChallengeProgressPublicView.fromJsonFactory,
+    );
+
+    return _apiV1ChallengesChallengeIdUserChallengeProgressGet(
+      challengeId: challengeId,
+    );
+  }
+
+  ///Get User Challenge Progress
+  ///@param challenge_id
+  @GET(path: '/api/v1/challenges/{challenge_id}/user-challenge-progress')
+  Future<chopper.Response<UserChallengeProgressPublicView>>
+  _apiV1ChallengesChallengeIdUserChallengeProgressGet({
+    @Path('challenge_id') required String? challengeId,
+  });
+
+  ///Create Or Update User Challenge Progress
+  ///@param challenge_id
+  Future<chopper.Response<UserChallengeProgressPublicView>>
+  apiV1ChallengesChallengeIdUserChallengeProgressPost({
+    required String? challengeId,
+  }) {
+    generatedMapping.putIfAbsent(
+      UserChallengeProgressPublicView,
+      () => UserChallengeProgressPublicView.fromJsonFactory,
+    );
+
+    return _apiV1ChallengesChallengeIdUserChallengeProgressPost(
+      challengeId: challengeId,
+    );
+  }
+
+  ///Create Or Update User Challenge Progress
+  ///@param challenge_id
+  @POST(
+    path: '/api/v1/challenges/{challenge_id}/user-challenge-progress',
+    optionalBody: true,
+  )
+  Future<chopper.Response<UserChallengeProgressPublicView>>
+  _apiV1ChallengesChallengeIdUserChallengeProgressPost({
+    @Path('challenge_id') required String? challengeId,
+  });
+
+  ///Get Challenge Leaderboard
+  ///@param challenge_id
+  Future<chopper.Response> apiV1ChallengesChallengeIdLeaderboardGet({
+    required String? challengeId,
+  }) {
+    return _apiV1ChallengesChallengeIdLeaderboardGet(challengeId: challengeId);
+  }
+
+  ///Get Challenge Leaderboard
+  ///@param challenge_id
+  @GET(path: '/api/v1/challenges/{challenge_id}/leaderboard')
+  Future<chopper.Response> _apiV1ChallengesChallengeIdLeaderboardGet({
+    @Path('challenge_id') required String? challengeId,
   });
 
   ///Get Shop Item
@@ -4479,7 +4648,7 @@ extension $BodyCreateChallengeTeamApiV1BackOfficeChallengesChallengeIdChallengeT
 class BodyCreateGashaponItemApiV1BackOfficeGashaponItemsPost {
   const BodyCreateGashaponItemApiV1BackOfficeGashaponItemsPost({
     required this.gashaponItemData,
-    required this.gashaponItemImage,
+    this.gashaponItemImage,
   });
 
   factory BodyCreateGashaponItemApiV1BackOfficeGashaponItemsPost.fromJson(
@@ -4494,7 +4663,7 @@ class BodyCreateGashaponItemApiV1BackOfficeGashaponItemsPost {
   @JsonKey(name: 'gashapon_item_data')
   final String gashaponItemData;
   @JsonKey(name: 'gashapon_item_image')
-  final String gashaponItemImage;
+  final String? gashaponItemImage;
   static const fromJsonFactory =
       _$BodyCreateGashaponItemApiV1BackOfficeGashaponItemsPostFromJson;
 
@@ -4538,7 +4707,7 @@ extension $BodyCreateGashaponItemApiV1BackOfficeGashaponItemsPostExtension
 
   BodyCreateGashaponItemApiV1BackOfficeGashaponItemsPost copyWithWrapped({
     Wrapped<String>? gashaponItemData,
-    Wrapped<String>? gashaponItemImage,
+    Wrapped<String?>? gashaponItemImage,
   }) {
     return BodyCreateGashaponItemApiV1BackOfficeGashaponItemsPost(
       gashaponItemData: (gashaponItemData != null
@@ -4772,7 +4941,7 @@ extension $BodyCreateProfileImageApiV1UsersProfileImagePostExtension
 class BodyCreateShopApiV1BackOfficeShopsPost {
   const BodyCreateShopApiV1BackOfficeShopsPost({
     required this.shopData,
-    required this.shopImage,
+    this.shopImage,
     this.shopItemCatalog,
   });
 
@@ -4787,7 +4956,7 @@ class BodyCreateShopApiV1BackOfficeShopsPost {
   @JsonKey(name: 'shop_data')
   final String shopData;
   @JsonKey(name: 'shop_image')
-  final String shopImage;
+  final String? shopImage;
   @JsonKey(name: 'shop_item_catalog')
   final String? shopItemCatalog;
   static const fromJsonFactory =
@@ -4841,7 +5010,7 @@ extension $BodyCreateShopApiV1BackOfficeShopsPostExtension
 
   BodyCreateShopApiV1BackOfficeShopsPost copyWithWrapped({
     Wrapped<String>? shopData,
-    Wrapped<String>? shopImage,
+    Wrapped<String?>? shopImage,
     Wrapped<String?>? shopItemCatalog,
   }) {
     return BodyCreateShopApiV1BackOfficeShopsPost(
@@ -5644,12 +5813,9 @@ extension $BodyUploadPopupImageApiV1BackOfficePopupsPopupIdPopupImagePostExtensi
 class Challenge {
   const Challenge({
     required this.name,
-    required this.nameTh,
     required this.description,
-    required this.descriptionTh,
     required this.slug,
     required this.additionalRewardInfo,
-    required this.additionalRewardInfoTh,
     required this.registrationStartedDate,
     required this.registrationEndedDate,
     required this.challengeStartedDate,
@@ -5671,19 +5837,13 @@ class Challenge {
   Map<String, dynamic> toJson() => _$ChallengeToJson(this);
 
   @JsonKey(name: 'name')
-  final String name;
-  @JsonKey(name: 'name_th')
-  final String nameTh;
+  final Object name;
   @JsonKey(name: 'description')
-  final String description;
-  @JsonKey(name: 'description_th')
-  final String descriptionTh;
+  final Object description;
   @JsonKey(name: 'slug')
   final String slug;
   @JsonKey(name: 'additional_reward_info')
-  final String additionalRewardInfo;
-  @JsonKey(name: 'additional_reward_info_th')
-  final String additionalRewardInfoTh;
+  final Object additionalRewardInfo;
   @JsonKey(name: 'registration_started_date')
   final DateTime registrationStartedDate;
   @JsonKey(name: 'registration_ended_date')
@@ -5720,17 +5880,10 @@ class Challenge {
         (other is Challenge &&
             (identical(other.name, name) ||
                 const DeepCollectionEquality().equals(other.name, name)) &&
-            (identical(other.nameTh, nameTh) ||
-                const DeepCollectionEquality().equals(other.nameTh, nameTh)) &&
             (identical(other.description, description) ||
                 const DeepCollectionEquality().equals(
                   other.description,
                   description,
-                )) &&
-            (identical(other.descriptionTh, descriptionTh) ||
-                const DeepCollectionEquality().equals(
-                  other.descriptionTh,
-                  descriptionTh,
                 )) &&
             (identical(other.slug, slug) ||
                 const DeepCollectionEquality().equals(other.slug, slug)) &&
@@ -5738,11 +5891,6 @@ class Challenge {
                 const DeepCollectionEquality().equals(
                   other.additionalRewardInfo,
                   additionalRewardInfo,
-                )) &&
-            (identical(other.additionalRewardInfoTh, additionalRewardInfoTh) ||
-                const DeepCollectionEquality().equals(
-                  other.additionalRewardInfoTh,
-                  additionalRewardInfoTh,
                 )) &&
             (identical(
                   other.registrationStartedDate,
@@ -5809,12 +5957,9 @@ class Challenge {
   @override
   int get hashCode =>
       const DeepCollectionEquality().hash(name) ^
-      const DeepCollectionEquality().hash(nameTh) ^
       const DeepCollectionEquality().hash(description) ^
-      const DeepCollectionEquality().hash(descriptionTh) ^
       const DeepCollectionEquality().hash(slug) ^
       const DeepCollectionEquality().hash(additionalRewardInfo) ^
-      const DeepCollectionEquality().hash(additionalRewardInfoTh) ^
       const DeepCollectionEquality().hash(registrationStartedDate) ^
       const DeepCollectionEquality().hash(registrationEndedDate) ^
       const DeepCollectionEquality().hash(challengeStartedDate) ^
@@ -5832,13 +5977,10 @@ class Challenge {
 
 extension $ChallengeExtension on Challenge {
   Challenge copyWith({
-    String? name,
-    String? nameTh,
-    String? description,
-    String? descriptionTh,
+    Object? name,
+    Object? description,
     String? slug,
-    String? additionalRewardInfo,
-    String? additionalRewardInfoTh,
+    Object? additionalRewardInfo,
     DateTime? registrationStartedDate,
     DateTime? registrationEndedDate,
     DateTime? challengeStartedDate,
@@ -5854,13 +5996,9 @@ extension $ChallengeExtension on Challenge {
   }) {
     return Challenge(
       name: name ?? this.name,
-      nameTh: nameTh ?? this.nameTh,
       description: description ?? this.description,
-      descriptionTh: descriptionTh ?? this.descriptionTh,
       slug: slug ?? this.slug,
       additionalRewardInfo: additionalRewardInfo ?? this.additionalRewardInfo,
-      additionalRewardInfoTh:
-          additionalRewardInfoTh ?? this.additionalRewardInfoTh,
       registrationStartedDate:
           registrationStartedDate ?? this.registrationStartedDate,
       registrationEndedDate:
@@ -5879,13 +6017,10 @@ extension $ChallengeExtension on Challenge {
   }
 
   Challenge copyWithWrapped({
-    Wrapped<String>? name,
-    Wrapped<String>? nameTh,
-    Wrapped<String>? description,
-    Wrapped<String>? descriptionTh,
+    Wrapped<Object>? name,
+    Wrapped<Object>? description,
     Wrapped<String>? slug,
-    Wrapped<String>? additionalRewardInfo,
-    Wrapped<String>? additionalRewardInfoTh,
+    Wrapped<Object>? additionalRewardInfo,
     Wrapped<DateTime>? registrationStartedDate,
     Wrapped<DateTime>? registrationEndedDate,
     Wrapped<DateTime>? challengeStartedDate,
@@ -5901,18 +6036,11 @@ extension $ChallengeExtension on Challenge {
   }) {
     return Challenge(
       name: (name != null ? name.value : this.name),
-      nameTh: (nameTh != null ? nameTh.value : this.nameTh),
       description: (description != null ? description.value : this.description),
-      descriptionTh: (descriptionTh != null
-          ? descriptionTh.value
-          : this.descriptionTh),
       slug: (slug != null ? slug.value : this.slug),
       additionalRewardInfo: (additionalRewardInfo != null
           ? additionalRewardInfo.value
           : this.additionalRewardInfo),
-      additionalRewardInfoTh: (additionalRewardInfoTh != null
-          ? additionalRewardInfoTh.value
-          : this.additionalRewardInfoTh),
       registrationStartedDate: (registrationStartedDate != null
           ? registrationStartedDate.value
           : this.registrationStartedDate),
@@ -5933,6 +6061,236 @@ extension $ChallengeExtension on Challenge {
       updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
       createdBy: (createdBy != null ? createdBy.value : this.createdBy),
       updatedBy: (updatedBy != null ? updatedBy.value : this.updatedBy),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class ChallengePublicView {
+  const ChallengePublicView({
+    required this.name,
+    required this.description,
+    required this.slug,
+    required this.additionalRewardInfo,
+    required this.registrationStartedDate,
+    required this.registrationEndedDate,
+    required this.challengeStartedDate,
+    required this.challengeEndedDate,
+    required this.status,
+    required this.location,
+    required this.rewardTiers,
+    required this.id,
+    required this.createdDate,
+    required this.updatedDate,
+  });
+
+  factory ChallengePublicView.fromJson(Map<String, dynamic> json) =>
+      _$ChallengePublicViewFromJson(json);
+
+  static const toJsonFactory = _$ChallengePublicViewToJson;
+  Map<String, dynamic> toJson() => _$ChallengePublicViewToJson(this);
+
+  @JsonKey(name: 'name')
+  final Object name;
+  @JsonKey(name: 'description')
+  final Object description;
+  @JsonKey(name: 'slug')
+  final String slug;
+  @JsonKey(name: 'additional_reward_info')
+  final Object additionalRewardInfo;
+  @JsonKey(name: 'registration_started_date')
+  final DateTime registrationStartedDate;
+  @JsonKey(name: 'registration_ended_date')
+  final DateTime registrationEndedDate;
+  @JsonKey(name: 'challenge_started_date')
+  final DateTime challengeStartedDate;
+  @JsonKey(name: 'challenge_ended_date')
+  final DateTime challengeEndedDate;
+  @JsonKey(
+    name: 'status',
+    toJson: challengePublicViewStatusToJson,
+    fromJson: challengePublicViewStatusFromJson,
+  )
+  final enums.ChallengePublicViewStatus status;
+  @JsonKey(name: 'location')
+  final Location location;
+  @JsonKey(name: 'reward_tiers', defaultValue: <RewardTier>[])
+  final List<RewardTier> rewardTiers;
+  @JsonKey(name: 'id')
+  final String id;
+  @JsonKey(name: 'created_date')
+  final DateTime createdDate;
+  @JsonKey(name: 'updated_date')
+  final DateTime updatedDate;
+  static const fromJsonFactory = _$ChallengePublicViewFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is ChallengePublicView &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.description, description) ||
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )) &&
+            (identical(other.slug, slug) ||
+                const DeepCollectionEquality().equals(other.slug, slug)) &&
+            (identical(other.additionalRewardInfo, additionalRewardInfo) ||
+                const DeepCollectionEquality().equals(
+                  other.additionalRewardInfo,
+                  additionalRewardInfo,
+                )) &&
+            (identical(
+                  other.registrationStartedDate,
+                  registrationStartedDate,
+                ) ||
+                const DeepCollectionEquality().equals(
+                  other.registrationStartedDate,
+                  registrationStartedDate,
+                )) &&
+            (identical(other.registrationEndedDate, registrationEndedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.registrationEndedDate,
+                  registrationEndedDate,
+                )) &&
+            (identical(other.challengeStartedDate, challengeStartedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.challengeStartedDate,
+                  challengeStartedDate,
+                )) &&
+            (identical(other.challengeEndedDate, challengeEndedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.challengeEndedDate,
+                  challengeEndedDate,
+                )) &&
+            (identical(other.status, status) ||
+                const DeepCollectionEquality().equals(other.status, status)) &&
+            (identical(other.location, location) ||
+                const DeepCollectionEquality().equals(
+                  other.location,
+                  location,
+                )) &&
+            (identical(other.rewardTiers, rewardTiers) ||
+                const DeepCollectionEquality().equals(
+                  other.rewardTiers,
+                  rewardTiers,
+                )) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.createdDate, createdDate) ||
+                const DeepCollectionEquality().equals(
+                  other.createdDate,
+                  createdDate,
+                )) &&
+            (identical(other.updatedDate, updatedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.updatedDate,
+                  updatedDate,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(name) ^
+      const DeepCollectionEquality().hash(description) ^
+      const DeepCollectionEquality().hash(slug) ^
+      const DeepCollectionEquality().hash(additionalRewardInfo) ^
+      const DeepCollectionEquality().hash(registrationStartedDate) ^
+      const DeepCollectionEquality().hash(registrationEndedDate) ^
+      const DeepCollectionEquality().hash(challengeStartedDate) ^
+      const DeepCollectionEquality().hash(challengeEndedDate) ^
+      const DeepCollectionEquality().hash(status) ^
+      const DeepCollectionEquality().hash(location) ^
+      const DeepCollectionEquality().hash(rewardTiers) ^
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(createdDate) ^
+      const DeepCollectionEquality().hash(updatedDate) ^
+      runtimeType.hashCode;
+}
+
+extension $ChallengePublicViewExtension on ChallengePublicView {
+  ChallengePublicView copyWith({
+    Object? name,
+    Object? description,
+    String? slug,
+    Object? additionalRewardInfo,
+    DateTime? registrationStartedDate,
+    DateTime? registrationEndedDate,
+    DateTime? challengeStartedDate,
+    DateTime? challengeEndedDate,
+    enums.ChallengePublicViewStatus? status,
+    Location? location,
+    List<RewardTier>? rewardTiers,
+    String? id,
+    DateTime? createdDate,
+    DateTime? updatedDate,
+  }) {
+    return ChallengePublicView(
+      name: name ?? this.name,
+      description: description ?? this.description,
+      slug: slug ?? this.slug,
+      additionalRewardInfo: additionalRewardInfo ?? this.additionalRewardInfo,
+      registrationStartedDate:
+          registrationStartedDate ?? this.registrationStartedDate,
+      registrationEndedDate:
+          registrationEndedDate ?? this.registrationEndedDate,
+      challengeStartedDate: challengeStartedDate ?? this.challengeStartedDate,
+      challengeEndedDate: challengeEndedDate ?? this.challengeEndedDate,
+      status: status ?? this.status,
+      location: location ?? this.location,
+      rewardTiers: rewardTiers ?? this.rewardTiers,
+      id: id ?? this.id,
+      createdDate: createdDate ?? this.createdDate,
+      updatedDate: updatedDate ?? this.updatedDate,
+    );
+  }
+
+  ChallengePublicView copyWithWrapped({
+    Wrapped<Object>? name,
+    Wrapped<Object>? description,
+    Wrapped<String>? slug,
+    Wrapped<Object>? additionalRewardInfo,
+    Wrapped<DateTime>? registrationStartedDate,
+    Wrapped<DateTime>? registrationEndedDate,
+    Wrapped<DateTime>? challengeStartedDate,
+    Wrapped<DateTime>? challengeEndedDate,
+    Wrapped<enums.ChallengePublicViewStatus>? status,
+    Wrapped<Location>? location,
+    Wrapped<List<RewardTier>>? rewardTiers,
+    Wrapped<String>? id,
+    Wrapped<DateTime>? createdDate,
+    Wrapped<DateTime>? updatedDate,
+  }) {
+    return ChallengePublicView(
+      name: (name != null ? name.value : this.name),
+      description: (description != null ? description.value : this.description),
+      slug: (slug != null ? slug.value : this.slug),
+      additionalRewardInfo: (additionalRewardInfo != null
+          ? additionalRewardInfo.value
+          : this.additionalRewardInfo),
+      registrationStartedDate: (registrationStartedDate != null
+          ? registrationStartedDate.value
+          : this.registrationStartedDate),
+      registrationEndedDate: (registrationEndedDate != null
+          ? registrationEndedDate.value
+          : this.registrationEndedDate),
+      challengeStartedDate: (challengeStartedDate != null
+          ? challengeStartedDate.value
+          : this.challengeStartedDate),
+      challengeEndedDate: (challengeEndedDate != null
+          ? challengeEndedDate.value
+          : this.challengeEndedDate),
+      status: (status != null ? status.value : this.status),
+      location: (location != null ? location.value : this.location),
+      rewardTiers: (rewardTiers != null ? rewardTiers.value : this.rewardTiers),
+      id: (id != null ? id.value : this.id),
+      createdDate: (createdDate != null ? createdDate.value : this.createdDate),
+      updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
     );
   }
 }
@@ -6169,6 +6527,119 @@ extension $ChallengeTeamMemberExtension on ChallengeTeamMember {
       team: (team != null ? team.value : this.team),
       joinedDate: (joinedDate != null ? joinedDate.value : this.joinedDate),
       leftDate: (leftDate != null ? leftDate.value : this.leftDate),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class ChallengeTeamPublicView {
+  const ChallengeTeamPublicView({
+    required this.name,
+    required this.memberLimit,
+    required this.id,
+    required this.createdDate,
+    required this.updatedDate,
+    required this.challenge,
+  });
+
+  factory ChallengeTeamPublicView.fromJson(Map<String, dynamic> json) =>
+      _$ChallengeTeamPublicViewFromJson(json);
+
+  static const toJsonFactory = _$ChallengeTeamPublicViewToJson;
+  Map<String, dynamic> toJson() => _$ChallengeTeamPublicViewToJson(this);
+
+  @JsonKey(name: 'name')
+  final String name;
+  @JsonKey(name: 'member_limit')
+  final int memberLimit;
+  @JsonKey(name: 'id')
+  final String id;
+  @JsonKey(name: 'created_date')
+  final DateTime createdDate;
+  @JsonKey(name: 'updated_date')
+  final DateTime updatedDate;
+  @JsonKey(name: 'challenge')
+  final ChallengeTeamPublicView$Challenge challenge;
+  static const fromJsonFactory = _$ChallengeTeamPublicViewFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is ChallengeTeamPublicView &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.memberLimit, memberLimit) ||
+                const DeepCollectionEquality().equals(
+                  other.memberLimit,
+                  memberLimit,
+                )) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.createdDate, createdDate) ||
+                const DeepCollectionEquality().equals(
+                  other.createdDate,
+                  createdDate,
+                )) &&
+            (identical(other.updatedDate, updatedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.updatedDate,
+                  updatedDate,
+                )) &&
+            (identical(other.challenge, challenge) ||
+                const DeepCollectionEquality().equals(
+                  other.challenge,
+                  challenge,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(name) ^
+      const DeepCollectionEquality().hash(memberLimit) ^
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(createdDate) ^
+      const DeepCollectionEquality().hash(updatedDate) ^
+      const DeepCollectionEquality().hash(challenge) ^
+      runtimeType.hashCode;
+}
+
+extension $ChallengeTeamPublicViewExtension on ChallengeTeamPublicView {
+  ChallengeTeamPublicView copyWith({
+    String? name,
+    int? memberLimit,
+    String? id,
+    DateTime? createdDate,
+    DateTime? updatedDate,
+    ChallengeTeamPublicView$Challenge? challenge,
+  }) {
+    return ChallengeTeamPublicView(
+      name: name ?? this.name,
+      memberLimit: memberLimit ?? this.memberLimit,
+      id: id ?? this.id,
+      createdDate: createdDate ?? this.createdDate,
+      updatedDate: updatedDate ?? this.updatedDate,
+      challenge: challenge ?? this.challenge,
+    );
+  }
+
+  ChallengeTeamPublicView copyWithWrapped({
+    Wrapped<String>? name,
+    Wrapped<int>? memberLimit,
+    Wrapped<String>? id,
+    Wrapped<DateTime>? createdDate,
+    Wrapped<DateTime>? updatedDate,
+    Wrapped<ChallengeTeamPublicView$Challenge>? challenge,
+  }) {
+    return ChallengeTeamPublicView(
+      name: (name != null ? name.value : this.name),
+      memberLimit: (memberLimit != null ? memberLimit.value : this.memberLimit),
+      id: (id != null ? id.value : this.id),
+      createdDate: (createdDate != null ? createdDate.value : this.createdDate),
+      updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
+      challenge: (challenge != null ? challenge.value : this.challenge),
     );
   }
 }
@@ -6458,6 +6929,7 @@ extension $CreateBackOfficeUserInfoExtension on CreateBackOfficeUserInfo {
 class CreateGashaponReward {
   const CreateGashaponReward({
     required this.gashaponItem,
+    required this.amount,
     required this.stockAmount,
   });
 
@@ -6469,6 +6941,8 @@ class CreateGashaponReward {
 
   @JsonKey(name: 'gashapon_item')
   final String gashaponItem;
+  @JsonKey(name: 'amount')
+  final int amount;
   @JsonKey(name: 'stock_amount')
   final int stockAmount;
   static const fromJsonFactory = _$CreateGashaponRewardFromJson;
@@ -6482,6 +6956,8 @@ class CreateGashaponReward {
                   other.gashaponItem,
                   gashaponItem,
                 )) &&
+            (identical(other.amount, amount) ||
+                const DeepCollectionEquality().equals(other.amount, amount)) &&
             (identical(other.stockAmount, stockAmount) ||
                 const DeepCollectionEquality().equals(
                   other.stockAmount,
@@ -6495,26 +6971,34 @@ class CreateGashaponReward {
   @override
   int get hashCode =>
       const DeepCollectionEquality().hash(gashaponItem) ^
+      const DeepCollectionEquality().hash(amount) ^
       const DeepCollectionEquality().hash(stockAmount) ^
       runtimeType.hashCode;
 }
 
 extension $CreateGashaponRewardExtension on CreateGashaponReward {
-  CreateGashaponReward copyWith({String? gashaponItem, int? stockAmount}) {
+  CreateGashaponReward copyWith({
+    String? gashaponItem,
+    int? amount,
+    int? stockAmount,
+  }) {
     return CreateGashaponReward(
       gashaponItem: gashaponItem ?? this.gashaponItem,
+      amount: amount ?? this.amount,
       stockAmount: stockAmount ?? this.stockAmount,
     );
   }
 
   CreateGashaponReward copyWithWrapped({
     Wrapped<String>? gashaponItem,
+    Wrapped<int>? amount,
     Wrapped<int>? stockAmount,
   }) {
     return CreateGashaponReward(
       gashaponItem: (gashaponItem != null
           ? gashaponItem.value
           : this.gashaponItem),
+      amount: (amount != null ? amount.value : this.amount),
       stockAmount: (stockAmount != null ? stockAmount.value : this.stockAmount),
     );
   }
@@ -6529,7 +7013,7 @@ class CreateOrUpdateHighlight {
     required this.status,
     required this.startedDate,
     required this.endedDate,
-    required this.challengeId,
+    required this.challenge,
   });
 
   factory CreateOrUpdateHighlight.fromJson(Map<String, dynamic> json) =>
@@ -6554,8 +7038,8 @@ class CreateOrUpdateHighlight {
   final DateTime startedDate;
   @JsonKey(name: 'ended_date')
   final DateTime endedDate;
-  @JsonKey(name: 'challenge_id')
-  final String challengeId;
+  @JsonKey(name: 'challenge')
+  final String challenge;
   static const fromJsonFactory = _$CreateOrUpdateHighlightFromJson;
 
   @override
@@ -6583,10 +7067,10 @@ class CreateOrUpdateHighlight {
                   other.endedDate,
                   endedDate,
                 )) &&
-            (identical(other.challengeId, challengeId) ||
+            (identical(other.challenge, challenge) ||
                 const DeepCollectionEquality().equals(
-                  other.challengeId,
-                  challengeId,
+                  other.challenge,
+                  challenge,
                 )));
   }
 
@@ -6601,7 +7085,7 @@ class CreateOrUpdateHighlight {
       const DeepCollectionEquality().hash(status) ^
       const DeepCollectionEquality().hash(startedDate) ^
       const DeepCollectionEquality().hash(endedDate) ^
-      const DeepCollectionEquality().hash(challengeId) ^
+      const DeepCollectionEquality().hash(challenge) ^
       runtimeType.hashCode;
 }
 
@@ -6613,7 +7097,7 @@ extension $CreateOrUpdateHighlightExtension on CreateOrUpdateHighlight {
     enums.CreateOrUpdateHighlightStatus? status,
     DateTime? startedDate,
     DateTime? endedDate,
-    String? challengeId,
+    String? challenge,
   }) {
     return CreateOrUpdateHighlight(
       name: name ?? this.name,
@@ -6622,7 +7106,7 @@ extension $CreateOrUpdateHighlightExtension on CreateOrUpdateHighlight {
       status: status ?? this.status,
       startedDate: startedDate ?? this.startedDate,
       endedDate: endedDate ?? this.endedDate,
-      challengeId: challengeId ?? this.challengeId,
+      challenge: challenge ?? this.challenge,
     );
   }
 
@@ -6633,7 +7117,7 @@ extension $CreateOrUpdateHighlightExtension on CreateOrUpdateHighlight {
     Wrapped<enums.CreateOrUpdateHighlightStatus>? status,
     Wrapped<DateTime>? startedDate,
     Wrapped<DateTime>? endedDate,
-    Wrapped<String>? challengeId,
+    Wrapped<String>? challenge,
   }) {
     return CreateOrUpdateHighlight(
       name: (name != null ? name.value : this.name),
@@ -6644,7 +7128,7 @@ extension $CreateOrUpdateHighlightExtension on CreateOrUpdateHighlight {
       status: (status != null ? status.value : this.status),
       startedDate: (startedDate != null ? startedDate.value : this.startedDate),
       endedDate: (endedDate != null ? endedDate.value : this.endedDate),
-      challengeId: (challengeId != null ? challengeId.value : this.challengeId),
+      challenge: (challenge != null ? challenge.value : this.challenge),
     );
   }
 }
@@ -6665,8 +7149,12 @@ class CreateOrUpdateTag {
 
   @JsonKey(name: 'name')
   final String name;
-  @JsonKey(name: 'tag_type')
-  final dynamic tagType;
+  @JsonKey(
+    name: 'tag_type',
+    toJson: createOrUpdateTagTagTypeToJson,
+    fromJson: createOrUpdateTagTagTypeFromJson,
+  )
+  final enums.CreateOrUpdateTagTagType tagType;
   @JsonKey(
     name: 'status',
     toJson: createOrUpdateTagStatusToJson,
@@ -6704,7 +7192,7 @@ class CreateOrUpdateTag {
 extension $CreateOrUpdateTagExtension on CreateOrUpdateTag {
   CreateOrUpdateTag copyWith({
     String? name,
-    dynamic tagType,
+    enums.CreateOrUpdateTagTagType? tagType,
     enums.CreateOrUpdateTagStatus? status,
   }) {
     return CreateOrUpdateTag(
@@ -6716,7 +7204,7 @@ extension $CreateOrUpdateTagExtension on CreateOrUpdateTag {
 
   CreateOrUpdateTag copyWithWrapped({
     Wrapped<String>? name,
-    Wrapped<dynamic>? tagType,
+    Wrapped<enums.CreateOrUpdateTagTagType>? tagType,
     Wrapped<enums.CreateOrUpdateTagStatus>? status,
   }) {
     return CreateOrUpdateTag(
@@ -7772,8 +8260,8 @@ extension $CustomizedPageGashaponMachineExtension
 }
 
 @JsonSerializable(explicitToJson: true)
-class CustomizedPageGashaponReward {
-  const CustomizedPageGashaponReward({
+class CustomizedPageHighlight {
+  const CustomizedPageHighlight({
     required this.items,
     required this.total,
     required this.page,
@@ -7781,14 +8269,14 @@ class CustomizedPageGashaponReward {
     this.pages,
   });
 
-  factory CustomizedPageGashaponReward.fromJson(Map<String, dynamic> json) =>
-      _$CustomizedPageGashaponRewardFromJson(json);
+  factory CustomizedPageHighlight.fromJson(Map<String, dynamic> json) =>
+      _$CustomizedPageHighlightFromJson(json);
 
-  static const toJsonFactory = _$CustomizedPageGashaponRewardToJson;
-  Map<String, dynamic> toJson() => _$CustomizedPageGashaponRewardToJson(this);
+  static const toJsonFactory = _$CustomizedPageHighlightToJson;
+  Map<String, dynamic> toJson() => _$CustomizedPageHighlightToJson(this);
 
-  @JsonKey(name: 'items', defaultValue: <GashaponReward>[])
-  final List<GashaponReward> items;
+  @JsonKey(name: 'items', defaultValue: <Highlight>[])
+  final List<Highlight> items;
   @JsonKey(name: 'total')
   final dynamic total;
   @JsonKey(name: 'page')
@@ -7797,12 +8285,12 @@ class CustomizedPageGashaponReward {
   final dynamic size;
   @JsonKey(name: 'pages')
   final dynamic pages;
-  static const fromJsonFactory = _$CustomizedPageGashaponRewardFromJson;
+  static const fromJsonFactory = _$CustomizedPageHighlightFromJson;
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other is CustomizedPageGashaponReward &&
+        (other is CustomizedPageHighlight &&
             (identical(other.items, items) ||
                 const DeepCollectionEquality().equals(other.items, items)) &&
             (identical(other.total, total) ||
@@ -7828,16 +8316,15 @@ class CustomizedPageGashaponReward {
       runtimeType.hashCode;
 }
 
-extension $CustomizedPageGashaponRewardExtension
-    on CustomizedPageGashaponReward {
-  CustomizedPageGashaponReward copyWith({
-    List<GashaponReward>? items,
+extension $CustomizedPageHighlightExtension on CustomizedPageHighlight {
+  CustomizedPageHighlight copyWith({
+    List<Highlight>? items,
     dynamic total,
     dynamic page,
     dynamic size,
     dynamic pages,
   }) {
-    return CustomizedPageGashaponReward(
+    return CustomizedPageHighlight(
       items: items ?? this.items,
       total: total ?? this.total,
       page: page ?? this.page,
@@ -7846,14 +8333,14 @@ extension $CustomizedPageGashaponRewardExtension
     );
   }
 
-  CustomizedPageGashaponReward copyWithWrapped({
-    Wrapped<List<GashaponReward>>? items,
+  CustomizedPageHighlight copyWithWrapped({
+    Wrapped<List<Highlight>>? items,
     Wrapped<dynamic>? total,
     Wrapped<dynamic>? page,
     Wrapped<dynamic>? size,
     Wrapped<dynamic>? pages,
   }) {
-    return CustomizedPageGashaponReward(
+    return CustomizedPageHighlight(
       items: (items != null ? items.value : this.items),
       total: (total != null ? total.value : this.total),
       page: (page != null ? page.value : this.page),
@@ -8697,9 +9184,7 @@ extension $EditShippingInfoExtension on EditShippingInfo {
 class GashaponItem {
   const GashaponItem({
     required this.name,
-    required this.nameTh,
     required this.description,
-    required this.descriptionTh,
     required this.itemType,
     required this.itemFormat,
     required this.deliveryMethod,
@@ -8718,13 +9203,9 @@ class GashaponItem {
   Map<String, dynamic> toJson() => _$GashaponItemToJson(this);
 
   @JsonKey(name: 'name')
-  final String name;
-  @JsonKey(name: 'name_th')
-  final String nameTh;
+  final Object name;
   @JsonKey(name: 'description')
-  final String description;
-  @JsonKey(name: 'description_th')
-  final String descriptionTh;
+  final Object description;
   @JsonKey(
     name: 'item_type',
     toJson: gashaponItemItemTypeToJson,
@@ -8763,17 +9244,10 @@ class GashaponItem {
         (other is GashaponItem &&
             (identical(other.name, name) ||
                 const DeepCollectionEquality().equals(other.name, name)) &&
-            (identical(other.nameTh, nameTh) ||
-                const DeepCollectionEquality().equals(other.nameTh, nameTh)) &&
             (identical(other.description, description) ||
                 const DeepCollectionEquality().equals(
                   other.description,
                   description,
-                )) &&
-            (identical(other.descriptionTh, descriptionTh) ||
-                const DeepCollectionEquality().equals(
-                  other.descriptionTh,
-                  descriptionTh,
                 )) &&
             (identical(other.itemType, itemType) ||
                 const DeepCollectionEquality().equals(
@@ -8825,9 +9299,7 @@ class GashaponItem {
   @override
   int get hashCode =>
       const DeepCollectionEquality().hash(name) ^
-      const DeepCollectionEquality().hash(nameTh) ^
       const DeepCollectionEquality().hash(description) ^
-      const DeepCollectionEquality().hash(descriptionTh) ^
       const DeepCollectionEquality().hash(itemType) ^
       const DeepCollectionEquality().hash(itemFormat) ^
       const DeepCollectionEquality().hash(deliveryMethod) ^
@@ -8842,10 +9314,8 @@ class GashaponItem {
 
 extension $GashaponItemExtension on GashaponItem {
   GashaponItem copyWith({
-    String? name,
-    String? nameTh,
-    String? description,
-    String? descriptionTh,
+    Object? name,
+    Object? description,
     enums.GashaponItemItemType? itemType,
     enums.GashaponItemItemFormat? itemFormat,
     enums.GashaponItemDeliveryMethod? deliveryMethod,
@@ -8858,9 +9328,7 @@ extension $GashaponItemExtension on GashaponItem {
   }) {
     return GashaponItem(
       name: name ?? this.name,
-      nameTh: nameTh ?? this.nameTh,
       description: description ?? this.description,
-      descriptionTh: descriptionTh ?? this.descriptionTh,
       itemType: itemType ?? this.itemType,
       itemFormat: itemFormat ?? this.itemFormat,
       deliveryMethod: deliveryMethod ?? this.deliveryMethod,
@@ -8874,10 +9342,8 @@ extension $GashaponItemExtension on GashaponItem {
   }
 
   GashaponItem copyWithWrapped({
-    Wrapped<String>? name,
-    Wrapped<String>? nameTh,
-    Wrapped<String>? description,
-    Wrapped<String>? descriptionTh,
+    Wrapped<Object>? name,
+    Wrapped<Object>? description,
     Wrapped<enums.GashaponItemItemType>? itemType,
     Wrapped<enums.GashaponItemItemFormat>? itemFormat,
     Wrapped<enums.GashaponItemDeliveryMethod>? deliveryMethod,
@@ -8890,11 +9356,7 @@ extension $GashaponItemExtension on GashaponItem {
   }) {
     return GashaponItem(
       name: (name != null ? name.value : this.name),
-      nameTh: (nameTh != null ? nameTh.value : this.nameTh),
       description: (description != null ? description.value : this.description),
-      descriptionTh: (descriptionTh != null
-          ? descriptionTh.value
-          : this.descriptionTh),
       itemType: (itemType != null ? itemType.value : this.itemType),
       itemFormat: (itemFormat != null ? itemFormat.value : this.itemFormat),
       deliveryMethod: (deliveryMethod != null
@@ -8914,9 +9376,7 @@ extension $GashaponItemExtension on GashaponItem {
 class GashaponMachine {
   const GashaponMachine({
     required this.name,
-    required this.nameTh,
     required this.description,
-    required this.descriptionTh,
     required this.price,
     required this.purchaseLimit,
     required this.startedDate,
@@ -8938,13 +9398,9 @@ class GashaponMachine {
   Map<String, dynamic> toJson() => _$GashaponMachineToJson(this);
 
   @JsonKey(name: 'name')
-  final String name;
-  @JsonKey(name: 'name_th')
-  final String nameTh;
+  final Object name;
   @JsonKey(name: 'description')
-  final String description;
-  @JsonKey(name: 'description_th')
-  final String descriptionTh;
+  final Object description;
   @JsonKey(name: 'price')
   final int price;
   @JsonKey(name: 'purchase_limit')
@@ -8981,17 +9437,10 @@ class GashaponMachine {
         (other is GashaponMachine &&
             (identical(other.name, name) ||
                 const DeepCollectionEquality().equals(other.name, name)) &&
-            (identical(other.nameTh, nameTh) ||
-                const DeepCollectionEquality().equals(other.nameTh, nameTh)) &&
             (identical(other.description, description) ||
                 const DeepCollectionEquality().equals(
                   other.description,
                   description,
-                )) &&
-            (identical(other.descriptionTh, descriptionTh) ||
-                const DeepCollectionEquality().equals(
-                  other.descriptionTh,
-                  descriptionTh,
                 )) &&
             (identical(other.price, price) ||
                 const DeepCollectionEquality().equals(other.price, price)) &&
@@ -9052,9 +9501,7 @@ class GashaponMachine {
   @override
   int get hashCode =>
       const DeepCollectionEquality().hash(name) ^
-      const DeepCollectionEquality().hash(nameTh) ^
       const DeepCollectionEquality().hash(description) ^
-      const DeepCollectionEquality().hash(descriptionTh) ^
       const DeepCollectionEquality().hash(price) ^
       const DeepCollectionEquality().hash(purchaseLimit) ^
       const DeepCollectionEquality().hash(startedDate) ^
@@ -9072,10 +9519,8 @@ class GashaponMachine {
 
 extension $GashaponMachineExtension on GashaponMachine {
   GashaponMachine copyWith({
-    String? name,
-    String? nameTh,
-    String? description,
-    String? descriptionTh,
+    Object? name,
+    Object? description,
     int? price,
     int? purchaseLimit,
     DateTime? startedDate,
@@ -9091,9 +9536,7 @@ extension $GashaponMachineExtension on GashaponMachine {
   }) {
     return GashaponMachine(
       name: name ?? this.name,
-      nameTh: nameTh ?? this.nameTh,
       description: description ?? this.description,
-      descriptionTh: descriptionTh ?? this.descriptionTh,
       price: price ?? this.price,
       purchaseLimit: purchaseLimit ?? this.purchaseLimit,
       startedDate: startedDate ?? this.startedDate,
@@ -9110,10 +9553,8 @@ extension $GashaponMachineExtension on GashaponMachine {
   }
 
   GashaponMachine copyWithWrapped({
-    Wrapped<String>? name,
-    Wrapped<String>? nameTh,
-    Wrapped<String>? description,
-    Wrapped<String>? descriptionTh,
+    Wrapped<Object>? name,
+    Wrapped<Object>? description,
     Wrapped<int>? price,
     Wrapped<int>? purchaseLimit,
     Wrapped<DateTime>? startedDate,
@@ -9129,11 +9570,7 @@ extension $GashaponMachineExtension on GashaponMachine {
   }) {
     return GashaponMachine(
       name: (name != null ? name.value : this.name),
-      nameTh: (nameTh != null ? nameTh.value : this.nameTh),
       description: (description != null ? description.value : this.description),
-      descriptionTh: (descriptionTh != null
-          ? descriptionTh.value
-          : this.descriptionTh),
       price: (price != null ? price.value : this.price),
       purchaseLimit: (purchaseLimit != null
           ? purchaseLimit.value
@@ -9155,12 +9592,207 @@ extension $GashaponMachineExtension on GashaponMachine {
 }
 
 @JsonSerializable(explicitToJson: true)
+class GashaponMachinePublicView {
+  const GashaponMachinePublicView({
+    required this.name,
+    required this.description,
+    required this.price,
+    required this.purchaseLimit,
+    required this.startedDate,
+    required this.endedDate,
+    required this.status,
+    this.gashaponItem,
+    this.challenge,
+    required this.id,
+    required this.createdDate,
+    required this.updatedDate,
+  });
+
+  factory GashaponMachinePublicView.fromJson(Map<String, dynamic> json) =>
+      _$GashaponMachinePublicViewFromJson(json);
+
+  static const toJsonFactory = _$GashaponMachinePublicViewToJson;
+  Map<String, dynamic> toJson() => _$GashaponMachinePublicViewToJson(this);
+
+  @JsonKey(name: 'name')
+  final Object name;
+  @JsonKey(name: 'description')
+  final Object description;
+  @JsonKey(name: 'price')
+  final int price;
+  @JsonKey(name: 'purchase_limit')
+  final int purchaseLimit;
+  @JsonKey(name: 'started_date')
+  final DateTime startedDate;
+  @JsonKey(name: 'ended_date')
+  final DateTime endedDate;
+  @JsonKey(
+    name: 'status',
+    toJson: gashaponMachinePublicViewStatusToJson,
+    fromJson: gashaponMachinePublicViewStatusFromJson,
+  )
+  final enums.GashaponMachinePublicViewStatus status;
+  @JsonKey(name: 'gashapon_item')
+  final dynamic gashaponItem;
+  @JsonKey(name: 'challenge')
+  final dynamic challenge;
+  @JsonKey(name: 'id')
+  final String id;
+  @JsonKey(name: 'created_date')
+  final DateTime createdDate;
+  @JsonKey(name: 'updated_date')
+  final DateTime updatedDate;
+  static const fromJsonFactory = _$GashaponMachinePublicViewFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is GashaponMachinePublicView &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.description, description) ||
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )) &&
+            (identical(other.price, price) ||
+                const DeepCollectionEquality().equals(other.price, price)) &&
+            (identical(other.purchaseLimit, purchaseLimit) ||
+                const DeepCollectionEquality().equals(
+                  other.purchaseLimit,
+                  purchaseLimit,
+                )) &&
+            (identical(other.startedDate, startedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.startedDate,
+                  startedDate,
+                )) &&
+            (identical(other.endedDate, endedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.endedDate,
+                  endedDate,
+                )) &&
+            (identical(other.status, status) ||
+                const DeepCollectionEquality().equals(other.status, status)) &&
+            (identical(other.gashaponItem, gashaponItem) ||
+                const DeepCollectionEquality().equals(
+                  other.gashaponItem,
+                  gashaponItem,
+                )) &&
+            (identical(other.challenge, challenge) ||
+                const DeepCollectionEquality().equals(
+                  other.challenge,
+                  challenge,
+                )) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.createdDate, createdDate) ||
+                const DeepCollectionEquality().equals(
+                  other.createdDate,
+                  createdDate,
+                )) &&
+            (identical(other.updatedDate, updatedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.updatedDate,
+                  updatedDate,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(name) ^
+      const DeepCollectionEquality().hash(description) ^
+      const DeepCollectionEquality().hash(price) ^
+      const DeepCollectionEquality().hash(purchaseLimit) ^
+      const DeepCollectionEquality().hash(startedDate) ^
+      const DeepCollectionEquality().hash(endedDate) ^
+      const DeepCollectionEquality().hash(status) ^
+      const DeepCollectionEquality().hash(gashaponItem) ^
+      const DeepCollectionEquality().hash(challenge) ^
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(createdDate) ^
+      const DeepCollectionEquality().hash(updatedDate) ^
+      runtimeType.hashCode;
+}
+
+extension $GashaponMachinePublicViewExtension on GashaponMachinePublicView {
+  GashaponMachinePublicView copyWith({
+    Object? name,
+    Object? description,
+    int? price,
+    int? purchaseLimit,
+    DateTime? startedDate,
+    DateTime? endedDate,
+    enums.GashaponMachinePublicViewStatus? status,
+    dynamic gashaponItem,
+    dynamic challenge,
+    String? id,
+    DateTime? createdDate,
+    DateTime? updatedDate,
+  }) {
+    return GashaponMachinePublicView(
+      name: name ?? this.name,
+      description: description ?? this.description,
+      price: price ?? this.price,
+      purchaseLimit: purchaseLimit ?? this.purchaseLimit,
+      startedDate: startedDate ?? this.startedDate,
+      endedDate: endedDate ?? this.endedDate,
+      status: status ?? this.status,
+      gashaponItem: gashaponItem ?? this.gashaponItem,
+      challenge: challenge ?? this.challenge,
+      id: id ?? this.id,
+      createdDate: createdDate ?? this.createdDate,
+      updatedDate: updatedDate ?? this.updatedDate,
+    );
+  }
+
+  GashaponMachinePublicView copyWithWrapped({
+    Wrapped<Object>? name,
+    Wrapped<Object>? description,
+    Wrapped<int>? price,
+    Wrapped<int>? purchaseLimit,
+    Wrapped<DateTime>? startedDate,
+    Wrapped<DateTime>? endedDate,
+    Wrapped<enums.GashaponMachinePublicViewStatus>? status,
+    Wrapped<dynamic>? gashaponItem,
+    Wrapped<dynamic>? challenge,
+    Wrapped<String>? id,
+    Wrapped<DateTime>? createdDate,
+    Wrapped<DateTime>? updatedDate,
+  }) {
+    return GashaponMachinePublicView(
+      name: (name != null ? name.value : this.name),
+      description: (description != null ? description.value : this.description),
+      price: (price != null ? price.value : this.price),
+      purchaseLimit: (purchaseLimit != null
+          ? purchaseLimit.value
+          : this.purchaseLimit),
+      startedDate: (startedDate != null ? startedDate.value : this.startedDate),
+      endedDate: (endedDate != null ? endedDate.value : this.endedDate),
+      status: (status != null ? status.value : this.status),
+      gashaponItem: (gashaponItem != null
+          ? gashaponItem.value
+          : this.gashaponItem),
+      challenge: (challenge != null ? challenge.value : this.challenge),
+      id: (id != null ? id.value : this.id),
+      createdDate: (createdDate != null ? createdDate.value : this.createdDate),
+      updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class GashaponReward {
   const GashaponReward({
     required this.id,
     required this.createdDate,
     required this.updatedDate,
+    required this.amount,
     required this.stockAmount,
+    required this.chancePercentage,
     required this.gashaponItem,
     required this.gashaponMachine,
   });
@@ -9177,8 +9809,12 @@ class GashaponReward {
   final DateTime createdDate;
   @JsonKey(name: 'updated_date')
   final DateTime updatedDate;
+  @JsonKey(name: 'amount')
+  final int amount;
   @JsonKey(name: 'stock_amount')
   final int stockAmount;
+  @JsonKey(name: 'chance_percentage')
+  final double chancePercentage;
   @JsonKey(name: 'gashapon_item')
   final GashaponReward$GashaponItem gashaponItem;
   @JsonKey(name: 'gashapon_machine')
@@ -9201,10 +9837,17 @@ class GashaponReward {
                   other.updatedDate,
                   updatedDate,
                 )) &&
+            (identical(other.amount, amount) ||
+                const DeepCollectionEquality().equals(other.amount, amount)) &&
             (identical(other.stockAmount, stockAmount) ||
                 const DeepCollectionEquality().equals(
                   other.stockAmount,
                   stockAmount,
+                )) &&
+            (identical(other.chancePercentage, chancePercentage) ||
+                const DeepCollectionEquality().equals(
+                  other.chancePercentage,
+                  chancePercentage,
                 )) &&
             (identical(other.gashaponItem, gashaponItem) ||
                 const DeepCollectionEquality().equals(
@@ -9226,7 +9869,9 @@ class GashaponReward {
       const DeepCollectionEquality().hash(id) ^
       const DeepCollectionEquality().hash(createdDate) ^
       const DeepCollectionEquality().hash(updatedDate) ^
+      const DeepCollectionEquality().hash(amount) ^
       const DeepCollectionEquality().hash(stockAmount) ^
+      const DeepCollectionEquality().hash(chancePercentage) ^
       const DeepCollectionEquality().hash(gashaponItem) ^
       const DeepCollectionEquality().hash(gashaponMachine) ^
       runtimeType.hashCode;
@@ -9237,7 +9882,9 @@ extension $GashaponRewardExtension on GashaponReward {
     String? id,
     DateTime? createdDate,
     DateTime? updatedDate,
+    int? amount,
     int? stockAmount,
+    double? chancePercentage,
     GashaponReward$GashaponItem? gashaponItem,
     GashaponReward$GashaponMachine? gashaponMachine,
   }) {
@@ -9245,7 +9892,9 @@ extension $GashaponRewardExtension on GashaponReward {
       id: id ?? this.id,
       createdDate: createdDate ?? this.createdDate,
       updatedDate: updatedDate ?? this.updatedDate,
+      amount: amount ?? this.amount,
       stockAmount: stockAmount ?? this.stockAmount,
+      chancePercentage: chancePercentage ?? this.chancePercentage,
       gashaponItem: gashaponItem ?? this.gashaponItem,
       gashaponMachine: gashaponMachine ?? this.gashaponMachine,
     );
@@ -9255,7 +9904,9 @@ extension $GashaponRewardExtension on GashaponReward {
     Wrapped<String>? id,
     Wrapped<DateTime>? createdDate,
     Wrapped<DateTime>? updatedDate,
+    Wrapped<int>? amount,
     Wrapped<int>? stockAmount,
+    Wrapped<double>? chancePercentage,
     Wrapped<GashaponReward$GashaponItem>? gashaponItem,
     Wrapped<GashaponReward$GashaponMachine>? gashaponMachine,
   }) {
@@ -9263,7 +9914,11 @@ extension $GashaponRewardExtension on GashaponReward {
       id: (id != null ? id.value : this.id),
       createdDate: (createdDate != null ? createdDate.value : this.createdDate),
       updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
+      amount: (amount != null ? amount.value : this.amount),
       stockAmount: (stockAmount != null ? stockAmount.value : this.stockAmount),
+      chancePercentage: (chancePercentage != null
+          ? chancePercentage.value
+          : this.chancePercentage),
       gashaponItem: (gashaponItem != null
           ? gashaponItem.value
           : this.gashaponItem),
@@ -9275,20 +9930,21 @@ extension $GashaponRewardExtension on GashaponReward {
 }
 
 @JsonSerializable(explicitToJson: true)
-class GashaponRewardWithoutStock {
-  const GashaponRewardWithoutStock({
+class GashaponRewardPublicView {
+  const GashaponRewardPublicView({
     required this.id,
     required this.createdDate,
     required this.updatedDate,
+    required this.chancePercentage,
     required this.gashaponItem,
     required this.gashaponMachine,
   });
 
-  factory GashaponRewardWithoutStock.fromJson(Map<String, dynamic> json) =>
-      _$GashaponRewardWithoutStockFromJson(json);
+  factory GashaponRewardPublicView.fromJson(Map<String, dynamic> json) =>
+      _$GashaponRewardPublicViewFromJson(json);
 
-  static const toJsonFactory = _$GashaponRewardWithoutStockToJson;
-  Map<String, dynamic> toJson() => _$GashaponRewardWithoutStockToJson(this);
+  static const toJsonFactory = _$GashaponRewardPublicViewToJson;
+  Map<String, dynamic> toJson() => _$GashaponRewardPublicViewToJson(this);
 
   @JsonKey(name: 'id')
   final String id;
@@ -9296,16 +9952,18 @@ class GashaponRewardWithoutStock {
   final DateTime createdDate;
   @JsonKey(name: 'updated_date')
   final DateTime updatedDate;
+  @JsonKey(name: 'chance_percentage')
+  final double chancePercentage;
   @JsonKey(name: 'gashapon_item')
-  final GashaponRewardWithoutStock$GashaponItem gashaponItem;
+  final GashaponRewardPublicView$GashaponItem gashaponItem;
   @JsonKey(name: 'gashapon_machine')
-  final GashaponRewardWithoutStock$GashaponMachine gashaponMachine;
-  static const fromJsonFactory = _$GashaponRewardWithoutStockFromJson;
+  final GashaponRewardPublicView$GashaponMachine gashaponMachine;
+  static const fromJsonFactory = _$GashaponRewardPublicViewFromJson;
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other is GashaponRewardWithoutStock &&
+        (other is GashaponRewardPublicView &&
             (identical(other.id, id) ||
                 const DeepCollectionEquality().equals(other.id, id)) &&
             (identical(other.createdDate, createdDate) ||
@@ -9318,6 +9976,11 @@ class GashaponRewardWithoutStock {
                   other.updatedDate,
                   updatedDate,
                 )) &&
+            (identical(other.chancePercentage, chancePercentage) ||
+                const DeepCollectionEquality().equals(
+                  other.chancePercentage,
+                  chancePercentage,
+                )) &&
             (identical(other.gashaponItem, gashaponItem) ||
                 const DeepCollectionEquality().equals(
                   other.gashaponItem,
@@ -9338,39 +10001,46 @@ class GashaponRewardWithoutStock {
       const DeepCollectionEquality().hash(id) ^
       const DeepCollectionEquality().hash(createdDate) ^
       const DeepCollectionEquality().hash(updatedDate) ^
+      const DeepCollectionEquality().hash(chancePercentage) ^
       const DeepCollectionEquality().hash(gashaponItem) ^
       const DeepCollectionEquality().hash(gashaponMachine) ^
       runtimeType.hashCode;
 }
 
-extension $GashaponRewardWithoutStockExtension on GashaponRewardWithoutStock {
-  GashaponRewardWithoutStock copyWith({
+extension $GashaponRewardPublicViewExtension on GashaponRewardPublicView {
+  GashaponRewardPublicView copyWith({
     String? id,
     DateTime? createdDate,
     DateTime? updatedDate,
-    GashaponRewardWithoutStock$GashaponItem? gashaponItem,
-    GashaponRewardWithoutStock$GashaponMachine? gashaponMachine,
+    double? chancePercentage,
+    GashaponRewardPublicView$GashaponItem? gashaponItem,
+    GashaponRewardPublicView$GashaponMachine? gashaponMachine,
   }) {
-    return GashaponRewardWithoutStock(
+    return GashaponRewardPublicView(
       id: id ?? this.id,
       createdDate: createdDate ?? this.createdDate,
       updatedDate: updatedDate ?? this.updatedDate,
+      chancePercentage: chancePercentage ?? this.chancePercentage,
       gashaponItem: gashaponItem ?? this.gashaponItem,
       gashaponMachine: gashaponMachine ?? this.gashaponMachine,
     );
   }
 
-  GashaponRewardWithoutStock copyWithWrapped({
+  GashaponRewardPublicView copyWithWrapped({
     Wrapped<String>? id,
     Wrapped<DateTime>? createdDate,
     Wrapped<DateTime>? updatedDate,
-    Wrapped<GashaponRewardWithoutStock$GashaponItem>? gashaponItem,
-    Wrapped<GashaponRewardWithoutStock$GashaponMachine>? gashaponMachine,
+    Wrapped<double>? chancePercentage,
+    Wrapped<GashaponRewardPublicView$GashaponItem>? gashaponItem,
+    Wrapped<GashaponRewardPublicView$GashaponMachine>? gashaponMachine,
   }) {
-    return GashaponRewardWithoutStock(
+    return GashaponRewardPublicView(
       id: (id != null ? id.value : this.id),
       createdDate: (createdDate != null ? createdDate.value : this.createdDate),
       updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
+      chancePercentage: (chancePercentage != null
+          ? chancePercentage.value
+          : this.chancePercentage),
       gashaponItem: (gashaponItem != null
           ? gashaponItem.value
           : this.gashaponItem),
@@ -9382,23 +10052,23 @@ extension $GashaponRewardWithoutStockExtension on GashaponRewardWithoutStock {
 }
 
 @JsonSerializable(explicitToJson: true)
-class GoogleSignIn {
-  const GoogleSignIn({required this.code});
+class GoogleBrowserSignIn {
+  const GoogleBrowserSignIn({required this.code});
 
-  factory GoogleSignIn.fromJson(Map<String, dynamic> json) =>
-      _$GoogleSignInFromJson(json);
+  factory GoogleBrowserSignIn.fromJson(Map<String, dynamic> json) =>
+      _$GoogleBrowserSignInFromJson(json);
 
-  static const toJsonFactory = _$GoogleSignInToJson;
-  Map<String, dynamic> toJson() => _$GoogleSignInToJson(this);
+  static const toJsonFactory = _$GoogleBrowserSignInToJson;
+  Map<String, dynamic> toJson() => _$GoogleBrowserSignInToJson(this);
 
   @JsonKey(name: 'code')
   final String code;
-  static const fromJsonFactory = _$GoogleSignInFromJson;
+  static const fromJsonFactory = _$GoogleBrowserSignInFromJson;
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other is GoogleSignIn &&
+        (other is GoogleBrowserSignIn &&
             (identical(other.code, code) ||
                 const DeepCollectionEquality().equals(other.code, code)));
   }
@@ -9411,13 +10081,55 @@ class GoogleSignIn {
       const DeepCollectionEquality().hash(code) ^ runtimeType.hashCode;
 }
 
-extension $GoogleSignInExtension on GoogleSignIn {
-  GoogleSignIn copyWith({String? code}) {
-    return GoogleSignIn(code: code ?? this.code);
+extension $GoogleBrowserSignInExtension on GoogleBrowserSignIn {
+  GoogleBrowserSignIn copyWith({String? code}) {
+    return GoogleBrowserSignIn(code: code ?? this.code);
   }
 
-  GoogleSignIn copyWithWrapped({Wrapped<String>? code}) {
-    return GoogleSignIn(code: (code != null ? code.value : this.code));
+  GoogleBrowserSignIn copyWithWrapped({Wrapped<String>? code}) {
+    return GoogleBrowserSignIn(code: (code != null ? code.value : this.code));
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class GoogleMobileSignIn {
+  const GoogleMobileSignIn({required this.idToken});
+
+  factory GoogleMobileSignIn.fromJson(Map<String, dynamic> json) =>
+      _$GoogleMobileSignInFromJson(json);
+
+  static const toJsonFactory = _$GoogleMobileSignInToJson;
+  Map<String, dynamic> toJson() => _$GoogleMobileSignInToJson(this);
+
+  @JsonKey(name: 'id_token')
+  final String idToken;
+  static const fromJsonFactory = _$GoogleMobileSignInFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is GoogleMobileSignIn &&
+            (identical(other.idToken, idToken) ||
+                const DeepCollectionEquality().equals(other.idToken, idToken)));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(idToken) ^ runtimeType.hashCode;
+}
+
+extension $GoogleMobileSignInExtension on GoogleMobileSignIn {
+  GoogleMobileSignIn copyWith({String? idToken}) {
+    return GoogleMobileSignIn(idToken: idToken ?? this.idToken);
+  }
+
+  GoogleMobileSignIn copyWithWrapped({Wrapped<String>? idToken}) {
+    return GoogleMobileSignIn(
+      idToken: (idToken != null ? idToken.value : this.idToken),
+    );
   }
 }
 
@@ -9475,6 +10187,9 @@ class Highlight {
     required this.startedDate,
     required this.endedDate,
     this.challenge,
+    required this.id,
+    required this.createdDate,
+    required this.updatedDate,
   });
 
   factory Highlight.fromJson(Map<String, dynamic> json) =>
@@ -9501,6 +10216,12 @@ class Highlight {
   final DateTime endedDate;
   @JsonKey(name: 'challenge')
   final dynamic challenge;
+  @JsonKey(name: 'id')
+  final String id;
+  @JsonKey(name: 'created_date')
+  final DateTime createdDate;
+  @JsonKey(name: 'updated_date')
+  final DateTime updatedDate;
   static const fromJsonFactory = _$HighlightFromJson;
 
   @override
@@ -9532,6 +10253,18 @@ class Highlight {
                 const DeepCollectionEquality().equals(
                   other.challenge,
                   challenge,
+                )) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.createdDate, createdDate) ||
+                const DeepCollectionEquality().equals(
+                  other.createdDate,
+                  createdDate,
+                )) &&
+            (identical(other.updatedDate, updatedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.updatedDate,
+                  updatedDate,
                 )));
   }
 
@@ -9547,6 +10280,9 @@ class Highlight {
       const DeepCollectionEquality().hash(startedDate) ^
       const DeepCollectionEquality().hash(endedDate) ^
       const DeepCollectionEquality().hash(challenge) ^
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(createdDate) ^
+      const DeepCollectionEquality().hash(updatedDate) ^
       runtimeType.hashCode;
 }
 
@@ -9559,6 +10295,9 @@ extension $HighlightExtension on Highlight {
     DateTime? startedDate,
     DateTime? endedDate,
     dynamic challenge,
+    String? id,
+    DateTime? createdDate,
+    DateTime? updatedDate,
   }) {
     return Highlight(
       name: name ?? this.name,
@@ -9568,6 +10307,9 @@ extension $HighlightExtension on Highlight {
       startedDate: startedDate ?? this.startedDate,
       endedDate: endedDate ?? this.endedDate,
       challenge: challenge ?? this.challenge,
+      id: id ?? this.id,
+      createdDate: createdDate ?? this.createdDate,
+      updatedDate: updatedDate ?? this.updatedDate,
     );
   }
 
@@ -9579,6 +10321,9 @@ extension $HighlightExtension on Highlight {
     Wrapped<DateTime>? startedDate,
     Wrapped<DateTime>? endedDate,
     Wrapped<dynamic>? challenge,
+    Wrapped<String>? id,
+    Wrapped<DateTime>? createdDate,
+    Wrapped<DateTime>? updatedDate,
   }) {
     return Highlight(
       name: (name != null ? name.value : this.name),
@@ -9590,6 +10335,174 @@ extension $HighlightExtension on Highlight {
       startedDate: (startedDate != null ? startedDate.value : this.startedDate),
       endedDate: (endedDate != null ? endedDate.value : this.endedDate),
       challenge: (challenge != null ? challenge.value : this.challenge),
+      id: (id != null ? id.value : this.id),
+      createdDate: (createdDate != null ? createdDate.value : this.createdDate),
+      updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class HighlightPublicView {
+  const HighlightPublicView({
+    required this.name,
+    required this.link,
+    required this.highlightType,
+    required this.status,
+    required this.startedDate,
+    required this.endedDate,
+    this.challenge,
+    required this.id,
+    required this.createdDate,
+    required this.updatedDate,
+  });
+
+  factory HighlightPublicView.fromJson(Map<String, dynamic> json) =>
+      _$HighlightPublicViewFromJson(json);
+
+  static const toJsonFactory = _$HighlightPublicViewToJson;
+  Map<String, dynamic> toJson() => _$HighlightPublicViewToJson(this);
+
+  @JsonKey(name: 'name')
+  final String name;
+  @JsonKey(name: 'link')
+  final String link;
+  @JsonKey(name: 'highlight_type')
+  final dynamic highlightType;
+  @JsonKey(
+    name: 'status',
+    toJson: highlightPublicViewStatusToJson,
+    fromJson: highlightPublicViewStatusFromJson,
+  )
+  final enums.HighlightPublicViewStatus status;
+  @JsonKey(name: 'started_date')
+  final DateTime startedDate;
+  @JsonKey(name: 'ended_date')
+  final DateTime endedDate;
+  @JsonKey(name: 'challenge')
+  final dynamic challenge;
+  @JsonKey(name: 'id')
+  final String id;
+  @JsonKey(name: 'created_date')
+  final DateTime createdDate;
+  @JsonKey(name: 'updated_date')
+  final DateTime updatedDate;
+  static const fromJsonFactory = _$HighlightPublicViewFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is HighlightPublicView &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.link, link) ||
+                const DeepCollectionEquality().equals(other.link, link)) &&
+            (identical(other.highlightType, highlightType) ||
+                const DeepCollectionEquality().equals(
+                  other.highlightType,
+                  highlightType,
+                )) &&
+            (identical(other.status, status) ||
+                const DeepCollectionEquality().equals(other.status, status)) &&
+            (identical(other.startedDate, startedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.startedDate,
+                  startedDate,
+                )) &&
+            (identical(other.endedDate, endedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.endedDate,
+                  endedDate,
+                )) &&
+            (identical(other.challenge, challenge) ||
+                const DeepCollectionEquality().equals(
+                  other.challenge,
+                  challenge,
+                )) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.createdDate, createdDate) ||
+                const DeepCollectionEquality().equals(
+                  other.createdDate,
+                  createdDate,
+                )) &&
+            (identical(other.updatedDate, updatedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.updatedDate,
+                  updatedDate,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(name) ^
+      const DeepCollectionEquality().hash(link) ^
+      const DeepCollectionEquality().hash(highlightType) ^
+      const DeepCollectionEquality().hash(status) ^
+      const DeepCollectionEquality().hash(startedDate) ^
+      const DeepCollectionEquality().hash(endedDate) ^
+      const DeepCollectionEquality().hash(challenge) ^
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(createdDate) ^
+      const DeepCollectionEquality().hash(updatedDate) ^
+      runtimeType.hashCode;
+}
+
+extension $HighlightPublicViewExtension on HighlightPublicView {
+  HighlightPublicView copyWith({
+    String? name,
+    String? link,
+    dynamic highlightType,
+    enums.HighlightPublicViewStatus? status,
+    DateTime? startedDate,
+    DateTime? endedDate,
+    dynamic challenge,
+    String? id,
+    DateTime? createdDate,
+    DateTime? updatedDate,
+  }) {
+    return HighlightPublicView(
+      name: name ?? this.name,
+      link: link ?? this.link,
+      highlightType: highlightType ?? this.highlightType,
+      status: status ?? this.status,
+      startedDate: startedDate ?? this.startedDate,
+      endedDate: endedDate ?? this.endedDate,
+      challenge: challenge ?? this.challenge,
+      id: id ?? this.id,
+      createdDate: createdDate ?? this.createdDate,
+      updatedDate: updatedDate ?? this.updatedDate,
+    );
+  }
+
+  HighlightPublicView copyWithWrapped({
+    Wrapped<String>? name,
+    Wrapped<String>? link,
+    Wrapped<dynamic>? highlightType,
+    Wrapped<enums.HighlightPublicViewStatus>? status,
+    Wrapped<DateTime>? startedDate,
+    Wrapped<DateTime>? endedDate,
+    Wrapped<dynamic>? challenge,
+    Wrapped<String>? id,
+    Wrapped<DateTime>? createdDate,
+    Wrapped<DateTime>? updatedDate,
+  }) {
+    return HighlightPublicView(
+      name: (name != null ? name.value : this.name),
+      link: (link != null ? link.value : this.link),
+      highlightType: (highlightType != null
+          ? highlightType.value
+          : this.highlightType),
+      status: (status != null ? status.value : this.status),
+      startedDate: (startedDate != null ? startedDate.value : this.startedDate),
+      endedDate: (endedDate != null ? endedDate.value : this.endedDate),
+      challenge: (challenge != null ? challenge.value : this.challenge),
+      id: (id != null ? id.value : this.id),
+      createdDate: (createdDate != null ? createdDate.value : this.createdDate),
+      updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
     );
   }
 }
@@ -10644,9 +11557,7 @@ extension $ShippingInfoExtension on ShippingInfo {
 class Shop {
   const Shop({
     required this.name,
-    required this.nameTh,
     required this.description,
-    required this.descriptionTh,
     required this.categories,
     required this.status,
     required this.socialMedias,
@@ -10664,13 +11575,9 @@ class Shop {
   Map<String, dynamic> toJson() => _$ShopToJson(this);
 
   @JsonKey(name: 'name')
-  final String name;
-  @JsonKey(name: 'name_th')
-  final String nameTh;
+  final Object name;
   @JsonKey(name: 'description')
-  final String description;
-  @JsonKey(name: 'description_th')
-  final String descriptionTh;
+  final Object description;
   @JsonKey(
     name: 'categories',
     toJson: shopCategoriesListToJson,
@@ -10705,17 +11612,10 @@ class Shop {
         (other is Shop &&
             (identical(other.name, name) ||
                 const DeepCollectionEquality().equals(other.name, name)) &&
-            (identical(other.nameTh, nameTh) ||
-                const DeepCollectionEquality().equals(other.nameTh, nameTh)) &&
             (identical(other.description, description) ||
                 const DeepCollectionEquality().equals(
                   other.description,
                   description,
-                )) &&
-            (identical(other.descriptionTh, descriptionTh) ||
-                const DeepCollectionEquality().equals(
-                  other.descriptionTh,
-                  descriptionTh,
                 )) &&
             (identical(other.categories, categories) ||
                 const DeepCollectionEquality().equals(
@@ -10764,9 +11664,7 @@ class Shop {
   @override
   int get hashCode =>
       const DeepCollectionEquality().hash(name) ^
-      const DeepCollectionEquality().hash(nameTh) ^
       const DeepCollectionEquality().hash(description) ^
-      const DeepCollectionEquality().hash(descriptionTh) ^
       const DeepCollectionEquality().hash(categories) ^
       const DeepCollectionEquality().hash(status) ^
       const DeepCollectionEquality().hash(socialMedias) ^
@@ -10781,10 +11679,8 @@ class Shop {
 
 extension $ShopExtension on Shop {
   Shop copyWith({
-    String? name,
-    String? nameTh,
-    String? description,
-    String? descriptionTh,
+    Object? name,
+    Object? description,
     List<enums.ShopCategories>? categories,
     enums.ShopStatus? status,
     List<SocialMedia>? socialMedias,
@@ -10797,9 +11693,7 @@ extension $ShopExtension on Shop {
   }) {
     return Shop(
       name: name ?? this.name,
-      nameTh: nameTh ?? this.nameTh,
       description: description ?? this.description,
-      descriptionTh: descriptionTh ?? this.descriptionTh,
       categories: categories ?? this.categories,
       status: status ?? this.status,
       socialMedias: socialMedias ?? this.socialMedias,
@@ -10813,10 +11707,8 @@ extension $ShopExtension on Shop {
   }
 
   Shop copyWithWrapped({
-    Wrapped<String>? name,
-    Wrapped<String>? nameTh,
-    Wrapped<String>? description,
-    Wrapped<String>? descriptionTh,
+    Wrapped<Object>? name,
+    Wrapped<Object>? description,
     Wrapped<List<enums.ShopCategories>>? categories,
     Wrapped<enums.ShopStatus>? status,
     Wrapped<List<SocialMedia>>? socialMedias,
@@ -10829,11 +11721,7 @@ extension $ShopExtension on Shop {
   }) {
     return Shop(
       name: (name != null ? name.value : this.name),
-      nameTh: (nameTh != null ? nameTh.value : this.nameTh),
       description: (description != null ? description.value : this.description),
-      descriptionTh: (descriptionTh != null
-          ? descriptionTh.value
-          : this.descriptionTh),
       categories: (categories != null ? categories.value : this.categories),
       status: (status != null ? status.value : this.status),
       socialMedias: (socialMedias != null
@@ -10853,9 +11741,7 @@ extension $ShopExtension on Shop {
 class ShopItem {
   const ShopItem({
     required this.name,
-    required this.nameTh,
     required this.description,
-    required this.descriptionTh,
     required this.stockAmount,
     required this.price,
     required this.purchaseLimit,
@@ -10875,13 +11761,9 @@ class ShopItem {
   Map<String, dynamic> toJson() => _$ShopItemToJson(this);
 
   @JsonKey(name: 'name')
-  final String name;
-  @JsonKey(name: 'name_th')
-  final String nameTh;
+  final Object name;
   @JsonKey(name: 'description')
-  final String description;
-  @JsonKey(name: 'description_th')
-  final String descriptionTh;
+  final Object description;
   @JsonKey(name: 'stock_amount')
   final int stockAmount;
   @JsonKey(name: 'price')
@@ -10914,17 +11796,10 @@ class ShopItem {
         (other is ShopItem &&
             (identical(other.name, name) ||
                 const DeepCollectionEquality().equals(other.name, name)) &&
-            (identical(other.nameTh, nameTh) ||
-                const DeepCollectionEquality().equals(other.nameTh, nameTh)) &&
             (identical(other.description, description) ||
                 const DeepCollectionEquality().equals(
                   other.description,
                   description,
-                )) &&
-            (identical(other.descriptionTh, descriptionTh) ||
-                const DeepCollectionEquality().equals(
-                  other.descriptionTh,
-                  descriptionTh,
                 )) &&
             (identical(other.stockAmount, stockAmount) ||
                 const DeepCollectionEquality().equals(
@@ -10972,9 +11847,7 @@ class ShopItem {
   @override
   int get hashCode =>
       const DeepCollectionEquality().hash(name) ^
-      const DeepCollectionEquality().hash(nameTh) ^
       const DeepCollectionEquality().hash(description) ^
-      const DeepCollectionEquality().hash(descriptionTh) ^
       const DeepCollectionEquality().hash(stockAmount) ^
       const DeepCollectionEquality().hash(price) ^
       const DeepCollectionEquality().hash(purchaseLimit) ^
@@ -10990,10 +11863,8 @@ class ShopItem {
 
 extension $ShopItemExtension on ShopItem {
   ShopItem copyWith({
-    String? name,
-    String? nameTh,
-    String? description,
-    String? descriptionTh,
+    Object? name,
+    Object? description,
     int? stockAmount,
     int? price,
     int? purchaseLimit,
@@ -11007,9 +11878,7 @@ extension $ShopItemExtension on ShopItem {
   }) {
     return ShopItem(
       name: name ?? this.name,
-      nameTh: nameTh ?? this.nameTh,
       description: description ?? this.description,
-      descriptionTh: descriptionTh ?? this.descriptionTh,
       stockAmount: stockAmount ?? this.stockAmount,
       price: price ?? this.price,
       purchaseLimit: purchaseLimit ?? this.purchaseLimit,
@@ -11024,10 +11893,8 @@ extension $ShopItemExtension on ShopItem {
   }
 
   ShopItem copyWithWrapped({
-    Wrapped<String>? name,
-    Wrapped<String>? nameTh,
-    Wrapped<String>? description,
-    Wrapped<String>? descriptionTh,
+    Wrapped<Object>? name,
+    Wrapped<Object>? description,
     Wrapped<int>? stockAmount,
     Wrapped<int>? price,
     Wrapped<int>? purchaseLimit,
@@ -11041,11 +11908,7 @@ extension $ShopItemExtension on ShopItem {
   }) {
     return ShopItem(
       name: (name != null ? name.value : this.name),
-      nameTh: (nameTh != null ? nameTh.value : this.nameTh),
       description: (description != null ? description.value : this.description),
-      descriptionTh: (descriptionTh != null
-          ? descriptionTh.value
-          : this.descriptionTh),
       stockAmount: (stockAmount != null ? stockAmount.value : this.stockAmount),
       price: (price != null ? price.value : this.price),
       purchaseLimit: (purchaseLimit != null
@@ -11058,6 +11921,165 @@ extension $ShopItemExtension on ShopItem {
       shop: (shop != null ? shop.value : this.shop),
       createdBy: (createdBy != null ? createdBy.value : this.createdBy),
       updatedBy: (updatedBy != null ? updatedBy.value : this.updatedBy),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class ShopPublicView {
+  const ShopPublicView({
+    required this.name,
+    required this.description,
+    required this.categories,
+    required this.status,
+    required this.socialMedias,
+    required this.location,
+    required this.id,
+    required this.createdDate,
+    required this.updatedDate,
+  });
+
+  factory ShopPublicView.fromJson(Map<String, dynamic> json) =>
+      _$ShopPublicViewFromJson(json);
+
+  static const toJsonFactory = _$ShopPublicViewToJson;
+  Map<String, dynamic> toJson() => _$ShopPublicViewToJson(this);
+
+  @JsonKey(name: 'name')
+  final Object name;
+  @JsonKey(name: 'description')
+  final Object description;
+  @JsonKey(
+    name: 'categories',
+    toJson: shopPublicViewCategoriesListToJson,
+    fromJson: shopPublicViewCategoriesListFromJson,
+  )
+  final List<enums.ShopPublicViewCategories> categories;
+  @JsonKey(
+    name: 'status',
+    toJson: shopPublicViewStatusToJson,
+    fromJson: shopPublicViewStatusFromJson,
+  )
+  final enums.ShopPublicViewStatus status;
+  @JsonKey(name: 'social_medias', defaultValue: <SocialMedia>[])
+  final List<SocialMedia> socialMedias;
+  @JsonKey(name: 'location')
+  final Location location;
+  @JsonKey(name: 'id')
+  final String id;
+  @JsonKey(name: 'created_date')
+  final DateTime createdDate;
+  @JsonKey(name: 'updated_date')
+  final DateTime updatedDate;
+  static const fromJsonFactory = _$ShopPublicViewFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is ShopPublicView &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.description, description) ||
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )) &&
+            (identical(other.categories, categories) ||
+                const DeepCollectionEquality().equals(
+                  other.categories,
+                  categories,
+                )) &&
+            (identical(other.status, status) ||
+                const DeepCollectionEquality().equals(other.status, status)) &&
+            (identical(other.socialMedias, socialMedias) ||
+                const DeepCollectionEquality().equals(
+                  other.socialMedias,
+                  socialMedias,
+                )) &&
+            (identical(other.location, location) ||
+                const DeepCollectionEquality().equals(
+                  other.location,
+                  location,
+                )) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.createdDate, createdDate) ||
+                const DeepCollectionEquality().equals(
+                  other.createdDate,
+                  createdDate,
+                )) &&
+            (identical(other.updatedDate, updatedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.updatedDate,
+                  updatedDate,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(name) ^
+      const DeepCollectionEquality().hash(description) ^
+      const DeepCollectionEquality().hash(categories) ^
+      const DeepCollectionEquality().hash(status) ^
+      const DeepCollectionEquality().hash(socialMedias) ^
+      const DeepCollectionEquality().hash(location) ^
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(createdDate) ^
+      const DeepCollectionEquality().hash(updatedDate) ^
+      runtimeType.hashCode;
+}
+
+extension $ShopPublicViewExtension on ShopPublicView {
+  ShopPublicView copyWith({
+    Object? name,
+    Object? description,
+    List<enums.ShopPublicViewCategories>? categories,
+    enums.ShopPublicViewStatus? status,
+    List<SocialMedia>? socialMedias,
+    Location? location,
+    String? id,
+    DateTime? createdDate,
+    DateTime? updatedDate,
+  }) {
+    return ShopPublicView(
+      name: name ?? this.name,
+      description: description ?? this.description,
+      categories: categories ?? this.categories,
+      status: status ?? this.status,
+      socialMedias: socialMedias ?? this.socialMedias,
+      location: location ?? this.location,
+      id: id ?? this.id,
+      createdDate: createdDate ?? this.createdDate,
+      updatedDate: updatedDate ?? this.updatedDate,
+    );
+  }
+
+  ShopPublicView copyWithWrapped({
+    Wrapped<Object>? name,
+    Wrapped<Object>? description,
+    Wrapped<List<enums.ShopPublicViewCategories>>? categories,
+    Wrapped<enums.ShopPublicViewStatus>? status,
+    Wrapped<List<SocialMedia>>? socialMedias,
+    Wrapped<Location>? location,
+    Wrapped<String>? id,
+    Wrapped<DateTime>? createdDate,
+    Wrapped<DateTime>? updatedDate,
+  }) {
+    return ShopPublicView(
+      name: (name != null ? name.value : this.name),
+      description: (description != null ? description.value : this.description),
+      categories: (categories != null ? categories.value : this.categories),
+      status: (status != null ? status.value : this.status),
+      socialMedias: (socialMedias != null
+          ? socialMedias.value
+          : this.socialMedias),
+      location: (location != null ? location.value : this.location),
+      id: (id != null ? id.value : this.id),
+      createdDate: (createdDate != null ? createdDate.value : this.createdDate),
+      updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
     );
   }
 }
@@ -11639,6 +12661,8 @@ class StepTransaction {
     required this.steps,
     required this.speed,
     required this.sourceId,
+    required this.caloriesBurned,
+    required this.distanceMeters,
     required this.startedDate,
     required this.endedDate,
   });
@@ -11657,6 +12681,10 @@ class StepTransaction {
   final double speed;
   @JsonKey(name: 'source_id')
   final String sourceId;
+  @JsonKey(name: 'calories_burned')
+  final double caloriesBurned;
+  @JsonKey(name: 'distance_meters')
+  final double distanceMeters;
   @JsonKey(name: 'started_date')
   final DateTime startedDate;
   @JsonKey(name: 'ended_date')
@@ -11677,6 +12705,16 @@ class StepTransaction {
                 const DeepCollectionEquality().equals(
                   other.sourceId,
                   sourceId,
+                )) &&
+            (identical(other.caloriesBurned, caloriesBurned) ||
+                const DeepCollectionEquality().equals(
+                  other.caloriesBurned,
+                  caloriesBurned,
+                )) &&
+            (identical(other.distanceMeters, distanceMeters) ||
+                const DeepCollectionEquality().equals(
+                  other.distanceMeters,
+                  distanceMeters,
                 )) &&
             (identical(other.startedDate, startedDate) ||
                 const DeepCollectionEquality().equals(
@@ -11699,6 +12737,8 @@ class StepTransaction {
       const DeepCollectionEquality().hash(steps) ^
       const DeepCollectionEquality().hash(speed) ^
       const DeepCollectionEquality().hash(sourceId) ^
+      const DeepCollectionEquality().hash(caloriesBurned) ^
+      const DeepCollectionEquality().hash(distanceMeters) ^
       const DeepCollectionEquality().hash(startedDate) ^
       const DeepCollectionEquality().hash(endedDate) ^
       runtimeType.hashCode;
@@ -11710,6 +12750,8 @@ extension $StepTransactionExtension on StepTransaction {
     int? steps,
     double? speed,
     String? sourceId,
+    double? caloriesBurned,
+    double? distanceMeters,
     DateTime? startedDate,
     DateTime? endedDate,
   }) {
@@ -11718,6 +12760,8 @@ extension $StepTransactionExtension on StepTransaction {
       steps: steps ?? this.steps,
       speed: speed ?? this.speed,
       sourceId: sourceId ?? this.sourceId,
+      caloriesBurned: caloriesBurned ?? this.caloriesBurned,
+      distanceMeters: distanceMeters ?? this.distanceMeters,
       startedDate: startedDate ?? this.startedDate,
       endedDate: endedDate ?? this.endedDate,
     );
@@ -11728,6 +12772,8 @@ extension $StepTransactionExtension on StepTransaction {
     Wrapped<int>? steps,
     Wrapped<double>? speed,
     Wrapped<String>? sourceId,
+    Wrapped<double>? caloriesBurned,
+    Wrapped<double>? distanceMeters,
     Wrapped<DateTime>? startedDate,
     Wrapped<DateTime>? endedDate,
   }) {
@@ -11736,6 +12782,12 @@ extension $StepTransactionExtension on StepTransaction {
       steps: (steps != null ? steps.value : this.steps),
       speed: (speed != null ? speed.value : this.speed),
       sourceId: (sourceId != null ? sourceId.value : this.sourceId),
+      caloriesBurned: (caloriesBurned != null
+          ? caloriesBurned.value
+          : this.caloriesBurned),
+      distanceMeters: (distanceMeters != null
+          ? distanceMeters.value
+          : this.distanceMeters),
       startedDate: (startedDate != null ? startedDate.value : this.startedDate),
       endedDate: (endedDate != null ? endedDate.value : this.endedDate),
     );
@@ -11762,8 +12814,12 @@ class Tag {
 
   @JsonKey(name: 'name')
   final String name;
-  @JsonKey(name: 'tag_type')
-  final dynamic tagType;
+  @JsonKey(
+    name: 'tag_type',
+    toJson: tagTagTypeToJson,
+    fromJson: tagTagTypeFromJson,
+  )
+  final enums.TagTagType tagType;
   @JsonKey(name: 'status', toJson: tagStatusToJson, fromJson: tagStatusFromJson)
   final enums.TagStatus status;
   @JsonKey(name: 'id')
@@ -11834,7 +12890,7 @@ class Tag {
 extension $TagExtension on Tag {
   Tag copyWith({
     String? name,
-    dynamic tagType,
+    enums.TagTagType? tagType,
     enums.TagStatus? status,
     String? id,
     DateTime? createdDate,
@@ -11856,7 +12912,7 @@ extension $TagExtension on Tag {
 
   Tag copyWithWrapped({
     Wrapped<String>? name,
-    Wrapped<dynamic>? tagType,
+    Wrapped<enums.TagTagType>? tagType,
     Wrapped<enums.TagStatus>? status,
     Wrapped<String>? id,
     Wrapped<DateTime>? createdDate,
@@ -12109,7 +13165,7 @@ extension $UpdateBackOfficeUserInfoExtension on UpdateBackOfficeUserInfo {
 
 @JsonSerializable(explicitToJson: true)
 class UpdateGashaponReward {
-  const UpdateGashaponReward({required this.stockAmount});
+  const UpdateGashaponReward({required this.amount, required this.stockAmount});
 
   factory UpdateGashaponReward.fromJson(Map<String, dynamic> json) =>
       _$UpdateGashaponRewardFromJson(json);
@@ -12117,6 +13173,8 @@ class UpdateGashaponReward {
   static const toJsonFactory = _$UpdateGashaponRewardToJson;
   Map<String, dynamic> toJson() => _$UpdateGashaponRewardToJson(this);
 
+  @JsonKey(name: 'amount')
+  final int amount;
   @JsonKey(name: 'stock_amount')
   final int stockAmount;
   static const fromJsonFactory = _$UpdateGashaponRewardFromJson;
@@ -12125,6 +13183,8 @@ class UpdateGashaponReward {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is UpdateGashaponReward &&
+            (identical(other.amount, amount) ||
+                const DeepCollectionEquality().equals(other.amount, amount)) &&
             (identical(other.stockAmount, stockAmount) ||
                 const DeepCollectionEquality().equals(
                   other.stockAmount,
@@ -12137,16 +13197,25 @@ class UpdateGashaponReward {
 
   @override
   int get hashCode =>
-      const DeepCollectionEquality().hash(stockAmount) ^ runtimeType.hashCode;
+      const DeepCollectionEquality().hash(amount) ^
+      const DeepCollectionEquality().hash(stockAmount) ^
+      runtimeType.hashCode;
 }
 
 extension $UpdateGashaponRewardExtension on UpdateGashaponReward {
-  UpdateGashaponReward copyWith({int? stockAmount}) {
-    return UpdateGashaponReward(stockAmount: stockAmount ?? this.stockAmount);
+  UpdateGashaponReward copyWith({int? amount, int? stockAmount}) {
+    return UpdateGashaponReward(
+      amount: amount ?? this.amount,
+      stockAmount: stockAmount ?? this.stockAmount,
+    );
   }
 
-  UpdateGashaponReward copyWithWrapped({Wrapped<int>? stockAmount}) {
+  UpdateGashaponReward copyWithWrapped({
+    Wrapped<int>? amount,
+    Wrapped<int>? stockAmount,
+  }) {
     return UpdateGashaponReward(
+      amount: (amount != null ? amount.value : this.amount),
       stockAmount: (stockAmount != null ? stockAmount.value : this.stockAmount),
     );
   }
@@ -12319,7 +13388,7 @@ class User {
     required this.isCompletedSignup,
     required this.isVerify,
     required this.lastLoginDate,
-    this.userSetting,
+    required this.setting,
   });
 
   factory User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);
@@ -12363,8 +13432,8 @@ class User {
   final bool isVerify;
   @JsonKey(name: 'last_login_date')
   final DateTime lastLoginDate;
-  @JsonKey(name: 'user_setting')
-  final dynamic userSetting;
+  @JsonKey(name: 'setting')
+  final UserSetting setting;
   static const fromJsonFactory = _$UserFromJson;
 
   @override
@@ -12446,11 +13515,8 @@ class User {
                   other.lastLoginDate,
                   lastLoginDate,
                 )) &&
-            (identical(other.userSetting, userSetting) ||
-                const DeepCollectionEquality().equals(
-                  other.userSetting,
-                  userSetting,
-                )));
+            (identical(other.setting, setting) ||
+                const DeepCollectionEquality().equals(other.setting, setting)));
   }
 
   @override
@@ -12476,7 +13542,7 @@ class User {
       const DeepCollectionEquality().hash(isCompletedSignup) ^
       const DeepCollectionEquality().hash(isVerify) ^
       const DeepCollectionEquality().hash(lastLoginDate) ^
-      const DeepCollectionEquality().hash(userSetting) ^
+      const DeepCollectionEquality().hash(setting) ^
       runtimeType.hashCode;
 }
 
@@ -12500,7 +13566,7 @@ extension $UserExtension on User {
     bool? isCompletedSignup,
     bool? isVerify,
     DateTime? lastLoginDate,
-    dynamic userSetting,
+    UserSetting? setting,
   }) {
     return User(
       username: username ?? this.username,
@@ -12521,7 +13587,7 @@ extension $UserExtension on User {
       isCompletedSignup: isCompletedSignup ?? this.isCompletedSignup,
       isVerify: isVerify ?? this.isVerify,
       lastLoginDate: lastLoginDate ?? this.lastLoginDate,
-      userSetting: userSetting ?? this.userSetting,
+      setting: setting ?? this.setting,
     );
   }
 
@@ -12544,7 +13610,7 @@ extension $UserExtension on User {
     Wrapped<bool>? isCompletedSignup,
     Wrapped<bool>? isVerify,
     Wrapped<DateTime>? lastLoginDate,
-    Wrapped<dynamic>? userSetting,
+    Wrapped<UserSetting>? setting,
   }) {
     return User(
       username: (username != null ? username.value : this.username),
@@ -12571,7 +13637,73 @@ extension $UserExtension on User {
       lastLoginDate: (lastLoginDate != null
           ? lastLoginDate.value
           : this.lastLoginDate),
-      userSetting: (userSetting != null ? userSetting.value : this.userSetting),
+      setting: (setting != null ? setting.value : this.setting),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class UserChallengeProgressPublicView {
+  const UserChallengeProgressPublicView({
+    required this.user,
+    required this.totalSteps,
+  });
+
+  factory UserChallengeProgressPublicView.fromJson(Map<String, dynamic> json) =>
+      _$UserChallengeProgressPublicViewFromJson(json);
+
+  static const toJsonFactory = _$UserChallengeProgressPublicViewToJson;
+  Map<String, dynamic> toJson() =>
+      _$UserChallengeProgressPublicViewToJson(this);
+
+  @JsonKey(name: 'user')
+  final UserChallengeProgressPublicView$User user;
+  @JsonKey(name: 'total_steps')
+  final int totalSteps;
+  static const fromJsonFactory = _$UserChallengeProgressPublicViewFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is UserChallengeProgressPublicView &&
+            (identical(other.user, user) ||
+                const DeepCollectionEquality().equals(other.user, user)) &&
+            (identical(other.totalSteps, totalSteps) ||
+                const DeepCollectionEquality().equals(
+                  other.totalSteps,
+                  totalSteps,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(user) ^
+      const DeepCollectionEquality().hash(totalSteps) ^
+      runtimeType.hashCode;
+}
+
+extension $UserChallengeProgressPublicViewExtension
+    on UserChallengeProgressPublicView {
+  UserChallengeProgressPublicView copyWith({
+    UserChallengeProgressPublicView$User? user,
+    int? totalSteps,
+  }) {
+    return UserChallengeProgressPublicView(
+      user: user ?? this.user,
+      totalSteps: totalSteps ?? this.totalSteps,
+    );
+  }
+
+  UserChallengeProgressPublicView copyWithWrapped({
+    Wrapped<UserChallengeProgressPublicView$User>? user,
+    Wrapped<int>? totalSteps,
+  }) {
+    return UserChallengeProgressPublicView(
+      user: (user != null ? user.value : this.user),
+      totalSteps: (totalSteps != null ? totalSteps.value : this.totalSteps),
     );
   }
 }
@@ -12751,7 +13883,7 @@ extension $UserGashaponRewardExtension on UserGashaponReward {
 
 @JsonSerializable(explicitToJson: true)
 class UserSetting {
-  const UserSetting({this.currentEvent, required this.updatedDate});
+  const UserSetting({required this.language, this.updatedDate});
 
   factory UserSetting.fromJson(Map<String, dynamic> json) =>
       _$UserSettingFromJson(json);
@@ -12759,20 +13891,24 @@ class UserSetting {
   static const toJsonFactory = _$UserSettingToJson;
   Map<String, dynamic> toJson() => _$UserSettingToJson(this);
 
-  @JsonKey(name: 'current_event')
-  final dynamic currentEvent;
+  @JsonKey(
+    name: 'language',
+    toJson: userSettingLanguageToJson,
+    fromJson: userSettingLanguageFromJson,
+  )
+  final enums.UserSettingLanguage language;
   @JsonKey(name: 'updated_date')
-  final DateTime updatedDate;
+  final DateTime? updatedDate;
   static const fromJsonFactory = _$UserSettingFromJson;
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other is UserSetting &&
-            (identical(other.currentEvent, currentEvent) ||
+            (identical(other.language, language) ||
                 const DeepCollectionEquality().equals(
-                  other.currentEvent,
-                  currentEvent,
+                  other.language,
+                  language,
                 )) &&
             (identical(other.updatedDate, updatedDate) ||
                 const DeepCollectionEquality().equals(
@@ -12786,27 +13922,28 @@ class UserSetting {
 
   @override
   int get hashCode =>
-      const DeepCollectionEquality().hash(currentEvent) ^
+      const DeepCollectionEquality().hash(language) ^
       const DeepCollectionEquality().hash(updatedDate) ^
       runtimeType.hashCode;
 }
 
 extension $UserSettingExtension on UserSetting {
-  UserSetting copyWith({dynamic currentEvent, DateTime? updatedDate}) {
+  UserSetting copyWith({
+    enums.UserSettingLanguage? language,
+    DateTime? updatedDate,
+  }) {
     return UserSetting(
-      currentEvent: currentEvent ?? this.currentEvent,
+      language: language ?? this.language,
       updatedDate: updatedDate ?? this.updatedDate,
     );
   }
 
   UserSetting copyWithWrapped({
-    Wrapped<dynamic>? currentEvent,
-    Wrapped<DateTime>? updatedDate,
+    Wrapped<enums.UserSettingLanguage>? language,
+    Wrapped<DateTime?>? updatedDate,
   }) {
     return UserSetting(
-      currentEvent: (currentEvent != null
-          ? currentEvent.value
-          : this.currentEvent),
+      language: (language != null ? language.value : this.language),
       updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
     );
   }
@@ -13117,8 +14254,8 @@ class Wallet {
     required this.id,
     required this.createdDate,
     required this.updatedDate,
-    required this.user,
-    required this.balance,
+    required this.coins,
+    required this.carbonCoins,
   });
 
   factory Wallet.fromJson(Map<String, dynamic> json) => _$WalletFromJson(json);
@@ -13132,10 +14269,10 @@ class Wallet {
   final DateTime createdDate;
   @JsonKey(name: 'updated_date')
   final DateTime updatedDate;
-  @JsonKey(name: 'user')
-  final Wallet$User user;
-  @JsonKey(name: 'balance')
-  final int balance;
+  @JsonKey(name: 'coins')
+  final int coins;
+  @JsonKey(name: 'carbon_coins')
+  final double carbonCoins;
   static const fromJsonFactory = _$WalletFromJson;
 
   @override
@@ -13154,10 +14291,13 @@ class Wallet {
                   other.updatedDate,
                   updatedDate,
                 )) &&
-            (identical(other.user, user) ||
-                const DeepCollectionEquality().equals(other.user, user)) &&
-            (identical(other.balance, balance) ||
-                const DeepCollectionEquality().equals(other.balance, balance)));
+            (identical(other.coins, coins) ||
+                const DeepCollectionEquality().equals(other.coins, coins)) &&
+            (identical(other.carbonCoins, carbonCoins) ||
+                const DeepCollectionEquality().equals(
+                  other.carbonCoins,
+                  carbonCoins,
+                )));
   }
 
   @override
@@ -13168,8 +14308,8 @@ class Wallet {
       const DeepCollectionEquality().hash(id) ^
       const DeepCollectionEquality().hash(createdDate) ^
       const DeepCollectionEquality().hash(updatedDate) ^
-      const DeepCollectionEquality().hash(user) ^
-      const DeepCollectionEquality().hash(balance) ^
+      const DeepCollectionEquality().hash(coins) ^
+      const DeepCollectionEquality().hash(carbonCoins) ^
       runtimeType.hashCode;
 }
 
@@ -13178,15 +14318,15 @@ extension $WalletExtension on Wallet {
     String? id,
     DateTime? createdDate,
     DateTime? updatedDate,
-    Wallet$User? user,
-    int? balance,
+    int? coins,
+    double? carbonCoins,
   }) {
     return Wallet(
       id: id ?? this.id,
       createdDate: createdDate ?? this.createdDate,
       updatedDate: updatedDate ?? this.updatedDate,
-      user: user ?? this.user,
-      balance: balance ?? this.balance,
+      coins: coins ?? this.coins,
+      carbonCoins: carbonCoins ?? this.carbonCoins,
     );
   }
 
@@ -13194,15 +14334,15 @@ extension $WalletExtension on Wallet {
     Wrapped<String>? id,
     Wrapped<DateTime>? createdDate,
     Wrapped<DateTime>? updatedDate,
-    Wrapped<Wallet$User>? user,
-    Wrapped<int>? balance,
+    Wrapped<int>? coins,
+    Wrapped<double>? carbonCoins,
   }) {
     return Wallet(
       id: (id != null ? id.value : this.id),
       createdDate: (createdDate != null ? createdDate.value : this.createdDate),
       updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
-      user: (user != null ? user.value : this.user),
-      balance: (balance != null ? balance.value : this.balance),
+      coins: (coins != null ? coins.value : this.coins),
+      carbonCoins: (carbonCoins != null ? carbonCoins.value : this.carbonCoins),
     );
   }
 }
@@ -13210,7 +14350,8 @@ extension $WalletExtension on Wallet {
 @JsonSerializable(explicitToJson: true)
 class WalletTransaction {
   const WalletTransaction({
-    this.coins,
+    required this.coins,
+    required this.carbonCoins,
     required this.id,
     required this.createdDate,
   });
@@ -13222,7 +14363,9 @@ class WalletTransaction {
   Map<String, dynamic> toJson() => _$WalletTransactionToJson(this);
 
   @JsonKey(name: 'coins')
-  final dynamic coins;
+  final int coins;
+  @JsonKey(name: 'carbon_coins')
+  final double carbonCoins;
   @JsonKey(name: 'id')
   final String id;
   @JsonKey(name: 'created_date')
@@ -13235,6 +14378,11 @@ class WalletTransaction {
         (other is WalletTransaction &&
             (identical(other.coins, coins) ||
                 const DeepCollectionEquality().equals(other.coins, coins)) &&
+            (identical(other.carbonCoins, carbonCoins) ||
+                const DeepCollectionEquality().equals(
+                  other.carbonCoins,
+                  carbonCoins,
+                )) &&
             (identical(other.id, id) ||
                 const DeepCollectionEquality().equals(other.id, id)) &&
             (identical(other.createdDate, createdDate) ||
@@ -13250,6 +14398,7 @@ class WalletTransaction {
   @override
   int get hashCode =>
       const DeepCollectionEquality().hash(coins) ^
+      const DeepCollectionEquality().hash(carbonCoins) ^
       const DeepCollectionEquality().hash(id) ^
       const DeepCollectionEquality().hash(createdDate) ^
       runtimeType.hashCode;
@@ -13257,24 +14406,28 @@ class WalletTransaction {
 
 extension $WalletTransactionExtension on WalletTransaction {
   WalletTransaction copyWith({
-    dynamic coins,
+    int? coins,
+    double? carbonCoins,
     String? id,
     DateTime? createdDate,
   }) {
     return WalletTransaction(
       coins: coins ?? this.coins,
+      carbonCoins: carbonCoins ?? this.carbonCoins,
       id: id ?? this.id,
       createdDate: createdDate ?? this.createdDate,
     );
   }
 
   WalletTransaction copyWithWrapped({
-    Wrapped<dynamic>? coins,
+    Wrapped<int>? coins,
+    Wrapped<double>? carbonCoins,
     Wrapped<String>? id,
     Wrapped<DateTime>? createdDate,
   }) {
     return WalletTransaction(
       coins: (coins != null ? coins.value : this.coins),
+      carbonCoins: (carbonCoins != null ? carbonCoins.value : this.carbonCoins),
       id: (id != null ? id.value : this.id),
       createdDate: (createdDate != null ? createdDate.value : this.createdDate),
     );
@@ -13572,6 +14725,51 @@ extension $ChallengeTeamMember$TeamExtension on ChallengeTeamMember$Team {
 }
 
 @JsonSerializable(explicitToJson: true)
+class ChallengeTeamPublicView$Challenge {
+  const ChallengeTeamPublicView$Challenge({required this.attr});
+
+  factory ChallengeTeamPublicView$Challenge.fromJson(
+    Map<String, dynamic> json,
+  ) => _$ChallengeTeamPublicView$ChallengeFromJson(json);
+
+  static const toJsonFactory = _$ChallengeTeamPublicView$ChallengeToJson;
+  Map<String, dynamic> toJson() =>
+      _$ChallengeTeamPublicView$ChallengeToJson(this);
+
+  @JsonKey(name: 'attr')
+  final String attr;
+  static const fromJsonFactory = _$ChallengeTeamPublicView$ChallengeFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is ChallengeTeamPublicView$Challenge &&
+            (identical(other.attr, attr) ||
+                const DeepCollectionEquality().equals(other.attr, attr)));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(attr) ^ runtimeType.hashCode;
+}
+
+extension $ChallengeTeamPublicView$ChallengeExtension
+    on ChallengeTeamPublicView$Challenge {
+  ChallengeTeamPublicView$Challenge copyWith({String? attr}) {
+    return ChallengeTeamPublicView$Challenge(attr: attr ?? this.attr);
+  }
+
+  ChallengeTeamPublicView$Challenge copyWithWrapped({Wrapped<String>? attr}) {
+    return ChallengeTeamPublicView$Challenge(
+      attr: (attr != null ? attr.value : this.attr),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class GashaponItem$CreatedBy {
   const GashaponItem$CreatedBy({required this.attr});
 
@@ -13825,26 +15023,26 @@ extension $GashaponReward$GashaponMachineExtension
 }
 
 @JsonSerializable(explicitToJson: true)
-class GashaponRewardWithoutStock$GashaponItem {
-  const GashaponRewardWithoutStock$GashaponItem({required this.attr});
+class GashaponRewardPublicView$GashaponItem {
+  const GashaponRewardPublicView$GashaponItem({required this.attr});
 
-  factory GashaponRewardWithoutStock$GashaponItem.fromJson(
+  factory GashaponRewardPublicView$GashaponItem.fromJson(
     Map<String, dynamic> json,
-  ) => _$GashaponRewardWithoutStock$GashaponItemFromJson(json);
+  ) => _$GashaponRewardPublicView$GashaponItemFromJson(json);
 
-  static const toJsonFactory = _$GashaponRewardWithoutStock$GashaponItemToJson;
+  static const toJsonFactory = _$GashaponRewardPublicView$GashaponItemToJson;
   Map<String, dynamic> toJson() =>
-      _$GashaponRewardWithoutStock$GashaponItemToJson(this);
+      _$GashaponRewardPublicView$GashaponItemToJson(this);
 
   @JsonKey(name: 'attr')
   final String attr;
   static const fromJsonFactory =
-      _$GashaponRewardWithoutStock$GashaponItemFromJson;
+      _$GashaponRewardPublicView$GashaponItemFromJson;
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other is GashaponRewardWithoutStock$GashaponItem &&
+        (other is GashaponRewardPublicView$GashaponItem &&
             (identical(other.attr, attr) ||
                 const DeepCollectionEquality().equals(other.attr, attr)));
   }
@@ -13857,43 +15055,42 @@ class GashaponRewardWithoutStock$GashaponItem {
       const DeepCollectionEquality().hash(attr) ^ runtimeType.hashCode;
 }
 
-extension $GashaponRewardWithoutStock$GashaponItemExtension
-    on GashaponRewardWithoutStock$GashaponItem {
-  GashaponRewardWithoutStock$GashaponItem copyWith({String? attr}) {
-    return GashaponRewardWithoutStock$GashaponItem(attr: attr ?? this.attr);
+extension $GashaponRewardPublicView$GashaponItemExtension
+    on GashaponRewardPublicView$GashaponItem {
+  GashaponRewardPublicView$GashaponItem copyWith({String? attr}) {
+    return GashaponRewardPublicView$GashaponItem(attr: attr ?? this.attr);
   }
 
-  GashaponRewardWithoutStock$GashaponItem copyWithWrapped({
+  GashaponRewardPublicView$GashaponItem copyWithWrapped({
     Wrapped<String>? attr,
   }) {
-    return GashaponRewardWithoutStock$GashaponItem(
+    return GashaponRewardPublicView$GashaponItem(
       attr: (attr != null ? attr.value : this.attr),
     );
   }
 }
 
 @JsonSerializable(explicitToJson: true)
-class GashaponRewardWithoutStock$GashaponMachine {
-  const GashaponRewardWithoutStock$GashaponMachine({required this.attr});
+class GashaponRewardPublicView$GashaponMachine {
+  const GashaponRewardPublicView$GashaponMachine({required this.attr});
 
-  factory GashaponRewardWithoutStock$GashaponMachine.fromJson(
+  factory GashaponRewardPublicView$GashaponMachine.fromJson(
     Map<String, dynamic> json,
-  ) => _$GashaponRewardWithoutStock$GashaponMachineFromJson(json);
+  ) => _$GashaponRewardPublicView$GashaponMachineFromJson(json);
 
-  static const toJsonFactory =
-      _$GashaponRewardWithoutStock$GashaponMachineToJson;
+  static const toJsonFactory = _$GashaponRewardPublicView$GashaponMachineToJson;
   Map<String, dynamic> toJson() =>
-      _$GashaponRewardWithoutStock$GashaponMachineToJson(this);
+      _$GashaponRewardPublicView$GashaponMachineToJson(this);
 
   @JsonKey(name: 'attr')
   final String attr;
   static const fromJsonFactory =
-      _$GashaponRewardWithoutStock$GashaponMachineFromJson;
+      _$GashaponRewardPublicView$GashaponMachineFromJson;
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other is GashaponRewardWithoutStock$GashaponMachine &&
+        (other is GashaponRewardPublicView$GashaponMachine &&
             (identical(other.attr, attr) ||
                 const DeepCollectionEquality().equals(other.attr, attr)));
   }
@@ -13906,16 +15103,16 @@ class GashaponRewardWithoutStock$GashaponMachine {
       const DeepCollectionEquality().hash(attr) ^ runtimeType.hashCode;
 }
 
-extension $GashaponRewardWithoutStock$GashaponMachineExtension
-    on GashaponRewardWithoutStock$GashaponMachine {
-  GashaponRewardWithoutStock$GashaponMachine copyWith({String? attr}) {
-    return GashaponRewardWithoutStock$GashaponMachine(attr: attr ?? this.attr);
+extension $GashaponRewardPublicView$GashaponMachineExtension
+    on GashaponRewardPublicView$GashaponMachine {
+  GashaponRewardPublicView$GashaponMachine copyWith({String? attr}) {
+    return GashaponRewardPublicView$GashaponMachine(attr: attr ?? this.attr);
   }
 
-  GashaponRewardWithoutStock$GashaponMachine copyWithWrapped({
+  GashaponRewardPublicView$GashaponMachine copyWithWrapped({
     Wrapped<String>? attr,
   }) {
-    return GashaponRewardWithoutStock$GashaponMachine(
+    return GashaponRewardPublicView$GashaponMachine(
       attr: (attr != null ? attr.value : this.attr),
     );
   }
@@ -14446,6 +15643,53 @@ extension $TermAndCondition$UpdatedByExtension on TermAndCondition$UpdatedBy {
 }
 
 @JsonSerializable(explicitToJson: true)
+class UserChallengeProgressPublicView$User {
+  const UserChallengeProgressPublicView$User({required this.attr});
+
+  factory UserChallengeProgressPublicView$User.fromJson(
+    Map<String, dynamic> json,
+  ) => _$UserChallengeProgressPublicView$UserFromJson(json);
+
+  static const toJsonFactory = _$UserChallengeProgressPublicView$UserToJson;
+  Map<String, dynamic> toJson() =>
+      _$UserChallengeProgressPublicView$UserToJson(this);
+
+  @JsonKey(name: 'attr')
+  final String attr;
+  static const fromJsonFactory = _$UserChallengeProgressPublicView$UserFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is UserChallengeProgressPublicView$User &&
+            (identical(other.attr, attr) ||
+                const DeepCollectionEquality().equals(other.attr, attr)));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(attr) ^ runtimeType.hashCode;
+}
+
+extension $UserChallengeProgressPublicView$UserExtension
+    on UserChallengeProgressPublicView$User {
+  UserChallengeProgressPublicView$User copyWith({String? attr}) {
+    return UserChallengeProgressPublicView$User(attr: attr ?? this.attr);
+  }
+
+  UserChallengeProgressPublicView$User copyWithWrapped({
+    Wrapped<String>? attr,
+  }) {
+    return UserChallengeProgressPublicView$User(
+      attr: (attr != null ? attr.value : this.attr),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class UserGashaponReward$User {
   const UserGashaponReward$User({required this.attr});
 
@@ -14694,46 +15938,6 @@ extension $UserShopItem$ShopItemExtension on UserShopItem$ShopItem {
 
   UserShopItem$ShopItem copyWithWrapped({Wrapped<String>? attr}) {
     return UserShopItem$ShopItem(attr: (attr != null ? attr.value : this.attr));
-  }
-}
-
-@JsonSerializable(explicitToJson: true)
-class Wallet$User {
-  const Wallet$User({required this.attr});
-
-  factory Wallet$User.fromJson(Map<String, dynamic> json) =>
-      _$Wallet$UserFromJson(json);
-
-  static const toJsonFactory = _$Wallet$UserToJson;
-  Map<String, dynamic> toJson() => _$Wallet$UserToJson(this);
-
-  @JsonKey(name: 'attr')
-  final String attr;
-  static const fromJsonFactory = _$Wallet$UserFromJson;
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is Wallet$User &&
-            (identical(other.attr, attr) ||
-                const DeepCollectionEquality().equals(other.attr, attr)));
-  }
-
-  @override
-  String toString() => jsonEncode(this);
-
-  @override
-  int get hashCode =>
-      const DeepCollectionEquality().hash(attr) ^ runtimeType.hashCode;
-}
-
-extension $Wallet$UserExtension on Wallet$User {
-  Wallet$User copyWith({String? attr}) {
-    return Wallet$User(attr: attr ?? this.attr);
-  }
-
-  Wallet$User copyWithWrapped({Wrapped<String>? attr}) {
-    return Wallet$User(attr: (attr != null ? attr.value : this.attr));
   }
 }
 
@@ -15029,6 +16233,85 @@ List<enums.ChallengeStatus>? challengeStatusNullableListFromJson(
       .toList();
 }
 
+String? challengePublicViewStatusNullableToJson(
+  enums.ChallengePublicViewStatus? challengePublicViewStatus,
+) {
+  return challengePublicViewStatus?.value;
+}
+
+String? challengePublicViewStatusToJson(
+  enums.ChallengePublicViewStatus challengePublicViewStatus,
+) {
+  return challengePublicViewStatus.value;
+}
+
+enums.ChallengePublicViewStatus challengePublicViewStatusFromJson(
+  Object? challengePublicViewStatus, [
+  enums.ChallengePublicViewStatus? defaultValue,
+]) {
+  return enums.ChallengePublicViewStatus.values.firstWhereOrNull(
+        (e) => e.value == challengePublicViewStatus,
+      ) ??
+      defaultValue ??
+      enums.ChallengePublicViewStatus.swaggerGeneratedUnknown;
+}
+
+enums.ChallengePublicViewStatus? challengePublicViewStatusNullableFromJson(
+  Object? challengePublicViewStatus, [
+  enums.ChallengePublicViewStatus? defaultValue,
+]) {
+  if (challengePublicViewStatus == null) {
+    return null;
+  }
+  return enums.ChallengePublicViewStatus.values.firstWhereOrNull(
+        (e) => e.value == challengePublicViewStatus,
+      ) ??
+      defaultValue;
+}
+
+String challengePublicViewStatusExplodedListToJson(
+  List<enums.ChallengePublicViewStatus>? challengePublicViewStatus,
+) {
+  return challengePublicViewStatus?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> challengePublicViewStatusListToJson(
+  List<enums.ChallengePublicViewStatus>? challengePublicViewStatus,
+) {
+  if (challengePublicViewStatus == null) {
+    return [];
+  }
+
+  return challengePublicViewStatus.map((e) => e.value!).toList();
+}
+
+List<enums.ChallengePublicViewStatus> challengePublicViewStatusListFromJson(
+  List? challengePublicViewStatus, [
+  List<enums.ChallengePublicViewStatus>? defaultValue,
+]) {
+  if (challengePublicViewStatus == null) {
+    return defaultValue ?? [];
+  }
+
+  return challengePublicViewStatus
+      .map((e) => challengePublicViewStatusFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.ChallengePublicViewStatus>?
+challengePublicViewStatusNullableListFromJson(
+  List? challengePublicViewStatus, [
+  List<enums.ChallengePublicViewStatus>? defaultValue,
+]) {
+  if (challengePublicViewStatus == null) {
+    return defaultValue;
+  }
+
+  return challengePublicViewStatus
+      .map((e) => challengePublicViewStatusFromJson(e.toString()))
+      .toList();
+}
+
 String? createBackOfficeUserInfoRolesNullableToJson(
   enums.CreateBackOfficeUserInfoRoles? createBackOfficeUserInfoRoles,
 ) {
@@ -15188,6 +16471,85 @@ createOrUpdateHighlightStatusNullableListFromJson(
 
   return createOrUpdateHighlightStatus
       .map((e) => createOrUpdateHighlightStatusFromJson(e.toString()))
+      .toList();
+}
+
+String? createOrUpdateTagTagTypeNullableToJson(
+  enums.CreateOrUpdateTagTagType? createOrUpdateTagTagType,
+) {
+  return createOrUpdateTagTagType?.value;
+}
+
+String? createOrUpdateTagTagTypeToJson(
+  enums.CreateOrUpdateTagTagType createOrUpdateTagTagType,
+) {
+  return createOrUpdateTagTagType.value;
+}
+
+enums.CreateOrUpdateTagTagType createOrUpdateTagTagTypeFromJson(
+  Object? createOrUpdateTagTagType, [
+  enums.CreateOrUpdateTagTagType? defaultValue,
+]) {
+  return enums.CreateOrUpdateTagTagType.values.firstWhereOrNull(
+        (e) => e.value == createOrUpdateTagTagType,
+      ) ??
+      defaultValue ??
+      enums.CreateOrUpdateTagTagType.swaggerGeneratedUnknown;
+}
+
+enums.CreateOrUpdateTagTagType? createOrUpdateTagTagTypeNullableFromJson(
+  Object? createOrUpdateTagTagType, [
+  enums.CreateOrUpdateTagTagType? defaultValue,
+]) {
+  if (createOrUpdateTagTagType == null) {
+    return null;
+  }
+  return enums.CreateOrUpdateTagTagType.values.firstWhereOrNull(
+        (e) => e.value == createOrUpdateTagTagType,
+      ) ??
+      defaultValue;
+}
+
+String createOrUpdateTagTagTypeExplodedListToJson(
+  List<enums.CreateOrUpdateTagTagType>? createOrUpdateTagTagType,
+) {
+  return createOrUpdateTagTagType?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> createOrUpdateTagTagTypeListToJson(
+  List<enums.CreateOrUpdateTagTagType>? createOrUpdateTagTagType,
+) {
+  if (createOrUpdateTagTagType == null) {
+    return [];
+  }
+
+  return createOrUpdateTagTagType.map((e) => e.value!).toList();
+}
+
+List<enums.CreateOrUpdateTagTagType> createOrUpdateTagTagTypeListFromJson(
+  List? createOrUpdateTagTagType, [
+  List<enums.CreateOrUpdateTagTagType>? defaultValue,
+]) {
+  if (createOrUpdateTagTagType == null) {
+    return defaultValue ?? [];
+  }
+
+  return createOrUpdateTagTagType
+      .map((e) => createOrUpdateTagTagTypeFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.CreateOrUpdateTagTagType>?
+createOrUpdateTagTagTypeNullableListFromJson(
+  List? createOrUpdateTagTagType, [
+  List<enums.CreateOrUpdateTagTagType>? defaultValue,
+]) {
+  if (createOrUpdateTagTagType == null) {
+    return defaultValue;
+  }
+
+  return createOrUpdateTagTagType
+      .map((e) => createOrUpdateTagTagTypeFromJson(e.toString()))
       .toList();
 }
 
@@ -15737,6 +17099,87 @@ List<enums.GashaponMachineStatus>? gashaponMachineStatusNullableListFromJson(
       .toList();
 }
 
+String? gashaponMachinePublicViewStatusNullableToJson(
+  enums.GashaponMachinePublicViewStatus? gashaponMachinePublicViewStatus,
+) {
+  return gashaponMachinePublicViewStatus?.value;
+}
+
+String? gashaponMachinePublicViewStatusToJson(
+  enums.GashaponMachinePublicViewStatus gashaponMachinePublicViewStatus,
+) {
+  return gashaponMachinePublicViewStatus.value;
+}
+
+enums.GashaponMachinePublicViewStatus gashaponMachinePublicViewStatusFromJson(
+  Object? gashaponMachinePublicViewStatus, [
+  enums.GashaponMachinePublicViewStatus? defaultValue,
+]) {
+  return enums.GashaponMachinePublicViewStatus.values.firstWhereOrNull(
+        (e) => e.value == gashaponMachinePublicViewStatus,
+      ) ??
+      defaultValue ??
+      enums.GashaponMachinePublicViewStatus.swaggerGeneratedUnknown;
+}
+
+enums.GashaponMachinePublicViewStatus?
+gashaponMachinePublicViewStatusNullableFromJson(
+  Object? gashaponMachinePublicViewStatus, [
+  enums.GashaponMachinePublicViewStatus? defaultValue,
+]) {
+  if (gashaponMachinePublicViewStatus == null) {
+    return null;
+  }
+  return enums.GashaponMachinePublicViewStatus.values.firstWhereOrNull(
+        (e) => e.value == gashaponMachinePublicViewStatus,
+      ) ??
+      defaultValue;
+}
+
+String gashaponMachinePublicViewStatusExplodedListToJson(
+  List<enums.GashaponMachinePublicViewStatus>? gashaponMachinePublicViewStatus,
+) {
+  return gashaponMachinePublicViewStatus?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> gashaponMachinePublicViewStatusListToJson(
+  List<enums.GashaponMachinePublicViewStatus>? gashaponMachinePublicViewStatus,
+) {
+  if (gashaponMachinePublicViewStatus == null) {
+    return [];
+  }
+
+  return gashaponMachinePublicViewStatus.map((e) => e.value!).toList();
+}
+
+List<enums.GashaponMachinePublicViewStatus>
+gashaponMachinePublicViewStatusListFromJson(
+  List? gashaponMachinePublicViewStatus, [
+  List<enums.GashaponMachinePublicViewStatus>? defaultValue,
+]) {
+  if (gashaponMachinePublicViewStatus == null) {
+    return defaultValue ?? [];
+  }
+
+  return gashaponMachinePublicViewStatus
+      .map((e) => gashaponMachinePublicViewStatusFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.GashaponMachinePublicViewStatus>?
+gashaponMachinePublicViewStatusNullableListFromJson(
+  List? gashaponMachinePublicViewStatus, [
+  List<enums.GashaponMachinePublicViewStatus>? defaultValue,
+]) {
+  if (gashaponMachinePublicViewStatus == null) {
+    return defaultValue;
+  }
+
+  return gashaponMachinePublicViewStatus
+      .map((e) => gashaponMachinePublicViewStatusFromJson(e.toString()))
+      .toList();
+}
+
 String? highlightStatusNullableToJson(enums.HighlightStatus? highlightStatus) {
   return highlightStatus?.value;
 }
@@ -15808,6 +17251,85 @@ List<enums.HighlightStatus>? highlightStatusNullableListFromJson(
 
   return highlightStatus
       .map((e) => highlightStatusFromJson(e.toString()))
+      .toList();
+}
+
+String? highlightPublicViewStatusNullableToJson(
+  enums.HighlightPublicViewStatus? highlightPublicViewStatus,
+) {
+  return highlightPublicViewStatus?.value;
+}
+
+String? highlightPublicViewStatusToJson(
+  enums.HighlightPublicViewStatus highlightPublicViewStatus,
+) {
+  return highlightPublicViewStatus.value;
+}
+
+enums.HighlightPublicViewStatus highlightPublicViewStatusFromJson(
+  Object? highlightPublicViewStatus, [
+  enums.HighlightPublicViewStatus? defaultValue,
+]) {
+  return enums.HighlightPublicViewStatus.values.firstWhereOrNull(
+        (e) => e.value == highlightPublicViewStatus,
+      ) ??
+      defaultValue ??
+      enums.HighlightPublicViewStatus.swaggerGeneratedUnknown;
+}
+
+enums.HighlightPublicViewStatus? highlightPublicViewStatusNullableFromJson(
+  Object? highlightPublicViewStatus, [
+  enums.HighlightPublicViewStatus? defaultValue,
+]) {
+  if (highlightPublicViewStatus == null) {
+    return null;
+  }
+  return enums.HighlightPublicViewStatus.values.firstWhereOrNull(
+        (e) => e.value == highlightPublicViewStatus,
+      ) ??
+      defaultValue;
+}
+
+String highlightPublicViewStatusExplodedListToJson(
+  List<enums.HighlightPublicViewStatus>? highlightPublicViewStatus,
+) {
+  return highlightPublicViewStatus?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> highlightPublicViewStatusListToJson(
+  List<enums.HighlightPublicViewStatus>? highlightPublicViewStatus,
+) {
+  if (highlightPublicViewStatus == null) {
+    return [];
+  }
+
+  return highlightPublicViewStatus.map((e) => e.value!).toList();
+}
+
+List<enums.HighlightPublicViewStatus> highlightPublicViewStatusListFromJson(
+  List? highlightPublicViewStatus, [
+  List<enums.HighlightPublicViewStatus>? defaultValue,
+]) {
+  if (highlightPublicViewStatus == null) {
+    return defaultValue ?? [];
+  }
+
+  return highlightPublicViewStatus
+      .map((e) => highlightPublicViewStatusFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.HighlightPublicViewStatus>?
+highlightPublicViewStatusNullableListFromJson(
+  List? highlightPublicViewStatus, [
+  List<enums.HighlightPublicViewStatus>? defaultValue,
+]) {
+  if (highlightPublicViewStatus == null) {
+    return defaultValue;
+  }
+
+  return highlightPublicViewStatus
+      .map((e) => highlightPublicViewStatusFromJson(e.toString()))
       .toList();
 }
 
@@ -16397,6 +17919,163 @@ List<enums.ShopItemStatus>? shopItemStatusNullableListFromJson(
       .toList();
 }
 
+String? shopPublicViewCategoriesNullableToJson(
+  enums.ShopPublicViewCategories? shopPublicViewCategories,
+) {
+  return shopPublicViewCategories?.value;
+}
+
+String? shopPublicViewCategoriesToJson(
+  enums.ShopPublicViewCategories shopPublicViewCategories,
+) {
+  return shopPublicViewCategories.value;
+}
+
+enums.ShopPublicViewCategories shopPublicViewCategoriesFromJson(
+  Object? shopPublicViewCategories, [
+  enums.ShopPublicViewCategories? defaultValue,
+]) {
+  return enums.ShopPublicViewCategories.values.firstWhereOrNull(
+        (e) => e.value == shopPublicViewCategories,
+      ) ??
+      defaultValue ??
+      enums.ShopPublicViewCategories.swaggerGeneratedUnknown;
+}
+
+enums.ShopPublicViewCategories? shopPublicViewCategoriesNullableFromJson(
+  Object? shopPublicViewCategories, [
+  enums.ShopPublicViewCategories? defaultValue,
+]) {
+  if (shopPublicViewCategories == null) {
+    return null;
+  }
+  return enums.ShopPublicViewCategories.values.firstWhereOrNull(
+        (e) => e.value == shopPublicViewCategories,
+      ) ??
+      defaultValue;
+}
+
+String shopPublicViewCategoriesExplodedListToJson(
+  List<enums.ShopPublicViewCategories>? shopPublicViewCategories,
+) {
+  return shopPublicViewCategories?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> shopPublicViewCategoriesListToJson(
+  List<enums.ShopPublicViewCategories>? shopPublicViewCategories,
+) {
+  if (shopPublicViewCategories == null) {
+    return [];
+  }
+
+  return shopPublicViewCategories.map((e) => e.value!).toList();
+}
+
+List<enums.ShopPublicViewCategories> shopPublicViewCategoriesListFromJson(
+  List? shopPublicViewCategories, [
+  List<enums.ShopPublicViewCategories>? defaultValue,
+]) {
+  if (shopPublicViewCategories == null) {
+    return defaultValue ?? [];
+  }
+
+  return shopPublicViewCategories
+      .map((e) => shopPublicViewCategoriesFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.ShopPublicViewCategories>?
+shopPublicViewCategoriesNullableListFromJson(
+  List? shopPublicViewCategories, [
+  List<enums.ShopPublicViewCategories>? defaultValue,
+]) {
+  if (shopPublicViewCategories == null) {
+    return defaultValue;
+  }
+
+  return shopPublicViewCategories
+      .map((e) => shopPublicViewCategoriesFromJson(e.toString()))
+      .toList();
+}
+
+String? shopPublicViewStatusNullableToJson(
+  enums.ShopPublicViewStatus? shopPublicViewStatus,
+) {
+  return shopPublicViewStatus?.value;
+}
+
+String? shopPublicViewStatusToJson(
+  enums.ShopPublicViewStatus shopPublicViewStatus,
+) {
+  return shopPublicViewStatus.value;
+}
+
+enums.ShopPublicViewStatus shopPublicViewStatusFromJson(
+  Object? shopPublicViewStatus, [
+  enums.ShopPublicViewStatus? defaultValue,
+]) {
+  return enums.ShopPublicViewStatus.values.firstWhereOrNull(
+        (e) => e.value == shopPublicViewStatus,
+      ) ??
+      defaultValue ??
+      enums.ShopPublicViewStatus.swaggerGeneratedUnknown;
+}
+
+enums.ShopPublicViewStatus? shopPublicViewStatusNullableFromJson(
+  Object? shopPublicViewStatus, [
+  enums.ShopPublicViewStatus? defaultValue,
+]) {
+  if (shopPublicViewStatus == null) {
+    return null;
+  }
+  return enums.ShopPublicViewStatus.values.firstWhereOrNull(
+        (e) => e.value == shopPublicViewStatus,
+      ) ??
+      defaultValue;
+}
+
+String shopPublicViewStatusExplodedListToJson(
+  List<enums.ShopPublicViewStatus>? shopPublicViewStatus,
+) {
+  return shopPublicViewStatus?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> shopPublicViewStatusListToJson(
+  List<enums.ShopPublicViewStatus>? shopPublicViewStatus,
+) {
+  if (shopPublicViewStatus == null) {
+    return [];
+  }
+
+  return shopPublicViewStatus.map((e) => e.value!).toList();
+}
+
+List<enums.ShopPublicViewStatus> shopPublicViewStatusListFromJson(
+  List? shopPublicViewStatus, [
+  List<enums.ShopPublicViewStatus>? defaultValue,
+]) {
+  if (shopPublicViewStatus == null) {
+    return defaultValue ?? [];
+  }
+
+  return shopPublicViewStatus
+      .map((e) => shopPublicViewStatusFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.ShopPublicViewStatus>? shopPublicViewStatusNullableListFromJson(
+  List? shopPublicViewStatus, [
+  List<enums.ShopPublicViewStatus>? defaultValue,
+]) {
+  if (shopPublicViewStatus == null) {
+    return defaultValue;
+  }
+
+  return shopPublicViewStatus
+      .map((e) => shopPublicViewStatusFromJson(e.toString()))
+      .toList();
+}
+
 String? socialMediaTypeNullableToJson(enums.SocialMediaType? socialMediaType) {
   return socialMediaType?.value;
 }
@@ -16469,6 +18148,72 @@ List<enums.SocialMediaType>? socialMediaTypeNullableListFromJson(
   return socialMediaType
       .map((e) => socialMediaTypeFromJson(e.toString()))
       .toList();
+}
+
+String? tagTagTypeNullableToJson(enums.TagTagType? tagTagType) {
+  return tagTagType?.value;
+}
+
+String? tagTagTypeToJson(enums.TagTagType tagTagType) {
+  return tagTagType.value;
+}
+
+enums.TagTagType tagTagTypeFromJson(
+  Object? tagTagType, [
+  enums.TagTagType? defaultValue,
+]) {
+  return enums.TagTagType.values.firstWhereOrNull(
+        (e) => e.value == tagTagType,
+      ) ??
+      defaultValue ??
+      enums.TagTagType.swaggerGeneratedUnknown;
+}
+
+enums.TagTagType? tagTagTypeNullableFromJson(
+  Object? tagTagType, [
+  enums.TagTagType? defaultValue,
+]) {
+  if (tagTagType == null) {
+    return null;
+  }
+  return enums.TagTagType.values.firstWhereOrNull(
+        (e) => e.value == tagTagType,
+      ) ??
+      defaultValue;
+}
+
+String tagTagTypeExplodedListToJson(List<enums.TagTagType>? tagTagType) {
+  return tagTagType?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> tagTagTypeListToJson(List<enums.TagTagType>? tagTagType) {
+  if (tagTagType == null) {
+    return [];
+  }
+
+  return tagTagType.map((e) => e.value!).toList();
+}
+
+List<enums.TagTagType> tagTagTypeListFromJson(
+  List? tagTagType, [
+  List<enums.TagTagType>? defaultValue,
+]) {
+  if (tagTagType == null) {
+    return defaultValue ?? [];
+  }
+
+  return tagTagType.map((e) => tagTagTypeFromJson(e.toString())).toList();
+}
+
+List<enums.TagTagType>? tagTagTypeNullableListFromJson(
+  List? tagTagType, [
+  List<enums.TagTagType>? defaultValue,
+]) {
+  if (tagTagType == null) {
+    return defaultValue;
+  }
+
+  return tagTagType.map((e) => tagTagTypeFromJson(e.toString())).toList();
 }
 
 String? tagStatusNullableToJson(enums.TagStatus? tagStatus) {
@@ -16611,6 +18356,254 @@ updateBackOfficeUserInfoRolesNullableListFromJson(
 
   return updateBackOfficeUserInfoRoles
       .map((e) => updateBackOfficeUserInfoRolesFromJson(e.toString()))
+      .toList();
+}
+
+String? userSettingLanguageNullableToJson(
+  enums.UserSettingLanguage? userSettingLanguage,
+) {
+  return userSettingLanguage?.value;
+}
+
+String? userSettingLanguageToJson(
+  enums.UserSettingLanguage userSettingLanguage,
+) {
+  return userSettingLanguage.value;
+}
+
+enums.UserSettingLanguage userSettingLanguageFromJson(
+  Object? userSettingLanguage, [
+  enums.UserSettingLanguage? defaultValue,
+]) {
+  return enums.UserSettingLanguage.values.firstWhereOrNull(
+        (e) => e.value == userSettingLanguage,
+      ) ??
+      defaultValue ??
+      enums.UserSettingLanguage.swaggerGeneratedUnknown;
+}
+
+enums.UserSettingLanguage? userSettingLanguageNullableFromJson(
+  Object? userSettingLanguage, [
+  enums.UserSettingLanguage? defaultValue,
+]) {
+  if (userSettingLanguage == null) {
+    return null;
+  }
+  return enums.UserSettingLanguage.values.firstWhereOrNull(
+        (e) => e.value == userSettingLanguage,
+      ) ??
+      defaultValue;
+}
+
+String userSettingLanguageExplodedListToJson(
+  List<enums.UserSettingLanguage>? userSettingLanguage,
+) {
+  return userSettingLanguage?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> userSettingLanguageListToJson(
+  List<enums.UserSettingLanguage>? userSettingLanguage,
+) {
+  if (userSettingLanguage == null) {
+    return [];
+  }
+
+  return userSettingLanguage.map((e) => e.value!).toList();
+}
+
+List<enums.UserSettingLanguage> userSettingLanguageListFromJson(
+  List? userSettingLanguage, [
+  List<enums.UserSettingLanguage>? defaultValue,
+]) {
+  if (userSettingLanguage == null) {
+    return defaultValue ?? [];
+  }
+
+  return userSettingLanguage
+      .map((e) => userSettingLanguageFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.UserSettingLanguage>? userSettingLanguageNullableListFromJson(
+  List? userSettingLanguage, [
+  List<enums.UserSettingLanguage>? defaultValue,
+]) {
+  if (userSettingLanguage == null) {
+    return defaultValue;
+  }
+
+  return userSettingLanguage
+      .map((e) => userSettingLanguageFromJson(e.toString()))
+      .toList();
+}
+
+String? apiV1UsersSettingsLanguagePostLanguageNullableToJson(
+  enums.ApiV1UsersSettingsLanguagePostLanguage?
+  apiV1UsersSettingsLanguagePostLanguage,
+) {
+  return apiV1UsersSettingsLanguagePostLanguage?.value;
+}
+
+String? apiV1UsersSettingsLanguagePostLanguageToJson(
+  enums.ApiV1UsersSettingsLanguagePostLanguage
+  apiV1UsersSettingsLanguagePostLanguage,
+) {
+  return apiV1UsersSettingsLanguagePostLanguage.value;
+}
+
+enums.ApiV1UsersSettingsLanguagePostLanguage
+apiV1UsersSettingsLanguagePostLanguageFromJson(
+  Object? apiV1UsersSettingsLanguagePostLanguage, [
+  enums.ApiV1UsersSettingsLanguagePostLanguage? defaultValue,
+]) {
+  return enums.ApiV1UsersSettingsLanguagePostLanguage.values.firstWhereOrNull(
+        (e) => e.value == apiV1UsersSettingsLanguagePostLanguage,
+      ) ??
+      defaultValue ??
+      enums.ApiV1UsersSettingsLanguagePostLanguage.swaggerGeneratedUnknown;
+}
+
+enums.ApiV1UsersSettingsLanguagePostLanguage?
+apiV1UsersSettingsLanguagePostLanguageNullableFromJson(
+  Object? apiV1UsersSettingsLanguagePostLanguage, [
+  enums.ApiV1UsersSettingsLanguagePostLanguage? defaultValue,
+]) {
+  if (apiV1UsersSettingsLanguagePostLanguage == null) {
+    return null;
+  }
+  return enums.ApiV1UsersSettingsLanguagePostLanguage.values.firstWhereOrNull(
+        (e) => e.value == apiV1UsersSettingsLanguagePostLanguage,
+      ) ??
+      defaultValue;
+}
+
+String apiV1UsersSettingsLanguagePostLanguageExplodedListToJson(
+  List<enums.ApiV1UsersSettingsLanguagePostLanguage>?
+  apiV1UsersSettingsLanguagePostLanguage,
+) {
+  return apiV1UsersSettingsLanguagePostLanguage
+          ?.map((e) => e.value!)
+          .join(',') ??
+      '';
+}
+
+List<String> apiV1UsersSettingsLanguagePostLanguageListToJson(
+  List<enums.ApiV1UsersSettingsLanguagePostLanguage>?
+  apiV1UsersSettingsLanguagePostLanguage,
+) {
+  if (apiV1UsersSettingsLanguagePostLanguage == null) {
+    return [];
+  }
+
+  return apiV1UsersSettingsLanguagePostLanguage.map((e) => e.value!).toList();
+}
+
+List<enums.ApiV1UsersSettingsLanguagePostLanguage>
+apiV1UsersSettingsLanguagePostLanguageListFromJson(
+  List? apiV1UsersSettingsLanguagePostLanguage, [
+  List<enums.ApiV1UsersSettingsLanguagePostLanguage>? defaultValue,
+]) {
+  if (apiV1UsersSettingsLanguagePostLanguage == null) {
+    return defaultValue ?? [];
+  }
+
+  return apiV1UsersSettingsLanguagePostLanguage
+      .map((e) => apiV1UsersSettingsLanguagePostLanguageFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.ApiV1UsersSettingsLanguagePostLanguage>?
+apiV1UsersSettingsLanguagePostLanguageNullableListFromJson(
+  List? apiV1UsersSettingsLanguagePostLanguage, [
+  List<enums.ApiV1UsersSettingsLanguagePostLanguage>? defaultValue,
+]) {
+  if (apiV1UsersSettingsLanguagePostLanguage == null) {
+    return defaultValue;
+  }
+
+  return apiV1UsersSettingsLanguagePostLanguage
+      .map((e) => apiV1UsersSettingsLanguagePostLanguageFromJson(e.toString()))
+      .toList();
+}
+
+String? apiV1BackOfficeTagsGetTagTypeNullableToJson(
+  enums.ApiV1BackOfficeTagsGetTagType? apiV1BackOfficeTagsGetTagType,
+) {
+  return apiV1BackOfficeTagsGetTagType?.value;
+}
+
+String? apiV1BackOfficeTagsGetTagTypeToJson(
+  enums.ApiV1BackOfficeTagsGetTagType apiV1BackOfficeTagsGetTagType,
+) {
+  return apiV1BackOfficeTagsGetTagType.value;
+}
+
+enums.ApiV1BackOfficeTagsGetTagType apiV1BackOfficeTagsGetTagTypeFromJson(
+  Object? apiV1BackOfficeTagsGetTagType, [
+  enums.ApiV1BackOfficeTagsGetTagType? defaultValue,
+]) {
+  return enums.ApiV1BackOfficeTagsGetTagType.values.firstWhereOrNull(
+        (e) => e.value == apiV1BackOfficeTagsGetTagType,
+      ) ??
+      defaultValue ??
+      enums.ApiV1BackOfficeTagsGetTagType.swaggerGeneratedUnknown;
+}
+
+enums.ApiV1BackOfficeTagsGetTagType?
+apiV1BackOfficeTagsGetTagTypeNullableFromJson(
+  Object? apiV1BackOfficeTagsGetTagType, [
+  enums.ApiV1BackOfficeTagsGetTagType? defaultValue,
+]) {
+  if (apiV1BackOfficeTagsGetTagType == null) {
+    return null;
+  }
+  return enums.ApiV1BackOfficeTagsGetTagType.values.firstWhereOrNull(
+        (e) => e.value == apiV1BackOfficeTagsGetTagType,
+      ) ??
+      defaultValue;
+}
+
+String apiV1BackOfficeTagsGetTagTypeExplodedListToJson(
+  List<enums.ApiV1BackOfficeTagsGetTagType>? apiV1BackOfficeTagsGetTagType,
+) {
+  return apiV1BackOfficeTagsGetTagType?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> apiV1BackOfficeTagsGetTagTypeListToJson(
+  List<enums.ApiV1BackOfficeTagsGetTagType>? apiV1BackOfficeTagsGetTagType,
+) {
+  if (apiV1BackOfficeTagsGetTagType == null) {
+    return [];
+  }
+
+  return apiV1BackOfficeTagsGetTagType.map((e) => e.value!).toList();
+}
+
+List<enums.ApiV1BackOfficeTagsGetTagType>
+apiV1BackOfficeTagsGetTagTypeListFromJson(
+  List? apiV1BackOfficeTagsGetTagType, [
+  List<enums.ApiV1BackOfficeTagsGetTagType>? defaultValue,
+]) {
+  if (apiV1BackOfficeTagsGetTagType == null) {
+    return defaultValue ?? [];
+  }
+
+  return apiV1BackOfficeTagsGetTagType
+      .map((e) => apiV1BackOfficeTagsGetTagTypeFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.ApiV1BackOfficeTagsGetTagType>?
+apiV1BackOfficeTagsGetTagTypeNullableListFromJson(
+  List? apiV1BackOfficeTagsGetTagType, [
+  List<enums.ApiV1BackOfficeTagsGetTagType>? defaultValue,
+]) {
+  if (apiV1BackOfficeTagsGetTagType == null) {
+    return defaultValue;
+  }
+
+  return apiV1BackOfficeTagsGetTagType
+      .map((e) => apiV1BackOfficeTagsGetTagTypeFromJson(e.toString()))
       .toList();
 }
 

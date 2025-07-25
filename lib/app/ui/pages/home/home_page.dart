@@ -226,10 +226,9 @@ class HomePage extends GetView<HomeController> {
                                     () => SubmitButton(
                                       icon: const Icon(Icons.waving_hand_sharp),
                                       title: 'Claim your coins',
-                                      onPressed:
-                                          controller.claimableCoinsToday > 0
-                                              ? () => _claimCoins(context)
-                                              : null,
+                                      enabled:
+                                          controller.claimableCoinsToday > 0,
+                                      onPressed: () => _claimCoins(context),
                                     ),
                                   ),
                                 ],
