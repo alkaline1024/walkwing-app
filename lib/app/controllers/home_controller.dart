@@ -26,7 +26,8 @@ class HomeController extends GetxController {
   final RxDouble carbonReduction = 0.0.obs; // in grams
   final RxDouble carbonCoins = 0.0.obs;
   final RxInt claimedCoinsToday = 0.obs;
-  final RxDouble claimableCoinsToday = 0.0.obs;
+  final RxInt claimableCoinsToday = 0.obs;
+  final RxInt unclaimedSteps = 0.obs;
 
   static const int stepsPerWWCoin = 100;
   static const int stepsPer50Kcal = 1000;
@@ -38,8 +39,8 @@ class HomeController extends GetxController {
 
   /// Claim today's coins and return the number of coins claimed
   Future<Result<int>> claimTodayCoins() async {
-    final steps = _healthController.totalSteps.value;
-    if (steps <= 0) {
+    final totalSteps = _healthController.totalSteps.value;
+    if (totalSteps <= 0) {
       return Result.error(Exception('No steps to claim'));
     }
 
@@ -48,24 +49,43 @@ class HomeController extends GetxController {
       return Result.error(Exception('No health tracker ID'));
     }
 
-    final now = DateTime.now();
-    final midnight = DateTime(now.year, now.month, now.day);
-
-    final result = await _walletRepository.claimTodayCoins(
+    // Calculate unclaimed steps
+    final unclaimedStepsResult =
+        await _walletRepository.calculateUnclaimedSteps(
       healthTrackerId: user!.healthTracker,
-      steps: steps,
-      speed: 1,
-      sourceId: 'claimed',
-      startedDate: midnight,
-      endedDate: now,
+      totalStepsFromHealth: totalSteps, // Total steps from health app
     );
 
-    if (result is Ok<int>) {
-      // Refresh wallet balance after claiming
-      await _fetchWalletBalance();
-      await _fetchClaimedCoinsToday();
+    switch (unclaimedStepsResult) {
+      case Ok<int>():
+        final unclaimedSteps = unclaimedStepsResult.value;
+        if (unclaimedSteps <= 0) {
+          return Result.error(Exception('No new steps to claim'));
+        }
+
+        final now = DateTime.now();
+        final midnight = DateTime(now.year, now.month, now.day);
+
+        // Only claim coins for unclaimed steps
+        final result = await _walletRepository.claimTodayCoins(
+          healthTrackerId: user.healthTracker,
+          steps: unclaimedSteps,
+          speed: 1,
+          sourceId: 'claimed',
+          startedDate: midnight,
+          endedDate: now,
+        );
+
+        // Refresh data after claiming
+        if (result is Ok<int>) {
+          await _fetchWalletBalance();
+          await _fetchClaimedCoinsToday();
+          await _fetchUnclaimedSteps();
+        }
+        return result;
+      case Error<int>():
+        return Result.error(unclaimedStepsResult.error);
     }
-    return result;
   }
 
   @override
@@ -77,14 +97,15 @@ class HomeController extends GetxController {
   Future<void> fetchAll() async {
     await _fetchTotalSteps();
     await _fetchUser();
-    await _fetchClaimedCoinsToday();
     await _fetchWalletBalance();
+    await _fetchClaimedCoinsToday();
+    await _fetchUnclaimedSteps();
   }
 
   Future<void> _fetchTotalSteps() async {
     await _healthController.fetchTotalSteps();
     final totalSteps = _healthController.totalSteps;
-    claimableCoinsToday.value = totalSteps / stepsPerWWCoin;
+    claimableCoinsToday.value = totalSteps ~/ stepsPerWWCoin;
   }
 
   Future<void> _fetchUser() async {
@@ -124,6 +145,32 @@ class HomeController extends GetxController {
         carbonCoins.value = wallet.carbonCoins;
       case Error():
         logger.e('Failed to fetch wallet balance', error: result.error);
+    }
+  }
+
+  /// Fetch unclaimed steps count and update claimable coins
+  Future<void> _fetchUnclaimedSteps() async {
+    final user = _userRepository.user;
+    if (user?.healthTracker == null) {
+      unclaimedSteps.value = 0;
+      claimableCoinsToday.value = 0;
+      return;
+    }
+
+    final totalSteps = _healthController.totalSteps.value;
+    final result = await _walletRepository.calculateUnclaimedSteps(
+      healthTrackerId: user!.healthTracker,
+      totalStepsFromHealth: totalSteps,
+    );
+
+    switch (result) {
+      case Ok<int>():
+        unclaimedSteps.value = result.value;
+        claimableCoinsToday.value = unclaimedSteps ~/ stepsPerWWCoin;
+      case Error<int>():
+        logger.e('Failed to fetch unclaimed steps', error: result.error);
+        unclaimedSteps.value = 0;
+        claimableCoinsToday.value = 0;
     }
   }
 }

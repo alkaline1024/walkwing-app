@@ -3,6 +3,7 @@ import 'package:walkwing/app/data/services/api/api_client.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/exception_helper.dart';
 import 'package:walkwing/app/utils/logger.dart';
+import 'package:walkwing/app/utils/pagination_utils.dart';
 import 'package:walkwing/app/utils/result.dart';
 
 class WalletRepository {
@@ -101,6 +102,77 @@ class WalletRepository {
         return Result.ok(sum);
       case Error<CustomizedPageWalletTransaction>():
         return Result.error(result.error);
+    }
+  }
+
+  /// Fetch total steps already claimed today from step transactions
+  Future<Result<int>> fetchClaimedStepsToday({
+    required String healthTrackerId,
+  }) async {
+    logger
+        .t('Fetching claimed steps today for health tracker: $healthTrackerId');
+
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+
+    final allTransactionsResult =
+        await PaginationUtils.fetchAllPages<StepTransaction>(
+      fetchPage: (page, size) =>
+          _api.apiV1HealthsHealthTrackerIdTransactionsGet(
+        healthTrackerId: healthTrackerId,
+        // startDate is time of 0:00 of that day, enddata is time when claimed
+        startedDate: today.toIso8601String().split('T').first,
+        page: page,
+        size: size,
+      ),
+      extractItems: (response) {
+        final body = response.body;
+        if (body is CustomizedPageStepTransaction) {
+          return body.items;
+        }
+        return <StepTransaction>[];
+      },
+    );
+
+    switch (allTransactionsResult) {
+      case Ok<List<StepTransaction>>():
+        final allTransactions = allTransactionsResult.value;
+        var totalClaimedSteps = 0;
+        for (final transaction in allTransactions) {
+          totalClaimedSteps += transaction.steps;
+        }
+
+        logger.d('Total claimed steps today: $totalClaimedSteps');
+        return Result.ok(totalClaimedSteps);
+      case Error<List<StepTransaction>>():
+        return Result.error(allTransactionsResult.error);
+    }
+  }
+
+  /// Calculate unclaimed steps available for claiming today
+  Future<Result<int>> calculateUnclaimedSteps({
+    required String healthTrackerId,
+    required int totalStepsFromHealth,
+  }) async {
+    logger
+        .t('Calculating unclaimed steps for health tracker: $healthTrackerId');
+
+    final claimedStepsResult = await fetchClaimedStepsToday(
+      healthTrackerId: healthTrackerId,
+    );
+
+    switch (claimedStepsResult) {
+      case Ok<int>():
+        final claimedSteps = claimedStepsResult.value;
+        final unclaimedSteps = totalStepsFromHealth - claimedSteps;
+        final result = unclaimedSteps < 0 ? 0 : unclaimedSteps;
+
+        logger.d(
+          'Unclaimed steps: $result (total: $totalStepsFromHealth, claimed: $claimedSteps)',
+        );
+        return Result.ok(result);
+      case Error<int>():
+        return Result.error(claimedStepsResult.error);
     }
   }
 
