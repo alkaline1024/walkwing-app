@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:walkwing/app/data/services/api/api_client.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
+import 'package:walkwing/app/utils/coin_calculator.dart';
 import 'package:walkwing/app/utils/exception_helper.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/pagination_utils.dart';
@@ -17,8 +18,9 @@ class WalletRepository {
   final RxInt wwCoins = 0.obs;
   final RxDouble carbonCoins = 0.0.obs;
 
-  // Constants
-  static const int _stepsPerWWCoin = 100;
+  int _calculateCoinsFromSteps(int steps) {
+    return CoinCalculator.calculateWWCoins(steps);
+  }
 
   /// Fetch the current user's wallet balance
   Future<Result<Wallet>> fetchWalletBalance() async {
@@ -204,7 +206,7 @@ class WalletRepository {
 
       if (response.isSuccessful && response.body != null) {
         // Calculate coins based on steps (same logic as HomeController)
-        final coins = steps ~/ _stepsPerWWCoin;
+        final coins = _calculateCoinsFromSteps(steps);
         logger.d(
           'Coins claimed successfully: $coins coins for $steps steps',
         );

@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/health_controller.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
 import 'package:walkwing/app/data/repositories/wallet_repository.dart';
+import 'package:walkwing/app/utils/coin_calculator.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
@@ -28,14 +29,6 @@ class HomeController extends GetxController {
   final RxInt claimedCoinsToday = 0.obs;
   final RxInt claimableCoinsToday = 0.obs;
   final RxInt unclaimedSteps = 0.obs;
-
-  static const int stepsPerWWCoin = 100;
-  static const int stepsPer50Kcal = 1000;
-  static const double kcalPer1000Steps = 50;
-  static const double co2PerKm = 175; // grams
-  static const double stepsPerKm = 1312; // average steps per km (approximate)
-  static const double co2PerStep = co2PerKm / stepsPerKm;
-  static const double gramsPerCarbonCoin = 100;
 
   /// Claim today's coins and return the number of coins claimed
   Future<Result<int>> claimTodayCoins() async {
@@ -105,7 +98,8 @@ class HomeController extends GetxController {
   Future<void> _fetchTotalSteps() async {
     await _healthController.fetchTotalSteps();
     final totalSteps = _healthController.totalSteps;
-    claimableCoinsToday.value = totalSteps ~/ stepsPerWWCoin;
+    claimableCoinsToday.value =
+        CoinCalculator.calculateWWCoins(totalSteps.value);
   }
 
   Future<void> _fetchUser() async {
@@ -166,7 +160,8 @@ class HomeController extends GetxController {
     switch (result) {
       case Ok<int>():
         unclaimedSteps.value = result.value;
-        claimableCoinsToday.value = unclaimedSteps ~/ stepsPerWWCoin;
+        claimableCoinsToday.value =
+            CoinCalculator.calculateWWCoins(unclaimedSteps.value);
       case Error<int>():
         logger.e('Failed to fetch unclaimed steps', error: result.error);
         unclaimedSteps.value = 0;

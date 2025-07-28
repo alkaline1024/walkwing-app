@@ -4,6 +4,7 @@ import 'package:walkwing/app/controllers/health_controller.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
 import 'package:walkwing/app/data/repositories/wallet_repository.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
+import 'package:walkwing/app/utils/coin_calculator.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/pagination_utils.dart';
 import 'package:walkwing/app/utils/result.dart';
@@ -23,7 +24,6 @@ class MissedCoinsController extends GetxController {
 
   final RxList<StepTransactions> missedDays = <StepTransactions>[].obs;
   final RxBool isLoading = false.obs;
-  static const int stepsPerWWCoin = 100;
 
   Future<void> fetchMissedDays() async {
     isLoading.value = true;
@@ -55,9 +55,9 @@ class MissedCoinsController extends GetxController {
       };
 
       final unclaimedSteps = healthSteps - claimedSteps;
-      final canClaim = unclaimedSteps >= stepsPerWWCoin;
-      final claimed = unclaimedSteps < 0;
-      final coins = unclaimedSteps ~/ stepsPerWWCoin;
+      final coins = CoinCalculator.calculateWWCoins(unclaimedSteps);
+      final canClaim = coins > 0;
+      final claimed = coins <= 0;
 
       logger.d('Day ${DateFormat('yyyy-MM-dd').format(start)}: '
           'health=$healthSteps, claimedSteps=$claimedSteps, '
