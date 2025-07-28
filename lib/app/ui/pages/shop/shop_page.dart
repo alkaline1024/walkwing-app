@@ -16,14 +16,17 @@ class ShopPage extends GetView<ShopController> {
   Widget build(BuildContext context) {
     return const MainLayout(
       title: 'Shop',
-      child: Column(
-        spacing: 10,
-        children: [
-          _ShopSearchBar(),
-          _ShopCategorySelector(),
-          Expanded(child: _ShopGrid()),
-          BottomNavBar(currentIndex: 4),
-        ],
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        child: Column(
+          spacing: 10,
+          children: [
+            _ShopSearchBar(),
+            _ShopCategorySelector(),
+            Expanded(child: _ShopGrid()),
+            BottomNavBar(currentIndex: 4),
+          ],
+        ),
       ),
     );
   }
@@ -34,24 +37,21 @@ class _ShopSearchBar extends GetView<ShopController> {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: TextField(
-        onChanged: controller.updateSearch,
-        decoration: InputDecoration(
-          hintText: 'What’s you looking for?',
-          hintStyle: const TextStyle(color: Color(0xFFF7F9FB), fontSize: 14),
-          prefixIcon: const Icon(Icons.search, color: Colors.white),
-          filled: true,
-          fillColor: const Color(0xFF1F292B),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
-            borderSide: const BorderSide(color: Color(0xFFF7F9FB)),
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
-            borderSide: const BorderSide(color: Color(0xFFF7F9FB)),
-          ),
+    return TextField(
+      onChanged: controller.updateSearch,
+      decoration: InputDecoration(
+        hintText: 'What’s you looking for?',
+        hintStyle: const TextStyle(color: Color(0xFFF7F9FB), fontSize: 14),
+        prefixIcon: const Icon(Icons.search, color: Colors.white),
+        filled: true,
+        fillColor: const Color(0xFF1F292B),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: Color(0xFFF7F9FB)),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: Color(0xFFF7F9FB)),
         ),
       ),
     );
@@ -63,31 +63,45 @@ class _ShopCategorySelector extends GetView<ShopController> {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 56,
+    return Container(
+      constraints: const BoxConstraints(maxHeight: 50),
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        clipBehavior: Clip.none,
         itemCount: controller.categories.length,
         separatorBuilder: (_, __) => const SizedBox(width: 8),
         itemBuilder: (context, index) {
-          final category = controller.categories[index];
           return Obx(() {
             final isSelected = controller.selectedCategoryIndex.value == index;
-            return ChoiceChip(
-              label: Text(
-                category.name,
-                style: const TextStyle(color: Color(0xFFF7F9FB), fontSize: 12),
+            return InkWell(
+              borderRadius: BorderRadius.circular(12),
+              onTap: () => controller.selectCategory(index),
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 8,
+                ),
+                decoration: BoxDecoration(
+                  color: isSelected
+                      ? const Color(0xFF01DF71) // Figma green
+                      : Theme.of(context)
+                          .colorScheme
+                          .surface, // dark background
+                  borderRadius: BorderRadius.circular(5),
+                ),
+                child: Center(
+                  child: Text(
+                    controller.categories[index].name,
+                    style: TextStyle(
+                      color: isSelected ? Colors.black : Colors.white,
+                      fontWeight: FontWeight.w400,
+                      fontSize: 14,
+                    ),
+                    overflow: TextOverflow.visible,
+                    softWrap: true,
+                  ),
+                ),
               ),
-              avatar: Icon(category.icon, color: Colors.white, size: 20),
-              backgroundColor: isSelected
-                  ? const Color(0xFF01DF71)
-                  : const Color(0xFF1F292B),
-              selected: isSelected,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
-              ),
-              onSelected: (_) => controller.selectCategory(index),
             );
           });
         },
@@ -101,22 +115,19 @@ class _ShopGrid extends GetView<ShopController> {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Obx(
-        () => GridView.builder(
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            mainAxisSpacing: 16,
-            crossAxisSpacing: 16,
-            childAspectRatio: 165 / 220,
-          ),
-          itemCount: controller.shops.length,
-          itemBuilder: (context, index) {
-            final shop = controller.shops[index];
-            return _ShopCard(shop: shop);
-          },
+    return Obx(
+      () => GridView.builder(
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+          mainAxisSpacing: 16,
+          crossAxisSpacing: 16,
+          childAspectRatio: 165 / 220,
         ),
+        itemCount: controller.shops.length,
+        itemBuilder: (context, index) {
+          final shop = controller.shops[index];
+          return _ShopCard(shop: shop);
+        },
       ),
     );
   }
