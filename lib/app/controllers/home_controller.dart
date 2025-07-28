@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/health_controller.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
+import 'package:walkwing/app/data/repositories/wallet_repository.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
@@ -8,11 +9,14 @@ class HomeController extends GetxController {
   HomeController({
     required HealthController healthController,
     required UserRepository userRepository,
+    required WalletRepository walletRepository,
   })  : _healthController = healthController,
-        _userRepository = userRepository;
+        _userRepository = userRepository,
+        _walletRepository = walletRepository;
 
   final HealthController _healthController;
   final UserRepository _userRepository;
+  final WalletRepository _walletRepository;
 
   final username = ''.obs;
 
@@ -38,26 +42,35 @@ class HomeController extends GetxController {
     if (steps <= 0) {
       return Result.error(Exception('No steps to claim'));
     }
+
+    final user = _userRepository.user;
+    if (user?.healthTracker == null) {
+      return Result.error(Exception('No health tracker ID'));
+    }
+
     final now = DateTime.now();
     final midnight = DateTime(now.year, now.month, now.day);
-    // For demo, use speed = 1.0 and sourceId = 'claimed'
-    final result = await _userRepository.claimTodayCoins(
+
+    final result = await _walletRepository.claimTodayCoins(
+      healthTrackerId: user!.healthTracker,
       steps: steps,
       speed: 1,
       sourceId: 'claimed',
       startedDate: midnight,
       endedDate: now,
     );
-    await fetchAll(); // Refresh stats after claiming
+
+    if (result is Ok<int>) {
+      // Refresh wallet balance after claiming
+      await _fetchWalletBalance();
+      await _fetchClaimedCoinsToday();
+    }
     return result;
   }
 
   @override
   Future<void> onInit() async {
     super.onInit();
-    // Listen to repository's coins
-    ever<int>(_userRepository.wwCoins, (v) => wwCoins.value = v);
-    ever<double>(_userRepository.carbonCoins, (v) => carbonCoins.value = v);
     await fetchAll();
   }
 
@@ -65,11 +78,7 @@ class HomeController extends GetxController {
     await _fetchTotalSteps();
     await _fetchUser();
     await _fetchClaimedCoinsToday();
-    await _userRepository.fetchUserWalletCoins();
-    logger
-      ..d('claimableCoinsToday: $claimableCoinsToday')
-      ..d('claimedCoinsToday: $claimedCoinsToday')
-      ..d('wwCoins: $wwCoins');
+    await _fetchWalletBalance();
   }
 
   Future<void> _fetchTotalSteps() async {
@@ -86,7 +95,35 @@ class HomeController extends GetxController {
   }
 
   Future<void> _fetchClaimedCoinsToday() async {
-    final coins = await _userRepository.fetchClaimedCoinsToday();
-    claimedCoinsToday.value = coins;
+    final user = _userRepository.user;
+    if (user?.wallet == null) {
+      claimedCoinsToday.value = 0;
+      return;
+    }
+
+    final result = await _walletRepository.fetchClaimedCoinsToday(
+      walletId: user!.wallet,
+    );
+
+    switch (result) {
+      case Ok<int>():
+        claimedCoinsToday.value = result.value;
+      case Error<int>():
+        logger.e('Failed to fetch claimed coins today', error: result.error);
+        claimedCoinsToday.value = 0;
+    }
+  }
+
+  Future<void> _fetchWalletBalance() async {
+    final result = await _walletRepository.fetchWalletBalance();
+    switch (result) {
+      case Ok():
+        final wallet = result.value;
+        // Directly update controller's reactive properties
+        wwCoins.value = wallet.coins;
+        carbonCoins.value = wallet.carbonCoins;
+      case Error():
+        logger.e('Failed to fetch wallet balance', error: result.error);
+    }
   }
 }

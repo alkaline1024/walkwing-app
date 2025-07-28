@@ -8,7 +8,16 @@ class AppInformation {
       dotenv.get('API_URI', fallback: 'http://localhost:8080');
   static const appIdAndroid = '';
   static const appIdIos = '';
-  static const logLevel = Level.trace;
+
+  // Environment-based log level
+  static Level get logLevel {
+    if (isDevelopment) {
+      return Level.trace; // Verbose logging for development
+    } else {
+      return Level.warning; // Minimal logging for production
+    }
+  }
+
   static const String appFlavor =
       String.fromEnvironment('FLUTTER_APP_FLAVOR') != ''
           ? String.fromEnvironment('FLUTTER_APP_FLAVOR')
