@@ -4,6 +4,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
 import 'package:health/health.dart';
 import 'package:walkwing/app/utils/logger.dart';
+import 'package:walkwing/app/utils/result.dart';
 
 class HealthController extends GetxController {
   final _health = Health();
@@ -22,38 +23,62 @@ class HealthController extends GetxController {
     await _health.configure();
   }
 
-  Future<void> fetchTotalSteps() async {
+  /// Get total steps for a specific date range and return as Result
+  Future<Result<int>> getTotalStepsByDateTime({
+    DateTime? startDate,
+    DateTime? endDate,
+  }) async {
     var stepsPermission = await _health.hasPermissions(types) ?? false;
     if (!stepsPermission) {
       // check if permission is not granted, then request
       stepsPermission = await _health.requestAuthorization(types);
     }
-    // logger.d('Health permission requested: $stepsPermission');
+
     if (stepsPermission) {
-      final now = DateTime.now();
-      final midnight = DateTime(now.year, now.month, now.day);
       try {
+        // Use provided dates or default to today (midnight to now)
+        final now = DateTime.now();
+        final start = startDate ?? DateTime(now.year, now.month, now.day);
+        final end = endDate ?? now;
+
         var steps = 0;
         if (Platform.isIOS) {
           steps = await _health.getTotalStepsInInterval(
-                midnight,
-                now,
+                start,
+                end,
                 // work only on IOS, have issue on android
                 includeManualEntry: allowManualRecord,
               ) ??
               0;
         } else if (Platform.isAndroid) {
-          steps =
-              await _getStepsWithFilter(midnight, now, recordingMethodFilter);
+          steps = await _getStepsWithFilter(start, end, recordingMethodFilter);
         }
-        totalSteps.value = steps;
+        return Result.ok(steps);
       } catch (e) {
         logger.d('Error fetching steps: $e');
-        totalSteps.value = 0;
+        return Result.error(Exception('Failed to fetch steps: $e'));
       }
     } else {
       logger.d('Permission denied');
-      totalSteps.value = 0;
+      return Result.error(Exception('Health permission denied'));
+    }
+  }
+
+  Future<void> fetchTotalSteps({
+    DateTime? startDate,
+    DateTime? endDate,
+  }) async {
+    final result = await getTotalStepsByDateTime(
+      startDate: startDate,
+      endDate: endDate,
+    );
+
+    switch (result) {
+      case Ok<int>():
+        totalSteps.value = result.value;
+      case Error<int>():
+        logger.e('Failed to fetch total steps', error: result.error);
+        totalSteps.value = 0;
     }
   }
 

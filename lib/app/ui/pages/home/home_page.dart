@@ -528,12 +528,11 @@ class _StatCard extends StatelessWidget {
 }
 
 void _showMissedCoinsDialog(BuildContext context) {
-  final controller = Get.find<MissedCoinsController>();
+  final controller = Get.find<MissedCoinsController>()..fetchMissedDays();
   showDialog(
     context: context,
     builder: (context) => MissedCoinsDialog(controller: controller),
   );
-  controller.fetchMissedDays();
 }
 
 class MissedCoinsDialog extends StatelessWidget {
@@ -590,12 +589,11 @@ class MissedCoinsDialog extends StatelessWidget {
                           else
                             SubmitButton(
                               title: 'Claim',
-                              onPressed: day.canClaim
-                                  ? () async {
-                                      await controller.claimDay(day);
-                                      await controller.fetchMissedDays();
-                                    }
-                                  : null,
+                              enabled: day.canClaim,
+                              onPressed: () async {
+                                await controller.claimDay(day);
+                                await controller.fetchMissedDays();
+                              },
                             ),
                         ],
                       ),

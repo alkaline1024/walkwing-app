@@ -21,10 +21,12 @@ class HomeBinding implements Bindings {
         final userRepository = Get.find<UserRepository>();
         final walletRepository = Get.find<WalletRepository>();
         final apiClient = Get.find<ApiClient>();
+        final healthController = Get.find<HealthController>();
         return MissedCoinsController(
           userRepository: userRepository,
           walletRepository: walletRepository,
           api: apiClient.api,
+          healthController: healthController,
         );
       });
   }

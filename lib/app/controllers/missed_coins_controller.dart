@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:walkwing/app/controllers/health_controller.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
 import 'package:walkwing/app/data/repositories/wallet_repository.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
@@ -12,20 +13,17 @@ class MissedCoinsController extends GetxController {
     required this.userRepository,
     required this.walletRepository,
     required this.api,
+    required this.healthController,
   });
 
   final UserRepository userRepository;
   final WalletRepository walletRepository;
   final Walkwingapi api;
+  final HealthController healthController;
 
   final RxList<StepTransactions> missedDays = <StepTransactions>[].obs;
   final RxBool isLoading = false.obs;
-
-  @override
-  void onInit() {
-    super.onInit();
-    fetchMissedDays();
-  }
+  static const int stepsPerWWCoin = 100;
 
   Future<void> fetchMissedDays() async {
     isLoading.value = true;
@@ -40,56 +38,37 @@ class MissedCoinsController extends GetxController {
           .add(const Duration(days: 1))
           .subtract(const Duration(milliseconds: 1));
 
-      // Use pagination utility to fetch all step transactions for the day
-      final allTransactionsResult =
-          await PaginationUtils.fetchAllPages<StepTransaction>(
-        fetchPage: (page, size) =>
-            api.apiV1HealthsHealthTrackerIdTransactionsGet(
-          healthTrackerId: healthTrackerId,
-          startedDate: DateFormat('yyyy-MM-dd').format(start),
-          endedDate: DateFormat('yyyy-MM-dd').format(end),
-          page: page,
-          size: size,
-        ),
-        extractItems: (response) {
-          final body = response.body;
-          if (body is CustomizedPageStepTransaction) {
-            return body.items;
-          }
-          return <StepTransaction>[];
-        },
+      final healthStepsResult = await _fetchStepsForDate(start, end);
+      final healthSteps = switch (healthStepsResult) {
+        Ok<int>() => healthStepsResult.value,
+        Error<int>() => 0,
+      };
+
+      final claimedStepsResult = await _fetchClaimedStepsForDate(
+        healthTrackerId: healthTrackerId,
+        start: start,
+        end: end,
       );
+      final claimedSteps = switch (claimedStepsResult) {
+        Ok<int>() => claimedStepsResult.value,
+        Error<int>() => 0,
+      };
 
-      var totalSteps = 0;
-      var claimedSteps = 0;
-      var claimed = false;
-      var coins = 0;
+      final unclaimedSteps = healthSteps - claimedSteps;
+      final canClaim = unclaimedSteps >= stepsPerWWCoin;
+      final claimed = unclaimedSteps < 0;
+      final coins = unclaimedSteps ~/ stepsPerWWCoin;
 
-      switch (allTransactionsResult) {
-        case Ok<List<StepTransaction>>():
-          final transactions = allTransactionsResult.value;
-          for (final tx in transactions) {
-            totalSteps += tx.steps;
-            if (tx.sourceId == 'claimed') {
-              claimedSteps += tx.steps;
-              claimed = true;
-            }
-          }
-          coins = totalSteps ~/ 100; // Calculate coins based on total steps
-        case Error<List<StepTransaction>>():
-          logger.e(
-            'Failed to fetch transactions for day ${DateFormat('yyyy-MM-dd').format(start)}',
-            error: allTransactionsResult.error,
-          );
-        // Continue with default values
-      }
+      logger.d('Day ${DateFormat('yyyy-MM-dd').format(start)}: '
+          'health=$healthSteps, claimedSteps=$claimedSteps, '
+          'unclaimed=$unclaimedSteps, canClaim=$canClaim, claimed=$claimed');
 
       days.add(
         StepTransactions(
           date: start,
-          steps: totalSteps,
-          unclaimedSteps: totalSteps - claimedSteps,
-          canClaim: (totalSteps - claimedSteps) >= 10000, // Example threshold
+          steps: healthSteps,
+          unclaimedSteps: unclaimedSteps,
+          canClaim: canClaim,
           claimed: claimed,
           coins: coins,
         ),
@@ -98,6 +77,63 @@ class MissedCoinsController extends GetxController {
 
     missedDays.value = days;
     isLoading.value = false;
+  }
+
+  /// Fetch steps for a specific date from health app
+  Future<Result<int>> _fetchStepsForDate(DateTime start, DateTime end) async {
+    try {
+      // Use getTotalStepsByDateTime directly to get Result
+      final result = await healthController.getTotalStepsByDateTime(
+        startDate: start,
+        endDate: end,
+      );
+      return result;
+    } catch (e) {
+      logger.e(
+        'Error fetching steps for date ${DateFormat('yyyy-MM-dd').format(start)}',
+        error: e,
+      );
+      return Result.error(Exception('Failed to fetch steps: $e'));
+    }
+  }
+
+  /// Fetch claimed steps for a specific date from wallet transactions
+  Future<Result<int>> _fetchClaimedStepsForDate({
+    required String healthTrackerId,
+    required DateTime start,
+    required DateTime end,
+  }) async {
+    final allTransactionsResult =
+        await PaginationUtils.fetchAllPages<StepTransaction>(
+      fetchPage: (page, size) => api.apiV1HealthsHealthTrackerIdTransactionsGet(
+        healthTrackerId: healthTrackerId,
+        startedDate: DateFormat('yyyy-MM-dd').format(start),
+        endedDate: DateFormat('yyyy-MM-dd').format(end),
+        page: page,
+        size: size,
+      ),
+      extractItems: (response) {
+        final body = response.body;
+        if (body is CustomizedPageStepTransaction) {
+          return body.items;
+        }
+        return <StepTransaction>[];
+      },
+    );
+
+    switch (allTransactionsResult) {
+      case Ok<List<StepTransaction>>():
+        final transactions = allTransactionsResult.value;
+        var totalClaimedSteps = 0;
+        for (final tx in transactions) {
+          if (tx.sourceId == 'claimed') {
+            totalClaimedSteps += tx.steps;
+          }
+        }
+        return Result.ok(totalClaimedSteps);
+      case Error<List<StepTransaction>>():
+        return Result.error(allTransactionsResult.error);
+    }
   }
 
   Future<void> claimDay(StepTransactions day) async {
@@ -133,6 +169,7 @@ class MissedCoinsController extends GetxController {
       case Ok<int>():
         day.claimed = true;
         day.unclaimedSteps = 0; // Reset unclaimed steps after claiming
+        day.canClaim = false; // Disable claim button
         logger.d(
           'Successfully claimed ${result.value} coins for day ${DateFormat('yyyy-MM-dd').format(day.date)}',
         );
@@ -158,8 +195,8 @@ class StepTransactions {
 
   final DateTime date;
   final int steps;
-  int unclaimedSteps; // Make this mutable so we can update it after claiming
-  final bool canClaim;
+  int unclaimedSteps;
+  bool canClaim;
   bool claimed;
   final int coins;
 }
