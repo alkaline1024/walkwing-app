@@ -8,7 +8,9 @@ import 'package:walkwing/app/data/repositories/auth_repository.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/logger.dart';
+import 'package:walkwing/app/utils/result.dart';
 
+// request -> interceptors -> authenticator -> api
 class ApiClient {
   ApiClient({
     required Authenticator authenticator,
@@ -42,8 +44,7 @@ class AuthInterceptor implements Interceptor {
     if (!response.isSuccessful) logger.e(response.error);
 
     if (response.statusCode == HttpStatus.unauthorized) {
-      _repo.logout();
-      await getx.Get.offAllNamed(AppRoutes.LOGIN_OPTION);
+      logger.t('unauthorized');
     }
 
     return response;
@@ -90,7 +91,9 @@ class ApiAuthenticator implements Authenticator {
           },
         );
       } catch (e) {
-        logger.d('Unable to refresh token: $e');
+        logger.e('Unable to refresh token: $e');
+        _repo.logout();
+        await getx.Get.offAllNamed(AppRoutes.LOGIN_OPTION);
         return null;
       }
     }
@@ -98,7 +101,7 @@ class ApiAuthenticator implements Authenticator {
     return null;
   }
 
-  Future<String> _refreshToken() {
+  Future<String> _refreshToken() async {
     var completer = _completer;
     if (completer != null && !completer.isCompleted) {
       logger.d('Token refresh is already in progress');
@@ -108,14 +111,14 @@ class ApiAuthenticator implements Authenticator {
     completer = Completer<String>();
     _completer = completer;
 
-    _repo.refreshAccessToken().then((_) {
-      // Completing with a new authHeader
-      completer?.complete(_repo.authHeader);
-    }).onError((error, stackTrace) {
-      // Completing with an error
-      completer?.completeError(error ?? 'Refresh token error', stackTrace);
-    });
-
+    final result = await _repo.refreshAccessToken();
+    switch (result) {
+      case Ok():
+        completer.complete(_repo.authHeader);
+      // ignore: pattern_never_matches_value_type
+      case Error():
+        completer.completeError(result.error, StackTrace.current);
+    }
     return completer.future;
   }
 

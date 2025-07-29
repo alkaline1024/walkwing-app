@@ -4,15 +4,11 @@ import 'package:walkwing/app/data/repositories/auth_repository.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 
 class AuthGuard extends GetMiddleware {
-  final AuthRepository authRepository = Get.find();
-
   @override
   RouteSettings? redirect(String? route) {
-    if (authRepository.isAuthenticated) {
-      // If already authenticated, redirect away from login option
-      if (route == AppRoutes.LOGIN_OPTION) {
-        return const RouteSettings(name: '/home');
-      }
+    final authRepository = Get.find<AuthRepository>();
+    if (!authRepository.isAuthenticated) {
+      return const RouteSettings(name: AppRoutes.LOGIN_OPTION);
     }
     return null;
   }

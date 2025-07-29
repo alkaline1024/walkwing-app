@@ -21,7 +21,7 @@ class UserRepository {
       _user = response.body;
       return const Result.ok(null);
     } else {
-      logger.d(AppException(response.error!));
+      logger.e(AppException(response.error!));
       return Result.error(AppException(response.error!));
     }
   }

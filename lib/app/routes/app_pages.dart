@@ -34,7 +34,6 @@ class AppPages {
     GetPage(
       name: AppRoutes.LOGIN_OPTION,
       page: () => const LoginOptionPage(),
-      middlewares: [AuthGuard()],
       transition: _defaultTransition,
     ),
     GetPage(
@@ -46,6 +45,7 @@ class AppPages {
       name: AppRoutes.HOME,
       page: () => const HomePage(),
       binding: HomeBinding(),
+      middlewares: [AuthGuard()],
       transition: _defaultTransition,
     ),
     GetPage(
@@ -71,24 +71,28 @@ class AppPages {
       name: AppRoutes.HISTORY,
       page: () => const HistoryPage(),
       binding: HistoryBinding(),
+      middlewares: [AuthGuard()],
       transition: _defaultTransition,
     ),
     GetPage(
       name: AppRoutes.SHOP,
       page: () => const ShopPage(),
       binding: ShopBinding(),
+      middlewares: [AuthGuard()],
       transition: _defaultTransition,
     ),
     GetPage(
       name: AppRoutes.SHOP_ITEMS,
       page: () => const ShopItemsPage(),
       binding: ShopBinding(),
+      middlewares: [AuthGuard()],
       transition: _defaultTransition,
     ),
     GetPage(
       name: AppRoutes.SHOP_ITEM_DETAIL,
       page: () => const ShopItemDetailPage(),
       binding: ShopBinding(),
+      middlewares: [AuthGuard()],
       transition: _defaultTransition,
     ),
     GetPage(
