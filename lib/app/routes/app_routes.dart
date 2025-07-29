@@ -10,4 +10,6 @@ class AppRoutes {
   static const REGISTRATION = '/auth/registration';
   static const HISTORY = '/history';
   static const SHOP = '/shop';
+  static const SHOP_ITEMS = '/shop/items';
+  static const SHOP_ITEM_DETAIL = '/shop/item-detail';
 }

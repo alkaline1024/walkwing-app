@@ -15,6 +15,8 @@ import 'package:walkwing/app/ui/pages/home/home_page.dart';
 import 'package:walkwing/app/ui/pages/intro/intro_page.dart';
 import 'package:walkwing/app/ui/pages/registration/registration_page.dart';
 import 'package:walkwing/app/ui/pages/shop/shop_binding.dart';
+import 'package:walkwing/app/ui/pages/shop/shop_item_detail_page.dart';
+import 'package:walkwing/app/ui/pages/shop/shop_items_page.dart';
 import 'package:walkwing/app/ui/pages/shop/shop_page.dart';
 import 'package:walkwing/app/ui/pages/unknown_route/unknown_route_page.dart';
 
@@ -74,6 +76,18 @@ class AppPages {
     GetPage(
       name: AppRoutes.SHOP,
       page: () => const ShopPage(),
+      binding: ShopBinding(),
+      transition: _defaultTransition,
+    ),
+    GetPage(
+      name: AppRoutes.SHOP_ITEMS,
+      page: () => const ShopItemsPage(),
+      binding: ShopBinding(),
+      transition: _defaultTransition,
+    ),
+    GetPage(
+      name: AppRoutes.SHOP_ITEM_DETAIL,
+      page: () => const ShopItemDetailPage(),
       binding: ShopBinding(),
       transition: _defaultTransition,
     ),

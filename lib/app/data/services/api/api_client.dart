@@ -43,7 +43,7 @@ class AuthInterceptor implements Interceptor {
 
     if (response.statusCode == HttpStatus.unauthorized) {
       _repo.logout();
-      await getx.Get.offAllNamed(AppRoutes.HOME);
+      await getx.Get.offAllNamed(AppRoutes.LOGIN_OPTION);
     }
 
     return response;
