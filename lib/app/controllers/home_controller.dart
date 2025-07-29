@@ -97,9 +97,6 @@ class HomeController extends GetxController {
 
   Future<void> _fetchTotalSteps() async {
     await _healthController.fetchTotalSteps();
-    final totalSteps = _healthController.totalSteps;
-    claimableCoinsToday.value =
-        CoinCalculator.calculateWWCoins(totalSteps.value);
   }
 
   Future<void> _fetchUser() async {
