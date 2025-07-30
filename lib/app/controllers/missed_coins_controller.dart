@@ -56,9 +56,14 @@ class MissedCoinsController extends GetxController {
       final unclaimedCoins = CoinCalculator.calculateWWCoins(unclaimedSteps);
       final canClaim = unclaimedCoins > 0;
       final claimed = unclaimedCoins <= 0;
-      final coins = unclaimedCoins;
-
-      logger.d('Day ${DateFormat('yyyy-MM-dd').format(start)}: '
+      var coins = 0;
+      if (canClaim) {
+        coins = unclaimedCoins;
+      } else {
+        coins = CoinCalculator.calculateWWCoins(healthSteps);
+      }
+      logger.d('Day start: ${DateFormat('yyyy-MM-dd').format(start)} '
+          ', end: ${DateFormat('yyyy-MM-dd').format(end)} '
           'health=$healthSteps, claimedSteps=$claimedSteps, '
           'unclaimedCoins=$unclaimedCoins, '
           'unclaimedSteps=$unclaimedSteps, '
