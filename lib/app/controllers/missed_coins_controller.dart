@@ -82,12 +82,11 @@ class MissedCoinsController extends GetxController {
   /// Fetch steps for a specific date from health app
   Future<Result<int>> _fetchStepsForDate(DateTime start, DateTime end) async {
     try {
-      // Use getTotalStepsByDateTime directly to get Result
-      final result = await healthController.getTotalStepsByDateTime(
+      await healthController.fetchTotalSteps(
         startDate: start,
         endDate: end,
       );
-      return result;
+      return Result.ok(healthController.totalSteps.value);
     } catch (e) {
       logger.e(
         'Error fetching steps for date ${DateFormat('yyyy-MM-dd').format(start)}',

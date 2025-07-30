@@ -4,7 +4,6 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
 import 'package:health/health.dart';
 import 'package:walkwing/app/utils/logger.dart';
-import 'package:walkwing/app/utils/result.dart';
 
 class HealthController extends GetxController {
   final _health = Health();
@@ -23,8 +22,8 @@ class HealthController extends GetxController {
     await _health.configure();
   }
 
-  /// Get total steps for a specific date range and return as Result
-  Future<Result<int>> getTotalStepsByDateTime({
+  /// Fetch total steps for a specific date range and update the state
+  Future<void> fetchTotalSteps({
     DateTime? startDate,
     DateTime? endDate,
   }) async {
@@ -53,32 +52,14 @@ class HealthController extends GetxController {
         } else if (Platform.isAndroid) {
           steps = await _getStepsWithFilter(start, end, recordingMethodFilter);
         }
-        return Result.ok(steps);
+        totalSteps.value = steps;
       } catch (e) {
         logger.d('Error fetching steps: $e');
-        return Result.error(Exception('Failed to fetch steps: $e'));
+        totalSteps.value = 0;
       }
     } else {
       logger.d('Permission denied');
-      return Result.error(Exception('Health permission denied'));
-    }
-  }
-
-  Future<void> fetchTotalSteps({
-    DateTime? startDate,
-    DateTime? endDate,
-  }) async {
-    final result = await getTotalStepsByDateTime(
-      startDate: startDate,
-      endDate: endDate,
-    );
-
-    switch (result) {
-      case Ok<int>():
-        totalSteps.value = result.value;
-      case Error<int>():
-        logger.e('Failed to fetch total steps', error: result.error);
-        totalSteps.value = 0;
+      totalSteps.value = 0;
     }
   }
 
