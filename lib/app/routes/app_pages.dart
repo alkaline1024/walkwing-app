@@ -33,6 +33,7 @@ class AppPages {
     unknownRoutePage,
     GetPage(
       name: AppRoutes.LOGIN_OPTION,
+      middlewares: [AuthGuard()],
       page: () => const LoginOptionPage(),
       transition: _defaultTransition,
     ),
