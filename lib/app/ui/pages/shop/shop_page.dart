@@ -1,9 +1,7 @@
-/// ShopPage displays the shop UI as designed in Figma, including navigation bar, search, categories, and shop cards.
-library;
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/data/models/shop_models.dart';
+import 'package:walkwing/app/data/services/api/api_client.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/pages/shop/shop_controller.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
@@ -159,8 +157,9 @@ class _ShopGrid extends GetView<ShopController> {
       return GridView.builder(
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 2,
-          mainAxisSpacing: 16,
-          crossAxisSpacing: 16,
+          mainAxisSpacing: 20,
+          crossAxisSpacing: 20,
+          childAspectRatio: 0.75, // Increase card height relative to width
         ),
         itemCount: controller.shops.length,
         itemBuilder: (context, index) {
@@ -185,63 +184,112 @@ class _ShopCard extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           color: const Color(0xFF1F292B),
-          borderRadius: BorderRadius.circular(14),
+          borderRadius:
+              BorderRadius.circular(16), // Slightly larger border radius
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ClipRRect(
               borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(14),
-                topRight: Radius.circular(14),
+                topLeft: Radius.circular(16),
+                topRight: Radius.circular(16),
               ),
-              child: shop.imageUrl.isNotEmpty
-                  ? Image.network(
-                      shop.imageUrl,
+              child: FutureBuilder<Widget>(
+                future: _loadShopImage(shop.id),
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState == ConnectionState.waiting) {
+                    return Container(
                       width: double.infinity,
-                      height: 120,
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) {
-                        return Container(
-                          width: double.infinity,
-                          height: 120,
-                          color: Colors.grey[800],
-                          child: const Icon(
-                            Icons.store,
-                            color: Colors.white,
-                            size: 40,
-                          ),
-                        );
-                      },
-                    )
-                  : Container(
-                      width: double.infinity,
-                      height: 120,
+                      height: 160, // Increased from 120 to 160
                       color: Colors.grey[800],
-                      child: const Icon(
-                        Icons.store,
-                        color: Colors.white,
-                        size: 40,
+                      child: const Center(
+                        child: CircularProgressIndicator(
+                          color: Colors.white,
+                        ),
                       ),
+                    );
+                  }
+
+                  if (snapshot.hasData) {
+                    return snapshot.data!;
+                  }
+
+                  // Fallback when image fails to load
+                  return Container(
+                    width: double.infinity,
+                    height: 160, // Increased from 120 to 160
+                    color: Colors.grey[800],
+                    child: const Icon(
+                      Icons.store,
+                      color: Colors.white,
+                      size: 50, // Slightly larger icon
                     ),
+                  );
+                },
+              ),
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 12), // Increased spacing
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Text(
                 shop.name.getLocalizedName(),
                 style: const TextStyle(
                   color: Color(0xFFF7F9FB),
-                  fontSize: 14,
-                  fontWeight: FontWeight.w400,
+                  fontSize: 15, // Slightly larger font
+                  fontWeight: FontWeight.w500, // Slightly bolder
                 ),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
             ),
+            const SizedBox(height: 8), // Add bottom padding
           ],
         ),
       ),
     );
+  }
+
+  Future<Widget> _loadShopImage(String shopId) async {
+    try {
+      final apiClient = Get.find<ApiClient>();
+      final response =
+          await apiClient.api.apiV1ShopsShopIdShopImageGet(shopId: shopId);
+
+      if (response.isSuccessful) {
+        return Image.memory(
+          response.bodyBytes,
+          width: double.infinity,
+          height: 160, // Increased from 120 to 160
+          fit: BoxFit.cover,
+          errorBuilder: (context, error, stackTrace) {
+            return Container(
+              width: double.infinity,
+              height: 160, // Increased from 120 to 160
+              color: Colors.grey[800],
+              child: const Icon(
+                Icons.store,
+                color: Colors.white,
+                size: 50, // Slightly larger icon
+              ),
+            );
+          },
+        );
+      } else {
+        throw Exception('Failed to load image');
+      }
+    } catch (e) {
+      // Return fallback widget
+      return Container(
+        width: double.infinity,
+        height: 160, // Increased from 120 to 160
+        color: Colors.grey[800],
+        child: const Icon(
+          Icons.store,
+          color: Colors.white,
+          size: 50, // Slightly larger icon
+        ),
+      );
+    }
   }
 }

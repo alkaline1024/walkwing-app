@@ -41,7 +41,9 @@ class ShopRepository {
       if (response.isSuccessful && response.body != null) {
         try {
           // First try the regular deserialization
-          final items = response.body!.map(ShopItemModel.fromApiModel).toList();
+          final items = response.body!
+              .map((item) => ShopItemModel.fromJson(item.toJson()))
+              .toList();
           logger.d('Fetched ${items.length} shop items');
           return Result.ok(items);
         } catch (deserializationError) {
