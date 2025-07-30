@@ -153,6 +153,20 @@ enum CreatePopupStatus {
   const CreatePopupStatus(this.value);
 }
 
+enum CreateShopUserRoleRole {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('admin')
+  admin('admin'),
+  @JsonValue('staff')
+  staff('staff');
+
+  final String? value;
+
+  const CreateShopUserRoleRole(this.value);
+}
+
 enum EditShippingInfoStatus {
   @JsonValue(null)
   swaggerGeneratedUnknown(null),
@@ -403,6 +417,22 @@ enum ShopItemStatus {
   const ShopItemStatus(this.value);
 }
 
+enum ShopItemPublicViewStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('draft')
+  draft('draft'),
+  @JsonValue('publish')
+  publish('publish'),
+  @JsonValue('disactive')
+  disactive('disactive');
+
+  final String? value;
+
+  const ShopItemPublicViewStatus(this.value);
+}
+
 enum ShopPublicViewCategories {
   @JsonValue(null)
   swaggerGeneratedUnknown(null),
@@ -437,6 +467,70 @@ enum ShopPublicViewStatus {
   final String? value;
 
   const ShopPublicViewStatus(this.value);
+}
+
+enum ShopUserRoleRole {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('admin')
+  admin('admin'),
+  @JsonValue('staff')
+  staff('staff');
+
+  final String? value;
+
+  const ShopUserRoleRole(this.value);
+}
+
+enum ShopWithRolesCategories {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('food')
+  food('food'),
+  @JsonValue('tree')
+  tree('tree'),
+  @JsonValue('pet')
+  pet('pet'),
+  @JsonValue('general')
+  general('general'),
+  @JsonValue('technology')
+  technology('technology');
+
+  final String? value;
+
+  const ShopWithRolesCategories(this.value);
+}
+
+enum ShopWithRolesStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('draft')
+  draft('draft'),
+  @JsonValue('publish')
+  publish('publish'),
+  @JsonValue('disactive')
+  disactive('disactive');
+
+  final String? value;
+
+  const ShopWithRolesStatus(this.value);
+}
+
+enum ShopWithRolesRoles {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('admin')
+  admin('admin'),
+  @JsonValue('staff')
+  staff('staff');
+
+  final String? value;
+
+  const ShopWithRolesRoles(this.value);
 }
 
 enum SocialMediaType {
@@ -507,42 +601,6 @@ enum UpdateBackOfficeUserInfoRoles {
   final String? value;
 
   const UpdateBackOfficeUserInfoRoles(this.value);
-}
-
-enum UserSettingLanguage {
-  @JsonValue(null)
-  swaggerGeneratedUnknown(null),
-
-  @JsonValue('en')
-  en('en'),
-  @JsonValue('th')
-  th('th'),
-  @JsonValue('zh')
-  zh('zh'),
-  @JsonValue('ms')
-  ms('ms');
-
-  final String? value;
-
-  const UserSettingLanguage(this.value);
-}
-
-enum ApiV1UsersSettingsLanguagePostLanguage {
-  @JsonValue(null)
-  swaggerGeneratedUnknown(null),
-
-  @JsonValue('en')
-  en('en'),
-  @JsonValue('th')
-  th('th'),
-  @JsonValue('zh')
-  zh('zh'),
-  @JsonValue('ms')
-  ms('ms');
-
-  final String? value;
-
-  const ApiV1UsersSettingsLanguagePostLanguage(this.value);
 }
 
 enum ApiV1BackOfficeTagsGetTagType {

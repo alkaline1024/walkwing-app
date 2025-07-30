@@ -68,18 +68,28 @@ abstract class Walkwingapi extends ChopperService {
   Future<chopper.Response> _privacyPolicyGet();
 
   ///Get Published Shops
-  Future<chopper.Response<List<ShopPublicView>>> apiV1ShopsGet() {
+  ///@param name
+  ///@param category
+  Future<chopper.Response<List<ShopPublicView>>> apiV1ShopsGet({
+    String? name,
+    String? category,
+  }) {
     generatedMapping.putIfAbsent(
       ShopPublicView,
       () => ShopPublicView.fromJsonFactory,
     );
 
-    return _apiV1ShopsGet();
+    return _apiV1ShopsGet(name: name, category: category);
   }
 
   ///Get Published Shops
+  ///@param name
+  ///@param category
   @GET(path: '/api/v1/shops')
-  Future<chopper.Response<List<ShopPublicView>>> _apiV1ShopsGet();
+  Future<chopper.Response<List<ShopPublicView>>> _apiV1ShopsGet({
+    @Query('name') String? name,
+    @Query('category') String? category,
+  });
 
   ///Get Published Shop By Id
   ///@param shop_id
@@ -130,6 +140,24 @@ abstract class Walkwingapi extends ChopperService {
   Future<chopper.Response> _apiV1ShopsShopIdShopItemCatalogGet({
     @Path('shop_id') required String? shopId,
   });
+
+  ///Get Published Shop Items By Shop
+  ///@param shop_id
+  Future<chopper.Response<List<ShopItemPublicView>>>
+  apiV1ShopsShopIdShopItemsGet({required String? shopId}) {
+    generatedMapping.putIfAbsent(
+      ShopItemPublicView,
+      () => ShopItemPublicView.fromJsonFactory,
+    );
+
+    return _apiV1ShopsShopIdShopItemsGet(shopId: shopId);
+  }
+
+  ///Get Published Shop Items By Shop
+  ///@param shop_id
+  @GET(path: '/api/v1/shops/{shop_id}/shop-items')
+  Future<chopper.Response<List<ShopItemPublicView>>>
+  _apiV1ShopsShopIdShopItemsGet({@Path('shop_id') required String? shopId});
 
   ///Update Current User
   Future<chopper.Response<UpdateUserInfo>> apiV1UsersPut({
@@ -204,25 +232,6 @@ abstract class Walkwingapi extends ChopperService {
   @GET(path: '/api/v1/users/{user_id}/profile-image')
   Future<chopper.Response> _apiV1UsersUserIdProfileImageGet({
     @Path('user_id') required String? userId,
-  });
-
-  ///Change User Setting Language
-  ///@param language
-  Future<chopper.Response<User>> apiV1UsersSettingsLanguagePost({
-    required enums.ApiV1UsersSettingsLanguagePostLanguage? language,
-  }) {
-    generatedMapping.putIfAbsent(User, () => User.fromJsonFactory);
-
-    return _apiV1UsersSettingsLanguagePost(
-      language: language?.value?.toString(),
-    );
-  }
-
-  ///Change User Setting Language
-  ///@param language
-  @POST(path: '/api/v1/users/settings/language', optionalBody: true)
-  Future<chopper.Response<User>> _apiV1UsersSettingsLanguagePost({
-    @Query('language') required String? language,
   });
 
   ///Get Highlight
@@ -473,10 +482,13 @@ abstract class Walkwingapi extends ChopperService {
 
   ///Get Shop By Id
   ///@param shop_id
-  Future<chopper.Response<Shop>> apiV1BackOfficeShopsShopIdGet({
+  Future<chopper.Response<ShopWithRoles>> apiV1BackOfficeShopsShopIdGet({
     required String? shopId,
   }) {
-    generatedMapping.putIfAbsent(Shop, () => Shop.fromJsonFactory);
+    generatedMapping.putIfAbsent(
+      ShopWithRoles,
+      () => ShopWithRoles.fromJsonFactory,
+    );
 
     return _apiV1BackOfficeShopsShopIdGet(shopId: shopId);
   }
@@ -484,7 +496,7 @@ abstract class Walkwingapi extends ChopperService {
   ///Get Shop By Id
   ///@param shop_id
   @GET(path: '/api/v1/back-office/shops/{shop_id}')
-  Future<chopper.Response<Shop>> _apiV1BackOfficeShopsShopIdGet({
+  Future<chopper.Response<ShopWithRoles>> _apiV1BackOfficeShopsShopIdGet({
     @Path('shop_id') required String? shopId,
   });
 
@@ -624,6 +636,154 @@ abstract class Walkwingapi extends ChopperService {
     @Path('shop_id') required String? shopId,
     @Part()
     required BodyCreateShopItemApiV1BackOfficeShopsShopIdShopItemsPost body,
+  });
+
+  ///Get Shop Item List
+  ///@param shop_id
+  Future<chopper.Response<List<ShopItemListItem>>>
+  apiV1BackOfficeShopsShopIdShopItemsListGet({required String? shopId}) {
+    generatedMapping.putIfAbsent(
+      ShopItemListItem,
+      () => ShopItemListItem.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeShopsShopIdShopItemsListGet(shopId: shopId);
+  }
+
+  ///Get Shop Item List
+  ///@param shop_id
+  @GET(path: '/api/v1/back-office/shops/{shop_id}/shop-items/list')
+  Future<chopper.Response<List<ShopItemListItem>>>
+  _apiV1BackOfficeShopsShopIdShopItemsListGet({
+    @Path('shop_id') required String? shopId,
+  });
+
+  ///Get User Shop Items
+  ///@param shop_id
+  ///@param order_by
+  ///@param username
+  ///@param shop_item_id
+  ///@param page Page number
+  ///@param size
+  Future<chopper.Response<CustomizedPageUserShopItem>>
+  apiV1BackOfficeShopsShopIdUserShopItemsGet({
+    required String? shopId,
+    String? orderBy,
+    String? username,
+    String? shopItemId,
+    int? page,
+    int? size,
+  }) {
+    generatedMapping.putIfAbsent(
+      CustomizedPageUserShopItem,
+      () => CustomizedPageUserShopItem.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeShopsShopIdUserShopItemsGet(
+      shopId: shopId,
+      orderBy: orderBy,
+      username: username,
+      shopItemId: shopItemId,
+      page: page,
+      size: size,
+    );
+  }
+
+  ///Get User Shop Items
+  ///@param shop_id
+  ///@param order_by
+  ///@param username
+  ///@param shop_item_id
+  ///@param page Page number
+  ///@param size
+  @GET(path: '/api/v1/back-office/shops/{shop_id}/user-shop-items')
+  Future<chopper.Response<CustomizedPageUserShopItem>>
+  _apiV1BackOfficeShopsShopIdUserShopItemsGet({
+    @Path('shop_id') required String? shopId,
+    @Query('order_by') String? orderBy,
+    @Query('username') String? username,
+    @Query('shop_item_id') String? shopItemId,
+    @Query('page') int? page,
+    @Query('size') int? size,
+  });
+
+  ///Get Shop User Roles
+  ///@param shop_id
+  Future<chopper.Response<List<ShopUserRole>>>
+  apiV1BackOfficeShopsShopIdShopUserRolesGet({required String? shopId}) {
+    generatedMapping.putIfAbsent(
+      ShopUserRole,
+      () => ShopUserRole.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeShopsShopIdShopUserRolesGet(shopId: shopId);
+  }
+
+  ///Get Shop User Roles
+  ///@param shop_id
+  @GET(path: '/api/v1/back-office/shops/{shop_id}/shop-user-roles')
+  Future<chopper.Response<List<ShopUserRole>>>
+  _apiV1BackOfficeShopsShopIdShopUserRolesGet({
+    @Path('shop_id') required String? shopId,
+  });
+
+  ///Create Shop User Roles
+  ///@param shop_id
+  Future<chopper.Response<ShopUserRole>>
+  apiV1BackOfficeShopsShopIdShopUserRolesPost({
+    required String? shopId,
+    required CreateShopUserRole? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      ShopUserRole,
+      () => ShopUserRole.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeShopsShopIdShopUserRolesPost(
+      shopId: shopId,
+      body: body,
+    );
+  }
+
+  ///Create Shop User Roles
+  ///@param shop_id
+  @POST(
+    path: '/api/v1/back-office/shops/{shop_id}/shop-user-roles',
+    optionalBody: true,
+  )
+  Future<chopper.Response<ShopUserRole>>
+  _apiV1BackOfficeShopsShopIdShopUserRolesPost({
+    @Path('shop_id') required String? shopId,
+    @Body() required CreateShopUserRole? body,
+  });
+
+  ///Delete Shop User Role
+  ///@param shop_id
+  ///@param role_id
+  Future<chopper.Response<ShopUserRole>>
+  apiV1BackOfficeShopsShopIdShopUserRolesRoleIdDelete({
+    required String? shopId,
+    required String? roleId,
+  }) {
+    generatedMapping.putIfAbsent(
+      ShopUserRole,
+      () => ShopUserRole.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeShopsShopIdShopUserRolesRoleIdDelete(
+      shopId: shopId,
+      roleId: roleId,
+    );
+  }
+
+  ///Delete Shop User Role
+  ///@param shop_id
+  ///@param role_id
+  @DELETE(path: '/api/v1/back-office/shops/{shop_id}/shop-user-roles/{role_id}')
+  Future<chopper.Response<ShopUserRole>>
+  _apiV1BackOfficeShopsShopIdShopUserRolesRoleIdDelete({
+    @Path('shop_id') required String? shopId,
+    @Path('role_id') required String? roleId,
   });
 
   ///Get Users
@@ -1818,6 +1978,22 @@ abstract class Walkwingapi extends ChopperService {
     @Body() required CreateBackOfficeUserInfo? body,
   });
 
+  ///Get Back Office Users List
+  Future<chopper.Response<List<BackOfficeUserListItem>>>
+  apiV1BackOfficeBackOfficeUsersListGet() {
+    generatedMapping.putIfAbsent(
+      BackOfficeUserListItem,
+      () => BackOfficeUserListItem.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeBackOfficeUsersListGet();
+  }
+
+  ///Get Back Office Users List
+  @GET(path: '/api/v1/back-office/back-office-users/list')
+  Future<chopper.Response<List<BackOfficeUserListItem>>>
+  _apiV1BackOfficeBackOfficeUsersListGet();
+
   ///Get Back Office User By Id
   ///@param back_office_user_id
   Future<chopper.Response<BackOfficeUser>>
@@ -2976,6 +3152,57 @@ abstract class Walkwingapi extends ChopperService {
     @Path('request_id') required String? requestId,
   });
 
+  ///Get User Shop Items
+  ///@param page Page number
+  ///@param size
+  Future<chopper.Response<CustomizedPageUserShopItem>> apiV1UserShopItemsGet({
+    int? page,
+    int? size,
+  }) {
+    generatedMapping.putIfAbsent(
+      CustomizedPageUserShopItem,
+      () => CustomizedPageUserShopItem.fromJsonFactory,
+    );
+
+    return _apiV1UserShopItemsGet(page: page, size: size);
+  }
+
+  ///Get User Shop Items
+  ///@param page Page number
+  ///@param size
+  @GET(path: '/api/v1/user-shop-items')
+  Future<chopper.Response<CustomizedPageUserShopItem>> _apiV1UserShopItemsGet({
+    @Query('page') int? page,
+    @Query('size') int? size,
+  });
+
+  ///Self Redeem
+  ///@param user_shop_item_id
+  Future<chopper.Response<UserShopItem>>
+  apiV1UserShopItemsUserShopItemIdRedeemPost({
+    required String? userShopItemId,
+  }) {
+    generatedMapping.putIfAbsent(
+      UserShopItem,
+      () => UserShopItem.fromJsonFactory,
+    );
+
+    return _apiV1UserShopItemsUserShopItemIdRedeemPost(
+      userShopItemId: userShopItemId,
+    );
+  }
+
+  ///Self Redeem
+  ///@param user_shop_item_id
+  @POST(
+    path: '/api/v1/user-shop-items/{user_shop_item_id}/redeem',
+    optionalBody: true,
+  )
+  Future<chopper.Response<UserShopItem>>
+  _apiV1UserShopItemsUserShopItemIdRedeemPost({
+    @Path('user_shop_item_id') required String? userShopItemId,
+  });
+
   ///Get Published Gashapon Machines
   Future<chopper.Response<List<GashaponMachinePublicView>>>
   apiV1GashaponMachinesGet() {
@@ -3419,22 +3646,28 @@ abstract class Walkwingapi extends ChopperService {
   });
 
   ///Get Shop Item
-  Future<chopper.Response<List<ShopItem>>> apiV1ShopItemsGet() {
-    generatedMapping.putIfAbsent(ShopItem, () => ShopItem.fromJsonFactory);
+  Future<chopper.Response<List<ShopItemPublicView>>> apiV1ShopItemsGet() {
+    generatedMapping.putIfAbsent(
+      ShopItemPublicView,
+      () => ShopItemPublicView.fromJsonFactory,
+    );
 
     return _apiV1ShopItemsGet();
   }
 
   ///Get Shop Item
   @GET(path: '/api/v1/shop-items')
-  Future<chopper.Response<List<ShopItem>>> _apiV1ShopItemsGet();
+  Future<chopper.Response<List<ShopItemPublicView>>> _apiV1ShopItemsGet();
 
   ///Get Shop Item By Id
   ///@param shop_item_id
-  Future<chopper.Response<ShopItem>> apiV1ShopItemsShopItemIdGet({
+  Future<chopper.Response<ShopItemPublicView>> apiV1ShopItemsShopItemIdGet({
     required String? shopItemId,
   }) {
-    generatedMapping.putIfAbsent(ShopItem, () => ShopItem.fromJsonFactory);
+    generatedMapping.putIfAbsent(
+      ShopItemPublicView,
+      () => ShopItemPublicView.fromJsonFactory,
+    );
 
     return _apiV1ShopItemsShopItemIdGet(shopItemId: shopItemId);
   }
@@ -3442,7 +3675,7 @@ abstract class Walkwingapi extends ChopperService {
   ///Get Shop Item By Id
   ///@param shop_item_id
   @GET(path: '/api/v1/shop-items/{shop_item_id}')
-  Future<chopper.Response<ShopItem>> _apiV1ShopItemsShopItemIdGet({
+  Future<chopper.Response<ShopItemPublicView>> _apiV1ShopItemsShopItemIdGet({
     @Path('shop_item_id') required String? shopItemId,
   });
 
@@ -3896,6 +4129,122 @@ extension $BackOfficeUserExtension on BackOfficeUser {
       lastLoginDate: (lastLoginDate != null
           ? lastLoginDate.value
           : this.lastLoginDate),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class BackOfficeUserListItem {
+  const BackOfficeUserListItem({
+    required this.id,
+    required this.createdDate,
+    required this.updatedDate,
+    required this.username,
+    this.firstName,
+    this.lastName,
+  });
+
+  factory BackOfficeUserListItem.fromJson(Map<String, dynamic> json) =>
+      _$BackOfficeUserListItemFromJson(json);
+
+  static const toJsonFactory = _$BackOfficeUserListItemToJson;
+  Map<String, dynamic> toJson() => _$BackOfficeUserListItemToJson(this);
+
+  @JsonKey(name: 'id')
+  final String id;
+  @JsonKey(name: 'created_date')
+  final DateTime createdDate;
+  @JsonKey(name: 'updated_date')
+  final DateTime updatedDate;
+  @JsonKey(name: 'username')
+  final String username;
+  @JsonKey(name: 'first_name')
+  final dynamic firstName;
+  @JsonKey(name: 'last_name')
+  final dynamic lastName;
+  static const fromJsonFactory = _$BackOfficeUserListItemFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is BackOfficeUserListItem &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.createdDate, createdDate) ||
+                const DeepCollectionEquality().equals(
+                  other.createdDate,
+                  createdDate,
+                )) &&
+            (identical(other.updatedDate, updatedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.updatedDate,
+                  updatedDate,
+                )) &&
+            (identical(other.username, username) ||
+                const DeepCollectionEquality().equals(
+                  other.username,
+                  username,
+                )) &&
+            (identical(other.firstName, firstName) ||
+                const DeepCollectionEquality().equals(
+                  other.firstName,
+                  firstName,
+                )) &&
+            (identical(other.lastName, lastName) ||
+                const DeepCollectionEquality().equals(
+                  other.lastName,
+                  lastName,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(createdDate) ^
+      const DeepCollectionEquality().hash(updatedDate) ^
+      const DeepCollectionEquality().hash(username) ^
+      const DeepCollectionEquality().hash(firstName) ^
+      const DeepCollectionEquality().hash(lastName) ^
+      runtimeType.hashCode;
+}
+
+extension $BackOfficeUserListItemExtension on BackOfficeUserListItem {
+  BackOfficeUserListItem copyWith({
+    String? id,
+    DateTime? createdDate,
+    DateTime? updatedDate,
+    String? username,
+    dynamic firstName,
+    dynamic lastName,
+  }) {
+    return BackOfficeUserListItem(
+      id: id ?? this.id,
+      createdDate: createdDate ?? this.createdDate,
+      updatedDate: updatedDate ?? this.updatedDate,
+      username: username ?? this.username,
+      firstName: firstName ?? this.firstName,
+      lastName: lastName ?? this.lastName,
+    );
+  }
+
+  BackOfficeUserListItem copyWithWrapped({
+    Wrapped<String>? id,
+    Wrapped<DateTime>? createdDate,
+    Wrapped<DateTime>? updatedDate,
+    Wrapped<String>? username,
+    Wrapped<dynamic>? firstName,
+    Wrapped<dynamic>? lastName,
+  }) {
+    return BackOfficeUserListItem(
+      id: (id != null ? id.value : this.id),
+      createdDate: (createdDate != null ? createdDate.value : this.createdDate),
+      updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
+      username: (username != null ? username.value : this.username),
+      firstName: (firstName != null ? firstName.value : this.firstName),
+      lastName: (lastName != null ? lastName.value : this.lastName),
     );
   }
 }
@@ -7360,6 +7709,73 @@ extension $CreatePopupExtension on CreatePopup {
 }
 
 @JsonSerializable(explicitToJson: true)
+class CreateShopUserRole {
+  const CreateShopUserRole({required this.role, required this.backOfficeUser});
+
+  factory CreateShopUserRole.fromJson(Map<String, dynamic> json) =>
+      _$CreateShopUserRoleFromJson(json);
+
+  static const toJsonFactory = _$CreateShopUserRoleToJson;
+  Map<String, dynamic> toJson() => _$CreateShopUserRoleToJson(this);
+
+  @JsonKey(
+    name: 'role',
+    toJson: createShopUserRoleRoleToJson,
+    fromJson: createShopUserRoleRoleFromJson,
+  )
+  final enums.CreateShopUserRoleRole role;
+  @JsonKey(name: 'back_office_user')
+  final String backOfficeUser;
+  static const fromJsonFactory = _$CreateShopUserRoleFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is CreateShopUserRole &&
+            (identical(other.role, role) ||
+                const DeepCollectionEquality().equals(other.role, role)) &&
+            (identical(other.backOfficeUser, backOfficeUser) ||
+                const DeepCollectionEquality().equals(
+                  other.backOfficeUser,
+                  backOfficeUser,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(role) ^
+      const DeepCollectionEquality().hash(backOfficeUser) ^
+      runtimeType.hashCode;
+}
+
+extension $CreateShopUserRoleExtension on CreateShopUserRole {
+  CreateShopUserRole copyWith({
+    enums.CreateShopUserRoleRole? role,
+    String? backOfficeUser,
+  }) {
+    return CreateShopUserRole(
+      role: role ?? this.role,
+      backOfficeUser: backOfficeUser ?? this.backOfficeUser,
+    );
+  }
+
+  CreateShopUserRole copyWithWrapped({
+    Wrapped<enums.CreateShopUserRoleRole>? role,
+    Wrapped<String>? backOfficeUser,
+  }) {
+    return CreateShopUserRole(
+      role: (role != null ? role.value : this.role),
+      backOfficeUser: (backOfficeUser != null
+          ? backOfficeUser.value
+          : this.backOfficeUser),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class CreateStepMission {
   const CreateStepMission({
     required this.type,
@@ -8891,6 +9307,97 @@ extension $CustomizedPageUserGashaponRewardExtension
     Wrapped<dynamic>? pages,
   }) {
     return CustomizedPageUserGashaponReward(
+      items: (items != null ? items.value : this.items),
+      total: (total != null ? total.value : this.total),
+      page: (page != null ? page.value : this.page),
+      size: (size != null ? size.value : this.size),
+      pages: (pages != null ? pages.value : this.pages),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class CustomizedPageUserShopItem {
+  const CustomizedPageUserShopItem({
+    required this.items,
+    required this.total,
+    required this.page,
+    required this.size,
+    this.pages,
+  });
+
+  factory CustomizedPageUserShopItem.fromJson(Map<String, dynamic> json) =>
+      _$CustomizedPageUserShopItemFromJson(json);
+
+  static const toJsonFactory = _$CustomizedPageUserShopItemToJson;
+  Map<String, dynamic> toJson() => _$CustomizedPageUserShopItemToJson(this);
+
+  @JsonKey(name: 'items', defaultValue: <UserShopItem>[])
+  final List<UserShopItem> items;
+  @JsonKey(name: 'total')
+  final dynamic total;
+  @JsonKey(name: 'page')
+  final dynamic page;
+  @JsonKey(name: 'size')
+  final dynamic size;
+  @JsonKey(name: 'pages')
+  final dynamic pages;
+  static const fromJsonFactory = _$CustomizedPageUserShopItemFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is CustomizedPageUserShopItem &&
+            (identical(other.items, items) ||
+                const DeepCollectionEquality().equals(other.items, items)) &&
+            (identical(other.total, total) ||
+                const DeepCollectionEquality().equals(other.total, total)) &&
+            (identical(other.page, page) ||
+                const DeepCollectionEquality().equals(other.page, page)) &&
+            (identical(other.size, size) ||
+                const DeepCollectionEquality().equals(other.size, size)) &&
+            (identical(other.pages, pages) ||
+                const DeepCollectionEquality().equals(other.pages, pages)));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(items) ^
+      const DeepCollectionEquality().hash(total) ^
+      const DeepCollectionEquality().hash(page) ^
+      const DeepCollectionEquality().hash(size) ^
+      const DeepCollectionEquality().hash(pages) ^
+      runtimeType.hashCode;
+}
+
+extension $CustomizedPageUserShopItemExtension on CustomizedPageUserShopItem {
+  CustomizedPageUserShopItem copyWith({
+    List<UserShopItem>? items,
+    dynamic total,
+    dynamic page,
+    dynamic size,
+    dynamic pages,
+  }) {
+    return CustomizedPageUserShopItem(
+      items: items ?? this.items,
+      total: total ?? this.total,
+      page: page ?? this.page,
+      size: size ?? this.size,
+      pages: pages ?? this.pages,
+    );
+  }
+
+  CustomizedPageUserShopItem copyWithWrapped({
+    Wrapped<List<UserShopItem>>? items,
+    Wrapped<dynamic>? total,
+    Wrapped<dynamic>? page,
+    Wrapped<dynamic>? size,
+    Wrapped<dynamic>? pages,
+  }) {
+    return CustomizedPageUserShopItem(
       items: (items != null ? items.value : this.items),
       total: (total != null ? total.value : this.total),
       page: (page != null ? page.value : this.page),
@@ -11744,7 +12251,9 @@ class ShopItem {
     required this.description,
     required this.stockAmount,
     required this.price,
+    required this.carbonPrice,
     required this.purchaseLimit,
+    this.redeemInfo,
     required this.status,
     required this.id,
     required this.createdDate,
@@ -11768,8 +12277,12 @@ class ShopItem {
   final int stockAmount;
   @JsonKey(name: 'price')
   final int price;
+  @JsonKey(name: 'carbon_price')
+  final double carbonPrice;
   @JsonKey(name: 'purchase_limit')
   final int purchaseLimit;
+  @JsonKey(name: 'redeem_info')
+  final dynamic redeemInfo;
   @JsonKey(
     name: 'status',
     toJson: shopItemStatusToJson,
@@ -11808,10 +12321,20 @@ class ShopItem {
                 )) &&
             (identical(other.price, price) ||
                 const DeepCollectionEquality().equals(other.price, price)) &&
+            (identical(other.carbonPrice, carbonPrice) ||
+                const DeepCollectionEquality().equals(
+                  other.carbonPrice,
+                  carbonPrice,
+                )) &&
             (identical(other.purchaseLimit, purchaseLimit) ||
                 const DeepCollectionEquality().equals(
                   other.purchaseLimit,
                   purchaseLimit,
+                )) &&
+            (identical(other.redeemInfo, redeemInfo) ||
+                const DeepCollectionEquality().equals(
+                  other.redeemInfo,
+                  redeemInfo,
                 )) &&
             (identical(other.status, status) ||
                 const DeepCollectionEquality().equals(other.status, status)) &&
@@ -11850,7 +12373,9 @@ class ShopItem {
       const DeepCollectionEquality().hash(description) ^
       const DeepCollectionEquality().hash(stockAmount) ^
       const DeepCollectionEquality().hash(price) ^
+      const DeepCollectionEquality().hash(carbonPrice) ^
       const DeepCollectionEquality().hash(purchaseLimit) ^
+      const DeepCollectionEquality().hash(redeemInfo) ^
       const DeepCollectionEquality().hash(status) ^
       const DeepCollectionEquality().hash(id) ^
       const DeepCollectionEquality().hash(createdDate) ^
@@ -11867,7 +12392,9 @@ extension $ShopItemExtension on ShopItem {
     Object? description,
     int? stockAmount,
     int? price,
+    double? carbonPrice,
     int? purchaseLimit,
+    dynamic redeemInfo,
     enums.ShopItemStatus? status,
     String? id,
     DateTime? createdDate,
@@ -11881,7 +12408,9 @@ extension $ShopItemExtension on ShopItem {
       description: description ?? this.description,
       stockAmount: stockAmount ?? this.stockAmount,
       price: price ?? this.price,
+      carbonPrice: carbonPrice ?? this.carbonPrice,
       purchaseLimit: purchaseLimit ?? this.purchaseLimit,
+      redeemInfo: redeemInfo ?? this.redeemInfo,
       status: status ?? this.status,
       id: id ?? this.id,
       createdDate: createdDate ?? this.createdDate,
@@ -11897,7 +12426,9 @@ extension $ShopItemExtension on ShopItem {
     Wrapped<Object>? description,
     Wrapped<int>? stockAmount,
     Wrapped<int>? price,
+    Wrapped<double>? carbonPrice,
     Wrapped<int>? purchaseLimit,
+    Wrapped<dynamic>? redeemInfo,
     Wrapped<enums.ShopItemStatus>? status,
     Wrapped<String>? id,
     Wrapped<DateTime>? createdDate,
@@ -11911,9 +12442,11 @@ extension $ShopItemExtension on ShopItem {
       description: (description != null ? description.value : this.description),
       stockAmount: (stockAmount != null ? stockAmount.value : this.stockAmount),
       price: (price != null ? price.value : this.price),
+      carbonPrice: (carbonPrice != null ? carbonPrice.value : this.carbonPrice),
       purchaseLimit: (purchaseLimit != null
           ? purchaseLimit.value
           : this.purchaseLimit),
+      redeemInfo: (redeemInfo != null ? redeemInfo.value : this.redeemInfo),
       status: (status != null ? status.value : this.status),
       id: (id != null ? id.value : this.id),
       createdDate: (createdDate != null ? createdDate.value : this.createdDate),
@@ -11921,6 +12454,358 @@ extension $ShopItemExtension on ShopItem {
       shop: (shop != null ? shop.value : this.shop),
       createdBy: (createdBy != null ? createdBy.value : this.createdBy),
       updatedBy: (updatedBy != null ? updatedBy.value : this.updatedBy),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class ShopItemListItem {
+  const ShopItemListItem({
+    required this.id,
+    required this.createdDate,
+    required this.updatedDate,
+    required this.name,
+  });
+
+  factory ShopItemListItem.fromJson(Map<String, dynamic> json) =>
+      _$ShopItemListItemFromJson(json);
+
+  static const toJsonFactory = _$ShopItemListItemToJson;
+  Map<String, dynamic> toJson() => _$ShopItemListItemToJson(this);
+
+  @JsonKey(name: 'id')
+  final String id;
+  @JsonKey(name: 'created_date')
+  final DateTime createdDate;
+  @JsonKey(name: 'updated_date')
+  final DateTime updatedDate;
+  @JsonKey(name: 'name')
+  final Object name;
+  static const fromJsonFactory = _$ShopItemListItemFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is ShopItemListItem &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.createdDate, createdDate) ||
+                const DeepCollectionEquality().equals(
+                  other.createdDate,
+                  createdDate,
+                )) &&
+            (identical(other.updatedDate, updatedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.updatedDate,
+                  updatedDate,
+                )) &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(createdDate) ^
+      const DeepCollectionEquality().hash(updatedDate) ^
+      const DeepCollectionEquality().hash(name) ^
+      runtimeType.hashCode;
+}
+
+extension $ShopItemListItemExtension on ShopItemListItem {
+  ShopItemListItem copyWith({
+    String? id,
+    DateTime? createdDate,
+    DateTime? updatedDate,
+    Object? name,
+  }) {
+    return ShopItemListItem(
+      id: id ?? this.id,
+      createdDate: createdDate ?? this.createdDate,
+      updatedDate: updatedDate ?? this.updatedDate,
+      name: name ?? this.name,
+    );
+  }
+
+  ShopItemListItem copyWithWrapped({
+    Wrapped<String>? id,
+    Wrapped<DateTime>? createdDate,
+    Wrapped<DateTime>? updatedDate,
+    Wrapped<Object>? name,
+  }) {
+    return ShopItemListItem(
+      id: (id != null ? id.value : this.id),
+      createdDate: (createdDate != null ? createdDate.value : this.createdDate),
+      updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
+      name: (name != null ? name.value : this.name),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class ShopItemPublicView {
+  const ShopItemPublicView({
+    required this.name,
+    required this.description,
+    required this.stockAmount,
+    required this.price,
+    required this.carbonPrice,
+    required this.purchaseLimit,
+    this.redeemInfo,
+    required this.status,
+    required this.id,
+    required this.createdDate,
+    required this.updatedDate,
+  });
+
+  factory ShopItemPublicView.fromJson(Map<String, dynamic> json) =>
+      _$ShopItemPublicViewFromJson(json);
+
+  static const toJsonFactory = _$ShopItemPublicViewToJson;
+  Map<String, dynamic> toJson() => _$ShopItemPublicViewToJson(this);
+
+  @JsonKey(name: 'name')
+  final Object name;
+  @JsonKey(name: 'description')
+  final Object description;
+  @JsonKey(name: 'stock_amount')
+  final int stockAmount;
+  @JsonKey(name: 'price')
+  final int price;
+  @JsonKey(name: 'carbon_price')
+  final double carbonPrice;
+  @JsonKey(name: 'purchase_limit')
+  final int purchaseLimit;
+  @JsonKey(name: 'redeem_info')
+  final dynamic redeemInfo;
+  @JsonKey(
+    name: 'status',
+    toJson: shopItemPublicViewStatusToJson,
+    fromJson: shopItemPublicViewStatusFromJson,
+  )
+  final enums.ShopItemPublicViewStatus status;
+  @JsonKey(name: 'id')
+  final String id;
+  @JsonKey(name: 'created_date')
+  final DateTime createdDate;
+  @JsonKey(name: 'updated_date')
+  final DateTime updatedDate;
+  static const fromJsonFactory = _$ShopItemPublicViewFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is ShopItemPublicView &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.description, description) ||
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )) &&
+            (identical(other.stockAmount, stockAmount) ||
+                const DeepCollectionEquality().equals(
+                  other.stockAmount,
+                  stockAmount,
+                )) &&
+            (identical(other.price, price) ||
+                const DeepCollectionEquality().equals(other.price, price)) &&
+            (identical(other.carbonPrice, carbonPrice) ||
+                const DeepCollectionEquality().equals(
+                  other.carbonPrice,
+                  carbonPrice,
+                )) &&
+            (identical(other.purchaseLimit, purchaseLimit) ||
+                const DeepCollectionEquality().equals(
+                  other.purchaseLimit,
+                  purchaseLimit,
+                )) &&
+            (identical(other.redeemInfo, redeemInfo) ||
+                const DeepCollectionEquality().equals(
+                  other.redeemInfo,
+                  redeemInfo,
+                )) &&
+            (identical(other.status, status) ||
+                const DeepCollectionEquality().equals(other.status, status)) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.createdDate, createdDate) ||
+                const DeepCollectionEquality().equals(
+                  other.createdDate,
+                  createdDate,
+                )) &&
+            (identical(other.updatedDate, updatedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.updatedDate,
+                  updatedDate,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(name) ^
+      const DeepCollectionEquality().hash(description) ^
+      const DeepCollectionEquality().hash(stockAmount) ^
+      const DeepCollectionEquality().hash(price) ^
+      const DeepCollectionEquality().hash(carbonPrice) ^
+      const DeepCollectionEquality().hash(purchaseLimit) ^
+      const DeepCollectionEquality().hash(redeemInfo) ^
+      const DeepCollectionEquality().hash(status) ^
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(createdDate) ^
+      const DeepCollectionEquality().hash(updatedDate) ^
+      runtimeType.hashCode;
+}
+
+extension $ShopItemPublicViewExtension on ShopItemPublicView {
+  ShopItemPublicView copyWith({
+    Object? name,
+    Object? description,
+    int? stockAmount,
+    int? price,
+    double? carbonPrice,
+    int? purchaseLimit,
+    dynamic redeemInfo,
+    enums.ShopItemPublicViewStatus? status,
+    String? id,
+    DateTime? createdDate,
+    DateTime? updatedDate,
+  }) {
+    return ShopItemPublicView(
+      name: name ?? this.name,
+      description: description ?? this.description,
+      stockAmount: stockAmount ?? this.stockAmount,
+      price: price ?? this.price,
+      carbonPrice: carbonPrice ?? this.carbonPrice,
+      purchaseLimit: purchaseLimit ?? this.purchaseLimit,
+      redeemInfo: redeemInfo ?? this.redeemInfo,
+      status: status ?? this.status,
+      id: id ?? this.id,
+      createdDate: createdDate ?? this.createdDate,
+      updatedDate: updatedDate ?? this.updatedDate,
+    );
+  }
+
+  ShopItemPublicView copyWithWrapped({
+    Wrapped<Object>? name,
+    Wrapped<Object>? description,
+    Wrapped<int>? stockAmount,
+    Wrapped<int>? price,
+    Wrapped<double>? carbonPrice,
+    Wrapped<int>? purchaseLimit,
+    Wrapped<dynamic>? redeemInfo,
+    Wrapped<enums.ShopItemPublicViewStatus>? status,
+    Wrapped<String>? id,
+    Wrapped<DateTime>? createdDate,
+    Wrapped<DateTime>? updatedDate,
+  }) {
+    return ShopItemPublicView(
+      name: (name != null ? name.value : this.name),
+      description: (description != null ? description.value : this.description),
+      stockAmount: (stockAmount != null ? stockAmount.value : this.stockAmount),
+      price: (price != null ? price.value : this.price),
+      carbonPrice: (carbonPrice != null ? carbonPrice.value : this.carbonPrice),
+      purchaseLimit: (purchaseLimit != null
+          ? purchaseLimit.value
+          : this.purchaseLimit),
+      redeemInfo: (redeemInfo != null ? redeemInfo.value : this.redeemInfo),
+      status: (status != null ? status.value : this.status),
+      id: (id != null ? id.value : this.id),
+      createdDate: (createdDate != null ? createdDate.value : this.createdDate),
+      updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class ShopItemSnapshot {
+  const ShopItemSnapshot({
+    required this.name,
+    required this.description,
+    required this.price,
+    required this.carbonPrice,
+  });
+
+  factory ShopItemSnapshot.fromJson(Map<String, dynamic> json) =>
+      _$ShopItemSnapshotFromJson(json);
+
+  static const toJsonFactory = _$ShopItemSnapshotToJson;
+  Map<String, dynamic> toJson() => _$ShopItemSnapshotToJson(this);
+
+  @JsonKey(name: 'name')
+  final Object name;
+  @JsonKey(name: 'description')
+  final Object description;
+  @JsonKey(name: 'price')
+  final int price;
+  @JsonKey(name: 'carbon_price')
+  final double carbonPrice;
+  static const fromJsonFactory = _$ShopItemSnapshotFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is ShopItemSnapshot &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.description, description) ||
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )) &&
+            (identical(other.price, price) ||
+                const DeepCollectionEquality().equals(other.price, price)) &&
+            (identical(other.carbonPrice, carbonPrice) ||
+                const DeepCollectionEquality().equals(
+                  other.carbonPrice,
+                  carbonPrice,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(name) ^
+      const DeepCollectionEquality().hash(description) ^
+      const DeepCollectionEquality().hash(price) ^
+      const DeepCollectionEquality().hash(carbonPrice) ^
+      runtimeType.hashCode;
+}
+
+extension $ShopItemSnapshotExtension on ShopItemSnapshot {
+  ShopItemSnapshot copyWith({
+    Object? name,
+    Object? description,
+    int? price,
+    double? carbonPrice,
+  }) {
+    return ShopItemSnapshot(
+      name: name ?? this.name,
+      description: description ?? this.description,
+      price: price ?? this.price,
+      carbonPrice: carbonPrice ?? this.carbonPrice,
+    );
+  }
+
+  ShopItemSnapshot copyWithWrapped({
+    Wrapped<Object>? name,
+    Wrapped<Object>? description,
+    Wrapped<int>? price,
+    Wrapped<double>? carbonPrice,
+  }) {
+    return ShopItemSnapshot(
+      name: (name != null ? name.value : this.name),
+      description: (description != null ? description.value : this.description),
+      price: (price != null ? price.value : this.price),
+      carbonPrice: (carbonPrice != null ? carbonPrice.value : this.carbonPrice),
     );
   }
 }
@@ -12080,6 +12965,311 @@ extension $ShopPublicViewExtension on ShopPublicView {
       id: (id != null ? id.value : this.id),
       createdDate: (createdDate != null ? createdDate.value : this.createdDate),
       updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class ShopUserRole {
+  const ShopUserRole({
+    required this.id,
+    required this.createdDate,
+    required this.updatedDate,
+    required this.role,
+    required this.backOfficeUser,
+  });
+
+  factory ShopUserRole.fromJson(Map<String, dynamic> json) =>
+      _$ShopUserRoleFromJson(json);
+
+  static const toJsonFactory = _$ShopUserRoleToJson;
+  Map<String, dynamic> toJson() => _$ShopUserRoleToJson(this);
+
+  @JsonKey(name: 'id')
+  final String id;
+  @JsonKey(name: 'created_date')
+  final DateTime createdDate;
+  @JsonKey(name: 'updated_date')
+  final DateTime updatedDate;
+  @JsonKey(
+    name: 'role',
+    toJson: shopUserRoleRoleToJson,
+    fromJson: shopUserRoleRoleFromJson,
+  )
+  final enums.ShopUserRoleRole role;
+  @JsonKey(name: 'back_office_user')
+  final ShopUserRole$BackOfficeUser backOfficeUser;
+  static const fromJsonFactory = _$ShopUserRoleFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is ShopUserRole &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.createdDate, createdDate) ||
+                const DeepCollectionEquality().equals(
+                  other.createdDate,
+                  createdDate,
+                )) &&
+            (identical(other.updatedDate, updatedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.updatedDate,
+                  updatedDate,
+                )) &&
+            (identical(other.role, role) ||
+                const DeepCollectionEquality().equals(other.role, role)) &&
+            (identical(other.backOfficeUser, backOfficeUser) ||
+                const DeepCollectionEquality().equals(
+                  other.backOfficeUser,
+                  backOfficeUser,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(createdDate) ^
+      const DeepCollectionEquality().hash(updatedDate) ^
+      const DeepCollectionEquality().hash(role) ^
+      const DeepCollectionEquality().hash(backOfficeUser) ^
+      runtimeType.hashCode;
+}
+
+extension $ShopUserRoleExtension on ShopUserRole {
+  ShopUserRole copyWith({
+    String? id,
+    DateTime? createdDate,
+    DateTime? updatedDate,
+    enums.ShopUserRoleRole? role,
+    ShopUserRole$BackOfficeUser? backOfficeUser,
+  }) {
+    return ShopUserRole(
+      id: id ?? this.id,
+      createdDate: createdDate ?? this.createdDate,
+      updatedDate: updatedDate ?? this.updatedDate,
+      role: role ?? this.role,
+      backOfficeUser: backOfficeUser ?? this.backOfficeUser,
+    );
+  }
+
+  ShopUserRole copyWithWrapped({
+    Wrapped<String>? id,
+    Wrapped<DateTime>? createdDate,
+    Wrapped<DateTime>? updatedDate,
+    Wrapped<enums.ShopUserRoleRole>? role,
+    Wrapped<ShopUserRole$BackOfficeUser>? backOfficeUser,
+  }) {
+    return ShopUserRole(
+      id: (id != null ? id.value : this.id),
+      createdDate: (createdDate != null ? createdDate.value : this.createdDate),
+      updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
+      role: (role != null ? role.value : this.role),
+      backOfficeUser: (backOfficeUser != null
+          ? backOfficeUser.value
+          : this.backOfficeUser),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class ShopWithRoles {
+  const ShopWithRoles({
+    required this.name,
+    required this.description,
+    required this.categories,
+    required this.status,
+    required this.socialMedias,
+    required this.location,
+    required this.id,
+    required this.createdDate,
+    required this.updatedDate,
+    required this.createdBy,
+    required this.updatedBy,
+    required this.roles,
+  });
+
+  factory ShopWithRoles.fromJson(Map<String, dynamic> json) =>
+      _$ShopWithRolesFromJson(json);
+
+  static const toJsonFactory = _$ShopWithRolesToJson;
+  Map<String, dynamic> toJson() => _$ShopWithRolesToJson(this);
+
+  @JsonKey(name: 'name')
+  final Object name;
+  @JsonKey(name: 'description')
+  final Object description;
+  @JsonKey(
+    name: 'categories',
+    toJson: shopWithRolesCategoriesListToJson,
+    fromJson: shopWithRolesCategoriesListFromJson,
+  )
+  final List<enums.ShopWithRolesCategories> categories;
+  @JsonKey(
+    name: 'status',
+    toJson: shopWithRolesStatusToJson,
+    fromJson: shopWithRolesStatusFromJson,
+  )
+  final enums.ShopWithRolesStatus status;
+  @JsonKey(name: 'social_medias', defaultValue: <SocialMedia>[])
+  final List<SocialMedia> socialMedias;
+  @JsonKey(name: 'location')
+  final Location location;
+  @JsonKey(name: 'id')
+  final String id;
+  @JsonKey(name: 'created_date')
+  final DateTime createdDate;
+  @JsonKey(name: 'updated_date')
+  final DateTime updatedDate;
+  @JsonKey(name: 'created_by')
+  final ShopWithRoles$CreatedBy createdBy;
+  @JsonKey(name: 'updated_by')
+  final ShopWithRoles$UpdatedBy updatedBy;
+  @JsonKey(
+    name: 'roles',
+    toJson: shopWithRolesRolesListToJson,
+    fromJson: shopWithRolesRolesListFromJson,
+  )
+  final List<enums.ShopWithRolesRoles> roles;
+  static const fromJsonFactory = _$ShopWithRolesFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is ShopWithRoles &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.description, description) ||
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )) &&
+            (identical(other.categories, categories) ||
+                const DeepCollectionEquality().equals(
+                  other.categories,
+                  categories,
+                )) &&
+            (identical(other.status, status) ||
+                const DeepCollectionEquality().equals(other.status, status)) &&
+            (identical(other.socialMedias, socialMedias) ||
+                const DeepCollectionEquality().equals(
+                  other.socialMedias,
+                  socialMedias,
+                )) &&
+            (identical(other.location, location) ||
+                const DeepCollectionEquality().equals(
+                  other.location,
+                  location,
+                )) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.createdDate, createdDate) ||
+                const DeepCollectionEquality().equals(
+                  other.createdDate,
+                  createdDate,
+                )) &&
+            (identical(other.updatedDate, updatedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.updatedDate,
+                  updatedDate,
+                )) &&
+            (identical(other.createdBy, createdBy) ||
+                const DeepCollectionEquality().equals(
+                  other.createdBy,
+                  createdBy,
+                )) &&
+            (identical(other.updatedBy, updatedBy) ||
+                const DeepCollectionEquality().equals(
+                  other.updatedBy,
+                  updatedBy,
+                )) &&
+            (identical(other.roles, roles) ||
+                const DeepCollectionEquality().equals(other.roles, roles)));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(name) ^
+      const DeepCollectionEquality().hash(description) ^
+      const DeepCollectionEquality().hash(categories) ^
+      const DeepCollectionEquality().hash(status) ^
+      const DeepCollectionEquality().hash(socialMedias) ^
+      const DeepCollectionEquality().hash(location) ^
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(createdDate) ^
+      const DeepCollectionEquality().hash(updatedDate) ^
+      const DeepCollectionEquality().hash(createdBy) ^
+      const DeepCollectionEquality().hash(updatedBy) ^
+      const DeepCollectionEquality().hash(roles) ^
+      runtimeType.hashCode;
+}
+
+extension $ShopWithRolesExtension on ShopWithRoles {
+  ShopWithRoles copyWith({
+    Object? name,
+    Object? description,
+    List<enums.ShopWithRolesCategories>? categories,
+    enums.ShopWithRolesStatus? status,
+    List<SocialMedia>? socialMedias,
+    Location? location,
+    String? id,
+    DateTime? createdDate,
+    DateTime? updatedDate,
+    ShopWithRoles$CreatedBy? createdBy,
+    ShopWithRoles$UpdatedBy? updatedBy,
+    List<enums.ShopWithRolesRoles>? roles,
+  }) {
+    return ShopWithRoles(
+      name: name ?? this.name,
+      description: description ?? this.description,
+      categories: categories ?? this.categories,
+      status: status ?? this.status,
+      socialMedias: socialMedias ?? this.socialMedias,
+      location: location ?? this.location,
+      id: id ?? this.id,
+      createdDate: createdDate ?? this.createdDate,
+      updatedDate: updatedDate ?? this.updatedDate,
+      createdBy: createdBy ?? this.createdBy,
+      updatedBy: updatedBy ?? this.updatedBy,
+      roles: roles ?? this.roles,
+    );
+  }
+
+  ShopWithRoles copyWithWrapped({
+    Wrapped<Object>? name,
+    Wrapped<Object>? description,
+    Wrapped<List<enums.ShopWithRolesCategories>>? categories,
+    Wrapped<enums.ShopWithRolesStatus>? status,
+    Wrapped<List<SocialMedia>>? socialMedias,
+    Wrapped<Location>? location,
+    Wrapped<String>? id,
+    Wrapped<DateTime>? createdDate,
+    Wrapped<DateTime>? updatedDate,
+    Wrapped<ShopWithRoles$CreatedBy>? createdBy,
+    Wrapped<ShopWithRoles$UpdatedBy>? updatedBy,
+    Wrapped<List<enums.ShopWithRolesRoles>>? roles,
+  }) {
+    return ShopWithRoles(
+      name: (name != null ? name.value : this.name),
+      description: (description != null ? description.value : this.description),
+      categories: (categories != null ? categories.value : this.categories),
+      status: (status != null ? status.value : this.status),
+      socialMedias: (socialMedias != null
+          ? socialMedias.value
+          : this.socialMedias),
+      location: (location != null ? location.value : this.location),
+      id: (id != null ? id.value : this.id),
+      createdDate: (createdDate != null ? createdDate.value : this.createdDate),
+      updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
+      createdBy: (createdBy != null ? createdBy.value : this.createdBy),
+      updatedBy: (updatedBy != null ? updatedBy.value : this.updatedBy),
+      roles: (roles != null ? roles.value : this.roles),
     );
   }
 }
@@ -13388,7 +14578,6 @@ class User {
     required this.isCompletedSignup,
     required this.isVerify,
     required this.lastLoginDate,
-    required this.setting,
   });
 
   factory User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);
@@ -13432,8 +14621,6 @@ class User {
   final bool isVerify;
   @JsonKey(name: 'last_login_date')
   final DateTime lastLoginDate;
-  @JsonKey(name: 'setting')
-  final UserSetting setting;
   static const fromJsonFactory = _$UserFromJson;
 
   @override
@@ -13514,9 +14701,7 @@ class User {
                 const DeepCollectionEquality().equals(
                   other.lastLoginDate,
                   lastLoginDate,
-                )) &&
-            (identical(other.setting, setting) ||
-                const DeepCollectionEquality().equals(other.setting, setting)));
+                )));
   }
 
   @override
@@ -13542,7 +14727,6 @@ class User {
       const DeepCollectionEquality().hash(isCompletedSignup) ^
       const DeepCollectionEquality().hash(isVerify) ^
       const DeepCollectionEquality().hash(lastLoginDate) ^
-      const DeepCollectionEquality().hash(setting) ^
       runtimeType.hashCode;
 }
 
@@ -13566,7 +14750,6 @@ extension $UserExtension on User {
     bool? isCompletedSignup,
     bool? isVerify,
     DateTime? lastLoginDate,
-    UserSetting? setting,
   }) {
     return User(
       username: username ?? this.username,
@@ -13587,7 +14770,6 @@ extension $UserExtension on User {
       isCompletedSignup: isCompletedSignup ?? this.isCompletedSignup,
       isVerify: isVerify ?? this.isVerify,
       lastLoginDate: lastLoginDate ?? this.lastLoginDate,
-      setting: setting ?? this.setting,
     );
   }
 
@@ -13610,7 +14792,6 @@ extension $UserExtension on User {
     Wrapped<bool>? isCompletedSignup,
     Wrapped<bool>? isVerify,
     Wrapped<DateTime>? lastLoginDate,
-    Wrapped<UserSetting>? setting,
   }) {
     return User(
       username: (username != null ? username.value : this.username),
@@ -13637,7 +14818,6 @@ extension $UserExtension on User {
       lastLoginDate: (lastLoginDate != null
           ? lastLoginDate.value
           : this.lastLoginDate),
-      setting: (setting != null ? setting.value : this.setting),
     );
   }
 }
@@ -13882,81 +15062,18 @@ extension $UserGashaponRewardExtension on UserGashaponReward {
 }
 
 @JsonSerializable(explicitToJson: true)
-class UserSetting {
-  const UserSetting({required this.language, this.updatedDate});
-
-  factory UserSetting.fromJson(Map<String, dynamic> json) =>
-      _$UserSettingFromJson(json);
-
-  static const toJsonFactory = _$UserSettingToJson;
-  Map<String, dynamic> toJson() => _$UserSettingToJson(this);
-
-  @JsonKey(
-    name: 'language',
-    toJson: userSettingLanguageToJson,
-    fromJson: userSettingLanguageFromJson,
-  )
-  final enums.UserSettingLanguage language;
-  @JsonKey(name: 'updated_date')
-  final DateTime? updatedDate;
-  static const fromJsonFactory = _$UserSettingFromJson;
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is UserSetting &&
-            (identical(other.language, language) ||
-                const DeepCollectionEquality().equals(
-                  other.language,
-                  language,
-                )) &&
-            (identical(other.updatedDate, updatedDate) ||
-                const DeepCollectionEquality().equals(
-                  other.updatedDate,
-                  updatedDate,
-                )));
-  }
-
-  @override
-  String toString() => jsonEncode(this);
-
-  @override
-  int get hashCode =>
-      const DeepCollectionEquality().hash(language) ^
-      const DeepCollectionEquality().hash(updatedDate) ^
-      runtimeType.hashCode;
-}
-
-extension $UserSettingExtension on UserSetting {
-  UserSetting copyWith({
-    enums.UserSettingLanguage? language,
-    DateTime? updatedDate,
-  }) {
-    return UserSetting(
-      language: language ?? this.language,
-      updatedDate: updatedDate ?? this.updatedDate,
-    );
-  }
-
-  UserSetting copyWithWrapped({
-    Wrapped<enums.UserSettingLanguage>? language,
-    Wrapped<DateTime?>? updatedDate,
-  }) {
-    return UserSetting(
-      language: (language != null ? language.value : this.language),
-      updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
-    );
-  }
-}
-
-@JsonSerializable(explicitToJson: true)
 class UserShopItem {
   const UserShopItem({
     required this.user,
     required this.createdDate,
     required this.updatedDate,
+    required this.id,
     required this.shop,
     required this.shopItem,
+    required this.shopItemSnapshot,
+    required this.redeemed,
+    this.redeemedBy,
+    this.redeemedDate,
   });
 
   factory UserShopItem.fromJson(Map<String, dynamic> json) =>
@@ -13971,10 +15088,20 @@ class UserShopItem {
   final DateTime createdDate;
   @JsonKey(name: 'updated_date')
   final DateTime updatedDate;
+  @JsonKey(name: 'id')
+  final String id;
   @JsonKey(name: 'shop')
   final UserShopItem$Shop shop;
   @JsonKey(name: 'shop_item')
   final UserShopItem$ShopItem shopItem;
+  @JsonKey(name: 'shop_item_snapshot')
+  final ShopItemSnapshot shopItemSnapshot;
+  @JsonKey(name: 'redeemed')
+  final bool redeemed;
+  @JsonKey(name: 'redeemed_by')
+  final dynamic redeemedBy;
+  @JsonKey(name: 'redeemed_date')
+  final dynamic redeemedDate;
   static const fromJsonFactory = _$UserShopItemFromJson;
 
   @override
@@ -13993,12 +15120,34 @@ class UserShopItem {
                   other.updatedDate,
                   updatedDate,
                 )) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
             (identical(other.shop, shop) ||
                 const DeepCollectionEquality().equals(other.shop, shop)) &&
             (identical(other.shopItem, shopItem) ||
                 const DeepCollectionEquality().equals(
                   other.shopItem,
                   shopItem,
+                )) &&
+            (identical(other.shopItemSnapshot, shopItemSnapshot) ||
+                const DeepCollectionEquality().equals(
+                  other.shopItemSnapshot,
+                  shopItemSnapshot,
+                )) &&
+            (identical(other.redeemed, redeemed) ||
+                const DeepCollectionEquality().equals(
+                  other.redeemed,
+                  redeemed,
+                )) &&
+            (identical(other.redeemedBy, redeemedBy) ||
+                const DeepCollectionEquality().equals(
+                  other.redeemedBy,
+                  redeemedBy,
+                )) &&
+            (identical(other.redeemedDate, redeemedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.redeemedDate,
+                  redeemedDate,
                 )));
   }
 
@@ -14010,8 +15159,13 @@ class UserShopItem {
       const DeepCollectionEquality().hash(user) ^
       const DeepCollectionEquality().hash(createdDate) ^
       const DeepCollectionEquality().hash(updatedDate) ^
+      const DeepCollectionEquality().hash(id) ^
       const DeepCollectionEquality().hash(shop) ^
       const DeepCollectionEquality().hash(shopItem) ^
+      const DeepCollectionEquality().hash(shopItemSnapshot) ^
+      const DeepCollectionEquality().hash(redeemed) ^
+      const DeepCollectionEquality().hash(redeemedBy) ^
+      const DeepCollectionEquality().hash(redeemedDate) ^
       runtimeType.hashCode;
 }
 
@@ -14020,15 +15174,25 @@ extension $UserShopItemExtension on UserShopItem {
     UserShopItem$User? user,
     DateTime? createdDate,
     DateTime? updatedDate,
+    String? id,
     UserShopItem$Shop? shop,
     UserShopItem$ShopItem? shopItem,
+    ShopItemSnapshot? shopItemSnapshot,
+    bool? redeemed,
+    dynamic redeemedBy,
+    dynamic redeemedDate,
   }) {
     return UserShopItem(
       user: user ?? this.user,
       createdDate: createdDate ?? this.createdDate,
       updatedDate: updatedDate ?? this.updatedDate,
+      id: id ?? this.id,
       shop: shop ?? this.shop,
       shopItem: shopItem ?? this.shopItem,
+      shopItemSnapshot: shopItemSnapshot ?? this.shopItemSnapshot,
+      redeemed: redeemed ?? this.redeemed,
+      redeemedBy: redeemedBy ?? this.redeemedBy,
+      redeemedDate: redeemedDate ?? this.redeemedDate,
     );
   }
 
@@ -14036,15 +15200,29 @@ extension $UserShopItemExtension on UserShopItem {
     Wrapped<UserShopItem$User>? user,
     Wrapped<DateTime>? createdDate,
     Wrapped<DateTime>? updatedDate,
+    Wrapped<String>? id,
     Wrapped<UserShopItem$Shop>? shop,
     Wrapped<UserShopItem$ShopItem>? shopItem,
+    Wrapped<ShopItemSnapshot>? shopItemSnapshot,
+    Wrapped<bool>? redeemed,
+    Wrapped<dynamic>? redeemedBy,
+    Wrapped<dynamic>? redeemedDate,
   }) {
     return UserShopItem(
       user: (user != null ? user.value : this.user),
       createdDate: (createdDate != null ? createdDate.value : this.createdDate),
       updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
+      id: (id != null ? id.value : this.id),
       shop: (shop != null ? shop.value : this.shop),
       shopItem: (shopItem != null ? shopItem.value : this.shopItem),
+      shopItemSnapshot: (shopItemSnapshot != null
+          ? shopItemSnapshot.value
+          : this.shopItemSnapshot),
+      redeemed: (redeemed != null ? redeemed.value : this.redeemed),
+      redeemedBy: (redeemedBy != null ? redeemedBy.value : this.redeemedBy),
+      redeemedDate: (redeemedDate != null
+          ? redeemedDate.value
+          : this.redeemedDate),
     );
   }
 }
@@ -15399,6 +16577,132 @@ extension $ShopItem$UpdatedByExtension on ShopItem$UpdatedBy {
 }
 
 @JsonSerializable(explicitToJson: true)
+class ShopUserRole$BackOfficeUser {
+  const ShopUserRole$BackOfficeUser({required this.attr});
+
+  factory ShopUserRole$BackOfficeUser.fromJson(Map<String, dynamic> json) =>
+      _$ShopUserRole$BackOfficeUserFromJson(json);
+
+  static const toJsonFactory = _$ShopUserRole$BackOfficeUserToJson;
+  Map<String, dynamic> toJson() => _$ShopUserRole$BackOfficeUserToJson(this);
+
+  @JsonKey(name: 'attr')
+  final String attr;
+  static const fromJsonFactory = _$ShopUserRole$BackOfficeUserFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is ShopUserRole$BackOfficeUser &&
+            (identical(other.attr, attr) ||
+                const DeepCollectionEquality().equals(other.attr, attr)));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(attr) ^ runtimeType.hashCode;
+}
+
+extension $ShopUserRole$BackOfficeUserExtension on ShopUserRole$BackOfficeUser {
+  ShopUserRole$BackOfficeUser copyWith({String? attr}) {
+    return ShopUserRole$BackOfficeUser(attr: attr ?? this.attr);
+  }
+
+  ShopUserRole$BackOfficeUser copyWithWrapped({Wrapped<String>? attr}) {
+    return ShopUserRole$BackOfficeUser(
+      attr: (attr != null ? attr.value : this.attr),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class ShopWithRoles$CreatedBy {
+  const ShopWithRoles$CreatedBy({required this.attr});
+
+  factory ShopWithRoles$CreatedBy.fromJson(Map<String, dynamic> json) =>
+      _$ShopWithRoles$CreatedByFromJson(json);
+
+  static const toJsonFactory = _$ShopWithRoles$CreatedByToJson;
+  Map<String, dynamic> toJson() => _$ShopWithRoles$CreatedByToJson(this);
+
+  @JsonKey(name: 'attr')
+  final String attr;
+  static const fromJsonFactory = _$ShopWithRoles$CreatedByFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is ShopWithRoles$CreatedBy &&
+            (identical(other.attr, attr) ||
+                const DeepCollectionEquality().equals(other.attr, attr)));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(attr) ^ runtimeType.hashCode;
+}
+
+extension $ShopWithRoles$CreatedByExtension on ShopWithRoles$CreatedBy {
+  ShopWithRoles$CreatedBy copyWith({String? attr}) {
+    return ShopWithRoles$CreatedBy(attr: attr ?? this.attr);
+  }
+
+  ShopWithRoles$CreatedBy copyWithWrapped({Wrapped<String>? attr}) {
+    return ShopWithRoles$CreatedBy(
+      attr: (attr != null ? attr.value : this.attr),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class ShopWithRoles$UpdatedBy {
+  const ShopWithRoles$UpdatedBy({required this.attr});
+
+  factory ShopWithRoles$UpdatedBy.fromJson(Map<String, dynamic> json) =>
+      _$ShopWithRoles$UpdatedByFromJson(json);
+
+  static const toJsonFactory = _$ShopWithRoles$UpdatedByToJson;
+  Map<String, dynamic> toJson() => _$ShopWithRoles$UpdatedByToJson(this);
+
+  @JsonKey(name: 'attr')
+  final String attr;
+  static const fromJsonFactory = _$ShopWithRoles$UpdatedByFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is ShopWithRoles$UpdatedBy &&
+            (identical(other.attr, attr) ||
+                const DeepCollectionEquality().equals(other.attr, attr)));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(attr) ^ runtimeType.hashCode;
+}
+
+extension $ShopWithRoles$UpdatedByExtension on ShopWithRoles$UpdatedBy {
+  ShopWithRoles$UpdatedBy copyWith({String? attr}) {
+    return ShopWithRoles$UpdatedBy(attr: attr ?? this.attr);
+  }
+
+  ShopWithRoles$UpdatedBy copyWithWrapped({Wrapped<String>? attr}) {
+    return ShopWithRoles$UpdatedBy(
+      attr: (attr != null ? attr.value : this.attr),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class StepMission$CreatedBy {
   const StepMission$CreatedBy({required this.attr});
 
@@ -16708,6 +18012,84 @@ List<enums.CreatePopupStatus>? createPopupStatusNullableListFromJson(
       .toList();
 }
 
+String? createShopUserRoleRoleNullableToJson(
+  enums.CreateShopUserRoleRole? createShopUserRoleRole,
+) {
+  return createShopUserRoleRole?.value;
+}
+
+String? createShopUserRoleRoleToJson(
+  enums.CreateShopUserRoleRole createShopUserRoleRole,
+) {
+  return createShopUserRoleRole.value;
+}
+
+enums.CreateShopUserRoleRole createShopUserRoleRoleFromJson(
+  Object? createShopUserRoleRole, [
+  enums.CreateShopUserRoleRole? defaultValue,
+]) {
+  return enums.CreateShopUserRoleRole.values.firstWhereOrNull(
+        (e) => e.value == createShopUserRoleRole,
+      ) ??
+      defaultValue ??
+      enums.CreateShopUserRoleRole.swaggerGeneratedUnknown;
+}
+
+enums.CreateShopUserRoleRole? createShopUserRoleRoleNullableFromJson(
+  Object? createShopUserRoleRole, [
+  enums.CreateShopUserRoleRole? defaultValue,
+]) {
+  if (createShopUserRoleRole == null) {
+    return null;
+  }
+  return enums.CreateShopUserRoleRole.values.firstWhereOrNull(
+        (e) => e.value == createShopUserRoleRole,
+      ) ??
+      defaultValue;
+}
+
+String createShopUserRoleRoleExplodedListToJson(
+  List<enums.CreateShopUserRoleRole>? createShopUserRoleRole,
+) {
+  return createShopUserRoleRole?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> createShopUserRoleRoleListToJson(
+  List<enums.CreateShopUserRoleRole>? createShopUserRoleRole,
+) {
+  if (createShopUserRoleRole == null) {
+    return [];
+  }
+
+  return createShopUserRoleRole.map((e) => e.value!).toList();
+}
+
+List<enums.CreateShopUserRoleRole> createShopUserRoleRoleListFromJson(
+  List? createShopUserRoleRole, [
+  List<enums.CreateShopUserRoleRole>? defaultValue,
+]) {
+  if (createShopUserRoleRole == null) {
+    return defaultValue ?? [];
+  }
+
+  return createShopUserRoleRole
+      .map((e) => createShopUserRoleRoleFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.CreateShopUserRoleRole>? createShopUserRoleRoleNullableListFromJson(
+  List? createShopUserRoleRole, [
+  List<enums.CreateShopUserRoleRole>? defaultValue,
+]) {
+  if (createShopUserRoleRole == null) {
+    return defaultValue;
+  }
+
+  return createShopUserRoleRole
+      .map((e) => createShopUserRoleRoleFromJson(e.toString()))
+      .toList();
+}
+
 String? editShippingInfoStatusNullableToJson(
   enums.EditShippingInfoStatus? editShippingInfoStatus,
 ) {
@@ -17919,6 +19301,85 @@ List<enums.ShopItemStatus>? shopItemStatusNullableListFromJson(
       .toList();
 }
 
+String? shopItemPublicViewStatusNullableToJson(
+  enums.ShopItemPublicViewStatus? shopItemPublicViewStatus,
+) {
+  return shopItemPublicViewStatus?.value;
+}
+
+String? shopItemPublicViewStatusToJson(
+  enums.ShopItemPublicViewStatus shopItemPublicViewStatus,
+) {
+  return shopItemPublicViewStatus.value;
+}
+
+enums.ShopItemPublicViewStatus shopItemPublicViewStatusFromJson(
+  Object? shopItemPublicViewStatus, [
+  enums.ShopItemPublicViewStatus? defaultValue,
+]) {
+  return enums.ShopItemPublicViewStatus.values.firstWhereOrNull(
+        (e) => e.value == shopItemPublicViewStatus,
+      ) ??
+      defaultValue ??
+      enums.ShopItemPublicViewStatus.swaggerGeneratedUnknown;
+}
+
+enums.ShopItemPublicViewStatus? shopItemPublicViewStatusNullableFromJson(
+  Object? shopItemPublicViewStatus, [
+  enums.ShopItemPublicViewStatus? defaultValue,
+]) {
+  if (shopItemPublicViewStatus == null) {
+    return null;
+  }
+  return enums.ShopItemPublicViewStatus.values.firstWhereOrNull(
+        (e) => e.value == shopItemPublicViewStatus,
+      ) ??
+      defaultValue;
+}
+
+String shopItemPublicViewStatusExplodedListToJson(
+  List<enums.ShopItemPublicViewStatus>? shopItemPublicViewStatus,
+) {
+  return shopItemPublicViewStatus?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> shopItemPublicViewStatusListToJson(
+  List<enums.ShopItemPublicViewStatus>? shopItemPublicViewStatus,
+) {
+  if (shopItemPublicViewStatus == null) {
+    return [];
+  }
+
+  return shopItemPublicViewStatus.map((e) => e.value!).toList();
+}
+
+List<enums.ShopItemPublicViewStatus> shopItemPublicViewStatusListFromJson(
+  List? shopItemPublicViewStatus, [
+  List<enums.ShopItemPublicViewStatus>? defaultValue,
+]) {
+  if (shopItemPublicViewStatus == null) {
+    return defaultValue ?? [];
+  }
+
+  return shopItemPublicViewStatus
+      .map((e) => shopItemPublicViewStatusFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.ShopItemPublicViewStatus>?
+shopItemPublicViewStatusNullableListFromJson(
+  List? shopItemPublicViewStatus, [
+  List<enums.ShopItemPublicViewStatus>? defaultValue,
+]) {
+  if (shopItemPublicViewStatus == null) {
+    return defaultValue;
+  }
+
+  return shopItemPublicViewStatus
+      .map((e) => shopItemPublicViewStatusFromJson(e.toString()))
+      .toList();
+}
+
 String? shopPublicViewCategoriesNullableToJson(
   enums.ShopPublicViewCategories? shopPublicViewCategories,
 ) {
@@ -18073,6 +19534,315 @@ List<enums.ShopPublicViewStatus>? shopPublicViewStatusNullableListFromJson(
 
   return shopPublicViewStatus
       .map((e) => shopPublicViewStatusFromJson(e.toString()))
+      .toList();
+}
+
+String? shopUserRoleRoleNullableToJson(
+  enums.ShopUserRoleRole? shopUserRoleRole,
+) {
+  return shopUserRoleRole?.value;
+}
+
+String? shopUserRoleRoleToJson(enums.ShopUserRoleRole shopUserRoleRole) {
+  return shopUserRoleRole.value;
+}
+
+enums.ShopUserRoleRole shopUserRoleRoleFromJson(
+  Object? shopUserRoleRole, [
+  enums.ShopUserRoleRole? defaultValue,
+]) {
+  return enums.ShopUserRoleRole.values.firstWhereOrNull(
+        (e) => e.value == shopUserRoleRole,
+      ) ??
+      defaultValue ??
+      enums.ShopUserRoleRole.swaggerGeneratedUnknown;
+}
+
+enums.ShopUserRoleRole? shopUserRoleRoleNullableFromJson(
+  Object? shopUserRoleRole, [
+  enums.ShopUserRoleRole? defaultValue,
+]) {
+  if (shopUserRoleRole == null) {
+    return null;
+  }
+  return enums.ShopUserRoleRole.values.firstWhereOrNull(
+        (e) => e.value == shopUserRoleRole,
+      ) ??
+      defaultValue;
+}
+
+String shopUserRoleRoleExplodedListToJson(
+  List<enums.ShopUserRoleRole>? shopUserRoleRole,
+) {
+  return shopUserRoleRole?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> shopUserRoleRoleListToJson(
+  List<enums.ShopUserRoleRole>? shopUserRoleRole,
+) {
+  if (shopUserRoleRole == null) {
+    return [];
+  }
+
+  return shopUserRoleRole.map((e) => e.value!).toList();
+}
+
+List<enums.ShopUserRoleRole> shopUserRoleRoleListFromJson(
+  List? shopUserRoleRole, [
+  List<enums.ShopUserRoleRole>? defaultValue,
+]) {
+  if (shopUserRoleRole == null) {
+    return defaultValue ?? [];
+  }
+
+  return shopUserRoleRole
+      .map((e) => shopUserRoleRoleFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.ShopUserRoleRole>? shopUserRoleRoleNullableListFromJson(
+  List? shopUserRoleRole, [
+  List<enums.ShopUserRoleRole>? defaultValue,
+]) {
+  if (shopUserRoleRole == null) {
+    return defaultValue;
+  }
+
+  return shopUserRoleRole
+      .map((e) => shopUserRoleRoleFromJson(e.toString()))
+      .toList();
+}
+
+String? shopWithRolesCategoriesNullableToJson(
+  enums.ShopWithRolesCategories? shopWithRolesCategories,
+) {
+  return shopWithRolesCategories?.value;
+}
+
+String? shopWithRolesCategoriesToJson(
+  enums.ShopWithRolesCategories shopWithRolesCategories,
+) {
+  return shopWithRolesCategories.value;
+}
+
+enums.ShopWithRolesCategories shopWithRolesCategoriesFromJson(
+  Object? shopWithRolesCategories, [
+  enums.ShopWithRolesCategories? defaultValue,
+]) {
+  return enums.ShopWithRolesCategories.values.firstWhereOrNull(
+        (e) => e.value == shopWithRolesCategories,
+      ) ??
+      defaultValue ??
+      enums.ShopWithRolesCategories.swaggerGeneratedUnknown;
+}
+
+enums.ShopWithRolesCategories? shopWithRolesCategoriesNullableFromJson(
+  Object? shopWithRolesCategories, [
+  enums.ShopWithRolesCategories? defaultValue,
+]) {
+  if (shopWithRolesCategories == null) {
+    return null;
+  }
+  return enums.ShopWithRolesCategories.values.firstWhereOrNull(
+        (e) => e.value == shopWithRolesCategories,
+      ) ??
+      defaultValue;
+}
+
+String shopWithRolesCategoriesExplodedListToJson(
+  List<enums.ShopWithRolesCategories>? shopWithRolesCategories,
+) {
+  return shopWithRolesCategories?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> shopWithRolesCategoriesListToJson(
+  List<enums.ShopWithRolesCategories>? shopWithRolesCategories,
+) {
+  if (shopWithRolesCategories == null) {
+    return [];
+  }
+
+  return shopWithRolesCategories.map((e) => e.value!).toList();
+}
+
+List<enums.ShopWithRolesCategories> shopWithRolesCategoriesListFromJson(
+  List? shopWithRolesCategories, [
+  List<enums.ShopWithRolesCategories>? defaultValue,
+]) {
+  if (shopWithRolesCategories == null) {
+    return defaultValue ?? [];
+  }
+
+  return shopWithRolesCategories
+      .map((e) => shopWithRolesCategoriesFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.ShopWithRolesCategories>?
+shopWithRolesCategoriesNullableListFromJson(
+  List? shopWithRolesCategories, [
+  List<enums.ShopWithRolesCategories>? defaultValue,
+]) {
+  if (shopWithRolesCategories == null) {
+    return defaultValue;
+  }
+
+  return shopWithRolesCategories
+      .map((e) => shopWithRolesCategoriesFromJson(e.toString()))
+      .toList();
+}
+
+String? shopWithRolesStatusNullableToJson(
+  enums.ShopWithRolesStatus? shopWithRolesStatus,
+) {
+  return shopWithRolesStatus?.value;
+}
+
+String? shopWithRolesStatusToJson(
+  enums.ShopWithRolesStatus shopWithRolesStatus,
+) {
+  return shopWithRolesStatus.value;
+}
+
+enums.ShopWithRolesStatus shopWithRolesStatusFromJson(
+  Object? shopWithRolesStatus, [
+  enums.ShopWithRolesStatus? defaultValue,
+]) {
+  return enums.ShopWithRolesStatus.values.firstWhereOrNull(
+        (e) => e.value == shopWithRolesStatus,
+      ) ??
+      defaultValue ??
+      enums.ShopWithRolesStatus.swaggerGeneratedUnknown;
+}
+
+enums.ShopWithRolesStatus? shopWithRolesStatusNullableFromJson(
+  Object? shopWithRolesStatus, [
+  enums.ShopWithRolesStatus? defaultValue,
+]) {
+  if (shopWithRolesStatus == null) {
+    return null;
+  }
+  return enums.ShopWithRolesStatus.values.firstWhereOrNull(
+        (e) => e.value == shopWithRolesStatus,
+      ) ??
+      defaultValue;
+}
+
+String shopWithRolesStatusExplodedListToJson(
+  List<enums.ShopWithRolesStatus>? shopWithRolesStatus,
+) {
+  return shopWithRolesStatus?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> shopWithRolesStatusListToJson(
+  List<enums.ShopWithRolesStatus>? shopWithRolesStatus,
+) {
+  if (shopWithRolesStatus == null) {
+    return [];
+  }
+
+  return shopWithRolesStatus.map((e) => e.value!).toList();
+}
+
+List<enums.ShopWithRolesStatus> shopWithRolesStatusListFromJson(
+  List? shopWithRolesStatus, [
+  List<enums.ShopWithRolesStatus>? defaultValue,
+]) {
+  if (shopWithRolesStatus == null) {
+    return defaultValue ?? [];
+  }
+
+  return shopWithRolesStatus
+      .map((e) => shopWithRolesStatusFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.ShopWithRolesStatus>? shopWithRolesStatusNullableListFromJson(
+  List? shopWithRolesStatus, [
+  List<enums.ShopWithRolesStatus>? defaultValue,
+]) {
+  if (shopWithRolesStatus == null) {
+    return defaultValue;
+  }
+
+  return shopWithRolesStatus
+      .map((e) => shopWithRolesStatusFromJson(e.toString()))
+      .toList();
+}
+
+String? shopWithRolesRolesNullableToJson(
+  enums.ShopWithRolesRoles? shopWithRolesRoles,
+) {
+  return shopWithRolesRoles?.value;
+}
+
+String? shopWithRolesRolesToJson(enums.ShopWithRolesRoles shopWithRolesRoles) {
+  return shopWithRolesRoles.value;
+}
+
+enums.ShopWithRolesRoles shopWithRolesRolesFromJson(
+  Object? shopWithRolesRoles, [
+  enums.ShopWithRolesRoles? defaultValue,
+]) {
+  return enums.ShopWithRolesRoles.values.firstWhereOrNull(
+        (e) => e.value == shopWithRolesRoles,
+      ) ??
+      defaultValue ??
+      enums.ShopWithRolesRoles.swaggerGeneratedUnknown;
+}
+
+enums.ShopWithRolesRoles? shopWithRolesRolesNullableFromJson(
+  Object? shopWithRolesRoles, [
+  enums.ShopWithRolesRoles? defaultValue,
+]) {
+  if (shopWithRolesRoles == null) {
+    return null;
+  }
+  return enums.ShopWithRolesRoles.values.firstWhereOrNull(
+        (e) => e.value == shopWithRolesRoles,
+      ) ??
+      defaultValue;
+}
+
+String shopWithRolesRolesExplodedListToJson(
+  List<enums.ShopWithRolesRoles>? shopWithRolesRoles,
+) {
+  return shopWithRolesRoles?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> shopWithRolesRolesListToJson(
+  List<enums.ShopWithRolesRoles>? shopWithRolesRoles,
+) {
+  if (shopWithRolesRoles == null) {
+    return [];
+  }
+
+  return shopWithRolesRoles.map((e) => e.value!).toList();
+}
+
+List<enums.ShopWithRolesRoles> shopWithRolesRolesListFromJson(
+  List? shopWithRolesRoles, [
+  List<enums.ShopWithRolesRoles>? defaultValue,
+]) {
+  if (shopWithRolesRoles == null) {
+    return defaultValue ?? [];
+  }
+
+  return shopWithRolesRoles
+      .map((e) => shopWithRolesRolesFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.ShopWithRolesRoles>? shopWithRolesRolesNullableListFromJson(
+  List? shopWithRolesRoles, [
+  List<enums.ShopWithRolesRoles>? defaultValue,
+]) {
+  if (shopWithRolesRoles == null) {
+    return defaultValue;
+  }
+
+  return shopWithRolesRoles
+      .map((e) => shopWithRolesRolesFromJson(e.toString()))
       .toList();
 }
 
@@ -18356,173 +20126,6 @@ updateBackOfficeUserInfoRolesNullableListFromJson(
 
   return updateBackOfficeUserInfoRoles
       .map((e) => updateBackOfficeUserInfoRolesFromJson(e.toString()))
-      .toList();
-}
-
-String? userSettingLanguageNullableToJson(
-  enums.UserSettingLanguage? userSettingLanguage,
-) {
-  return userSettingLanguage?.value;
-}
-
-String? userSettingLanguageToJson(
-  enums.UserSettingLanguage userSettingLanguage,
-) {
-  return userSettingLanguage.value;
-}
-
-enums.UserSettingLanguage userSettingLanguageFromJson(
-  Object? userSettingLanguage, [
-  enums.UserSettingLanguage? defaultValue,
-]) {
-  return enums.UserSettingLanguage.values.firstWhereOrNull(
-        (e) => e.value == userSettingLanguage,
-      ) ??
-      defaultValue ??
-      enums.UserSettingLanguage.swaggerGeneratedUnknown;
-}
-
-enums.UserSettingLanguage? userSettingLanguageNullableFromJson(
-  Object? userSettingLanguage, [
-  enums.UserSettingLanguage? defaultValue,
-]) {
-  if (userSettingLanguage == null) {
-    return null;
-  }
-  return enums.UserSettingLanguage.values.firstWhereOrNull(
-        (e) => e.value == userSettingLanguage,
-      ) ??
-      defaultValue;
-}
-
-String userSettingLanguageExplodedListToJson(
-  List<enums.UserSettingLanguage>? userSettingLanguage,
-) {
-  return userSettingLanguage?.map((e) => e.value!).join(',') ?? '';
-}
-
-List<String> userSettingLanguageListToJson(
-  List<enums.UserSettingLanguage>? userSettingLanguage,
-) {
-  if (userSettingLanguage == null) {
-    return [];
-  }
-
-  return userSettingLanguage.map((e) => e.value!).toList();
-}
-
-List<enums.UserSettingLanguage> userSettingLanguageListFromJson(
-  List? userSettingLanguage, [
-  List<enums.UserSettingLanguage>? defaultValue,
-]) {
-  if (userSettingLanguage == null) {
-    return defaultValue ?? [];
-  }
-
-  return userSettingLanguage
-      .map((e) => userSettingLanguageFromJson(e.toString()))
-      .toList();
-}
-
-List<enums.UserSettingLanguage>? userSettingLanguageNullableListFromJson(
-  List? userSettingLanguage, [
-  List<enums.UserSettingLanguage>? defaultValue,
-]) {
-  if (userSettingLanguage == null) {
-    return defaultValue;
-  }
-
-  return userSettingLanguage
-      .map((e) => userSettingLanguageFromJson(e.toString()))
-      .toList();
-}
-
-String? apiV1UsersSettingsLanguagePostLanguageNullableToJson(
-  enums.ApiV1UsersSettingsLanguagePostLanguage?
-  apiV1UsersSettingsLanguagePostLanguage,
-) {
-  return apiV1UsersSettingsLanguagePostLanguage?.value;
-}
-
-String? apiV1UsersSettingsLanguagePostLanguageToJson(
-  enums.ApiV1UsersSettingsLanguagePostLanguage
-  apiV1UsersSettingsLanguagePostLanguage,
-) {
-  return apiV1UsersSettingsLanguagePostLanguage.value;
-}
-
-enums.ApiV1UsersSettingsLanguagePostLanguage
-apiV1UsersSettingsLanguagePostLanguageFromJson(
-  Object? apiV1UsersSettingsLanguagePostLanguage, [
-  enums.ApiV1UsersSettingsLanguagePostLanguage? defaultValue,
-]) {
-  return enums.ApiV1UsersSettingsLanguagePostLanguage.values.firstWhereOrNull(
-        (e) => e.value == apiV1UsersSettingsLanguagePostLanguage,
-      ) ??
-      defaultValue ??
-      enums.ApiV1UsersSettingsLanguagePostLanguage.swaggerGeneratedUnknown;
-}
-
-enums.ApiV1UsersSettingsLanguagePostLanguage?
-apiV1UsersSettingsLanguagePostLanguageNullableFromJson(
-  Object? apiV1UsersSettingsLanguagePostLanguage, [
-  enums.ApiV1UsersSettingsLanguagePostLanguage? defaultValue,
-]) {
-  if (apiV1UsersSettingsLanguagePostLanguage == null) {
-    return null;
-  }
-  return enums.ApiV1UsersSettingsLanguagePostLanguage.values.firstWhereOrNull(
-        (e) => e.value == apiV1UsersSettingsLanguagePostLanguage,
-      ) ??
-      defaultValue;
-}
-
-String apiV1UsersSettingsLanguagePostLanguageExplodedListToJson(
-  List<enums.ApiV1UsersSettingsLanguagePostLanguage>?
-  apiV1UsersSettingsLanguagePostLanguage,
-) {
-  return apiV1UsersSettingsLanguagePostLanguage
-          ?.map((e) => e.value!)
-          .join(',') ??
-      '';
-}
-
-List<String> apiV1UsersSettingsLanguagePostLanguageListToJson(
-  List<enums.ApiV1UsersSettingsLanguagePostLanguage>?
-  apiV1UsersSettingsLanguagePostLanguage,
-) {
-  if (apiV1UsersSettingsLanguagePostLanguage == null) {
-    return [];
-  }
-
-  return apiV1UsersSettingsLanguagePostLanguage.map((e) => e.value!).toList();
-}
-
-List<enums.ApiV1UsersSettingsLanguagePostLanguage>
-apiV1UsersSettingsLanguagePostLanguageListFromJson(
-  List? apiV1UsersSettingsLanguagePostLanguage, [
-  List<enums.ApiV1UsersSettingsLanguagePostLanguage>? defaultValue,
-]) {
-  if (apiV1UsersSettingsLanguagePostLanguage == null) {
-    return defaultValue ?? [];
-  }
-
-  return apiV1UsersSettingsLanguagePostLanguage
-      .map((e) => apiV1UsersSettingsLanguagePostLanguageFromJson(e.toString()))
-      .toList();
-}
-
-List<enums.ApiV1UsersSettingsLanguagePostLanguage>?
-apiV1UsersSettingsLanguagePostLanguageNullableListFromJson(
-  List? apiV1UsersSettingsLanguagePostLanguage, [
-  List<enums.ApiV1UsersSettingsLanguagePostLanguage>? defaultValue,
-]) {
-  if (apiV1UsersSettingsLanguagePostLanguage == null) {
-    return defaultValue;
-  }
-
-  return apiV1UsersSettingsLanguagePostLanguage
-      .map((e) => apiV1UsersSettingsLanguagePostLanguageFromJson(e.toString()))
       .toList();
 }
 

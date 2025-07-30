@@ -41,12 +41,20 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
-  Future<Response<List<ShopPublicView>>> _apiV1ShopsGet() {
+  Future<Response<List<ShopPublicView>>> _apiV1ShopsGet({
+    String? name,
+    String? category,
+  }) {
     final Uri $url = Uri.parse('/api/v1/shops');
+    final Map<String, dynamic> $params = <String, dynamic>{
+      'name': name,
+      'category': category,
+    };
     final Request $request = Request(
       'GET',
       $url,
       client.baseUrl,
+      parameters: $params,
     );
     return client.send<List<ShopPublicView>, ShopPublicView>($request);
   }
@@ -85,6 +93,18 @@ final class _$Walkwingapi extends Walkwingapi {
       client.baseUrl,
     );
     return client.send<dynamic, dynamic>($request);
+  }
+
+  @override
+  Future<Response<List<ShopItemPublicView>>> _apiV1ShopsShopIdShopItemsGet(
+      {required String? shopId}) {
+    final Uri $url = Uri.parse('/api/v1/shops/${shopId}/shop-items');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<List<ShopItemPublicView>, ShopItemPublicView>($request);
   }
 
   @override
@@ -156,22 +176,6 @@ final class _$Walkwingapi extends Walkwingapi {
       client.baseUrl,
     );
     return client.send<dynamic, dynamic>($request);
-  }
-
-  @override
-  Future<Response<User>> _apiV1UsersSettingsLanguagePost(
-      {required String? language}) {
-    final Uri $url = Uri.parse('/api/v1/users/settings/language');
-    final Map<String, dynamic> $params = <String, dynamic>{
-      'language': language
-    };
-    final Request $request = Request(
-      'POST',
-      $url,
-      client.baseUrl,
-      parameters: $params,
-    );
-    return client.send<User, User>($request);
   }
 
   @override
@@ -362,7 +366,7 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
-  Future<Response<Shop>> _apiV1BackOfficeShopsShopIdGet(
+  Future<Response<ShopWithRoles>> _apiV1BackOfficeShopsShopIdGet(
       {required String? shopId}) {
     final Uri $url = Uri.parse('/api/v1/back-office/shops/${shopId}');
     final Request $request = Request(
@@ -370,7 +374,7 @@ final class _$Walkwingapi extends Walkwingapi {
       $url,
       client.baseUrl,
     );
-    return client.send<Shop, Shop>($request);
+    return client.send<ShopWithRoles, ShopWithRoles>($request);
   }
 
   @override
@@ -484,6 +488,94 @@ final class _$Walkwingapi extends Walkwingapi {
       multipart: true,
     );
     return client.send<ShopItem, ShopItem>($request);
+  }
+
+  @override
+  Future<Response<List<ShopItemListItem>>>
+      _apiV1BackOfficeShopsShopIdShopItemsListGet({required String? shopId}) {
+    final Uri $url =
+        Uri.parse('/api/v1/back-office/shops/${shopId}/shop-items/list');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<List<ShopItemListItem>, ShopItemListItem>($request);
+  }
+
+  @override
+  Future<Response<CustomizedPageUserShopItem>>
+      _apiV1BackOfficeShopsShopIdUserShopItemsGet({
+    required String? shopId,
+    String? orderBy,
+    String? username,
+    String? shopItemId,
+    int? page,
+    int? size,
+  }) {
+    final Uri $url =
+        Uri.parse('/api/v1/back-office/shops/${shopId}/user-shop-items');
+    final Map<String, dynamic> $params = <String, dynamic>{
+      'order_by': orderBy,
+      'username': username,
+      'shop_item_id': shopItemId,
+      'page': page,
+      'size': size,
+    };
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      parameters: $params,
+    );
+    return client
+        .send<CustomizedPageUserShopItem, CustomizedPageUserShopItem>($request);
+  }
+
+  @override
+  Future<Response<List<ShopUserRole>>>
+      _apiV1BackOfficeShopsShopIdShopUserRolesGet({required String? shopId}) {
+    final Uri $url =
+        Uri.parse('/api/v1/back-office/shops/${shopId}/shop-user-roles');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<List<ShopUserRole>, ShopUserRole>($request);
+  }
+
+  @override
+  Future<Response<ShopUserRole>> _apiV1BackOfficeShopsShopIdShopUserRolesPost({
+    required String? shopId,
+    required CreateShopUserRole? body,
+  }) {
+    final Uri $url =
+        Uri.parse('/api/v1/back-office/shops/${shopId}/shop-user-roles');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+    );
+    return client.send<ShopUserRole, ShopUserRole>($request);
+  }
+
+  @override
+  Future<Response<ShopUserRole>>
+      _apiV1BackOfficeShopsShopIdShopUserRolesRoleIdDelete({
+    required String? shopId,
+    required String? roleId,
+  }) {
+    final Uri $url = Uri.parse(
+        '/api/v1/back-office/shops/${shopId}/shop-user-roles/${roleId}');
+    final Request $request = Request(
+      'DELETE',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<ShopUserRole, ShopUserRole>($request);
   }
 
   @override
@@ -1371,6 +1463,19 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
+  Future<Response<List<BackOfficeUserListItem>>>
+      _apiV1BackOfficeBackOfficeUsersListGet() {
+    final Uri $url = Uri.parse('/api/v1/back-office/back-office-users/list');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+    );
+    return client
+        .send<List<BackOfficeUserListItem>, BackOfficeUserListItem>($request);
+  }
+
+  @override
   Future<Response<BackOfficeUser>>
       _apiV1BackOfficeBackOfficeUsersBackOfficeUserIdGet(
           {required String? backOfficeUserId}) {
@@ -2214,6 +2319,39 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
+  Future<Response<CustomizedPageUserShopItem>> _apiV1UserShopItemsGet({
+    int? page,
+    int? size,
+  }) {
+    final Uri $url = Uri.parse('/api/v1/user-shop-items');
+    final Map<String, dynamic> $params = <String, dynamic>{
+      'page': page,
+      'size': size,
+    };
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      parameters: $params,
+    );
+    return client
+        .send<CustomizedPageUserShopItem, CustomizedPageUserShopItem>($request);
+  }
+
+  @override
+  Future<Response<UserShopItem>> _apiV1UserShopItemsUserShopItemIdRedeemPost(
+      {required String? userShopItemId}) {
+    final Uri $url =
+        Uri.parse('/api/v1/user-shop-items/${userShopItemId}/redeem');
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<UserShopItem, UserShopItem>($request);
+  }
+
+  @override
   Future<Response<List<GashaponMachinePublicView>>>
       _apiV1GashaponMachinesGet() {
     final Uri $url = Uri.parse('/api/v1/gashapon-machines');
@@ -2503,18 +2641,18 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
-  Future<Response<List<ShopItem>>> _apiV1ShopItemsGet() {
+  Future<Response<List<ShopItemPublicView>>> _apiV1ShopItemsGet() {
     final Uri $url = Uri.parse('/api/v1/shop-items');
     final Request $request = Request(
       'GET',
       $url,
       client.baseUrl,
     );
-    return client.send<List<ShopItem>, ShopItem>($request);
+    return client.send<List<ShopItemPublicView>, ShopItemPublicView>($request);
   }
 
   @override
-  Future<Response<ShopItem>> _apiV1ShopItemsShopItemIdGet(
+  Future<Response<ShopItemPublicView>> _apiV1ShopItemsShopItemIdGet(
       {required String? shopItemId}) {
     final Uri $url = Uri.parse('/api/v1/shop-items/${shopItemId}');
     final Request $request = Request(
@@ -2522,7 +2660,7 @@ final class _$Walkwingapi extends Walkwingapi {
       $url,
       client.baseUrl,
     );
-    return client.send<ShopItem, ShopItem>($request);
+    return client.send<ShopItemPublicView, ShopItemPublicView>($request);
   }
 
   @override

@@ -77,6 +77,28 @@ Map<String, dynamic> _$BackOfficeUserToJson(BackOfficeUser instance) =>
       'last_login_date': instance.lastLoginDate.toIso8601String(),
     };
 
+BackOfficeUserListItem _$BackOfficeUserListItemFromJson(
+        Map<String, dynamic> json) =>
+    BackOfficeUserListItem(
+      id: json['id'] as String,
+      createdDate: DateTime.parse(json['created_date'] as String),
+      updatedDate: DateTime.parse(json['updated_date'] as String),
+      username: json['username'] as String,
+      firstName: json['first_name'],
+      lastName: json['last_name'],
+    );
+
+Map<String, dynamic> _$BackOfficeUserListItemToJson(
+        BackOfficeUserListItem instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'created_date': instance.createdDate.toIso8601String(),
+      'updated_date': instance.updatedDate.toIso8601String(),
+      'username': instance.username,
+      'first_name': instance.firstName,
+      'last_name': instance.lastName,
+    };
+
 BackOfficeUserSetupPassword _$BackOfficeUserSetupPasswordFromJson(
         Map<String, dynamic> json) =>
     BackOfficeUserSetupPassword(
@@ -768,6 +790,18 @@ Map<String, dynamic> _$CreatePopupToJson(CreatePopup instance) =>
       'ended_date': instance.endedDate.toIso8601String(),
     };
 
+CreateShopUserRole _$CreateShopUserRoleFromJson(Map<String, dynamic> json) =>
+    CreateShopUserRole(
+      role: createShopUserRoleRoleFromJson(json['role']),
+      backOfficeUser: json['back_office_user'] as String,
+    );
+
+Map<String, dynamic> _$CreateShopUserRoleToJson(CreateShopUserRole instance) =>
+    <String, dynamic>{
+      'role': createShopUserRoleRoleToJson(instance.role),
+      'back_office_user': instance.backOfficeUser,
+    };
+
 CreateStepMission _$CreateStepMissionFromJson(Map<String, dynamic> json) =>
     CreateStepMission(
       type: json['type'],
@@ -1121,6 +1155,29 @@ CustomizedPageUserGashaponReward _$CustomizedPageUserGashaponRewardFromJson(
 
 Map<String, dynamic> _$CustomizedPageUserGashaponRewardToJson(
         CustomizedPageUserGashaponReward instance) =>
+    <String, dynamic>{
+      'items': instance.items.map((e) => e.toJson()).toList(),
+      'total': instance.total,
+      'page': instance.page,
+      'size': instance.size,
+      'pages': instance.pages,
+    };
+
+CustomizedPageUserShopItem _$CustomizedPageUserShopItemFromJson(
+        Map<String, dynamic> json) =>
+    CustomizedPageUserShopItem(
+      items: (json['items'] as List<dynamic>?)
+              ?.map((e) => UserShopItem.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          [],
+      total: json['total'],
+      page: json['page'],
+      size: json['size'],
+      pages: json['pages'],
+    );
+
+Map<String, dynamic> _$CustomizedPageUserShopItemToJson(
+        CustomizedPageUserShopItem instance) =>
     <String, dynamic>{
       'items': instance.items.map((e) => e.toJson()).toList(),
       'total': instance.total,
@@ -1657,7 +1714,9 @@ ShopItem _$ShopItemFromJson(Map<String, dynamic> json) => ShopItem(
       description: json['description'] as Object,
       stockAmount: (json['stock_amount'] as num).toInt(),
       price: (json['price'] as num).toInt(),
+      carbonPrice: (json['carbon_price'] as num).toDouble(),
       purchaseLimit: (json['purchase_limit'] as num).toInt(),
+      redeemInfo: json['redeem_info'],
       status: shopItemStatusFromJson(json['status']),
       id: json['id'] as String,
       createdDate: DateTime.parse(json['created_date'] as String),
@@ -1674,7 +1733,9 @@ Map<String, dynamic> _$ShopItemToJson(ShopItem instance) => <String, dynamic>{
       'description': instance.description,
       'stock_amount': instance.stockAmount,
       'price': instance.price,
+      'carbon_price': instance.carbonPrice,
       'purchase_limit': instance.purchaseLimit,
+      'redeem_info': instance.redeemInfo,
       'status': shopItemStatusToJson(instance.status),
       'id': instance.id,
       'created_date': instance.createdDate.toIso8601String(),
@@ -1682,6 +1743,68 @@ Map<String, dynamic> _$ShopItemToJson(ShopItem instance) => <String, dynamic>{
       'shop': instance.shop.toJson(),
       'created_by': instance.createdBy.toJson(),
       'updated_by': instance.updatedBy.toJson(),
+    };
+
+ShopItemListItem _$ShopItemListItemFromJson(Map<String, dynamic> json) =>
+    ShopItemListItem(
+      id: json['id'] as String,
+      createdDate: DateTime.parse(json['created_date'] as String),
+      updatedDate: DateTime.parse(json['updated_date'] as String),
+      name: json['name'] as Object,
+    );
+
+Map<String, dynamic> _$ShopItemListItemToJson(ShopItemListItem instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'created_date': instance.createdDate.toIso8601String(),
+      'updated_date': instance.updatedDate.toIso8601String(),
+      'name': instance.name,
+    };
+
+ShopItemPublicView _$ShopItemPublicViewFromJson(Map<String, dynamic> json) =>
+    ShopItemPublicView(
+      name: json['name'] as Object,
+      description: json['description'] as Object,
+      stockAmount: (json['stock_amount'] as num).toInt(),
+      price: (json['price'] as num).toInt(),
+      carbonPrice: (json['carbon_price'] as num).toDouble(),
+      purchaseLimit: (json['purchase_limit'] as num).toInt(),
+      redeemInfo: json['redeem_info'],
+      status: shopItemPublicViewStatusFromJson(json['status']),
+      id: json['id'] as String,
+      createdDate: DateTime.parse(json['created_date'] as String),
+      updatedDate: DateTime.parse(json['updated_date'] as String),
+    );
+
+Map<String, dynamic> _$ShopItemPublicViewToJson(ShopItemPublicView instance) =>
+    <String, dynamic>{
+      'name': instance.name,
+      'description': instance.description,
+      'stock_amount': instance.stockAmount,
+      'price': instance.price,
+      'carbon_price': instance.carbonPrice,
+      'purchase_limit': instance.purchaseLimit,
+      'redeem_info': instance.redeemInfo,
+      'status': shopItemPublicViewStatusToJson(instance.status),
+      'id': instance.id,
+      'created_date': instance.createdDate.toIso8601String(),
+      'updated_date': instance.updatedDate.toIso8601String(),
+    };
+
+ShopItemSnapshot _$ShopItemSnapshotFromJson(Map<String, dynamic> json) =>
+    ShopItemSnapshot(
+      name: json['name'] as Object,
+      description: json['description'] as Object,
+      price: (json['price'] as num).toInt(),
+      carbonPrice: (json['carbon_price'] as num).toDouble(),
+    );
+
+Map<String, dynamic> _$ShopItemSnapshotToJson(ShopItemSnapshot instance) =>
+    <String, dynamic>{
+      'name': instance.name,
+      'description': instance.description,
+      'price': instance.price,
+      'carbon_price': instance.carbonPrice,
     };
 
 ShopPublicView _$ShopPublicViewFromJson(Map<String, dynamic> json) =>
@@ -1712,6 +1835,62 @@ Map<String, dynamic> _$ShopPublicViewToJson(ShopPublicView instance) =>
       'id': instance.id,
       'created_date': instance.createdDate.toIso8601String(),
       'updated_date': instance.updatedDate.toIso8601String(),
+    };
+
+ShopUserRole _$ShopUserRoleFromJson(Map<String, dynamic> json) => ShopUserRole(
+      id: json['id'] as String,
+      createdDate: DateTime.parse(json['created_date'] as String),
+      updatedDate: DateTime.parse(json['updated_date'] as String),
+      role: shopUserRoleRoleFromJson(json['role']),
+      backOfficeUser: ShopUserRole$BackOfficeUser.fromJson(
+          json['back_office_user'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$ShopUserRoleToJson(ShopUserRole instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'created_date': instance.createdDate.toIso8601String(),
+      'updated_date': instance.updatedDate.toIso8601String(),
+      'role': shopUserRoleRoleToJson(instance.role),
+      'back_office_user': instance.backOfficeUser.toJson(),
+    };
+
+ShopWithRoles _$ShopWithRolesFromJson(Map<String, dynamic> json) =>
+    ShopWithRoles(
+      name: json['name'] as Object,
+      description: json['description'] as Object,
+      categories:
+          shopWithRolesCategoriesListFromJson(json['categories'] as List?),
+      status: shopWithRolesStatusFromJson(json['status']),
+      socialMedias: (json['social_medias'] as List<dynamic>?)
+              ?.map((e) => SocialMedia.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          [],
+      location: Location.fromJson(json['location'] as Map<String, dynamic>),
+      id: json['id'] as String,
+      createdDate: DateTime.parse(json['created_date'] as String),
+      updatedDate: DateTime.parse(json['updated_date'] as String),
+      createdBy: ShopWithRoles$CreatedBy.fromJson(
+          json['created_by'] as Map<String, dynamic>),
+      updatedBy: ShopWithRoles$UpdatedBy.fromJson(
+          json['updated_by'] as Map<String, dynamic>),
+      roles: shopWithRolesRolesListFromJson(json['roles'] as List?),
+    );
+
+Map<String, dynamic> _$ShopWithRolesToJson(ShopWithRoles instance) =>
+    <String, dynamic>{
+      'name': instance.name,
+      'description': instance.description,
+      'categories': shopWithRolesCategoriesListToJson(instance.categories),
+      'status': shopWithRolesStatusToJson(instance.status),
+      'social_medias': instance.socialMedias.map((e) => e.toJson()).toList(),
+      'location': instance.location.toJson(),
+      'id': instance.id,
+      'created_date': instance.createdDate.toIso8601String(),
+      'updated_date': instance.updatedDate.toIso8601String(),
+      'created_by': instance.createdBy.toJson(),
+      'updated_by': instance.updatedBy.toJson(),
+      'roles': shopWithRolesRolesListToJson(instance.roles),
     };
 
 SignIn _$SignInFromJson(Map<String, dynamic> json) => SignIn(
@@ -1963,7 +2142,6 @@ User _$UserFromJson(Map<String, dynamic> json) => User(
       isCompletedSignup: json['is_completed_signup'] as bool,
       isVerify: json['is_verify'] as bool,
       lastLoginDate: DateTime.parse(json['last_login_date'] as String),
-      setting: UserSetting.fromJson(json['setting'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
@@ -1985,7 +2163,6 @@ Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
       'is_completed_signup': instance.isCompletedSignup,
       'is_verify': instance.isVerify,
       'last_login_date': instance.lastLoginDate.toIso8601String(),
-      'setting': instance.setting.toJson(),
     };
 
 UserChallengeProgressPublicView _$UserChallengeProgressPublicViewFromJson(
@@ -2034,26 +2211,19 @@ Map<String, dynamic> _$UserGashaponRewardToJson(UserGashaponReward instance) =>
       'shipping_info': instance.shippingInfo,
     };
 
-UserSetting _$UserSettingFromJson(Map<String, dynamic> json) => UserSetting(
-      language: userSettingLanguageFromJson(json['language']),
-      updatedDate: json['updated_date'] == null
-          ? null
-          : DateTime.parse(json['updated_date'] as String),
-    );
-
-Map<String, dynamic> _$UserSettingToJson(UserSetting instance) =>
-    <String, dynamic>{
-      'language': userSettingLanguageToJson(instance.language),
-      'updated_date': instance.updatedDate?.toIso8601String(),
-    };
-
 UserShopItem _$UserShopItemFromJson(Map<String, dynamic> json) => UserShopItem(
       user: UserShopItem$User.fromJson(json['user'] as Map<String, dynamic>),
       createdDate: DateTime.parse(json['created_date'] as String),
       updatedDate: DateTime.parse(json['updated_date'] as String),
+      id: json['id'] as String,
       shop: UserShopItem$Shop.fromJson(json['shop'] as Map<String, dynamic>),
       shopItem: UserShopItem$ShopItem.fromJson(
           json['shop_item'] as Map<String, dynamic>),
+      shopItemSnapshot: ShopItemSnapshot.fromJson(
+          json['shop_item_snapshot'] as Map<String, dynamic>),
+      redeemed: json['redeemed'] as bool,
+      redeemedBy: json['redeemed_by'],
+      redeemedDate: json['redeemed_date'],
     );
 
 Map<String, dynamic> _$UserShopItemToJson(UserShopItem instance) =>
@@ -2061,8 +2231,13 @@ Map<String, dynamic> _$UserShopItemToJson(UserShopItem instance) =>
       'user': instance.user.toJson(),
       'created_date': instance.createdDate.toIso8601String(),
       'updated_date': instance.updatedDate.toIso8601String(),
+      'id': instance.id,
       'shop': instance.shop.toJson(),
       'shop_item': instance.shopItem.toJson(),
+      'shop_item_snapshot': instance.shopItemSnapshot.toJson(),
+      'redeemed': instance.redeemed,
+      'redeemed_by': instance.redeemedBy,
+      'redeemed_date': instance.redeemedDate,
     };
 
 ValidationError _$ValidationErrorFromJson(Map<String, dynamic> json) =>
@@ -2394,6 +2569,42 @@ ShopItem$UpdatedBy _$ShopItem$UpdatedByFromJson(Map<String, dynamic> json) =>
     );
 
 Map<String, dynamic> _$ShopItem$UpdatedByToJson(ShopItem$UpdatedBy instance) =>
+    <String, dynamic>{
+      'attr': instance.attr,
+    };
+
+ShopUserRole$BackOfficeUser _$ShopUserRole$BackOfficeUserFromJson(
+        Map<String, dynamic> json) =>
+    ShopUserRole$BackOfficeUser(
+      attr: json['attr'] as String,
+    );
+
+Map<String, dynamic> _$ShopUserRole$BackOfficeUserToJson(
+        ShopUserRole$BackOfficeUser instance) =>
+    <String, dynamic>{
+      'attr': instance.attr,
+    };
+
+ShopWithRoles$CreatedBy _$ShopWithRoles$CreatedByFromJson(
+        Map<String, dynamic> json) =>
+    ShopWithRoles$CreatedBy(
+      attr: json['attr'] as String,
+    );
+
+Map<String, dynamic> _$ShopWithRoles$CreatedByToJson(
+        ShopWithRoles$CreatedBy instance) =>
+    <String, dynamic>{
+      'attr': instance.attr,
+    };
+
+ShopWithRoles$UpdatedBy _$ShopWithRoles$UpdatedByFromJson(
+        Map<String, dynamic> json) =>
+    ShopWithRoles$UpdatedBy(
+      attr: json['attr'] as String,
+    );
+
+Map<String, dynamic> _$ShopWithRoles$UpdatedByToJson(
+        ShopWithRoles$UpdatedBy instance) =>
     <String, dynamic>{
       'attr': instance.attr,
     };
