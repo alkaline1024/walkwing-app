@@ -55,7 +55,7 @@ class HomeController extends GetxController {
         final midnight = DateTime(now.year, now.month, now.day);
 
         // Only claim coins for unclaimed steps
-        final result = await _healthRepository.claimTodayCoins(
+        final result = await _healthRepository.claimCoins(
           healthTrackerId: user.healthTracker,
           steps: unclaimedSteps,
           speed: 1,

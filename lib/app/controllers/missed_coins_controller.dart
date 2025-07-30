@@ -53,13 +53,16 @@ class MissedCoinsController extends GetxController {
       };
 
       final unclaimedSteps = healthSteps - claimedSteps;
-      final coins = CoinCalculator.calculateWWCoins(unclaimedSteps);
-      final canClaim = coins > 0;
-      final claimed = coins <= 0;
+      final unclaimedCoins = CoinCalculator.calculateWWCoins(unclaimedSteps);
+      final canClaim = unclaimedCoins > 0;
+      final claimed = unclaimedCoins <= 0;
+      final coins = unclaimedCoins;
 
       logger.d('Day ${DateFormat('yyyy-MM-dd').format(start)}: '
           'health=$healthSteps, claimedSteps=$claimedSteps, '
-          'unclaimed=$unclaimedSteps, canClaim=$canClaim, claimed=$claimed');
+          'unclaimedCoins=$unclaimedCoins, '
+          'unclaimedSteps=$unclaimedSteps, '
+          'canClaim=$canClaim, claimed=$claimed');
 
       days.add(
         StepTransactions(
@@ -127,7 +130,7 @@ class MissedCoinsController extends GetxController {
         .subtract(const Duration(milliseconds: 1));
 
     // Only claim for unclaimed steps
-    final result = await _healthRepository.claimTodayCoins(
+    final result = await _healthRepository.claimCoins(
       healthTrackerId: user!.healthTracker,
       steps: day.unclaimedSteps, // Use unclaimed steps instead of total steps
       speed: 1,

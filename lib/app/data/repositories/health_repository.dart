@@ -59,7 +59,10 @@ class HealthRepository {
               0;
         } else if (Platform.isAndroid) {
           steps = await _getStepsWithFilterAndroid(
-              start, end, recordingMethodFilter);
+            start,
+            end,
+            recordingMethodFilter,
+          );
         }
 
         logger.d('Fetched $steps steps from device');
@@ -199,8 +202,8 @@ class HealthRepository {
     }
   }
 
-  /// Claim today's coins by creating a health transaction
-  Future<Result<int>> claimTodayCoins({
+  /// Claim coins by creating a health transaction
+  Future<Result<int>> claimCoins({
     required String healthTrackerId,
     required int steps,
     required double speed,
