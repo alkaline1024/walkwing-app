@@ -23,6 +23,20 @@ class MissedCoinsController extends GetxController {
   final RxList<StepTransactions> missedDays = <StepTransactions>[].obs;
   final RxBool isLoading = false.obs;
 
+  /// Fetches the user's missed days (up to the last 3 days) for which coins
+  /// can be claimed.
+  ///
+  /// For each of the last 3 days (excluding today), this method:
+  /// - Retrieves the total steps walked from the health repository.
+  /// - If no steps were walked, marks the day as not claimable.
+  /// - Otherwise, fetches the number of steps already claimed for that day.
+  /// - Calculates unclaimed steps and the corresponding WW coins.
+  /// - Determines if the day is claimable (i.e., if there are unclaimed coins).
+  /// - Adds a [StepTransactions] entry for each day, indicating its claim
+  /// status and coin value.
+  ///
+  /// The results are stored in [missedDays], and [isLoading]
+  /// is used to indicate loading state.
   Future<void> fetchMissedDays() async {
     isLoading.value = true;
     final now = DateTime.now();
@@ -41,6 +55,21 @@ class MissedCoinsController extends GetxController {
         Ok<int>() => healthStepsResult.value,
         Error<int>() => 0,
       };
+
+      // If no steps were walked, mark as not claimable.
+      if (healthSteps <= 0) {
+        days.add(
+          StepTransactions(
+            date: start,
+            steps: healthSteps,
+            unclaimedSteps: 0,
+            canClaim: false,
+            claimed: false,
+            coins: 0,
+          ),
+        );
+        continue;
+      }
 
       final claimedStepsResult = await _fetchClaimedStepsForDate(
         healthTrackerId: healthTrackerId,
