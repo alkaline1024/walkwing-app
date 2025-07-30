@@ -177,11 +177,11 @@ abstract class CleanedShopItemData with _$CleanedShopItemData {
       status: json['status']?.toString() ?? 'unknown',
       imageUrl: json['image_url']?.toString() ?? '',
       shop: ShopReference.fromJsonSafe(
-          json['shop'] as Map<String, dynamic>? ?? {}),
+          json['shop'] as Map<String, dynamic>? ?? {},),
       createdBy: CreatedByReference.fromJsonSafe(
-          json['created_by'] as Map<String, dynamic>? ?? {}),
+          json['created_by'] as Map<String, dynamic>? ?? {},),
       updatedBy: UpdatedByReference.fromJsonSafe(
-          json['updated_by'] as Map<String, dynamic>? ?? {}),
+          json['updated_by'] as Map<String, dynamic>? ?? {},),
       createdDate: json['created_date'] != null
           ? DateTime.tryParse(json['created_date'].toString()) ?? DateTime.now()
           : DateTime.now(),
