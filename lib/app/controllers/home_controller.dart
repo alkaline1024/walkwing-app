@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:walkwing/app/controllers/health_controller.dart';
+import 'package:walkwing/app/data/repositories/health_repository.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
 import 'package:walkwing/app/data/repositories/wallet_repository.dart';
 import 'package:walkwing/app/utils/coin_calculator.dart';
@@ -8,16 +8,16 @@ import 'package:walkwing/app/utils/result.dart';
 
 class HomeController extends GetxController {
   HomeController({
-    required HealthController healthController,
     required UserRepository userRepository,
     required WalletRepository walletRepository,
-  })  : _healthController = healthController,
-        _userRepository = userRepository,
-        _walletRepository = walletRepository;
+    required HealthRepository healthRepository,
+  })  : _userRepository = userRepository,
+        _walletRepository = walletRepository,
+        _healthRepository = healthRepository;
 
-  final HealthController _healthController;
   final UserRepository _userRepository;
   final WalletRepository _walletRepository;
+  final HealthRepository _healthRepository;
 
   final username = ''.obs;
 
@@ -29,14 +29,10 @@ class HomeController extends GetxController {
   final RxInt claimedCoinsToday = 0.obs;
   final RxInt claimableCoinsToday = 0.obs;
   final RxInt unclaimedSteps = 0.obs;
+  final RxInt totalSteps = 0.obs;
 
   /// Claim today's coins and return the number of coins claimed
   Future<Result<int>> claimTodayCoins() async {
-    final totalSteps = _healthController.totalSteps.value;
-    if (totalSteps <= 0) {
-      return Result.error(Exception('No steps to claim'));
-    }
-
     final user = _userRepository.user;
     if (user?.healthTracker == null) {
       return Result.error(Exception('No health tracker ID'));
@@ -44,9 +40,8 @@ class HomeController extends GetxController {
 
     // Calculate unclaimed steps
     final unclaimedStepsResult =
-        await _walletRepository.calculateUnclaimedSteps(
+        await _healthRepository.calculateUnclaimedSteps(
       healthTrackerId: user!.healthTracker,
-      totalStepsFromHealth: totalSteps, // Total steps from health app
     );
 
     switch (unclaimedStepsResult) {
@@ -60,7 +55,7 @@ class HomeController extends GetxController {
         final midnight = DateTime(now.year, now.month, now.day);
 
         // Only claim coins for unclaimed steps
-        final result = await _walletRepository.claimTodayCoins(
+        final result = await _healthRepository.claimTodayCoins(
           healthTrackerId: user.healthTracker,
           steps: unclaimedSteps,
           speed: 1,
@@ -96,7 +91,14 @@ class HomeController extends GetxController {
   }
 
   Future<void> _fetchTotalSteps() async {
-    await _healthController.fetchTotalSteps();
+    final result = await _healthRepository.fetchTotalSteps();
+    switch (result) {
+      case Ok<int>():
+        totalSteps.value = result.value;
+      case Error<int>():
+        logger.e('Failed to fetch total steps', error: result.error);
+        totalSteps.value = 0;
+    }
   }
 
   Future<void> _fetchUser() async {
@@ -148,10 +150,8 @@ class HomeController extends GetxController {
       return;
     }
 
-    final totalSteps = _healthController.totalSteps.value;
-    final result = await _walletRepository.calculateUnclaimedSteps(
+    final result = await _healthRepository.calculateUnclaimedSteps(
       healthTrackerId: user!.healthTracker,
-      totalStepsFromHealth: totalSteps,
     );
 
     switch (result) {

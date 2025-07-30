@@ -1,0 +1,248 @@
+import 'dart:io';
+
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:health/health.dart';
+import 'package:walkwing/app/data/services/api/api_client.dart';
+import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
+import 'package:walkwing/app/utils/coin_calculator.dart';
+import 'package:walkwing/app/utils/exception_helper.dart';
+import 'package:walkwing/app/utils/logger.dart';
+import 'package:walkwing/app/utils/pagination_utils.dart';
+import 'package:walkwing/app/utils/result.dart';
+
+class HealthRepository {
+  HealthRepository({
+    required ApiClient apiClient,
+  }) : _api = apiClient.api;
+
+  final Walkwingapi _api;
+  final _health = Health();
+  final List<HealthDataType> types = [HealthDataType.STEPS];
+  bool allowManualRecord =
+      dotenv.getBool('HEALTH_ALLOW_MANUAL_RECORD', fallback: false);
+  final List<RecordingMethod> recordingMethodFilter = [
+    RecordingMethod.manual,
+    RecordingMethod.unknown,
+  ];
+
+  /// Initialize health service
+  Future<void> initialize() async {
+    await _health.configure();
+  }
+
+  /// Fetch total steps from mobile health data for a specific date range
+  Future<Result<int>> fetchTotalSteps({
+    DateTime? startDate,
+    DateTime? endDate,
+  }) async {
+    var stepsPermission = await _health.hasPermissions(types) ?? false;
+    if (!stepsPermission) {
+      // check if permission is not granted, then request
+      stepsPermission = await _health.requestAuthorization(types);
+    }
+
+    if (stepsPermission) {
+      try {
+        // Use provided dates or default to today (midnight to now)
+        final now = DateTime.now();
+        final start = startDate ?? DateTime(now.year, now.month, now.day);
+        final end = endDate ?? now;
+
+        var steps = 0;
+        if (Platform.isIOS) {
+          steps = await _health.getTotalStepsInInterval(
+                start,
+                end,
+                // work only on IOS, have issue on android
+                includeManualEntry: allowManualRecord,
+              ) ??
+              0;
+        } else if (Platform.isAndroid) {
+          steps = await _getStepsWithFilterAndroid(
+              start, end, recordingMethodFilter);
+        }
+
+        logger.d('Fetched $steps steps from device');
+        return Result.ok(steps);
+      } catch (e) {
+        logger.d('Error fetching steps from device: $e');
+        return Result.error(Exception('Failed to fetch steps from device: $e'));
+      }
+    } else {
+      logger.d('Health permission denied');
+      return Result.error(Exception('Health permission denied'));
+    }
+  }
+
+  // for Android, manual get by types
+  Future<int> _getStepsWithFilterAndroid(
+    DateTime startTime,
+    DateTime endTime,
+    List<RecordingMethod> filter,
+  ) async {
+    try {
+      var dataPoints = await _health.getHealthDataFromTypes(
+        types: [HealthDataType.STEPS],
+        startTime: startTime,
+        endTime: endTime,
+        recordingMethodsToFilter: !allowManualRecord ? filter : [],
+      );
+      dataPoints = _health.removeDuplicates(dataPoints);
+      var steps = 0;
+      for (final point in dataPoints) {
+        if (point.type == HealthDataType.STEPS) {
+          final valueJson = point.value.toJson();
+          if (valueJson.containsKey('numericValue')) {
+            steps += (valueJson['numericValue'] as double).toInt();
+          }
+        }
+      }
+      return steps;
+    } catch (e) {
+      logger.d('Error fetching steps with filter: $e');
+      return 0;
+    }
+  }
+
+  /// Fetch total steps already claimed today from step transactions
+  Future<Result<int>> fetchClaimedStepsToday({
+    required String healthTrackerId,
+  }) async {
+    logger
+        .t('Fetching claimed steps today for health tracker: $healthTrackerId');
+
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final tomorrow = today.add(const Duration(days: 1));
+
+    return fetchClaimedStepsForDate(
+      healthTrackerId: healthTrackerId,
+      start: today,
+      end: tomorrow,
+    );
+  }
+
+  /// Fetch claimed steps for a specific date range from step transactions
+  Future<Result<int>> fetchClaimedStepsForDate({
+    required String healthTrackerId,
+    required DateTime start,
+    required DateTime end,
+  }) async {
+    logger.t(
+      'Fetching claimed steps for health tracker: $healthTrackerId from ${start.toIso8601String().split('T').first} to ${end.toIso8601String().split('T').first}',
+    );
+
+    final allTransactionsResult =
+        await PaginationUtils.fetchAllPages<StepTransaction>(
+      fetchPage: (page, size) =>
+          _api.apiV1HealthsHealthTrackerIdTransactionsGet(
+        healthTrackerId: healthTrackerId,
+        startedDate: start.toIso8601String().split('T').first,
+        endedDate: end.toIso8601String().split('T').first,
+        page: page,
+        size: size,
+      ),
+      extractItems: (response) {
+        final body = response.body;
+        if (body is CustomizedPageStepTransaction) {
+          return body.items;
+        }
+        return <StepTransaction>[];
+      },
+    );
+
+    switch (allTransactionsResult) {
+      case Ok<List<StepTransaction>>():
+        final transactions = allTransactionsResult.value;
+        var totalClaimedSteps = 0;
+        for (final tx in transactions) {
+          if (tx.sourceId == 'claimed') {
+            totalClaimedSteps += tx.steps;
+          }
+        }
+        logger.d('Total claimed steps for date range: $totalClaimedSteps');
+        return Result.ok(totalClaimedSteps);
+      case Error<List<StepTransaction>>():
+        return Result.error(allTransactionsResult.error);
+    }
+  }
+
+  /// Calculate unclaimed steps available for claiming today
+  Future<Result<int>> calculateUnclaimedSteps({
+    required String healthTrackerId,
+  }) async {
+    final totalStepsResult = await fetchTotalSteps();
+    final totalSteps = switch (totalStepsResult) {
+      Ok<int>() => totalStepsResult.value,
+      Error<int>() => 0,
+    };
+
+    logger
+        .t('Calculating unclaimed steps for health tracker: $healthTrackerId');
+
+    final claimedStepsResult = await fetchClaimedStepsToday(
+      healthTrackerId: healthTrackerId,
+    );
+
+    switch (claimedStepsResult) {
+      case Ok<int>():
+        final claimedSteps = claimedStepsResult.value;
+        final unclaimedSteps = totalSteps - claimedSteps;
+        final result = unclaimedSteps < 0 ? 0 : unclaimedSteps;
+
+        logger.d(
+          'Unclaimed steps: $result (total: $totalSteps, claimed: $claimedSteps)',
+        );
+        return Result.ok(result);
+      case Error<int>():
+        return Result.error(claimedStepsResult.error);
+    }
+  }
+
+  /// Claim today's coins by creating a health transaction
+  Future<Result<int>> claimTodayCoins({
+    required String healthTrackerId,
+    required int steps,
+    required double speed,
+    required String sourceId,
+    required DateTime startedDate,
+    required DateTime endedDate,
+  }) async {
+    try {
+      logger.t(
+        'Claiming coins: $steps steps for health tracker: $healthTrackerId',
+      );
+      final body = CreateStepTransaction(
+        steps: steps,
+        speed: speed,
+        sourceId: sourceId,
+        startedDate: startedDate,
+        endedDate: endedDate,
+      );
+
+      final response = await _api.apiV1HealthsHealthTrackerIdTransactionsPost(
+        healthTrackerId: healthTrackerId,
+        body: body,
+      );
+
+      if (response.isSuccessful && response.body != null) {
+        // Calculate coins based on steps (same logic as HomeController)
+        final coins = _calculateCoinsFromSteps(steps);
+        logger.d(
+          'Coins claimed successfully: $coins coins for $steps steps',
+        );
+        return Result.ok(coins);
+      } else {
+        logger.e('API error: ${response.error}');
+        return Result.error(AppException(response.error!));
+      }
+    } catch (e) {
+      logger.e('Error claiming coins', error: e);
+      return Result.error(Exception('Failed to claim coins: $e'));
+    }
+  }
+
+  int _calculateCoinsFromSteps(int steps) {
+    return CoinCalculator.calculateWWCoins(steps);
+  }
+}

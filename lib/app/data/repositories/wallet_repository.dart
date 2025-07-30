@@ -1,10 +1,8 @@
 import 'package:get/get.dart';
 import 'package:walkwing/app/data/services/api/api_client.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
-import 'package:walkwing/app/utils/coin_calculator.dart';
 import 'package:walkwing/app/utils/exception_helper.dart';
 import 'package:walkwing/app/utils/logger.dart';
-import 'package:walkwing/app/utils/pagination_utils.dart';
 import 'package:walkwing/app/utils/result.dart';
 
 class WalletRepository {
@@ -17,10 +15,6 @@ class WalletRepository {
   // Reactive properties for wallet state
   final RxInt wwCoins = 0.obs;
   final RxDouble carbonCoins = 0.0.obs;
-
-  int _calculateCoinsFromSteps(int steps) {
-    return CoinCalculator.calculateWWCoins(steps);
-  }
 
   /// Fetch the current user's wallet balance
   Future<Result<Wallet>> fetchWalletBalance() async {
@@ -104,120 +98,6 @@ class WalletRepository {
         return Result.ok(sum);
       case Error<CustomizedPageWalletTransaction>():
         return Result.error(result.error);
-    }
-  }
-
-  /// Fetch total steps already claimed today from step transactions
-  Future<Result<int>> fetchClaimedStepsToday({
-    required String healthTrackerId,
-  }) async {
-    logger
-        .t('Fetching claimed steps today for health tracker: $healthTrackerId');
-
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-
-    final allTransactionsResult =
-        await PaginationUtils.fetchAllPages<StepTransaction>(
-      fetchPage: (page, size) =>
-          _api.apiV1HealthsHealthTrackerIdTransactionsGet(
-        healthTrackerId: healthTrackerId,
-        // startDate is time of 0:00 of that day, enddata is time when claimed
-        startedDate: today.toIso8601String().split('T').first,
-        page: page,
-        size: size,
-      ),
-      extractItems: (response) {
-        final body = response.body;
-        if (body is CustomizedPageStepTransaction) {
-          return body.items;
-        }
-        return <StepTransaction>[];
-      },
-    );
-
-    switch (allTransactionsResult) {
-      case Ok<List<StepTransaction>>():
-        final allTransactions = allTransactionsResult.value;
-        var totalClaimedSteps = 0;
-        for (final transaction in allTransactions) {
-          totalClaimedSteps += transaction.steps;
-        }
-
-        logger.d('Total claimed steps today: $totalClaimedSteps');
-        return Result.ok(totalClaimedSteps);
-      case Error<List<StepTransaction>>():
-        return Result.error(allTransactionsResult.error);
-    }
-  }
-
-  /// Calculate unclaimed steps available for claiming today
-  Future<Result<int>> calculateUnclaimedSteps({
-    required String healthTrackerId,
-    required int totalStepsFromHealth,
-  }) async {
-    logger
-        .t('Calculating unclaimed steps for health tracker: $healthTrackerId');
-
-    final claimedStepsResult = await fetchClaimedStepsToday(
-      healthTrackerId: healthTrackerId,
-    );
-
-    switch (claimedStepsResult) {
-      case Ok<int>():
-        final claimedSteps = claimedStepsResult.value;
-        final unclaimedSteps = totalStepsFromHealth - claimedSteps;
-        final result = unclaimedSteps < 0 ? 0 : unclaimedSteps;
-
-        logger.d(
-          'Unclaimed steps: $result (total: $totalStepsFromHealth, claimed: $claimedSteps)',
-        );
-        return Result.ok(result);
-      case Error<int>():
-        return Result.error(claimedStepsResult.error);
-    }
-  }
-
-  /// Claim today's coins by creating a health transaction
-  Future<Result<int>> claimTodayCoins({
-    required String healthTrackerId,
-    required int steps,
-    required double speed,
-    required String sourceId,
-    required DateTime startedDate,
-    required DateTime endedDate,
-  }) async {
-    try {
-      logger.t(
-        'Claiming coins: $steps steps for health tracker: $healthTrackerId',
-      );
-      final body = CreateStepTransaction(
-        steps: steps,
-        speed: speed,
-        sourceId: sourceId,
-        startedDate: startedDate,
-        endedDate: endedDate,
-      );
-
-      final response = await _api.apiV1HealthsHealthTrackerIdTransactionsPost(
-        healthTrackerId: healthTrackerId,
-        body: body,
-      );
-
-      if (response.isSuccessful && response.body != null) {
-        // Calculate coins based on steps (same logic as HomeController)
-        final coins = _calculateCoinsFromSteps(steps);
-        logger.d(
-          'Coins claimed successfully: $coins coins for $steps steps',
-        );
-        return Result.ok(coins);
-      } else {
-        logger.e('API error: ${response.error}');
-        return Result.error(AppException(response.error!));
-      }
-    } catch (e) {
-      logger.e('Error claiming coins', error: e);
-      return Result.error(Exception('Failed to claim coins: $e'));
     }
   }
 

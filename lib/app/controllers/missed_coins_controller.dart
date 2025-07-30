@@ -1,26 +1,24 @@
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:walkwing/app/controllers/health_controller.dart';
+import 'package:walkwing/app/data/repositories/health_repository.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
 import 'package:walkwing/app/data/repositories/wallet_repository.dart';
-import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/coin_calculator.dart';
 import 'package:walkwing/app/utils/logger.dart';
-import 'package:walkwing/app/utils/pagination_utils.dart';
 import 'package:walkwing/app/utils/result.dart';
 
 class MissedCoinsController extends GetxController {
   MissedCoinsController({
-    required this.userRepository,
-    required this.walletRepository,
-    required this.api,
-    required this.healthController,
-  });
+    required UserRepository userRepository,
+    required WalletRepository walletRepository,
+    required HealthRepository healthRepository,
+  })  : _userRepository = userRepository,
+        _walletRepository = walletRepository,
+        _healthRepository = healthRepository;
 
-  final UserRepository userRepository;
-  final WalletRepository walletRepository;
-  final Walkwingapi api;
-  final HealthController healthController;
+  final UserRepository _userRepository;
+  final WalletRepository _walletRepository;
+  final HealthRepository _healthRepository;
 
   final RxList<StepTransactions> missedDays = <StepTransactions>[].obs;
   final RxBool isLoading = false.obs;
@@ -29,7 +27,7 @@ class MissedCoinsController extends GetxController {
     isLoading.value = true;
     final now = DateTime.now();
     final days = <StepTransactions>[];
-    final healthTrackerId = userRepository.user?.healthTracker ?? '';
+    final healthTrackerId = _userRepository.user?.healthTracker ?? '';
 
     for (var i = 1; i <= 3; i++) {
       final day = now.subtract(Duration(days: i));
@@ -82,11 +80,11 @@ class MissedCoinsController extends GetxController {
   /// Fetch steps for a specific date from health app
   Future<Result<int>> _fetchStepsForDate(DateTime start, DateTime end) async {
     try {
-      await healthController.fetchTotalSteps(
+      final result = await _healthRepository.fetchTotalSteps(
         startDate: start,
         endDate: end,
       );
-      return Result.ok(healthController.totalSteps.value);
+      return result;
     } catch (e) {
       logger.e(
         'Error fetching steps for date ${DateFormat('yyyy-MM-dd').format(start)}',
@@ -102,41 +100,15 @@ class MissedCoinsController extends GetxController {
     required DateTime start,
     required DateTime end,
   }) async {
-    final allTransactionsResult =
-        await PaginationUtils.fetchAllPages<StepTransaction>(
-      fetchPage: (page, size) => api.apiV1HealthsHealthTrackerIdTransactionsGet(
-        healthTrackerId: healthTrackerId,
-        startedDate: DateFormat('yyyy-MM-dd').format(start),
-        endedDate: DateFormat('yyyy-MM-dd').format(end),
-        page: page,
-        size: size,
-      ),
-      extractItems: (response) {
-        final body = response.body;
-        if (body is CustomizedPageStepTransaction) {
-          return body.items;
-        }
-        return <StepTransaction>[];
-      },
+    return _healthRepository.fetchClaimedStepsForDate(
+      healthTrackerId: healthTrackerId,
+      start: start,
+      end: end,
     );
-
-    switch (allTransactionsResult) {
-      case Ok<List<StepTransaction>>():
-        final transactions = allTransactionsResult.value;
-        var totalClaimedSteps = 0;
-        for (final tx in transactions) {
-          if (tx.sourceId == 'claimed') {
-            totalClaimedSteps += tx.steps;
-          }
-        }
-        return Result.ok(totalClaimedSteps);
-      case Error<List<StepTransaction>>():
-        return Result.error(allTransactionsResult.error);
-    }
   }
 
   Future<void> claimDay(StepTransactions day) async {
-    final user = userRepository.user;
+    final user = _userRepository.user;
     if (user?.healthTracker == null) {
       logger.e('No health tracker ID available for claiming');
       return;
@@ -155,7 +127,7 @@ class MissedCoinsController extends GetxController {
         .subtract(const Duration(milliseconds: 1));
 
     // Only claim for unclaimed steps
-    final result = await walletRepository.claimTodayCoins(
+    final result = await _healthRepository.claimTodayCoins(
       healthTrackerId: user!.healthTracker,
       steps: day.unclaimedSteps, // Use unclaimed steps instead of total steps
       speed: 1,

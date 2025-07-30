@@ -1,10 +1,10 @@
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:walkwing/app/controllers/health_controller.dart';
 import 'package:walkwing/app/controllers/main_controller.dart';
 import 'package:walkwing/app/controllers/navigation_controller.dart';
 import 'package:walkwing/app/controllers/username_login_controller.dart';
 import 'package:walkwing/app/data/repositories/auth_repository.dart';
+import 'package:walkwing/app/data/repositories/health_repository.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
 import 'package:walkwing/app/data/repositories/wallet_repository.dart';
 import 'package:walkwing/app/data/services/api/api_client.dart';
@@ -32,9 +32,9 @@ class DependecyInjection {
       )
       ..put<UserRepository>(UserRepository(apiClient: Get.find()))
       ..put<WalletRepository>(WalletRepository(apiClient: Get.find()))
+      ..put<HealthRepository>(HealthRepository(apiClient: Get.find()))
       ..put<NavigationController>(NavigationController())
       ..put<MainController>(MainController())
-      ..put<HealthController>(HealthController())
       ..put(
         UsernameLoginController(
           authRepository: Get.find(),

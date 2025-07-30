@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:walkwing/app/controllers/health_controller.dart';
 import 'package:walkwing/app/controllers/home_controller.dart';
 import 'package:walkwing/app/controllers/missed_coins_controller.dart';
 import 'package:walkwing/app/controllers/username_login_controller.dart';
@@ -93,7 +92,6 @@ class HomePage extends GetView<HomeController> {
 
   @override
   Widget build(BuildContext context) {
-    final healthController = Get.find<HealthController>();
     Theme.of(context);
     return MainLayout(
       title: 'Home',
@@ -175,7 +173,7 @@ class HomePage extends GetView<HomeController> {
                                         const SizedBox(height: 4),
                                         Obx(
                                           () => Text(
-                                            healthController.totalSteps.value
+                                            controller.totalSteps.value
                                                 .toString(),
                                             style: const TextStyle(
                                               fontSize: 35,
