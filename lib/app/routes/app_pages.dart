@@ -5,6 +5,7 @@ import 'package:walkwing/app/bindings/home_binding.dart';
 import 'package:walkwing/app/bindings/otp_binding.dart';
 import 'package:walkwing/app/controllers/registration_controller.dart';
 import 'package:walkwing/app/middlewares/auth_guard.dart';
+import 'package:walkwing/app/middlewares/check_logged_in.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/pages/auth/login_option_page.dart';
 import 'package:walkwing/app/ui/pages/auth/otp_page.dart';
@@ -33,7 +34,7 @@ class AppPages {
     unknownRoutePage,
     GetPage(
       name: AppRoutes.LOGIN_OPTION,
-      middlewares: [AuthGuard()],
+      middlewares: [CheckLoggedIn()],
       page: () => const LoginOptionPage(),
       transition: _defaultTransition,
     ),

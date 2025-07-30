@@ -11,9 +11,6 @@ class AuthGuard extends GetMiddleware {
       return const RouteSettings(name: AppRoutes.LOGIN_OPTION);
     }
 
-    if (authRepository.isAuthenticated && route == AppRoutes.LOGIN_OPTION) {
-      return const RouteSettings(name: AppRoutes.HOME);
-    }
     return null;
   }
 }
