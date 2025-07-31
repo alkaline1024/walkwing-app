@@ -98,6 +98,8 @@ class AppDropdownButtonFormField<T> extends StatelessWidget {
     this.decoration,
     this.onTap,
     this.isExpanded = false,
+    this.minFontSize = 12.0,
+    this.maxFontSize = 14.0,
     super.key,
   });
   final String label;
@@ -112,6 +114,8 @@ class AppDropdownButtonFormField<T> extends StatelessWidget {
   final InputDecoration? decoration;
   final void Function()? onTap;
   final bool isExpanded;
+  final double minFontSize;
+  final double maxFontSize;
 
   @override
   Widget build(BuildContext context) {
@@ -136,9 +140,20 @@ class AppDropdownButtonFormField<T> extends StatelessWidget {
           items: items.map((item) {
             return DropdownMenuItem<T>(
               value: item.value,
-              child: DefaultTextStyle(
-                style: const TextStyle(color: Colors.black),
-                child: item.child,
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  return FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: DefaultTextStyle(
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontSize: maxFontSize,
+                      ),
+                      child: item.child,
+                    ),
+                  );
+                },
               ),
             );
           }).toList(),

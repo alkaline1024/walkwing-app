@@ -74,14 +74,14 @@ class _RegistrationStepperState extends State<_RegistrationStepper> {
   ) async {
     final result = await controller.register();
     if (context.mounted) {
-      controller.handleRegistrationResult(context, result);
+      await controller.handleRegistrationResult(context, result);
     }
   }
 
   // DEBUG: Skip to step 2 with autofill
   void _debugSkipToStep2(RegistrationController controller) {
     controller.username.value = 'testuser';
-    controller.password.value = 'testuser123';
+    controller.password.value = 'Testuser123';
     controller.firstName.value = 'Test';
     controller.lastName.value = 'User';
     controller.email.value = 'test@example.com';
