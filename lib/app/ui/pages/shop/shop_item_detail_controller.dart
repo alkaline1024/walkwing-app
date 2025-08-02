@@ -97,7 +97,7 @@ class ShopItemDetailController extends GetxController {
               content: Text('Failed to redeem item: ${result.error}'),
               actions: [
                 TextButton(
-                  onPressed: Get.back,
+                  onPressed: () => Get.back,
                   child: const Text('OK'),
                 ),
               ],
@@ -114,7 +114,7 @@ class ShopItemDetailController extends GetxController {
           content: Text('Failed to redeem item: $e'),
           actions: [
             TextButton(
-              onPressed: Get.back,
+              onPressed: () => Get.back,
               child: const Text('OK'),
             ),
           ],
@@ -159,7 +159,7 @@ class ShopItemDetailController extends GetxController {
           Get.back(); // Close dialog
           redeemItem();
         },
-        onCancel: Get.back,
+        onCancel: () => Get.back,
       ),
     );
   }

@@ -18,7 +18,7 @@ class ShopItemDetailPage extends GetView<ShopItemDetailController> {
         backgroundColor: const Color(0xFF1F292B),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.white),
-          onPressed: Get.back,
+          onPressed: () => Get.back,
         ),
         title: const Text(
           'Shops',

@@ -2,7 +2,6 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:walkwing/app/data/repositories/health_repository.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
-import 'package:walkwing/app/data/repositories/wallet_repository.dart';
 import 'package:walkwing/app/utils/coin_calculator.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
@@ -10,14 +9,11 @@ import 'package:walkwing/app/utils/result.dart';
 class MissedCoinsController extends GetxController {
   MissedCoinsController({
     required UserRepository userRepository,
-    required WalletRepository walletRepository,
     required HealthRepository healthRepository,
   })  : _userRepository = userRepository,
-        _walletRepository = walletRepository,
         _healthRepository = healthRepository;
 
   final UserRepository _userRepository;
-  final WalletRepository _walletRepository;
   final HealthRepository _healthRepository;
 
   final RxList<StepTransactions> missedDays = <StepTransactions>[].obs;

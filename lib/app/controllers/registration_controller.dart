@@ -38,7 +38,6 @@ class RegistrationController extends GetxController {
   final address1 = ''.obs;
   final address2 = ''.obs;
   final _thailandCountryIsoCode = 'TH';
-  final _thailandDialCode = '66';
 
   // Loading state
   final isLoading = false.obs;

@@ -10,31 +10,29 @@ class ShopBinding extends Bindings {
   @override
   void dependencies() {
     // Register repositories
-    Get.lazyPut<ShopRepository>(
-      () => ShopRepository(apiClient: Get.find<ApiClient>()),
-    );
+    Get
+      ..lazyPut<ShopRepository>(
+        () => ShopRepository(apiClient: Get.find<ApiClient>()),
+      )
+      ..lazyPut<WalletRepository>(
+        () => WalletRepository(apiClient: Get.find<ApiClient>()),
+      )
 
-    Get.lazyPut<WalletRepository>(
-      () => WalletRepository(apiClient: Get.find<ApiClient>()),
-    );
-
-    // Register controllers
-    Get.lazyPut<ShopController>(
-      () => ShopController(shopRepository: Get.find<ShopRepository>()),
-    );
-
-    Get.lazyPut<ShopItemsController>(
-      () => ShopItemsController(
-        shopRepository: Get.find<ShopRepository>(),
-        walletRepository: Get.find<WalletRepository>(),
-      ),
-    );
-
-    Get.lazyPut<ShopItemDetailController>(
-      () => ShopItemDetailController(
-        shopRepository: Get.find<ShopRepository>(),
-        walletRepository: Get.find<WalletRepository>(),
-      ),
-    );
+      // Register controllers
+      ..lazyPut<ShopController>(
+        () => ShopController(shopRepository: Get.find<ShopRepository>()),
+      )
+      ..lazyPut<ShopItemsController>(
+        () => ShopItemsController(
+          shopRepository: Get.find<ShopRepository>(),
+          walletRepository: Get.find<WalletRepository>(),
+        ),
+      )
+      ..lazyPut<ShopItemDetailController>(
+        () => ShopItemDetailController(
+          shopRepository: Get.find<ShopRepository>(),
+          walletRepository: Get.find<WalletRepository>(),
+        ),
+      );
   }
 }

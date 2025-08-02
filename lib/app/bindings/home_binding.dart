@@ -19,7 +19,6 @@ class HomeBinding implements Bindings {
       ..lazyPut<MissedCoinsController>(
         () => MissedCoinsController(
           userRepository: Get.find<UserRepository>(),
-          walletRepository: Get.find<WalletRepository>(),
           healthRepository: Get.find<HealthRepository>(),
         ),
       );
