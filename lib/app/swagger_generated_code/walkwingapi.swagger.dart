@@ -441,9 +441,15 @@ abstract class Walkwingapi extends ChopperService {
   });
 
   ///Get Shops
+  ///@param order_by
+  ///@param name
+  ///@param category
   ///@param page Page number
   ///@param size
   Future<chopper.Response<CustomizedPageShop>> apiV1BackOfficeShopsGet({
+    String? orderBy,
+    String? name,
+    String? category,
     int? page,
     int? size,
   }) {
@@ -452,14 +458,26 @@ abstract class Walkwingapi extends ChopperService {
       () => CustomizedPageShop.fromJsonFactory,
     );
 
-    return _apiV1BackOfficeShopsGet(page: page, size: size);
+    return _apiV1BackOfficeShopsGet(
+      orderBy: orderBy,
+      name: name,
+      category: category,
+      page: page,
+      size: size,
+    );
   }
 
   ///Get Shops
+  ///@param order_by
+  ///@param name
+  ///@param category
   ///@param page Page number
   ///@param size
   @GET(path: '/api/v1/back-office/shops')
   Future<chopper.Response<CustomizedPageShop>> _apiV1BackOfficeShopsGet({
+    @Query('order_by') String? orderBy,
+    @Query('name') String? name,
+    @Query('category') String? category,
     @Query('page') int? page,
     @Query('size') int? size,
   });
@@ -11203,8 +11221,7 @@ class Location {
   const Location({
     this.latitude,
     this.longitude,
-    required this.address,
-    required this.addressTh,
+    this.address,
     this.radius,
     this.locationUrl,
   });
@@ -11216,13 +11233,11 @@ class Location {
   Map<String, dynamic> toJson() => _$LocationToJson(this);
 
   @JsonKey(name: 'latitude')
-  final double? latitude;
+  final dynamic latitude;
   @JsonKey(name: 'longitude')
-  final double? longitude;
+  final dynamic longitude;
   @JsonKey(name: 'address')
-  final String address;
-  @JsonKey(name: 'address_th')
-  final String addressTh;
+  final dynamic address;
   @JsonKey(name: 'radius')
   final dynamic radius;
   @JsonKey(name: 'location_url')
@@ -11248,11 +11263,6 @@ class Location {
                   other.address,
                   address,
                 )) &&
-            (identical(other.addressTh, addressTh) ||
-                const DeepCollectionEquality().equals(
-                  other.addressTh,
-                  addressTh,
-                )) &&
             (identical(other.radius, radius) ||
                 const DeepCollectionEquality().equals(other.radius, radius)) &&
             (identical(other.locationUrl, locationUrl) ||
@@ -11270,7 +11280,6 @@ class Location {
       const DeepCollectionEquality().hash(latitude) ^
       const DeepCollectionEquality().hash(longitude) ^
       const DeepCollectionEquality().hash(address) ^
-      const DeepCollectionEquality().hash(addressTh) ^
       const DeepCollectionEquality().hash(radius) ^
       const DeepCollectionEquality().hash(locationUrl) ^
       runtimeType.hashCode;
@@ -11278,10 +11287,9 @@ class Location {
 
 extension $LocationExtension on Location {
   Location copyWith({
-    double? latitude,
-    double? longitude,
-    String? address,
-    String? addressTh,
+    dynamic latitude,
+    dynamic longitude,
+    dynamic address,
     dynamic radius,
     dynamic locationUrl,
   }) {
@@ -11289,17 +11297,15 @@ extension $LocationExtension on Location {
       latitude: latitude ?? this.latitude,
       longitude: longitude ?? this.longitude,
       address: address ?? this.address,
-      addressTh: addressTh ?? this.addressTh,
       radius: radius ?? this.radius,
       locationUrl: locationUrl ?? this.locationUrl,
     );
   }
 
   Location copyWithWrapped({
-    Wrapped<double?>? latitude,
-    Wrapped<double?>? longitude,
-    Wrapped<String>? address,
-    Wrapped<String>? addressTh,
+    Wrapped<dynamic>? latitude,
+    Wrapped<dynamic>? longitude,
+    Wrapped<dynamic>? address,
     Wrapped<dynamic>? radius,
     Wrapped<dynamic>? locationUrl,
   }) {
@@ -11307,7 +11313,6 @@ extension $LocationExtension on Location {
       latitude: (latitude != null ? latitude.value : this.latitude),
       longitude: (longitude != null ? longitude.value : this.longitude),
       address: (address != null ? address.value : this.address),
-      addressTh: (addressTh != null ? addressTh.value : this.addressTh),
       radius: (radius != null ? radius.value : this.radius),
       locationUrl: (locationUrl != null ? locationUrl.value : this.locationUrl),
     );

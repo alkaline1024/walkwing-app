@@ -1525,10 +1525,9 @@ Map<String, dynamic> _$LineSignInToJson(LineSignIn instance) =>
     };
 
 Location _$LocationFromJson(Map<String, dynamic> json) => Location(
-      latitude: (json['latitude'] as num?)?.toDouble(),
-      longitude: (json['longitude'] as num?)?.toDouble(),
-      address: json['address'] as String,
-      addressTh: json['address_th'] as String,
+      latitude: json['latitude'],
+      longitude: json['longitude'],
+      address: json['address'],
       radius: json['radius'],
       locationUrl: json['location_url'],
     );
@@ -1537,7 +1536,6 @@ Map<String, dynamic> _$LocationToJson(Location instance) => <String, dynamic>{
       'latitude': instance.latitude,
       'longitude': instance.longitude,
       'address': instance.address,
-      'address_th': instance.addressTh,
       'radius': instance.radius,
       'location_url': instance.locationUrl,
     };

@@ -328,11 +328,17 @@ final class _$Walkwingapi extends Walkwingapi {
 
   @override
   Future<Response<CustomizedPageShop>> _apiV1BackOfficeShopsGet({
+    String? orderBy,
+    String? name,
+    String? category,
     int? page,
     int? size,
   }) {
     final Uri $url = Uri.parse('/api/v1/back-office/shops');
     final Map<String, dynamic> $params = <String, dynamic>{
+      'order_by': orderBy,
+      'name': name,
+      'category': category,
       'page': page,
       'size': size,
     };
