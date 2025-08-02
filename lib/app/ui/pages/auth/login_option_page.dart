@@ -1,7 +1,10 @@
+import 'dart:async';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+import 'package:http/http.dart' as http;
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/l10n/l10n.dart';
 
@@ -97,7 +100,24 @@ class _LoginButtonList extends StatelessWidget {
         _LoginButton(
           text: 'Continue with Google',
           icon: CupertinoIcons.padlock_solid,
-          onPressed: () {},
+          onPressed: () async {
+            try {
+              final googleSignIn = GoogleSignIn.instance;
+              await googleSignIn.initialize(
+                clientId: 'secret-client-id.apps.googleusercontent.com',
+              );
+              final GoogleSignInAccount account =
+                  await googleSignIn.authenticate(
+                scopeHint: ['email'], // Specify required scopes
+              );
+            } on GoogleSignInException catch (e) {
+              print(
+                  'Google Sign In error: code: ${e.code.name} description:${e.description} details:${e.details} error: $e');
+            } catch (e) {
+              print('Google Sign-In failed: $e');
+              Get.snackbar('Google Sign-In Error', e.toString());
+            }
+          },
         ),
         _LoginButton(
           text: 'Continue with Line',
