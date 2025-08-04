@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:walkwing/app/data/models/shop_models.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/pages/shop/shop_item_detail_controller.dart';
+import 'package:walkwing/app/ui/theme/colors.dart';
 
 export 'shop_item_detail_page.dart';
 
@@ -241,20 +242,64 @@ class _BalanceAndCost extends GetView<ShopItemDetailController> {
       () => Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            'Balance ${controller.userBalance.value} \$WW Coins',
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 14,
-              fontWeight: FontWeight.w400,
+          RichText(
+            text: TextSpan(
+              children: [
+                const TextSpan(
+                  text: 'Balance ',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+                TextSpan(
+                  text: '${controller.userBalance.value}',
+                  style: TextStyle(
+                    color: context.theme.colorScheme.primary,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+                const TextSpan(
+                  text: r' $WW Coins',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+              ],
             ),
           ),
-          Text(
-            'Cost ${controller.itemPrice} \$WW Coins',
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 14,
-              fontWeight: FontWeight.w400,
+          RichText(
+            text: TextSpan(
+              children: [
+                const TextSpan(
+                  text: 'Cost ',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+                TextSpan(
+                  text: '${controller.itemPrice}',
+                  style: const TextStyle(
+                    color: AppColors.gold,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+                const TextSpan(
+                  text: r' $WW Coins',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+              ],
             ),
           ),
         ],
