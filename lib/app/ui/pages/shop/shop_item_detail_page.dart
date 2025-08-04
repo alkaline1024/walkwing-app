@@ -3,10 +3,10 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:walkwing/app/controllers/shop_item_detail_controller.dart';
 import 'package:walkwing/app/data/models/shop_models.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
-import 'package:walkwing/app/ui/pages/shop/shop_item_detail_controller.dart';
 import 'package:walkwing/app/ui/theme/colors.dart';
 import 'package:walkwing/app/utils/exception_helper.dart';
 import 'package:walkwing/app/utils/result.dart';

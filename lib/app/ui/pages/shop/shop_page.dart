@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:walkwing/app/controllers/shop_controller.dart';
 import 'package:walkwing/app/data/models/shop_models.dart';
 import 'package:walkwing/app/data/services/api/api_client.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
-import 'package:walkwing/app/ui/pages/shop/shop_controller.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 
 export 'shop_page.dart';

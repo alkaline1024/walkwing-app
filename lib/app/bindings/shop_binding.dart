@@ -1,10 +1,10 @@
 import 'package:get/get.dart';
+import 'package:walkwing/app/controllers/shop_controller.dart';
+import 'package:walkwing/app/controllers/shop_item_detail_controller.dart';
+import 'package:walkwing/app/controllers/shop_items_controller.dart';
 import 'package:walkwing/app/data/repositories/shop_repository.dart';
 import 'package:walkwing/app/data/repositories/wallet_repository.dart';
 import 'package:walkwing/app/data/services/api/api_client.dart';
-import 'package:walkwing/app/ui/pages/shop/shop_controller.dart';
-import 'package:walkwing/app/ui/pages/shop/shop_item_detail_controller.dart';
-import 'package:walkwing/app/ui/pages/shop/shop_items_controller.dart';
 
 class ShopBinding extends Bindings {
   @override
