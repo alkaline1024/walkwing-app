@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:walkwing/app/bindings/backpack_binding.dart';
 import 'package:walkwing/app/bindings/counter_binding.dart';
 import 'package:walkwing/app/bindings/history_binding.dart';
 import 'package:walkwing/app/bindings/home_binding.dart';
@@ -11,6 +12,8 @@ import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/pages/auth/login_option_page.dart';
 import 'package:walkwing/app/ui/pages/auth/otp_page.dart';
 import 'package:walkwing/app/ui/pages/auth/username_login_page.dart';
+import 'package:walkwing/app/ui/pages/backpack/backpack_item_detail_page.dart';
+import 'package:walkwing/app/ui/pages/backpack/backpack_page.dart';
 import 'package:walkwing/app/ui/pages/counter/counter_page.dart';
 import 'package:walkwing/app/ui/pages/history/history_page.dart';
 import 'package:walkwing/app/ui/pages/home/home_page.dart';
@@ -94,6 +97,20 @@ class AppPages {
       name: AppRoutes.SHOP_ITEM_DETAIL,
       page: () => const ShopItemDetailPage(),
       binding: ShopBinding(),
+      middlewares: [AuthGuard()],
+      transition: _defaultTransition,
+    ),
+    GetPage(
+      name: AppRoutes.BACKPACK,
+      page: () => const BackpackPage(),
+      binding: BackpackBinding(),
+      middlewares: [AuthGuard()],
+      transition: _defaultTransition,
+    ),
+    GetPage(
+      name: AppRoutes.BACKPACK_ITEM_DETAIL,
+      page: () => const BackpackItemDetailPage(),
+      binding: BackpackBinding(),
       middlewares: [AuthGuard()],
       transition: _defaultTransition,
     ),
