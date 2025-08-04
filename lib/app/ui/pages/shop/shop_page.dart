@@ -36,23 +36,21 @@ class _ShopSearchBar extends GetView<ShopController> {
 
   @override
   Widget build(BuildContext context) {
-    return Obx(
-      () => TextField(
-        onChanged: controller.updateSearch,
-        decoration: InputDecoration(
-          hintText: "What's you looking for?",
-          hintStyle: const TextStyle(color: Color(0xFFF7F9FB), fontSize: 14),
-          prefixIcon: const Icon(Icons.search, color: Colors.white),
-          filled: true,
-          fillColor: const Color(0xFF1F292B),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
-            borderSide: const BorderSide(color: Color(0xFFF7F9FB)),
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
-            borderSide: const BorderSide(color: Color(0xFFF7F9FB)),
-          ),
+    return TextField(
+      onChanged: (value) => controller.searchQuery = value,
+      decoration: InputDecoration(
+        hintText: "What's you looking for?",
+        hintStyle: const TextStyle(color: Color(0xFFF7F9FB), fontSize: 14),
+        prefixIcon: const Icon(Icons.search, color: Colors.white),
+        filled: true,
+        fillColor: const Color(0xFF1F292B),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: Color(0xFFF7F9FB)),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: Color(0xFFF7F9FB)),
         ),
       ),
     );
@@ -78,37 +76,40 @@ class _ShopCategorySelector extends GetView<ShopController> {
           itemCount: controller.categories.length,
           separatorBuilder: (_, __) => const SizedBox(width: 8),
           itemBuilder: (context, index) {
-            final category = controller.categories[index];
-            final isSelected = controller.selectedCategoryIndex == index;
-
-            return InkWell(
-              borderRadius: BorderRadius.circular(12),
-              onTap: () => controller.selectCategory(index),
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 8,
-                ),
-                decoration: BoxDecoration(
-                  color: isSelected
-                      ? const Color(0xFF01DF71) // Figma green
-                      : Theme.of(context)
-                          .colorScheme
-                          .surface, // dark background
-                  borderRadius: BorderRadius.circular(5),
-                ),
-                child: Center(
-                  child: Text(
-                    category.name.getLocalizedName(),
-                    style: TextStyle(
-                      color: isSelected ? Colors.black : Colors.white,
-                      fontWeight: FontWeight.w400,
-                      fontSize: 14,
+            return Obx(
+              () {
+                final category = controller.categories[index];
+                final isSelected = controller.selectedCategoryIndex == index;
+                return InkWell(
+                  borderRadius: BorderRadius.circular(12),
+                  onTap: () => controller.selectedCategoryIndex = index,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
                     ),
-                    overflow: TextOverflow.visible,
-                    softWrap: true,
+                    decoration: BoxDecoration(
+                      color: isSelected
+                          ? context.theme.colorScheme.primary
+                          : Theme.of(context)
+                              .colorScheme
+                              .surface, // dark background
+                      borderRadius: BorderRadius.circular(5),
+                    ),
+                    child: Center(
+                      child: Text(
+                        category.name.getLocalizedName(),
+                        style: TextStyle(
+                          color: isSelected ? Colors.black : Colors.white,
+                          fontWeight: FontWeight.w400,
+                          fontSize: 14,
+                        ),
+                        overflow: TextOverflow.visible,
+                        softWrap: true,
+                      ),
+                    ),
                   ),
-                ),
-              ),
+                );
+              },
             );
           },
         ),
@@ -145,10 +146,10 @@ class _ShopGrid extends GetView<ShopController> {
         );
       }
 
-      if (controller.shops.isEmpty) {
+      if (controller.filteredShops.isEmpty) {
         return const Center(
           child: Text(
-            'No shops available',
+            'No filteredShops available',
             style: TextStyle(color: Colors.white),
           ),
         );
@@ -161,9 +162,9 @@ class _ShopGrid extends GetView<ShopController> {
           crossAxisSpacing: 20,
           childAspectRatio: 0.75, // Increase card height relative to width
         ),
-        itemCount: controller.shops.length,
+        itemCount: controller.filteredShops.length,
         itemBuilder: (context, index) {
-          final shop = controller.shops[index];
+          final shop = controller.filteredShops[index];
           return _ShopCard(shop: shop);
         },
       );

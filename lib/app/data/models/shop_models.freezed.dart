@@ -1210,6 +1210,7 @@ mixin _$ShopItemModel {
   Object get name;
   Object get description;
   int get price;
+  double get carbonPrice;
   int get stockAmount;
   int get purchaseLimit;
   String get status;
@@ -1240,6 +1241,8 @@ mixin _$ShopItemModel {
             const DeepCollectionEquality()
                 .equals(other.description, description) &&
             (identical(other.price, price) || other.price == price) &&
+            (identical(other.carbonPrice, carbonPrice) ||
+                other.carbonPrice == carbonPrice) &&
             (identical(other.stockAmount, stockAmount) ||
                 other.stockAmount == stockAmount) &&
             (identical(other.purchaseLimit, purchaseLimit) ||
@@ -1263,6 +1266,7 @@ mixin _$ShopItemModel {
       const DeepCollectionEquality().hash(name),
       const DeepCollectionEquality().hash(description),
       price,
+      carbonPrice,
       stockAmount,
       purchaseLimit,
       status,
@@ -1274,7 +1278,7 @@ mixin _$ShopItemModel {
 
   @override
   String toString() {
-    return 'ShopItemModel(id: $id, name: $name, description: $description, price: $price, stockAmount: $stockAmount, purchaseLimit: $purchaseLimit, status: $status, imageUrl: $imageUrl, shopId: $shopId, shopName: $shopName, createdDate: $createdDate, updatedDate: $updatedDate)';
+    return 'ShopItemModel(id: $id, name: $name, description: $description, price: $price, carbonPrice: $carbonPrice, stockAmount: $stockAmount, purchaseLimit: $purchaseLimit, status: $status, imageUrl: $imageUrl, shopId: $shopId, shopName: $shopName, createdDate: $createdDate, updatedDate: $updatedDate)';
   }
 }
 
@@ -1289,6 +1293,7 @@ abstract mixin class $ShopItemModelCopyWith<$Res> {
       Object name,
       Object description,
       int price,
+      double carbonPrice,
       int stockAmount,
       int purchaseLimit,
       String status,
@@ -1316,6 +1321,7 @@ class _$ShopItemModelCopyWithImpl<$Res>
     Object? name = null,
     Object? description = null,
     Object? price = null,
+    Object? carbonPrice = null,
     Object? stockAmount = null,
     Object? purchaseLimit = null,
     Object? status = null,
@@ -1336,6 +1342,10 @@ class _$ShopItemModelCopyWithImpl<$Res>
           ? _self.price
           : price // ignore: cast_nullable_to_non_nullable
               as int,
+      carbonPrice: null == carbonPrice
+          ? _self.carbonPrice
+          : carbonPrice // ignore: cast_nullable_to_non_nullable
+              as double,
       stockAmount: null == stockAmount
           ? _self.stockAmount
           : stockAmount // ignore: cast_nullable_to_non_nullable
@@ -1377,6 +1387,7 @@ class _ShopItemModel implements ShopItemModel {
       required this.name,
       required this.description,
       required this.price,
+      required this.carbonPrice,
       required this.stockAmount,
       required this.purchaseLimit,
       required this.status,
@@ -1396,6 +1407,8 @@ class _ShopItemModel implements ShopItemModel {
   final Object description;
   @override
   final int price;
+  @override
+  final double carbonPrice;
   @override
   final int stockAmount;
   @override
@@ -1438,6 +1451,8 @@ class _ShopItemModel implements ShopItemModel {
             const DeepCollectionEquality()
                 .equals(other.description, description) &&
             (identical(other.price, price) || other.price == price) &&
+            (identical(other.carbonPrice, carbonPrice) ||
+                other.carbonPrice == carbonPrice) &&
             (identical(other.stockAmount, stockAmount) ||
                 other.stockAmount == stockAmount) &&
             (identical(other.purchaseLimit, purchaseLimit) ||
@@ -1461,6 +1476,7 @@ class _ShopItemModel implements ShopItemModel {
       const DeepCollectionEquality().hash(name),
       const DeepCollectionEquality().hash(description),
       price,
+      carbonPrice,
       stockAmount,
       purchaseLimit,
       status,
@@ -1472,7 +1488,7 @@ class _ShopItemModel implements ShopItemModel {
 
   @override
   String toString() {
-    return 'ShopItemModel(id: $id, name: $name, description: $description, price: $price, stockAmount: $stockAmount, purchaseLimit: $purchaseLimit, status: $status, imageUrl: $imageUrl, shopId: $shopId, shopName: $shopName, createdDate: $createdDate, updatedDate: $updatedDate)';
+    return 'ShopItemModel(id: $id, name: $name, description: $description, price: $price, carbonPrice: $carbonPrice, stockAmount: $stockAmount, purchaseLimit: $purchaseLimit, status: $status, imageUrl: $imageUrl, shopId: $shopId, shopName: $shopName, createdDate: $createdDate, updatedDate: $updatedDate)';
   }
 }
 
@@ -1489,6 +1505,7 @@ abstract mixin class _$ShopItemModelCopyWith<$Res>
       Object name,
       Object description,
       int price,
+      double carbonPrice,
       int stockAmount,
       int purchaseLimit,
       String status,
@@ -1516,6 +1533,7 @@ class __$ShopItemModelCopyWithImpl<$Res>
     Object? name = null,
     Object? description = null,
     Object? price = null,
+    Object? carbonPrice = null,
     Object? stockAmount = null,
     Object? purchaseLimit = null,
     Object? status = null,
@@ -1536,6 +1554,10 @@ class __$ShopItemModelCopyWithImpl<$Res>
           ? _self.price
           : price // ignore: cast_nullable_to_non_nullable
               as int,
+      carbonPrice: null == carbonPrice
+          ? _self.carbonPrice
+          : carbonPrice // ignore: cast_nullable_to_non_nullable
+              as double,
       stockAmount: null == stockAmount
           ? _self.stockAmount
           : stockAmount // ignore: cast_nullable_to_non_nullable

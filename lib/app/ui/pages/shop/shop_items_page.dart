@@ -41,7 +41,7 @@ class _ShopSearchBar extends GetView<ShopItemsController> {
   @override
   Widget build(BuildContext context) {
     return TextField(
-      onChanged: controller.updateSearch,
+      onChanged: (value) => controller.selectedCategoryIndex = value,
       decoration: InputDecoration(
         hintText: "What's you looking for?",
         hintStyle: const TextStyle(color: Color(0xFFF7F9FB), fontSize: 14),
@@ -188,6 +188,7 @@ class _ShopItemsGrid extends GetView<ShopItemsController> {
           crossAxisCount: 2,
           mainAxisSpacing: 16,
           crossAxisSpacing: 16,
+          childAspectRatio: 0.75, // Adjust aspect ratio to prevent overflow
         ),
         itemCount: controller.filteredItems.length,
         itemBuilder: (context, index) {
@@ -211,10 +212,10 @@ class _ShopItemCard extends StatelessWidget {
       },
       child: Container(
         decoration: BoxDecoration(
-          color: const Color(0xFF1F292B),
+          color: context.theme.colorScheme.surface,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-            color: const Color(0xFF1F292B),
+            color: context.theme.colorScheme.surface,
           ),
         ),
         child: Column(
@@ -229,54 +230,57 @@ class _ShopItemCard extends StatelessWidget {
                   ? Image.network(
                       item.imageUrl,
                       width: double.infinity,
-                      height: 188,
+                      height: 120, // Reduced from 188 to prevent overflow
                       fit: BoxFit.cover,
                       errorBuilder: (context, error, stackTrace) {
                         return Container(
                           width: double.infinity,
-                          height: 188,
+                          height: 120, // Reduced from 188 to prevent overflow
                           color: Colors.grey[800],
                           child: const Icon(
                             Icons.inventory,
                             color: Colors.white,
-                            size: 40,
+                            size: 30, // Reduced icon size
                           ),
                         );
                       },
                     )
                   : Container(
                       width: double.infinity,
-                      height: 188,
+                      height: 120, // Reduced from 188 to prevent overflow
                       color: Colors.grey[800],
                       child: const Icon(
                         Icons.inventory,
                         color: Colors.white,
-                        size: 40,
+                        size: 30, // Reduced icon size
                       ),
                     ),
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 8), // Reduced from 10
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 8,
+              ), // Reduced padding
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     item.name.getLocalizedName(),
                     style: const TextStyle(
-                      color: Color(0xFFF7F9FB),
-                      fontSize: 14,
+                      color: Colors.white,
+                      fontSize: 12, // Reduced font size
                       fontWeight: FontWeight.w400,
                     ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 4), // Reduced from 8
                   Text(
                     '${item.price} \$WW Coins',
                     style: const TextStyle(
-                      color: Color(0xFFF7F9FB),
-                      fontSize: 14,
+                      color: Colors.white,
+                      fontSize: 12, // Reduced font size
                       fontWeight: FontWeight.w400,
                     ),
                   ),

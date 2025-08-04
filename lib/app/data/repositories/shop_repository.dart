@@ -32,10 +32,36 @@ class ShopRepository {
     }
   }
 
-  /// Fetch shop items
+  /// Fetch shop items for a specific shop using the new API endpoint
+  Future<Result<List<ShopItemModel>>> getShopItemsByShopId(
+    String shopId,
+  ) async {
+    try {
+      logger.t('Fetching shop items for shop: $shopId');
+      final response = await _api.apiV1ShopsShopIdShopItemsGet(shopId: shopId);
+
+      if (response.isSuccessful && response.body != null) {
+        final items = response.body!.map((item) {
+          final shopItem = ShopItemModel.fromApiModel(item);
+          // Set the shop ID for each item
+          return shopItem.copyWith(shopId: shopId);
+        }).toList();
+        logger.d('Fetched ${items.length} shop items for shop $shopId');
+        return Result.ok(items);
+      } else {
+        logger.e('API error: ${response.error}');
+        return Result.error(AppException(response.error!));
+      }
+    } catch (e) {
+      logger.e('Error fetching shop items for shop $shopId', error: e);
+      return Result.error(Exception('Failed to fetch shop items: $e'));
+    }
+  }
+
+  /// Fetch all shop items (legacy method - kept for backward compatibility)
   Future<Result<List<ShopItemModel>>> getShopItems() async {
     try {
-      logger.t('Fetching shop items...');
+      logger.t('Fetching all shop items...');
       final response = await _api.apiV1ShopItemsGet();
 
       if (response.isSuccessful && response.body != null) {
@@ -140,6 +166,7 @@ class ShopRepository {
                 name: {'en': 'Error loading item'},
                 description: {'en': 'Failed to load item details'},
                 price: 0,
+                carbonPrice: 0,
                 stockAmount: 0,
                 purchaseLimit: 0,
                 status: 'error',
@@ -187,6 +214,8 @@ class ShopRepository {
       name: cleanedData.name,
       description: cleanedData.description,
       price: cleanedData.price,
+      carbonPrice:
+          0, // Default value since CleanedShopItemData doesn't have this field
       stockAmount: cleanedData.stockAmount,
       purchaseLimit: cleanedData.purchaseLimit,
       status: cleanedData.status,
@@ -206,6 +235,7 @@ class ShopRepository {
         name: {'en': 'Sample Item 1'},
         description: {'en': 'This is a sample item for demonstration'},
         price: 100,
+        carbonPrice: 10,
         stockAmount: 10,
         purchaseLimit: 5,
         status: 'active',
@@ -220,6 +250,7 @@ class ShopRepository {
         name: {'en': 'Sample Item 2'},
         description: {'en': 'Another sample item for demonstration'},
         price: 200,
+        carbonPrice: 20,
         stockAmount: 5,
         purchaseLimit: 2,
         status: 'active',
@@ -246,7 +277,7 @@ class ShopRepository {
       logger.t('Redeeming item: $itemId for $price coins');
 
       // TODO: Replace with actual redemption API call
-      await Future.delayed(const Duration(seconds: 1));
+      await Future<void>.delayed(const Duration(seconds: 1));
 
       logger.d('Item redeemed successfully: $itemId');
       return const Result.ok(true);

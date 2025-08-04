@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:walkwing/app/data/models/shop_models.dart';
 import 'package:walkwing/app/data/repositories/shop_repository.dart';
 import 'package:walkwing/app/data/repositories/wallet_repository.dart';
+import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
@@ -59,28 +60,37 @@ class ShopItemsController extends GetxController {
   Future<void> loadShopItems() async {
     try {
       logger.t('Loading shop items...');
-      // Use the custom method that handles null values properly
-      final result = await _shopRepository.getShopItemsCustom();
 
-      switch (result) {
-        case Ok():
-          // Filter items by shop if shop is provided
-          if (shop != null) {
-            items.value =
-                result.value.where((item) => item.shopId == shop!.id).toList();
-            logger.d(
-              'Filtered to ${items.length} items for shop ${shop!.id}',
-            );
-          } else {
+      if (shop != null) {
+        // Use the new API method to get items for a specific shop
+        final result = await _shopRepository.getShopItemsByShopId(shop!.id);
+
+        switch (result) {
+          case Ok():
+            items.value = result.value;
+            logger.d('Loaded ${items.length} shop items for shop ${shop!.id}');
+            isLoading.value = false;
+            error.value = '';
+          case Error():
+            isLoading.value = false;
+            error.value = result.error.toString();
+            logger.e('Failed to load shop items: ${result.error}');
+        }
+      } else {
+        // Fallback to the old method if no shop is provided
+        final result = await _shopRepository.getShopItemsCustom();
+
+        switch (result) {
+          case Ok():
             items.value = result.value;
             logger.d('Loaded ${items.length} shop items');
-          }
-          isLoading.value = false;
-          error.value = '';
-        case Error():
-          isLoading.value = false;
-          error.value = result.error.toString();
-          logger.e('Failed to load shop items: ${result.error}');
+            isLoading.value = false;
+            error.value = '';
+          case Error():
+            isLoading.value = false;
+            error.value = result.error.toString();
+            logger.e('Failed to load shop items: ${result.error}');
+        }
       }
     } catch (e) {
       isLoading.value = false;
@@ -89,13 +99,12 @@ class ShopItemsController extends GetxController {
     }
   }
 
-  void updateSearch(String query) {
+  set selectedCategoryIndex(String query) {
     searchQuery.value = query;
-    // TODO: Implement search filtering
   }
 
   void navigateToItemDetail(ShopItemModel item) {
-    Get.toNamed('/shop/item-detail', arguments: item);
+    Get.toNamed(AppRoutes.SHOP_ITEM_DETAIL, arguments: item);
   }
 
   // Getters for UI
@@ -103,16 +112,21 @@ class ShopItemsController extends GetxController {
     if (searchQuery.value.isEmpty) {
       return items;
     }
-    return items
-        .where(
-          (item) => item.name
-              .getLocalizedName()
-              .toLowerCase()
-              .contains(searchQuery.value.toLowerCase()),
-        )
-        .toList();
+
+    return items.where((item) {
+      final name = item.name.getLocalizedName().toLowerCase();
+      final description = item.description.getLocalizedName().toLowerCase();
+      final query = searchQuery.value.toLowerCase();
+
+      return name.contains(query) || description.contains(query);
+    }).toList();
   }
 
-  String get shopName => shop?.name.getLocalizedName() ?? 'Shop';
-  bool get hasEnoughCoins => userBalance.value > 0;
+  String get shopName {
+    return shop?.name.getLocalizedName() ?? 'Shop';
+  }
+
+  String get shopDescription {
+    return shop?.description.getLocalizedName() ?? '';
+  }
 }

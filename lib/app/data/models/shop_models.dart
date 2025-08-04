@@ -177,11 +177,14 @@ abstract class CleanedShopItemData with _$CleanedShopItemData {
       status: json['status']?.toString() ?? 'unknown',
       imageUrl: json['image_url']?.toString() ?? '',
       shop: ShopReference.fromJsonSafe(
-          json['shop'] as Map<String, dynamic>? ?? {},),
+        json['shop'] as Map<String, dynamic>? ?? {},
+      ),
       createdBy: CreatedByReference.fromJsonSafe(
-          json['created_by'] as Map<String, dynamic>? ?? {},),
+        json['created_by'] as Map<String, dynamic>? ?? {},
+      ),
       updatedBy: UpdatedByReference.fromJsonSafe(
-          json['updated_by'] as Map<String, dynamic>? ?? {},),
+        json['updated_by'] as Map<String, dynamic>? ?? {},
+      ),
       createdDate: json['created_date'] != null
           ? DateTime.tryParse(json['created_date'].toString()) ?? DateTime.now()
           : DateTime.now(),
@@ -192,6 +195,7 @@ abstract class CleanedShopItemData with _$CleanedShopItemData {
   }
 }
 
+/// Shop model using the API model directly
 @freezed
 abstract class ShopModel with _$ShopModel {
   const factory ShopModel({
@@ -222,6 +226,7 @@ abstract class ShopModel with _$ShopModel {
   }
 }
 
+/// Shop item model using the new API model
 @freezed
 abstract class ShopItemModel with _$ShopItemModel {
   const factory ShopItemModel({
@@ -229,6 +234,7 @@ abstract class ShopItemModel with _$ShopItemModel {
     required Object name,
     required Object description,
     required int price,
+    required double carbonPrice,
     required int stockAmount,
     required int purchaseLimit,
     required String status,
@@ -242,17 +248,18 @@ abstract class ShopItemModel with _$ShopItemModel {
   factory ShopItemModel.fromJson(Map<String, dynamic> json) =>
       _$ShopItemModelFromJson(json);
 
-  factory ShopItemModel.fromApiModel(ShopItem apiModel) {
+  factory ShopItemModel.fromApiModel(ShopItemPublicView apiModel) {
     return ShopItemModel(
       id: apiModel.id,
       name: apiModel.name,
       description: apiModel.description,
       price: apiModel.price,
+      carbonPrice: apiModel.carbonPrice,
       stockAmount: apiModel.stockAmount,
       purchaseLimit: apiModel.purchaseLimit,
       status: apiModel.status.name,
       imageUrl: '', // API doesn't provide image URL, will need to be handled
-      shopId: apiModel.shop.attr, // Using attr as shopId for now
+      shopId: '', // This will be set when loading items for a specific shop
       shopName: {'en': 'Shop'}, // Default name since API doesn't provide it
       createdDate: apiModel.createdDate,
       updatedDate: apiModel.updatedDate,
@@ -267,6 +274,7 @@ abstract class ShopItemModel with _$ShopItemModel {
         name: json['name'] as Object? ?? {},
         description: json['description'] as Object? ?? {},
         price: (json['price'] as num?)?.toInt() ?? 0,
+        carbonPrice: (json['carbon_price'] as num?)?.toDouble() ?? 0.0,
         stockAmount: (json['stock_amount'] as num?)?.toInt() ?? 0,
         purchaseLimit: (json['purchase_limit'] as num?)?.toInt() ?? 0,
         status: json['status']?.toString() ?? 'unknown',
@@ -289,6 +297,7 @@ abstract class ShopItemModel with _$ShopItemModel {
         name: {'en': 'Error loading item'},
         description: {'en': 'Failed to load item details'},
         price: 0,
+        carbonPrice: 0,
         stockAmount: 0,
         purchaseLimit: 0,
         status: 'error',

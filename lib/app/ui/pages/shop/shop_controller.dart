@@ -13,7 +13,12 @@ class ShopController extends GetxController {
   final ShopRepository _shopRepository;
 
   // Reactive state
-  final state = ShopState.initial().obs;
+  final RxBool _isLoading = false.obs;
+  final RxnString _error = RxnString();
+  final RxString _searchQuery = ''.obs;
+  final RxInt _selectedCategoryIndex = 0.obs;
+  final RxList<ShopCategoryModel> _categories = <ShopCategoryModel>[].obs;
+  final RxList<ShopModel> _shops = <ShopModel>[].obs;
 
   @override
   void onInit() {
@@ -22,11 +27,10 @@ class ShopController extends GetxController {
   }
 
   Future<void> _loadInitialData() async {
-    state.value = state.value.copyWith(isLoading: true);
+    _isLoading.value = true;
 
     // Load categories
-    final categories = _shopRepository.getCategories();
-    state.value = state.value.copyWith(categories: categories);
+    _categories.value = _shopRepository.getCategories();
 
     // Load shops
     await loadShops();
@@ -38,41 +42,26 @@ class ShopController extends GetxController {
 
       switch (result) {
         case Ok():
-          state.value = state.value.copyWith(
-            shops: result.value,
-            isLoading: false,
-            error: null,
-          );
+          _shops.value = result.value;
+          _isLoading.value = false;
+          _error.value = null;
         case Error():
-          state.value = state.value.copyWith(
-            isLoading: false,
-            error: result.error.toString(),
-          );
+          _isLoading.value = false;
+          _error.value = result.error.toString();
           logger.e('Failed to load shops: ${result.error}');
       }
     } catch (e) {
-      state.value = state.value.copyWith(
-        isLoading: false,
-        error: e.toString(),
-      );
+      _error.value = e.toString();
       logger.e('Error loading shops', error: e);
     }
   }
 
-  void selectCategory(int index) {
-    state.value = state.value.copyWith(selectedCategoryIndex: index);
-    _filterShops();
+  set selectedCategoryIndex(int index) {
+    _selectedCategoryIndex.value = index;
   }
 
-  void updateSearch(String query) {
-    state.value = state.value.copyWith(searchQuery: query);
-    _filterShops();
-  }
-
-  void _filterShops() {
-    // TODO: Implement filtering logic based on category and search
-    // For now, just reload all shops
-    loadShops();
+  set searchQuery(String query) {
+    _searchQuery.value = query;
   }
 
   void navigateToShopItems(ShopModel shop) {
@@ -80,10 +69,24 @@ class ShopController extends GetxController {
   }
 
   // Getters for UI
-  List<ShopModel> get shops => state.value.shops;
-  List<ShopCategoryModel> get categories => state.value.categories;
-  int get selectedCategoryIndex => state.value.selectedCategoryIndex;
-  String get searchQuery => state.value.searchQuery;
-  bool get isLoading => state.value.isLoading;
-  String? get error => state.value.error;
+
+  List<ShopModel> get filteredShops {
+    if (searchQuery.isEmpty) {
+      return _shops;
+    }
+
+    return _shops.where((shop) {
+      final name = shop.name.getLocalizedName().toLowerCase();
+      final description = shop.description.getLocalizedName().toLowerCase();
+      final query = searchQuery.toLowerCase();
+
+      return name.contains(query) || description.contains(query);
+    }).toList();
+  }
+
+  List<ShopCategoryModel> get categories => _categories;
+  int get selectedCategoryIndex => _selectedCategoryIndex.value;
+  String get searchQuery => _searchQuery.value;
+  bool get isLoading => _isLoading.value;
+  String? get error => _error.value;
 }

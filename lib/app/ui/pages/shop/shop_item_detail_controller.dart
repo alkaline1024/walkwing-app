@@ -34,6 +34,7 @@ class ShopItemDetailController extends GetxController {
     try {
       // Get item from arguments
       item = Get.arguments as ShopItemModel?;
+      logger.d('item: $item');
 
       if (item == null) {
         logger.e('Item not found in arguments');
@@ -91,7 +92,7 @@ class ShopItemDetailController extends GetxController {
           logger.e('Failed to redeem item: ${result.error}');
 
           // Show error dialog
-          Get.dialog(
+          await Get.dialog(
             AlertDialog(
               title: const Text('Error'),
               content: Text('Failed to redeem item: ${result.error}'),
@@ -108,7 +109,7 @@ class ShopItemDetailController extends GetxController {
       error.value = e.toString();
       logger.e('Error redeeming item', error: e);
 
-      Get.dialog(
+      await Get.dialog(
         AlertDialog(
           title: const Text('Error'),
           content: Text('Failed to redeem item: $e'),
@@ -148,142 +149,14 @@ class ShopItemDetailController extends GetxController {
     );
   }
 
-  void showRedeemConfirmationDialog() {
-    if (item == null) return;
-
-    Get.dialog(
-      _RedeemConfirmationDialog(
-        itemName: item!.name.getLocalizedName(),
-        itemPrice: item!.price,
-        onConfirm: () {
-          Get.back(); // Close dialog
-          redeemItem();
-        },
-        onCancel: () => Get.back,
-      ),
-    );
-  }
-
   // Getters for UI
   bool get canRedeem => item != null && userBalance.value >= (item?.price ?? 0);
   String get itemName => item?.name.getLocalizedName() ?? 'Item';
   String get itemDescription =>
       item?.description.getLocalizedName() ?? 'No description available';
   int get itemPrice => item?.price ?? 0;
-  String get shopName => item?.shopName.getLocalizedName() ?? 'Shop';
+  String get shopName => item?.shopName.getLocalizedName() ?? 'Shop name';
   String get dateRange => '28 May 2025 - 29 May 2025'; // TODO: Get from API
-}
-
-class _RedeemConfirmationDialog extends StatelessWidget {
-  const _RedeemConfirmationDialog({
-    required this.itemName,
-    required this.itemPrice,
-    required this.onConfirm,
-    required this.onCancel,
-  });
-
-  final String itemName;
-  final int itemPrice;
-  final VoidCallback onConfirm;
-  final VoidCallback onCancel;
-
-  @override
-  Widget build(BuildContext context) {
-    return Dialog(
-      backgroundColor: const Color(0xFF1F292B),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Text(
-              'Confirm Redemption',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 24,
-                fontWeight: FontWeight.w400,
-              ),
-            ),
-            const SizedBox(height: 32),
-            Column(
-              children: [
-                Text(
-                  itemName,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w400,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  '$itemPrice \$WW Coins',
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w400,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 32),
-            Column(
-              children: [
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: onConfirm,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF01DF71),
-                      foregroundColor: const Color(0xFF010516),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                    ),
-                    child: const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 8),
-                      child: Text(
-                        'Confirm',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                SizedBox(
-                  width: double.infinity,
-                  child: OutlinedButton(
-                    onPressed: onCancel,
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: const Color(0xFFF7F9FB),
-                      side: const BorderSide(color: Color(0xFFD1D5DC)),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                    ),
-                    child: const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 8),
-                      child: Text(
-                        'Cancel',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 }
 
 class _RedeemSuccessDialog extends StatelessWidget {
