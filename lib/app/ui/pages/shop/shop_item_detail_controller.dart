@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/data/models/shop_models.dart';
 import 'package:walkwing/app/data/repositories/shop_repository.dart';
@@ -69,84 +68,25 @@ class ShopItemDetailController extends GetxController {
     }
   }
 
-  Future<void> redeemItem() async {
-    if (item == null) return;
-
+  Future<Result<bool>> redeemItem() async {
     isRedeeming.value = true;
 
-    try {
-      final result = await _shopRepository.redeemItem(
-        itemId: item!.id,
-        price: item!.price,
-      );
-
-      switch (result) {
-        case Ok():
-          // Update user balance
-          userBalance.value -= item!.price;
-
-          // Show success dialog
-          _showRedeemSuccessDialog();
-        case Error():
-          error.value = result.error.toString();
-          logger.e('Failed to redeem item: ${result.error}');
-
-          // Show error dialog
-          await Get.dialog(
-            AlertDialog(
-              title: const Text('Error'),
-              content: Text('Failed to redeem item: ${result.error}'),
-              actions: [
-                TextButton(
-                  onPressed: () => Get.back,
-                  child: const Text('OK'),
-                ),
-              ],
-            ),
-          );
-      }
-    } catch (e) {
-      error.value = e.toString();
-      logger.e('Error redeeming item', error: e);
-
-      await Get.dialog(
-        AlertDialog(
-          title: const Text('Error'),
-          content: Text('Failed to redeem item: $e'),
-          actions: [
-            TextButton(
-              onPressed: () => Get.back,
-              child: const Text('OK'),
-            ),
-          ],
-        ),
-      );
-    } finally {
-      isRedeeming.value = false;
-    }
-  }
-
-  void _showRedeemSuccessDialog() {
-    Get.dialog(
-      _RedeemSuccessDialog(
-        itemName: item?.name.getLocalizedName() ?? 'Item',
-        onGoToBackpack: () {
-          Get.back(); // Close dialog
-          Get.back(); // Go back to previous page
-          // TODO: Navigate to backpack page
-        },
-        onUseNow: () {
-          Get.back(); // Close dialog
-          Get.back(); // Go back to previous page
-          // TODO: Implement use now functionality
-        },
-        onBackToShop: () {
-          Get.back(); // Close dialog
-          Get.back(); // Go back to previous page
-        },
-      ),
-      barrierDismissible: false,
+    final result = await _shopRepository.redeemItem(
+      itemId: item!.id,
+      price: item!.price,
     );
+
+    isRedeeming.value = false;
+    switch (result) {
+      case Ok():
+        logger.d('Successfully redeemed item');
+        userBalance.value -= item!.price;
+        return const Result.ok(true);
+      case Error():
+        error.value = result.error.toString();
+        logger.e('Failed to redeem item: ${result.error}');
+        return result;
+    }
   }
 
   // Getters for UI
@@ -157,126 +97,4 @@ class ShopItemDetailController extends GetxController {
   int get itemPrice => item?.price ?? 0;
   String get shopName => item?.shopName.getLocalizedName() ?? 'Shop name';
   String get dateRange => '28 May 2025 - 29 May 2025'; // TODO: Get from API
-}
-
-class _RedeemSuccessDialog extends StatelessWidget {
-  const _RedeemSuccessDialog({
-    required this.itemName,
-    required this.onGoToBackpack,
-    required this.onUseNow,
-    required this.onBackToShop,
-  });
-
-  final String itemName;
-  final VoidCallback onGoToBackpack;
-  final VoidCallback onUseNow;
-  final VoidCallback onBackToShop;
-
-  @override
-  Widget build(BuildContext context) {
-    return Dialog(
-      backgroundColor: const Color(0xFF1F292B),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Text(
-              'Redeem Successful',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 24,
-                fontWeight: FontWeight.w400,
-              ),
-            ),
-            const SizedBox(height: 32),
-            const Icon(
-              Icons.check_circle,
-              color: Color(0xFF00A43B),
-              size: 96,
-            ),
-            const SizedBox(height: 32),
-            Column(
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: ElevatedButton(
-                        onPressed: onGoToBackpack,
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF01DF71),
-                          foregroundColor: const Color(0xFF010516),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                        ),
-                        child: const Padding(
-                          padding: EdgeInsets.symmetric(vertical: 8),
-                          child: Text(
-                            'Go to Backpack',
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: ElevatedButton(
-                        onPressed: onUseNow,
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF01DF71),
-                          foregroundColor: const Color(0xFF010516),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                        ),
-                        child: const Padding(
-                          padding: EdgeInsets.symmetric(vertical: 8),
-                          child: Text(
-                            'Use Now',
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                SizedBox(
-                  width: double.infinity,
-                  child: OutlinedButton(
-                    onPressed: onBackToShop,
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: const Color(0xFFF7F9FB),
-                      side: const BorderSide(color: Color(0xFFD1D5DC)),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                    ),
-                    child: const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 8),
-                      child: Text(
-                        'Back to Shop',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 }

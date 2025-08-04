@@ -4,9 +4,12 @@ library;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/data/models/shop_models.dart';
+import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/pages/shop/shop_item_detail_controller.dart';
 import 'package:walkwing/app/ui/theme/colors.dart';
+import 'package:walkwing/app/utils/exception_helper.dart';
+import 'package:walkwing/app/utils/result.dart';
 
 export 'shop_item_detail_page.dart';
 
@@ -320,10 +323,45 @@ class _RedeemButton extends GetView<ShopItemDetailController> {
         itemPrice: item.price,
         onConfirm: () {
           Get.back(); // Close dialog
-          controller.redeemItem();
+          controller.redeemItem().then((result) {
+            switch (result) {
+              case Ok():
+                showRedeemSuccessDialog(item);
+              case Error():
+                showRedeemErrorDialog(exceptionToMessage(result.error));
+            }
+          });
         },
         onCancel: () async => Get.back(),
       ),
+    );
+  }
+
+  void showRedeemErrorDialog(String error) {
+    // Show error dialog
+    Get.dialog(
+      AlertDialog(
+        title: const Text('Error'),
+        content: Text('Failed to redeem item: $error'),
+        actions: [
+          TextButton(
+            onPressed: () => Get.back<void>(),
+            child: const Text('OK'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void showRedeemSuccessDialog(ShopItemModel? item) {
+    Get.dialog(
+      _RedeemSuccessDialog(
+        itemName: item?.name.getLocalizedName() ?? 'Item',
+        onGoToBackpack: () => Get.back<void>(),
+        onUseNow: () => Get.back<void>(),
+        onBackToShop: () => Get.offAllNamed(AppRoutes.SHOP),
+      ),
+      barrierDismissible: false,
     );
   }
 
@@ -481,4 +519,124 @@ class _RedeemConfirmationDialog extends StatelessWidget {
     );
   }
 }
+
+class _RedeemSuccessDialog extends StatelessWidget {
+  const _RedeemSuccessDialog({
+    required this.itemName,
+    required this.onGoToBackpack,
+    required this.onUseNow,
+    required this.onBackToShop,
+  });
+
+  final String itemName;
+  final VoidCallback onGoToBackpack;
+  final VoidCallback onUseNow;
+  final VoidCallback onBackToShop;
+
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      backgroundColor: context.theme.colorScheme.surface,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text(
+              'Redeem Successful',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 24,
+                fontWeight: FontWeight.w400,
+              ),
+            ),
+            const SizedBox(height: 32),
+            Icon(
+              Icons.check_circle,
+              color: context.theme.colorScheme.primary,
+              size: 96,
+            ),
+            const SizedBox(height: 32),
+            Column(
+              spacing: 8,
+              children: [
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: onGoToBackpack,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: context.theme.colorScheme.primary,
+                      foregroundColor: context.theme.colorScheme.onPrimary,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                    child: const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 8),
+                      child: Text(
+                        'Go to Backpack',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: onUseNow,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: context.theme.colorScheme.primary,
+                      foregroundColor: context.theme.colorScheme.onPrimary,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                    child: const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 8),
+                      child: Text(
+                        'Use Now',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton(
+                    onPressed: onBackToShop,
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: const Color(0xFFF7F9FB),
+                      side: const BorderSide(color: Color(0xFFD1D5DC)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                    child: const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 8),
+                      child: Text(
+                        'Back to Shop',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 // dialogs
