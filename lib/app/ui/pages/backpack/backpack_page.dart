@@ -45,7 +45,6 @@ class BackpackPage extends GetView<BackpackController> {
         children: [
           // Search bar
           Container(
-            height: 40,
             decoration: BoxDecoration(
               border: Border.all(color: const Color(0xFFF7F9FB)),
               borderRadius: BorderRadius.circular(4),
@@ -55,8 +54,6 @@ class BackpackPage extends GetView<BackpackController> {
                 const SizedBox(width: 12),
                 const Icon(
                   Icons.search,
-                  color: Colors.white,
-                  size: 20,
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -65,16 +62,16 @@ class BackpackPage extends GetView<BackpackController> {
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 14,
-                      fontFamily: 'Roboto Condensed',
                     ),
                     decoration: const InputDecoration(
                       hintText: "What's you looking for?",
                       hintStyle: TextStyle(
                         color: Color(0xFFF7F9FB),
                         fontSize: 14,
-                        fontFamily: 'Roboto Condensed',
                       ),
                       border: InputBorder.none,
+                      contentPadding: EdgeInsets.symmetric(vertical: 8),
+                      isDense: true,
                     ),
                   ),
                 ),
@@ -128,28 +125,22 @@ class BackpackPage extends GetView<BackpackController> {
                   ),
                 ],
               ),
-              child: Row(
+              child: const Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Container(
-                    width: 16,
-                    height: 16,
-                    decoration: const BoxDecoration(
-                      color: Colors.white,
-                    ),
-                    child: const Icon(
+                  SizedBox(
+                    child: Icon(
                       Icons.help_outline,
                       color: Color(0xFF010516),
                       size: 12,
                     ),
                   ),
-                  const SizedBox(width: 8),
-                  const Text(
+                  SizedBox(width: 8),
+                  Text(
                     "How's this work?",
                     style: TextStyle(
                       color: Color(0xFF010516),
                       fontSize: 12,
-                      fontFamily: 'Roboto Condensed',
                     ),
                   ),
                 ],
@@ -181,24 +172,34 @@ class BackpackPage extends GetView<BackpackController> {
             style: const TextStyle(
               color: Color(0xFFF7F9FB),
               fontSize: 14,
-              fontFamily: 'Roboto Condensed',
             ),
           ),
           style: const TextStyle(
             color: Colors.white,
             fontSize: 14,
-            fontFamily: 'Roboto Condensed',
           ),
           dropdownColor: const Color(0xFF1F292B),
+          isExpanded: true,
+          padding: const EdgeInsets.symmetric(horizontal: 12),
           items: [
             const DropdownMenuItem<String>(
               value: '',
-              child: Text('All'),
+              child: Text(
+                'All',
+                style: TextStyle(
+                  fontSize: 14,
+                ),
+              ),
             ),
             ...items.map(
               (item) => DropdownMenuItem<String>(
                 value: item,
-                child: Text(item),
+                child: Text(
+                  item,
+                  style: const TextStyle(
+                    fontSize: 14,
+                  ),
+                ),
               ),
             ),
           ],
