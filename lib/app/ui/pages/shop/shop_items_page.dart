@@ -279,7 +279,6 @@ class _ShopItemCard extends StatelessWidget {
   }
 
   Widget _buildImageWidget() {
-    // final imageUrl = ApiUrlHelper.getShopItemImageUrl(item.id);
     return Image.network(
       item.imageUrl,
       width: double.infinity,

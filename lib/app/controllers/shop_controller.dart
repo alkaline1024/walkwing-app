@@ -2,6 +2,8 @@ import 'package:get/get.dart';
 import 'package:walkwing/app/data/models/shop_models.dart';
 import 'package:walkwing/app/data/repositories/shop_repository.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
+import 'package:walkwing/app/swagger_generated_code/walkwingapi.enums.swagger.dart'
+    as enums;
 import 'package:walkwing/app/utils/api_url_helper.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
@@ -18,7 +20,8 @@ class ShopController extends GetxController {
   final RxnString _error = RxnString();
   final RxString _searchQuery = ''.obs;
   final RxInt _selectedCategoryIndex = 0.obs;
-  final RxList<ShopCategoryModel> _categories = <ShopCategoryModel>[].obs;
+  final RxList<enums.ShopPublicViewCategories> _categories =
+      <enums.ShopPublicViewCategories>[].obs;
   final RxList<ShopModel> _shops = <ShopModel>[].obs;
 
   @override
@@ -29,12 +32,10 @@ class ShopController extends GetxController {
 
   Future<void> _loadInitialData() async {
     _isLoading.value = true;
-
-    // Load categories
-    _categories.value = _shopRepository.getCategories();
-
     // Load shops
     await loadShops();
+    // Load categories
+    _categories.value = _shopRepository.getCategories(_shops);
   }
 
   Future<void> loadShops() async {
@@ -51,6 +52,7 @@ class ShopController extends GetxController {
                 ),
               )
               .toList();
+          logger.d('shop $_shops');
           _isLoading.value = false;
           _error.value = null;
         case Error():
@@ -92,7 +94,7 @@ class ShopController extends GetxController {
     }).toList();
   }
 
-  List<ShopCategoryModel> get categories => _categories;
+  List<enums.ShopPublicViewCategories> get categories => _categories;
   int get selectedCategoryIndex => _selectedCategoryIndex.value;
   String get searchQuery => _searchQuery.value;
   bool get isLoading => _isLoading.value;

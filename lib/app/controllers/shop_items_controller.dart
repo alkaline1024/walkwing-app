@@ -3,7 +3,6 @@ import 'package:walkwing/app/data/models/shop_models.dart';
 import 'package:walkwing/app/data/repositories/shop_repository.dart';
 import 'package:walkwing/app/data/repositories/wallet_repository.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
-import 'package:walkwing/app/utils/api_url_helper.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
@@ -66,11 +65,10 @@ class ShopItemsController extends GetxController {
 
       switch (result) {
         case Ok():
-          // set items value and add image url to each shop
           items.value = result.value
               .map(
                 (item) => item.copyWith(
-                  imageUrl: ApiUrlHelper.getShopItemImageUrl(item.id),
+                  shopName: shop!.name,
                 ),
               )
               .toList();
