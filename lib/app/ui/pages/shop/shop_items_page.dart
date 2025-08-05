@@ -17,19 +17,29 @@ class ShopItemsPage extends GetView<ShopItemsController> {
   Widget build(BuildContext context) {
     return const MainLayout(
       title: 'Shops',
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-        child: Column(
-          spacing: 10,
-          children: [
-            _ShopSearchBar(),
-            _BalanceDisplay(),
-            _ShopNameDisplay(),
-            _ItemCatalogsButton(),
-            Expanded(child: _ShopItemsGrid()),
-            BottomNavBar(currentIndex: 4),
-          ],
-        ),
+      child: Column(
+        spacing: 10,
+        children: [
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _ShopSearchBar(),
+                _BalanceDisplay(),
+                _ShopNameDisplay(),
+                _ItemCatalogsButton(),
+              ],
+            ),
+          ),
+          Expanded(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16),
+              child: _ShopItemsGrid(),
+            ),
+          ),
+          BottomNavBar(currentIndex: 4),
+        ],
       ),
     );
   }
@@ -40,21 +50,24 @@ class _ShopSearchBar extends GetView<ShopItemsController> {
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
-      onChanged: (value) => controller.selectedCategoryIndex = value,
-      decoration: InputDecoration(
-        hintText: "What's you looking for?",
-        hintStyle: const TextStyle(color: Color(0xFFF7F9FB), fontSize: 14),
-        prefixIcon: const Icon(Icons.search, color: Colors.white),
-        filled: true,
-        fillColor: const Color(0xFF1F292B),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: Color(0xFFF7F9FB)),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: Color(0xFFF7F9FB)),
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 16),
+      child: TextField(
+        onChanged: (value) => controller.selectedCategoryIndex = value,
+        decoration: InputDecoration(
+          hintText: "What's you looking for?",
+          hintStyle: const TextStyle(color: Color(0xFFF7F9FB), fontSize: 14),
+          prefixIcon: const Icon(Icons.search, color: Colors.white),
+          filled: true,
+          fillColor: const Color(0xFF1F292B),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(14),
+            borderSide: const BorderSide(color: Color(0xFFF7F9FB)),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(14),
+            borderSide: const BorderSide(color: Color(0xFFF7F9FB)),
+          ),
         ),
       ),
     );
@@ -101,7 +114,7 @@ class _ShopNameDisplay extends GetView<ShopItemsController> {
       child: Text(
         controller.shopName,
         style: const TextStyle(
-          color: Color(0xFFF7F9FB),
+          color: Colors.white,
           fontSize: 20,
           fontWeight: FontWeight.w400,
         ),

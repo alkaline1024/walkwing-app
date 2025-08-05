@@ -15,17 +15,27 @@ class ShopPage extends GetView<ShopController> {
   Widget build(BuildContext context) {
     return const MainLayout(
       title: 'Shop',
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-        child: Column(
-          spacing: 10,
-          children: [
-            _ShopSearchBar(),
-            _ShopCategorySelector(),
-            Expanded(child: _ShopGrid()),
-            BottomNavBar(currentIndex: 4),
-          ],
-        ),
+      child: Column(
+        spacing: 10,
+        children: [
+          Padding(
+            padding: EdgeInsets.only(left: 16, top: 16, right: 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _ShopSearchBar(),
+                _ShopCategorySelector(),
+              ],
+            ),
+          ),
+          Expanded(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16),
+              child: _ShopGrid(),
+            ),
+          ),
+          BottomNavBar(currentIndex: 4),
+        ],
       ),
     );
   }
