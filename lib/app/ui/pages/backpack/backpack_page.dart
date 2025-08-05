@@ -24,7 +24,7 @@ class BackpackPage extends GetView<BackpackController> {
           ),
 
           // Bottom Navigation Bar
-          const BottomNavBar(currentIndex: 1),
+          const BottomNavBar(),
         ],
       ),
     );

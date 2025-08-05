@@ -357,8 +357,8 @@ class _RedeemButton extends GetView<ShopItemDetailController> {
     Get.dialog(
       _RedeemSuccessDialog(
         itemName: item?.name.getLocalizedName() ?? 'Item',
-        onGoToBackpack: () => Get.back<void>(),
-        onUseNow: () => Get.back<void>(),
+        onGoToBackpack: () => Get.offAllNamed(AppRoutes.BACKPACK),
+        onUseNow: () => Get.back<void>(), // TODO: Implement use now
         onBackToShop: () => Get.offAllNamed(AppRoutes.SHOP),
       ),
       barrierDismissible: false,
