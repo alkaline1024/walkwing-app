@@ -239,35 +239,7 @@ class _ShopItemCard extends StatelessWidget {
                 topLeft: Radius.circular(14),
                 topRight: Radius.circular(14),
               ),
-              child: item.imageUrl.isNotEmpty
-                  ? Image.network(
-                      item.imageUrl,
-                      width: double.infinity,
-                      height: 120, // Reduced from 188 to prevent overflow
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) {
-                        return Container(
-                          width: double.infinity,
-                          height: 120, // Reduced from 188 to prevent overflow
-                          color: Colors.grey[800],
-                          child: const Icon(
-                            Icons.inventory,
-                            color: Colors.white,
-                            size: 30, // Reduced icon size
-                          ),
-                        );
-                      },
-                    )
-                  : Container(
-                      width: double.infinity,
-                      height: 120, // Reduced from 188 to prevent overflow
-                      color: Colors.grey[800],
-                      child: const Icon(
-                        Icons.inventory,
-                        color: Colors.white,
-                        size: 30, // Reduced icon size
-                      ),
-                    ),
+              child: _buildImageWidget(),
             ),
             const SizedBox(height: 8), // Reduced from 10
             Padding(
@@ -303,6 +275,45 @@ class _ShopItemCard extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildImageWidget() {
+    // final imageUrl = ApiUrlHelper.getShopItemImageUrl(item.id);
+    return Image.network(
+      item.imageUrl,
+      width: double.infinity,
+      height: 120, // Reduced from 188 to prevent overflow
+      fit: BoxFit.contain,
+      loadingBuilder: (context, child, loadingProgress) {
+        if (loadingProgress == null) return child;
+        return Container(
+          width: double.infinity,
+          height: 160,
+          color: Colors.grey[800],
+          child: Center(
+            child: CircularProgressIndicator(
+              value: loadingProgress.expectedTotalBytes != null
+                  ? loadingProgress.cumulativeBytesLoaded /
+                      loadingProgress.expectedTotalBytes!
+                  : null,
+              valueColor: const AlwaysStoppedAnimation<Color>(Colors.white),
+            ),
+          ),
+        );
+      },
+      errorBuilder: (context, error, stackTrace) {
+        return Container(
+          width: double.infinity,
+          height: 160, // Reduced from 188 to prevent overflow
+          color: Colors.grey[800],
+          child: const Icon(
+            Icons.inventory,
+            color: Colors.white,
+            size: 30, // Reduced icon size
+          ),
+        );
+      },
     );
   }
 }

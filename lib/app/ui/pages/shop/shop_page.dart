@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/shop_controller.dart';
 import 'package:walkwing/app/data/models/shop_models.dart';
-import 'package:walkwing/app/data/services/api/api_client.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 
@@ -207,7 +206,7 @@ class _ShopCard extends StatelessWidget {
                 topRight: Radius.circular(16),
               ),
               child: FutureBuilder<Widget>(
-                future: _loadShopImage(shop.id),
+                future: _loadShopImage(),
                 builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.waiting) {
                     return Container(
@@ -261,46 +260,24 @@ class _ShopCard extends StatelessWidget {
     );
   }
 
-  Future<Widget> _loadShopImage(String shopId) async {
-    try {
-      final apiClient = Get.find<ApiClient>();
-      final response =
-          await apiClient.api.apiV1ShopsShopIdShopImageGet(shopId: shopId);
-
-      if (response.isSuccessful) {
-        return Image.memory(
-          response.bodyBytes,
+  Future<Widget> _loadShopImage() async {
+    return Image.network(
+      shop.imageUrl,
+      width: double.infinity,
+      height: 160, // Increased from 120 to 160
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stackTrace) {
+        return Container(
           width: double.infinity,
           height: 160, // Increased from 120 to 160
-          fit: BoxFit.cover,
-          errorBuilder: (context, error, stackTrace) {
-            return Container(
-              width: double.infinity,
-              height: 160, // Increased from 120 to 160
-              color: Colors.grey[800],
-              child: const Icon(
-                Icons.store,
-                color: Colors.white,
-                size: 50, // Slightly larger icon
-              ),
-            );
-          },
+          color: Colors.grey[800],
+          child: const Icon(
+            Icons.store,
+            color: Colors.white,
+            size: 50, // Slightly larger icon
+          ),
         );
-      } else {
-        throw Exception('Failed to load image');
-      }
-    } catch (e) {
-      // Return fallback widget
-      return Container(
-        width: double.infinity,
-        height: 160, // Increased from 120 to 160
-        color: Colors.grey[800],
-        child: const Icon(
-          Icons.store,
-          color: Colors.white,
-          size: 50, // Slightly larger icon
-        ),
-      );
-    }
+      },
+    );
   }
 }

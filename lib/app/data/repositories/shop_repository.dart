@@ -136,77 +136,6 @@ class ShopRepository {
     }
   }
 
-  /// Fetch shop items with custom handling to avoid generated code casting issues
-  Future<Result<List<ShopItemModel>>> getShopItemsCustom() async {
-    try {
-      logger.t('Fetching shop items with custom method...');
-
-      // Use the raw HTTP client to get the response directly
-      final response = await _api.apiV1ShopItemsGet();
-
-      if (response.isSuccessful && response.body != null) {
-        try {
-          // Convert the response to raw JSON and handle it manually
-          final rawJsonList =
-              response.body!.map((item) => item.toJson()).toList();
-          final items = <ShopItemModel>[];
-
-          for (final rawJson in rawJsonList) {
-            try {
-              final cleanedData = _cleanShopItemJson(rawJson);
-              final shopItem = _convertCleanedDataToShopItem(cleanedData);
-              items.add(shopItem);
-            } catch (itemError) {
-              logger.w(
-                'Failed to parse individual shop item, creating fallback: $itemError',
-              );
-              // Create a fallback item instead of skipping
-              final fallbackItem = ShopItemModel(
-                id: 'fallback-${DateTime.now().millisecondsSinceEpoch}',
-                name: {'en': 'Error loading item'},
-                description: {'en': 'Failed to load item details'},
-                price: 0,
-                carbonPrice: 0,
-                stockAmount: 0,
-                purchaseLimit: 0,
-                status: 'error',
-                imageUrl: '',
-                shopId: '',
-                shopName: {'en': 'Unknown Shop'},
-                createdDate: DateTime.now(),
-                updatedDate: DateTime.now(),
-              );
-              items.add(fallbackItem);
-            }
-          }
-
-          logger.d(
-            'Successfully parsed ${items.length} shop items with custom method',
-          );
-          return Result.ok(items);
-        } catch (parsingError) {
-          logger.e(
-            'Error parsing shop items with custom method, using fallback data',
-            error: parsingError,
-          );
-          // Return fallback data instead of failing completely
-          return Result.ok(_getFallbackShopItems());
-        }
-      } else {
-        logger.e('API error: ${response.error}, using fallback data');
-        // Return fallback data instead of failing completely
-        return Result.ok(_getFallbackShopItems());
-      }
-    } catch (e) {
-      logger.e(
-        'Error fetching shop items with custom method, using fallback data',
-        error: e,
-      );
-      // Return fallback data instead of failing completely
-      return Result.ok(_getFallbackShopItems());
-    }
-  }
-
   /// Convert CleanedShopItemData to ShopItemModel
   ShopItemModel _convertCleanedDataToShopItem(CleanedShopItemData cleanedData) {
     return ShopItemModel(
@@ -225,42 +154,6 @@ class ShopRepository {
       createdDate: cleanedData.createdDate,
       updatedDate: cleanedData.updatedDate,
     );
-  }
-
-  /// Get fallback shop items when API fails
-  List<ShopItemModel> _getFallbackShopItems() {
-    return [
-      ShopItemModel(
-        id: 'fallback-1',
-        name: {'en': 'Sample Item 1'},
-        description: {'en': 'This is a sample item for demonstration'},
-        price: 100,
-        carbonPrice: 10,
-        stockAmount: 10,
-        purchaseLimit: 5,
-        status: 'active',
-        imageUrl: '',
-        shopId: 'sample-shop',
-        shopName: {'en': 'Sample Shop'},
-        createdDate: DateTime.now(),
-        updatedDate: DateTime.now(),
-      ),
-      ShopItemModel(
-        id: 'fallback-2',
-        name: {'en': 'Sample Item 2'},
-        description: {'en': 'Another sample item for demonstration'},
-        price: 200,
-        carbonPrice: 20,
-        stockAmount: 5,
-        purchaseLimit: 2,
-        status: 'active',
-        imageUrl: '',
-        shopId: 'sample-shop',
-        shopName: {'en': 'Sample Shop'},
-        createdDate: DateTime.now(),
-        updatedDate: DateTime.now(),
-      ),
-    ];
   }
 
   /// Clean shop item JSON by replacing null values with appropriate defaults

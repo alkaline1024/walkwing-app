@@ -3,6 +3,7 @@ import 'package:walkwing/app/data/models/shop_models.dart';
 import 'package:walkwing/app/data/repositories/shop_repository.dart';
 import 'package:walkwing/app/data/repositories/wallet_repository.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
+import 'package:walkwing/app/utils/api_url_helper.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
@@ -60,37 +61,26 @@ class ShopItemsController extends GetxController {
   Future<void> loadShopItems() async {
     try {
       logger.t('Loading shop items...');
+      // Use the new API method to get items for a specific shop
+      final result = await _shopRepository.getShopItemsByShopId(shop!.id);
 
-      if (shop != null) {
-        // Use the new API method to get items for a specific shop
-        final result = await _shopRepository.getShopItemsByShopId(shop!.id);
-
-        switch (result) {
-          case Ok():
-            items.value = result.value;
-            logger.d('Loaded ${items.length} shop items for shop ${shop!.id}');
-            isLoading.value = false;
-            error.value = '';
-          case Error():
-            isLoading.value = false;
-            error.value = result.error.toString();
-            logger.e('Failed to load shop items: ${result.error}');
-        }
-      } else {
-        // Fallback to the old method if no shop is provided
-        final result = await _shopRepository.getShopItemsCustom();
-
-        switch (result) {
-          case Ok():
-            items.value = result.value;
-            logger.d('Loaded ${items.length} shop items');
-            isLoading.value = false;
-            error.value = '';
-          case Error():
-            isLoading.value = false;
-            error.value = result.error.toString();
-            logger.e('Failed to load shop items: ${result.error}');
-        }
+      switch (result) {
+        case Ok():
+          // set items value and add image url to each shop
+          items.value = result.value
+              .map(
+                (item) => item.copyWith(
+                  imageUrl: ApiUrlHelper.getShopItemImageUrl(item.id),
+                ),
+              )
+              .toList();
+          logger.d('Loaded ${items.length} shop items for shop ${shop!.id}');
+          isLoading.value = false;
+          error.value = '';
+        case Error():
+          isLoading.value = false;
+          error.value = result.error.toString();
+          logger.e('Failed to load shop items: ${result.error}');
       }
     } catch (e) {
       isLoading.value = false;
