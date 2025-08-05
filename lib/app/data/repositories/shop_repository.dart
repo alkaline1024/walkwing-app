@@ -68,17 +68,19 @@ class ShopRepository {
     required String itemId,
     required int price,
   }) async {
-    try {
-      logger.t('Redeeming item: $itemId for $price coins');
+    logger.t('Redeeming item: $itemId for $price coins');
 
-      // TODO: Replace with actual redemption API call
-      await Future<void>.delayed(const Duration(seconds: 1));
-
-      logger.d('Item redeemed successfully: $itemId');
+    final userShopItem = await _api.apiV1ShopItemsShopItemIdPurchasePost(
+      shopItemId: itemId,
+    );
+    if (userShopItem.isSuccessful) {
+      logger
+        ..d('Item redeemed successfully: $itemId')
+        ..d('userShopItem: $userShopItem');
       return const Result.ok(true);
-    } catch (e) {
-      logger.e('Error redeeming item', error: e);
-      return Result.error(Exception('Failed to redeem item: $e'));
+    } else {
+      logger.e('Error redeeming item', error: userShopItem.error);
+      return Result.error(AppException(userShopItem.error!));
     }
   }
 
