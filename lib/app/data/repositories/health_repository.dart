@@ -215,8 +215,10 @@ class HealthRepository {
       logger.t(
         'Claiming coins: $steps steps for health tracker: $healthTrackerId',
       );
+      final claimableSteps = CoinCalculator.calculateClaimableSteps(steps);
+
       final body = CreateStepTransaction(
-        steps: steps,
+        steps: claimableSteps,
         speed: speed,
         sourceId: sourceId,
         startedDate: startedDate,

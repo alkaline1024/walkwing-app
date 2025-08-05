@@ -14,7 +14,21 @@ class CoinCalculator {
   /// Calculate WalkWing coins from steps
   /// Formula: steps / 100 = WW coins
   static int calculateWWCoins(int steps) {
-    return steps ~/ stepsPerWWCoin;
+    return (steps / stepsPerWWCoin).floor();
+  }
+
+  /// Calculate the number of claimable steps that can be converted to WW coins.
+  /// These are the steps that make up full coins (i.e., steps - unclaimable steps).
+  /// Formula: steps - (steps % stepsPerWWCoin)
+  static int calculateClaimableSteps(int steps) {
+    return steps - (steps % stepsPerWWCoin);
+  }
+
+  /// Calculate the number of unclaimable steps that do not make up a full WW coin.
+  /// These are the steps remaining after claiming all possible coins.
+  /// Formula: steps % stepsPerWWCoin
+  static int calculateUnclaimableSteps(int steps) {
+    return steps % stepsPerWWCoin;
   }
 
   /// Calculate calories burned from steps
