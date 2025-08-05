@@ -30,18 +30,16 @@ class UserProfilePage extends GetView<UserProfileController> {
                       vertical: 10,
                     ),
                     child: Column(
+                      spacing: 24,
                       children: [
                         // Section 1: User Info (Avatar, Username, Tag)
                         _buildUserInfoSection(context),
-                        const SizedBox(height: 24),
 
                         // Section 2: Badges (Horizontal Scroll)
                         _buildBadgesSection(context),
-                        const SizedBox(height: 24),
 
                         // Section 3: Account Information
                         _buildAccountInformationSection(context),
-                        const SizedBox(height: 24),
 
                         // Section 4: Settings and Logout
                         _buildSettingsAndLogoutSection(context),
@@ -250,84 +248,21 @@ class UserProfilePage extends GetView<UserProfileController> {
               const SizedBox(height: 16),
 
               // Account details
-              Row(
+              Column(
                 children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _buildInfoRow('Name', controller.firstName, context),
-                        _buildInfoRow('Surname', controller.lastName, context),
-                        _buildInfoRow('Email', controller.email, context),
-                        _buildInfoRow(
-                          'Phone Number',
-                          controller.phoneNumber,
-                          context,
-                        ),
-                        _buildInfoRow('Gender', controller.gender, context),
-                        _buildInfoRow(
-                          'Birth Date',
-                          controller.birthDate,
-                          context,
-                        ),
-                      ],
-                    ),
+                  _buildInfoRow('Name', controller.firstName, context),
+                  _buildInfoRow('Surname', controller.lastName, context),
+                  _buildInfoRow('Email', controller.email, context),
+                  _buildInfoRow(
+                    'Phone Number',
+                    controller.phoneNumber,
+                    context,
                   ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Obx(
-                          () => Text(
-                            controller.firstName.value,
-                            style: theme.textTheme.bodyLarge?.copyWith(
-                              color: theme.colorScheme.onSurface,
-                            ),
-                          ),
-                        ),
-                        Obx(
-                          () => Text(
-                            controller.lastName.value,
-                            style: theme.textTheme.bodyLarge?.copyWith(
-                              color: theme.colorScheme.onSurface,
-                            ),
-                          ),
-                        ),
-                        Obx(
-                          () => Text(
-                            controller.email.value,
-                            style: theme.textTheme.bodyLarge?.copyWith(
-                              color: theme.colorScheme.onSurface,
-                            ),
-                          ),
-                        ),
-                        Obx(
-                          () => Text(
-                            controller.phoneNumber.value,
-                            style: theme.textTheme.bodyLarge?.copyWith(
-                              color: theme.colorScheme.onSurface,
-                            ),
-                          ),
-                        ),
-                        Obx(
-                          () => Text(
-                            controller.gender.value,
-                            style: theme.textTheme.bodyLarge?.copyWith(
-                              color: theme.colorScheme.onSurface,
-                            ),
-                          ),
-                        ),
-                        Obx(
-                          () => Text(
-                            controller.birthDate.value,
-                            style: theme.textTheme.bodyLarge?.copyWith(
-                              color: theme.colorScheme.onSurface,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+                  _buildInfoRow('Gender', controller.gender, context),
+                  _buildInfoRow(
+                    'Birth Date',
+                    controller.birthDate,
+                    context,
                   ),
                 ],
               ),
@@ -374,93 +309,30 @@ class UserProfilePage extends GetView<UserProfileController> {
               const SizedBox(height: 16),
 
               // Address details
-              Row(
+              Column(
                 children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _buildInfoRow(
-                          'Address Line 1',
-                          controller.addressLine1,
-                          context,
-                        ),
-                        _buildInfoRow(
-                          'Address Line 2',
-                          controller.addressLine2,
-                          context,
-                        ),
-                        _buildInfoRow('City', controller.city, context),
-                        _buildInfoRow(
-                          'State / Province',
-                          controller.state,
-                          context,
-                        ),
-                        _buildInfoRow(
-                          'Zip / Postal Code',
-                          controller.zipCode,
-                          context,
-                        ),
-                        _buildInfoRow('Country', controller.country, context),
-                      ],
-                    ),
+                  _buildInfoRow(
+                    'Address Line 1',
+                    controller.addressLine1,
+                    context,
                   ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Obx(
-                          () => Text(
-                            controller.addressLine1.value,
-                            style: theme.textTheme.bodyLarge?.copyWith(
-                              color: theme.colorScheme.onSurface,
-                            ),
-                          ),
-                        ),
-                        Obx(
-                          () => Text(
-                            controller.addressLine2.value,
-                            style: theme.textTheme.bodyLarge?.copyWith(
-                              color: theme.colorScheme.onSurface,
-                            ),
-                          ),
-                        ),
-                        Obx(
-                          () => Text(
-                            controller.city.value,
-                            style: theme.textTheme.bodyLarge?.copyWith(
-                              color: theme.colorScheme.onSurface,
-                            ),
-                          ),
-                        ),
-                        Obx(
-                          () => Text(
-                            controller.state.value,
-                            style: theme.textTheme.bodyLarge?.copyWith(
-                              color: theme.colorScheme.onSurface,
-                            ),
-                          ),
-                        ),
-                        Obx(
-                          () => Text(
-                            controller.zipCode.value,
-                            style: theme.textTheme.bodyLarge?.copyWith(
-                              color: theme.colorScheme.onSurface,
-                            ),
-                          ),
-                        ),
-                        Obx(
-                          () => Text(
-                            controller.country.value,
-                            style: theme.textTheme.bodyLarge?.copyWith(
-                              color: theme.colorScheme.onSurface,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+                  _buildInfoRow(
+                    'Address Line 2',
+                    controller.addressLine2,
+                    context,
                   ),
+                  _buildInfoRow('City', controller.city, context),
+                  _buildInfoRow(
+                    'State / Province',
+                    controller.state,
+                    context,
+                  ),
+                  _buildInfoRow(
+                    'Zip / Postal Code',
+                    controller.zipCode,
+                    context,
+                  ),
+                  _buildInfoRow('Country', controller.country, context),
                 ],
               ),
             ],
@@ -539,11 +411,30 @@ class UserProfilePage extends GetView<UserProfileController> {
     final theme = Theme.of(context);
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
-      child: Text(
-        label,
-        style: theme.textTheme.bodyLarge?.copyWith(
-          color: theme.colorScheme.onSurface,
-        ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.baseline,
+        textBaseline: TextBaseline.alphabetic,
+        children: [
+          Expanded(
+            child: Text(
+              label,
+              style: theme.textTheme.bodyLarge?.copyWith(
+                color: theme.colorScheme.onSurface,
+              ),
+            ),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Obx(
+              () => Text(
+                value.value,
+                style: theme.textTheme.bodyLarge?.copyWith(
+                  color: theme.colorScheme.onSurface,
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
