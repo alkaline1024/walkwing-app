@@ -5,6 +5,7 @@ import 'package:walkwing/app/bindings/history_binding.dart';
 import 'package:walkwing/app/bindings/home_binding.dart';
 import 'package:walkwing/app/bindings/otp_binding.dart';
 import 'package:walkwing/app/bindings/shop_binding.dart';
+import 'package:walkwing/app/bindings/user_profile_binding.dart';
 import 'package:walkwing/app/controllers/registration_controller.dart';
 import 'package:walkwing/app/middlewares/auth_guard.dart';
 import 'package:walkwing/app/middlewares/check_logged_in.dart';
@@ -18,6 +19,7 @@ import 'package:walkwing/app/ui/pages/counter/counter_page.dart';
 import 'package:walkwing/app/ui/pages/history/history_page.dart';
 import 'package:walkwing/app/ui/pages/home/home_page.dart';
 import 'package:walkwing/app/ui/pages/intro/intro_page.dart';
+import 'package:walkwing/app/ui/pages/profile/user_profile_page.dart';
 import 'package:walkwing/app/ui/pages/registration/registration_page.dart';
 import 'package:walkwing/app/ui/pages/shop/shop_item_detail_page.dart';
 import 'package:walkwing/app/ui/pages/shop/shop_items_page.dart';
@@ -118,6 +120,13 @@ class AppPages {
       name: AppRoutes.OTP,
       page: () => const OtpPage(),
       binding: OtpBinding(),
+    ),
+    GetPage(
+      name: AppRoutes.PROFILE,
+      page: () => const UserProfilePage(),
+      binding: UserProfileBinding(),
+      middlewares: [AuthGuard()],
+      transition: _defaultTransition,
     ),
   ];
 }

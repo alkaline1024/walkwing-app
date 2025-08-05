@@ -14,4 +14,5 @@ class AppRoutes {
   static const SHOP_ITEM_DETAIL = '/shop/item-detail';
   static const BACKPACK = '/backpack';
   static const BACKPACK_ITEM_DETAIL = '/backpack/item-detail';
+  static const PROFILE = '/profile';
 }
