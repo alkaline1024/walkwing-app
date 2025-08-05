@@ -154,11 +154,6 @@ class HomePage extends GetView<HomeController> {
                                     onPressed: () => Get.toNamed(AppRoutes.OTP),
                                     child: const Text('OTP'),
                                   ),
-                                  TextButton(
-                                    onPressed: () =>
-                                        Get.toNamed(AppRoutes.BACKPACK),
-                                    child: const Text('Backpack'),
-                                  ),
                                 ],
                               ),
                               Row(
