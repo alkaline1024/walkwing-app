@@ -5,9 +5,17 @@ import 'package:walkwing/app/data/models/backpack_models.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
+import 'package:walkwing/app/ui/widgets/how_it_works_dialog.dart';
 
 class BackpackPage extends GetView<BackpackController> {
   const BackpackPage({super.key});
+
+  /// Show "How it works" dialog
+  void showHowItWorksDialog() {
+    Get.dialog(
+      const HowItWorksDialog(),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -104,45 +112,48 @@ class BackpackPage extends GetView<BackpackController> {
           const SizedBox(height: 24),
 
           // How's this work button
-          Container(
-            width: double.infinity,
-            height: 40,
-            decoration: BoxDecoration(
-              color: const Color(0xFFD1D5DC),
-              borderRadius: BorderRadius.circular(14),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.25),
-                  blurRadius: 4,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Container(
-                  width: 16,
-                  height: 16,
-                  decoration: const BoxDecoration(
-                    color: Colors.white,
+          GestureDetector(
+            onTap: showHowItWorksDialog,
+            child: Container(
+              width: double.infinity,
+              height: 40,
+              decoration: BoxDecoration(
+                color: const Color(0xFFD1D5DC),
+                borderRadius: BorderRadius.circular(14),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.25),
+                    blurRadius: 4,
+                    offset: const Offset(0, 4),
                   ),
-                  child: const Icon(
-                    Icons.help_outline,
-                    color: Color(0xFF010516),
-                    size: 12,
+                ],
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    width: 16,
+                    height: 16,
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                    ),
+                    child: const Icon(
+                      Icons.help_outline,
+                      color: Color(0xFF010516),
+                      size: 12,
+                    ),
                   ),
-                ),
-                const SizedBox(width: 8),
-                const Text(
-                  "How's this work?",
-                  style: TextStyle(
-                    color: Color(0xFF010516),
-                    fontSize: 12,
-                    fontFamily: 'Roboto Condensed',
+                  const SizedBox(width: 8),
+                  const Text(
+                    "How's this work?",
+                    style: TextStyle(
+                      color: Color(0xFF010516),
+                      fontSize: 12,
+                      fontFamily: 'Roboto Condensed',
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ],
