@@ -87,6 +87,8 @@ class UserProfileController extends GetxController {
         'Error',
         'Failed to load profile data',
         snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Get.theme.colorScheme.error,
+        colorText: Get.theme.colorScheme.onError,
       );
     } finally {
       isLoading.value = false;
@@ -100,6 +102,8 @@ class UserProfileController extends GetxController {
         'Info',
         'Camera functionality coming soon',
         snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Get.theme.colorScheme.primary,
+        colorText: Get.theme.colorScheme.onPrimary,
       );
     } catch (e) {
       logger.e('Error picking image from camera: $e');
@@ -107,6 +111,8 @@ class UserProfileController extends GetxController {
         'Error',
         'Failed to capture image',
         snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Get.theme.colorScheme.error,
+        colorText: Get.theme.colorScheme.onError,
       );
     }
   }
@@ -118,6 +124,8 @@ class UserProfileController extends GetxController {
         'Info',
         'Gallery functionality coming soon',
         snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Get.theme.colorScheme.primary,
+        colorText: Get.theme.colorScheme.onPrimary,
       );
     } catch (e) {
       logger.e('Error picking image from gallery: $e');
@@ -125,6 +133,8 @@ class UserProfileController extends GetxController {
         'Error',
         'Failed to select image',
         snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Get.theme.colorScheme.error,
+        colorText: Get.theme.colorScheme.onError,
       );
     }
   }
@@ -137,6 +147,8 @@ class UserProfileController extends GetxController {
         'Success',
         'Profile picture removed',
         snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Get.theme.colorScheme.primary,
+        colorText: Get.theme.colorScheme.onPrimary,
       );
     } catch (e) {
       logger.e('Error deleting profile picture: $e');
@@ -144,6 +156,8 @@ class UserProfileController extends GetxController {
         'Error',
         'Failed to remove profile picture',
         snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Get.theme.colorScheme.error,
+        colorText: Get.theme.colorScheme.onError,
       );
     }
   }
@@ -160,6 +174,8 @@ class UserProfileController extends GetxController {
         'Error',
         'Failed to update profile picture',
         snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Get.theme.colorScheme.error,
+        colorText: Get.theme.colorScheme.onError,
       );
     } finally {
       isUpdatingProfile.value = false;
@@ -167,30 +183,15 @@ class UserProfileController extends GetxController {
   }
 
   void navigateToLanguageSettings() {
-    // TODO: Implement language settings navigation
-    Get.snackbar(
-      'Info',
-      'Language settings coming soon',
-      snackPosition: SnackPosition.BOTTOM,
-    );
+    Get.toNamed(AppRoutes.LANGUAGE_SETTINGS);
   }
 
   void navigateToNotifications() {
-    // TODO: Implement notifications settings navigation
-    Get.snackbar(
-      'Info',
-      'Notification settings coming soon',
-      snackPosition: SnackPosition.BOTTOM,
-    );
+    Get.toNamed(AppRoutes.NOTIFICATION_SETTINGS);
   }
 
   void navigateToTermsAndConditions() {
-    // TODO: Implement terms and conditions navigation
-    Get.snackbar(
-      'Info',
-      'Terms & Conditions coming soon',
-      snackPosition: SnackPosition.BOTTOM,
-    );
+    Get.toNamed(AppRoutes.TERMS_CONDITIONS);
   }
 
   void logout() {
@@ -203,6 +204,8 @@ class UserProfileController extends GetxController {
           'Error',
           'Failed to logout',
           snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Get.theme.colorScheme.error,
+          colorText: Get.theme.colorScheme.onError,
         );
     }
   }

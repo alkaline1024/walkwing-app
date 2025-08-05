@@ -34,7 +34,7 @@ class MainLayout extends GetView<MainController> {
           IconButton(
             icon: const Icon(Icons.notifications_none),
             color: Colors.white,
-            onPressed: () {},
+            onPressed: () => Get.toNamed(AppRoutes.NOTIFICATION_SETTINGS),
           ),
           IconButton(
             icon: const Icon(Icons.account_circle_outlined),

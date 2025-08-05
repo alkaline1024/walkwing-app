@@ -5,7 +5,6 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:walkwing/app/controllers/home_controller.dart';
 import 'package:walkwing/app/controllers/missed_coins_controller.dart';
-import 'package:walkwing/app/controllers/username_login_controller.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
@@ -15,22 +14,6 @@ import 'package:walkwing/app/utils/result.dart';
 
 class HomePage extends GetView<HomeController> {
   const HomePage({super.key});
-
-  // ignore: unused_element
-  void _logout() {
-    final authController = Get.find<UsernameLoginController>();
-    final result = authController.logout();
-    switch (result) {
-      case Ok():
-        Get.offAllNamed<void>(AppRoutes.LOGIN_OPTION);
-      case Error():
-        Get.snackbar(
-          'Error',
-          'Failed to logout',
-          snackPosition: SnackPosition.BOTTOM,
-        );
-    }
-  }
 
   Future<void> _claimCoins(BuildContext context) async {
     unawaited(
@@ -145,10 +128,6 @@ class HomePage extends GetView<HomeController> {
                                         color: Colors.white,
                                       ),
                                     ),
-                                  ),
-                                  TextButton(
-                                    onPressed: _logout,
-                                    child: const Text('logout'),
                                   ),
                                   TextButton(
                                     onPressed: () => Get.toNamed(AppRoutes.OTP),

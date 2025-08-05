@@ -3,6 +3,8 @@ import 'package:walkwing/app/bindings/backpack_binding.dart';
 import 'package:walkwing/app/bindings/counter_binding.dart';
 import 'package:walkwing/app/bindings/history_binding.dart';
 import 'package:walkwing/app/bindings/home_binding.dart';
+import 'package:walkwing/app/bindings/language_settings_binding.dart';
+import 'package:walkwing/app/bindings/notification_settings_binding.dart';
 import 'package:walkwing/app/bindings/otp_binding.dart';
 import 'package:walkwing/app/bindings/shop_binding.dart';
 import 'package:walkwing/app/bindings/user_profile_binding.dart';
@@ -21,12 +23,13 @@ import 'package:walkwing/app/ui/pages/home/home_page.dart';
 import 'package:walkwing/app/ui/pages/intro/intro_page.dart';
 import 'package:walkwing/app/ui/pages/profile/user_profile_page.dart';
 import 'package:walkwing/app/ui/pages/registration/registration_page.dart';
+import 'package:walkwing/app/ui/pages/settings/language_settings_page.dart';
+import 'package:walkwing/app/ui/pages/settings/notification_settings_page.dart';
+import 'package:walkwing/app/ui/pages/settings/terms_conditions_page.dart';
 import 'package:walkwing/app/ui/pages/shop/shop_item_detail_page.dart';
 import 'package:walkwing/app/ui/pages/shop/shop_items_page.dart';
 import 'package:walkwing/app/ui/pages/shop/shop_page.dart';
 import 'package:walkwing/app/ui/pages/unknown_route/unknown_route_page.dart';
-
-const _defaultTransition = Transition.native;
 
 class AppPages {
   static final unknownRoutePage = GetPage<dynamic>(
@@ -128,5 +131,27 @@ class AppPages {
       middlewares: [AuthGuard()],
       transition: _defaultTransition,
     ),
+    GetPage(
+      name: AppRoutes.LANGUAGE_SETTINGS,
+      page: () => const LanguageSettingsPage(),
+      binding: LanguageSettingsBinding(),
+      middlewares: [AuthGuard()],
+      transition: _defaultTransition,
+    ),
+    GetPage(
+      name: AppRoutes.NOTIFICATION_SETTINGS,
+      page: () => const NotificationSettingsPage(),
+      binding: NotificationSettingsBinding(),
+      middlewares: [AuthGuard()],
+      transition: _defaultTransition,
+    ),
+    GetPage(
+      name: AppRoutes.TERMS_CONDITIONS,
+      page: () => const TermsConditionsPage(),
+      middlewares: [AuthGuard()],
+      transition: _defaultTransition,
+    ),
   ];
+
+  static const Transition _defaultTransition = Transition.fadeIn;
 }
