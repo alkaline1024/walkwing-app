@@ -92,7 +92,6 @@ class _LoginButtonList extends GetView<UsernameLoginController> {
 
   Future<void> _authenticateWithGoogle(BuildContext context) async {
     try {
-      print(AppKey.googleServerClientId);
       final googleSignIn = GoogleSignIn.instance;
       await googleSignIn.initialize(
           serverClientId: AppKey.googleServerClientId);
