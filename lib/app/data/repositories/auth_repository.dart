@@ -1,3 +1,4 @@
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:walkwing/app/data/services/api/auth_api_client.dart';
 import 'package:walkwing/app/data/services/get_storage_service.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
@@ -78,6 +79,20 @@ class AuthRepository {
   }) async {
     final result = await _authApiClient
         .login(SignIn(username: username, password: password));
+    switch (result) {
+      case Ok():
+        return _setAuthTokensAndPersist(
+          result.value.accessToken,
+          result.value.refreshToken,
+        );
+      case Error():
+        return result;
+    }
+  }
+
+  Future<Result<void>> loginWithGoogle({required String idToken}) async {
+    final result = await _authApiClient
+        .loginWithGoogle(GoogleMobileSignIn(idToken: idToken));
     switch (result) {
       case Ok():
         return _setAuthTokensAndPersist(
