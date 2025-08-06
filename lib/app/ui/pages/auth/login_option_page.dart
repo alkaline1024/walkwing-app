@@ -5,8 +5,13 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:http/http.dart' as http;
+import 'package:walkwing/app/data/services/get_storage_service.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
+import 'package:walkwing/app/utils/exception_helper.dart';
+import 'package:walkwing/app/utils/result.dart';
 import 'package:walkwing/l10n/l10n.dart';
+import 'package:walkwing/app/config/app_key.dart';
+import 'package:walkwing/app/controllers/username_login_controller.dart';
 
 class LoginOptionPage extends StatelessWidget {
   const LoginOptionPage({super.key});
@@ -82,8 +87,54 @@ class _HeaderText extends StatelessWidget {
   }
 }
 
-class _LoginButtonList extends StatelessWidget {
+class _LoginButtonList extends GetView<UsernameLoginController> {
   const _LoginButtonList();
+
+  Future<void> _authenticateWithGoogle(BuildContext context) async {
+    try {
+      print(AppKey.googleServerClientId);
+      final googleSignIn = GoogleSignIn.instance;
+      await googleSignIn.initialize(
+          serverClientId: AppKey.googleServerClientId);
+      final account = await googleSignIn.authenticate(
+        scopeHint: ['email'], // Specify required scopes
+      );
+      final idToken = account.authentication.idToken;
+      if (idToken == null) {
+        throw Exception('Google Sign-In failed: No ID token received');
+      }
+      await _loginWithGoogle(idToken);
+      // } on GoogleSignInException catch (e) {
+    } catch (error) {
+      print('Google Sign-In failed: $error');
+      if (context.mounted) {
+        Get.snackbar(
+          'Failed to Login',
+          exceptionToMessage(error),
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Theme.of(context).colorScheme.error,
+        );
+      }
+    }
+  }
+
+  Future<void> _loginWithGoogle(String idToken) async {
+    final result = await controller.loginWithGoogle(idToken);
+    if (result is Ok) {
+      final storage = Get.find<GetStorageService>();
+      if (storage.getShowIntro()) {
+        // First time show intro, then set flag to false
+        storage.setShowIntro(value: false);
+        await Get.offAllNamed<void>(AppRoutes.INTRO);
+      } else {
+        await Get.offAllNamed<void>(AppRoutes.HOME);
+      }
+    } else if (result is Error) {
+      throw Exception(
+        'Failed to login with Google: ${result.error}',
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -100,24 +151,7 @@ class _LoginButtonList extends StatelessWidget {
         _LoginButton(
           text: 'Continue with Google',
           icon: CupertinoIcons.padlock_solid,
-          onPressed: () async {
-            try {
-              final googleSignIn = GoogleSignIn.instance;
-              await googleSignIn.initialize(
-                clientId: 'secret-client-id.apps.googleusercontent.com',
-              );
-              final GoogleSignInAccount account =
-                  await googleSignIn.authenticate(
-                scopeHint: ['email'], // Specify required scopes
-              );
-            } on GoogleSignInException catch (e) {
-              print(
-                  'Google Sign In error: code: ${e.code.name} description:${e.description} details:${e.details} error: $e');
-            } catch (e) {
-              print('Google Sign-In failed: $e');
-              Get.snackbar('Google Sign-In Error', e.toString());
-            }
-          },
+          onPressed: () async => _authenticateWithGoogle(context),
         ),
         _LoginButton(
           text: 'Continue with Line',

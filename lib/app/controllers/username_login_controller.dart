@@ -27,6 +27,18 @@ class UsernameLoginController extends GetxController {
     return result;
   }
 
+  Future<Result<void>> loginWithGoogle(String idToken) async {
+    isLoading.value = true;
+    final result = await _authRepository.loginWithGoogle(idToken: idToken);
+    isLoading.value = false;
+    if (result is Error<void>) {
+      final detail = extractErrorDetail(result.error);
+      logger.e(detail, error: result.error);
+      return Result.error(Exception(detail));
+    }
+    return result;
+  }
+
   Result<void> logout() {
     isLoading.value = true;
     try {
