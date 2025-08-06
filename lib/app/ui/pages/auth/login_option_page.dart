@@ -1,17 +1,17 @@
 import 'dart:async';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:http/http.dart' as http;
+import 'package:walkwing/app/config/app_key.dart';
+import 'package:walkwing/app/controllers/username_login_controller.dart';
 import 'package:walkwing/app/data/services/get_storage_service.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/utils/exception_helper.dart';
 import 'package:walkwing/app/utils/result.dart';
 import 'package:walkwing/l10n/l10n.dart';
-import 'package:walkwing/app/config/app_key.dart';
-import 'package:walkwing/app/controllers/username_login_controller.dart';
 
 class LoginOptionPage extends StatelessWidget {
   const LoginOptionPage({super.key});
@@ -94,7 +94,8 @@ class _LoginButtonList extends GetView<UsernameLoginController> {
     try {
       final googleSignIn = GoogleSignIn.instance;
       await googleSignIn.initialize(
-          serverClientId: AppKey.googleServerClientId);
+        serverClientId: AppKey.googleServerClientId,
+      );
       final account = await googleSignIn.authenticate(
         scopeHint: ['email'], // Specify required scopes
       );
