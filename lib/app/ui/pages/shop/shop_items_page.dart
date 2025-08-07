@@ -254,7 +254,7 @@ class _ShopItemCard extends StatelessWidget {
                     item.name.getLocalizedName(),
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 12, // Reduced font size
+                      fontSize: 12,
                       fontWeight: FontWeight.w400,
                     ),
                     maxLines: 2,
@@ -264,8 +264,14 @@ class _ShopItemCard extends StatelessWidget {
                   Text(
                     '${item.price} \$WW Points',
                     style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 12, // Reduced font size
+                      fontSize: 12,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                  Text(
+                    '${item.carbonPrice} \$CC Points',
+                    style: const TextStyle(
+                      fontSize: 12,
                       fontWeight: FontWeight.w400,
                     ),
                   ),

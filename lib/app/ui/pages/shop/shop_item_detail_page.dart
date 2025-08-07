@@ -147,7 +147,7 @@ class _ItemPrice extends GetView<ShopItemDetailController> {
         ),
         const SizedBox(width: 8),
         Text(
-          '${controller.itemPrice} \$WW Points',
+          '${controller.itemPrice} \$WW Points, ${controller.itemCarbonPrice} \$CC Points',
           style: const TextStyle(
             color: Colors.white,
             fontSize: 16,
@@ -321,6 +321,7 @@ class _RedeemButton extends GetView<ShopItemDetailController> {
       _RedeemConfirmationDialog(
         itemName: item.name.getLocalizedName(),
         itemPrice: item.price,
+        carbonPrice: item.carbonPrice,
         onConfirm: () {
           Get.back(); // Close dialog
           controller.redeemItem().then((result) {
@@ -412,12 +413,14 @@ class _RedeemConfirmationDialog extends StatelessWidget {
   const _RedeemConfirmationDialog({
     required this.itemName,
     required this.itemPrice,
+    required this.carbonPrice,
     required this.onConfirm,
     required this.onCancel,
   });
 
   final String itemName;
   final int itemPrice;
+  final double carbonPrice;
   final VoidCallback onConfirm;
   final VoidCallback onCancel;
 
@@ -452,7 +455,7 @@ class _RedeemConfirmationDialog extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '$itemPrice \$WW Points',
+                  '$itemPrice \$WW Points, $carbonPrice \$CC Points',
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 16,
