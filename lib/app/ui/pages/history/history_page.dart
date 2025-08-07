@@ -138,7 +138,7 @@ class HistoryPage extends GetView<HistoryController> {
                                     )
                                   : null,
                               trailing: Text(
-                                item.coin.toString(),
+                                item.point.toString(),
                                 style: TextStyle(
                                   color: Theme.of(context).colorScheme.primary,
                                   fontSize: 16,

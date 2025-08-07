@@ -68,7 +68,7 @@ class ShopRepository {
     required String itemId,
     required int price,
   }) async {
-    logger.t('Redeeming item: $itemId for $price coins');
+    logger.t('Redeeming item: $itemId for $price points');
 
     final userShopItem = await _api.apiV1ShopItemsShopItemIdPurchasePost(
       shopItemId: itemId,

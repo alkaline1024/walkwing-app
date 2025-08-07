@@ -1,6 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 
 /// Backpack item model representing a user's purchased item
+@immutable
 class BackpackItemModel {
   const BackpackItemModel({
     required this.id,

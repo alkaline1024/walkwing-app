@@ -60,7 +60,7 @@ class UserProfileController extends GetxController {
 
           // Parse address if available
           if (user.address != null) {
-            // TODO: Parse address fields properly
+            // TODO(cotton): Parse address fields properly
             addressLine1.value = 'Apartment 1';
             addressLine2.value = '43/7';
             city.value = 'Hatyai';
@@ -97,7 +97,7 @@ class UserProfileController extends GetxController {
 
   Future<void> pickImageFromCamera() async {
     try {
-      // TODO: Implement camera functionality when image_picker is available
+      // TODO(cotton): Implement camera functionality when image_picker is available
       Get.snackbar(
         'Info',
         'Camera functionality coming soon',
@@ -119,7 +119,7 @@ class UserProfileController extends GetxController {
 
   Future<void> pickImageFromGallery() async {
     try {
-      // TODO: Implement gallery functionality when image_picker is available
+      // TODO(cotton): Implement gallery functionality when image_picker is available
       Get.snackbar(
         'Info',
         'Gallery functionality coming soon',
@@ -165,7 +165,7 @@ class UserProfileController extends GetxController {
   Future<void> updateProfilePicture() async {
     isUpdatingProfile.value = true;
     try {
-      // TODO: Implement API call to update profile picture
+      // TODO(cotton): Implement API call to update profile picture
       await Future<void>.delayed(const Duration(seconds: 1)); // Mock API call
       logger.i('Profile picture updated successfully');
     } catch (e) {

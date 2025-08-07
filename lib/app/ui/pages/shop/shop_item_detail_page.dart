@@ -147,7 +147,7 @@ class _ItemPrice extends GetView<ShopItemDetailController> {
         ),
         const SizedBox(width: 8),
         Text(
-          '${controller.itemPrice} \$WW Coins',
+          '${controller.itemPrice} \$WW Points',
           style: const TextStyle(
             color: Colors.white,
             fontSize: 16,
@@ -265,7 +265,7 @@ class _BalanceAndCost extends GetView<ShopItemDetailController> {
                   ),
                 ),
                 const TextSpan(
-                  text: r' $WW Coins',
+                  text: r' $WW Points',
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 14,
@@ -295,7 +295,7 @@ class _BalanceAndCost extends GetView<ShopItemDetailController> {
                   ),
                 ),
                 const TextSpan(
-                  text: r' $WW Coins',
+                  text: r' $WW Points',
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 14,
@@ -358,7 +358,7 @@ class _RedeemButton extends GetView<ShopItemDetailController> {
       _RedeemSuccessDialog(
         itemName: item?.name.getLocalizedName() ?? 'Item',
         onGoToBackpack: () => Get.offAllNamed(AppRoutes.BACKPACK),
-        onUseNow: () => Get.back<void>(), // TODO: Implement use now
+        onUseNow: () => Get.back<void>(), // TODO(cotton): Implement use now
         onBackToShop: () => Get.offAllNamed(AppRoutes.SHOP),
       ),
       barrierDismissible: false,
@@ -452,7 +452,7 @@ class _RedeemConfirmationDialog extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '$itemPrice \$WW Coins',
+                  '$itemPrice \$WW Points',
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 16,

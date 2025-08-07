@@ -150,7 +150,7 @@ class OtpPage extends GetView<OtpController> {
                             ? () {
                                 if (formKey.currentState?.saveAndValidate() ??
                                     false) {
-                                  // TODO: submit logic here
+                                  // TODO(cotton): submit logic here
                                   Get.offAllNamed(AppRoutes.HOME);
                                 }
                               }

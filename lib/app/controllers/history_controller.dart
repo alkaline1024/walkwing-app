@@ -1,15 +1,15 @@
 import 'package:get/get.dart';
 
 class HistoryItem {
-  const HistoryItem({required this.title, required this.coin});
+  const HistoryItem({required this.title, required this.point});
   final String title;
-  final int coin;
+  final int point;
 }
 
 class HistoryController extends GetxController {
   final List<String> categories = const [
-    'Carbon coins',
-    'WW coins',
+    'Carbon points',
+    'WW points',
     'Carbon Reduction',
     'Calories Burning',
   ];
@@ -28,29 +28,30 @@ class HistoryController extends GetxController {
 
   // Dummy data for demonstration
   final Map<String, List<HistoryItem>> data = {
-    'Carbon coins': List.generate(
+    'Carbon points': List.generate(
       10,
       (i) => HistoryItem(
-        title: 'Carbon Coin Item 2${i + 1}',
-        coin: 1000 + i * 10,
+        title: 'Carbon Point Item 2${i + 1}',
+        point: 1000 + i * 10,
       ),
     ),
-    'WW coins': List.generate(
+    'WW points': List.generate(
       8,
-      (i) => HistoryItem(title: 'WW Coin Item 2${i + 1}', coin: 2000 + i * 20),
+      (i) =>
+          HistoryItem(title: 'WW Point Item 2${i + 1}', point: 2000 + i * 20),
     ),
     'Carbon Reduction': List.generate(
       5,
       (i) => HistoryItem(
         title: 'Carbon Reduction Item 2${i + 1}',
-        coin: 3000 + i * 30,
+        point: 3000 + i * 30,
       ),
     ),
     'Calories Burning': List.generate(
       3,
       (i) => HistoryItem(
         title: 'Calories Burning Item 2${i + 1}',
-        coin: 4000 + i * 40,
+        point: 4000 + i * 40,
       ),
     ),
   };

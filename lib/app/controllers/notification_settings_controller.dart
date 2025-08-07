@@ -14,7 +14,7 @@ class NotificationSettingsController extends GetxController {
   Future<void> loadNotificationSettings() async {
     isLoading.value = true;
     try {
-      // TODO: Load notification settings from storage/API
+      // TODO(cotton): Load notification settings from storage/API
       // For now, default to false
       notificationsEnabled.value = false;
     } catch (e) {
@@ -31,11 +31,11 @@ class NotificationSettingsController extends GetxController {
       // Toggle the notification state
       final newState = !notificationsEnabled.value;
 
-      // TODO: Implement actual notification permission request
+      // TODO(cotton): Implement actual notification permission request
       // For now, just update the state
       notificationsEnabled.value = newState;
 
-      // TODO: Save to storage/API
+      // TODO(cotton): Save to storage/API
 
       logger.i('Notifications ${newState ? 'enabled' : 'disabled'}');
 

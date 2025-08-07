@@ -90,7 +90,7 @@ class _BalanceDisplay extends GetView<ShopItemsController> {
         const SizedBox(width: 8),
         Obx(
           () => Text(
-            'Balance ${controller.userBalance.value} \$WW Coins',
+            'Balance ${controller.userBalance.value} \$WW Points',
             style: const TextStyle(
               color: Color(0xFFF7F9FB),
               fontSize: 20,
@@ -134,7 +134,7 @@ class _ItemCatalogsButton extends StatelessWidget {
       margin: const EdgeInsets.symmetric(vertical: 8),
       child: ElevatedButton(
         onPressed: () {
-          // TODO: Implement item catalogs functionality
+          // TODO(cotton): Implement item catalogs functionality
         },
         style: ElevatedButton.styleFrom(
           backgroundColor: const Color(0xFF01DF71),
@@ -262,7 +262,7 @@ class _ShopItemCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 4), // Reduced from 8
                   Text(
-                    '${item.price} \$WW Coins',
+                    '${item.price} \$WW Points',
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 12, // Reduced font size

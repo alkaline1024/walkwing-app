@@ -30,7 +30,7 @@ class OtpController extends GetxController {
 
   void resendCode() {
     if (isResendEnabled.value) {
-      // TODO: Implement resend logic
+      // TODO(cotton): Implement resend logic
       startTimer();
     }
   }

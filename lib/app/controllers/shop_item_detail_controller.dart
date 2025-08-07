@@ -96,5 +96,6 @@ class ShopItemDetailController extends GetxController {
       item?.description.getLocalizedName() ?? 'No description available';
   int get itemPrice => item?.price ?? 0;
   String get shopName => item?.shopName.getLocalizedName() ?? 'Shop name';
-  String get dateRange => '28 May 2025 - 29 May 2025'; // TODO: Get from API
+  String get dateRange =>
+      '28 May 2025 - 29 May 2025'; // TODO(cotton): Get from API
 }

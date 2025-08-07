@@ -202,7 +202,7 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
                       ),
                     ),
                     Text(
-                      '${item.price} WW Coins',
+                      '${item.price} WW Points',
                       style: const TextStyle(
                         color: Color(0xFF01DF71),
                         fontSize: 13, // Reduced font size

@@ -53,7 +53,7 @@
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>NSHealthShareUsageDescription</key>
-	<string>This app reads your step count from HealthKit to reward you with coins for walking. The more steps you take, the more coins you earn.</string>
+	    <string>This app reads your step count from HealthKit to reward you with points for walking. The more steps you take, the more points you earn.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>This app does not update any data in HealthKit, only reads your step count.</string>
 </dict>

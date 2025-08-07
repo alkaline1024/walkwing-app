@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:walkwing/app/controllers/home_controller.dart';
-import 'package:walkwing/app/controllers/missed_coins_controller.dart';
+import 'package:walkwing/app/controllers/missed_points_controller.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
@@ -15,21 +15,21 @@ import 'package:walkwing/app/utils/result.dart';
 class HomePage extends GetView<HomeController> {
   const HomePage({super.key});
 
-  Future<void> _claimCoins(BuildContext context) async {
+  Future<void> _claimPoints(BuildContext context) async {
     unawaited(
       Get.dialog(
         const Center(child: CircularProgressIndicator()),
         barrierDismissible: false,
       ),
     );
-    final result = await controller.claimTodayCoins();
+    final result = await controller.claimTodayPoints();
     logger.t(result);
     if (!context.mounted) return;
     Get.back(); // Remove loading dialog
     if (result is Ok<int>) {
-      final coins = result.value;
+      final points = result.value;
       await Get.defaultDialog(
-        title: 'Coin Claimed!',
+        title: 'Points Claimed!',
         barrierDismissible: false,
         backgroundColor: Theme.of(context).colorScheme.surface,
         contentPadding: const EdgeInsets.all(16),
@@ -48,7 +48,7 @@ class HomePage extends GetView<HomeController> {
                   style: TextStyle(fontSize: 16),
                 ),
                 Text(
-                  '$coins WW Coins',
+                  '$points WW Points',
                   style: TextStyle(
                     color: Theme.of(context).colorScheme.primary,
                     fontSize: 16,
@@ -169,8 +169,8 @@ class HomePage extends GetView<HomeController> {
                                             ),
                                             Obx(
                                               () => Text(
-                                                '${controller.claimableCoinsToday}'
-                                                'WW Coins (\u0024WW)',
+                                                '${controller.claimablePointsToday}'
+                                                'WW Points (\u0024WW)',
                                                 style: const TextStyle(
                                                   fontSize: 14,
                                                   color: Color(0xFF01DF71),
@@ -193,7 +193,7 @@ class HomePage extends GetView<HomeController> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   const Text(
-                                    'Did you received your coin today?',
+                                    'Did you received your points today?',
                                     style: TextStyle(
                                       fontSize: 14,
                                       color: Colors.white,
@@ -202,10 +202,10 @@ class HomePage extends GetView<HomeController> {
                                   Obx(
                                     () => SubmitButton(
                                       icon: const Icon(Icons.waving_hand_sharp),
-                                      title: 'Claim your coins',
+                                      title: 'Claim your points',
                                       enabled:
-                                          controller.claimableCoinsToday > 0,
-                                      onPressed: () => _claimCoins(context),
+                                          controller.claimablePointsToday > 0,
+                                      onPressed: () => _claimPoints(context),
                                     ),
                                   ),
                                 ],
@@ -213,7 +213,7 @@ class HomePage extends GetView<HomeController> {
                             ],
                           ),
                         ),
-                        // Claim missed coins
+                        // Claim missed points
                         Padding(
                           padding: const EdgeInsets.all(16),
                           child: Column(
@@ -236,15 +236,15 @@ class HomePage extends GetView<HomeController> {
                                     children: [
                                       const Expanded(
                                         child: Text(
-                                          'Missed a day? Claim past coins',
+                                          'Missed a day? Claim past points',
                                           style: TextStyle(fontSize: 12),
                                         ),
                                       ),
                                       SubmitButton(
-                                        title: 'Claim Missed Coins',
+                                        title: 'Claim Missed Points',
                                         fontSize: 14,
                                         onPressed: () =>
-                                            _showMissedCoinsDialog(context),
+                                            _showMissedPointsDialog(context),
                                       ),
                                     ],
                                   ),
@@ -262,15 +262,15 @@ class HomePage extends GetView<HomeController> {
                                 children: [
                                   Obx(
                                     () => _StatCard(
-                                      title: 'Carbon Coins (\u0024CC)',
-                                      value: controller.carbonCoins.value
+                                      title: 'Carbon Points (\u0024CC)',
+                                      value: controller.carbonPoints.value
                                           .toStringAsFixed(1),
                                       icon: Icons.monetization_on,
                                       color: const Color(0xFFDEDEDE),
                                       onTap: () {
                                         Get.toNamed(
                                           AppRoutes.HISTORY,
-                                          arguments: 0, // Carbon coins index
+                                          arguments: 0, // Carbon points index
                                         );
                                       },
                                     ),
@@ -293,15 +293,15 @@ class HomePage extends GetView<HomeController> {
                                   ),
                                   Obx(
                                     () => _StatCard(
-                                      title: r'WW Coins ($WW)',
+                                      title: r'WW Points ($WW)',
                                       value:
-                                          controller.wwCoins.value.toString(),
+                                          controller.wwPoints.value.toString(),
                                       icon: Icons.monetization_on,
                                       color: const Color(0xFFDEDEDE),
                                       onTap: () {
                                         Get.toNamed(
                                           AppRoutes.HISTORY,
-                                          arguments: 1, // WW coins index
+                                          arguments: 1, // WW points index
                                         );
                                       },
                                     ),
@@ -323,7 +323,7 @@ class HomePage extends GetView<HomeController> {
                                   ),
                                 ],
                               ),
-                              // Total Coins Earned
+                              // Total Points Earned
                               Obx(
                                 () => Container(
                                   decoration: BoxDecoration(
@@ -336,7 +336,7 @@ class HomePage extends GetView<HomeController> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       const Text(
-                                        'Total Coins Earned(Carbon Coins + WW Coins)',
+                                        'Total Points Earned(Carbon Points + WW Points)',
                                         style: TextStyle(
                                           fontSize: 16,
                                           color: Colors.white,
@@ -347,8 +347,8 @@ class HomePage extends GetView<HomeController> {
                                         children: [
                                           Expanded(
                                             child: Text(
-                                              (controller.carbonCoins.value +
-                                                      controller.wwCoins.value)
+                                              (controller.carbonPoints.value +
+                                                      controller.wwPoints.value)
                                                   .toStringAsFixed(2),
                                               style: const TextStyle(
                                                 fontSize: 30,
@@ -504,17 +504,17 @@ class _StatCard extends StatelessWidget {
   }
 }
 
-void _showMissedCoinsDialog(BuildContext context) {
-  final controller = Get.find<MissedCoinsController>()..fetchMissedDays();
+void _showMissedPointsDialog(BuildContext context) {
+  final controller = Get.find<MissedPointsController>()..fetchMissedDays();
   showDialog(
     context: context,
-    builder: (context) => MissedCoinsDialog(controller: controller),
+    builder: (context) => MissedPointsDialog(controller: controller),
   );
 }
 
-class MissedCoinsDialog extends StatelessWidget {
-  const MissedCoinsDialog({required this.controller, super.key});
-  final MissedCoinsController controller;
+class MissedPointsDialog extends StatelessWidget {
+  const MissedPointsDialog({required this.controller, super.key});
+  final MissedPointsController controller;
 
   @override
   Widget build(BuildContext context) {
@@ -535,7 +535,7 @@ class MissedCoinsDialog extends StatelessWidget {
                   padding: EdgeInsets.only(bottom: 12),
                   child: Center(
                     child: Text(
-                      "Don't miss out! Claim your coins,\nfor the last 3 days.",
+                      "Don't miss out! Claim your points,\nfor the last 3 days.",
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 16,
@@ -628,10 +628,10 @@ class _MissedDayStatus extends StatelessWidget {
           children: <TextSpan>[
             const TextSpan(text: 'Claimed '),
             TextSpan(
-              text: '+${day.coins}',
+              text: '+${day.points}',
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
-            const TextSpan(text: ' WW Coins '),
+            const TextSpan(text: ' WW Points '),
           ],
         ),
       );
@@ -646,16 +646,16 @@ class _MissedDayStatus extends StatelessWidget {
           children: <TextSpan>[
             const TextSpan(text: 'Will received '),
             TextSpan(
-              text: '+${day.coins}',
+              text: '+${day.points}',
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
-            const TextSpan(text: ' WW Coin'),
+            const TextSpan(text: ' WW Point'),
           ],
         ),
       );
     } else {
       return const Text(
-        'Cannot convert to WW Coin',
+        'Cannot convert to WW Point',
         style: TextStyle(color: Colors.red, fontSize: 12),
       );
     }
