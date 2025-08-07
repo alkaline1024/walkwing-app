@@ -73,10 +73,10 @@ class ShopItemDetailController extends GetxController {
 
     final result = await _shopRepository.redeemItem(
       itemId: item!.id,
-      price: item!.price,
     );
 
     isRedeeming.value = false;
+    logger.t('Redeeming item: ${item!.id} for ${item!.price} points');
     switch (result) {
       case Ok():
         logger.d('Successfully redeemed item');
