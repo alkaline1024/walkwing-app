@@ -329,7 +329,7 @@ class _RedeemButton extends GetView<ShopItemDetailController> {
               case Ok():
                 showRedeemSuccessDialog(item);
               case Error():
-                showRedeemErrorDialog(exceptionToMessage(result.error));
+                showRedeemErrorDialog(extractErrorDetail(result.error));
             }
           });
         },
