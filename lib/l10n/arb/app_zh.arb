@@ -1,0 +1,25 @@
+{
+  "@@locale": "zh",
+  "annoymousName": "张三",
+  "@annoymousName": {
+    "description": "默认未登录用户的名字。"
+  },
+  "counterAppBarTitle": "计数器",
+  "@counterAppBarTitle": {
+    "description": "在计数器页面 AppBar 中显示的文本"
+  },
+  "greeting": "你好，{name}!",
+  "@greeting": {
+    "description": "按名字向用户问好。",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "小明"
+      }
+    }
+  },
+  "login": "登录",
+  "@login": {
+    "description": "登录按钮文本。"
+  }
+}
