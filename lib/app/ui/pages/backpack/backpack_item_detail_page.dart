@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/backpack_controller.dart';
 import 'package:walkwing/app/data/models/backpack_models.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
+import 'package:walkwing/app/utils/date_utils.dart';
 
 class BackpackItemDetailPage extends GetView<BackpackController> {
   const BackpackItemDetailPage({super.key});
@@ -28,10 +29,10 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
                     child: Column(
                       children: [
                         // Item Image
-                        _buildItemImage(item),
+                        _buildItemImage(context, item),
 
                         // Item Details
-                        _buildItemDetails(item),
+                        _buildItemDetails(context, item),
 
                         // Add some bottom padding
                         const SizedBox(height: 16),
@@ -41,19 +42,19 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
                 ),
 
                 // Redeem Bar (fixed at bottom)
-                _buildRedeemBar(item),
+                _buildRedeemBar(context, item),
               ],
             ),
     );
   }
 
-  Widget _buildItemImage(BackpackItemModel item) {
+  Widget _buildItemImage(BuildContext context, BackpackItemModel item) {
     return Container(
       height: 329.5,
       width: double.infinity,
       margin: const EdgeInsets.only(bottom: 16),
       decoration: const BoxDecoration(
-        color: Color(0xFFF7F9FB),
+        color: Colors.white,
       ),
       child: item.imageUrl != null && item.imageUrl!.isNotEmpty
           ? ClipRRect(
@@ -62,31 +63,29 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
                 item.imageUrl!,
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) {
-                  return _buildImagePlaceholder();
+                  return _buildImagePlaceholder(context);
                 },
               ),
             )
-          : _buildImagePlaceholder(),
+          : _buildImagePlaceholder(context),
     );
   }
 
-  Widget _buildImagePlaceholder() {
-    return const Center(
+  Widget _buildImagePlaceholder(BuildContext context) {
+    return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
+          const Icon(
             Icons.inventory_2_outlined,
-            color: Color(0xFF1F292B),
+            color: Colors.black,
             size: 48, // Reduced size
           ),
-          SizedBox(height: 8), // Reduced spacing
+          const SizedBox(height: 8), // Reduced spacing
           Text(
             'No Image Available',
-            style: TextStyle(
-              color: Color(0xFF1F292B),
-              fontSize: 14, // Reduced font size
-              fontFamily: 'Roboto Condensed',
+            style: context.theme.textTheme.bodyMedium?.copyWith(
+              color: Colors.black,
             ),
           ),
         ],
@@ -94,7 +93,7 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
     );
   }
 
-  Widget _buildItemDetails(BackpackItemModel item) {
+  Widget _buildItemDetails(BuildContext context, BackpackItemModel item) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Column(
@@ -106,20 +105,12 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
             children: [
               Text(
                 item.itemName,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 18, // Reduced font size
-                  fontFamily: 'Roboto Condensed',
-                ),
+                style: context.theme.textTheme.bodyLarge,
               ),
               const SizedBox(height: 6), // Reduced spacing
               Text(
                 item.itemDescription,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 13, // Reduced font size
-                  fontFamily: 'Roboto Condensed',
-                ),
+                style: context.theme.textTheme.bodyMedium,
               ),
             ],
           ),
@@ -129,19 +120,14 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
           // Purchase date
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.calendar_today,
-                color: Color(0xFF01DF71),
-                size: 18, // Reduced size
+                color: context.theme.colorScheme.primary,
               ),
               const SizedBox(width: 6), // Reduced spacing
               Text(
                 _formatDate(item.purchaseDate),
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 14, // Reduced font size
-                  fontFamily: 'Roboto Condensed',
-                ),
+                style: context.theme.textTheme.bodyMedium,
               ),
             ],
           ),
@@ -151,19 +137,14 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
           // Shop name
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.location_on,
-                color: Color(0xFF01DF71),
-                size: 18, // Reduced size
+                color: context.theme.colorScheme.primary,
               ),
               const SizedBox(width: 6), // Reduced spacing
               Text(
                 item.shopName,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 14, // Reduced font size
-                  fontFamily: 'Roboto Condensed',
-                ),
+                style: context.theme.textTheme.bodyMedium,
               ),
             ],
           ),
@@ -174,18 +155,16 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
           Container(
             padding: const EdgeInsets.all(12), // Reduced padding
             decoration: BoxDecoration(
-              color: const Color(0xFF1F292B),
+              color: context.theme.colorScheme.surface,
               borderRadius: BorderRadius.circular(8),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   'Price Information',
-                  style: TextStyle(
-                    color: Color(0xFF01DF71),
-                    fontSize: 14, // Reduced font size
-                    fontFamily: 'Roboto Condensed',
+                  style: context.theme.textTheme.bodyMedium?.copyWith(
+                    color: context.theme.colorScheme.primary,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -195,18 +174,11 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
                   children: [
                     const Text(
                       'Price:',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 13, // Reduced font size
-                        fontFamily: 'Roboto Condensed',
-                      ),
                     ),
                     Text(
                       '${item.price} WW Points',
-                      style: const TextStyle(
-                        color: Color(0xFF01DF71),
-                        fontSize: 13, // Reduced font size
-                        fontFamily: 'Roboto Condensed',
+                      style: context.theme.textTheme.bodyMedium?.copyWith(
+                        color: context.theme.colorScheme.primary,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -218,11 +190,6 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
                   children: [
                     const Text(
                       'Carbon Price:',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 13, // Reduced font size
-                        fontFamily: 'Roboto Condensed',
-                      ),
                     ),
                     Text(
                       '${item.carbonPrice} kg CO2',
@@ -251,12 +218,10 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   'Status Information',
-                  style: TextStyle(
-                    color: Color(0xFF01DF71),
-                    fontSize: 14, // Reduced font size
-                    fontFamily: 'Roboto Condensed',
+                  style: context.theme.textTheme.bodyMedium?.copyWith(
+                    color: context.theme.colorScheme.primary,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -266,18 +231,11 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
                   children: [
                     const Text(
                       'Redeem Method:',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 13, // Reduced font size
-                        fontFamily: 'Roboto Condensed',
-                      ),
                     ),
                     Text(
                       item.redeemMethod,
-                      style: const TextStyle(
-                        color: Color(0xFF01DF71),
-                        fontSize: 13, // Reduced font size
-                        fontFamily: 'Roboto Condensed',
+                      style: context.theme.textTheme.bodyMedium?.copyWith(
+                        color: context.theme.colorScheme.primary,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -289,18 +247,11 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
                   children: [
                     const Text(
                       'Shipping Status:',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 13, // Reduced font size
-                        fontFamily: 'Roboto Condensed',
-                      ),
                     ),
                     Text(
                       item.shippingStatus,
-                      style: const TextStyle(
-                        color: Color(0xFF01DF71),
-                        fontSize: 13, // Reduced font size
-                        fontFamily: 'Roboto Condensed',
+                      style: context.theme.textTheme.bodyMedium?.copyWith(
+                        color: context.theme.colorScheme.primary,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -313,20 +264,12 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
                     children: [
                       const Text(
                         'Redeemed:',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 13, // Reduced font size
-                          fontFamily: 'Roboto Condensed',
-                        ),
                       ),
                       Text(
                         item.redeemedDate != null
                             ? _formatDate(item.redeemedDate!)
                             : 'Yes',
-                        style: const TextStyle(
-                          color: Color(0xFF01DF71),
-                          fontSize: 13, // Reduced font size
-                          fontFamily: 'Roboto Condensed',
+                        style: context.theme.textTheme.bodyMedium?.copyWith(
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -341,12 +284,12 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
     );
   }
 
-  Widget _buildRedeemBar(BackpackItemModel item) {
+  Widget _buildRedeemBar(BuildContext context, BackpackItemModel item) {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: const BoxDecoration(
-        color: Color(0xFF1F292B),
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      decoration: BoxDecoration(
+        color: context.theme.colorScheme.surface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min, // Prevent unnecessary expansion
@@ -374,8 +317,8 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
                   );
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF01DF71),
-                  foregroundColor: const Color(0xFF010516),
+                  backgroundColor: context.theme.colorScheme.primary,
+                  foregroundColor: context.theme.colorScheme.surface,
                   padding: const EdgeInsets.symmetric(
                     vertical: 10,
                   ), // Reduced padding
@@ -383,23 +326,19 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
                     borderRadius: BorderRadius.circular(14),
                   ),
                 ),
-                child: const Text(
+                child: Text(
                   'Enter Address to Ship',
-                  style: TextStyle(
-                    fontSize: 16, // Reduced font size
-                    fontFamily: 'Roboto Condensed',
-                    fontWeight: FontWeight.w400,
+                  style: context.theme.textTheme.bodyMedium?.copyWith(
+                    color: context.theme.colorScheme.onPrimary,
                   ),
                 ),
               ),
             ),
           ] else ...[
-            const Text(
+            Text(
               'Item has been redeemed successfully!',
-              style: TextStyle(
-                color: Color(0xFF01DF71),
-                fontSize: 14, // Reduced font size
-                fontFamily: 'Roboto Condensed',
+              style: context.theme.textTheme.bodyMedium?.copyWith(
+                color: context.theme.colorScheme.primary,
                 fontWeight: FontWeight.w600,
               ),
               textAlign: TextAlign.center,
@@ -411,24 +350,6 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
   }
 
   String _formatDate(DateTime date) {
-    return '${date.day} ${_getMonthName(date.month)} ${date.year}';
-  }
-
-  String _getMonthName(int month) {
-    const months = [
-      'January',
-      'February',
-      'March',
-      'April',
-      'May',
-      'June',
-      'July',
-      'August',
-      'September',
-      'October',
-      'November',
-      'December',
-    ];
-    return months[month - 1];
+    return DateFormatter.formatLocalizedDate(date);
   }
 }

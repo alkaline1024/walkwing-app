@@ -24,11 +24,11 @@ class BackpackPage extends GetView<BackpackController> {
       child: Column(
         children: [
           // Search and Filters
-          _buildSearchAndFilters(),
+          _buildSearchAndFilters(context),
 
           // Items List
           Expanded(
-            child: _buildItemsList(),
+            child: _buildItemsList(context),
           ),
 
           // Bottom Navigation Bar
@@ -38,7 +38,7 @@ class BackpackPage extends GetView<BackpackController> {
     );
   }
 
-  Widget _buildSearchAndFilters() {
+  Widget _buildSearchAndFilters(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -46,7 +46,7 @@ class BackpackPage extends GetView<BackpackController> {
           // Search bar
           Container(
             decoration: BoxDecoration(
-              border: Border.all(color: const Color(0xFFF7F9FB)),
+              border: Border.all(color: Colors.white),
               borderRadius: BorderRadius.circular(4),
             ),
             child: Row(
@@ -59,18 +59,12 @@ class BackpackPage extends GetView<BackpackController> {
                 Expanded(
                   child: TextField(
                     onChanged: (value) => controller.searchQuery.value = value,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                    ),
-                    decoration: const InputDecoration(
+                    style: context.theme.textTheme.bodyMedium,
+                    decoration: InputDecoration(
                       hintText: "What's you looking for?",
-                      hintStyle: TextStyle(
-                        color: Color(0xFFF7F9FB),
-                        fontSize: 14,
-                      ),
+                      hintStyle: context.theme.textTheme.bodyMedium,
                       border: InputBorder.none,
-                      contentPadding: EdgeInsets.symmetric(vertical: 8),
+                      contentPadding: const EdgeInsets.symmetric(vertical: 8),
                       isDense: true,
                     ),
                   ),
@@ -91,6 +85,7 @@ class BackpackPage extends GetView<BackpackController> {
                   items: controller.availableRedeemMethods,
                   onChanged: (value) =>
                       controller.selectedRedeemMethod.value = value ?? '',
+                  context: context,
                 ),
               ),
               const SizedBox(width: 24),
@@ -101,6 +96,7 @@ class BackpackPage extends GetView<BackpackController> {
                   items: controller.availableShippingStatuses,
                   onChanged: (value) =>
                       controller.selectedShippingStatus.value = value ?? '',
+                  context: context,
                 ),
               ),
             ],
@@ -128,19 +124,15 @@ class BackpackPage extends GetView<BackpackController> {
               child: const Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  SizedBox(
-                    child: Icon(
-                      Icons.help_outline,
-                      color: Color(0xFF010516),
-                      size: 12,
-                    ),
+                  Icon(
+                    Icons.help_outline,
+                    color: Colors.black,
                   ),
                   SizedBox(width: 8),
                   Text(
                     "How's this work?",
                     style: TextStyle(
-                      color: Color(0xFF010516),
-                      fontSize: 12,
+                      color: Colors.black,
                     ),
                   ),
                 ],
@@ -157,11 +149,12 @@ class BackpackPage extends GetView<BackpackController> {
     required String value,
     required List<String> items,
     required ValueChanged<String?> onChanged,
+    required BuildContext context,
   }) {
     return Container(
       height: 40,
       decoration: BoxDecoration(
-        border: Border.all(color: const Color(0xFFF7F9FB)),
+        border: Border.all(color: Colors.white),
         borderRadius: BorderRadius.circular(4),
       ),
       child: DropdownButtonHideUnderline(
@@ -169,26 +162,18 @@ class BackpackPage extends GetView<BackpackController> {
           value: value.isEmpty ? null : value,
           hint: Text(
             hint,
-            style: const TextStyle(
-              color: Color(0xFFF7F9FB),
-              fontSize: 14,
-            ),
+            style: context.theme.textTheme.bodyMedium,
           ),
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 14,
-          ),
-          dropdownColor: const Color(0xFF1F292B),
+          style: context.theme.textTheme.bodyMedium,
+          dropdownColor: context.theme.colorScheme.surface,
           isExpanded: true,
           padding: const EdgeInsets.symmetric(horizontal: 12),
           items: [
-            const DropdownMenuItem<String>(
+            DropdownMenuItem<String>(
               value: '',
               child: Text(
                 'All',
-                style: TextStyle(
-                  fontSize: 14,
-                ),
+                style: context.theme.textTheme.bodyMedium,
               ),
             ),
             ...items.map(
@@ -196,30 +181,28 @@ class BackpackPage extends GetView<BackpackController> {
                 value: item,
                 child: Text(
                   item,
-                  style: const TextStyle(
-                    fontSize: 14,
-                  ),
+                  style: context.theme.textTheme.bodyMedium,
                 ),
               ),
             ),
           ],
           onChanged: onChanged,
-          icon: const Icon(
+          icon: Icon(
             Icons.keyboard_arrow_down,
-            color: Colors.white,
+            color: context.theme.colorScheme.onSurface,
           ),
         ),
       ),
     );
   }
 
-  Widget _buildItemsList() {
+  Widget _buildItemsList(BuildContext context) {
     return Obx(() {
       // Handle loading state
       if (controller.isLoading.value && controller.items.isEmpty) {
-        return const Center(
+        return Center(
           child: CircularProgressIndicator(
-            color: Color(0xFF01DF71),
+            color: context.theme.colorScheme.primary,
           ),
         );
       }
@@ -230,26 +213,23 @@ class BackpackPage extends GetView<BackpackController> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(
+              Icon(
                 Icons.error_outline,
-                color: Colors.white,
+                color: context.theme.colorScheme.onSurface,
                 size: 48,
               ),
               const SizedBox(height: 16),
-              const Text(
+              Text(
                 'Error loading items',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 16,
-                ),
+                style: context.theme.textTheme.bodyMedium,
               ),
               const SizedBox(height: 8),
               TextButton(
                 onPressed: () => controller.refreshItems(),
-                child: const Text(
+                child: Text(
                   'Retry',
                   style: TextStyle(
-                    color: Color(0xFF01DF71),
+                    color: context.theme.colorScheme.primary,
                   ),
                 ),
               ),
@@ -260,22 +240,19 @@ class BackpackPage extends GetView<BackpackController> {
 
       // Handle empty state
       if (controller.filteredItems.isEmpty) {
-        return const Center(
+        return Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
                 Icons.inventory_2_outlined,
-                color: Colors.white,
+                color: context.theme.colorScheme.onSurface,
                 size: 48,
               ),
-              SizedBox(height: 16),
+              const SizedBox(height: 16),
               Text(
                 'No items found',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 16,
-                ),
+                style: context.theme.textTheme.bodyMedium,
               ),
             ],
           ),
@@ -285,7 +262,6 @@ class BackpackPage extends GetView<BackpackController> {
       // Build the list
       return RefreshIndicator(
         onRefresh: controller.refreshItems,
-        color: const Color(0xFF01DF71),
         child: ListView.builder(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           itemCount: controller.filteredItems.length +
@@ -295,11 +271,11 @@ class BackpackPage extends GetView<BackpackController> {
             if (index == controller.filteredItems.length) {
               return Obx(() {
                 if (controller.isLoading.value) {
-                  return const Center(
+                  return Center(
                     child: Padding(
-                      padding: EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(16),
                       child: CircularProgressIndicator(
-                        color: Color(0xFF01DF71),
+                        color: context.theme.colorScheme.primary,
                       ),
                     ),
                   );
@@ -313,8 +289,8 @@ class BackpackPage extends GetView<BackpackController> {
                       child: ElevatedButton(
                         onPressed: () => controller.loadMoreItems(),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF01DF71),
-                          foregroundColor: const Color(0xFF010516),
+                          backgroundColor: context.theme.colorScheme.primary,
+                          foregroundColor: context.theme.colorScheme.onPrimary,
                         ),
                         child: const Text('Load More'),
                       ),
@@ -327,18 +303,18 @@ class BackpackPage extends GetView<BackpackController> {
             }
 
             final item = controller.filteredItems[index];
-            return _buildItemCard(item);
+            return _buildItemCard(context, item);
           },
         ),
       );
     });
   }
 
-  Widget _buildItemCard(BackpackItemModel item) {
+  Widget _buildItemCard(BuildContext context, BackpackItemModel item) {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       decoration: BoxDecoration(
-        color: const Color(0xFF1F292B),
+        color: context.theme.colorScheme.surface,
         borderRadius: BorderRadius.circular(14),
       ),
       child: InkWell(
@@ -356,12 +332,12 @@ class BackpackPage extends GetView<BackpackController> {
                 width: 48,
                 height: 48,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF7F9FB),
+                  color: Colors.white,
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.inventory_2_outlined,
-                  color: Color(0xFF1F292B),
+                  color: context.theme.colorScheme.surface,
                 ),
               ),
 
@@ -374,20 +350,13 @@ class BackpackPage extends GetView<BackpackController> {
                   children: [
                     Text(
                       item.itemName,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 16,
-                        fontFamily: 'Roboto Condensed',
-                      ),
+                      style: context.theme.textTheme.bodyLarge,
                     ),
                     const SizedBox(height: 4),
                     Text(
                       item.redeemMethod,
-                      style: const TextStyle(
-                        color: Color(0xFF01DF71),
-                        fontSize: 12,
-                        fontFamily: 'Roboto Condensed',
-                      ),
+                      style: context.theme.textTheme.bodySmall
+                          ?.copyWith(color: context.theme.colorScheme.primary),
                     ),
                   ],
                 ),

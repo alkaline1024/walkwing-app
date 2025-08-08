@@ -39,21 +39,21 @@ class HowItWorksDialog extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  _buildRedeemMethodItem(
+                  _buildParagraph(
                     title: '1. Unredeemable (Shippable Items):',
                     description:
                         "You can request to have the item shipped to you by clicking the \"Request to Ship\" button on the item detail page. If you haven't saved your address, you'll be prompted to add it first, then you can return to request shipping.",
                     context: context,
                   ),
                   const SizedBox(height: 8),
-                  _buildRedeemMethodItem(
+                  _buildParagraph(
                     title: '2. Redeem by yourself:',
                     description:
                         'Click the "Redeem" button on the item detail page to generate a redeem code. Show this code to staff to claim your item.',
                     context: context,
                   ),
                   const SizedBox(height: 8),
-                  _buildRedeemMethodItem(
+                  _buildParagraph(
                     title: '3. Redeem by staff:',
                     description:
                         'Click the "Redeem" button on the item detail page to display a QR code. Show this QR code to staff for scanning.',
@@ -103,7 +103,7 @@ class HowItWorksDialog extends StatelessWidget {
     );
   }
 
-  Widget _buildRedeemMethodItem({
+  Widget _buildParagraph({
     required String title,
     required String description,
     required BuildContext context,
