@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'walkwingapi.models.swagger.dart';
+part of 'walkwingapi.swagger.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
