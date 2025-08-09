@@ -274,7 +274,7 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
-  Future<Response<Tag>> _apiV1BackOfficeTagsPost(
+  Future<Response<dynamic>> _apiV1BackOfficeTagsPost(
       {required CreateOrUpdateTag? body}) {
     final Uri $url = Uri.parse('/api/v1/back-office/tags');
     final $body = body;
@@ -284,22 +284,23 @@ final class _$Walkwingapi extends Walkwingapi {
       client.baseUrl,
       body: $body,
     );
-    return client.send<Tag, Tag>($request);
+    return client.send<dynamic, dynamic>($request);
   }
 
   @override
-  Future<Response<Tag>> _apiV1BackOfficeTagsTagIdGet({required String? tagId}) {
+  Future<Response<dynamic>> _apiV1BackOfficeTagsTagIdGet(
+      {required String? tagId}) {
     final Uri $url = Uri.parse('/api/v1/back-office/tags/${tagId}');
     final Request $request = Request(
       'GET',
       $url,
       client.baseUrl,
     );
-    return client.send<Tag, Tag>($request);
+    return client.send<dynamic, dynamic>($request);
   }
 
   @override
-  Future<Response<Tag>> _apiV1BackOfficeTagsTagIdPut({
+  Future<Response<dynamic>> _apiV1BackOfficeTagsTagIdPut({
     required String? tagId,
     required CreateOrUpdateTag? body,
   }) {
@@ -311,11 +312,11 @@ final class _$Walkwingapi extends Walkwingapi {
       client.baseUrl,
       body: $body,
     );
-    return client.send<Tag, Tag>($request);
+    return client.send<dynamic, dynamic>($request);
   }
 
   @override
-  Future<Response<Tag>> _apiV1BackOfficeTagsTagIdDelete(
+  Future<Response<dynamic>> _apiV1BackOfficeTagsTagIdDelete(
       {required String? tagId}) {
     final Uri $url = Uri.parse('/api/v1/back-office/tags/${tagId}');
     final Request $request = Request(
@@ -323,7 +324,7 @@ final class _$Walkwingapi extends Walkwingapi {
       $url,
       client.baseUrl,
     );
-    return client.send<Tag, Tag>($request);
+    return client.send<dynamic, dynamic>($request);
   }
 
   @override
