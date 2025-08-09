@@ -106,7 +106,7 @@ class _ShopCategorySelector extends GetView<ShopController> {
                     ),
                     child: Center(
                       child: Text(
-                        category.name.getLocalizedName(),
+                        category.name.getLocalizedName(), // if future prove
                         style: TextStyle(
                           color: isSelected ? Colors.black : Colors.white,
                           fontWeight: FontWeight.w400,
