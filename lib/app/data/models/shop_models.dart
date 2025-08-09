@@ -40,7 +40,7 @@ extension LocalizedNameExtension on Object {
   String getLocalizedName() {
     if (this is Map<String, dynamic>) {
       final map = this as Map<String, dynamic>;
-      final locale = Get.deviceLocale?.languageCode ?? 'en';
+      final locale = Get.locale?.languageCode ?? 'en';
 
       // Try to get the localized name based on device locale
       switch (locale) {
