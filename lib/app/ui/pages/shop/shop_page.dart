@@ -15,22 +15,27 @@ class ShopPage extends GetView<ShopController> {
     return const MainLayout(
       title: 'Shop',
       child: Column(
-        spacing: 10,
         children: [
-          Padding(
-            padding: EdgeInsets.only(left: 16, top: 16, right: 16),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _ShopSearchBar(),
-                _ShopCategorySelector(),
-              ],
-            ),
-          ),
           Expanded(
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              child: _ShopGrid(),
+            child: SafeArea(
+              minimum: EdgeInsets.symmetric(horizontal: 16),
+              bottom: false,
+              child: Column(
+                spacing: 10,
+                children: [
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SizedBox(height: 8),
+                      _ShopSearchBar(),
+                      _ShopCategorySelector(),
+                    ],
+                  ),
+                  Expanded(
+                    child: _ShopGrid(),
+                  ),
+                ],
+              ),
             ),
           ),
           BottomNavBar(currentIndex: 4),
@@ -80,14 +85,13 @@ class _ShopCategorySelector extends GetView<ShopController> {
         constraints: const BoxConstraints(maxHeight: 50),
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(vertical: 4),
+          padding: const EdgeInsets.symmetric(vertical: 8),
           clipBehavior: Clip.none,
-          itemCount: controller.categories.length,
+          itemCount: controller.categoryDisplayNames.length,
           separatorBuilder: (_, __) => const SizedBox(width: 8),
           itemBuilder: (context, index) {
             return Obx(
               () {
-                final category = controller.categories[index];
                 final isSelected = controller.selectedCategoryIndex == index;
                 return InkWell(
                   borderRadius: BorderRadius.circular(12),
@@ -106,7 +110,7 @@ class _ShopCategorySelector extends GetView<ShopController> {
                     ),
                     child: Center(
                       child: Text(
-                        category.name.getLocalizedName(), // if future prove
+                        controller.categoryDisplayNames[index],
                         style: TextStyle(
                           color: isSelected ? Colors.black : Colors.white,
                           fontWeight: FontWeight.w400,

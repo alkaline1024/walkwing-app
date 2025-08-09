@@ -81,17 +81,42 @@ class ShopController extends GetxController {
   // Getters for UI
 
   List<ShopModel> get filteredShops {
-    if (searchQuery.isEmpty) {
-      return _shops;
+    // 1) Filter by selected category (index 0 = All)
+    List<ShopModel> filteredShops;
+    if (_selectedCategoryIndex.value == 0) {
+      filteredShops = _shops;
+    } else {
+      // if not ALL (index 0) then reduce index by 1 to get actually category index
+      final idx = _selectedCategoryIndex.value - 1;
+      if (idx < 0 || idx >= _categories.length) {
+        filteredShops = _shops;
+      } else {
+        final selectedCategory = _categories[idx];
+        filteredShops = _shops.where((shop) {
+          final cats =
+              shop.apiModel.categories.cast<enums.ShopPublicViewCategories>();
+          return cats.contains(selectedCategory);
+        }).toList();
+      }
     }
 
-    return _shops.where((shop) {
+    // 2) Then filter by search query
+    if (searchQuery.isEmpty) {
+      return filteredShops;
+    }
+
+    final query = searchQuery.toLowerCase();
+    return filteredShops.where((shop) {
       final name = shop.name.getLocalizedName().toLowerCase();
       final description = shop.description.getLocalizedName().toLowerCase();
-      final query = searchQuery.toLowerCase();
-
       return name.contains(query) || description.contains(query);
     }).toList();
+  }
+
+  // Category list for UI display including the default "All" at index 0
+  List<String> get categoryDisplayNames {
+    final names = <String>['All', ..._categories.map((c) => c.value ?? c.name)];
+    return names;
   }
 
   List<enums.ShopPublicViewCategories> get categories => _categories;

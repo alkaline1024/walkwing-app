@@ -83,9 +83,12 @@ class ShopRepository {
 
   /// Get predefined shop categories
   List<enums.ShopPublicViewCategories> getCategories(List<ShopModel> shops) {
-    // get all categories from shops and flatten the list
-    final categories = shops.expand((shop) => shop.apiModel.categories).toSet();
-    // return the set of unique categories as a list
-    return categories.toList();
+    // Gather all unique categories across shops
+    final categories = shops
+        .expand((shop) => shop.apiModel.categories)
+        .toSet()
+        .toList()
+      ..sort((a, b) => (a.value ?? a.name).compareTo(b.value ?? b.name));
+    return categories;
   }
 }
