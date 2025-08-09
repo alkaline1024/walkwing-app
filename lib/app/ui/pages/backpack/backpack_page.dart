@@ -259,47 +259,25 @@ class BackpackPage extends GetView<BackpackController> {
         );
       }
 
-      // Build the list
+      // Build the list with controller-driven infinite scroll
       return RefreshIndicator(
         onRefresh: controller.refreshItems,
         child: ListView.builder(
+          controller: controller.scrollController,
           padding: const EdgeInsets.symmetric(horizontal: 16),
           itemCount: controller.filteredItems.length +
               (controller.hasMoreItems.value ? 1 : 0),
           itemBuilder: (context, index) {
-            // Load more indicator
+            // Bottom loader placeholder
             if (index == controller.filteredItems.length) {
-              return Obx(() {
-                if (controller.isLoading.value) {
-                  return Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: CircularProgressIndicator(
-                        color: context.theme.colorScheme.primary,
-                      ),
-                    ),
-                  );
-                }
-
-                // Show load more button instead of automatic loading
-                if (controller.hasMoreItems.value) {
-                  return Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: ElevatedButton(
-                        onPressed: () => controller.loadMoreItems(),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: context.theme.colorScheme.primary,
-                          foregroundColor: context.theme.colorScheme.onPrimary,
-                        ),
-                        child: const Text('Load More'),
-                      ),
-                    ),
-                  );
-                }
-
-                return const SizedBox.shrink();
-              });
+              return Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: CircularProgressIndicator(
+                    color: context.theme.colorScheme.primary,
+                  ),
+                ),
+              );
             }
 
             final item = controller.filteredItems[index];
@@ -327,18 +305,36 @@ class BackpackPage extends GetView<BackpackController> {
           padding: const EdgeInsets.all(16),
           child: Row(
             children: [
-              // Item image placeholder
-              Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Icon(
-                  Icons.inventory_2_outlined,
-                  color: context.theme.colorScheme.surface,
-                ),
+              // Item image
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: item.imageUrl.isNotEmpty
+                    ? Image.network(
+                        item.imageUrl,
+                        width: 48,
+                        height: 48,
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) {
+                          return Container(
+                            width: 48,
+                            height: 48,
+                            color: Colors.white,
+                            child: Icon(
+                              Icons.inventory_2_outlined,
+                              color: context.theme.colorScheme.surface,
+                            ),
+                          );
+                        },
+                      )
+                    : Container(
+                        width: 48,
+                        height: 48,
+                        color: Colors.white,
+                        child: Icon(
+                          Icons.inventory_2_outlined,
+                          color: context.theme.colorScheme.surface,
+                        ),
+                      ),
               ),
 
               const SizedBox(width: 16),

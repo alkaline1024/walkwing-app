@@ -1,0 +1,179 @@
+// dart format width=80
+// coverage:ignore-file
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'backpack_models.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+// dart format off
+T _$identity<T>(T value) => value;
+
+/// @nodoc
+mixin _$BackpackItemModel {
+  UserShopItem get apiModel;
+  String get imageUrl;
+
+  /// Create a copy of BackpackItemModel
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $BackpackItemModelCopyWith<BackpackItemModel> get copyWith =>
+      _$BackpackItemModelCopyWithImpl<BackpackItemModel>(
+          this as BackpackItemModel, _$identity);
+
+  /// Serializes this BackpackItemModel to a JSON map.
+  Map<String, dynamic> toJson();
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is BackpackItemModel &&
+            (identical(other.apiModel, apiModel) ||
+                other.apiModel == apiModel) &&
+            (identical(other.imageUrl, imageUrl) ||
+                other.imageUrl == imageUrl));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, apiModel, imageUrl);
+
+  @override
+  String toString() {
+    return 'BackpackItemModel(apiModel: $apiModel, imageUrl: $imageUrl)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $BackpackItemModelCopyWith<$Res> {
+  factory $BackpackItemModelCopyWith(
+          BackpackItemModel value, $Res Function(BackpackItemModel) _then) =
+      _$BackpackItemModelCopyWithImpl;
+  @useResult
+  $Res call({UserShopItem apiModel, String imageUrl});
+}
+
+/// @nodoc
+class _$BackpackItemModelCopyWithImpl<$Res>
+    implements $BackpackItemModelCopyWith<$Res> {
+  _$BackpackItemModelCopyWithImpl(this._self, this._then);
+
+  final BackpackItemModel _self;
+  final $Res Function(BackpackItemModel) _then;
+
+  /// Create a copy of BackpackItemModel
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? apiModel = null,
+    Object? imageUrl = null,
+  }) {
+    return _then(_self.copyWith(
+      apiModel: null == apiModel
+          ? _self.apiModel
+          : apiModel // ignore: cast_nullable_to_non_nullable
+              as UserShopItem,
+      imageUrl: null == imageUrl
+          ? _self.imageUrl
+          : imageUrl // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _BackpackItemModel implements BackpackItemModel {
+  const _BackpackItemModel({required this.apiModel, required this.imageUrl});
+  factory _BackpackItemModel.fromJson(Map<String, dynamic> json) =>
+      _$BackpackItemModelFromJson(json);
+
+  @override
+  final UserShopItem apiModel;
+  @override
+  final String imageUrl;
+
+  /// Create a copy of BackpackItemModel
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  _$BackpackItemModelCopyWith<_BackpackItemModel> get copyWith =>
+      __$BackpackItemModelCopyWithImpl<_BackpackItemModel>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$BackpackItemModelToJson(
+      this,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _BackpackItemModel &&
+            (identical(other.apiModel, apiModel) ||
+                other.apiModel == apiModel) &&
+            (identical(other.imageUrl, imageUrl) ||
+                other.imageUrl == imageUrl));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, apiModel, imageUrl);
+
+  @override
+  String toString() {
+    return 'BackpackItemModel(apiModel: $apiModel, imageUrl: $imageUrl)';
+  }
+}
+
+/// @nodoc
+abstract mixin class _$BackpackItemModelCopyWith<$Res>
+    implements $BackpackItemModelCopyWith<$Res> {
+  factory _$BackpackItemModelCopyWith(
+          _BackpackItemModel value, $Res Function(_BackpackItemModel) _then) =
+      __$BackpackItemModelCopyWithImpl;
+  @override
+  @useResult
+  $Res call({UserShopItem apiModel, String imageUrl});
+}
+
+/// @nodoc
+class __$BackpackItemModelCopyWithImpl<$Res>
+    implements _$BackpackItemModelCopyWith<$Res> {
+  __$BackpackItemModelCopyWithImpl(this._self, this._then);
+
+  final _BackpackItemModel _self;
+  final $Res Function(_BackpackItemModel) _then;
+
+  /// Create a copy of BackpackItemModel
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? apiModel = null,
+    Object? imageUrl = null,
+  }) {
+    return _then(_BackpackItemModel(
+      apiModel: null == apiModel
+          ? _self.apiModel
+          : apiModel // ignore: cast_nullable_to_non_nullable
+              as UserShopItem,
+      imageUrl: null == imageUrl
+          ? _self.imageUrl
+          : imageUrl // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+// dart format on

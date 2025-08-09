@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/data/models/backpack_models.dart';
 import 'package:walkwing/app/data/repositories/backpack_repository.dart';
@@ -21,9 +22,10 @@ class BackpackController extends GetxController {
   final RxString selectedShippingStatus = ''.obs;
 
   // Pagination
-  final RxInt currentPage = 0.obs;
+  final RxInt currentPage = 1.obs;
   final RxBool hasMoreItems = true.obs;
   static const int pageSize = 20;
+  final ScrollController scrollController = ScrollController();
 
   @override
   void onInit() {
@@ -39,6 +41,7 @@ class BackpackController extends GetxController {
     });
 
     loadBackpackItems();
+    scrollController.addListener(_onScroll);
   }
 
   /// Update filtered items based on current filters
@@ -51,7 +54,7 @@ class BackpackController extends GetxController {
         final query = searchQuery.value.toLowerCase();
         return item.itemName.toLowerCase().contains(query) ||
             item.itemDescription.toLowerCase().contains(query) ||
-            item.shopName.toLowerCase().contains(query);
+            item.shopNameDisplay.toLowerCase().contains(query);
       }).toList();
     }
 
@@ -72,13 +75,36 @@ class BackpackController extends GetxController {
     filteredItems.assignAll(filtered);
   }
 
+  void _onScroll() {
+    if (!hasMoreItems.value || isLoading.value) return;
+    if (!scrollController.hasClients) return;
+
+    try {
+      final position = scrollController.position;
+      if (scrollController.offset >= position.maxScrollExtent &&
+          !position.outOfRange) {
+        loadMoreItems();
+      }
+    } catch (_) {
+      // Ignore if position not ready
+    }
+  }
+
+  @override
+  void onClose() {
+    scrollController
+      ..removeListener(_onScroll)
+      ..dispose();
+    super.onClose();
+  }
+
   /// Load backpack items from API
   Future<void> loadBackpackItems({bool refresh = false}) async {
     // Prevent multiple simultaneous calls
     if (isLoading.value) return;
 
     if (refresh) {
-      currentPage.value = 0;
+      currentPage.value = 1;
       hasMoreItems.value = true;
       items.clear();
     }
@@ -112,25 +138,10 @@ class BackpackController extends GetxController {
         case Error():
           error.value = result.error.toString();
           logger.e('Failed to load backpack items: ${result.error}');
-
-          // Load fallback items for demo
-          if (items.isEmpty) {
-            final fallbackItems =
-                _backpackRepository.getFallbackBackpackItems();
-            items.assignAll(fallbackItems);
-            logger.d('Loaded ${fallbackItems.length} fallback backpack items');
-          }
       }
     } catch (e) {
       error.value = e.toString();
       logger.e('Error loading backpack items', error: e);
-
-      // Load fallback items for demo
-      if (items.isEmpty) {
-        final fallbackItems = _backpackRepository.getFallbackBackpackItems();
-        items.assignAll(fallbackItems);
-        logger.d('Loaded ${fallbackItems.length} fallback backpack items');
-      }
     } finally {
       isLoading.value = false;
     }

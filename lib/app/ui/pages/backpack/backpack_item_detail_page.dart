@@ -56,11 +56,11 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
       decoration: const BoxDecoration(
         color: Colors.white,
       ),
-      child: item.imageUrl != null && item.imageUrl!.isNotEmpty
+      child: item.imageUrl.isNotEmpty
           ? ClipRRect(
               borderRadius: BorderRadius.circular(8),
               child: Image.network(
-                item.imageUrl!,
+                item.imageUrl,
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) {
                   return _buildImagePlaceholder(context);
@@ -143,7 +143,7 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
               ),
               const SizedBox(width: 6), // Reduced spacing
               Text(
-                item.shopName,
+                item.shopNameDisplay,
                 style: context.theme.textTheme.bodyMedium,
               ),
             ],

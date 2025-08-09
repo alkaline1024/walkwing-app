@@ -14,7 +14,7 @@ class BackpackRepository {
 
   /// Fetch user's purchased items (backpack items)
   Future<Result<List<BackpackItemModel>>> getUserBackpackItems({
-    int page = 0,
+    int page = 1,
     int size = 20,
   }) async {
     try {
@@ -59,51 +59,5 @@ class BackpackRepository {
       logger.e('Error redeeming backpack item', error: e);
       return Result.error(Exception('Failed to redeem item: $e'));
     }
-  }
-
-  /// Get fallback backpack items for testing/demo
-  List<BackpackItemModel> getFallbackBackpackItems() {
-    return [
-      BackpackItemModel(
-        id: 'demo-1',
-        itemName: 'Sample Item 1',
-        itemDescription: 'This is a sample purchased item for demonstration',
-        price: 100,
-        carbonPrice: 10,
-        shopName: 'Sample Shop',
-        shopId: 'sample-shop-1',
-        purchaseDate: DateTime.now().subtract(const Duration(days: 2)),
-        isRedeemed: false,
-        redeemMethod: 'Redeem by yourself',
-        shippingStatus: 'Pending',
-      ),
-      BackpackItemModel(
-        id: 'demo-2',
-        itemName: 'Sample Item 2',
-        itemDescription: 'Another sample purchased item for demonstration',
-        price: 200,
-        carbonPrice: 20,
-        shopName: 'Sample Shop',
-        shopId: 'sample-shop-1',
-        purchaseDate: DateTime.now().subtract(const Duration(days: 1)),
-        isRedeemed: true,
-        redeemMethod: 'Redeemed',
-        shippingStatus: 'Shipped',
-        redeemedDate: DateTime.now().subtract(const Duration(hours: 6)),
-      ),
-      BackpackItemModel(
-        id: 'demo-3',
-        itemName: 'Sample Item 3',
-        itemDescription: 'A third sample item with different redeem method',
-        price: 150,
-        carbonPrice: 15,
-        shopName: 'Another Shop',
-        shopId: 'sample-shop-2',
-        purchaseDate: DateTime.now().subtract(const Duration(hours: 12)),
-        isRedeemed: false,
-        redeemMethod: 'Redeem by staff',
-        shippingStatus: 'Processing',
-      ),
-    ];
   }
 }
