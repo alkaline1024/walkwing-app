@@ -225,6 +225,48 @@ enum GashaponItemDeliveryMethod {
   const GashaponItemDeliveryMethod(this.value);
 }
 
+enum GashaponItemPublicViewItemType {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('normal')
+  normal('normal'),
+  @JsonValue('badge')
+  badge('badge');
+
+  final String? value;
+
+  const GashaponItemPublicViewItemType(this.value);
+}
+
+enum GashaponItemPublicViewItemFormat {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('physical')
+  physical('physical'),
+  @JsonValue('digital')
+  digital('digital');
+
+  final String? value;
+
+  const GashaponItemPublicViewItemFormat(this.value);
+}
+
+enum GashaponItemPublicViewDeliveryMethod {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('none')
+  none('none'),
+  @JsonValue('shipping')
+  shipping('shipping');
+
+  final String? value;
+
+  const GashaponItemPublicViewDeliveryMethod(this.value);
+}
+
 enum GashaponMachineStatus {
   @JsonValue(null)
   swaggerGeneratedUnknown(null),
