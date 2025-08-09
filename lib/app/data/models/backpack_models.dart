@@ -29,8 +29,8 @@ class BackpackItemModel {
       itemDescription: _getLocalizedName(apiModel.shopItemSnapshot.description),
       price: apiModel.shopItemSnapshot.price,
       carbonPrice: apiModel.shopItemSnapshot.carbonPrice,
-      shopName: 'Shop ${apiModel.shop.attr}', // Using attr as shop ID for now
-      shopId: apiModel.shop.attr,
+      shopName: 'Shop ${apiModel.shop.name}', // Using attr as shop ID for now
+      shopId: apiModel.shop.id,
       purchaseDate: apiModel.createdDate,
       isRedeemed: apiModel.redeemed,
       redeemMethod: _determineRedeemMethod(apiModel),
