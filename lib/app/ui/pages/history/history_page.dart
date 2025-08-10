@@ -83,7 +83,8 @@ class HistoryPage extends GetView<HistoryController> {
                         fillColor: Colors.black,
                         hintText: 'dd/mm/yyyy',
                         helperStyle: const TextStyle(color: Colors.white),
-                        hintStyle: const TextStyle(fontSize: 14, color: Colors.white),
+                        hintStyle:
+                            const TextStyle(fontSize: 14, color: Colors.white),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
                           borderSide: const BorderSide(color: Colors.white),
@@ -136,7 +137,10 @@ class HistoryPage extends GetView<HistoryController> {
                                 ),
                               ),
                               trailing: Text(
-                                item.point.toString(),
+                                categories[selectedCategoryIndex] ==
+                                        'Carbon points'
+                                    ? item.point.toStringAsFixed(1)
+                                    : item.point.toInt().toString(),
                                 style: TextStyle(
                                   color: Theme.of(context).colorScheme.primary,
                                   fontSize: 16,
