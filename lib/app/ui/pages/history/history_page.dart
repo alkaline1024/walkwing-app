@@ -82,8 +82,8 @@ class HistoryPage extends GetView<HistoryController> {
                         filled: true,
                         fillColor: Colors.black,
                         hintText: 'dd/mm/yyyy',
-                        hintStyle:
-                            const TextStyle(color: Colors.white, fontSize: 14),
+                        helperStyle: const TextStyle(color: Colors.white),
+                        hintStyle: const TextStyle(fontSize: 14, color: Colors.white),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
                           borderSide: const BorderSide(color: Colors.white),
@@ -106,6 +106,8 @@ class HistoryPage extends GetView<HistoryController> {
                           vertical: 16,
                         ),
                       ),
+                      // optional: with the new widget you can omit this, but you can keep it to be explicit
+                      style: const TextStyle(color: Colors.white),
                     ),
                   ),
                   // ListView
@@ -114,7 +116,6 @@ class HistoryPage extends GetView<HistoryController> {
                       final selectedCategoryIndex =
                           controller.selectedCategoryIndex.value;
                       final categories = controller.categories;
-                      final selectedDate = controller.selectedDate.value;
                       return ListView.builder(
                         itemCount: controller.currentItems.length,
                         itemBuilder: (context, index) {
@@ -128,15 +129,12 @@ class HistoryPage extends GetView<HistoryController> {
                                   fontSize: 18,
                                 ),
                               ),
-                              subtitle: selectedDate != null
-                                  ? Text(
-                                      DateFormat('dd MMMM yyyy')
-                                          .format(selectedDate),
-                                      style: const TextStyle(
-                                        fontSize: 16,
-                                      ),
-                                    )
-                                  : null,
+                              subtitle: Text(
+                                DateFormat('dd MMMM yyyy').format(item.date),
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                ),
+                              ),
                               trailing: Text(
                                 item.point.toString(),
                                 style: TextStyle(

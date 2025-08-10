@@ -199,6 +199,7 @@ class AppDateTimePickerFormField extends StatelessWidget {
     this.initialDate,
     this.initialValue,
     this.decoration,
+    this.style = const TextStyle(color: Colors.black),
     super.key,
   });
   final String label;
@@ -213,6 +214,7 @@ class AppDateTimePickerFormField extends StatelessWidget {
   final DateTime? initialDate;
   final DateTime? initialValue;
   final InputDecoration? decoration;
+  final TextStyle style;
 
   @override
   Widget build(BuildContext context) {
@@ -236,7 +238,7 @@ class AppDateTimePickerFormField extends StatelessWidget {
           name: name ?? label,
           inputType: inputType,
           format: dateFormat,
-          style: const TextStyle(color: Colors.black),
+          style: style,
           decoration: decoration ??
               InputDecoration(
                 fillColor: Colors.white,
