@@ -23,7 +23,7 @@ class HomeController extends GetxController {
 
   // Stat card computed values
   final RxInt wwPoints = 0.obs;
-  final RxInt calories = 0.obs;
+  final RxDouble calories = 0.0.obs;
   final RxDouble carbonReduction = 0.0.obs; // in grams
   final RxDouble carbonPoints = 0.0.obs;
   final RxInt claimedPointsToday = 0.obs;
@@ -84,6 +84,8 @@ class HomeController extends GetxController {
 
   Future<void> fetchAll() async {
     await _fetchTotalSteps();
+    await _fetchCalories();
+    await _fetchCarbonReduction();
     await _fetchUser();
     await _fetchWalletBalance();
     await _fetchClaimedPointsToday();
@@ -99,6 +101,15 @@ class HomeController extends GetxController {
         logger.e('Failed to fetch total steps', error: result.error);
         totalSteps.value = 0;
     }
+  }
+
+  Future<void> _fetchCalories() async {
+    calories.value = PointCalculator.calculateCalories(totalSteps.value);
+  }
+
+  Future<void> _fetchCarbonReduction() async {
+    carbonReduction.value =
+        PointCalculator.calculateCO2Reduction(totalSteps.value);
   }
 
   Future<void> _fetchUser() async {
