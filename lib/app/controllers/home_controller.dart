@@ -3,8 +3,8 @@ import 'package:walkwing/app/data/repositories/health_repository.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
 import 'package:walkwing/app/data/repositories/wallet_repository.dart';
 import 'package:walkwing/app/utils/logger.dart';
-import 'package:walkwing/app/utils/point_calculator.dart';
 import 'package:walkwing/app/utils/result.dart';
+import 'package:walkwing/app/utils/walkwing_calculator.dart';
 
 class HomeController extends GetxController {
   HomeController({
@@ -104,12 +104,12 @@ class HomeController extends GetxController {
   }
 
   Future<void> _fetchCalories() async {
-    calories.value = PointCalculator.calculateCalories(totalSteps.value);
+    calories.value = WalkwingCalculator.calculateCalories(totalSteps.value);
   }
 
   Future<void> _fetchCarbonReduction() async {
     carbonReduction.value =
-        PointCalculator.calculateCO2Reduction(totalSteps.value);
+        WalkwingCalculator.calculateCO2Reduction(totalSteps.value);
   }
 
   Future<void> _fetchUser() async {
@@ -169,7 +169,7 @@ class HomeController extends GetxController {
       case Ok<int>():
         unclaimedSteps.value = result.value;
         claimablePointsToday.value =
-            PointCalculator.calculateWWPoints(unclaimedSteps.value);
+            WalkwingCalculator.calculateWWPoints(unclaimedSteps.value);
       case Error<int>():
         logger.e('Failed to fetch unclaimed steps', error: result.error);
         unclaimedSteps.value = 0;

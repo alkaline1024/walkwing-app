@@ -7,8 +7,8 @@ import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/exception_helper.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/pagination_utils.dart';
-import 'package:walkwing/app/utils/point_calculator.dart';
 import 'package:walkwing/app/utils/result.dart';
+import 'package:walkwing/app/utils/walkwing_calculator.dart';
 
 class HealthRepository {
   HealthRepository({
@@ -215,7 +215,7 @@ class HealthRepository {
       logger.t(
         'Claiming points: $steps steps for health tracker: $healthTrackerId',
       );
-      final claimableSteps = PointCalculator.calculateClaimableSteps(steps);
+      final claimableSteps = WalkwingCalculator.calculateClaimableSteps(steps);
 
       final body = CreateStepTransaction(
         steps: claimableSteps,
@@ -248,6 +248,6 @@ class HealthRepository {
   }
 
   int _calculatePointsFromSteps(int steps) {
-    return PointCalculator.calculateWWPoints(steps);
+    return WalkwingCalculator.calculateWWPoints(steps);
   }
 }

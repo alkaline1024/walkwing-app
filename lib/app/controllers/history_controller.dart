@@ -5,8 +5,8 @@ import 'package:walkwing/app/data/repositories/user_repository.dart';
 import 'package:walkwing/app/data/repositories/wallet_repository.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/logger.dart';
-import 'package:walkwing/app/utils/point_calculator.dart';
 import 'package:walkwing/app/utils/result.dart';
+import 'package:walkwing/app/utils/walkwing_calculator.dart';
 
 class HistoryItem {
   const HistoryItem({required this.date, required this.point});
@@ -181,8 +181,8 @@ class HistoryController extends GetxController {
       switch (res) {
         case Ok<int>():
           final steps = res.value;
-          final calories = PointCalculator.calculateCalories(steps);
-          final co2 = PointCalculator.calculateCO2Reduction(steps);
+          final calories = WalkwingCalculator.calculateCalories(steps);
+          final co2 = WalkwingCalculator.calculateCO2Reduction(steps);
           daily[dateKey] = _StepDaySum(calories: calories, co2: co2);
         case Error<int>():
           logger.e(

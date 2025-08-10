@@ -309,8 +309,8 @@ class HomePage extends GetView<HomeController> {
                                   Obx(
                                     () => _StatCard(
                                       title: 'Calories Burned Today (Cal)',
-                                      value:
-                                          controller.calories.value.toString(),
+                                      value: controller.calories.value
+                                          .toStringAsFixed(1),
                                       icon: Icons.local_fire_department,
                                       color: const Color(0xFFDCF34D),
                                       onTap: () {

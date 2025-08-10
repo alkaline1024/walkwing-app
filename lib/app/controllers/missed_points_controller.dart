@@ -3,8 +3,8 @@ import 'package:intl/intl.dart';
 import 'package:walkwing/app/data/repositories/health_repository.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
 import 'package:walkwing/app/utils/logger.dart';
-import 'package:walkwing/app/utils/point_calculator.dart';
 import 'package:walkwing/app/utils/result.dart';
+import 'package:walkwing/app/utils/walkwing_calculator.dart';
 
 class MissedPointsController extends GetxController {
   MissedPointsController({
@@ -78,14 +78,15 @@ class MissedPointsController extends GetxController {
       };
 
       final unclaimedSteps = healthSteps - claimedSteps;
-      final unclaimedPoints = PointCalculator.calculateWWPoints(unclaimedSteps);
+      final unclaimedPoints =
+          WalkwingCalculator.calculateWWPoints(unclaimedSteps);
       final canClaim = unclaimedPoints > 0;
       final claimed = unclaimedPoints <= 0;
       var points = 0;
       if (canClaim) {
         points = unclaimedPoints;
       } else {
-        points = PointCalculator.calculateWWPoints(healthSteps);
+        points = WalkwingCalculator.calculateWWPoints(healthSteps);
       }
       logger.d('Day start: ${DateFormat('yyyy-MM-dd').format(start)} '
           ', end: ${DateFormat('yyyy-MM-dd').format(end)} '

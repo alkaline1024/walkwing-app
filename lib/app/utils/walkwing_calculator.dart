@@ -1,5 +1,5 @@
 /// Utility class for calculating various point types based on steps and distance
-class PointCalculator {
+class WalkwingCalculator {
   // Conversion ratios constants
   static const int stepsPerWWPoint = 100;
   static const int stepsPer50Kcal = 1000;
