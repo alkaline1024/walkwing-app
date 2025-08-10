@@ -6,6 +6,7 @@ import 'package:walkwing/app/ui/theme/colors.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 import 'package:walkwing/app/ui/widgets/profile_picture_modal.dart';
 import 'package:walkwing/app/ui/widgets/settings_modal.dart';
+import 'package:walkwing/app/ui/widgets/user_avatar.dart';
 
 class UserProfilePage extends GetView<UserProfileController> {
   const UserProfilePage({super.key});
@@ -61,32 +62,35 @@ class UserProfilePage extends GetView<UserProfileController> {
     return Row(
       children: [
         // Profile Avatar
-        GestureDetector(
-          onTap: _showProfilePictureModal,
-          child: Obx(() {
-            final hasImage = controller.profileImagePath.value.isNotEmpty;
-            return Container(
-              width: 72,
-              height: 72,
-              decoration: BoxDecoration(
-                color: theme.colorScheme.onSurface,
-                borderRadius: BorderRadius.circular(36),
-                image: hasImage
-                    ? DecorationImage(
-                        image: AssetImage(controller.profileImagePath.value),
-                        fit: BoxFit.cover,
-                      )
-                    : null,
-              ),
-              child: !hasImage
-                  ? Icon(
-                      Icons.account_circle,
-                      size: 72,
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
-                    )
-                  : null,
-            );
-          }),
+        Builder(
+          builder: (context) {
+            final userId = controller.currentUserId;
+            if (userId != null) {
+              return ProfileAvatar(
+                userId: userId,
+                showEditIndicator: true,
+                onTap: _showProfilePictureModal,
+              );
+            } else {
+              // Fallback when user ID is not available
+              return GestureDetector(
+                onTap: _showProfilePictureModal,
+                child: Container(
+                  width: 72,
+                  height: 72,
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.surface,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    Icons.account_circle,
+                    size: 42,
+                    color: Colors.grey[600],
+                  ),
+                ),
+              );
+            }
+          },
         ),
         const SizedBox(width: 8),
 

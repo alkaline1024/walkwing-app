@@ -9,6 +9,7 @@ import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 import 'package:walkwing/app/ui/widgets/button.dart';
+import 'package:walkwing/app/ui/widgets/user_avatar.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
@@ -110,14 +111,28 @@ class HomePage extends GetView<HomeController> {
                             children: [
                               Row(
                                 children: [
-                                  CircleAvatar(
-                                    radius: 24,
-                                    backgroundColor: Colors.white,
-                                    child: Icon(
-                                      Icons.account_circle,
-                                      size: 32,
-                                      color: Colors.grey[800],
-                                    ),
+                                  // User Avatar
+                                  Builder(
+                                    builder: (context) {
+                                      final userId = controller.currentUserId;
+                                      if (userId != null) {
+                                        return UserAvatar(
+                                          userId: userId,
+                                          onTap: () =>
+                                              Get.toNamed(AppRoutes.PROFILE),
+                                        );
+                                      } else {
+                                        return CircleAvatar(
+                                          radius: 24,
+                                          backgroundColor: Colors.white,
+                                          child: Icon(
+                                            Icons.account_circle,
+                                            size: 32,
+                                            color: Colors.grey[800],
+                                          ),
+                                        );
+                                      }
+                                    },
                                   ),
                                   const SizedBox(width: 12),
                                   Obx(

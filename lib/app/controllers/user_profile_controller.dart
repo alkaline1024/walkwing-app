@@ -2,13 +2,20 @@ import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/username_login_controller.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
+import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
+import 'package:walkwing/app/utils/exception_helper.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
 class UserProfileController extends GetxController {
-  final UsernameLoginController _authController =
-      Get.find<UsernameLoginController>();
-  final UserRepository _userRepository = Get.find<UserRepository>();
+  UserProfileController({
+    required UsernameLoginController authController,
+    required UserRepository userRepository,
+  })  : _authController = authController,
+        _userRepository = userRepository;
+
+  final UsernameLoginController _authController;
+  final UserRepository _userRepository;
 
   // Observable variables
   final RxString username = ''.obs;
@@ -58,15 +65,14 @@ class UserProfileController extends GetxController {
           gender.value = (user.gender as String?) ?? '';
           birthDate.value = (user.birthdate as String?) ?? '';
 
-          // Parse address if available
-          if (user.address != null) {
-            // TODO(cotton): Parse address fields properly
-            addressLine1.value = 'Apartment 1';
-            addressLine2.value = '43/7';
-            city.value = 'Hatyai';
-            state.value = 'Songkhla';
-            zipCode.value = '90110';
-            country.value = 'Thailand';
+          if (user.address is Map<String, dynamic>) {
+            final addr = user.address as Map<String, dynamic>;
+            addressLine1.value = (addr['addressLine1'] as String?) ?? '';
+            addressLine2.value = (addr['addressLine2'] as String?) ?? '';
+            city.value = (addr['city'] as String?) ?? '';
+            state.value = (addr['state'] as String?) ?? '';
+            zipCode.value = (addr['zipCode'] as String?) ?? '';
+            country.value = (addr['country'] as String?) ?? '';
           }
         }
       }
@@ -140,16 +146,28 @@ class UserProfileController extends GetxController {
   }
 
   Future<void> deleteProfilePicture() async {
+    isUpdatingProfile.value = true;
     try {
-      profileImagePath.value = '';
-      await updateProfilePicture();
-      Get.snackbar(
-        'Success',
-        'Profile picture removed',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Get.theme.colorScheme.primary,
-        colorText: Get.theme.colorScheme.onPrimary,
-      );
+      final result = await _userRepository.deleteProfileImage();
+
+      if (result is Ok<User>) {
+        profileImagePath.value = '';
+        Get.snackbar(
+          'Success',
+          'Profile picture removed successfully',
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Get.theme.colorScheme.primary,
+          colorText: Get.theme.colorScheme.onPrimary,
+        );
+      } else if (result is Error<User>) {
+        Get.snackbar(
+          'Error',
+          'Failed to remove profile picture: ${extractErrorDetail(result.error)}',
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Get.theme.colorScheme.error,
+          colorText: Get.theme.colorScheme.onError,
+        );
+      }
     } catch (e) {
       logger.e('Error deleting profile picture: $e');
       Get.snackbar(
@@ -159,20 +177,47 @@ class UserProfileController extends GetxController {
         backgroundColor: Get.theme.colorScheme.error,
         colorText: Get.theme.colorScheme.onError,
       );
+    } finally {
+      isUpdatingProfile.value = false;
     }
   }
 
-  Future<void> updateProfilePicture() async {
+  /// Change user password
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+    required String confirmNewPassword,
+  }) async {
     isUpdatingProfile.value = true;
     try {
-      // TODO(cotton): Implement API call to update profile picture
-      await Future<void>.delayed(const Duration(seconds: 1)); // Mock API call
-      logger.i('Profile picture updated successfully');
+      final result = await _userRepository.changePassword(
+        currentPassword: currentPassword,
+        newPassword: newPassword,
+        confirmNewPassword: confirmNewPassword,
+      );
+
+      if (result is Ok<User>) {
+        Get.snackbar(
+          'Success',
+          'Password changed successfully',
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Get.theme.colorScheme.primary,
+          colorText: Get.theme.colorScheme.onPrimary,
+        );
+      } else if (result is Error<User>) {
+        Get.snackbar(
+          'Error',
+          'Failed to change password: ${result.error}',
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Get.theme.colorScheme.error,
+          colorText: Get.theme.colorScheme.onError,
+        );
+      }
     } catch (e) {
-      logger.e('Error updating profile picture: $e');
+      logger.e('Error changing password: $e');
       Get.snackbar(
         'Error',
-        'Failed to update profile picture',
+        'Failed to change password',
         snackPosition: SnackPosition.BOTTOM,
         backgroundColor: Get.theme.colorScheme.error,
         colorText: Get.theme.colorScheme.onError,
@@ -181,6 +226,9 @@ class UserProfileController extends GetxController {
       isUpdatingProfile.value = false;
     }
   }
+
+  /// Get current user ID for avatar display
+  String? get currentUserId => _userRepository.user?.id;
 
   void navigateToLanguageSettings() {
     Get.toNamed(AppRoutes.LANGUAGE_SETTINGS);

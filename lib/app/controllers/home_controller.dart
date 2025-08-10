@@ -21,6 +21,9 @@ class HomeController extends GetxController {
 
   final username = ''.obs;
 
+  // Getter for current user ID (for avatar display)
+  String? get currentUserId => _userRepository.user?.id;
+
   // Stat card computed values
   final RxInt wwPoints = 0.obs;
   final RxDouble calories = 0.0.obs;
