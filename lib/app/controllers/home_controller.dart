@@ -20,9 +20,7 @@ class HomeController extends GetxController {
   final HealthRepository _healthRepository;
 
   final username = ''.obs;
-
-  // Getter for current user ID (for avatar display)
-  String? get currentUserId => _userRepository.user?.id;
+  final RxnString currentUserId = RxnString();
 
   // Stat card computed values
   final RxInt wwPoints = 0.obs;
@@ -118,7 +116,9 @@ class HomeController extends GetxController {
   Future<void> _fetchUser() async {
     final result = await _userRepository.fetchUser();
     if (result is Ok) {
-      username.value = _userRepository.user!.username.toString();
+      final user = _userRepository.user!;
+      username.value = user.username.toString();
+      currentUserId.value = user.id;
     }
   }
 

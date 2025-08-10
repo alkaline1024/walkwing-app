@@ -1,9 +1,11 @@
+import 'dart:io';
+
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:walkwing/app/controllers/username_login_controller.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
-import 'package:walkwing/app/utils/exception_helper.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
@@ -16,6 +18,7 @@ class UserProfileController extends GetxController {
 
   final UsernameLoginController _authController;
   final UserRepository _userRepository;
+  final ImagePicker _imagePicker = ImagePicker();
 
   // Observable variables
   final RxString username = ''.obs;
@@ -102,15 +105,19 @@ class UserProfileController extends GetxController {
   }
 
   Future<void> pickImageFromCamera() async {
+    isUpdatingProfile.value = true;
     try {
-      // TODO(cotton): Implement camera functionality when image_picker is available
-      Get.snackbar(
-        'Info',
-        'Camera functionality coming soon',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Get.theme.colorScheme.primary,
-        colorText: Get.theme.colorScheme.onPrimary,
+      final pickedFile = await _imagePicker.pickImage(
+        source: ImageSource.camera,
+        imageQuality: 80,
+        maxWidth: 800,
+        maxHeight: 800,
       );
+
+      if (pickedFile != null) {
+        final imageFile = File(pickedFile.path);
+        await _uploadProfileImage(imageFile);
+      }
     } catch (e) {
       logger.e('Error picking image from camera: $e');
       Get.snackbar(
@@ -120,24 +127,70 @@ class UserProfileController extends GetxController {
         backgroundColor: Get.theme.colorScheme.error,
         colorText: Get.theme.colorScheme.onError,
       );
+    } finally {
+      isUpdatingProfile.value = false;
     }
   }
 
   Future<void> pickImageFromGallery() async {
+    isUpdatingProfile.value = true;
     try {
-      // TODO(cotton): Implement gallery functionality when image_picker is available
-      Get.snackbar(
-        'Info',
-        'Gallery functionality coming soon',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Get.theme.colorScheme.primary,
-        colorText: Get.theme.colorScheme.onPrimary,
+      final pickedFile = await _imagePicker.pickImage(
+        source: ImageSource.gallery,
+        imageQuality: 80,
+        maxWidth: 800,
+        maxHeight: 800,
       );
+
+      if (pickedFile != null) {
+        final imageFile = File(pickedFile.path);
+        await _uploadProfileImage(imageFile);
+      }
     } catch (e) {
       logger.e('Error picking image from gallery: $e');
       Get.snackbar(
         'Error',
         'Failed to select image',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Get.theme.colorScheme.error,
+        colorText: Get.theme.colorScheme.onError,
+      );
+    } finally {
+      isUpdatingProfile.value = false;
+    }
+  }
+
+  /// Upload profile image to backend
+  Future<void> _uploadProfileImage(File imageFile) async {
+    try {
+      final result = await _userRepository.uploadProfileImage(imageFile);
+
+      if (result is Ok<User>) {
+        Get.snackbar(
+          'Success',
+          'Profile picture updated successfully',
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Get.theme.colorScheme.primary,
+          colorText: Get.theme.colorScheme.onPrimary,
+        );
+
+        // Image version is automatically incremented in repository
+        // All UserAvatar widgets will automatically update via reactive repository
+        await refreshProfile();
+      } else if (result is Error<User>) {
+        Get.snackbar(
+          'Error',
+          'Failed to update profile picture: ${result.error}',
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Get.theme.colorScheme.error,
+          colorText: Get.theme.colorScheme.onError,
+        );
+      }
+    } catch (e) {
+      logger.e('Error uploading profile image: $e');
+      Get.snackbar(
+        'Error',
+        'Failed to upload profile picture',
         snackPosition: SnackPosition.BOTTOM,
         backgroundColor: Get.theme.colorScheme.error,
         colorText: Get.theme.colorScheme.onError,
@@ -152,6 +205,7 @@ class UserProfileController extends GetxController {
 
       if (result is Ok<User>) {
         profileImagePath.value = '';
+        // Image version is automatically incremented in repository
         Get.snackbar(
           'Success',
           'Profile picture removed successfully',
@@ -162,7 +216,7 @@ class UserProfileController extends GetxController {
       } else if (result is Error<User>) {
         Get.snackbar(
           'Error',
-          'Failed to remove profile picture: ${extractErrorDetail(result.error)}',
+          'Failed to remove profile picture: ${result.error}',
           snackPosition: SnackPosition.BOTTOM,
           backgroundColor: Get.theme.colorScheme.error,
           colorText: Get.theme.colorScheme.onError,
@@ -227,8 +281,13 @@ class UserProfileController extends GetxController {
     }
   }
 
-  /// Get current user ID for avatar display
+  /// Get current user ID for avatar display (reactive)
   String? get currentUserId => _userRepository.user?.id;
+
+  /// Refresh profile data
+  Future<void> refreshProfile() async {
+    await loadUserProfile();
+  }
 
   void navigateToLanguageSettings() {
     Get.toNamed(AppRoutes.LANGUAGE_SETTINGS);

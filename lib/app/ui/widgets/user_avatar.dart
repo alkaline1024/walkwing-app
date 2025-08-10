@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:walkwing/app/data/repositories/user_repository.dart';
 import 'package:walkwing/app/utils/api_url_helper.dart';
 
 /// A reusable widget for displaying user avatar images with error handling
@@ -21,44 +23,55 @@ class UserAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final userRepository = Get.find<UserRepository>();
     final avatarUrl = ApiUrlHelper.getUserProfileImageUrl(userId);
 
-    Widget avatar = Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: Theme.of(context).colorScheme.surface,
-      ),
-      child: ClipOval(
-        child: Image.network(
-          avatarUrl,
-          width: size,
-          height: size,
-          fit: BoxFit.cover,
-          errorBuilder: (context, error, stackTrace) {
-            // Show default avatar icon when image fails to load
-            return _DefaultAvatar(size: size);
-          },
-          loadingBuilder: (context, child, loadingProgress) {
-            if (loadingProgress == null) {
-              return child;
-            }
-            // Show loading indicator while image is loading
-            return _LoadingAvatar(size: size);
-          },
+    return Obx(() {
+      // Add version parameter only if current user and image version > 0
+      final currentUser = userRepository.user;
+      final shouldBustCache =
+          currentUser?.id == userId && userRepository.imageVersion > 0;
+      final finalUrl = shouldBustCache
+          ? '$avatarUrl?v=${userRepository.imageVersion}'
+          : avatarUrl;
+
+      Widget avatar = Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: Theme.of(context).colorScheme.surface,
         ),
-      ),
-    );
-
-    if (onTap != null) {
-      avatar = GestureDetector(
-        onTap: onTap,
-        child: avatar,
+        child: ClipOval(
+          child: Image.network(
+            finalUrl,
+            width: size,
+            height: size,
+            fit: BoxFit.cover,
+            errorBuilder: (context, error, stackTrace) {
+              // Show default avatar icon when image fails to load
+              return _DefaultAvatar(size: size);
+            },
+            loadingBuilder: (context, child, loadingProgress) {
+              if (loadingProgress == null) {
+                return child;
+              }
+              // Show loading indicator while image is loading
+              return _LoadingAvatar(size: size);
+            },
+          ),
+        ),
       );
-    }
 
-    return avatar;
+      if (onTap != null) {
+        avatar = GestureDetector(
+          onTap: onTap,
+          child: avatar,
+        );
+      }
+
+      return avatar;
+    });
   }
 }
 

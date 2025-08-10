@@ -111,29 +111,28 @@ class HomePage extends GetView<HomeController> {
                             children: [
                               Row(
                                 children: [
-                                  // User Avatar
-                                  Builder(
-                                    builder: (context) {
-                                      final userId = controller.currentUserId;
-                                      if (userId != null) {
-                                        return UserAvatar(
-                                          userId: userId,
-                                          onTap: () =>
-                                              Get.toNamed(AppRoutes.PROFILE),
-                                        );
-                                      } else {
-                                        return CircleAvatar(
-                                          radius: 24,
-                                          backgroundColor: Colors.white,
-                                          child: Icon(
-                                            Icons.account_circle,
-                                            size: 32,
-                                            color: Colors.grey[800],
-                                          ),
-                                        );
-                                      }
-                                    },
-                                  ),
+                                  // User Avatar - reactive to user changes
+                                  Obx(() {
+                                    final userId =
+                                        controller.currentUserId.value;
+                                    if (userId != null) {
+                                      return UserAvatar(
+                                        userId: userId,
+                                        onTap: () =>
+                                            Get.toNamed(AppRoutes.PROFILE),
+                                      );
+                                    } else {
+                                      return CircleAvatar(
+                                        radius: 24,
+                                        backgroundColor: Colors.white,
+                                        child: Icon(
+                                          Icons.account_circle,
+                                          size: 32,
+                                          color: Colors.grey[800],
+                                        ),
+                                      );
+                                    }
+                                  }),
                                   const SizedBox(width: 12),
                                   Obx(
                                     () => Text(

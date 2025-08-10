@@ -23,28 +23,24 @@ class UserProfilePage extends GetView<UserProfileController> {
           child: Column(
             children: [
               Expanded(
-                child: SingleChildScrollView(
-                  physics: const ClampingScrollPhysics(),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 10,
-                    ),
-                    child: Column(
-                      spacing: 24,
-                      children: [
-                        // Section 1: User Info (Avatar, Username, Tag)
-                        _buildUserInfoSection(context),
-
-                        // Section 2: Badges (Horizontal Scroll)
-                        _buildBadgesSection(context),
-
-                        // Section 3: Account Information
-                        _buildAccountInformationSection(context),
-
-                        // Section 4: Settings and Logout
-                        _buildSettingsAndLogoutSection(context),
-                      ],
+                child: RefreshIndicator(
+                  onRefresh: controller.refreshProfile,
+                  child: SingleChildScrollView(
+                    physics: const ClampingScrollPhysics(),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 10,
+                      ),
+                      child: Column(
+                        spacing: 24,
+                        children: [
+                          _buildUserInfoSection(context),
+                          _buildBadgesSection(context),
+                          _buildAccountInformationSection(context),
+                          _buildSettingsAndLogoutSection(context),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -61,37 +57,63 @@ class UserProfilePage extends GetView<UserProfileController> {
     final theme = Theme.of(context);
     return Row(
       children: [
-        // Profile Avatar
-        Builder(
-          builder: (context) {
-            final userId = controller.currentUserId;
-            if (userId != null) {
-              return ProfileAvatar(
-                userId: userId,
-                showEditIndicator: true,
-                onTap: _showProfilePictureModal,
-              );
-            } else {
-              // Fallback when user ID is not available
-              return GestureDetector(
-                onTap: _showProfilePictureModal,
-                child: Container(
-                  width: 72,
-                  height: 72,
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.surface,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    Icons.account_circle,
-                    size: 42,
-                    color: Colors.grey[600],
+        // Profile Avatar with loading overlay
+        Obx(() {
+          final isUpdating = controller.isUpdatingProfile.value;
+          final userId = controller.currentUserId;
+
+          Widget avatar;
+          if (userId != null) {
+            avatar = ProfileAvatar(
+              userId: userId,
+              showEditIndicator: true,
+              onTap: isUpdating ? null : _showProfilePictureModal,
+            );
+          } else {
+            // Fallback when user ID is not available
+            avatar = GestureDetector(
+              onTap: isUpdating ? null : _showProfilePictureModal,
+              child: Container(
+                width: 72,
+                height: 72,
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.surface,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  Icons.account_circle,
+                  size: 42,
+                  color: Colors.grey[600],
+                ),
+              ),
+            );
+          }
+
+          // Add loading overlay when updating
+          if (isUpdating) {
+            return Stack(
+              children: [
+                avatar,
+                Positioned.fill(
+                  child: Container(
+                    decoration: const BoxDecoration(
+                      color: Colors.black54,
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Center(
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                      ),
+                    ),
                   ),
                 ),
-              );
-            }
-          },
-        ),
+              ],
+            );
+          }
+
+          return avatar;
+        }),
         const SizedBox(width: 8),
 
         // Username and Tag

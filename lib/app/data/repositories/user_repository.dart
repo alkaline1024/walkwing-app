@@ -1,5 +1,7 @@
+import 'dart:convert';
 import 'dart:io';
 
+import 'package:get/get.dart';
 import 'package:walkwing/app/data/services/api/api_client.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/api_url_helper.dart';
@@ -14,8 +16,10 @@ class UserRepository {
 
   final Walkwingapi _api;
   User? _user;
+  final RxInt _imageVersion = 0.obs;
 
   User? get user => _user;
+  int get imageVersion => _imageVersion.value;
 
   /// Fetch the current user's information
   Future<Result<void>> fetchUser() async {
@@ -88,8 +92,7 @@ class UserRepository {
     try {
       // Convert file to base64 string for multipart upload
       final bytes = await imageFile.readAsBytes();
-      final base64String = bytes
-          .toString(); // This would need proper base64 encoding in real implementation
+      final base64String = base64Encode(bytes);
 
       final body = BodyCreateProfileImageApiV1UsersProfileImagePost(
         profileImage: base64String,
@@ -99,6 +102,7 @@ class UserRepository {
 
       if (response.isSuccessful) {
         _user = response.body;
+        _imageVersion.value++; // Increment version to bust cache
         logger.i('Profile image uploaded successfully');
         return Result.ok(response.body!);
       } else {
@@ -120,6 +124,7 @@ class UserRepository {
 
       if (response.isSuccessful) {
         _user = response.body;
+        _imageVersion.value++; // Increment version to bust cache
         logger.i('Profile image deleted successfully');
         return Result.ok(response.body!);
       } else {
@@ -142,5 +147,6 @@ class UserRepository {
   /// Reset user state (useful for logout)
   void reset() {
     _user = null;
+    _imageVersion.value = 0;
   }
 }
