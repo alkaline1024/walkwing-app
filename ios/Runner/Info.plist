@@ -63,21 +63,11 @@
 			<string>Editor</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<!-- Development  -->
-				<string>com.googleusercontent.apps.412037042027-3aphrll5gmehqc9f2sj798d0f1209oj1</string>
-				<!-- Production -->
-				<string>com.googleusercontent.apps.412037042027-7pqfv3s4dmaq6r21sct2ivt5v13u1cvs</string>
+				<string>$(URL_SCHEME)</string>
 			</array>
 		</dict>
 	</array>
-	<!-- Development GID Client -->
 	<key>GIDClientID</key>
-	<string>412037042027-3aphrll5gmehqc9f2sj798d0f1209oj1.apps.googleusercontent.com</string>
-	<!-- TODO: Implement env config the "GIDClientID" by flutter flavor -->
-	<!-- Production GID Client -->
-	<!-- 
-	<key>GIDClientID</key>
-	<string>412037042027-7pqfv3s4dmaq6r21sct2ivt5v13u1cvs.apps.googleusercontent.com</string>
-	-->
+	<string>$(GID_CLIENT_ID)</string>
 </dict>
 </plist>
