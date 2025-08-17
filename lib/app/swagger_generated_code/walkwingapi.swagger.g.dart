@@ -613,7 +613,7 @@ Map<String, dynamic> _$ChallengeTeamToJson(ChallengeTeam instance) =>
 ChallengeTeamMember _$ChallengeTeamMemberFromJson(Map<String, dynamic> json) =>
     ChallengeTeamMember(
       id: json['id'] as String,
-      user: User.fromJson(json['user'] as Map<String, dynamic>),
+      user: UserPublicView.fromJson(json['user'] as Map<String, dynamic>),
       team: ChallengeTeam.fromJson(json['team'] as Map<String, dynamic>),
       joinedDate: DateTime.parse(json['joined_date'] as String),
       leftDate: json['left_date'],
@@ -1136,6 +1136,31 @@ Map<String, dynamic> _$CustomizedPageTagToJson(CustomizedPageTag instance) =>
       'pages': instance.pages,
     };
 
+CustomizedPageUserGashaponRewardPublicView
+    _$CustomizedPageUserGashaponRewardPublicViewFromJson(
+            Map<String, dynamic> json) =>
+        CustomizedPageUserGashaponRewardPublicView(
+          items: (json['items'] as List<dynamic>?)
+                  ?.map((e) => UserGashaponRewardPublicView.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList() ??
+              [],
+          total: json['total'],
+          page: json['page'],
+          size: json['size'],
+          pages: json['pages'],
+        );
+
+Map<String, dynamic> _$CustomizedPageUserGashaponRewardPublicViewToJson(
+        CustomizedPageUserGashaponRewardPublicView instance) =>
+    <String, dynamic>{
+      'items': instance.items.map((e) => e.toJson()).toList(),
+      'total': instance.total,
+      'page': instance.page,
+      'size': instance.size,
+      'pages': instance.pages,
+    };
+
 CustomizedPageUserGashaponReward _$CustomizedPageUserGashaponRewardFromJson(
         Map<String, dynamic> json) =>
     CustomizedPageUserGashaponReward(
@@ -1313,6 +1338,7 @@ GashaponMachine _$GashaponMachineFromJson(Map<String, dynamic> json) =>
       name: json['name'] as Object,
       description: json['description'] as Object,
       price: (json['price'] as num).toInt(),
+      carbonPrice: (json['carbon_price'] as num).toDouble(),
       purchaseLimit: (json['purchase_limit'] as num).toInt(),
       startedDate: DateTime.parse(json['started_date'] as String),
       endedDate: DateTime.parse(json['ended_date'] as String),
@@ -1333,6 +1359,7 @@ Map<String, dynamic> _$GashaponMachineToJson(GashaponMachine instance) =>
       'name': instance.name,
       'description': instance.description,
       'price': instance.price,
+      'carbon_price': instance.carbonPrice,
       'purchase_limit': instance.purchaseLimit,
       'started_date': instance.startedDate.toIso8601String(),
       'ended_date': instance.endedDate.toIso8601String(),
@@ -1352,6 +1379,7 @@ GashaponMachinePublicView _$GashaponMachinePublicViewFromJson(
       name: json['name'] as Object,
       description: json['description'] as Object,
       price: (json['price'] as num).toInt(),
+      carbonPrice: (json['carbon_price'] as num).toDouble(),
       purchaseLimit: (json['purchase_limit'] as num).toInt(),
       startedDate: DateTime.parse(json['started_date'] as String),
       endedDate: DateTime.parse(json['ended_date'] as String),
@@ -1369,6 +1397,7 @@ Map<String, dynamic> _$GashaponMachinePublicViewToJson(
       'name': instance.name,
       'description': instance.description,
       'price': instance.price,
+      'carbon_price': instance.carbonPrice,
       'purchase_limit': instance.purchaseLimit,
       'started_date': instance.startedDate.toIso8601String(),
       'ended_date': instance.endedDate.toIso8601String(),
@@ -1412,11 +1441,8 @@ GashaponRewardPublicView _$GashaponRewardPublicViewFromJson(
       id: json['id'] as String,
       createdDate: DateTime.parse(json['created_date'] as String),
       updatedDate: DateTime.parse(json['updated_date'] as String),
-      chancePercentage: (json['chance_percentage'] as num).toDouble(),
       gashaponItem: GashaponItemPublicView.fromJson(
           json['gashapon_item'] as Map<String, dynamic>),
-      gashaponMachine: GashaponMachinePublicView.fromJson(
-          json['gashapon_machine'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$GashaponRewardPublicViewToJson(
@@ -1425,9 +1451,29 @@ Map<String, dynamic> _$GashaponRewardPublicViewToJson(
       'id': instance.id,
       'created_date': instance.createdDate.toIso8601String(),
       'updated_date': instance.updatedDate.toIso8601String(),
-      'chance_percentage': instance.chancePercentage,
       'gashapon_item': instance.gashaponItem.toJson(),
-      'gashapon_machine': instance.gashaponMachine.toJson(),
+    };
+
+GashaponRewardWithChancePercentagePublicView
+    _$GashaponRewardWithChancePercentagePublicViewFromJson(
+            Map<String, dynamic> json) =>
+        GashaponRewardWithChancePercentagePublicView(
+          id: json['id'] as String,
+          createdDate: DateTime.parse(json['created_date'] as String),
+          updatedDate: DateTime.parse(json['updated_date'] as String),
+          gashaponItem: GashaponItemPublicView.fromJson(
+              json['gashapon_item'] as Map<String, dynamic>),
+          chancePercentage: (json['chance_percentage'] as num).toDouble(),
+        );
+
+Map<String, dynamic> _$GashaponRewardWithChancePercentagePublicViewToJson(
+        GashaponRewardWithChancePercentagePublicView instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'created_date': instance.createdDate.toIso8601String(),
+      'updated_date': instance.updatedDate.toIso8601String(),
+      'gashapon_item': instance.gashaponItem.toJson(),
+      'chance_percentage': instance.chancePercentage,
     };
 
 GoogleBrowserSignIn _$GoogleBrowserSignInFromJson(Map<String, dynamic> json) =>
@@ -2065,6 +2111,22 @@ Map<String, dynamic> _$TagToJson(Tag instance) => <String, dynamic>{
       'updated_by': instance.updatedBy.toJson(),
     };
 
+TagPublicView _$TagPublicViewFromJson(Map<String, dynamic> json) =>
+    TagPublicView(
+      id: json['id'] as String,
+      createdDate: DateTime.parse(json['created_date'] as String),
+      updatedDate: DateTime.parse(json['updated_date'] as String),
+      name: json['name'] as String,
+    );
+
+Map<String, dynamic> _$TagPublicViewToJson(TagPublicView instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'created_date': instance.createdDate.toIso8601String(),
+      'updated_date': instance.updatedDate.toIso8601String(),
+      'name': instance.name,
+    };
+
 TermAndCondition _$TermAndConditionFromJson(Map<String, dynamic> json) =>
     TermAndCondition(
       content: json['content'] as String,
@@ -2121,6 +2183,33 @@ Map<String, dynamic> _$UpdateGashaponRewardToJson(
     <String, dynamic>{
       'amount': instance.amount,
       'stock_amount': instance.stockAmount,
+    };
+
+UpdateUserDisplayBadges _$UpdateUserDisplayBadgesFromJson(
+        Map<String, dynamic> json) =>
+    UpdateUserDisplayBadges(
+      badgeIds: (json['badge_ids'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          [],
+    );
+
+Map<String, dynamic> _$UpdateUserDisplayBadgesToJson(
+        UpdateUserDisplayBadges instance) =>
+    <String, dynamic>{
+      'badge_ids': instance.badgeIds,
+    };
+
+UpdateUserDisplayTag _$UpdateUserDisplayTagFromJson(
+        Map<String, dynamic> json) =>
+    UpdateUserDisplayTag(
+      tagId: json['tag_id'] as String,
+    );
+
+Map<String, dynamic> _$UpdateUserDisplayTagToJson(
+        UpdateUserDisplayTag instance) =>
+    <String, dynamic>{
+      'tag_id': instance.tagId,
     };
 
 UpdateUserInfo _$UpdateUserInfoFromJson(Map<String, dynamic> json) =>
@@ -2235,6 +2324,87 @@ Map<String, dynamic> _$UserGashaponRewardToJson(UserGashaponReward instance) =>
       'shipping_info': instance.shippingInfo,
     };
 
+UserGashaponRewardPublicView _$UserGashaponRewardPublicViewFromJson(
+        Map<String, dynamic> json) =>
+    UserGashaponRewardPublicView(
+      id: json['id'] as String,
+      createdDate: DateTime.parse(json['created_date'] as String),
+      updatedDate: DateTime.parse(json['updated_date'] as String),
+      gashaponReward: GashaponRewardPublicView.fromJson(
+          json['gashapon_reward'] as Map<String, dynamic>),
+      gashaponMachine: GashaponMachinePublicView.fromJson(
+          json['gashapon_machine'] as Map<String, dynamic>),
+      redeemed: json['redeemed'] as bool,
+      redeemedDate: json['redeemed_date'],
+      shippingInfo: json['shipping_info'],
+    );
+
+Map<String, dynamic> _$UserGashaponRewardPublicViewToJson(
+        UserGashaponRewardPublicView instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'created_date': instance.createdDate.toIso8601String(),
+      'updated_date': instance.updatedDate.toIso8601String(),
+      'gashapon_reward': instance.gashaponReward.toJson(),
+      'gashapon_machine': instance.gashaponMachine.toJson(),
+      'redeemed': instance.redeemed,
+      'redeemed_date': instance.redeemedDate,
+      'shipping_info': instance.shippingInfo,
+    };
+
+UserProfile _$UserProfileFromJson(Map<String, dynamic> json) => UserProfile(
+      username: json['username'],
+      firstName: json['first_name'],
+      lastName: json['last_name'],
+      isActive: json['is_active'] as bool,
+      id: json['id'] as String,
+      createdDate: DateTime.parse(json['created_date'] as String),
+      updatedDate: DateTime.parse(json['updated_date'] as String),
+      address: json['address'],
+      phone: json['phone'],
+      countryCode: json['country_code'],
+      email: json['email'],
+      gender: json['gender'],
+      birthdate: json['birthdate'],
+      wallet: json['wallet'] as String,
+      healthTracker: json['health_tracker'] as String,
+      isCompletedSignup: json['is_completed_signup'] as bool,
+      isVerify: json['is_verify'] as bool,
+      lastLoginDate: DateTime.parse(json['last_login_date'] as String),
+      totalSteps: (json['total_steps'] as num).toInt(),
+      displayTag: json['display_tag'],
+      displayBadges: (json['display_badges'] as List<dynamic>?)
+              ?.map((e) => UserGashaponRewardPublicView.fromJson(
+                  e as Map<String, dynamic>))
+              .toList() ??
+          [],
+    );
+
+Map<String, dynamic> _$UserProfileToJson(UserProfile instance) =>
+    <String, dynamic>{
+      'username': instance.username,
+      'first_name': instance.firstName,
+      'last_name': instance.lastName,
+      'is_active': instance.isActive,
+      'id': instance.id,
+      'created_date': instance.createdDate.toIso8601String(),
+      'updated_date': instance.updatedDate.toIso8601String(),
+      'address': instance.address,
+      'phone': instance.phone,
+      'country_code': instance.countryCode,
+      'email': instance.email,
+      'gender': instance.gender,
+      'birthdate': instance.birthdate,
+      'wallet': instance.wallet,
+      'health_tracker': instance.healthTracker,
+      'is_completed_signup': instance.isCompletedSignup,
+      'is_verify': instance.isVerify,
+      'last_login_date': instance.lastLoginDate.toIso8601String(),
+      'total_steps': instance.totalSteps,
+      'display_tag': instance.displayTag,
+      'display_badges': instance.displayBadges?.map((e) => e.toJson()).toList(),
+    };
+
 UserPublicView _$UserPublicViewFromJson(Map<String, dynamic> json) =>
     UserPublicView(
       username: json['username'] as String,
@@ -2333,6 +2503,8 @@ WalletTransaction _$WalletTransactionFromJson(Map<String, dynamic> json) =>
     WalletTransaction(
       coins: (json['coins'] as num).toInt(),
       carbonCoins: (json['carbon_coins'] as num).toDouble(),
+      transactionType:
+          walletTransactionTransactionTypeFromJson(json['transaction_type']),
       id: json['id'] as String,
       createdDate: DateTime.parse(json['created_date'] as String),
     );
@@ -2341,6 +2513,8 @@ Map<String, dynamic> _$WalletTransactionToJson(WalletTransaction instance) =>
     <String, dynamic>{
       'coins': instance.coins,
       'carbon_coins': instance.carbonCoins,
+      'transaction_type':
+          walletTransactionTransactionTypeToJson(instance.transactionType),
       'id': instance.id,
       'created_date': instance.createdDate.toIso8601String(),
     };

@@ -77,19 +77,18 @@ class UserProfileController extends GetxController {
             zipCode.value = (addr['zipCode'] as String?) ?? '';
             country.value = (addr['country'] as String?) ?? '';
           }
+
+          totalSteps.value = user.totalSteps;
+
+          // Mock badges for now - replace with actual badge images from displayBadges
+          badges.value = [
+            'assets/images/badge1.png',
+            'assets/images/badge2.png',
+            'assets/images/badge3.png',
+            'assets/images/badge4.png',
+          ];
         }
       }
-
-      // Mock data for now - replace with actual API calls
-      totalSteps.value = 10000;
-
-      // Mock badges
-      badges.value = [
-        'assets/images/badge1.png',
-        'assets/images/badge2.png',
-        'assets/images/badge3.png',
-        'assets/images/badge4.png',
-      ];
     } catch (e) {
       logger.e('Error loading user profile: $e');
       Get.snackbar(

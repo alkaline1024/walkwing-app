@@ -41,6 +41,17 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
+  Future<Response<List<TagPublicView>>> _apiV1TagsProfileGet() {
+    final Uri $url = Uri.parse('/api/v1/tags/profile');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<List<TagPublicView>, TagPublicView>($request);
+  }
+
+  @override
   Future<Response<List<ShopPublicView>>> _apiV1ShopsGet({
     String? name,
     String? category,
@@ -128,6 +139,34 @@ final class _$Walkwingapi extends Walkwingapi {
     final $body = body;
     final Request $request = Request(
       'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+    );
+    return client.send<User, User>($request);
+  }
+
+  @override
+  Future<Response<User>> _apiV1UsersDisplayTagPatch(
+      {required UpdateUserDisplayTag? body}) {
+    final Uri $url = Uri.parse('/api/v1/users/display-tag');
+    final $body = body;
+    final Request $request = Request(
+      'PATCH',
+      $url,
+      client.baseUrl,
+      body: $body,
+    );
+    return client.send<User, User>($request);
+  }
+
+  @override
+  Future<Response<User>> _apiV1UsersDisplayBadgesPatch(
+      {required UpdateUserDisplayBadges? body}) {
+    final Uri $url = Uri.parse('/api/v1/users/display-badges');
+    final $body = body;
+    final Request $request = Request(
+      'PATCH',
       $url,
       client.baseUrl,
       body: $body,
@@ -230,6 +269,7 @@ final class _$Walkwingapi extends Walkwingapi {
   Future<Response<CustomizedPageWalletTransaction>>
       _apiV1WalletsWalletIdTransactionsGet({
     required String? walletId,
+    String? transactionType,
     String? startedDate,
     String? endedDate,
     int? page,
@@ -237,6 +277,7 @@ final class _$Walkwingapi extends Walkwingapi {
   }) {
     final Uri $url = Uri.parse('/api/v1/wallets/${walletId}/transactions');
     final Map<String, dynamic> $params = <String, dynamic>{
+      'transaction_type': transactionType,
       'started_date': startedDate,
       'ended_date': endedDate,
       'page': page,
@@ -2260,14 +2301,14 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
-  Future<Response<User>> _apiV1AuthMeGet() {
+  Future<Response<UserProfile>> _apiV1AuthMeGet() {
     final Uri $url = Uri.parse('/api/v1/auth/me');
     final Request $request = Request(
       'GET',
       $url,
       client.baseUrl,
     );
-    return client.send<User, User>($request);
+    return client.send<UserProfile, UserProfile>($request);
   }
 
   @override
@@ -2400,7 +2441,7 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
-  Future<Response<List<GashaponRewardPublicView>>>
+  Future<Response<List<GashaponRewardWithChancePercentagePublicView>>>
       _apiV1GashaponMachinesGashaponMachineIdRewardsGet(
           {required String? gashaponMachineId}) {
     final Uri $url =
@@ -2410,12 +2451,12 @@ final class _$Walkwingapi extends Walkwingapi {
       $url,
       client.baseUrl,
     );
-    return client.send<List<GashaponRewardPublicView>,
-        GashaponRewardPublicView>($request);
+    return client.send<List<GashaponRewardWithChancePercentagePublicView>,
+        GashaponRewardWithChancePercentagePublicView>($request);
   }
 
   @override
-  Future<Response<UserGashaponReward>>
+  Future<Response<UserGashaponRewardPublicView>>
       _apiV1GashaponMachinesGashaponMachineIdPurchasePost(
           {required String? gashaponMachineId}) {
     final Uri $url =
@@ -2425,7 +2466,8 @@ final class _$Walkwingapi extends Walkwingapi {
       $url,
       client.baseUrl,
     );
-    return client.send<UserGashaponReward, UserGashaponReward>($request);
+    return client.send<UserGashaponRewardPublicView,
+        UserGashaponRewardPublicView>($request);
   }
 
   @override
@@ -2466,7 +2508,7 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
-  Future<Response<CustomizedPageUserGashaponReward>>
+  Future<Response<CustomizedPageUserGashaponRewardPublicView>>
       _apiV1UserGashaponRewardsGet({
     int? page,
     int? size,
@@ -2482,12 +2524,12 @@ final class _$Walkwingapi extends Walkwingapi {
       client.baseUrl,
       parameters: $params,
     );
-    return client.send<CustomizedPageUserGashaponReward,
-        CustomizedPageUserGashaponReward>($request);
+    return client.send<CustomizedPageUserGashaponRewardPublicView,
+        CustomizedPageUserGashaponRewardPublicView>($request);
   }
 
   @override
-  Future<Response<UserGashaponReward>>
+  Future<Response<UserGashaponRewardPublicView>>
       _apiV1UserGashaponRewardsUserGashaponRewardIdRedeemPost({
     required String? userGashaponRewardId,
     required Object? body,
@@ -2501,7 +2543,8 @@ final class _$Walkwingapi extends Walkwingapi {
       client.baseUrl,
       body: $body,
     );
-    return client.send<UserGashaponReward, UserGashaponReward>($request);
+    return client.send<UserGashaponRewardPublicView,
+        UserGashaponRewardPublicView>($request);
   }
 
   @override

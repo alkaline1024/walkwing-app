@@ -15,10 +15,10 @@ class UserRepository {
   }) : _api = apiClient.api;
 
   final Walkwingapi _api;
-  User? _user;
+  UserProfile? _user;
   final RxInt _imageVersion = 0.obs;
 
-  User? get user => _user;
+  UserProfile? get user => _user;
   int get imageVersion => _imageVersion.value;
 
   /// Fetch the current user's information
@@ -72,7 +72,7 @@ class UserRepository {
       );
 
       if (response.isSuccessful) {
-        _user = response.body;
+        await fetchUser();
         logger.i('Password changed successfully');
         return Result.ok(response.body!);
       } else {
@@ -101,7 +101,7 @@ class UserRepository {
       final response = await _api.apiV1UsersProfileImagePost(body: body);
 
       if (response.isSuccessful) {
-        _user = response.body;
+        await fetchUser();
         _imageVersion.value++; // Increment version to bust cache
         logger.i('Profile image uploaded successfully');
         return Result.ok(response.body!);
@@ -123,7 +123,7 @@ class UserRepository {
       final response = await _api.apiV1UsersProfileImageDelete();
 
       if (response.isSuccessful) {
-        _user = response.body;
+        await fetchUser();
         _imageVersion.value++; // Increment version to bust cache
         logger.i('Profile image deleted successfully');
         return Result.ok(response.body!);

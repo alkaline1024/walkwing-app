@@ -645,6 +645,22 @@ enum UpdateBackOfficeUserInfoRoles {
   const UpdateBackOfficeUserInfoRoles(this.value);
 }
 
+enum WalletTransactionTransactionType {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('mint_step_transaction_coins')
+  mintStepTransactionCoins('mint_step_transaction_coins'),
+  @JsonValue('purchase_gashapon_machine')
+  purchaseGashaponMachine('purchase_gashapon_machine'),
+  @JsonValue('purchase_shop_item')
+  purchaseShopItem('purchase_shop_item');
+
+  final String? value;
+
+  const WalletTransactionTransactionType(this.value);
+}
+
 enum ApiV1BackOfficeTagsGetTagType {
   @JsonValue(null)
   swaggerGeneratedUnknown(null),
