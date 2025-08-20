@@ -204,7 +204,8 @@ class RegistrationController extends GetxController {
         snackPosition: SnackPosition.BOTTOM,
         backgroundColor: Theme.of(context).colorScheme.primary,
       );
-      await Get.offAllNamed<void>(AppRoutes.OTP);
+      // await Get.offAllNamed<void>(AppRoutes.OTP); // Disable for now
+      await Get.offAllNamed(AppRoutes.HOME);
     } else if (result is Error) {
       Get.snackbar(
         'Failed to Register',
