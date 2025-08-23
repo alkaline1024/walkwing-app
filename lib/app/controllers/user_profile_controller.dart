@@ -69,13 +69,13 @@ class UserProfileController extends GetxController {
           birthDate.value = (user.birthdate as String?) ?? '';
 
           if (user.address is Map<String, dynamic>) {
-            final addr = user.address as Map<String, dynamic>;
-            addressLine1.value = (addr['addressLine1'] as String?) ?? '';
-            addressLine2.value = (addr['addressLine2'] as String?) ?? '';
-            city.value = (addr['city'] as String?) ?? '';
-            state.value = (addr['state'] as String?) ?? '';
-            zipCode.value = (addr['zipCode'] as String?) ?? '';
-            country.value = (addr['country'] as String?) ?? '';
+            final addr = Address.fromJson(user.address as Map<String, dynamic>);
+            addressLine1.value = addr.address1?.toString() ?? '';
+            addressLine2.value = addr.address2?.toString() ?? '';
+            city.value = addr.city?.toString() ?? '';
+            state.value = addr.state?.toString() ?? '';
+            zipCode.value = addr.zipCode?.toString() ?? '';
+            country.value = addr.country;
           }
 
           totalSteps.value = user.totalSteps;
