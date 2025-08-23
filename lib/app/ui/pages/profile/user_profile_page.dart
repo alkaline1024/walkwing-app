@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/user_profile_controller.dart';
+import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
+import 'package:walkwing/app/ui/pages/profile/edit_address_page.dart';
 import 'package:walkwing/app/ui/theme/colors.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 import 'package:walkwing/app/ui/widgets/profile_picture_modal.dart';
@@ -256,17 +258,25 @@ class UserProfilePage extends GetView<UserProfileController> {
                       color: theme.colorScheme.onSurface,
                     ),
                   ),
-                  Container(
-                    width: 32,
-                    height: 32,
-                    decoration: BoxDecoration(
-                      color: theme.colorScheme.primary,
-                      borderRadius: BorderRadius.circular(30),
-                    ),
-                    child: Icon(
-                      Icons.edit,
-                      size: 14,
-                      color: theme.colorScheme.onPrimary,
+                  GestureDetector(
+                    onTap: () async {
+                      final result = await Get.toNamed(AppRoutes.EDIT_ACCOUNT);
+                      if (result == true) {
+                        await controller.refreshProfile();
+                      }
+                    },
+                    child: Container(
+                      width: 32,
+                      height: 32,
+                      decoration: BoxDecoration(
+                        color: theme.colorScheme.primary,
+                        borderRadius: BorderRadius.circular(30),
+                      ),
+                      child: Icon(
+                        Icons.edit,
+                        size: 14,
+                        color: theme.colorScheme.onPrimary,
+                      ),
                     ),
                   ),
                 ],

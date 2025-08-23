@@ -18,4 +18,5 @@ class AppRoutes {
   static const LANGUAGE_SETTINGS = '/settings/language';
   static const NOTIFICATION_SETTINGS = '/settings/notifications';
   static const TERMS_CONDITIONS = '/settings/terms';
+  static const EDIT_ACCOUNT = '/profile/edit-account';
 }

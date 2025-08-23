@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:walkwing/app/bindings/backpack_binding.dart';
 import 'package:walkwing/app/bindings/counter_binding.dart';
+import 'package:walkwing/app/bindings/edit_account_binding.dart';
 import 'package:walkwing/app/bindings/history_binding.dart';
 import 'package:walkwing/app/bindings/home_binding.dart';
 import 'package:walkwing/app/bindings/language_settings_binding.dart';
@@ -21,6 +22,7 @@ import 'package:walkwing/app/ui/pages/counter/counter_page.dart';
 import 'package:walkwing/app/ui/pages/history/history_page.dart';
 import 'package:walkwing/app/ui/pages/home/home_page.dart';
 import 'package:walkwing/app/ui/pages/intro/intro_page.dart';
+import 'package:walkwing/app/ui/pages/profile/edit_account_page.dart';
 import 'package:walkwing/app/ui/pages/profile/user_profile_page.dart';
 import 'package:walkwing/app/ui/pages/registration/registration_page.dart';
 import 'package:walkwing/app/ui/pages/settings/language_settings_page.dart';
@@ -148,6 +150,13 @@ class AppPages {
     GetPage(
       name: AppRoutes.TERMS_CONDITIONS,
       page: () => const TermsConditionsPage(),
+      middlewares: [AuthGuard()],
+      transition: _defaultTransition,
+    ),
+    GetPage(
+      name: AppRoutes.EDIT_ACCOUNT,
+      page: () => const EditAccountPage(),
+      binding: EditAccountBinding(),
       middlewares: [AuthGuard()],
       transition: _defaultTransition,
     ),

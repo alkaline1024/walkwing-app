@@ -8,6 +8,7 @@ class AppInformation {
       dotenv.get('API_URI', fallback: 'http://localhost:8080');
   static const appIdAndroid = '';
   static const appIdIos = '';
+  static const genderList = ['Male', 'Female', 'Other'];
 
   // Environment-based log level
   static Level get logLevel {

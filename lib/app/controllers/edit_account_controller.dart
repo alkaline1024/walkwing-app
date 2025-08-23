@@ -1,0 +1,145 @@
+import 'package:get/get.dart';
+import 'package:walkwing/app/config/app_information.dart';
+import 'package:walkwing/app/data/repositories/user_repository.dart';
+import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
+import 'package:walkwing/app/utils/logger.dart';
+import 'package:walkwing/app/utils/result.dart';
+
+class EditAccountController extends GetxController {
+  EditAccountController({
+    required UserRepository userRepository,
+  }) : _userRepository = userRepository;
+
+  final UserRepository _userRepository;
+
+  // Observable variables
+  final RxString firstName = ''.obs;
+  final RxString lastName = ''.obs;
+  final RxString email = ''.obs;
+  final RxString gender = ''.obs;
+  final Rx<DateTime> birthDate = DateTime.now().obs;
+  final List<String> genderList = AppInformation.genderList;
+
+  // Loading state
+  final RxBool isLoading = false.obs;
+
+  @override
+  void onInit() {
+    super.onInit();
+    _loadCurrentUserData();
+  }
+
+  void _loadCurrentUserData() {
+    final user = _userRepository.user;
+    if (user != null) {
+      firstName.value = (user.firstName as String?) ?? '';
+      lastName.value = (user.lastName as String?) ?? '';
+      email.value = (user.email as String?) ?? '';
+
+      // Normalize gender value to match dropdown options
+      final userGender = (user.gender as String?) ?? '';
+      gender.value = _normalizeGenderForUI(userGender);
+
+      // Parse birth date string
+      final birthDateStr = (user.birthdate as String?) ?? '';
+      if (birthDateStr.isNotEmpty) {
+        try {
+          birthDate.value = DateTime.parse(birthDateStr);
+        } catch (e) {
+          logger.w('Failed to parse birth date: $birthDateStr');
+          birthDate.value = DateTime.now();
+        }
+      }
+    }
+  }
+
+  String _normalizeGenderForUI(String gender) {
+    switch (gender.toLowerCase()) {
+      case 'male':
+        return 'Male';
+      case 'female':
+        return 'Female';
+      case 'other':
+        return 'Other';
+      default:
+        return gender.isNotEmpty && genderList.contains(gender) ? gender : '';
+    }
+  }
+
+  String _normalizeGenderForAPI(String gender) {
+    // Convert UI gender back to API format (lowercase)
+    return gender.toLowerCase();
+  }
+
+  Future<void> saveAccountInfo() async {
+    isLoading.value = true;
+    try {
+      final user = _userRepository.user;
+      if (user == null) {
+        throw Exception('User data not available');
+      }
+
+      // Create Address object from current user data
+      Address address;
+      if (user.address is Map<String, dynamic>) {
+        final addr = user.address as Map<String, dynamic>;
+        address = Address(
+          country: (addr['country'] as String?) ?? '',
+          city: addr['city'],
+          state: addr['state'],
+          zipCode: addr['zipCode'],
+          address1: addr['address1'],
+          address2: addr['address2'],
+        );
+      } else {
+        address = const Address(country: '');
+      }
+
+      // Create UpdateUserInfo object
+      final updateInfo = UpdateUserInfo(
+        username: (user.username as String?) ?? '',
+        email: email.value,
+        phone: (user.phone as String?) ?? '',
+        countryCode: (user.countryCode as String?) ?? '',
+        firstName: firstName.value,
+        lastName: lastName.value,
+        gender: _normalizeGenderForAPI(gender.value), // Send lowercase to API
+        birthdate: birthDate.value,
+        address: address,
+      );
+
+      final result = await _userRepository.updateUser(updateInfo);
+
+      switch (result) {
+        case Ok():
+          Get.back(result: true);
+          Get.snackbar(
+            'Success',
+            'Account information updated successfully',
+            snackPosition: SnackPosition.BOTTOM,
+            backgroundColor: Get.theme.colorScheme.primary,
+            colorText: Get.theme.colorScheme.onPrimary,
+          );
+        case Error():
+          Get.snackbar(
+            'Error',
+            'Failed to update account information: ${result.error}',
+            snackPosition: SnackPosition.BOTTOM,
+            backgroundColor: Get.theme.colorScheme.error,
+            colorText: Get.theme.colorScheme.onError,
+          );
+      }
+    } catch (e) {
+      logger.e('Error updating account info: $e');
+      Get.snackbar(
+        'Error',
+        'An unexpected error occurred',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Get.theme.colorScheme.error,
+        colorText: Get.theme.colorScheme.onError,
+      );
+    } finally {
+      isLoading.value = false;
+    }
+  }
+}

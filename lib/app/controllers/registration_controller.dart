@@ -1,6 +1,7 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:walkwing/app/config/app_information.dart';
 import 'package:walkwing/app/data/repositories/auth_repository.dart';
 import 'package:walkwing/app/data/services/thailand_address_service.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
@@ -18,7 +19,7 @@ class RegistrationController extends GetxController {
 
   final AuthRepository _authRepository;
 
-  final genderlist = ['Male', 'Female', 'Other'];
+  final genderlist = AppInformation.genderList;
 
   // Form fields
   final username = ''.obs;
