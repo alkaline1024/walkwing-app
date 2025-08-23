@@ -38,8 +38,17 @@ class UserProfileController extends GetxController {
   final RxString country = ''.obs;
   final RxInt totalSteps = 0.obs;
 
-  // Badges list
-  final RxList<String> badges = <String>[].obs;
+  // Badges list - display badges from user profile
+  final RxList<UserGashaponRewardPublicView> displayBadges =
+      <UserGashaponRewardPublicView>[].obs;
+
+  // Available badges for selection with pagination
+  final RxList<UserGashaponRewardPublicView> availableBadges =
+      <UserGashaponRewardPublicView>[].obs;
+  final RxBool isLoadingBadges = false.obs;
+  final RxBool hasMoreBadges = true.obs;
+  int _badgesCurrentPage = 1;
+  static const int _badgesPageSize = 20;
 
   // Loading states
   final RxBool isLoading = false.obs;
@@ -91,13 +100,13 @@ class UserProfileController extends GetxController {
 
           totalSteps.value = user.totalSteps;
 
-          // Mock badges for now - replace with actual badge images from displayBadges
-          badges.value = [
-            'assets/images/badge1.png',
-            'assets/images/badge2.png',
-            'assets/images/badge3.png',
-            'assets/images/badge4.png',
-          ];
+          // Load display badges from user profile
+          if (user.displayBadges != null) {
+            displayBadges.value =
+                List<UserGashaponRewardPublicView>.from(user.displayBadges!);
+          } else {
+            displayBadges.clear();
+          }
         }
       }
     } catch (e) {
@@ -348,6 +357,100 @@ class UserProfileController extends GetxController {
       }
     } catch (e) {
       logger.e('Error updating display tag: $e');
+      return false;
+    } finally {
+      isUpdatingProfile.value = false;
+    }
+  }
+
+  /// Get available badges for selection with pagination
+  Future<void> loadAvailableBadges({bool refresh = false}) async {
+    if (refresh) {
+      _badgesCurrentPage = 1;
+      hasMoreBadges.value = true;
+      availableBadges.clear();
+    }
+
+    if (isLoadingBadges.value || !hasMoreBadges.value) return;
+
+    isLoadingBadges.value = true;
+    try {
+      final result = await _userRepository.getUserAvailableBadges(
+        page: _badgesCurrentPage,
+        size: _badgesPageSize,
+      );
+
+      if (result is Ok<List<UserGashaponRewardPublicView>>) {
+        final newBadges = result.value;
+
+        if (refresh) {
+          availableBadges.value = newBadges;
+        } else {
+          availableBadges.addAll(newBadges);
+        }
+
+        // Check if we have more pages
+        hasMoreBadges.value = newBadges.length >= _badgesPageSize;
+        _badgesCurrentPage++;
+      } else if (result is Error<List<UserGashaponRewardPublicView>>) {
+        logger.e('Failed to load available badges: ${result.error}');
+      }
+    } catch (e) {
+      logger.e('Error loading available badges: $e');
+    } finally {
+      isLoadingBadges.value = false;
+    }
+  }
+
+  /// Load more badges for pagination
+  Future<void> loadMoreBadges() async {
+    await loadAvailableBadges();
+  }
+
+  /// Refresh badges list
+  Future<void> refreshBadges() async {
+    await loadAvailableBadges(refresh: true);
+  }
+
+  /// Update user display badges
+  Future<bool> updateDisplayBadges(List<String> badgeIds) async {
+    isUpdatingProfile.value = true;
+    try {
+      final result = await _userRepository.updateDisplayBadges(badgeIds);
+      if (result is Ok<User>) {
+        // Refresh user profile to get updated data
+        await refreshProfile();
+        Get.snackbar(
+          'Success',
+          'Display badges updated successfully',
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Get.theme.colorScheme.primary,
+          colorText: Get.theme.colorScheme.onPrimary,
+        );
+        return true;
+      } else if (result is Error<User>) {
+        logger.e('Failed to update display badges: ${result.error}');
+        Get.snackbar(
+          'Error',
+          'Failed to update display badges: ${result.error}',
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Get.theme.colorScheme.error,
+          colorText: Get.theme.colorScheme.onError,
+        );
+        return false;
+      } else {
+        logger.e('Unknown response type for display badge update');
+        return false;
+      }
+    } catch (e) {
+      logger.e('Error updating display badges: $e');
+      Get.snackbar(
+        'Error',
+        'Failed to update display badges',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Get.theme.colorScheme.error,
+        colorText: Get.theme.colorScheme.onError,
+      );
       return false;
     } finally {
       isUpdatingProfile.value = false;

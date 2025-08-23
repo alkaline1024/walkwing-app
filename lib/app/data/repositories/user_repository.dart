@@ -185,6 +185,55 @@ class UserRepository {
     }
   }
 
+  /// Get user's available gashapon rewards (badges)
+  Future<Result<List<UserGashaponRewardPublicView>>> getUserAvailableBadges({
+    int? page,
+    int? size,
+  }) async {
+    try {
+      final response = await _api.apiV1UserGashaponRewardsGet(
+        page: page,
+        size: size,
+      );
+      logger.i('getUserAvailableBadges: ${response.body}');
+      if (response.isSuccessful) {
+        final badges = response.body?.items ?? [];
+        return Result.ok(badges);
+      } else {
+        final error = AppException(response.error!);
+        logger.e('Failed to get user available badges: $error');
+        return Result.error(error);
+      }
+    } catch (e) {
+      final error = AppException(e.toString());
+      logger.e('Error getting user available badges: $error');
+      return Result.error(error);
+    }
+  }
+
+  /// Update user display badges
+  Future<Result<User>> updateDisplayBadges(List<String> badgeIds) async {
+    try {
+      final updateRequest = UpdateUserDisplayBadges(badgeIds: badgeIds);
+      final response =
+          await _api.apiV1UsersDisplayBadgesPatch(body: updateRequest);
+
+      if (response.isSuccessful) {
+        await fetchUser(); // Refresh user data
+        logger.i('Display badges updated successfully');
+        return Result.ok(response.body!);
+      } else {
+        final error = AppException(response.error!);
+        logger.e('Failed to update display badges: $error');
+        return Result.error(error);
+      }
+    } catch (e) {
+      final error = AppException(e.toString());
+      logger.e('Error updating display badges: $error');
+      return Result.error(error);
+    }
+  }
+
   /// Reset user state (useful for logout)
   void reset() {
     _user = null;

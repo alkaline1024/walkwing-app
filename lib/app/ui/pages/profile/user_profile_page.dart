@@ -4,6 +4,7 @@ import 'package:walkwing/app/controllers/user_profile_controller.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/theme/colors.dart';
+import 'package:walkwing/app/ui/widgets/badge_selection_modal.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 import 'package:walkwing/app/ui/widgets/profile_picture_modal.dart';
 import 'package:walkwing/app/ui/widgets/settings_modal.dart';
@@ -148,7 +149,7 @@ class UserProfilePage extends GetView<UserProfileController> {
                       color: theme.colorScheme.surface,
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(
-                        color: theme.colorScheme.primary.withOpacity(0.3),
+                        color: theme.colorScheme.primary.withValues(alpha: 0.3),
                       ),
                     ),
                     child: Row(
@@ -182,31 +183,114 @@ class UserProfilePage extends GetView<UserProfileController> {
     final theme = Theme.of(context);
     return SizedBox(
       height: 80,
-      child: Obx(
-        () => ListView.builder(
+      child: Obx(() {
+        final displayBadges = controller.displayBadges;
+        // Create a list of 4 slots, filling with display badges and placeholders
+        final badgeSlots = List.generate(4, (index) {
+          return index < displayBadges.length ? displayBadges[index] : null;
+        });
+
+        return ListView.builder(
           scrollDirection: Axis.horizontal,
-          itemCount: controller.badges.length,
+          itemCount: badgeSlots.length,
           itemBuilder: (context, index) {
-            return Container(
-              width: 80,
-              height: 80,
-              margin: const EdgeInsets.only(right: 8),
-              decoration: BoxDecoration(
-                color: theme.cardTheme.color,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Center(
-                child: Icon(
-                  Icons.emoji_events,
-                  size: 40,
-                  color: theme.colorScheme.secondary,
+            final badge = badgeSlots[index];
+            final isEmpty = badge == null;
+
+            return GestureDetector(
+              onTap: () => _showBadgeSelectionModal(index),
+              child: Container(
+                width: 80,
+                height: 80,
+                margin: const EdgeInsets.only(right: 8),
+                decoration: BoxDecoration(
+                  color: theme.cardTheme.color,
+                  borderRadius: BorderRadius.circular(8),
+                  border: isEmpty
+                      ? Border.all(
+                          color:
+                              theme.colorScheme.primary.withValues(alpha: 0.5),
+                        )
+                      : null,
+                ),
+                child: Center(
+                  child: isEmpty
+                      ? Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.add,
+                              size: 24,
+                              color: theme.colorScheme.primary
+                                  .withValues(alpha: 0.7),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              'Add Badge',
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: theme.colorScheme.primary
+                                    .withValues(alpha: 0.7),
+                                fontSize: 8,
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
+                        )
+                      : _buildBadgeDisplay(badge, theme),
                 ),
               ),
             );
           },
-        ),
-      ),
+        );
+      }),
     );
+  }
+
+  Widget _buildBadgeDisplay(dynamic badge, ThemeData theme) {
+    // For now, show a placeholder with badge info
+    // In a real implementation, you would load the actual badge image
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        const Icon(
+          Icons.emoji_events,
+          size: 32,
+          color: Colors.amber,
+        ),
+        const SizedBox(height: 4),
+        Text(
+          _getBadgeName(badge),
+          style: theme.textTheme.bodySmall?.copyWith(
+            fontSize: 8,
+            color: theme.colorScheme.onSurface,
+          ),
+          textAlign: TextAlign.center,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ],
+    );
+  }
+
+  String _getBadgeName(dynamic badge) {
+    try {
+      if (badge?.gashaponReward?.gashaponItem?.name != null) {
+        final name = badge.gashaponReward.gashaponItem.name;
+        if (name is String) {
+          return name;
+        } else if (name is Map) {
+          // If it's a localized object, try to get English or default
+          return name['en']?.toString() ??
+              name['default']?.toString() ??
+              name.values.first?.toString() ??
+              'Badge';
+        }
+      }
+      return 'Badge';
+    } catch (e) {
+      logger.e('Error getting badge name: $e');
+      return 'Badge';
+    }
   }
 
   Widget _buildAccountInformationSection(BuildContext context) {
@@ -531,6 +615,16 @@ class UserProfilePage extends GetView<UserProfileController> {
       builder: (context) => const Dialog(
         backgroundColor: Colors.transparent,
         child: TagEditModal(),
+      ),
+    );
+  }
+
+  Future<bool?> _showBadgeSelectionModal(int badgeIndex) {
+    return showDialog<bool>(
+      context: Get.context!,
+      builder: (context) => Dialog(
+        backgroundColor: Colors.transparent,
+        child: BadgeSelectionModal(badgeIndex: badgeIndex),
       ),
     );
   }
