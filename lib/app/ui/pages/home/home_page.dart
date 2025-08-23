@@ -338,49 +338,49 @@ class HomePage extends GetView<HomeController> {
                                 ],
                               ),
                               // Total Points Earned
-                              Obx(
-                                () => Container(
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFF1F292B),
-                                    borderRadius: BorderRadius.circular(16),
-                                  ),
-                                  padding: const EdgeInsets.all(16),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      const Text(
-                                        'Total Points Earned(Carbon Points + WW Points)',
-                                        style: TextStyle(
-                                          fontSize: 16,
-                                          color: Colors.white,
-                                        ),
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                      Row(
-                                        children: [
-                                          Expanded(
-                                            child: Text(
-                                              (controller.carbonPoints.value +
-                                                      controller.wwPoints.value)
-                                                  .toStringAsFixed(2),
-                                              style: const TextStyle(
-                                                fontSize: 30,
-                                                color: Color(0xFF01DF71),
-                                              ),
-                                            ),
-                                          ),
-                                          const Icon(
-                                            Icons.monetization_on,
-                                            size: 40,
-                                            color: Color(0xFF01DF71),
-                                          ),
-                                        ],
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
+                              // Obx(
+                              //   () => Container(
+                              //     decoration: BoxDecoration(
+                              //       color: const Color(0xFF1F292B),
+                              //       borderRadius: BorderRadius.circular(16),
+                              //     ),
+                              //     padding: const EdgeInsets.all(16),
+                              //     child: Column(
+                              //       crossAxisAlignment:
+                              //           CrossAxisAlignment.start,
+                              //       children: [
+                              //         const Text(
+                              //           'Total Points Earned(Carbon Points + WW Points)',
+                              //           style: TextStyle(
+                              //             fontSize: 16,
+                              //             color: Colors.white,
+                              //           ),
+                              //           overflow: TextOverflow.ellipsis,
+                              //         ),
+                              //         Row(
+                              //           children: [
+                              //             Expanded(
+                              //               child: Text(
+                              //                 (controller.carbonPoints.value +
+                              //                         controller.wwPoints.value)
+                              //                     .toStringAsFixed(2),
+                              //                 style: const TextStyle(
+                              //                   fontSize: 30,
+                              //                   color: Color(0xFF01DF71),
+                              //                 ),
+                              //               ),
+                              //             ),
+                              //             const Icon(
+                              //               Icons.monetization_on,
+                              //               size: 40,
+                              //               color: Color(0xFF01DF71),
+                              //             ),
+                              //           ],
+                              //         ),
+                              //       ],
+                              //     ),
+                              //   ),
+                              // ),
                               // Highlight Challenges
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
