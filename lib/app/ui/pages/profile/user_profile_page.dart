@@ -7,6 +7,7 @@ import 'package:walkwing/app/ui/theme/colors.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 import 'package:walkwing/app/ui/widgets/profile_picture_modal.dart';
 import 'package:walkwing/app/ui/widgets/settings_modal.dart';
+import 'package:walkwing/app/ui/widgets/tag_edit_modal.dart';
 import 'package:walkwing/app/ui/widgets/user_avatar.dart';
 import 'package:walkwing/app/utils/logger.dart';
 
@@ -133,17 +134,39 @@ class UserProfilePage extends GetView<UserProfileController> {
               ),
               const SizedBox(height: 4),
               Obx(
-                () => Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.surface,
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: Text(
-                    controller.tagName.value,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurface,
+                () => GestureDetector(
+                  onTap: () async {
+                    final result = await _showTagEditModal();
+                    if (result == true) {
+                      // Tag was updated, refresh will be handled by the modal
+                    }
+                  },
+                  child: Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.surface,
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(
+                        color: theme.colorScheme.primary.withOpacity(0.3),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          controller.tagName.value,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: theme.colorScheme.onSurface,
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        Icon(
+                          Icons.edit,
+                          size: 12,
+                          color: theme.colorScheme.primary,
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -499,6 +522,16 @@ class UserProfilePage extends GetView<UserProfileController> {
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (context) => const SettingsModal(),
+    );
+  }
+
+  Future<bool?> _showTagEditModal() {
+    return showDialog<bool>(
+      context: Get.context!,
+      builder: (context) => const Dialog(
+        backgroundColor: Colors.transparent,
+        child: TagEditModal(),
+      ),
     );
   }
 }

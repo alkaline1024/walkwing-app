@@ -45,6 +45,9 @@ class UserProfileController extends GetxController {
   final RxBool isLoading = false.obs;
   final RxBool isUpdatingProfile = false.obs;
 
+  // Display tag (from UserProfile.displayTag)
+  dynamic get displayTag => _userRepository.user?.displayTag;
+
   @override
   void onInit() {
     super.onInit();
@@ -60,7 +63,15 @@ class UserProfileController extends GetxController {
         final user = _userRepository.user;
         if (user != null) {
           username.value = (user.username as String?) ?? '';
-          tagName.value = '@${username.value.toLowerCase()}';
+
+          // Set tag name from displayTag or fallback to username
+          tagName.value = 'no tag'; // default tag name
+          if (user.displayTag != null &&
+              user.displayTag is Map<String, dynamic>) {
+            final displayTagMap = user.displayTag as Map<String, dynamic>;
+            tagName.value = displayTagMap['name'].toString();
+          }
+
           firstName.value = (user.firstName as String?) ?? '';
           lastName.value = (user.lastName as String?) ?? '';
           email.value = (user.email as String?) ?? '';
@@ -298,6 +309,49 @@ class UserProfileController extends GetxController {
 
   void navigateToTermsAndConditions() {
     Get.toNamed(AppRoutes.TERMS_CONDITIONS);
+  }
+
+  /// Get available profile tags
+  Future<List<TagPublicView>> getAvailableTags() async {
+    try {
+      final response = await _userRepository.getProfileTags();
+      if (response is Ok<List<TagPublicView>>) {
+        return response.value;
+      } else if (response is Error<List<TagPublicView>>) {
+        logger.e('Failed to get profile tags: ${response.error}');
+        return [];
+      } else {
+        logger.e('Unknown response type for profile tags');
+        return [];
+      }
+    } catch (e) {
+      logger.e('Error getting profile tags: $e');
+      return [];
+    }
+  }
+
+  /// Update user display tag
+  Future<bool> updateDisplayTag(String tagId) async {
+    isUpdatingProfile.value = true;
+    try {
+      final result = await _userRepository.updateDisplayTag(tagId);
+      if (result is Ok<User>) {
+        // Refresh user profile to get updated data
+        await refreshProfile();
+        return true;
+      } else if (result is Error<User>) {
+        logger.e('Failed to update display tag: ${result.error}');
+        return false;
+      } else {
+        logger.e('Unknown response type for display tag update');
+        return false;
+      }
+    } catch (e) {
+      logger.e('Error updating display tag: $e');
+      return false;
+    } finally {
+      isUpdatingProfile.value = false;
+    }
   }
 
   void logout() {

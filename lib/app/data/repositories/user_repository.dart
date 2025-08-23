@@ -144,6 +144,47 @@ class UserRepository {
     return ApiUrlHelper.getUserProfileImageUrl(userId);
   }
 
+  /// Get available profile tags
+  Future<Result<List<TagPublicView>>> getProfileTags() async {
+    try {
+      final response = await _api.apiV1TagsProfileGet();
+      if (response.isSuccessful) {
+        return Result.ok(response.body!);
+      } else {
+        final error = AppException(response.error!);
+        logger.e('Failed to get profile tags: $error');
+        return Result.error(error);
+      }
+    } catch (e) {
+      final error = AppException(e.toString());
+      logger.e('Error getting profile tags: $error');
+      return Result.error(error);
+    }
+  }
+
+  /// Update user display tag
+  Future<Result<User>> updateDisplayTag(String tagId) async {
+    try {
+      final updateRequest = UpdateUserDisplayTag(tagId: tagId);
+      final response =
+          await _api.apiV1UsersDisplayTagPatch(body: updateRequest);
+
+      if (response.isSuccessful) {
+        await fetchUser(); // Refresh user data
+        logger.i('Display tag updated successfully');
+        return Result.ok(response.body!);
+      } else {
+        final error = AppException(response.error!);
+        logger.e('Failed to update display tag: $error');
+        return Result.error(error);
+      }
+    } catch (e) {
+      final error = AppException(e.toString());
+      logger.e('Error updating display tag: $error');
+      return Result.error(error);
+    }
+  }
+
   /// Reset user state (useful for logout)
   void reset() {
     _user = null;
