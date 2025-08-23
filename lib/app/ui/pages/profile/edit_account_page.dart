@@ -113,12 +113,10 @@ class EditAccountPage extends GetView<EditAccountController> {
 }
 
 class _EditAccountForm extends GetView<EditAccountController> {
-  final _formKey = GlobalKey<FormBuilderState>();
-
   @override
   Widget build(BuildContext context) {
     return FormBuilder(
-      key: _formKey,
+      key: controller.formKey,
       child: Column(
         spacing: 14,
         crossAxisAlignment: CrossAxisAlignment.stretch,

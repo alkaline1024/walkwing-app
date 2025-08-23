@@ -1,6 +1,7 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
+import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/edit_address_controller.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
@@ -112,12 +113,10 @@ class EditAddressPage extends GetView<EditAddressController> {
 }
 
 class _EditAddressForm extends GetView<EditAddressController> {
-  final _formKey = GlobalKey<FormBuilderState>();
-
   @override
   Widget build(BuildContext context) {
     return FormBuilder(
-      key: _formKey,
+      key: controller.formKey,
       child: Column(
         spacing: 14,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -165,6 +164,9 @@ class _EditAddressForm extends GetView<EditAddressController> {
             initialValue: controller.zipCode.value,
             onSaved: (v) => controller.zipCode.value = v ?? '',
             onChanged: (v) => controller.zipCode.value = v ?? '',
+            additionalValidators: [
+              FormBuilderValidators.zipCode(),
+            ],
           ),
           const _CountryPicker(label: 'Country', required: true),
         ],
@@ -180,39 +182,71 @@ class _CountryPicker extends GetView<EditAddressController> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
+    return FormField<String>(
+      initialValue:
+          controller.country.value.isNotEmpty ? controller.country.value : 'TH',
+      validator: required
+          ? (value) {
+              if (value == null || value.isEmpty) {
+                return 'Please select a country';
+              }
+              return null;
+            }
+          : null,
+      onSaved: (value) => controller.country.value = value ?? 'TH',
+      builder: (FormFieldState<String> field) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(label),
-            if (required) const Text(' *', style: TextStyle(color: Colors.red)),
-          ],
-        ),
-        Container(
-          decoration: const BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(4)),
-          ),
-          padding: EdgeInsets.zero,
-          child: CountryCodePicker(
-            searchDecoration: const InputDecoration(
-              hintText: 'Search country',
-              border: OutlineInputBorder(),
+            Row(
+              children: [
+                Text(label),
+                if (required)
+                  const Text(' *', style: TextStyle(color: Colors.red)),
+              ],
             ),
-            onChanged: controller.updateCountry,
-            initialSelection: controller.country.value.isNotEmpty
-                ? controller.country.value
-                : 'TH', // Default to Thailand
-            favorite: const ['TH'],
-            showDropDownButton: true,
-            alignLeft: true,
-            dialogBackgroundColor: Colors.black,
-            textStyle: const TextStyle(color: Colors.black),
-            barrierColor: Colors.black54,
-          ),
-        ),
-      ],
+            Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius:
+                    const BorderRadius.vertical(top: Radius.circular(4)),
+                border: field.hasError ? Border.all(color: Colors.red) : null,
+              ),
+              padding: EdgeInsets.zero,
+              child: CountryCodePicker(
+                searchDecoration: const InputDecoration(
+                  hintText: 'Search country',
+                  border: OutlineInputBorder(),
+                ),
+                onChanged: (CountryCode countryCode) {
+                  controller.updateCountry(countryCode);
+                  field.didChange(countryCode.code);
+                },
+                initialSelection: controller.country.value.isNotEmpty
+                    ? controller.country.value
+                    : 'TH', // Default to Thailand
+                favorite: const ['TH'],
+                showDropDownButton: true,
+                alignLeft: true,
+                dialogBackgroundColor: Colors.black,
+                textStyle: const TextStyle(color: Colors.black),
+                barrierColor: Colors.black54,
+              ),
+            ),
+            if (field.hasError)
+              Padding(
+                padding: const EdgeInsets.only(top: 4, left: 12),
+                child: Text(
+                  field.errorText!,
+                  style: const TextStyle(
+                    color: Colors.red,
+                    fontSize: 12,
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
     );
   }
 }

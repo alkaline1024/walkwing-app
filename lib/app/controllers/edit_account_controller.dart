@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/config/app_information.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
@@ -11,6 +13,9 @@ class EditAccountController extends GetxController {
   }) : _userRepository = userRepository;
 
   final UserRepository _userRepository;
+
+  // Form key for validation
+  final GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
 
   // Observable variables
   final RxString firstName = ''.obs;
@@ -71,7 +76,41 @@ class EditAccountController extends GetxController {
     return gender.toLowerCase();
   }
 
+  bool validateForm() {
+    final currentState = formKey.currentState;
+    if (currentState == null) {
+      Get.snackbar(
+        'Error',
+        'Form is not initialized properly',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Get.theme.colorScheme.error,
+        colorText: Get.theme.colorScheme.onError,
+      );
+      return false;
+    }
+
+    final isValid = currentState.validate();
+    if (!isValid) {
+      Get.snackbar(
+        'Validation Error',
+        'Please fix the errors in the form before saving',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Get.theme.colorScheme.error,
+        colorText: Get.theme.colorScheme.onError,
+      );
+      return false;
+    }
+
+    // Save form state to update the controller values
+    currentState.save();
+    return true;
+  }
+
   Future<void> saveAccountInfo() async {
+    // Validate form before proceeding
+    if (!validateForm()) {
+      return;
+    }
     isLoading.value = true;
     try {
       final user = _userRepository.user;
@@ -96,7 +135,7 @@ class EditAccountController extends GetxController {
 
       switch (result) {
         case Ok():
-          Get.back(result: true);
+          Get.back(result: true, closeOverlays: true);
           Get.snackbar(
             'Success',
             'Account information updated successfully',
