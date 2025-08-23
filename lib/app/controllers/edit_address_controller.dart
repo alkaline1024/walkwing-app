@@ -65,17 +65,7 @@ class EditAddressController extends GetxController {
       );
 
       // Create UpdateUserInfo object with existing user data and new address
-      final updateInfo = UpdateUserInfo(
-        username: (user.username as String?) ?? '',
-        email: (user.email as String?) ?? '',
-        phone: (user.phone as String?) ?? '',
-        countryCode: (user.countryCode as String?) ?? '',
-        firstName: (user.firstName as String?) ?? '',
-        lastName: (user.lastName as String?) ?? '',
-        gender: (user.gender as String?) ?? '',
-        birthdate: user.birthdate != null
-            ? DateTime.parse(user.birthdate.toString())
-            : DateTime.now(),
+      final updateInfo = UpdateUserInfo.fromJson(user.toJson()).copyWith(
         address: address,
       );
 
