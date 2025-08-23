@@ -79,22 +79,6 @@ class EditAccountController extends GetxController {
         throw Exception('User data not available');
       }
 
-      // Create Address object from current user data
-      Address address;
-      if (user.address is Map<String, dynamic>) {
-        final addr = user.address as Map<String, dynamic>;
-        address = Address(
-          country: (addr['country'] as String?) ?? '',
-          city: addr['city'],
-          state: addr['state'],
-          zipCode: addr['zipCode'],
-          address1: addr['address1'],
-          address2: addr['address2'],
-        );
-      } else {
-        address = const Address(country: '');
-      }
-
       // Create UpdateUserInfo object
       final updateInfo = UpdateUserInfo(
         username: (user.username as String?) ?? '',
@@ -105,7 +89,7 @@ class EditAccountController extends GetxController {
         lastName: lastName.value,
         gender: _normalizeGenderForAPI(gender.value), // Send lowercase to API
         birthdate: birthDate.value,
-        address: address,
+        address: Address.fromJson(user.address as Map<String, dynamic>),
       );
 
       final result = await _userRepository.updateUser(updateInfo);
