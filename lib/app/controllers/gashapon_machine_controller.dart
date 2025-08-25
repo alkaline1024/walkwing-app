@@ -79,4 +79,11 @@ class GashaponMachineController extends GetxController {
       isLoading.value = false;
     }
   }
+
+  void navigateToGashaponMachineDetail(GashaponMachineModel gashaponMachine) {
+    Get.toNamed(
+      AppRoutes.GASHAPON_MACHINE_DETAIL,
+      arguments: gashaponMachine,
+    );
+  }
 }

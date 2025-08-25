@@ -21,4 +21,5 @@ class AppRoutes {
   static const EDIT_ACCOUNT = '/profile/edit-account';
   static const EDIT_ADDRESS = '/profile/edit-address';
   static const GASHAPON_MACHINES = '/gashapon/machines';
+  static const GASHAPON_MACHINE_DETAIL = '/gashapon/machine-detail';
 }

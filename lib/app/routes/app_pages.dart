@@ -21,6 +21,7 @@ import 'package:walkwing/app/ui/pages/auth/username_login_page.dart';
 import 'package:walkwing/app/ui/pages/backpack/backpack_item_detail_page.dart';
 import 'package:walkwing/app/ui/pages/backpack/backpack_page.dart';
 import 'package:walkwing/app/ui/pages/counter/counter_page.dart';
+import 'package:walkwing/app/ui/pages/gashapon/gashapon_machine_detail_page.dart';
 import 'package:walkwing/app/ui/pages/gashapon/gashapon_machines_page.dart';
 import 'package:walkwing/app/ui/pages/history/history_page.dart';
 import 'package:walkwing/app/ui/pages/home/home_page.dart';
@@ -174,6 +175,13 @@ class AppPages {
     GetPage(
       name: AppRoutes.GASHAPON_MACHINES,
       page: () => const GashaponMachinesPage(),
+      binding: GashaponBinding(),
+      middlewares: [AuthGuard()],
+      transition: _defaultTransition,
+    ),
+    GetPage(
+      name: AppRoutes.GASHAPON_MACHINE_DETAIL,
+      page: () => const GashaponMachineDetailPage(),
       binding: GashaponBinding(),
       middlewares: [AuthGuard()],
       transition: _defaultTransition,
