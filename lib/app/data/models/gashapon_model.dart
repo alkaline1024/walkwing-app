@@ -137,3 +137,69 @@ extension GashaponMachineModelExtension on GashaponMachineModel {
   /// Returns a user-friendly status string: 'Ongoing' or 'Ended'
   String get displayStatus => isEnded ? 'Ended' : 'Ongoing';
 }
+
+@freezed
+abstract class GashaponRewardModel with _$GashaponRewardModel {
+  const factory GashaponRewardModel({
+    required GashaponRewardWithChancePercentagePublicView apiModel,
+    required String imageUrl,
+  }) = _GashaponRewardModel;
+
+  factory GashaponRewardModel.fromJson(Map<String, dynamic> json) =>
+      _$GashaponRewardModelFromJson(json);
+
+  factory GashaponRewardModel.fromApiModel(
+    GashaponRewardWithChancePercentagePublicView apiModel,
+  ) {
+    return GashaponRewardModel(
+      apiModel: apiModel,
+      imageUrl: ApiUrlHelper.getGashaponItemImageUrl(apiModel.gashaponItem.id),
+    );
+  }
+}
+
+/// Extension to provide convenient access to GashaponRewardPublicView properties
+extension GashaponRewardModelExtension on GashaponRewardModel {
+  /// Get the underlying GashaponRewardPublicView API model
+  GashaponRewardWithChancePercentagePublicView get api => apiModel;
+
+  String get id => api.id;
+
+  /// Get the gashapon item name and chance percentage for UI
+  Object get gashaponItemName => api.gashaponItem.name;
+  double get chancePercentage => api.chancePercentage;
+}
+
+@freezed
+abstract class GashaponRolledRewardItemModel
+    with _$GashaponRolledRewardItemModel {
+  const factory GashaponRolledRewardItemModel({
+    required UserGashaponRewardPublicView apiModel,
+    required String imageUrl,
+  }) = _GashaponRolledRewardItemModel;
+
+  factory GashaponRolledRewardItemModel.fromJson(Map<String, dynamic> json) =>
+      _$GashaponRolledRewardItemModelFromJson(json);
+
+  factory GashaponRolledRewardItemModel.fromApiModel(
+    UserGashaponRewardPublicView apiModel,
+  ) {
+    return GashaponRolledRewardItemModel(
+      apiModel: apiModel,
+      imageUrl: ApiUrlHelper.getGashaponItemImageUrl(
+          apiModel.gashaponReward.gashaponItem.id),
+    );
+  }
+}
+
+/// Extension to provide convenient access to UserGashaponRewardPublicView properties
+extension GashaponRolledRewardItemModelExtension
+    on GashaponRolledRewardItemModel {
+  /// Get the underlying UserGashaponRewardPublicView API model
+  UserGashaponRewardPublicView get api => apiModel;
+
+  String get id => api.id;
+
+  /// Get the gashapon item name for UI
+  Object get gashaponItemName => api.gashaponReward.gashaponItem.name;
+}

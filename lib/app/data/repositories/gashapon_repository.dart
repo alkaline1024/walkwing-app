@@ -29,10 +29,67 @@ class GashaponRepository {
         return Result.error(AppException(response.error!));
       }
     } catch (e) {
-      logger.e('Error fetching gashapon machines: $e');
+      logger.e('Error fetching gashapon machines', error: e);
       return Result.error(
         AppException('Failed to fetch gashapon machines: $e'),
       );
+    }
+  }
+
+  /// Fetch gashapon rewards for a specific gashapon machine
+  Future<Result<List<GashaponRewardModel>>>
+      getGashaponRewardsByGashaponMachineId(String gashaponMachineId) async {
+    try {
+      logger.t(
+        'Fetching gashapon rewards for gashapon machine: $gashaponMachineId ',
+      );
+      final response =
+          await _api.apiV1GashaponMachinesGashaponMachineIdRewardsGet(
+        gashaponMachineId: gashaponMachineId,
+      );
+
+      if (response.isSuccessful && response.body != null) {
+        final rewards = response.body!.map((reward) {
+          return GashaponRewardModel.fromApiModel(reward);
+        }).toList();
+        logger.d(
+            'Fetched ${rewards.length} gashapon rewards for gashapon machine $gashaponMachineId');
+        return Result.ok(rewards);
+      } else {
+        logger.e('API error: ${response.error}');
+        return Result.error(AppException(response.error!));
+      }
+    } catch (e) {
+      logger.e(
+          'Error fetching gashapon rewards for gashapon machine $gashaponMachineId',
+          error: e);
+      return Result.error(AppException('Failed to fetch gashapon rewards: $e'));
+    }
+  }
+
+  /// Roll the gashapon machine
+  Future<Result<GashaponRolledRewardItemModel>> rollGashaponMachine({
+    required String gashaponMachineId,
+  }) async {
+    try {
+      logger.t('Rolling gashapon machine: $gashaponMachineId');
+      final response =
+          await _api.apiV1GashaponMachinesGashaponMachineIdPurchasePost(
+              gashaponMachineId: gashaponMachineId);
+
+      if (response.isSuccessful && response.body != null) {
+        logger.d('Successfully rolled gashapon machine: $gashaponMachineId');
+        final rolledReward = GashaponRolledRewardItemModel.fromApiModel(
+          response.body!,
+        );
+        return Result.ok(rolledReward);
+      } else {
+        logger.e('API error: ${response.error}');
+        return Result.error(AppException(response.error!));
+      }
+    } catch (e) {
+      logger.e('Error rolling gashapon machine: $gashaponMachineId', error: e);
+      return Result.error(AppException('Failed to roll gashapon machine: $e'));
     }
   }
 }

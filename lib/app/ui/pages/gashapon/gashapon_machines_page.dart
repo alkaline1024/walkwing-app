@@ -18,7 +18,7 @@ class GashaponMachinesPage extends GetView<GashaponMachineController> {
           SizedBox(height: 10),
           Padding(
             padding: EdgeInsetsGeometry.symmetric(horizontal: 16),
-            child: Column(children: [_BalanceDisplay()]),
+            child: _BalanceDisplay(),
           ),
           Expanded(
             child: Padding(
@@ -124,7 +124,8 @@ class _GashaponMachineCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        // Implement navigation to gashapon machine details page
+        Get.find<GashaponMachineController>()
+            .navigateToGashaponMachineDetail(gashaponMachine);
       },
       child: Container(
         decoration: BoxDecoration(
