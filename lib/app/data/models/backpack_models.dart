@@ -59,9 +59,40 @@ extension BackpackItemModelExtension on BackpackItemModel {
   }
 
   // Status
+  bool get isRedeemable => apiModel.shopItem.redeemInfo != null;
   bool get isRedeemed => apiModel.redeemed;
-  String get redeemMethod => isRedeemed ? 'Redeemed' : 'Redeem by yourself';
+  // String get redeemMethod => isRedeemed ? 'Redeemed' : 'Redeem by yourself';
+  String get redeemMethod {
+    final info = apiModel.shopItem.redeemInfo;
+    if (info is RedeemInfo) {
+      final method = info.method.toString();
+      if (method == 'scan') {
+        return 'Redeem by staff';
+      }
+      if (method == 'self_redeem') {
+        return 'Redeem by yourself';
+      }
+    }
+    return 'Unredeemable (Shippable Items)';
+  }
+
+  bool get isRedeemByYourself => redeemMethod == 'self_redeem';
   String get shippingStatus => isRedeemed ? 'Shipped' : 'Pending';
+
+  // Redeem location
+  Location? get redeemLocation {
+    final info = apiModel.shopItem.redeemInfo;
+    if (info is RedeemInfo) {
+      return info.location;
+    }
+    return null;
+  }
+
+  double? get redeemLocationLatitude => redeemLocation?.latitude as double?;
+  double? get redeemLocationLongitude => redeemLocation?.longitude as double?;
+  String? get redeemLocationAddress => redeemLocation?.address as String?;
+  double? get redeemLocationRadius => redeemLocation?.radius as double?;
+  String? get redeemLocationUrl => redeemLocation?.locationUrl as String?;
 
   // Display shop name; fallback to id when actual name not available in payload
   String get shopNameDisplay => apiModel.shop.name.getLocalizedName();

@@ -71,7 +71,7 @@ class EditAddressPage extends GetView<EditAddressController> {
                                       MainAxisAlignment.spaceBetween,
                                   children: [
                                     AbortButton(
-                                      onPressed: Get.back<void>,
+                                      onPressed: () => Get.back(result: false),
                                       title: 'Cancel',
                                     ),
                                     SubmitButton(

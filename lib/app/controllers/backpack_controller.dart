@@ -2,15 +2,19 @@ import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/data/models/backpack_models.dart';
 import 'package:walkwing/app/data/repositories/backpack_repository.dart';
+import 'package:walkwing/app/data/repositories/user_repository.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
 class BackpackController extends GetxController {
   BackpackController({
     required BackpackRepository backpackRepository,
-  }) : _backpackRepository = backpackRepository;
+    required UserRepository userRepository,
+  })  : _backpackRepository = backpackRepository,
+        _userRepository = userRepository;
 
   final BackpackRepository _backpackRepository;
+  final UserRepository _userRepository;
 
   // Reactive state
   final RxList<BackpackItemModel> items = <BackpackItemModel>[].obs;
@@ -228,5 +232,9 @@ class BackpackController extends GetxController {
     } catch (e) {
       return null;
     }
+  }
+
+  bool isUserAddressFilled() {
+    return _userRepository.isUserAddressFilled();
   }
 }
