@@ -1,6 +1,4 @@
-import 'dart:convert';
-import 'dart:io';
-
+import 'package:chopper/chopper.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/data/services/api/api_client.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
@@ -88,19 +86,24 @@ class UserRepository {
   }
 
   /// Upload profile image
-  Future<Result<User>> uploadProfileImage(File imageFile) async {
+  Future<Result<User>> uploadProfileImage(String filePath) async {
     try {
-      // Convert file to base64 string for multipart upload
-      final bytes = await imageFile.readAsBytes();
-      final base64String = base64Encode(bytes);
-
-      final body = BodyCreateProfileImageApiV1UsersProfileImagePost(
-        profileImage: base64String,
+      // generated code wrong so build custom one
+      final request = Request(
+        'POST',
+        Uri.parse('/api/v1/users/profile-image'),
+        _api.client.baseUrl,
+        parts: [
+          PartValueFile(
+            'profile_image',
+            filePath,
+          ),
+        ],
+        multipart: true,
       );
+      final response = await _api.client.send<User, User>(request);
 
-      final response = await _api.apiV1UsersProfileImagePost(body: body);
-
-      if (response.isSuccessful) {
+      if (response.isSuccessful && response.body != null) {
         await fetchUser();
         _imageVersion.value++; // Increment version to bust cache
         logger.i('Profile image uploaded successfully');

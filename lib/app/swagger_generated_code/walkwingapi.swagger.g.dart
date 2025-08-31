@@ -1416,7 +1416,6 @@ GashaponReward _$GashaponRewardFromJson(Map<String, dynamic> json) =>
       updatedDate: DateTime.parse(json['updated_date'] as String),
       amount: (json['amount'] as num).toInt(),
       stockAmount: (json['stock_amount'] as num).toInt(),
-      chancePercentage: (json['chance_percentage'] as num).toDouble(),
       gashaponItem:
           GashaponItem.fromJson(json['gashapon_item'] as Map<String, dynamic>),
       gashaponMachine: GashaponMachine.fromJson(
@@ -1430,7 +1429,6 @@ Map<String, dynamic> _$GashaponRewardToJson(GashaponReward instance) =>
       'updated_date': instance.updatedDate.toIso8601String(),
       'amount': instance.amount,
       'stock_amount': instance.stockAmount,
-      'chance_percentage': instance.chancePercentage,
       'gashapon_item': instance.gashaponItem.toJson(),
       'gashapon_machine': instance.gashaponMachine.toJson(),
     };
@@ -1452,6 +1450,34 @@ Map<String, dynamic> _$GashaponRewardPublicViewToJson(
       'created_date': instance.createdDate.toIso8601String(),
       'updated_date': instance.updatedDate.toIso8601String(),
       'gashapon_item': instance.gashaponItem.toJson(),
+    };
+
+GashaponRewardWithChancePercentage _$GashaponRewardWithChancePercentageFromJson(
+        Map<String, dynamic> json) =>
+    GashaponRewardWithChancePercentage(
+      id: json['id'] as String,
+      createdDate: DateTime.parse(json['created_date'] as String),
+      updatedDate: DateTime.parse(json['updated_date'] as String),
+      amount: (json['amount'] as num).toInt(),
+      stockAmount: (json['stock_amount'] as num).toInt(),
+      gashaponItem:
+          GashaponItem.fromJson(json['gashapon_item'] as Map<String, dynamic>),
+      gashaponMachine: GashaponMachine.fromJson(
+          json['gashapon_machine'] as Map<String, dynamic>),
+      chancePercentage: (json['chance_percentage'] as num).toDouble(),
+    );
+
+Map<String, dynamic> _$GashaponRewardWithChancePercentageToJson(
+        GashaponRewardWithChancePercentage instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'created_date': instance.createdDate.toIso8601String(),
+      'updated_date': instance.updatedDate.toIso8601String(),
+      'amount': instance.amount,
+      'stock_amount': instance.stockAmount,
+      'gashapon_item': instance.gashaponItem.toJson(),
+      'gashapon_machine': instance.gashaponMachine.toJson(),
+      'chance_percentage': instance.chancePercentage,
     };
 
 GashaponRewardWithChancePercentagePublicView

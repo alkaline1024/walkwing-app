@@ -343,6 +343,8 @@ abstract class Walkwingapi extends ChopperService {
   ///Get Wallet Transactions
   ///@param wallet_id
   ///@param transaction_type
+  ///@param has_coins
+  ///@param has_carbon_coins
   ///@param started_date
   ///@param ended_date
   ///@param page Page number
@@ -351,6 +353,8 @@ abstract class Walkwingapi extends ChopperService {
   apiV1WalletsWalletIdTransactionsGet({
     required String? walletId,
     String? transactionType,
+    bool? hasCoins,
+    bool? hasCarbonCoins,
     String? startedDate,
     String? endedDate,
     int? page,
@@ -364,6 +368,8 @@ abstract class Walkwingapi extends ChopperService {
     return _apiV1WalletsWalletIdTransactionsGet(
       walletId: walletId,
       transactionType: transactionType,
+      hasCoins: hasCoins,
+      hasCarbonCoins: hasCarbonCoins,
       startedDate: startedDate,
       endedDate: endedDate,
       page: page,
@@ -374,6 +380,8 @@ abstract class Walkwingapi extends ChopperService {
   ///Get Wallet Transactions
   ///@param wallet_id
   ///@param transaction_type
+  ///@param has_coins
+  ///@param has_carbon_coins
   ///@param started_date
   ///@param ended_date
   ///@param page Page number
@@ -383,6 +391,8 @@ abstract class Walkwingapi extends ChopperService {
   _apiV1WalletsWalletIdTransactionsGet({
     @Path('wallet_id') required String? walletId,
     @Query('transaction_type') String? transactionType,
+    @Query('has_coins') bool? hasCoins,
+    @Query('has_carbon_coins') bool? hasCarbonCoins,
     @Query('started_date') String? startedDate,
     @Query('ended_date') String? endedDate,
     @Query('page') int? page,
@@ -1459,13 +1469,13 @@ abstract class Walkwingapi extends ChopperService {
 
   ///Get Gashapon Rewards
   ///@param gashapon_machine_id
-  Future<chopper.Response<List<GashaponReward>>>
+  Future<chopper.Response<List<GashaponRewardWithChancePercentage>>>
   apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsGet({
     required String? gashaponMachineId,
   }) {
     generatedMapping.putIfAbsent(
-      GashaponReward,
-      () => GashaponReward.fromJsonFactory,
+      GashaponRewardWithChancePercentage,
+      () => GashaponRewardWithChancePercentage.fromJsonFactory,
     );
 
     return _apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsGet(
@@ -1479,21 +1489,21 @@ abstract class Walkwingapi extends ChopperService {
     path:
         '/api/v1/back-office/gashapon-machines/{gashapon_machine_id}/gashapon-rewards',
   )
-  Future<chopper.Response<List<GashaponReward>>>
+  Future<chopper.Response<List<GashaponRewardWithChancePercentage>>>
   _apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsGet({
     @Path('gashapon_machine_id') required String? gashaponMachineId,
   });
 
   ///Create Gashapon Reward
   ///@param gashapon_machine_id
-  Future<chopper.Response<GashaponReward>>
+  Future<chopper.Response<GashaponRewardWithChancePercentage>>
   apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsPost({
     required String? gashaponMachineId,
     required CreateGashaponReward? body,
   }) {
     generatedMapping.putIfAbsent(
-      GashaponReward,
-      () => GashaponReward.fromJsonFactory,
+      GashaponRewardWithChancePercentage,
+      () => GashaponRewardWithChancePercentage.fromJsonFactory,
     );
 
     return _apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsPost(
@@ -1509,13 +1519,13 @@ abstract class Walkwingapi extends ChopperService {
         '/api/v1/back-office/gashapon-machines/{gashapon_machine_id}/gashapon-rewards',
     optionalBody: true,
   )
-  Future<chopper.Response<GashaponReward>>
+  Future<chopper.Response<GashaponRewardWithChancePercentage>>
   _apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsPost({
     @Path('gashapon_machine_id') required String? gashaponMachineId,
     @Body() required CreateGashaponReward? body,
   });
 
-  ///Get Gashapon Rewards
+  ///Get Gashapon Rewards List Options
   ///@param gashapon_machine_id
   Future<chopper.Response<List<GashaponReward>>>
   apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsListGet({
@@ -1531,7 +1541,7 @@ abstract class Walkwingapi extends ChopperService {
     );
   }
 
-  ///Get Gashapon Rewards
+  ///Get Gashapon Rewards List Options
   ///@param gashapon_machine_id
   @GET(
     path:
@@ -3386,6 +3396,25 @@ abstract class Walkwingapi extends ChopperService {
     @Path('gashapon_machine_id') required String? gashaponMachineId,
   });
 
+  ///Get Gashapon Item Image
+  ///@param gashapon_item_id
+  Future<chopper.Response>
+  apiV1GashaponItemsGashaponItemIdGashaponItemImageGet({
+    required String? gashaponItemId,
+  }) {
+    return _apiV1GashaponItemsGashaponItemIdGashaponItemImageGet(
+      gashaponItemId: gashaponItemId,
+    );
+  }
+
+  ///Get Gashapon Item Image
+  ///@param gashapon_item_id
+  @GET(path: '/api/v1/gashapon-items/{gashapon_item_id}/gashapon-item-image')
+  Future<chopper.Response>
+  _apiV1GashaponItemsGashaponItemIdGashaponItemImageGet({
+    @Path('gashapon_item_id') required String? gashaponItemId,
+  });
+
   ///Get Introductions
   Future<chopper.Response<List<Introduction>>> apiV1IntroductionsGet() {
     generatedMapping.putIfAbsent(
@@ -3435,24 +3464,40 @@ abstract class Walkwingapi extends ChopperService {
   });
 
   ///Get User Gashapon Rewards
+  ///@param redeem_method
+  ///@param shipping_status
   ///@param page Page number
   ///@param size
   Future<chopper.Response<CustomizedPageUserGashaponRewardPublicView>>
-  apiV1UserGashaponRewardsGet({int? page, int? size}) {
+  apiV1UserGashaponRewardsGet({
+    String? redeemMethod,
+    String? shippingStatus,
+    int? page,
+    int? size,
+  }) {
     generatedMapping.putIfAbsent(
       CustomizedPageUserGashaponRewardPublicView,
       () => CustomizedPageUserGashaponRewardPublicView.fromJsonFactory,
     );
 
-    return _apiV1UserGashaponRewardsGet(page: page, size: size);
+    return _apiV1UserGashaponRewardsGet(
+      redeemMethod: redeemMethod,
+      shippingStatus: shippingStatus,
+      page: page,
+      size: size,
+    );
   }
 
   ///Get User Gashapon Rewards
+  ///@param redeem_method
+  ///@param shipping_status
   ///@param page Page number
   ///@param size
   @GET(path: '/api/v1/user-gashapon-rewards')
   Future<chopper.Response<CustomizedPageUserGashaponRewardPublicView>>
   _apiV1UserGashaponRewardsGet({
+    @Query('redeem_method') String? redeemMethod,
+    @Query('shipping_status') String? shippingStatus,
     @Query('page') int? page,
     @Query('size') int? size,
   });
@@ -10657,7 +10702,6 @@ class GashaponReward {
     required this.updatedDate,
     required this.amount,
     required this.stockAmount,
-    required this.chancePercentage,
     required this.gashaponItem,
     required this.gashaponMachine,
   });
@@ -10678,8 +10722,6 @@ class GashaponReward {
   final int amount;
   @JsonKey(name: 'stock_amount')
   final int stockAmount;
-  @JsonKey(name: 'chance_percentage')
-  final double chancePercentage;
   @JsonKey(name: 'gashapon_item')
   final GashaponItem gashaponItem;
   @JsonKey(name: 'gashapon_machine')
@@ -10709,11 +10751,6 @@ class GashaponReward {
                   other.stockAmount,
                   stockAmount,
                 )) &&
-            (identical(other.chancePercentage, chancePercentage) ||
-                const DeepCollectionEquality().equals(
-                  other.chancePercentage,
-                  chancePercentage,
-                )) &&
             (identical(other.gashaponItem, gashaponItem) ||
                 const DeepCollectionEquality().equals(
                   other.gashaponItem,
@@ -10736,7 +10773,6 @@ class GashaponReward {
       const DeepCollectionEquality().hash(updatedDate) ^
       const DeepCollectionEquality().hash(amount) ^
       const DeepCollectionEquality().hash(stockAmount) ^
-      const DeepCollectionEquality().hash(chancePercentage) ^
       const DeepCollectionEquality().hash(gashaponItem) ^
       const DeepCollectionEquality().hash(gashaponMachine) ^
       runtimeType.hashCode;
@@ -10749,7 +10785,6 @@ extension $GashaponRewardExtension on GashaponReward {
     DateTime? updatedDate,
     int? amount,
     int? stockAmount,
-    double? chancePercentage,
     GashaponItem? gashaponItem,
     GashaponMachine? gashaponMachine,
   }) {
@@ -10759,7 +10794,6 @@ extension $GashaponRewardExtension on GashaponReward {
       updatedDate: updatedDate ?? this.updatedDate,
       amount: amount ?? this.amount,
       stockAmount: stockAmount ?? this.stockAmount,
-      chancePercentage: chancePercentage ?? this.chancePercentage,
       gashaponItem: gashaponItem ?? this.gashaponItem,
       gashaponMachine: gashaponMachine ?? this.gashaponMachine,
     );
@@ -10771,7 +10805,6 @@ extension $GashaponRewardExtension on GashaponReward {
     Wrapped<DateTime>? updatedDate,
     Wrapped<int>? amount,
     Wrapped<int>? stockAmount,
-    Wrapped<double>? chancePercentage,
     Wrapped<GashaponItem>? gashaponItem,
     Wrapped<GashaponMachine>? gashaponMachine,
   }) {
@@ -10781,9 +10814,6 @@ extension $GashaponRewardExtension on GashaponReward {
       updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
       amount: (amount != null ? amount.value : this.amount),
       stockAmount: (stockAmount != null ? stockAmount.value : this.stockAmount),
-      chancePercentage: (chancePercentage != null
-          ? chancePercentage.value
-          : this.chancePercentage),
       gashaponItem: (gashaponItem != null
           ? gashaponItem.value
           : this.gashaponItem),
@@ -10882,6 +10912,154 @@ extension $GashaponRewardPublicViewExtension on GashaponRewardPublicView {
       gashaponItem: (gashaponItem != null
           ? gashaponItem.value
           : this.gashaponItem),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class GashaponRewardWithChancePercentage {
+  const GashaponRewardWithChancePercentage({
+    required this.id,
+    required this.createdDate,
+    required this.updatedDate,
+    required this.amount,
+    required this.stockAmount,
+    required this.gashaponItem,
+    required this.gashaponMachine,
+    required this.chancePercentage,
+  });
+
+  factory GashaponRewardWithChancePercentage.fromJson(
+    Map<String, dynamic> json,
+  ) => _$GashaponRewardWithChancePercentageFromJson(json);
+
+  static const toJsonFactory = _$GashaponRewardWithChancePercentageToJson;
+  Map<String, dynamic> toJson() =>
+      _$GashaponRewardWithChancePercentageToJson(this);
+
+  @JsonKey(name: 'id')
+  final String id;
+  @JsonKey(name: 'created_date')
+  final DateTime createdDate;
+  @JsonKey(name: 'updated_date')
+  final DateTime updatedDate;
+  @JsonKey(name: 'amount')
+  final int amount;
+  @JsonKey(name: 'stock_amount')
+  final int stockAmount;
+  @JsonKey(name: 'gashapon_item')
+  final GashaponItem gashaponItem;
+  @JsonKey(name: 'gashapon_machine')
+  final GashaponMachine gashaponMachine;
+  @JsonKey(name: 'chance_percentage')
+  final double chancePercentage;
+  static const fromJsonFactory = _$GashaponRewardWithChancePercentageFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is GashaponRewardWithChancePercentage &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.createdDate, createdDate) ||
+                const DeepCollectionEquality().equals(
+                  other.createdDate,
+                  createdDate,
+                )) &&
+            (identical(other.updatedDate, updatedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.updatedDate,
+                  updatedDate,
+                )) &&
+            (identical(other.amount, amount) ||
+                const DeepCollectionEquality().equals(other.amount, amount)) &&
+            (identical(other.stockAmount, stockAmount) ||
+                const DeepCollectionEquality().equals(
+                  other.stockAmount,
+                  stockAmount,
+                )) &&
+            (identical(other.gashaponItem, gashaponItem) ||
+                const DeepCollectionEquality().equals(
+                  other.gashaponItem,
+                  gashaponItem,
+                )) &&
+            (identical(other.gashaponMachine, gashaponMachine) ||
+                const DeepCollectionEquality().equals(
+                  other.gashaponMachine,
+                  gashaponMachine,
+                )) &&
+            (identical(other.chancePercentage, chancePercentage) ||
+                const DeepCollectionEquality().equals(
+                  other.chancePercentage,
+                  chancePercentage,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(createdDate) ^
+      const DeepCollectionEquality().hash(updatedDate) ^
+      const DeepCollectionEquality().hash(amount) ^
+      const DeepCollectionEquality().hash(stockAmount) ^
+      const DeepCollectionEquality().hash(gashaponItem) ^
+      const DeepCollectionEquality().hash(gashaponMachine) ^
+      const DeepCollectionEquality().hash(chancePercentage) ^
+      runtimeType.hashCode;
+}
+
+extension $GashaponRewardWithChancePercentageExtension
+    on GashaponRewardWithChancePercentage {
+  GashaponRewardWithChancePercentage copyWith({
+    String? id,
+    DateTime? createdDate,
+    DateTime? updatedDate,
+    int? amount,
+    int? stockAmount,
+    GashaponItem? gashaponItem,
+    GashaponMachine? gashaponMachine,
+    double? chancePercentage,
+  }) {
+    return GashaponRewardWithChancePercentage(
+      id: id ?? this.id,
+      createdDate: createdDate ?? this.createdDate,
+      updatedDate: updatedDate ?? this.updatedDate,
+      amount: amount ?? this.amount,
+      stockAmount: stockAmount ?? this.stockAmount,
+      gashaponItem: gashaponItem ?? this.gashaponItem,
+      gashaponMachine: gashaponMachine ?? this.gashaponMachine,
+      chancePercentage: chancePercentage ?? this.chancePercentage,
+    );
+  }
+
+  GashaponRewardWithChancePercentage copyWithWrapped({
+    Wrapped<String>? id,
+    Wrapped<DateTime>? createdDate,
+    Wrapped<DateTime>? updatedDate,
+    Wrapped<int>? amount,
+    Wrapped<int>? stockAmount,
+    Wrapped<GashaponItem>? gashaponItem,
+    Wrapped<GashaponMachine>? gashaponMachine,
+    Wrapped<double>? chancePercentage,
+  }) {
+    return GashaponRewardWithChancePercentage(
+      id: (id != null ? id.value : this.id),
+      createdDate: (createdDate != null ? createdDate.value : this.createdDate),
+      updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
+      amount: (amount != null ? amount.value : this.amount),
+      stockAmount: (stockAmount != null ? stockAmount.value : this.stockAmount),
+      gashaponItem: (gashaponItem != null
+          ? gashaponItem.value
+          : this.gashaponItem),
+      gashaponMachine: (gashaponMachine != null
+          ? gashaponMachine.value
+          : this.gashaponMachine),
+      chancePercentage: (chancePercentage != null
+          ? chancePercentage.value
+          : this.chancePercentage),
     );
   }
 }
