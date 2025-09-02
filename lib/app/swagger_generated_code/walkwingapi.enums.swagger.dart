@@ -381,10 +381,10 @@ enum RedeemInfoMethod {
   @JsonValue(null)
   swaggerGeneratedUnknown(null),
 
-  @JsonValue('self_redeem')
-  selfRedeem('self_redeem'),
   @JsonValue('scan')
-  scan('scan');
+  scan('scan'),
+  @JsonValue('self_redeem')
+  selfRedeem('self_redeem');
 
   final String? value;
 

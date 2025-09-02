@@ -270,6 +270,8 @@ final class _$Walkwingapi extends Walkwingapi {
       _apiV1WalletsWalletIdTransactionsGet({
     required String? walletId,
     String? transactionType,
+    bool? hasCoins,
+    bool? hasCarbonCoins,
     String? startedDate,
     String? endedDate,
     int? page,
@@ -278,6 +280,8 @@ final class _$Walkwingapi extends Walkwingapi {
     final Uri $url = Uri.parse('/api/v1/wallets/${walletId}/transactions');
     final Map<String, dynamic> $params = <String, dynamic>{
       'transaction_type': transactionType,
+      'has_coins': hasCoins,
+      'has_carbon_coins': hasCarbonCoins,
       'started_date': startedDate,
       'ended_date': endedDate,
       'page': page,
@@ -1077,7 +1081,7 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
-  Future<Response<List<GashaponReward>>>
+  Future<Response<List<GashaponRewardWithChancePercentage>>>
       _apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsGet(
           {required String? gashaponMachineId}) {
     final Uri $url = Uri.parse(
@@ -1087,11 +1091,12 @@ final class _$Walkwingapi extends Walkwingapi {
       $url,
       client.baseUrl,
     );
-    return client.send<List<GashaponReward>, GashaponReward>($request);
+    return client.send<List<GashaponRewardWithChancePercentage>,
+        GashaponRewardWithChancePercentage>($request);
   }
 
   @override
-  Future<Response<GashaponReward>>
+  Future<Response<GashaponRewardWithChancePercentage>>
       _apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsPost({
     required String? gashaponMachineId,
     required CreateGashaponReward? body,
@@ -1105,7 +1110,8 @@ final class _$Walkwingapi extends Walkwingapi {
       client.baseUrl,
       body: $body,
     );
-    return client.send<GashaponReward, GashaponReward>($request);
+    return client.send<GashaponRewardWithChancePercentage,
+        GashaponRewardWithChancePercentage>($request);
   }
 
   @override
@@ -2471,6 +2477,20 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
+  Future<Response<dynamic>>
+      _apiV1GashaponItemsGashaponItemIdGashaponItemImageGet(
+          {required String? gashaponItemId}) {
+    final Uri $url = Uri.parse(
+        '/api/v1/gashapon-items/${gashaponItemId}/gashapon-item-image');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<dynamic, dynamic>($request);
+  }
+
+  @override
   Future<Response<List<Introduction>>> _apiV1IntroductionsGet() {
     final Uri $url = Uri.parse('/api/v1/introductions');
     final Request $request = Request(
@@ -2510,11 +2530,15 @@ final class _$Walkwingapi extends Walkwingapi {
   @override
   Future<Response<CustomizedPageUserGashaponRewardPublicView>>
       _apiV1UserGashaponRewardsGet({
+    String? redeemMethod,
+    String? shippingStatus,
     int? page,
     int? size,
   }) {
     final Uri $url = Uri.parse('/api/v1/user-gashapon-rewards');
     final Map<String, dynamic> $params = <String, dynamic>{
+      'redeem_method': redeemMethod,
+      'shipping_status': shippingStatus,
       'page': page,
       'size': size,
     };
