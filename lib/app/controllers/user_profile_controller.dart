@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:walkwing/app/controllers/username_login_controller.dart';
@@ -134,8 +132,7 @@ class UserProfileController extends GetxController {
       );
 
       if (pickedFile != null) {
-        final imageFile = File(pickedFile.path);
-        await _uploadProfileImage(imageFile);
+        await _uploadProfileImage(pickedFile.path);
       }
     } catch (e) {
       logger.e('Error picking image from camera: $e');
@@ -162,8 +159,7 @@ class UserProfileController extends GetxController {
       );
 
       if (pickedFile != null) {
-        final imageFile = File(pickedFile.path);
-        await _uploadProfileImage(imageFile);
+        await _uploadProfileImage(pickedFile.path);
       }
     } catch (e) {
       logger.e('Error picking image from gallery: $e');
@@ -180,9 +176,9 @@ class UserProfileController extends GetxController {
   }
 
   /// Upload profile image to backend
-  Future<void> _uploadProfileImage(File imageFile) async {
+  Future<void> _uploadProfileImage(String imagePath) async {
     try {
-      final result = await _userRepository.uploadProfileImage(imageFile);
+      final result = await _userRepository.uploadProfileImage(imagePath);
 
       if (result is Ok<User>) {
         Get.snackbar(

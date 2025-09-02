@@ -151,10 +151,23 @@ abstract class Walkwingapi extends ChopperService {
     @Body() required BackOfficeUserSetupPassword? body,
   });
 
-  ///Get Banners
+  ///Get Wallet Transactions
+  ///@param wallet_id
+  ///@param transaction_type
+  ///@param has_coins
+  ///@param has_carbon_coins
+  ///@param started_date
+  ///@param ended_date
   ///@param page Page number
   ///@param size
-  Future<chopper.Response<CustomizedPageBanner>> apiV1BackOfficeBannersGet({
+  Future<chopper.Response<CustomizedPageWalletTransaction>>
+  apiV1WalletsWalletIdTransactionsGet({
+    required String? walletId,
+    String? transactionType,
+    bool? hasCoins,
+    bool? hasCarbonCoins,
+    String? startedDate,
+    String? endedDate,
     int? page,
     int? size,
   }) {
@@ -163,14 +176,36 @@ abstract class Walkwingapi extends ChopperService {
       () => CustomizedPageBanner.fromJsonFactory,
     );
 
-    return _apiV1BackOfficeBannersGet(page: page, size: size);
+    return _apiV1WalletsWalletIdTransactionsGet(
+      walletId: walletId,
+      transactionType: transactionType,
+      hasCoins: hasCoins,
+      hasCarbonCoins: hasCarbonCoins,
+      startedDate: startedDate,
+      endedDate: endedDate,
+      page: page,
+      size: size,
+    );
   }
 
-  ///Get Banners
+  ///Get Wallet Transactions
+  ///@param wallet_id
+  ///@param transaction_type
+  ///@param has_coins
+  ///@param has_carbon_coins
+  ///@param started_date
+  ///@param ended_date
   ///@param page Page number
   ///@param size
-  @GET(path: '/api/v1/back-office/banners')
-  Future<chopper.Response<CustomizedPageBanner>> _apiV1BackOfficeBannersGet({
+  @GET(path: '/api/v1/wallets/{wallet_id}/transactions')
+  Future<chopper.Response<CustomizedPageWalletTransaction>>
+  _apiV1WalletsWalletIdTransactionsGet({
+    @Path('wallet_id') required String? walletId,
+    @Query('transaction_type') String? transactionType,
+    @Query('has_coins') bool? hasCoins,
+    @Query('has_carbon_coins') bool? hasCarbonCoins,
+    @Query('started_date') String? startedDate,
+    @Query('ended_date') String? endedDate,
     @Query('page') int? page,
     @Query('size') int? size,
   });
@@ -3569,6 +3604,242 @@ abstract class Walkwingapi extends ChopperService {
   @DELETE(path: '/api/v1/auth/{request_id}/cancel_otp')
   Future<chopper.Response> _apiV1AuthRequestIdCancelOtpDelete({
     @Path('request_id') required String? requestId,
+  });
+
+  ///Get User Gashapon Rewards
+  ///@param redeem_method
+  ///@param shipping_status
+  ///@param page Page number
+  ///@param size
+  Future<chopper.Response<CustomizedPageUserGashaponRewardPublicView>>
+  apiV1UserGashaponRewardsGet({
+    String? redeemMethod,
+    String? shippingStatus,
+    int? page,
+    int? size,
+  }) {
+    generatedMapping.putIfAbsent(
+      CustomizedPageUserShopItem,
+      () => CustomizedPageUserShopItem.fromJsonFactory,
+    );
+
+    return _apiV1UserShopItemsGet(page: page, size: size);
+  }
+
+  ///Get User Shop Items
+  ///@param page Page number
+  ///@param size
+  @GET(path: '/api/v1/user-shop-items')
+  Future<chopper.Response<CustomizedPageUserShopItem>> _apiV1UserShopItemsGet({
+    @Query('page') int? page,
+    @Query('size') int? size,
+  });
+
+  ///Self Redeem
+  ///@param user_shop_item_id
+  Future<chopper.Response<UserShopItem>>
+  apiV1UserShopItemsUserShopItemIdRedeemPost({
+    required String? userShopItemId,
+  }) {
+    generatedMapping.putIfAbsent(
+      UserShopItem,
+      () => UserShopItem.fromJsonFactory,
+    );
+
+    return _apiV1UserShopItemsUserShopItemIdRedeemPost(
+      userShopItemId: userShopItemId,
+    );
+  }
+
+  ///Self Redeem
+  ///@param user_shop_item_id
+  @POST(
+    path: '/api/v1/user-shop-items/{user_shop_item_id}/redeem',
+    optionalBody: true,
+  )
+  Future<chopper.Response<UserShopItem>>
+  _apiV1UserShopItemsUserShopItemIdRedeemPost({
+    @Path('user_shop_item_id') required String? userShopItemId,
+  });
+
+  ///Get Published Gashapon Machines
+  Future<chopper.Response<List<GashaponMachinePublicView>>>
+  apiV1GashaponMachinesGet() {
+    generatedMapping.putIfAbsent(
+      GashaponMachinePublicView,
+      () => GashaponMachinePublicView.fromJsonFactory,
+    );
+
+    return _apiV1GashaponMachinesGet();
+  }
+
+  ///Get Published Gashapon Machines
+  @GET(path: '/api/v1/gashapon-machines')
+  Future<chopper.Response<List<GashaponMachinePublicView>>>
+  _apiV1GashaponMachinesGet();
+
+  ///Get Published Gashapon Machine By Id
+  ///@param gashapon_machine_id
+  Future<chopper.Response<GashaponMachinePublicView>>
+  apiV1GashaponMachinesGashaponMachineIdGet({
+    required String? gashaponMachineId,
+  }) {
+    generatedMapping.putIfAbsent(
+      GashaponMachinePublicView,
+      () => GashaponMachinePublicView.fromJsonFactory,
+    );
+
+    return _apiV1GashaponMachinesGashaponMachineIdGet(
+      gashaponMachineId: gashaponMachineId,
+    );
+  }
+
+  ///Get Published Gashapon Machine By Id
+  ///@param gashapon_machine_id
+  @GET(path: '/api/v1/gashapon-machines/{gashapon_machine_id}')
+  Future<chopper.Response<GashaponMachinePublicView>>
+  _apiV1GashaponMachinesGashaponMachineIdGet({
+    @Path('gashapon_machine_id') required String? gashaponMachineId,
+  });
+
+  ///Get Published Gashapon Machine Image
+  ///@param gashapon_machine_id
+  Future<chopper.Response>
+  apiV1GashaponMachinesGashaponMachineIdGashaponMachineImageGet({
+    required String? gashaponMachineId,
+  }) {
+    return _apiV1GashaponMachinesGashaponMachineIdGashaponMachineImageGet(
+      gashaponMachineId: gashaponMachineId,
+    );
+  }
+
+  ///Get Published Gashapon Machine Image
+  ///@param gashapon_machine_id
+  @GET(
+    path:
+        '/api/v1/gashapon-machines/{gashapon_machine_id}/gashapon-machine-image',
+  )
+  Future<chopper.Response>
+  _apiV1GashaponMachinesGashaponMachineIdGashaponMachineImageGet({
+    @Path('gashapon_machine_id') required String? gashaponMachineId,
+  });
+
+  ///Get Gashapon Machine Rewards
+  ///@param gashapon_machine_id
+  Future<chopper.Response<List<GashaponRewardWithChancePercentagePublicView>>>
+  apiV1GashaponMachinesGashaponMachineIdRewardsGet({
+    required String? gashaponMachineId,
+  }) {
+    generatedMapping.putIfAbsent(
+      GashaponRewardWithChancePercentagePublicView,
+      () => GashaponRewardWithChancePercentagePublicView.fromJsonFactory,
+    );
+
+    return _apiV1GashaponMachinesGashaponMachineIdRewardsGet(
+      gashaponMachineId: gashaponMachineId,
+    );
+  }
+
+  ///Get Gashapon Machine Rewards
+  ///@param gashapon_machine_id
+  @GET(path: '/api/v1/gashapon-machines/{gashapon_machine_id}/rewards')
+  Future<chopper.Response<List<GashaponRewardWithChancePercentagePublicView>>>
+  _apiV1GashaponMachinesGashaponMachineIdRewardsGet({
+    @Path('gashapon_machine_id') required String? gashaponMachineId,
+  });
+
+  ///Purchase Gashapon Machine
+  ///@param gashapon_machine_id
+  Future<chopper.Response<UserGashaponRewardPublicView>>
+  apiV1GashaponMachinesGashaponMachineIdPurchasePost({
+    required String? gashaponMachineId,
+  }) {
+    generatedMapping.putIfAbsent(
+      UserGashaponRewardPublicView,
+      () => UserGashaponRewardPublicView.fromJsonFactory,
+    );
+
+    return _apiV1GashaponMachinesGashaponMachineIdPurchasePost(
+      gashaponMachineId: gashaponMachineId,
+    );
+  }
+
+  ///Purchase Gashapon Machine
+  ///@param gashapon_machine_id
+  @POST(
+    path: '/api/v1/gashapon-machines/{gashapon_machine_id}/purchase',
+    optionalBody: true,
+  )
+  Future<chopper.Response<UserGashaponRewardPublicView>>
+  _apiV1GashaponMachinesGashaponMachineIdPurchasePost({
+    @Path('gashapon_machine_id') required String? gashaponMachineId,
+  });
+
+  ///Get Gashapon Item Image
+  ///@param gashapon_item_id
+  Future<chopper.Response>
+  apiV1GashaponItemsGashaponItemIdGashaponItemImageGet({
+    required String? gashaponItemId,
+  }) {
+    return _apiV1GashaponItemsGashaponItemIdGashaponItemImageGet(
+      gashaponItemId: gashaponItemId,
+    );
+  }
+
+  ///Get Gashapon Item Image
+  ///@param gashapon_item_id
+  @GET(path: '/api/v1/gashapon-items/{gashapon_item_id}/gashapon-item-image')
+  Future<chopper.Response>
+  _apiV1GashaponItemsGashaponItemIdGashaponItemImageGet({
+    @Path('gashapon_item_id') required String? gashaponItemId,
+  });
+
+  ///Get Introductions
+  Future<chopper.Response<List<Introduction>>> apiV1IntroductionsGet() {
+    generatedMapping.putIfAbsent(
+      Introduction,
+      () => Introduction.fromJsonFactory,
+    );
+
+    return _apiV1IntroductionsGet();
+  }
+
+  ///Get Introductions
+  @GET(path: '/api/v1/introductions')
+  Future<chopper.Response<List<Introduction>>> _apiV1IntroductionsGet();
+
+  ///Get Introduction Image File
+  ///@param introduction_id
+  Future<chopper.Response> apiV1IntroductionsIntroductionIdImageFileGet({
+    required String? introductionId,
+  }) {
+    return _apiV1IntroductionsIntroductionIdImageFileGet(
+      introductionId: introductionId,
+    );
+  }
+
+  ///Get Introduction Image File
+  ///@param introduction_id
+  @GET(path: '/api/v1/introductions/{introduction_id}/image-file')
+  Future<chopper.Response> _apiV1IntroductionsIntroductionIdImageFileGet({
+    @Path('introduction_id') required String? introductionId,
+  });
+
+  ///Get Introduction Video File
+  ///@param introduction_id
+  Future<chopper.Response> apiV1IntroductionsIntroductionIdVideoFileGet({
+    required String? introductionId,
+  }) {
+    return _apiV1IntroductionsIntroductionIdVideoFileGet(
+      introductionId: introductionId,
+    );
+  }
+
+  ///Get Introduction Video File
+  ///@param introduction_id
+  @GET(path: '/api/v1/introductions/{introduction_id}/video-file')
+  Future<chopper.Response> _apiV1IntroductionsIntroductionIdVideoFileGet({
+    @Path('introduction_id') required String? introductionId,
   });
 
   ///Get User Gashapon Rewards

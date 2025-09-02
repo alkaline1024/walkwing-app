@@ -398,11 +398,27 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
-  Future<Response<ChallengeTeam>>
-      _apiV1BackOfficeChallengeTeamsChallengeTeamIdGet(
-          {required String? challengeTeamId}) {
-    final Uri $url =
-        Uri.parse('/api/v1/back-office/challenge-teams/${challengeTeamId}');
+  Future<Response<CustomizedPageWalletTransaction>>
+      _apiV1WalletsWalletIdTransactionsGet({
+    required String? walletId,
+    String? transactionType,
+    bool? hasCoins,
+    bool? hasCarbonCoins,
+    String? startedDate,
+    String? endedDate,
+    int? page,
+    int? size,
+  }) {
+    final Uri $url = Uri.parse('/api/v1/wallets/${walletId}/transactions');
+    final Map<String, dynamic> $params = <String, dynamic>{
+      'transaction_type': transactionType,
+      'has_coins': hasCoins,
+      'has_carbon_coins': hasCarbonCoins,
+      'started_date': startedDate,
+      'ended_date': endedDate,
+      'page': page,
+      'size': size,
+    };
     final Request $request = Request(
       'GET',
       $url,
@@ -1147,34 +1163,28 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
-  Future<Response<dynamic>> _apiV1BackOfficeScanRedeemPost(
-      {required ScanRequest? body}) {
-    final Uri $url = Uri.parse('/api/v1/back-office/scan/redeem');
-    final $body = body;
-    final Request $request = Request(
-      'POST',
-      $url,
-      client.baseUrl,
-      body: $body,
-    );
-    return client.send<dynamic, dynamic>($request);
-  }
-
-  @override
-  Future<Response<StepMission>> _apiV1BackOfficeSettingsDailyMissionGet() {
-    final Uri $url = Uri.parse('/api/v1/back-office/settings/daily-mission');
+  Future<Response<List<GashaponRewardWithChancePercentage>>>
+      _apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsGet(
+          {required String? gashaponMachineId}) {
+    final Uri $url = Uri.parse(
+        '/api/v1/back-office/gashapon-machines/${gashaponMachineId}/gashapon-rewards');
     final Request $request = Request(
       'GET',
       $url,
       client.baseUrl,
     );
-    return client.send<StepMission, StepMission>($request);
+    return client.send<List<GashaponRewardWithChancePercentage>,
+        GashaponRewardWithChancePercentage>($request);
   }
 
   @override
-  Future<Response<StepMission>> _apiV1BackOfficeSettingsDailyMissionPut(
-      {required CreateStepMission? body}) {
-    final Uri $url = Uri.parse('/api/v1/back-office/settings/daily-mission');
+  Future<Response<GashaponRewardWithChancePercentage>>
+      _apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsPost({
+    required String? gashaponMachineId,
+    required CreateGashaponReward? body,
+  }) {
+    final Uri $url = Uri.parse(
+        '/api/v1/back-office/gashapon-machines/${gashaponMachineId}/gashapon-rewards');
     final $body = body;
     final Request $request = Request(
       'PUT',
@@ -1182,7 +1192,8 @@ final class _$Walkwingapi extends Walkwingapi {
       client.baseUrl,
       body: $body,
     );
-    return client.send<StepMission, StepMission>($request);
+    return client.send<GashaponRewardWithChancePercentage,
+        GashaponRewardWithChancePercentage>($request);
   }
 
   @override
@@ -2540,6 +2551,20 @@ final class _$Walkwingapi extends Walkwingapi {
       body: $body,
     );
     return client.send<AccessTokenResponse, AccessTokenResponse>($request);
+  }
+
+  @override
+  Future<Response<dynamic>>
+      _apiV1GashaponItemsGashaponItemIdGashaponItemImageGet(
+          {required String? gashaponItemId}) {
+    final Uri $url = Uri.parse(
+        '/api/v1/gashapon-items/${gashaponItemId}/gashapon-item-image');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<dynamic, dynamic>($request);
   }
 
   @override
