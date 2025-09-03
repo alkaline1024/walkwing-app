@@ -151,23 +151,10 @@ abstract class Walkwingapi extends ChopperService {
     @Body() required BackOfficeUserSetupPassword? body,
   });
 
-  ///Get Wallet Transactions
-  ///@param wallet_id
-  ///@param transaction_type
-  ///@param has_coins
-  ///@param has_carbon_coins
-  ///@param started_date
-  ///@param ended_date
+  ///Get Banners
   ///@param page Page number
   ///@param size
-  Future<chopper.Response<CustomizedPageWalletTransaction>>
-  apiV1WalletsWalletIdTransactionsGet({
-    required String? walletId,
-    String? transactionType,
-    bool? hasCoins,
-    bool? hasCarbonCoins,
-    String? startedDate,
-    String? endedDate,
+  Future<chopper.Response<CustomizedPageBanner>> apiV1BackOfficeBannersGet({
     int? page,
     int? size,
   }) {
@@ -176,36 +163,14 @@ abstract class Walkwingapi extends ChopperService {
       () => CustomizedPageBanner.fromJsonFactory,
     );
 
-    return _apiV1WalletsWalletIdTransactionsGet(
-      walletId: walletId,
-      transactionType: transactionType,
-      hasCoins: hasCoins,
-      hasCarbonCoins: hasCarbonCoins,
-      startedDate: startedDate,
-      endedDate: endedDate,
-      page: page,
-      size: size,
-    );
+    return _apiV1BackOfficeBannersGet(page: page, size: size);
   }
 
-  ///Get Wallet Transactions
-  ///@param wallet_id
-  ///@param transaction_type
-  ///@param has_coins
-  ///@param has_carbon_coins
-  ///@param started_date
-  ///@param ended_date
+  ///Get Banners
   ///@param page Page number
   ///@param size
-  @GET(path: '/api/v1/wallets/{wallet_id}/transactions')
-  Future<chopper.Response<CustomizedPageWalletTransaction>>
-  _apiV1WalletsWalletIdTransactionsGet({
-    @Path('wallet_id') required String? walletId,
-    @Query('transaction_type') String? transactionType,
-    @Query('has_coins') bool? hasCoins,
-    @Query('has_carbon_coins') bool? hasCarbonCoins,
-    @Query('started_date') String? startedDate,
-    @Query('ended_date') String? endedDate,
+  @GET(path: '/api/v1/back-office/banners')
+  Future<chopper.Response<CustomizedPageBanner>> _apiV1BackOfficeBannersGet({
     @Query('page') int? page,
     @Query('size') int? size,
   });
@@ -3619,242 +3584,6 @@ abstract class Walkwingapi extends ChopperService {
     int? size,
   }) {
     generatedMapping.putIfAbsent(
-      CustomizedPageUserShopItem,
-      () => CustomizedPageUserShopItem.fromJsonFactory,
-    );
-
-    return _apiV1UserShopItemsGet(page: page, size: size);
-  }
-
-  ///Get User Shop Items
-  ///@param page Page number
-  ///@param size
-  @GET(path: '/api/v1/user-shop-items')
-  Future<chopper.Response<CustomizedPageUserShopItem>> _apiV1UserShopItemsGet({
-    @Query('page') int? page,
-    @Query('size') int? size,
-  });
-
-  ///Self Redeem
-  ///@param user_shop_item_id
-  Future<chopper.Response<UserShopItem>>
-  apiV1UserShopItemsUserShopItemIdRedeemPost({
-    required String? userShopItemId,
-  }) {
-    generatedMapping.putIfAbsent(
-      UserShopItem,
-      () => UserShopItem.fromJsonFactory,
-    );
-
-    return _apiV1UserShopItemsUserShopItemIdRedeemPost(
-      userShopItemId: userShopItemId,
-    );
-  }
-
-  ///Self Redeem
-  ///@param user_shop_item_id
-  @POST(
-    path: '/api/v1/user-shop-items/{user_shop_item_id}/redeem',
-    optionalBody: true,
-  )
-  Future<chopper.Response<UserShopItem>>
-  _apiV1UserShopItemsUserShopItemIdRedeemPost({
-    @Path('user_shop_item_id') required String? userShopItemId,
-  });
-
-  ///Get Published Gashapon Machines
-  Future<chopper.Response<List<GashaponMachinePublicView>>>
-  apiV1GashaponMachinesGet() {
-    generatedMapping.putIfAbsent(
-      GashaponMachinePublicView,
-      () => GashaponMachinePublicView.fromJsonFactory,
-    );
-
-    return _apiV1GashaponMachinesGet();
-  }
-
-  ///Get Published Gashapon Machines
-  @GET(path: '/api/v1/gashapon-machines')
-  Future<chopper.Response<List<GashaponMachinePublicView>>>
-  _apiV1GashaponMachinesGet();
-
-  ///Get Published Gashapon Machine By Id
-  ///@param gashapon_machine_id
-  Future<chopper.Response<GashaponMachinePublicView>>
-  apiV1GashaponMachinesGashaponMachineIdGet({
-    required String? gashaponMachineId,
-  }) {
-    generatedMapping.putIfAbsent(
-      GashaponMachinePublicView,
-      () => GashaponMachinePublicView.fromJsonFactory,
-    );
-
-    return _apiV1GashaponMachinesGashaponMachineIdGet(
-      gashaponMachineId: gashaponMachineId,
-    );
-  }
-
-  ///Get Published Gashapon Machine By Id
-  ///@param gashapon_machine_id
-  @GET(path: '/api/v1/gashapon-machines/{gashapon_machine_id}')
-  Future<chopper.Response<GashaponMachinePublicView>>
-  _apiV1GashaponMachinesGashaponMachineIdGet({
-    @Path('gashapon_machine_id') required String? gashaponMachineId,
-  });
-
-  ///Get Published Gashapon Machine Image
-  ///@param gashapon_machine_id
-  Future<chopper.Response>
-  apiV1GashaponMachinesGashaponMachineIdGashaponMachineImageGet({
-    required String? gashaponMachineId,
-  }) {
-    return _apiV1GashaponMachinesGashaponMachineIdGashaponMachineImageGet(
-      gashaponMachineId: gashaponMachineId,
-    );
-  }
-
-  ///Get Published Gashapon Machine Image
-  ///@param gashapon_machine_id
-  @GET(
-    path:
-        '/api/v1/gashapon-machines/{gashapon_machine_id}/gashapon-machine-image',
-  )
-  Future<chopper.Response>
-  _apiV1GashaponMachinesGashaponMachineIdGashaponMachineImageGet({
-    @Path('gashapon_machine_id') required String? gashaponMachineId,
-  });
-
-  ///Get Gashapon Machine Rewards
-  ///@param gashapon_machine_id
-  Future<chopper.Response<List<GashaponRewardWithChancePercentagePublicView>>>
-  apiV1GashaponMachinesGashaponMachineIdRewardsGet({
-    required String? gashaponMachineId,
-  }) {
-    generatedMapping.putIfAbsent(
-      GashaponRewardWithChancePercentagePublicView,
-      () => GashaponRewardWithChancePercentagePublicView.fromJsonFactory,
-    );
-
-    return _apiV1GashaponMachinesGashaponMachineIdRewardsGet(
-      gashaponMachineId: gashaponMachineId,
-    );
-  }
-
-  ///Get Gashapon Machine Rewards
-  ///@param gashapon_machine_id
-  @GET(path: '/api/v1/gashapon-machines/{gashapon_machine_id}/rewards')
-  Future<chopper.Response<List<GashaponRewardWithChancePercentagePublicView>>>
-  _apiV1GashaponMachinesGashaponMachineIdRewardsGet({
-    @Path('gashapon_machine_id') required String? gashaponMachineId,
-  });
-
-  ///Purchase Gashapon Machine
-  ///@param gashapon_machine_id
-  Future<chopper.Response<UserGashaponRewardPublicView>>
-  apiV1GashaponMachinesGashaponMachineIdPurchasePost({
-    required String? gashaponMachineId,
-  }) {
-    generatedMapping.putIfAbsent(
-      UserGashaponRewardPublicView,
-      () => UserGashaponRewardPublicView.fromJsonFactory,
-    );
-
-    return _apiV1GashaponMachinesGashaponMachineIdPurchasePost(
-      gashaponMachineId: gashaponMachineId,
-    );
-  }
-
-  ///Purchase Gashapon Machine
-  ///@param gashapon_machine_id
-  @POST(
-    path: '/api/v1/gashapon-machines/{gashapon_machine_id}/purchase',
-    optionalBody: true,
-  )
-  Future<chopper.Response<UserGashaponRewardPublicView>>
-  _apiV1GashaponMachinesGashaponMachineIdPurchasePost({
-    @Path('gashapon_machine_id') required String? gashaponMachineId,
-  });
-
-  ///Get Gashapon Item Image
-  ///@param gashapon_item_id
-  Future<chopper.Response>
-  apiV1GashaponItemsGashaponItemIdGashaponItemImageGet({
-    required String? gashaponItemId,
-  }) {
-    return _apiV1GashaponItemsGashaponItemIdGashaponItemImageGet(
-      gashaponItemId: gashaponItemId,
-    );
-  }
-
-  ///Get Gashapon Item Image
-  ///@param gashapon_item_id
-  @GET(path: '/api/v1/gashapon-items/{gashapon_item_id}/gashapon-item-image')
-  Future<chopper.Response>
-  _apiV1GashaponItemsGashaponItemIdGashaponItemImageGet({
-    @Path('gashapon_item_id') required String? gashaponItemId,
-  });
-
-  ///Get Introductions
-  Future<chopper.Response<List<Introduction>>> apiV1IntroductionsGet() {
-    generatedMapping.putIfAbsent(
-      Introduction,
-      () => Introduction.fromJsonFactory,
-    );
-
-    return _apiV1IntroductionsGet();
-  }
-
-  ///Get Introductions
-  @GET(path: '/api/v1/introductions')
-  Future<chopper.Response<List<Introduction>>> _apiV1IntroductionsGet();
-
-  ///Get Introduction Image File
-  ///@param introduction_id
-  Future<chopper.Response> apiV1IntroductionsIntroductionIdImageFileGet({
-    required String? introductionId,
-  }) {
-    return _apiV1IntroductionsIntroductionIdImageFileGet(
-      introductionId: introductionId,
-    );
-  }
-
-  ///Get Introduction Image File
-  ///@param introduction_id
-  @GET(path: '/api/v1/introductions/{introduction_id}/image-file')
-  Future<chopper.Response> _apiV1IntroductionsIntroductionIdImageFileGet({
-    @Path('introduction_id') required String? introductionId,
-  });
-
-  ///Get Introduction Video File
-  ///@param introduction_id
-  Future<chopper.Response> apiV1IntroductionsIntroductionIdVideoFileGet({
-    required String? introductionId,
-  }) {
-    return _apiV1IntroductionsIntroductionIdVideoFileGet(
-      introductionId: introductionId,
-    );
-  }
-
-  ///Get Introduction Video File
-  ///@param introduction_id
-  @GET(path: '/api/v1/introductions/{introduction_id}/video-file')
-  Future<chopper.Response> _apiV1IntroductionsIntroductionIdVideoFileGet({
-    @Path('introduction_id') required String? introductionId,
-  });
-
-  ///Get User Gashapon Rewards
-  ///@param redeem_method
-  ///@param shipping_status
-  ///@param page Page number
-  ///@param size
-  Future<chopper.Response<CustomizedPageUserGashaponRewardPublicView>>
-  apiV1UserGashaponRewardsGet({
-    String? redeemMethod,
-    String? shippingStatus,
-    int? page,
-    int? size,
-  }) {
-    generatedMapping.putIfAbsent(
       CustomizedPageUserGashaponRewardPublicView,
       () => CustomizedPageUserGashaponRewardPublicView.fromJsonFactory,
     );
@@ -3881,10 +3610,10 @@ abstract class Walkwingapi extends ChopperService {
     @Query('size') int? size,
   });
 
-  ///Self Redeem
+  ///Request To Redeem
   ///@param user_gashapon_reward_id
   Future<chopper.Response<UserGashaponRewardPublicView>>
-  apiV1UserGashaponRewardsUserGashaponRewardIdRedeemPost({
+  apiV1UserGashaponRewardsUserGashaponRewardIdRequestToRedeemPost({
     required String? userGashaponRewardId,
   }) {
     generatedMapping.putIfAbsent(
@@ -3892,19 +3621,20 @@ abstract class Walkwingapi extends ChopperService {
       () => UserGashaponRewardPublicView.fromJsonFactory,
     );
 
-    return _apiV1UserGashaponRewardsUserGashaponRewardIdRedeemPost(
+    return _apiV1UserGashaponRewardsUserGashaponRewardIdRequestToRedeemPost(
       userGashaponRewardId: userGashaponRewardId,
     );
   }
 
-  ///Self Redeem
+  ///Request To Redeem
   ///@param user_gashapon_reward_id
   @POST(
-    path: '/api/v1/user-gashapon-rewards/{user_gashapon_reward_id}/redeem',
+    path:
+        '/api/v1/user-gashapon-rewards/{user_gashapon_reward_id}/request-to-redeem',
     optionalBody: true,
   )
   Future<chopper.Response<UserGashaponRewardPublicView>>
-  _apiV1UserGashaponRewardsUserGashaponRewardIdRedeemPost({
+  _apiV1UserGashaponRewardsUserGashaponRewardIdRequestToRedeemPost({
     @Path('user_gashapon_reward_id') required String? userGashaponRewardId,
   });
 
@@ -3987,10 +3717,10 @@ abstract class Walkwingapi extends ChopperService {
   Future<chopper.Response<CustomizedPageUserShopItemPublicView>>
   _apiV1UserShopItemsGet({@Query('page') int? page, @Query('size') int? size});
 
-  ///Self Redeem
+  ///Request To Redeem
   ///@param user_shop_item_id
   Future<chopper.Response<UserShopItemPublicView>>
-  apiV1UserShopItemsUserShopItemIdRedeemPost({
+  apiV1UserShopItemsUserShopItemIdRequestToRedeemPost({
     required String? userShopItemId,
   }) {
     generatedMapping.putIfAbsent(
@@ -3998,19 +3728,19 @@ abstract class Walkwingapi extends ChopperService {
       () => UserShopItemPublicView.fromJsonFactory,
     );
 
-    return _apiV1UserShopItemsUserShopItemIdRedeemPost(
+    return _apiV1UserShopItemsUserShopItemIdRequestToRedeemPost(
       userShopItemId: userShopItemId,
     );
   }
 
-  ///Self Redeem
+  ///Request To Redeem
   ///@param user_shop_item_id
   @POST(
-    path: '/api/v1/user-shop-items/{user_shop_item_id}/redeem',
+    path: '/api/v1/user-shop-items/{user_shop_item_id}/request-to-redeem',
     optionalBody: true,
   )
   Future<chopper.Response<UserShopItemPublicView>>
-  _apiV1UserShopItemsUserShopItemIdRedeemPost({
+  _apiV1UserShopItemsUserShopItemIdRequestToRedeemPost({
     @Path('user_shop_item_id') required String? userShopItemId,
   });
 
@@ -15618,6 +15348,8 @@ class UserGashaponReward {
     required this.user,
     required this.redeemed,
     this.redeemedDate,
+    this.redeemCode,
+    this.redeemCodeExpiredDate,
     this.redeemToken,
     this.shippingInfo,
     this.requestedShipDate,
@@ -15641,6 +15373,10 @@ class UserGashaponReward {
   final bool redeemed;
   @JsonKey(name: 'redeemed_date')
   final dynamic redeemedDate;
+  @JsonKey(name: 'redeem_code')
+  final dynamic redeemCode;
+  @JsonKey(name: 'redeem_code_expired_date')
+  final dynamic redeemCodeExpiredDate;
   @JsonKey(name: 'redeem_token')
   final dynamic redeemToken;
   @JsonKey(name: 'shipping_info')
@@ -15676,6 +15412,16 @@ class UserGashaponReward {
                 const DeepCollectionEquality().equals(
                   other.redeemedDate,
                   redeemedDate,
+                )) &&
+            (identical(other.redeemCode, redeemCode) ||
+                const DeepCollectionEquality().equals(
+                  other.redeemCode,
+                  redeemCode,
+                )) &&
+            (identical(other.redeemCodeExpiredDate, redeemCodeExpiredDate) ||
+                const DeepCollectionEquality().equals(
+                  other.redeemCodeExpiredDate,
+                  redeemCodeExpiredDate,
                 )) &&
             (identical(other.redeemToken, redeemToken) ||
                 const DeepCollectionEquality().equals(
@@ -15729,6 +15475,8 @@ class UserGashaponReward {
       const DeepCollectionEquality().hash(user) ^
       const DeepCollectionEquality().hash(redeemed) ^
       const DeepCollectionEquality().hash(redeemedDate) ^
+      const DeepCollectionEquality().hash(redeemCode) ^
+      const DeepCollectionEquality().hash(redeemCodeExpiredDate) ^
       const DeepCollectionEquality().hash(redeemToken) ^
       const DeepCollectionEquality().hash(shippingInfo) ^
       const DeepCollectionEquality().hash(requestedShipDate) ^
@@ -15746,6 +15494,8 @@ extension $UserGashaponRewardExtension on UserGashaponReward {
     UserPublicView? user,
     bool? redeemed,
     dynamic redeemedDate,
+    dynamic redeemCode,
+    dynamic redeemCodeExpiredDate,
     dynamic redeemToken,
     dynamic shippingInfo,
     dynamic requestedShipDate,
@@ -15760,6 +15510,9 @@ extension $UserGashaponRewardExtension on UserGashaponReward {
       user: user ?? this.user,
       redeemed: redeemed ?? this.redeemed,
       redeemedDate: redeemedDate ?? this.redeemedDate,
+      redeemCode: redeemCode ?? this.redeemCode,
+      redeemCodeExpiredDate:
+          redeemCodeExpiredDate ?? this.redeemCodeExpiredDate,
       redeemToken: redeemToken ?? this.redeemToken,
       shippingInfo: shippingInfo ?? this.shippingInfo,
       requestedShipDate: requestedShipDate ?? this.requestedShipDate,
@@ -15776,6 +15529,8 @@ extension $UserGashaponRewardExtension on UserGashaponReward {
     Wrapped<UserPublicView>? user,
     Wrapped<bool>? redeemed,
     Wrapped<dynamic>? redeemedDate,
+    Wrapped<dynamic>? redeemCode,
+    Wrapped<dynamic>? redeemCodeExpiredDate,
     Wrapped<dynamic>? redeemToken,
     Wrapped<dynamic>? shippingInfo,
     Wrapped<dynamic>? requestedShipDate,
@@ -15792,6 +15547,10 @@ extension $UserGashaponRewardExtension on UserGashaponReward {
       redeemedDate: (redeemedDate != null
           ? redeemedDate.value
           : this.redeemedDate),
+      redeemCode: (redeemCode != null ? redeemCode.value : this.redeemCode),
+      redeemCodeExpiredDate: (redeemCodeExpiredDate != null
+          ? redeemCodeExpiredDate.value
+          : this.redeemCodeExpiredDate),
       redeemToken: (redeemToken != null ? redeemToken.value : this.redeemToken),
       shippingInfo: (shippingInfo != null
           ? shippingInfo.value
@@ -15819,6 +15578,8 @@ class UserGashaponRewardPublicView {
     required this.user,
     required this.redeemed,
     this.redeemedDate,
+    this.redeemCode,
+    this.redeemCodeExpiredDate,
     this.redeemToken,
     this.shippingInfo,
     this.requestedShipDate,
@@ -15841,6 +15602,10 @@ class UserGashaponRewardPublicView {
   final bool redeemed;
   @JsonKey(name: 'redeemed_date')
   final dynamic redeemedDate;
+  @JsonKey(name: 'redeem_code')
+  final dynamic redeemCode;
+  @JsonKey(name: 'redeem_code_expired_date')
+  final dynamic redeemCodeExpiredDate;
   @JsonKey(name: 'redeem_token')
   final dynamic redeemToken;
   @JsonKey(name: 'shipping_info')
@@ -15874,6 +15639,16 @@ class UserGashaponRewardPublicView {
                 const DeepCollectionEquality().equals(
                   other.redeemedDate,
                   redeemedDate,
+                )) &&
+            (identical(other.redeemCode, redeemCode) ||
+                const DeepCollectionEquality().equals(
+                  other.redeemCode,
+                  redeemCode,
+                )) &&
+            (identical(other.redeemCodeExpiredDate, redeemCodeExpiredDate) ||
+                const DeepCollectionEquality().equals(
+                  other.redeemCodeExpiredDate,
+                  redeemCodeExpiredDate,
                 )) &&
             (identical(other.redeemToken, redeemToken) ||
                 const DeepCollectionEquality().equals(
@@ -15922,6 +15697,8 @@ class UserGashaponRewardPublicView {
       const DeepCollectionEquality().hash(user) ^
       const DeepCollectionEquality().hash(redeemed) ^
       const DeepCollectionEquality().hash(redeemedDate) ^
+      const DeepCollectionEquality().hash(redeemCode) ^
+      const DeepCollectionEquality().hash(redeemCodeExpiredDate) ^
       const DeepCollectionEquality().hash(redeemToken) ^
       const DeepCollectionEquality().hash(shippingInfo) ^
       const DeepCollectionEquality().hash(requestedShipDate) ^
@@ -15939,6 +15716,8 @@ extension $UserGashaponRewardPublicViewExtension
     UserPublicView? user,
     bool? redeemed,
     dynamic redeemedDate,
+    dynamic redeemCode,
+    dynamic redeemCodeExpiredDate,
     dynamic redeemToken,
     dynamic shippingInfo,
     dynamic requestedShipDate,
@@ -15952,6 +15731,9 @@ extension $UserGashaponRewardPublicViewExtension
       user: user ?? this.user,
       redeemed: redeemed ?? this.redeemed,
       redeemedDate: redeemedDate ?? this.redeemedDate,
+      redeemCode: redeemCode ?? this.redeemCode,
+      redeemCodeExpiredDate:
+          redeemCodeExpiredDate ?? this.redeemCodeExpiredDate,
       redeemToken: redeemToken ?? this.redeemToken,
       shippingInfo: shippingInfo ?? this.shippingInfo,
       requestedShipDate: requestedShipDate ?? this.requestedShipDate,
@@ -15967,6 +15749,8 @@ extension $UserGashaponRewardPublicViewExtension
     Wrapped<UserPublicView>? user,
     Wrapped<bool>? redeemed,
     Wrapped<dynamic>? redeemedDate,
+    Wrapped<dynamic>? redeemCode,
+    Wrapped<dynamic>? redeemCodeExpiredDate,
     Wrapped<dynamic>? redeemToken,
     Wrapped<dynamic>? shippingInfo,
     Wrapped<dynamic>? requestedShipDate,
@@ -15982,6 +15766,10 @@ extension $UserGashaponRewardPublicViewExtension
       redeemedDate: (redeemedDate != null
           ? redeemedDate.value
           : this.redeemedDate),
+      redeemCode: (redeemCode != null ? redeemCode.value : this.redeemCode),
+      redeemCodeExpiredDate: (redeemCodeExpiredDate != null
+          ? redeemCodeExpiredDate.value
+          : this.redeemCodeExpiredDate),
       redeemToken: (redeemToken != null ? redeemToken.value : this.redeemToken),
       shippingInfo: (shippingInfo != null
           ? shippingInfo.value
@@ -16363,6 +16151,8 @@ class UserShopItem {
     required this.user,
     required this.redeemed,
     this.redeemedDate,
+    this.redeemCode,
+    this.redeemCodeExpiredDate,
     this.redeemToken,
     this.shippingInfo,
     this.requestedShipDate,
@@ -16387,6 +16177,10 @@ class UserShopItem {
   final bool redeemed;
   @JsonKey(name: 'redeemed_date')
   final dynamic redeemedDate;
+  @JsonKey(name: 'redeem_code')
+  final dynamic redeemCode;
+  @JsonKey(name: 'redeem_code_expired_date')
+  final dynamic redeemCodeExpiredDate;
   @JsonKey(name: 'redeem_token')
   final dynamic redeemToken;
   @JsonKey(name: 'shipping_info')
@@ -16424,6 +16218,16 @@ class UserShopItem {
                 const DeepCollectionEquality().equals(
                   other.redeemedDate,
                   redeemedDate,
+                )) &&
+            (identical(other.redeemCode, redeemCode) ||
+                const DeepCollectionEquality().equals(
+                  other.redeemCode,
+                  redeemCode,
+                )) &&
+            (identical(other.redeemCodeExpiredDate, redeemCodeExpiredDate) ||
+                const DeepCollectionEquality().equals(
+                  other.redeemCodeExpiredDate,
+                  redeemCodeExpiredDate,
                 )) &&
             (identical(other.redeemToken, redeemToken) ||
                 const DeepCollectionEquality().equals(
@@ -16479,6 +16283,8 @@ class UserShopItem {
       const DeepCollectionEquality().hash(user) ^
       const DeepCollectionEquality().hash(redeemed) ^
       const DeepCollectionEquality().hash(redeemedDate) ^
+      const DeepCollectionEquality().hash(redeemCode) ^
+      const DeepCollectionEquality().hash(redeemCodeExpiredDate) ^
       const DeepCollectionEquality().hash(redeemToken) ^
       const DeepCollectionEquality().hash(shippingInfo) ^
       const DeepCollectionEquality().hash(requestedShipDate) ^
@@ -16497,6 +16303,8 @@ extension $UserShopItemExtension on UserShopItem {
     UserPublicView? user,
     bool? redeemed,
     dynamic redeemedDate,
+    dynamic redeemCode,
+    dynamic redeemCodeExpiredDate,
     dynamic redeemToken,
     dynamic shippingInfo,
     dynamic requestedShipDate,
@@ -16512,6 +16320,9 @@ extension $UserShopItemExtension on UserShopItem {
       user: user ?? this.user,
       redeemed: redeemed ?? this.redeemed,
       redeemedDate: redeemedDate ?? this.redeemedDate,
+      redeemCode: redeemCode ?? this.redeemCode,
+      redeemCodeExpiredDate:
+          redeemCodeExpiredDate ?? this.redeemCodeExpiredDate,
       redeemToken: redeemToken ?? this.redeemToken,
       shippingInfo: shippingInfo ?? this.shippingInfo,
       requestedShipDate: requestedShipDate ?? this.requestedShipDate,
@@ -16529,6 +16340,8 @@ extension $UserShopItemExtension on UserShopItem {
     Wrapped<UserPublicView>? user,
     Wrapped<bool>? redeemed,
     Wrapped<dynamic>? redeemedDate,
+    Wrapped<dynamic>? redeemCode,
+    Wrapped<dynamic>? redeemCodeExpiredDate,
     Wrapped<dynamic>? redeemToken,
     Wrapped<dynamic>? shippingInfo,
     Wrapped<dynamic>? requestedShipDate,
@@ -16546,6 +16359,10 @@ extension $UserShopItemExtension on UserShopItem {
       redeemedDate: (redeemedDate != null
           ? redeemedDate.value
           : this.redeemedDate),
+      redeemCode: (redeemCode != null ? redeemCode.value : this.redeemCode),
+      redeemCodeExpiredDate: (redeemCodeExpiredDate != null
+          ? redeemCodeExpiredDate.value
+          : this.redeemCodeExpiredDate),
       redeemToken: (redeemToken != null ? redeemToken.value : this.redeemToken),
       shippingInfo: (shippingInfo != null
           ? shippingInfo.value
@@ -16572,6 +16389,8 @@ class UserShopItemPublicView {
     required this.user,
     required this.redeemed,
     this.redeemedDate,
+    this.redeemCode,
+    this.redeemCodeExpiredDate,
     this.redeemToken,
     this.shippingInfo,
     this.requestedShipDate,
@@ -16595,6 +16414,10 @@ class UserShopItemPublicView {
   final bool redeemed;
   @JsonKey(name: 'redeemed_date')
   final dynamic redeemedDate;
+  @JsonKey(name: 'redeem_code')
+  final dynamic redeemCode;
+  @JsonKey(name: 'redeem_code_expired_date')
+  final dynamic redeemCodeExpiredDate;
   @JsonKey(name: 'redeem_token')
   final dynamic redeemToken;
   @JsonKey(name: 'shipping_info')
@@ -16630,6 +16453,16 @@ class UserShopItemPublicView {
                 const DeepCollectionEquality().equals(
                   other.redeemedDate,
                   redeemedDate,
+                )) &&
+            (identical(other.redeemCode, redeemCode) ||
+                const DeepCollectionEquality().equals(
+                  other.redeemCode,
+                  redeemCode,
+                )) &&
+            (identical(other.redeemCodeExpiredDate, redeemCodeExpiredDate) ||
+                const DeepCollectionEquality().equals(
+                  other.redeemCodeExpiredDate,
+                  redeemCodeExpiredDate,
                 )) &&
             (identical(other.redeemToken, redeemToken) ||
                 const DeepCollectionEquality().equals(
@@ -16680,6 +16513,8 @@ class UserShopItemPublicView {
       const DeepCollectionEquality().hash(user) ^
       const DeepCollectionEquality().hash(redeemed) ^
       const DeepCollectionEquality().hash(redeemedDate) ^
+      const DeepCollectionEquality().hash(redeemCode) ^
+      const DeepCollectionEquality().hash(redeemCodeExpiredDate) ^
       const DeepCollectionEquality().hash(redeemToken) ^
       const DeepCollectionEquality().hash(shippingInfo) ^
       const DeepCollectionEquality().hash(requestedShipDate) ^
@@ -16697,6 +16532,8 @@ extension $UserShopItemPublicViewExtension on UserShopItemPublicView {
     UserPublicView? user,
     bool? redeemed,
     dynamic redeemedDate,
+    dynamic redeemCode,
+    dynamic redeemCodeExpiredDate,
     dynamic redeemToken,
     dynamic shippingInfo,
     dynamic requestedShipDate,
@@ -16711,6 +16548,9 @@ extension $UserShopItemPublicViewExtension on UserShopItemPublicView {
       user: user ?? this.user,
       redeemed: redeemed ?? this.redeemed,
       redeemedDate: redeemedDate ?? this.redeemedDate,
+      redeemCode: redeemCode ?? this.redeemCode,
+      redeemCodeExpiredDate:
+          redeemCodeExpiredDate ?? this.redeemCodeExpiredDate,
       redeemToken: redeemToken ?? this.redeemToken,
       shippingInfo: shippingInfo ?? this.shippingInfo,
       requestedShipDate: requestedShipDate ?? this.requestedShipDate,
@@ -16727,6 +16567,8 @@ extension $UserShopItemPublicViewExtension on UserShopItemPublicView {
     Wrapped<UserPublicView>? user,
     Wrapped<bool>? redeemed,
     Wrapped<dynamic>? redeemedDate,
+    Wrapped<dynamic>? redeemCode,
+    Wrapped<dynamic>? redeemCodeExpiredDate,
     Wrapped<dynamic>? redeemToken,
     Wrapped<dynamic>? shippingInfo,
     Wrapped<dynamic>? requestedShipDate,
@@ -16743,6 +16585,10 @@ extension $UserShopItemPublicViewExtension on UserShopItemPublicView {
       redeemedDate: (redeemedDate != null
           ? redeemedDate.value
           : this.redeemedDate),
+      redeemCode: (redeemCode != null ? redeemCode.value : this.redeemCode),
+      redeemCodeExpiredDate: (redeemCodeExpiredDate != null
+          ? redeemCodeExpiredDate.value
+          : this.redeemCodeExpiredDate),
       redeemToken: (redeemToken != null ? redeemToken.value : this.redeemToken),
       shippingInfo: (shippingInfo != null
           ? shippingInfo.value

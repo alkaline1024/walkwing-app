@@ -31,9 +31,9 @@ class DateFormatter {
     return DateFormat('yyyy-MM-dd').format(date);
   }
 
-  /// Formats a date with time (e.g., "15 January 2024, 14:30")
+  /// Formats a date with time (e.g., "15/01/2024 14:30")
   static String formatDateWithTime(DateTime date) {
     final locale = Get.locale ?? const Locale('en');
-    return DateFormat('d MMMM yyyy, HH:mm', locale.languageCode).format(date);
+    return DateFormat('d/MM/yyyy HH:mm', locale.languageCode).format(date);
   }
 }

@@ -3,6 +3,8 @@ import 'package:get/get.dart';
 import 'package:walkwing/app/data/models/backpack_models.dart';
 import 'package:walkwing/app/data/repositories/backpack_repository.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
+import 'package:walkwing/app/routes/app_routes.dart';
+import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
@@ -19,8 +21,12 @@ class BackpackController extends GetxController {
   // Reactive state
   final RxList<BackpackItemModel> items = <BackpackItemModel>[].obs;
   final RxList<BackpackItemModel> filteredItems = <BackpackItemModel>[].obs;
+  final Rxn<RequestToScanResponseModel> requestToScanResponse =
+      Rxn<RequestToScanResponseModel>();
   final RxBool isLoading = false.obs;
+  final RxBool isRequestingToScan = false.obs;
   final RxString error = ''.obs;
+  final RxString requestToScanError = ''.obs;
   final RxString searchQuery = ''.obs;
   final RxString selectedRedeemMethod = ''.obs;
   final RxString selectedShippingStatus = ''.obs;
@@ -119,7 +125,7 @@ class BackpackController extends GetxController {
     error.value = '';
 
     try {
-      final result = await _backpackRepository.getUserBackpackItems(
+      final result = await _backpackRepository.getUserBackpackShopItems(
         page: currentPage.value,
       );
 
@@ -182,10 +188,11 @@ class BackpackController extends GetxController {
     selectedShippingStatus.value = '';
   }
 
-  /// Redeem an item
-  Future<void> redeemItem(String itemId) async {
+  /// Request to self redeem a shop item
+  Future<void> requestToRedeemBackpackShopItem(String itemId) async {
     try {
-      final result = await _backpackRepository.redeemBackpackItem(itemId);
+      final result =
+          await _backpackRepository.requestToRedeemBackpackShopItem(itemId);
 
       switch (result) {
         case Ok():
@@ -194,35 +201,126 @@ class BackpackController extends GetxController {
           if (index != -1) {
             items[index] = result.value;
           }
-          logger.d('Successfully redeemed item: $itemId');
+          logger.d('Successfully requested to redeem item: $itemId');
 
-          // Show success message
-          Get.snackbar(
-            'Success',
-            'Item redeemed successfully!',
-            snackPosition: SnackPosition.BOTTOM,
-          );
+          // Refresh Backpack Item Detail Page
+          refreshBackpackItemDetailPage(result.value);
+
         case Error():
           error.value = result.error.toString();
-          logger.e('Failed to redeem item: ${result.error}');
+          logger.e('Failed to request to redeem item: ${result.error}');
 
           // Show error message
           Get.snackbar(
             'Error',
-            'Failed to redeem item: ${result.error}',
+            'Failed to request to redeem item: ${result.error}',
             snackPosition: SnackPosition.BOTTOM,
           );
       }
     } catch (e) {
       error.value = e.toString();
-      logger.e('Error redeeming item', error: e);
+      logger.e('Error request to redeem item', error: e);
 
       Get.snackbar(
         'Error',
-        'Failed to redeem item: $e',
+        'Failed to request to redeem item: $e',
         snackPosition: SnackPosition.BOTTOM,
       );
     }
+  }
+
+  Future<void> requestToScanBackpackShopItem(String itemId) async {
+    isRequestingToScan.value = true;
+    requestToScanError.value = '';
+
+    try {
+      final result =
+          await _backpackRepository.requestToScanBackpackShopItem(itemId);
+
+      switch (result) {
+        case Ok():
+          // Update the request to scan response value
+          requestToScanResponse.value = result.value;
+          logger.d('Successfully requested qr code scan for item: $itemId');
+        case Error():
+          requestToScanError.value = result.error.toString();
+          logger.e('Failed to request qr code scan for item: ${result.error}');
+      }
+    } catch (e) {
+      requestToScanError.value = e.toString();
+      logger.e('Error requesting qr code scan for item: $itemId', error: e);
+    } finally {
+      isRequestingToScan.value = false;
+    }
+  }
+
+  Future<Result<BackpackItemModel>> requestToShipBackpackShopItem(
+    String itemId,
+  ) async {
+    final addr = Address.fromJson(
+      _userRepository.user?.address as Map<String, dynamic>,
+    );
+
+    final name = _userRepository.user?.firstName as String;
+    final phone = _userRepository.user?.phone as String;
+    final addrRequestBody = Address(
+      country: addr.country,
+      city: addr.city,
+      state: addr.state,
+      zipCode: addr.zipCode,
+      address1: addr.address1,
+      address2: addr.address2,
+    );
+
+    try {
+      final result = await _backpackRepository.requestToShipBackpackShopItem(
+        itemId,
+        name: name,
+        phone: phone,
+        address: addrRequestBody,
+      );
+
+      switch (result) {
+        case Ok():
+          // Update the item in the list
+          final index = items.indexWhere((item) => item.id == itemId);
+          if (index != -1) {
+            items[index] = result.value;
+          }
+          logger.d('Successfully request to ship item: $itemId');
+
+          return result;
+        case Error():
+          logger.e('Failed to request to ship item: ${result.error}');
+
+          // Show error message
+          Get.snackbar(
+            'Error',
+            'Failed to request to ship item: ${result.error}',
+            snackPosition: SnackPosition.BOTTOM,
+          );
+
+          return Result.error(Exception('Failed to request to ship item'));
+      }
+    } catch (e) {
+      logger.e('Error shipping item: $itemId', error: e);
+      Get.snackbar(
+        'Error',
+        'Failed to request to ship item: $e',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+
+      return Result.error(Exception('Failed to request to ship item'));
+    }
+  }
+
+  /// Refresh backpack item detail page
+  void refreshBackpackItemDetailPage(BackpackItemModel item) {
+    Get.offNamed(
+      AppRoutes.BACKPACK_ITEM_DETAIL,
+      arguments: item,
+      preventDuplicates: false,
+    );
   }
 
   /// Get item by ID
@@ -234,6 +332,7 @@ class BackpackController extends GetxController {
     }
   }
 
+  /// Check if user address is filled
   bool isUserAddressFilled() {
     return _userRepository.isUserAddressFilled();
   }

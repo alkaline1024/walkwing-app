@@ -1,11 +1,16 @@
+import 'dart:convert';
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 import 'package:walkwing/app/controllers/backpack_controller.dart';
 import 'package:walkwing/app/data/models/backpack_models.dart';
 import 'package:walkwing/app/data/models/shop_models.dart';
-import 'package:walkwing/app/routes/app_routes.dart';
+import 'package:walkwing/app/swagger_generated_code/walkwingapi.enums.swagger.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/utils/date_utils.dart';
+import 'package:walkwing/app/utils/result.dart';
 
 class BackpackItemDetailPage extends GetView<BackpackController> {
   const BackpackItemDetailPage({super.key});
@@ -128,7 +133,7 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
               ),
               const SizedBox(width: 6), // Reduced spacing
               Text(
-                _formatDate(item.purchaseDate),
+                _formatLocalizedDate(item.purchaseDate),
                 style: context.theme.textTheme.bodyMedium,
               ),
             ],
@@ -228,6 +233,7 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
                   ),
                 ),
                 const SizedBox(height: 6), // Reduced spacing
+
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -243,22 +249,37 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 3), // Reduced spacing
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text(
-                      'Shipping Status:',
-                    ),
-                    Text(
-                      item.shippingStatus,
-                      style: context.theme.textTheme.bodyMedium?.copyWith(
-                        color: context.theme.colorScheme.primary,
-                        fontWeight: FontWeight.w600,
+                if (!item.isRedeemable) ...[
+                  const SizedBox(height: 3), // Reduced spacing
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        'Shipping Status:',
                       ),
-                    ),
-                  ],
-                ),
+                      Text(
+                        item.shippingStatus,
+                        style: context.theme.textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: // Not request to ship yet
+                              item.apiModel.shippingInfo == null
+                                  ? context.theme.colorScheme.onSurface
+                                  // Shipping In Progress
+                                  : item.shippingInfo.status ==
+                                          ShippingInfoStatus.shipped
+                                      ? context.theme.colorScheme.secondary
+                                      // Shipping Completed
+                                      : (item.shippingInfo.status ==
+                                              ShippingInfoStatus.received
+                                          ? Colors.green
+                                          // Shipping Requested
+                                          : context
+                                              .theme.colorScheme.onSurface),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
                 if (item.isRedeemed) ...[
                   const SizedBox(height: 3), // Reduced spacing
                   Row(
@@ -269,7 +290,7 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
                       ),
                       Text(
                         item.redeemedDate != null
-                            ? _formatDate(item.redeemedDate!)
+                            ? _formatDateWithTime(item.redeemedDate!)
                             : 'Yes',
                         style: context.theme.textTheme.bodyMedium?.copyWith(
                           fontWeight: FontWeight.w600,
@@ -296,26 +317,20 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
       child: Column(
         mainAxisSize: MainAxisSize.min, // Prevent unnecessary expansion
         children: [
+          // Enter address to ship
           if (!item.isRedeemed &&
               !item.isRedeemable &&
               !controller.isUserAddressFilled())
             ..._buildWidgetsEnterAddressToShip(context, item)
-          else if (!item.isRedeemed &&
-              !item.isRedeemable &&
-              controller.isUserAddressFilled())
+          // Request to ship reward
+          else if (!item.isRedeemable && controller.isUserAddressFilled())
             ..._buildWidgetsRequestToShipReward(context, item)
-          else if (!item.isRedeemed && item.isRedeemable)
-            ..._buildWidgetsSelfOrStaffRedeemBar(context, item)
-          else ...[
-            Text(
-              'Item has been redeemed successfully!',
-              style: context.theme.textTheme.bodyMedium?.copyWith(
-                color: context.theme.colorScheme.primary,
-                fontWeight: FontWeight.w600,
-              ),
-              textAlign: TextAlign.center,
-            ),
-          ],
+          // Self redeem
+          else if (item.isRedeemable && item.isRedeemByYourself)
+            ..._buildWidgetsSelfRedeemBar(context, item)
+          // Staff redeem
+          else if (item.isRedeemable && !item.isRedeemByYourself)
+            ..._buildWidgetsStaffRedeemBar(context, item),
         ],
       ),
     );
@@ -323,7 +338,9 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
 
   // Build the widgets for entering the shipping address incase of user didn't save or enter their address yet
   List<Widget> _buildWidgetsEnterAddressToShip(
-      BuildContext context, BackpackItemModel item) {
+    BuildContext context,
+    BackpackItemModel item,
+  ) {
     return [
       const Text(
         'To ship this reward, please first provide your shipping address',
@@ -339,15 +356,12 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
         width: double.infinity,
         child: ElevatedButton(
           onPressed: () async {
+            // Navigate to edit address page
             final result = await Get.toNamed('/profile/edit-address');
-            if (result != null && result != false) {
-              Get
-                ..back()
-                // ignore: unawaited_futures
-                ..toNamed(
-                  AppRoutes.BACKPACK_ITEM_DETAIL,
-                  arguments: item,
-                );
+
+            // Refresh backpack item details UI when user saves address
+            if (result != null && result == true) {
+              controller.refreshBackpackItemDetailPage(item);
             }
           },
           style: ElevatedButton.styleFrom(
@@ -362,7 +376,7 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
           ),
           child: Text(
             'Enter Address to Ship',
-            style: context.theme.textTheme.bodyMedium?.copyWith(
+            style: context.theme.textTheme.titleLarge?.copyWith(
               color: context.theme.colorScheme.onPrimary,
             ),
           ),
@@ -373,44 +387,408 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
 
   // Build the widgets for requesting to ship the reward
   List<Widget> _buildWidgetsRequestToShipReward(
-      BuildContext context, BackpackItemModel item) {
-    return [
-      SizedBox(
-        width: double.infinity,
-        child: ElevatedButton(
-          onPressed: () {
-            _showRequestToShipRewardDialog(item);
-          },
-          style: ElevatedButton.styleFrom(
-            backgroundColor: context.theme.colorScheme.primary,
-            foregroundColor: context.theme.colorScheme.surface,
-            padding: const EdgeInsets.symmetric(
-              vertical: 10,
-            ),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(14),
-            ),
-          ),
-          child: Text(
-            'Request to ship reward',
-            style: context.theme.textTheme.bodyMedium?.copyWith(
-              color: context.theme.colorScheme.onPrimary,
-            ),
-          ),
-        ),
-      ),
-    ];
-  }
-
-  // Build the widgets for self-redeeming the item
-  List<Widget> _buildWidgetsSelfOrStaffRedeemBar(
     BuildContext context,
     BackpackItemModel item,
   ) {
-    return [
-      RichText(
-          text: TextSpan(
-        text: 'Redeem Method ',
+    // Check if the item is shipping requested
+    if (item.isShippingRequested) {
+      return [
+        Text(
+          item.trackingNumber != null
+              ? 'Tracking No. ${item.trackingNumber}'
+              : 'No Tracking Number',
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 13,
+            fontFamily: 'Roboto Condensed',
+          ),
+        ),
+        const SizedBox(height: 12),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          alignment: Alignment.center,
+          child: Text(
+            item.shippingStatus,
+            style: context.theme.textTheme.titleLarge?.copyWith(
+              color: item.shippingInfo.status == ShippingInfoStatus.shipped
+                  ? context.theme.colorScheme.secondary
+                  : (item.shippingInfo.status == ShippingInfoStatus.received
+                      ? Colors.green
+                      : context.theme.colorScheme.onSurface),
+            ),
+          ),
+        ),
+      ];
+    }
+    // Item is not redeemed
+    else {
+      return [
+        SizedBox(
+          width: double.infinity,
+          child: ElevatedButton(
+            onPressed: () {
+              _showRequestToShipRewardDialog(item);
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: context.theme.colorScheme.primary,
+              foregroundColor: context.theme.colorScheme.surface,
+              padding: const EdgeInsets.symmetric(
+                vertical: 10,
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
+            child: Text(
+              'Request to ship reward',
+              style: context.theme.textTheme.titleLarge?.copyWith(
+                color: context.theme.colorScheme.onPrimary,
+              ),
+            ),
+          ),
+        ),
+      ];
+    }
+  }
+
+  // Build the widgets for self redeeming the item
+  List<Widget> _buildWidgetsSelfRedeemBar(
+    BuildContext context,
+    BackpackItemModel item,
+  ) {
+    log('DateTime.now():  ${DateTime.now()}');
+    log('item.redeemCodeExpiredDate: ${item.redeemCodeExpiredDate}');
+    log('_isCodeExpired: ${_isCodeExpired(item)}');
+    if (item.isRedeemed || _isCodeExpired(item)) {
+      return [
+        Text(
+          item.redeemCodeExpiredDate != null
+              ? 'The code expired at ${_formatDateWithTime(item.redeemCodeExpiredDate!)}'
+              : 'No code expiration date',
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 13,
+            fontFamily: 'Roboto Condensed',
+          ),
+        ),
+        const SizedBox(height: 12),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            color: Colors.grey[800],
+          ),
+          child: Text(
+            item.redeemedDate != null
+                ? 'Redeemed at ${_formatDateWithTime(item.redeemedDate!)}'
+                : 'Item has been redeemed',
+            style: context.theme.textTheme.titleLarge?.copyWith(
+              color: context.theme.colorScheme.onSurface,
+            ),
+          ),
+        ),
+      ];
+    } else if (item.redeemCode != null) {
+      return [
+        const Text(
+          'Please show the code below to staff within 5 minutes',
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 13,
+            fontFamily: 'Roboto Condensed',
+          ),
+        ),
+        const SizedBox(
+          height: 12,
+        ),
+        const Text(
+          'Code expires when the timer runs out.',
+          style: TextStyle(
+            color: Colors.red,
+            fontSize: 13,
+            fontFamily: 'Roboto Condensed',
+          ),
+        ),
+        const SizedBox(
+          height: 12,
+        ),
+        Text(
+          item.redeemCode != null ? item.redeemCode! : 'No code',
+          style: TextStyle(
+            color: context.theme.colorScheme.primary,
+            fontSize: 26,
+          ),
+        ),
+        const SizedBox(
+          height: 12,
+        ),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(
+              color: Colors.white,
+            ),
+            color: context.theme.colorScheme.surface,
+          ),
+          child: Text(
+            item.redeemCodeExpiredDate != null
+                ? 'Within ${_formatDateWithTime(item.redeemCodeExpiredDate!)}'
+                : 'No expiration date',
+            style: context.theme.textTheme.titleLarge?.copyWith(
+              color: context.theme.colorScheme.onSurface,
+            ),
+          ),
+        ),
+      ];
+    }
+    // Item is not redeemed and not requested to redeem
+    else {
+      return [
+        _RedeemMethodText(
+          isSelf: item.isRedeemByYourself,
+          color: context.theme.colorScheme.primary,
+        ),
+        const SizedBox(height: 12),
+        SizedBox(
+          width: double.infinity,
+          child: ElevatedButton(
+            onPressed: () {
+              if (item.isRedeemByYourself) {
+                _showSelfRedeemConfirmationDialog(item);
+              } else {
+                controller.requestToScanBackpackShopItem(item.id);
+                _showStaffRedeemConfirmationDialog(item);
+              }
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: context.theme.colorScheme.primary,
+              foregroundColor: context.theme.colorScheme.surface,
+              padding: const EdgeInsets.symmetric(
+                vertical: 6,
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
+            child: Text(
+              'Redeem',
+              style: context.theme.textTheme.titleLarge?.copyWith(
+                color: context.theme.colorScheme.onPrimary,
+              ),
+            ),
+          ),
+        ),
+      ];
+    }
+  }
+
+  // Build the widgets for staff redeeming the item
+  List<Widget> _buildWidgetsStaffRedeemBar(
+    BuildContext context,
+    BackpackItemModel item,
+  ) {
+    if (item.isRedeemed) {
+      return [
+        _RedeemMethodText(
+          isSelf: item.isRedeemByYourself,
+          color: context.theme.colorScheme.primary,
+        ),
+        const SizedBox(height: 12),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            color: Colors.grey[800],
+          ),
+          child: Text(
+            item.redeemedDate != null
+                ? 'Redeemed at ${_formatDateWithTime(item.redeemedDate!)}'
+                : 'Item has been redeemed',
+            style: context.theme.textTheme.titleLarge?.copyWith(
+              color: context.theme.colorScheme.onSurface,
+            ),
+          ),
+        ),
+      ];
+    }
+    // Item is not redeemed
+    else {
+      return [
+        _RedeemMethodText(
+          isSelf: item.isRedeemByYourself,
+          color: context.theme.colorScheme.primary,
+        ),
+        const SizedBox(height: 12),
+        SizedBox(
+          width: double.infinity,
+          child: ElevatedButton(
+            onPressed: () {
+              controller.requestToScanBackpackShopItem(item.id);
+              _showStaffRedeemConfirmationDialog(item);
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: context.theme.colorScheme.primary,
+              foregroundColor: context.theme.colorScheme.surface,
+              padding: const EdgeInsets.symmetric(
+                vertical: 6,
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
+            child: Text(
+              'Redeem',
+              style: context.theme.textTheme.titleLarge?.copyWith(
+                color: context.theme.colorScheme.onPrimary,
+              ),
+            ),
+          ),
+        ),
+      ];
+    }
+  }
+
+  void _showRequestToShipRewardDialog(BackpackItemModel item) {
+    Get.dialog(_GenericDialog(
+      title: 'Confirm Reward Shipping',
+      content: Text(
+        'You are about to request the shipping of ${item.itemName.getLocalizedName()}',
+        style: const TextStyle(
+            color: Colors.white, fontSize: 18, fontWeight: FontWeight.w400),
+        textAlign: TextAlign.center,
+      ),
+      actions: [
+        _DialogButton(
+          text: 'Confirm',
+          onPressed: () async {
+            Get.back();
+            final result =
+                await controller.requestToShipBackpackShopItem(item.id);
+            if (result is Ok<BackpackItemModel>) {
+              _showSuccessfulDialog('Request Successful', item: result.value);
+            }
+          },
+          filled: true,
+        ),
+        const SizedBox(height: 8),
+        _DialogButton(text: 'Cancel', onPressed: () async => Get.back()),
+      ],
+    ));
+  }
+
+  void _showSelfRedeemConfirmationDialog(BackpackItemModel item) {
+    Get.dialog(_GenericDialog(
+      title: 'Confirm Redemption',
+      content: Column(
+        children: [
+          Text(
+            item.itemName.getLocalizedName(),
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 18,
+              fontWeight: FontWeight.w400,
+            ),
+          ),
+          const SizedBox(height: 24),
+          const Text(
+            'Please make sure to read the redemption conditions before proceeding.',
+            style: TextStyle(
+              color: Colors.red,
+              fontSize: 16,
+              fontWeight: FontWeight.w400,
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ),
+      actions: [
+        _DialogButton(
+            text: 'Confirm',
+            onPressed: () {
+              Get.back();
+              controller.requestToRedeemBackpackShopItem(item.id);
+            },
+            filled: true),
+        const SizedBox(height: 8),
+        _DialogButton(text: 'Cancel', onPressed: () async => Get.back()),
+      ],
+    ));
+  }
+
+  void _showStaffRedeemConfirmationDialog(BackpackItemModel item) {
+    Get.dialog(
+      _StaffRedeemConfirmationDialog(
+        item: item,
+        onLocationTap: () {},
+        onGoBack: () async => Get.back(),
+      ),
+    );
+  }
+
+  void _showSuccessfulDialog(String title, {required BackpackItemModel item}) {
+    Get.dialog(_GenericDialog(
+      title: title,
+      content: Center(
+        child: Container(
+          width: 90,
+          height: 90,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(color: const Color(0xFF01DF71), width: 3),
+          ),
+          child: const Center(
+            child: Icon(Icons.check, color: Color(0xFF01DF71), size: 56),
+          ),
+        ),
+      ),
+      actions: [
+        _DialogButton(
+          text: 'Back to Item Detail Page',
+          onPressed: () {
+            Get.back();
+            controller.refreshBackpackItemDetailPage(item);
+          },
+        ),
+      ],
+    ));
+  }
+
+  String _formatLocalizedDate(DateTime date) {
+    return DateFormatter.formatLocalizedDate(date);
+  }
+
+  String _formatDateWithTime(DateTime date) {
+    return DateFormatter.formatDateWithTime(date);
+  }
+
+  bool _isCodeExpired(BackpackItemModel item) {
+    final redeemCodeExpiredDate = item.redeemCodeExpiredDate;
+    if (redeemCodeExpiredDate == null) return false;
+    return redeemCodeExpiredDate.isBefore(DateTime.now());
+  }
+}
+
+// helper widget
+
+class _RedeemMethodText extends StatelessWidget {
+  const _RedeemMethodText({required this.isSelf, required this.color});
+
+  final bool isSelf;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return RichText(
+      text: TextSpan(
+        text: 'Redeem Method: ',
         style: const TextStyle(
           color: Colors.white,
           fontSize: 13,
@@ -418,107 +796,33 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
         ),
         children: [
           TextSpan(
-            text: 'Self Redeem',
+            text: isSelf ? 'Self Redeem' : 'Staff Redeem',
             style: TextStyle(
-              color: context.theme.colorScheme.primary,
+              color: color,
               fontSize: 13,
               fontFamily: 'Roboto Condensed',
             ),
           ),
         ],
-      )),
-      const SizedBox(height: 12),
-      SizedBox(
-        width: double.infinity,
-        child: ElevatedButton(
-          onPressed: () {
-            if (item.isRedeemByYourself) {
-              _showSelfRedeemConfirmationDialog(item);
-            } else {
-              _showStaffRedeemConfirmationDialog(item);
-            }
-          },
-          style: ElevatedButton.styleFrom(
-            backgroundColor: context.theme.colorScheme.primary,
-            foregroundColor: context.theme.colorScheme.surface,
-            padding: const EdgeInsets.symmetric(
-              vertical: 10,
-            ),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(14),
-            ),
-          ),
-          child: Text(
-            'Redeem',
-            style: context.theme.textTheme.bodyMedium?.copyWith(
-              color: context.theme.colorScheme.onPrimary,
-            ),
-          ),
-        ),
-      ),
-    ];
-  }
-
-  void _showRequestToShipRewardDialog(BackpackItemModel item) {
-    Get.dialog(
-      _RequestToShipRewardDialog(
-        itemName: item.itemName.getLocalizedName(),
-        onConfirm: () {
-          // TODO(dev): Implement request to ship reward
-          Get
-            ..back() // Close dialog
-            ..snackbar(
-              'Coming Soon',
-              'Shipping address feature will be implemented soon!',
-              snackPosition: SnackPosition.BOTTOM,
-            );
-        },
-        onCancel: () async => Get.back(),
       ),
     );
-  }
-
-  void _showSelfRedeemConfirmationDialog(BackpackItemModel item) {
-    Get.dialog(
-      _SelfRedeemConfirmationDialog(
-        itemName: item.itemName.getLocalizedName(),
-        onConfirm: () {
-          Get.back(); // Close dialog
-          controller.redeemItem(item.id);
-        },
-        onCancel: () async => Get.back(),
-      ),
-    );
-  }
-
-  void _showStaffRedeemConfirmationDialog(BackpackItemModel item) {
-    Get.dialog(
-      _StaffRedeemConfirmationDialog(
-        item: item,
-        onLocationTap: () => Get.back,
-        onCancel: () async => Get.back(),
-      ),
-    );
-  }
-
-  String _formatDate(DateTime date) {
-    return DateFormatter.formatLocalizedDate(date);
   }
 }
+
+// helper widget
 
 // dialogs
 
-class _RequestToShipRewardDialog extends StatelessWidget {
-  const _RequestToShipRewardDialog({
-    required this.itemName,
-    required this.onConfirm,
-    required this.onCancel,
+class _GenericDialog extends StatelessWidget {
+  const _GenericDialog({
+    required this.title,
+    required this.actions,
+    this.content,
   });
 
-  final String itemName;
-  final VoidCallback onConfirm;
-  final VoidCallback onCancel;
-
+  final String title;
+  final Widget? content;
+  final List<Widget> actions;
   @override
   Widget build(BuildContext context) {
     return Dialog(
@@ -529,30 +833,15 @@ class _RequestToShipRewardDialog extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const _DialogTitle(title: 'Confirm Reward Shipping'),
-            const SizedBox(height: 32),
-            Column(
-              children: [
-                Text(
-                  'You are about to request the shipping of $itemName',
-                  style: const TextStyle(
+            Text(title,
+                style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w400,
-                  ),
-                  textAlign: TextAlign.center,
-                  overflow: TextOverflow.visible,
-                ),
-              ],
-            ),
+                    fontSize: 24,
+                    fontWeight: FontWeight.w400),
+                textAlign: TextAlign.center),
+            if (content != null) ...[const SizedBox(height: 32), content!],
             const SizedBox(height: 32),
-            Column(
-              children: [
-                _DialogConfirmButton(onConfirm: onConfirm),
-                const SizedBox(height: 8),
-                _DialogCancelButton(buttonText: 'Cancel', onCancel: onCancel),
-              ],
-            ),
+            ...actions,
           ],
         ),
       ),
@@ -560,77 +849,16 @@ class _RequestToShipRewardDialog extends StatelessWidget {
   }
 }
 
-class _SelfRedeemConfirmationDialog extends StatelessWidget {
-  const _SelfRedeemConfirmationDialog({
-    required this.itemName,
-    required this.onConfirm,
-    required this.onCancel,
-  });
-
-  final String itemName;
-  final VoidCallback onConfirm;
-  final VoidCallback onCancel;
-
-  @override
-  Widget build(BuildContext context) {
-    return Dialog(
-      backgroundColor: context.theme.colorScheme.surface,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const _DialogTitle(title: 'Confirm Redemption'),
-            const SizedBox(height: 32),
-            Column(
-              children: [
-                Text(
-                  itemName,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w400,
-                  ),
-                ),
-                const SizedBox(height: 32),
-                const Text(
-                  'Please make sure to read the redemption conditions before proceeding.',
-                  style: TextStyle(
-                    color: Colors.red,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w400,
-                  ),
-                  textAlign: TextAlign.center,
-                  overflow: TextOverflow.visible,
-                ),
-              ],
-            ),
-            const SizedBox(height: 32),
-            Column(
-              children: [
-                _DialogConfirmButton(onConfirm: onConfirm),
-                const SizedBox(height: 8),
-                _DialogCancelButton(buttonText: 'Cancel', onCancel: onCancel),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _StaffRedeemConfirmationDialog extends StatelessWidget {
+class _StaffRedeemConfirmationDialog extends GetView<BackpackController> {
   const _StaffRedeemConfirmationDialog({
     required this.item,
     required this.onLocationTap,
-    required this.onCancel,
+    required this.onGoBack,
   });
 
   final BackpackItemModel item;
   final VoidCallback onLocationTap;
-  final VoidCallback onCancel;
+  final VoidCallback onGoBack;
 
   @override
   Widget build(BuildContext context) {
@@ -642,38 +870,32 @@ class _StaffRedeemConfirmationDialog extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Column(
-              children: [
-                Text(
-                  item.itemName.getLocalizedName(),
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w400,
-                  ),
-                ),
-                const SizedBox(height: 32),
-                _buildQrCodePlaceholder(),
-                const SizedBox(height: 32),
-                const Text(
-                  'Show this QR code to staff to redeem your item At',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w400,
-                  ),
-                  textAlign: TextAlign.center,
-                  overflow: TextOverflow.visible,
-                ),
-              ],
+            Text(
+              item.itemName.getLocalizedName(),
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 18,
+                fontWeight: FontWeight.w400,
+              ),
             ),
-            Column(
-              children: [
-                _buildLocationButton(context),
-                const SizedBox(height: 16),
-                _DialogCancelButton(
-                    buttonText: 'Back to Item Detail Page', onCancel: onCancel),
-              ],
+            const SizedBox(height: 32),
+            _buildQrCode(),
+            const SizedBox(height: 32),
+            const Text(
+              'Show this QR code to staff to redeem your item At',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 16,
+                fontWeight: FontWeight.w400,
+              ),
+              textAlign: TextAlign.center,
+              overflow: TextOverflow.visible,
+            ),
+            _buildLocationButton(context),
+            const SizedBox(height: 16),
+            _DialogButton(
+              text: 'Back to Item Detail Page',
+              onPressed: onGoBack,
             ),
           ],
         ),
@@ -705,112 +927,100 @@ class _StaffRedeemConfirmationDialog extends StatelessWidget {
     );
   }
 
-  Widget _buildQrCodePlaceholder() {
-    return Container(
-      width: 150,
-      height: 150,
-      color: Colors.grey[300],
-      child: const Center(
-        child: Icon(
-          Icons.qr_code,
-          size: 64,
-          color: Colors.grey,
-        ),
-      ),
+  Widget _buildQrCode() => Obx(
+        () {
+          if (controller.isRequestingToScan.value) {
+            return const CircularProgressIndicator();
+          }
+
+          if (controller.requestToScanError.value.isNotEmpty) {
+            return Text(
+              controller.requestToScanError.value,
+              style: const TextStyle(
+                color: Colors.red,
+                fontSize: 16,
+                fontWeight: FontWeight.w400,
+              ),
+              textAlign: TextAlign.center,
+            );
+          }
+
+          if (controller.requestToScanResponse.value == null) {
+            return const Text(
+              'Failed to generate QR code',
+              style: TextStyle(
+                color: Colors.red,
+                fontSize: 16,
+                fontWeight: FontWeight.w400,
+              ),
+              textAlign: TextAlign.center,
+            );
+          }
+
+          return Container(
+            width: 150,
+            height: 150,
+            color: Colors.grey[300],
+            child: Center(
+              child: QrImageView(
+                data: jsonEncode(
+                  controller.requestToScanResponse.value!.toJson(),
+                ),
+                size: 133,
+              ),
+            ),
+          );
+        },
+      );
+}
+
+class _DialogButton extends StatelessWidget {
+  const _DialogButton({
+    required this.text,
+    required this.onPressed,
+    this.filled = false,
+  });
+
+  final String text;
+  final VoidCallback onPressed;
+  final bool filled;
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      child: filled
+          ? ElevatedButton(
+              onPressed: onPressed,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: context.theme.colorScheme.primary,
+                foregroundColor: context.theme.colorScheme.onPrimary,
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14)),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Text(text,
+                    style: const TextStyle(
+                        fontSize: 16, fontWeight: FontWeight.w400)),
+              ),
+            )
+          : OutlinedButton(
+              onPressed: onPressed,
+              style: OutlinedButton.styleFrom(
+                foregroundColor: Colors.white,
+                side: const BorderSide(color: Colors.white),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14)),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Text(text,
+                    style: const TextStyle(
+                        fontSize: 16, fontWeight: FontWeight.w400)),
+              ),
+            ),
     );
   }
 }
 
 // dialogs
-
-class _DialogTitle extends StatelessWidget {
-  const _DialogTitle({
-    required this.title,
-  });
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      title,
-      style: const TextStyle(
-        color: Colors.white,
-        fontSize: 24,
-        fontWeight: FontWeight.w400,
-      ),
-      textAlign: TextAlign.center,
-    );
-  }
-}
-
-class _DialogConfirmButton extends StatelessWidget {
-  const _DialogConfirmButton({
-    required this.onConfirm,
-  });
-
-  final VoidCallback onConfirm;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      child: ElevatedButton(
-        onPressed: onConfirm,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: context.theme.colorScheme.primary,
-          foregroundColor: context.theme.colorScheme.onPrimary,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-          ),
-        ),
-        child: const Padding(
-          padding: EdgeInsets.symmetric(vertical: 8),
-          child: Text(
-            'Confirm',
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w400,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _DialogCancelButton extends StatelessWidget {
-  const _DialogCancelButton({
-    required this.onCancel,
-    required this.buttonText,
-  });
-
-  final String buttonText;
-  final VoidCallback onCancel;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      child: OutlinedButton(
-        onPressed: onCancel,
-        style: OutlinedButton.styleFrom(
-          foregroundColor: Colors.white,
-          side: const BorderSide(color: Colors.white),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-          ),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          child: Text(
-            buttonText,
-            style: const TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w400,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}

@@ -6,12 +6,12 @@ import 'package:walkwing/app/utils/api_url_helper.dart';
 part 'backpack_models.freezed.dart';
 part 'backpack_models.g.dart';
 
-/// Backpack item model that composes the swagger `UserShopItem` and
+/// Backpack item model that composes the swagger `UserShopItemPublicView` and
 /// adds a few convenience fields (e.g., computed image URL).
 @freezed
 abstract class BackpackItemModel with _$BackpackItemModel {
   const factory BackpackItemModel({
-    required UserShopItem apiModel,
+    required UserShopItemPublicView apiModel,
     required String imageUrl,
   }) = _BackpackItemModel;
 
@@ -19,7 +19,7 @@ abstract class BackpackItemModel with _$BackpackItemModel {
       _$BackpackItemModelFromJson(json);
 
   /// Factory to create from API model and compute image URL
-  factory BackpackItemModel.fromApiModel(UserShopItem apiModel) {
+  factory BackpackItemModel.fromApiModel(UserShopItemPublicView apiModel) {
     final shopItemId = apiModel.shopItem.id;
     return BackpackItemModel(
       apiModel: apiModel,
@@ -31,7 +31,7 @@ abstract class BackpackItemModel with _$BackpackItemModel {
 /// Convenience accessors for UI and filtering
 extension BackpackItemModelExtension on BackpackItemModel {
   // Underlying API model
-  UserShopItem get api => apiModel;
+  UserShopItemPublicView get api => apiModel;
 
   // Basic identifiers
   String get id => apiModel.id;
@@ -58,35 +58,70 @@ extension BackpackItemModelExtension on BackpackItemModel {
     return null;
   }
 
-  // Status
-  bool get isRedeemable => apiModel.shopItem.redeemInfo != null;
-  bool get isRedeemed => apiModel.redeemed;
-  // String get redeemMethod => isRedeemed ? 'Redeemed' : 'Redeem by yourself';
-  String get redeemMethod {
-    final info = apiModel.shopItem.redeemInfo;
-    if (info is RedeemInfo) {
-      final method = info.method.toString();
-      if (method == 'scan') {
-        return 'Redeem by staff';
-      }
-      if (method == 'self_redeem') {
-        return 'Redeem by yourself';
-      }
-    }
-    return 'Unredeemable (Shippable Items)';
-  }
-
-  bool get isRedeemByYourself => redeemMethod == 'self_redeem';
-  String get shippingStatus => isRedeemed ? 'Shipped' : 'Pending';
-
-  // Redeem location
-  Location? get redeemLocation {
-    final info = apiModel.shopItem.redeemInfo;
-    if (info is RedeemInfo) {
-      return info.location;
+  DateTime? get redeemCodeExpiredDate {
+    final value = apiModel.redeemCodeExpiredDate;
+    if (value == null) return null;
+    if (value is DateTime) return value;
+    if (value is String) {
+      return DateTime.tryParse(value);
     }
     return null;
   }
+
+  // Redeem information
+  RedeemInfo get redeemInfo => RedeemInfo.fromJson(
+        apiModel.shopItem.redeemInfo as Map<String, dynamic>,
+      );
+  // Self Redeem code
+  String? get redeemCode => apiModel.redeemCode as String?;
+
+  // Shipping infomation
+  ShippingInfo get shippingInfo => ShippingInfo.fromJson(
+        apiModel.shippingInfo as Map<String, dynamic>,
+      );
+
+  // Status
+  bool get isRedeemable => apiModel.shopItem.redeemInfo != null;
+  bool get isRedeemed => apiModel.redeemed;
+  String get redeemMethod {
+    if (isRedeemable) {
+      if (redeemInfo.method == RedeemInfoMethod.selfRedeem) {
+        return 'Redeem by yourself';
+      } else {
+        return 'Redeem by staff';
+      }
+    } else {
+      return 'Unredeemable (Shippable Items)';
+    }
+  }
+
+  bool get isRedeemByYourself => redeemMethod == 'Redeem by yourself';
+
+  bool get isShippingRequested => apiModel.shippingInfo != null;
+  String get shippingStatus {
+    if (apiModel.shippingInfo == null) {
+      return 'Waiting for request to ship';
+    } else if (shippingInfo.status == ShippingInfoStatus.shipped) {
+      return 'Shipping In Progress';
+    } else if (shippingInfo.status == ShippingInfoStatus.received) {
+      return 'Shipping Completed';
+    } else {
+      return 'Shipping Requested';
+    }
+  }
+
+  // Redeem location
+  Location? get redeemLocation {
+    if (isRedeemable) {
+      return redeemInfo.location;
+    }
+    return null;
+  }
+
+  // Tracking Number
+  String? get trackingNumber => apiModel.shippingInfo != null
+      ? shippingInfo.trackingNumber as String?
+      : null;
 
   double? get redeemLocationLatitude => redeemLocation?.latitude as double?;
   double? get redeemLocationLongitude => redeemLocation?.longitude as double?;
@@ -98,5 +133,23 @@ extension BackpackItemModelExtension on BackpackItemModel {
   String get shopNameDisplay => apiModel.shop.name.getLocalizedName();
 
   // Other
-  String? get redeemedBy => apiModel.redeemedBy?.toString();
+  // String? get redeemedBy => apiModel.redeemedBy?.toString();
+}
+
+/// Response model from request to qr code scan
+@freezed
+abstract class RequestToScanResponseModel with _$RequestToScanResponseModel {
+  const factory RequestToScanResponseModel({
+    required ScanRequest apiModel,
+  }) = _RequestToScanResponseModel;
+
+  factory RequestToScanResponseModel.fromJson(Map<String, dynamic> json) =>
+      _$RequestToScanResponseModelFromJson(json);
+
+  /// Factory to create from API model
+  factory RequestToScanResponseModel.fromApiModel(ScanRequest apiModel) {
+    return RequestToScanResponseModel(
+      apiModel: apiModel,
+    );
+  }
 }
