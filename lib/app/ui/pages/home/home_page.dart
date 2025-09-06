@@ -7,6 +7,7 @@ import 'package:walkwing/app/controllers/home_controller.dart';
 import 'package:walkwing/app/controllers/missed_points_controller.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
+import 'package:walkwing/app/ui/widgets/banner_carousel.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 import 'package:walkwing/app/ui/widgets/button.dart';
 import 'package:walkwing/app/ui/widgets/user_avatar.dart';
@@ -412,24 +413,30 @@ class HomePage extends GetView<HomeController> {
                                   ),
                                 ],
                               ),
-                              // Advertisement
-                              Container(
-                                width: double.infinity,
-                                height: 63,
-                                decoration: BoxDecoration(
-                                  color: Colors.grey[300],
-                                  borderRadius: BorderRadius.circular(4),
-                                ),
-                                child: const Center(
-                                  child: Text(
-                                    'Advertise',
-                                    style: TextStyle(
-                                      fontSize: 14,
-                                      color: Color(0xFF010516),
+                              // Advertisement banners
+                              Obx(() {
+                                if (controller.bannersLoading.value) {
+                                  return Container(
+                                    width: double.infinity,
+                                    height: 100,
+                                    decoration: BoxDecoration(
+                                      color: Colors.grey[200],
+                                      borderRadius: BorderRadius.circular(4),
                                     ),
-                                  ),
-                                ),
-                              ),
+                                    child: const Center(
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                      ),
+                                    ),
+                                  );
+                                }
+
+                                return BannerCarousel(
+                                  banners: controller.banners,
+                                  height: 100,
+                                  borderRadius: 4,
+                                );
+                              }),
                               const SizedBox(height: 16),
                             ],
                           ),

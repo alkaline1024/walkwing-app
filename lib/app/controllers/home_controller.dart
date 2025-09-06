@@ -1,7 +1,9 @@
 import 'package:get/get.dart';
+import 'package:walkwing/app/data/repositories/banner_repository.dart';
 import 'package:walkwing/app/data/repositories/health_repository.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
 import 'package:walkwing/app/data/repositories/wallet_repository.dart';
+import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 import 'package:walkwing/app/utils/walkwing_calculator.dart';
@@ -11,13 +13,16 @@ class HomeController extends GetxController {
     required UserRepository userRepository,
     required WalletRepository walletRepository,
     required HealthRepository healthRepository,
+    required BannerRepository bannerRepository,
   })  : _userRepository = userRepository,
         _walletRepository = walletRepository,
-        _healthRepository = healthRepository;
+        _healthRepository = healthRepository,
+        _bannerRepository = bannerRepository;
 
   final UserRepository _userRepository;
   final WalletRepository _walletRepository;
   final HealthRepository _healthRepository;
+  final BannerRepository _bannerRepository;
 
   final username = ''.obs;
   final RxnString currentUserId = RxnString();
@@ -31,6 +36,10 @@ class HomeController extends GetxController {
   final RxInt claimablePointsToday = 0.obs;
   final RxInt unclaimedSteps = 0.obs;
   final RxInt totalSteps = 0.obs;
+
+  // Banner state
+  final RxList<Banner> banners = <Banner>[].obs;
+  final RxBool bannersLoading = false.obs;
 
   /// Claim today's points and return the number of points claimed
   Future<Result<int>> claimTodayPoints() async {
@@ -91,6 +100,7 @@ class HomeController extends GetxController {
     await _fetchWalletBalance();
     await _fetchClaimedPointsToday();
     await _fetchUnclaimedSteps();
+    await _fetchBanners();
   }
 
   Future<void> _fetchTotalSteps() async {
@@ -178,5 +188,18 @@ class HomeController extends GetxController {
         unclaimedSteps.value = 0;
         claimablePointsToday.value = 0;
     }
+  }
+
+  Future<void> _fetchBanners() async {
+    bannersLoading.value = true;
+    final result = await _bannerRepository.getBanners();
+    switch (result) {
+      case Ok<List<Banner>>():
+        banners.value = result.value;
+      case Error<List<Banner>>():
+        logger.e('Failed to fetch banners', error: result.error);
+        banners.clear();
+    }
+    bannersLoading.value = false;
   }
 }
