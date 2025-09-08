@@ -19,10 +19,11 @@ class BackpackController extends GetxController {
   final UserRepository _userRepository;
 
   // Reactive state
-  final RxList<BackpackItemModel> items = <BackpackItemModel>[].obs;
-  final RxList<BackpackItemModel> filteredItems = <BackpackItemModel>[].obs;
-  final Rxn<RequestToScanResponseModel> requestToScanResponse =
-      Rxn<RequestToScanResponseModel>();
+  final RxList<BackpackShopItemModel> shopItems = <BackpackShopItemModel>[].obs;
+  final RxList<BackpackShopItemModel> filteredShopItems =
+      <BackpackShopItemModel>[].obs;
+  final Rxn<RequestToScanShopItemResponseModel> requestToScanShopItemResponse =
+      Rxn<RequestToScanShopItemResponseModel>();
   final RxBool isLoading = false.obs;
   final RxBool isRequestingToScan = false.obs;
   final RxString error = ''.obs;
@@ -46,7 +47,7 @@ class BackpackController extends GetxController {
     });
 
     // Listen to items changes separately to update filtered items
-    ever(items, (_) {
+    ever(shopItems, (_) {
       _updateFilteredItems();
     });
 
@@ -56,7 +57,7 @@ class BackpackController extends GetxController {
 
   /// Update filtered items based on current filters
   void _updateFilteredItems() {
-    var filtered = items.toList();
+    var filtered = shopItems.toList();
 
     // Apply search filter
     if (searchQuery.value.isNotEmpty) {
@@ -82,7 +83,7 @@ class BackpackController extends GetxController {
       }).toList();
     }
 
-    filteredItems.assignAll(filtered);
+    filteredShopItems.assignAll(filtered);
   }
 
   void _onScroll() {
@@ -116,7 +117,7 @@ class BackpackController extends GetxController {
     if (refresh) {
       currentPage.value = 1;
       hasMoreItems.value = true;
-      items.clear();
+      shopItems.clear();
     }
 
     if (!hasMoreItems.value) return;
@@ -133,9 +134,9 @@ class BackpackController extends GetxController {
         case Ok():
           final newItems = result.value;
           if (refresh) {
-            items.assignAll(newItems);
+            shopItems.assignAll(newItems);
           } else {
-            items.addAll(newItems);
+            shopItems.addAll(newItems);
           }
 
           // Check if we have more items
@@ -144,14 +145,14 @@ class BackpackController extends GetxController {
             currentPage.value++;
           }
 
-          logger.d('Loaded ${newItems.length} backpack items');
+          logger.d('Loaded ${newItems.length} backpack shop items');
         case Error():
           error.value = result.error.toString();
-          logger.e('Failed to load backpack items: ${result.error}');
+          logger.e('Failed to load backpack shop items: ${result.error}');
       }
     } catch (e) {
       error.value = e.toString();
-      logger.e('Error loading backpack items', error: e);
+      logger.e('Error loading backpack shop items', error: e);
     } finally {
       isLoading.value = false;
     }
@@ -169,15 +170,15 @@ class BackpackController extends GetxController {
 
   /// Get unique redeem methods for filter dropdown
   List<String> get availableRedeemMethods {
-    final methods = items.map((item) => item.redeemMethod).toSet().toList()
+    final methods = shopItems.map((item) => item.redeemMethod).toSet().toList()
       ..sort();
     return methods;
   }
 
   /// Get unique shipping statuses for filter dropdown
   List<String> get availableShippingStatuses {
-    final statuses = items.map((item) => item.shippingStatus).toSet().toList()
-      ..sort();
+    final statuses =
+        shopItems.map((item) => item.shippingStatus).toSet().toList()..sort();
     return statuses;
   }
 
@@ -197,33 +198,33 @@ class BackpackController extends GetxController {
       switch (result) {
         case Ok():
           // Update the item in the list
-          final index = items.indexWhere((item) => item.id == itemId);
+          final index = shopItems.indexWhere((item) => item.id == itemId);
           if (index != -1) {
-            items[index] = result.value;
+            shopItems[index] = result.value;
           }
-          logger.d('Successfully requested to redeem item: $itemId');
+          logger.d('Successfully requested to redeem shop item: $itemId');
 
           // Refresh Backpack Item Detail Page
-          refreshBackpackItemDetailPage(result.value);
+          refreshBackpackShopItemDetailPage(result.value);
 
         case Error():
           error.value = result.error.toString();
-          logger.e('Failed to request to redeem item: ${result.error}');
+          logger.e('Failed to request to redeem shop item: ${result.error}');
 
           // Show error message
           Get.snackbar(
             'Error',
-            'Failed to request to redeem item: ${result.error}',
+            'Failed to request to redeem shop item: ${result.error}',
             snackPosition: SnackPosition.BOTTOM,
           );
       }
     } catch (e) {
       error.value = e.toString();
-      logger.e('Error request to redeem item', error: e);
+      logger.e('Error request to redeem shop item', error: e);
 
       Get.snackbar(
         'Error',
-        'Failed to request to redeem item: $e',
+        'Failed to request to redeem shop item: $e',
         snackPosition: SnackPosition.BOTTOM,
       );
     }
@@ -240,21 +241,27 @@ class BackpackController extends GetxController {
       switch (result) {
         case Ok():
           // Update the request to scan response value
-          requestToScanResponse.value = result.value;
-          logger.d('Successfully requested qr code scan for item: $itemId');
+          requestToScanShopItemResponse.value = result.value;
+          logger
+              .d('Successfully requested qr code scan for shop item: $itemId');
         case Error():
           requestToScanError.value = result.error.toString();
-          logger.e('Failed to request qr code scan for item: ${result.error}');
+          logger.e(
+            'Failed to request qr code scan for shop item: ${result.error}',
+          );
       }
     } catch (e) {
       requestToScanError.value = e.toString();
-      logger.e('Error requesting qr code scan for item: $itemId', error: e);
+      logger.e(
+        'Error requesting qr code scan for shop item: $itemId',
+        error: e,
+      );
     } finally {
       isRequestingToScan.value = false;
     }
   }
 
-  Future<Result<BackpackItemModel>> requestToShipBackpackShopItem(
+  Future<Result<BackpackShopItemModel>> requestToShipBackpackShopItem(
     String itemId,
   ) async {
     final addr = Address.fromJson(
@@ -283,50 +290,50 @@ class BackpackController extends GetxController {
       switch (result) {
         case Ok():
           // Update the item in the list
-          final index = items.indexWhere((item) => item.id == itemId);
+          final index = shopItems.indexWhere((item) => item.id == itemId);
           if (index != -1) {
-            items[index] = result.value;
+            shopItems[index] = result.value;
           }
-          logger.d('Successfully request to ship item: $itemId');
+          logger.d('Successfully request to ship shop item: $itemId');
 
           return result;
         case Error():
-          logger.e('Failed to request to ship item: ${result.error}');
+          logger.e('Failed to request to ship shop item: ${result.error}');
 
           // Show error message
           Get.snackbar(
             'Error',
-            'Failed to request to ship item: ${result.error}',
+            'Failed to request to ship shop item: ${result.error}',
             snackPosition: SnackPosition.BOTTOM,
           );
 
-          return Result.error(Exception('Failed to request to ship item'));
+          return Result.error(Exception('Failed to request to ship shop item'));
       }
     } catch (e) {
-      logger.e('Error shipping item: $itemId', error: e);
+      logger.e('Error shipping shop item: $itemId', error: e);
       Get.snackbar(
         'Error',
         'Failed to request to ship item: $e',
         snackPosition: SnackPosition.BOTTOM,
       );
 
-      return Result.error(Exception('Failed to request to ship item'));
+      return Result.error(Exception('Failed to request to ship shop item'));
     }
   }
 
-  /// Refresh backpack item detail page
-  void refreshBackpackItemDetailPage(BackpackItemModel item) {
+  /// Refresh backpack shop item detail page
+  void refreshBackpackShopItemDetailPage(BackpackShopItemModel item) {
     Get.offNamed(
-      AppRoutes.BACKPACK_ITEM_DETAIL,
+      AppRoutes.BACKPACK_SHOP_ITEM_DETAIL,
       arguments: item,
       preventDuplicates: false,
     );
   }
 
   /// Get item by ID
-  BackpackItemModel? getItemById(String id) {
+  BackpackShopItemModel? getItemById(String id) {
     try {
-      return items.firstWhere((item) => item.id == id);
+      return shopItems.firstWhere((item) => item.id == id);
     } catch (e) {
       return null;
     }

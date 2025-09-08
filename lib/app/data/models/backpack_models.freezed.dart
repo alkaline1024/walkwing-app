@@ -14,26 +14,26 @@ part of 'backpack_models.dart';
 T _$identity<T>(T value) => value;
 
 /// @nodoc
-mixin _$BackpackItemModel {
+mixin _$BackpackShopItemModel {
   UserShopItemPublicView get apiModel;
   String get imageUrl;
 
-  /// Create a copy of BackpackItemModel
+  /// Create a copy of BackpackShopItemModel
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $BackpackItemModelCopyWith<BackpackItemModel> get copyWith =>
-      _$BackpackItemModelCopyWithImpl<BackpackItemModel>(
-          this as BackpackItemModel, _$identity);
+  $BackpackShopItemModelCopyWith<BackpackShopItemModel> get copyWith =>
+      _$BackpackShopItemModelCopyWithImpl<BackpackShopItemModel>(
+          this as BackpackShopItemModel, _$identity);
 
-  /// Serializes this BackpackItemModel to a JSON map.
+  /// Serializes this BackpackShopItemModel to a JSON map.
   Map<String, dynamic> toJson();
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is BackpackItemModel &&
+            other is BackpackShopItemModel &&
             (identical(other.apiModel, apiModel) ||
                 other.apiModel == apiModel) &&
             (identical(other.imageUrl, imageUrl) ||
@@ -46,28 +46,28 @@ mixin _$BackpackItemModel {
 
   @override
   String toString() {
-    return 'BackpackItemModel(apiModel: $apiModel, imageUrl: $imageUrl)';
+    return 'BackpackShopItemModel(apiModel: $apiModel, imageUrl: $imageUrl)';
   }
 }
 
 /// @nodoc
-abstract mixin class $BackpackItemModelCopyWith<$Res> {
-  factory $BackpackItemModelCopyWith(
-          BackpackItemModel value, $Res Function(BackpackItemModel) _then) =
-      _$BackpackItemModelCopyWithImpl;
+abstract mixin class $BackpackShopItemModelCopyWith<$Res> {
+  factory $BackpackShopItemModelCopyWith(BackpackShopItemModel value,
+          $Res Function(BackpackShopItemModel) _then) =
+      _$BackpackShopItemModelCopyWithImpl;
   @useResult
   $Res call({UserShopItemPublicView apiModel, String imageUrl});
 }
 
 /// @nodoc
-class _$BackpackItemModelCopyWithImpl<$Res>
-    implements $BackpackItemModelCopyWith<$Res> {
-  _$BackpackItemModelCopyWithImpl(this._self, this._then);
+class _$BackpackShopItemModelCopyWithImpl<$Res>
+    implements $BackpackShopItemModelCopyWith<$Res> {
+  _$BackpackShopItemModelCopyWithImpl(this._self, this._then);
 
-  final BackpackItemModel _self;
-  final $Res Function(BackpackItemModel) _then;
+  final BackpackShopItemModel _self;
+  final $Res Function(BackpackShopItemModel) _then;
 
-  /// Create a copy of BackpackItemModel
+  /// Create a copy of BackpackShopItemModel
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
@@ -90,27 +90,29 @@ class _$BackpackItemModelCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _BackpackItemModel implements BackpackItemModel {
-  const _BackpackItemModel({required this.apiModel, required this.imageUrl});
-  factory _BackpackItemModel.fromJson(Map<String, dynamic> json) =>
-      _$BackpackItemModelFromJson(json);
+class _BackpackShopItemModel implements BackpackShopItemModel {
+  const _BackpackShopItemModel(
+      {required this.apiModel, required this.imageUrl});
+  factory _BackpackShopItemModel.fromJson(Map<String, dynamic> json) =>
+      _$BackpackShopItemModelFromJson(json);
 
   @override
   final UserShopItemPublicView apiModel;
   @override
   final String imageUrl;
 
-  /// Create a copy of BackpackItemModel
+  /// Create a copy of BackpackShopItemModel
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  _$BackpackItemModelCopyWith<_BackpackItemModel> get copyWith =>
-      __$BackpackItemModelCopyWithImpl<_BackpackItemModel>(this, _$identity);
+  _$BackpackShopItemModelCopyWith<_BackpackShopItemModel> get copyWith =>
+      __$BackpackShopItemModelCopyWithImpl<_BackpackShopItemModel>(
+          this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$BackpackItemModelToJson(
+    return _$BackpackShopItemModelToJson(
       this,
     );
   }
@@ -119,7 +121,7 @@ class _BackpackItemModel implements BackpackItemModel {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _BackpackItemModel &&
+            other is _BackpackShopItemModel &&
             (identical(other.apiModel, apiModel) ||
                 other.apiModel == apiModel) &&
             (identical(other.imageUrl, imageUrl) ||
@@ -132,30 +134,30 @@ class _BackpackItemModel implements BackpackItemModel {
 
   @override
   String toString() {
-    return 'BackpackItemModel(apiModel: $apiModel, imageUrl: $imageUrl)';
+    return 'BackpackShopItemModel(apiModel: $apiModel, imageUrl: $imageUrl)';
   }
 }
 
 /// @nodoc
-abstract mixin class _$BackpackItemModelCopyWith<$Res>
-    implements $BackpackItemModelCopyWith<$Res> {
-  factory _$BackpackItemModelCopyWith(
-          _BackpackItemModel value, $Res Function(_BackpackItemModel) _then) =
-      __$BackpackItemModelCopyWithImpl;
+abstract mixin class _$BackpackShopItemModelCopyWith<$Res>
+    implements $BackpackShopItemModelCopyWith<$Res> {
+  factory _$BackpackShopItemModelCopyWith(_BackpackShopItemModel value,
+          $Res Function(_BackpackShopItemModel) _then) =
+      __$BackpackShopItemModelCopyWithImpl;
   @override
   @useResult
   $Res call({UserShopItemPublicView apiModel, String imageUrl});
 }
 
 /// @nodoc
-class __$BackpackItemModelCopyWithImpl<$Res>
-    implements _$BackpackItemModelCopyWith<$Res> {
-  __$BackpackItemModelCopyWithImpl(this._self, this._then);
+class __$BackpackShopItemModelCopyWithImpl<$Res>
+    implements _$BackpackShopItemModelCopyWith<$Res> {
+  __$BackpackShopItemModelCopyWithImpl(this._self, this._then);
 
-  final _BackpackItemModel _self;
-  final $Res Function(_BackpackItemModel) _then;
+  final _BackpackShopItemModel _self;
+  final $Res Function(_BackpackShopItemModel) _then;
 
-  /// Create a copy of BackpackItemModel
+  /// Create a copy of BackpackShopItemModel
   /// with the given fields replaced by the non-null parameter values.
   @override
   @pragma('vm:prefer-inline')
@@ -163,7 +165,7 @@ class __$BackpackItemModelCopyWithImpl<$Res>
     Object? apiModel = null,
     Object? imageUrl = null,
   }) {
-    return _then(_BackpackItemModel(
+    return _then(_BackpackShopItemModel(
       apiModel: null == apiModel
           ? _self.apiModel
           : apiModel // ignore: cast_nullable_to_non_nullable
@@ -177,27 +179,27 @@ class __$BackpackItemModelCopyWithImpl<$Res>
 }
 
 /// @nodoc
-mixin _$RequestToScanResponseModel {
-  @JsonKey(fromJson: _redeemWithScanFromJson, toJson: _redeemWithScanToJson)
-  RedeemWithScan get apiModel;
+mixin _$RequestToScanShopItemResponseModel {
+  ScanRequest get apiModel;
 
-  /// Create a copy of RequestToScanResponseModel
+  /// Create a copy of RequestToScanShopItemResponseModel
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $RequestToScanResponseModelCopyWith<RequestToScanResponseModel>
-      get copyWith =>
-          _$RequestToScanResponseModelCopyWithImpl<RequestToScanResponseModel>(
-              this as RequestToScanResponseModel, _$identity);
+  $RequestToScanShopItemResponseModelCopyWith<
+          RequestToScanShopItemResponseModel>
+      get copyWith => _$RequestToScanShopItemResponseModelCopyWithImpl<
+              RequestToScanShopItemResponseModel>(
+          this as RequestToScanShopItemResponseModel, _$identity);
 
-  /// Serializes this RequestToScanResponseModel to a JSON map.
+  /// Serializes this RequestToScanShopItemResponseModel to a JSON map.
   Map<String, dynamic> toJson();
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is RequestToScanResponseModel &&
+            other is RequestToScanShopItemResponseModel &&
             (identical(other.apiModel, apiModel) ||
                 other.apiModel == apiModel));
   }
@@ -208,15 +210,16 @@ mixin _$RequestToScanResponseModel {
 
   @override
   String toString() {
-    return 'RequestToScanResponseModel(apiModel: $apiModel)';
+    return 'RequestToScanShopItemResponseModel(apiModel: $apiModel)';
   }
 }
 
 /// @nodoc
-abstract mixin class $RequestToScanResponseModelCopyWith<$Res> {
-  factory $RequestToScanResponseModelCopyWith(RequestToScanResponseModel value,
-          $Res Function(RequestToScanResponseModel) _then) =
-      _$RequestToScanResponseModelCopyWithImpl;
+abstract mixin class $RequestToScanShopItemResponseModelCopyWith<$Res> {
+  factory $RequestToScanShopItemResponseModelCopyWith(
+          RequestToScanShopItemResponseModel value,
+          $Res Function(RequestToScanShopItemResponseModel) _then) =
+      _$RequestToScanShopItemResponseModelCopyWithImpl;
   @useResult
   $Res call(
       {@JsonKey(
@@ -225,14 +228,14 @@ abstract mixin class $RequestToScanResponseModelCopyWith<$Res> {
 }
 
 /// @nodoc
-class _$RequestToScanResponseModelCopyWithImpl<$Res>
-    implements $RequestToScanResponseModelCopyWith<$Res> {
-  _$RequestToScanResponseModelCopyWithImpl(this._self, this._then);
+class _$RequestToScanShopItemResponseModelCopyWithImpl<$Res>
+    implements $RequestToScanShopItemResponseModelCopyWith<$Res> {
+  _$RequestToScanShopItemResponseModelCopyWithImpl(this._self, this._then);
 
-  final RequestToScanResponseModel _self;
-  final $Res Function(RequestToScanResponseModel) _then;
+  final RequestToScanShopItemResponseModel _self;
+  final $Res Function(RequestToScanShopItemResponseModel) _then;
 
-  /// Create a copy of RequestToScanResponseModel
+  /// Create a copy of RequestToScanShopItemResponseModel
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
@@ -250,30 +253,30 @@ class _$RequestToScanResponseModelCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _RequestToScanResponseModel implements RequestToScanResponseModel {
-  const _RequestToScanResponseModel(
-      {@JsonKey(
-          fromJson: _redeemWithScanFromJson, toJson: _redeemWithScanToJson)
-      required this.apiModel});
-  factory _RequestToScanResponseModel.fromJson(Map<String, dynamic> json) =>
-      _$RequestToScanResponseModelFromJson(json);
+class _RequestToScanShopItemResponseModel
+    implements RequestToScanShopItemResponseModel {
+  const _RequestToScanShopItemResponseModel({required this.apiModel});
+  factory _RequestToScanShopItemResponseModel.fromJson(
+          Map<String, dynamic> json) =>
+      _$RequestToScanShopItemResponseModelFromJson(json);
 
   @override
   @JsonKey(fromJson: _redeemWithScanFromJson, toJson: _redeemWithScanToJson)
   final RedeemWithScan apiModel;
 
-  /// Create a copy of RequestToScanResponseModel
+  /// Create a copy of RequestToScanShopItemResponseModel
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  _$RequestToScanResponseModelCopyWith<_RequestToScanResponseModel>
-      get copyWith => __$RequestToScanResponseModelCopyWithImpl<
-          _RequestToScanResponseModel>(this, _$identity);
+  _$RequestToScanShopItemResponseModelCopyWith<
+          _RequestToScanShopItemResponseModel>
+      get copyWith => __$RequestToScanShopItemResponseModelCopyWithImpl<
+          _RequestToScanShopItemResponseModel>(this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$RequestToScanResponseModelToJson(
+    return _$RequestToScanShopItemResponseModelToJson(
       this,
     );
   }
@@ -282,7 +285,7 @@ class _RequestToScanResponseModel implements RequestToScanResponseModel {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _RequestToScanResponseModel &&
+            other is _RequestToScanShopItemResponseModel &&
             (identical(other.apiModel, apiModel) ||
                 other.apiModel == apiModel));
   }
@@ -293,17 +296,17 @@ class _RequestToScanResponseModel implements RequestToScanResponseModel {
 
   @override
   String toString() {
-    return 'RequestToScanResponseModel(apiModel: $apiModel)';
+    return 'RequestToScanShopItemResponseModel(apiModel: $apiModel)';
   }
 }
 
 /// @nodoc
-abstract mixin class _$RequestToScanResponseModelCopyWith<$Res>
-    implements $RequestToScanResponseModelCopyWith<$Res> {
-  factory _$RequestToScanResponseModelCopyWith(
-          _RequestToScanResponseModel value,
-          $Res Function(_RequestToScanResponseModel) _then) =
-      __$RequestToScanResponseModelCopyWithImpl;
+abstract mixin class _$RequestToScanShopItemResponseModelCopyWith<$Res>
+    implements $RequestToScanShopItemResponseModelCopyWith<$Res> {
+  factory _$RequestToScanShopItemResponseModelCopyWith(
+          _RequestToScanShopItemResponseModel value,
+          $Res Function(_RequestToScanShopItemResponseModel) _then) =
+      __$RequestToScanShopItemResponseModelCopyWithImpl;
   @override
   @useResult
   $Res call(
@@ -313,21 +316,21 @@ abstract mixin class _$RequestToScanResponseModelCopyWith<$Res>
 }
 
 /// @nodoc
-class __$RequestToScanResponseModelCopyWithImpl<$Res>
-    implements _$RequestToScanResponseModelCopyWith<$Res> {
-  __$RequestToScanResponseModelCopyWithImpl(this._self, this._then);
+class __$RequestToScanShopItemResponseModelCopyWithImpl<$Res>
+    implements _$RequestToScanShopItemResponseModelCopyWith<$Res> {
+  __$RequestToScanShopItemResponseModelCopyWithImpl(this._self, this._then);
 
-  final _RequestToScanResponseModel _self;
-  final $Res Function(_RequestToScanResponseModel) _then;
+  final _RequestToScanShopItemResponseModel _self;
+  final $Res Function(_RequestToScanShopItemResponseModel) _then;
 
-  /// Create a copy of RequestToScanResponseModel
+  /// Create a copy of RequestToScanShopItemResponseModel
   /// with the given fields replaced by the non-null parameter values.
   @override
   @pragma('vm:prefer-inline')
   $Res call({
     Object? apiModel = null,
   }) {
-    return _then(_RequestToScanResponseModel(
+    return _then(_RequestToScanShopItemResponseModel(
       apiModel: null == apiModel
           ? _self.apiModel
           : apiModel // ignore: cast_nullable_to_non_nullable

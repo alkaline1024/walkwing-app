@@ -203,7 +203,7 @@ class BackpackPage extends GetView<BackpackController> {
   Widget _buildItemsList(BuildContext context) {
     return Obx(() {
       // Handle loading state
-      if (controller.isLoading.value && controller.items.isEmpty) {
+      if (controller.isLoading.value && controller.shopItems.isEmpty) {
         return Center(
           child: CircularProgressIndicator(
             color: context.theme.colorScheme.primary,
@@ -212,7 +212,7 @@ class BackpackPage extends GetView<BackpackController> {
       }
 
       // Handle error state
-      if (controller.error.value.isNotEmpty && controller.items.isEmpty) {
+      if (controller.error.value.isNotEmpty && controller.shopItems.isEmpty) {
         return Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -243,7 +243,7 @@ class BackpackPage extends GetView<BackpackController> {
       }
 
       // Handle empty state
-      if (controller.filteredItems.isEmpty) {
+      if (controller.filteredShopItems.isEmpty) {
         return Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -269,11 +269,12 @@ class BackpackPage extends GetView<BackpackController> {
         child: ListView.builder(
           controller: controller.scrollController,
           padding: const EdgeInsets.symmetric(horizontal: 16),
-          itemCount: controller.filteredItems.length +
+          physics: const AlwaysScrollableScrollPhysics(),
+          itemCount: controller.filteredShopItems.length +
               (controller.hasMoreItems.value ? 1 : 0),
           itemBuilder: (context, index) {
             // Bottom loader placeholder
-            if (index == controller.filteredItems.length) {
+            if (index == controller.filteredShopItems.length) {
               return Center(
                 child: Padding(
                   padding: const EdgeInsets.all(16),
@@ -284,7 +285,7 @@ class BackpackPage extends GetView<BackpackController> {
               );
             }
 
-            final item = controller.filteredItems[index];
+            final item = controller.filteredShopItems[index];
             return _buildItemCard(context, item);
           },
         ),
@@ -292,7 +293,7 @@ class BackpackPage extends GetView<BackpackController> {
     });
   }
 
-  Widget _buildItemCard(BuildContext context, BackpackItemModel item) {
+  Widget _buildItemCard(BuildContext context, BackpackShopItemModel item) {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       decoration: BoxDecoration(
@@ -301,7 +302,7 @@ class BackpackPage extends GetView<BackpackController> {
       ),
       child: InkWell(
         onTap: () => Get.toNamed(
-          AppRoutes.BACKPACK_ITEM_DETAIL,
+          AppRoutes.BACKPACK_SHOP_ITEM_DETAIL,
           arguments: item,
         ),
         borderRadius: BorderRadius.circular(14),
