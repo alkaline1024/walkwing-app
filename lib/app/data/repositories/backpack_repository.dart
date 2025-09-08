@@ -13,7 +13,7 @@ class BackpackRepository {
   final Walkwingapi _api;
 
   /// Fetch user's purchased items (backpack items)
-  Future<Result<List<BackpackItemModel>>> getUserBackpackItems({
+  Future<Result<List<BackpackItemModel>>> getUserBackpackShopItems({
     int page = 1,
     int size = 20,
   }) async {
@@ -39,25 +39,93 @@ class BackpackRepository {
     }
   }
 
-  /// Redeem a backpack item
-  Future<Result<BackpackItemModel>> redeemBackpackItem(String itemId) async {
+  /// Request to self redeem a backpack shop item
+  Future<Result<BackpackItemModel>> requestToRedeemBackpackShopItem(
+    String itemId,
+  ) async {
     try {
-      logger.t('Redeeming backpack item: $itemId');
-      final response = await _api.apiV1UserShopItemsUserShopItemIdRedeemPost(
+      logger.t('Requesting to redeem backpack shop item: $itemId');
+      final response =
+          await _api.apiV1UserShopItemsUserShopItemIdRequestToRedeemPost(
         userShopItemId: itemId,
       );
 
       if (response.isSuccessful && response.body != null) {
         final redeemedItem = BackpackItemModel.fromApiModel(response.body!);
-        logger.d('Successfully redeemed item: $itemId');
+        logger.d('Successfully request to redeem backpack shop item: $itemId');
         return Result.ok(redeemedItem);
       } else {
         logger.e('API error: ${response.error}');
         return Result.error(AppException(response.error!));
       }
     } catch (e) {
-      logger.e('Error redeeming backpack item', error: e);
-      return Result.error(Exception('Failed to redeem item: $e'));
+      logger.e('Error requesting to redeem backpack shop item', error: e);
+      return Result.error(
+          Exception('Failed to request to redeem backpack shop item: $e'));
+    }
+  }
+
+  /// Request to qr code scan for staff redeem of a backpack shop item
+  Future<Result<RequestToScanResponseModel>> requestToScanBackpackShopItem(
+    String itemId,
+  ) async {
+    try {
+      logger.t('Requesting to qr code scan for backpack shop item: $itemId');
+      final response =
+          await _api.apiV1UserShopItemsUserShopItemIdRequestToScanPost(
+        userShopItemId: itemId,
+      );
+
+      if (response.isSuccessful && response.body != null) {
+        final scanResponse =
+            RequestToScanResponseModel.fromApiModel(response.body!);
+        logger.d(
+          'Successfully requested qr code scan for backpack shop item: $itemId',
+        );
+        return Result.ok(scanResponse);
+      } else {
+        logger.e('API error: ${response.error}');
+        return Result.error(AppException(response.error!));
+      }
+    } catch (e) {
+      logger.e(
+        'Error requesting qr code scan for backpack shop item',
+        error: e,
+      );
+      return Result.error(
+        Exception('Failed to request qr code scan for backpack shop item: $e'),
+      );
+    }
+  }
+
+  /// Request to ship a backpack shop item
+  Future<Result<BackpackItemModel>> requestToShipBackpackShopItem(
+    String itemId, {
+    required String name,
+    required String phone,
+    required Address address,
+  }) async {
+    try {
+      logger.t('Requesting to ship backpack shop item: $itemId');
+      final response =
+          await _api.apiV1UserShopItemsUserShopItemIdRequestToShipPost(
+        userShopItemId: itemId,
+        body: RecipientInfo(name: name, phone: phone, address: address),
+      );
+
+      if (response.isSuccessful && response.body != null) {
+        final updatedItem = BackpackItemModel.fromApiModel(response.body!);
+        logger.d('Successfully requested to ship backpack shop item: $itemId');
+        return Result.ok(updatedItem);
+      } else {
+        logger.e('API error: ${response.error}');
+        return Result.error(AppException(response.error!));
+      }
+    } catch (e) {
+      logger.e('Error requesting to ship shop item', error: e);
+      return Result.error(
+        Exception('Failed to request to ship backpack shop item: $e'),
+      );
     }
   }
 }

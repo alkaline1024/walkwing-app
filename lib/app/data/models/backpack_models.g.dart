@@ -8,7 +8,8 @@ part of 'backpack_models.dart';
 
 _BackpackItemModel _$BackpackItemModelFromJson(Map<String, dynamic> json) =>
     _BackpackItemModel(
-      apiModel: UserShopItem.fromJson(json['apiModel'] as Map<String, dynamic>),
+      apiModel: UserShopItemPublicView.fromJson(
+          json['apiModel'] as Map<String, dynamic>),
       imageUrl: json['imageUrl'] as String,
     );
 
@@ -16,4 +17,16 @@ Map<String, dynamic> _$BackpackItemModelToJson(_BackpackItemModel instance) =>
     <String, dynamic>{
       'apiModel': instance.apiModel,
       'imageUrl': instance.imageUrl,
+    };
+
+_RequestToScanResponseModel _$RequestToScanResponseModelFromJson(
+        Map<String, dynamic> json) =>
+    _RequestToScanResponseModel(
+      apiModel: ScanRequest.fromJson(json['apiModel'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$RequestToScanResponseModelToJson(
+        _RequestToScanResponseModel instance) =>
+    <String, dynamic>{
+      'apiModel': instance.apiModel,
     };

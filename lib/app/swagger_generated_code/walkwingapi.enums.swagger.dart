@@ -77,20 +77,6 @@ enum ChallengePublicViewStatus {
   const ChallengePublicViewStatus(this.value);
 }
 
-enum CreateBackOfficeUserInfoRoles {
-  @JsonValue(null)
-  swaggerGeneratedUnknown(null),
-
-  @JsonValue('admin')
-  admin('admin'),
-  @JsonValue('shop_partner')
-  shopPartner('shop_partner');
-
-  final String? value;
-
-  const CreateBackOfficeUserInfoRoles(this.value);
-}
-
 enum CreateOrUpdateHighlightStatus {
   @JsonValue(null)
   swaggerGeneratedUnknown(null),
@@ -391,6 +377,20 @@ enum RedeemInfoMethod {
   const RedeemInfoMethod(this.value);
 }
 
+enum ScanRequestType {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('user_gashapon_rewards')
+  userGashaponRewards('user_gashapon_rewards'),
+  @JsonValue('user_shop_items')
+  userShopItems('user_shop_items');
+
+  final String? value;
+
+  const ScanRequestType(this.value);
+}
+
 enum ShippingInfoStatus {
   @JsonValue(null)
   swaggerGeneratedUnknown(null),
@@ -629,20 +629,6 @@ enum TagStatus {
   final String? value;
 
   const TagStatus(this.value);
-}
-
-enum UpdateBackOfficeUserInfoRoles {
-  @JsonValue(null)
-  swaggerGeneratedUnknown(null),
-
-  @JsonValue('admin')
-  admin('admin'),
-  @JsonValue('shop_partner')
-  shopPartner('shop_partner');
-
-  final String? value;
-
-  const UpdateBackOfficeUserInfoRoles(this.value);
 }
 
 enum WalletTransactionTransactionType {

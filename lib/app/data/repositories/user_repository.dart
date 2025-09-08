@@ -237,6 +237,18 @@ class UserRepository {
     }
   }
 
+  bool isUserAddressFilled() {
+    if (user != null && user!.address is Map<String, dynamic>) {
+      final addr = Address.fromJson(user!.address as Map<String, dynamic>);
+      return addr.address1.toString().isNotEmpty == true &&
+          addr.city.toString().isNotEmpty == true &&
+          addr.state.toString().isNotEmpty == true &&
+          addr.zipCode.toString().isNotEmpty == true &&
+          addr.country.isNotEmpty == true;
+    }
+    return false;
+  }
+
   /// Reset user state (useful for logout)
   void reset() {
     _user = null;

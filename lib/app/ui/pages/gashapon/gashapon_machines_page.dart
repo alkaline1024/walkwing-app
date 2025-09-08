@@ -104,7 +104,7 @@ class _GashaponMachineGrid extends GetView<GashaponMachineController> {
           crossAxisCount: 2,
           mainAxisSpacing: 20,
           crossAxisSpacing: 20,
-          childAspectRatio: 0.63,
+          childAspectRatio: 0.59,
         ),
         itemCount: controller.gashaponMachines.length,
         itemBuilder: (context, index) {
