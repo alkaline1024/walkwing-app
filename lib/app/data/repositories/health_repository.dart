@@ -4,11 +4,11 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:health/health.dart';
 import 'package:walkwing/app/data/services/api/api_client.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
-import 'package:walkwing/app/utils/coin_calculator.dart';
 import 'package:walkwing/app/utils/exception_helper.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/pagination_utils.dart';
 import 'package:walkwing/app/utils/result.dart';
+import 'package:walkwing/app/utils/walkwing_calculator.dart';
 
 class HealthRepository {
   HealthRepository({
@@ -202,8 +202,8 @@ class HealthRepository {
     }
   }
 
-  /// Claim coins by creating a health transaction
-  Future<Result<int>> claimCoins({
+  /// Claim points by creating a health transaction
+  Future<Result<int>> claimPoints({
     required String healthTrackerId,
     required int steps,
     required double speed,
@@ -213,10 +213,12 @@ class HealthRepository {
   }) async {
     try {
       logger.t(
-        'Claiming coins: $steps steps for health tracker: $healthTrackerId',
+        'Claiming points: $steps steps for health tracker: $healthTrackerId',
       );
+      final claimableSteps = WalkwingCalculator.calculateClaimableSteps(steps);
+
       final body = CreateStepTransaction(
-        steps: steps,
+        steps: claimableSteps,
         speed: speed,
         sourceId: sourceId,
         startedDate: startedDate,
@@ -229,23 +231,23 @@ class HealthRepository {
       );
 
       if (response.isSuccessful && response.body != null) {
-        // Calculate coins based on steps (same logic as HomeController)
-        final coins = _calculateCoinsFromSteps(steps);
+        // Calculate points based on steps (same logic as HomeController)
+        final points = _calculatePointsFromSteps(steps);
         logger.d(
-          'Coins claimed successfully: $coins coins for $steps steps',
+          'Points claimed successfully: $points points for $steps steps',
         );
-        return Result.ok(coins);
+        return Result.ok(points);
       } else {
         logger.e('API error: ${response.error}');
         return Result.error(AppException(response.error!));
       }
     } catch (e) {
-      logger.e('Error claiming coins', error: e);
-      return Result.error(Exception('Failed to claim coins: $e'));
+      logger.e('Error claiming points', error: e);
+      return Result.error(Exception('Failed to claim points: $e'));
     }
   }
 
-  int _calculateCoinsFromSteps(int steps) {
-    return CoinCalculator.calculateWWCoins(steps);
+  int _calculatePointsFromSteps(int steps) {
+    return WalkwingCalculator.calculateWWPoints(steps);
   }
 }

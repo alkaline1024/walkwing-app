@@ -74,26 +74,8 @@ class _RegistrationStepperState extends State<_RegistrationStepper> {
   ) async {
     final result = await controller.register();
     if (context.mounted) {
-      controller.handleRegistrationResult(context, result);
+      await controller.handleRegistrationResult(context, result);
     }
-  }
-
-  // DEBUG: Skip to step 2 with autofill
-  void _debugSkipToStep2(RegistrationController controller) {
-    controller.username.value = 'testuser';
-    controller.password.value = 'testuser123';
-    controller.firstName.value = 'Test';
-    controller.lastName.value = 'User';
-    controller.email.value = 'test@example.com';
-    controller.phoneNumber.value = '0812345678';
-    controller.country.value = 'TH';
-    controller.province.value = 'Bangkok';
-    controller.district.value = 'Pathumwan';
-    controller.subdistrict.value = 'Lumphini';
-    controller.zipCode.value = '10330';
-    controller.gender.value = 'Male';
-    controller.birthDate.value = DateTime(1990);
-    setState(() => _currentStep = 1);
   }
 
   @override
@@ -113,8 +95,11 @@ class _RegistrationStepperState extends State<_RegistrationStepper> {
                   child: Align(
                     alignment: Alignment.centerRight,
                     child: TextButton(
-                      onPressed: () => _debugSkipToStep2(controller),
-                      child: const Text('[DEBUG] Skip to Step 2'),
+                      onPressed: () {
+                        controller.debugAutoFillForm();
+                        setState(() => _currentStep = 2);
+                      },
+                      child: const Text('[DEBUG] Auto fill form'),
                     ),
                   ),
                 ),
@@ -484,70 +469,15 @@ class PersonalStepForm extends StatelessWidget {
                 ],
               );
             } else {
-              // Fallback to manual entry for global
-              return Column(
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: AppTextFormField(
-                          name: 'province',
-                          label: 'Province',
-                          required: true,
-                          hintText: 'Enter your province',
-                          initialValue: controller.province.value,
-                          onChanged: (v) => controller.province.value = v ?? '',
-                          onSaved: (v) => controller.province.value = v ?? '',
-                        ),
-                      ),
-                      const SizedBox(width: _stepSpacing),
-                      Expanded(
-                        child: AppTextFormField(
-                          name: 'district',
-                          label: 'District',
-                          required: true,
-                          hintText: 'Enter your district',
-                          initialValue: controller.district.value,
-                          onChanged: (v) => controller.district.value = v ?? '',
-                          onSaved: (v) => controller.district.value = v ?? '',
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: _stepSpacing),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: AppTextFormField(
-                          name: 'subDistrict',
-                          label: 'Subdistrict',
-                          required: true,
-                          hintText: 'Enter your subdistrict',
-                          initialValue: controller.subdistrict.value,
-                          onChanged: (v) =>
-                              controller.subdistrict.value = v ?? '',
-                          onSaved: (v) =>
-                              controller.subdistrict.value = v ?? '',
-                        ),
-                      ),
-                      const SizedBox(width: _stepSpacing),
-                      Expanded(
-                        child: AppTextFormField(
-                          name: 'zipCode',
-                          label: 'Zip Code',
-                          required: true,
-                          hintText: 'Enter your zip code',
-                          initialValue: controller.zipCode.value,
-                          onChanged: (v) => controller.zipCode.value = v ?? '',
-                          onSaved: (v) => controller.zipCode.value = v ?? '',
-                          additionalValidators: [
-                            FormBuilderValidators.zipCode(),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
+              // Non-Thailand: Show only single Address field
+              return AppTextFormField(
+                name: 'address',
+                label: 'Address',
+                required: true,
+                hintText: 'Enter your full address',
+                initialValue: controller.address1.value,
+                onChanged: (v) => controller.address1.value = v ?? '',
+                onSaved: (v) => controller.address1.value = v ?? '',
               );
             }
           }),
@@ -610,25 +540,31 @@ class ReviewStepForm extends StatelessWidget {
         horizontal: _stepperCardPaddingH,
         vertical: _stepperCardPaddingV,
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _reviewRow('Username', controller.username.value),
-          _reviewRow('First Name', controller.firstName.value),
-          _reviewRow('Last Name', controller.lastName.value),
-          _reviewRow('Email', controller.email.value),
-          _reviewRow('Phone', controller.phoneNumber.value),
-          _reviewRow('Country', controller.country.value),
-          _reviewRow('Province', controller.province.value),
-          _reviewRow('District', controller.district.value),
-          _reviewRow('Subdistrict', controller.subdistrict.value),
-          _reviewRow('Zip Code', controller.zipCode.value),
-          _reviewRow('Gender', controller.gender.value),
-          _reviewRow(
-            'Birth Date',
-            DateFormat('dd/MM/yyyy').format(controller.birthDate.value),
-          ),
-        ],
+      child: Obx(
+        () => Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _reviewRow('Username', controller.username.value),
+            _reviewRow('First Name', controller.firstName.value),
+            _reviewRow('Last Name', controller.lastName.value),
+            _reviewRow('Email', controller.email.value),
+            _reviewRow('Phone', controller.phoneNumber.value),
+            _reviewRow('Country', controller.country.value),
+            if (controller.isThailand.value) ...[
+              _reviewRow('Province', controller.province.value),
+              _reviewRow('District', controller.district.value),
+              _reviewRow('Subdistrict', controller.subdistrict.value),
+              _reviewRow('Zip Code', controller.zipCode.value),
+            ] else ...[
+              _reviewRow('Address', controller.address1.value),
+            ],
+            _reviewRow('Gender', controller.gender.value),
+            _reviewRow(
+              'Birth Date',
+              DateFormat('dd/MM/yyyy').format(controller.birthDate.value),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -679,14 +615,11 @@ class _CountryPicker extends GetView<RegistrationController> {
               hintText: 'Search country',
               border: OutlineInputBorder(),
             ),
-            onChanged: (code) {
-              controller.updateCountry(code);
-            },
-            onInit: controller.updateCountry,
+            onChanged: controller.updateCountry,
             initialSelection: controller.country.value.isNotEmpty
                 ? controller.country.value
-                : 'TH',
-            favorite: const ['TH'],
+                : controller.defaultCountryIsoCode, // TH
+            favorite: [controller.defaultCountryIsoCode],
             showDropDownButton: true,
             alignLeft: true,
             dialogBackgroundColor: Colors.black,

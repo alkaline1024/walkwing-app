@@ -511,10 +511,10 @@ Challenge _$ChallengeFromJson(Map<String, dynamic> json) => Challenge(
       id: json['id'] as String,
       createdDate: DateTime.parse(json['created_date'] as String),
       updatedDate: DateTime.parse(json['updated_date'] as String),
-      createdBy: Challenge$CreatedBy.fromJson(
-          json['created_by'] as Map<String, dynamic>),
-      updatedBy: Challenge$UpdatedBy.fromJson(
-          json['updated_by'] as Map<String, dynamic>),
+      createdBy:
+          BackOfficeUser.fromJson(json['created_by'] as Map<String, dynamic>),
+      updatedBy:
+          BackOfficeUser.fromJson(json['updated_by'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$ChallengeToJson(Challenge instance) => <String, dynamic>{
@@ -591,12 +591,11 @@ ChallengeTeam _$ChallengeTeamFromJson(Map<String, dynamic> json) =>
       id: json['id'] as String,
       createdDate: DateTime.parse(json['created_date'] as String),
       updatedDate: DateTime.parse(json['updated_date'] as String),
-      challenge: ChallengeTeam$Challenge.fromJson(
-          json['challenge'] as Map<String, dynamic>),
-      createdBy: ChallengeTeam$CreatedBy.fromJson(
-          json['created_by'] as Map<String, dynamic>),
-      updatedBy: ChallengeTeam$UpdatedBy.fromJson(
-          json['updated_by'] as Map<String, dynamic>),
+      challenge: Challenge.fromJson(json['challenge'] as Map<String, dynamic>),
+      createdBy:
+          BackOfficeUser.fromJson(json['created_by'] as Map<String, dynamic>),
+      updatedBy:
+          BackOfficeUser.fromJson(json['updated_by'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$ChallengeTeamToJson(ChallengeTeam instance) =>
@@ -614,10 +613,8 @@ Map<String, dynamic> _$ChallengeTeamToJson(ChallengeTeam instance) =>
 ChallengeTeamMember _$ChallengeTeamMemberFromJson(Map<String, dynamic> json) =>
     ChallengeTeamMember(
       id: json['id'] as String,
-      user: ChallengeTeamMember$User.fromJson(
-          json['user'] as Map<String, dynamic>),
-      team: ChallengeTeamMember$Team.fromJson(
-          json['team'] as Map<String, dynamic>),
+      user: User.fromJson(json['user'] as Map<String, dynamic>),
+      team: ChallengeTeam.fromJson(json['team'] as Map<String, dynamic>),
       joinedDate: DateTime.parse(json['joined_date'] as String),
       leftDate: json['left_date'],
     );
@@ -640,7 +637,7 @@ ChallengeTeamPublicView _$ChallengeTeamPublicViewFromJson(
       id: json['id'] as String,
       createdDate: DateTime.parse(json['created_date'] as String),
       updatedDate: DateTime.parse(json['updated_date'] as String),
-      challenge: ChallengeTeamPublicView$Challenge.fromJson(
+      challenge: ChallengePublicView.fromJson(
           json['challenge'] as Map<String, dynamic>),
     );
 
@@ -1258,10 +1255,10 @@ GashaponItem _$GashaponItemFromJson(Map<String, dynamic> json) => GashaponItem(
       id: json['id'] as String,
       createdDate: DateTime.parse(json['created_date'] as String),
       updatedDate: DateTime.parse(json['updated_date'] as String),
-      createdBy: GashaponItem$CreatedBy.fromJson(
-          json['created_by'] as Map<String, dynamic>),
-      updatedBy: GashaponItem$UpdatedBy.fromJson(
-          json['updated_by'] as Map<String, dynamic>),
+      createdBy:
+          BackOfficeUser.fromJson(json['created_by'] as Map<String, dynamic>),
+      updatedBy:
+          BackOfficeUser.fromJson(json['updated_by'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$GashaponItemToJson(GashaponItem instance) =>
@@ -1280,6 +1277,37 @@ Map<String, dynamic> _$GashaponItemToJson(GashaponItem instance) =>
       'updated_by': instance.updatedBy.toJson(),
     };
 
+GashaponItemPublicView _$GashaponItemPublicViewFromJson(
+        Map<String, dynamic> json) =>
+    GashaponItemPublicView(
+      name: json['name'] as Object,
+      description: json['description'] as Object,
+      itemType: gashaponItemPublicViewItemTypeFromJson(json['item_type']),
+      itemFormat: gashaponItemPublicViewItemFormatFromJson(json['item_format']),
+      deliveryMethod:
+          gashaponItemPublicViewDeliveryMethodFromJson(json['delivery_method']),
+      redeemInfo: json['redeem_info'],
+      id: json['id'] as String,
+      createdDate: DateTime.parse(json['created_date'] as String),
+      updatedDate: DateTime.parse(json['updated_date'] as String),
+    );
+
+Map<String, dynamic> _$GashaponItemPublicViewToJson(
+        GashaponItemPublicView instance) =>
+    <String, dynamic>{
+      'name': instance.name,
+      'description': instance.description,
+      'item_type': gashaponItemPublicViewItemTypeToJson(instance.itemType),
+      'item_format':
+          gashaponItemPublicViewItemFormatToJson(instance.itemFormat),
+      'delivery_method':
+          gashaponItemPublicViewDeliveryMethodToJson(instance.deliveryMethod),
+      'redeem_info': instance.redeemInfo,
+      'id': instance.id,
+      'created_date': instance.createdDate.toIso8601String(),
+      'updated_date': instance.updatedDate.toIso8601String(),
+    };
+
 GashaponMachine _$GashaponMachineFromJson(Map<String, dynamic> json) =>
     GashaponMachine(
       name: json['name'] as Object,
@@ -1294,10 +1322,10 @@ GashaponMachine _$GashaponMachineFromJson(Map<String, dynamic> json) =>
       id: json['id'] as String,
       createdDate: DateTime.parse(json['created_date'] as String),
       updatedDate: DateTime.parse(json['updated_date'] as String),
-      createdBy: GashaponMachine$CreatedBy.fromJson(
-          json['created_by'] as Map<String, dynamic>),
-      updatedBy: GashaponMachine$UpdatedBy.fromJson(
-          json['updated_by'] as Map<String, dynamic>),
+      createdBy:
+          BackOfficeUser.fromJson(json['created_by'] as Map<String, dynamic>),
+      updatedBy:
+          BackOfficeUser.fromJson(json['updated_by'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$GashaponMachineToJson(GashaponMachine instance) =>
@@ -1360,9 +1388,9 @@ GashaponReward _$GashaponRewardFromJson(Map<String, dynamic> json) =>
       amount: (json['amount'] as num).toInt(),
       stockAmount: (json['stock_amount'] as num).toInt(),
       chancePercentage: (json['chance_percentage'] as num).toDouble(),
-      gashaponItem: GashaponReward$GashaponItem.fromJson(
-          json['gashapon_item'] as Map<String, dynamic>),
-      gashaponMachine: GashaponReward$GashaponMachine.fromJson(
+      gashaponItem:
+          GashaponItem.fromJson(json['gashapon_item'] as Map<String, dynamic>),
+      gashaponMachine: GashaponMachine.fromJson(
           json['gashapon_machine'] as Map<String, dynamic>),
     );
 
@@ -1385,9 +1413,9 @@ GashaponRewardPublicView _$GashaponRewardPublicViewFromJson(
       createdDate: DateTime.parse(json['created_date'] as String),
       updatedDate: DateTime.parse(json['updated_date'] as String),
       chancePercentage: (json['chance_percentage'] as num).toDouble(),
-      gashaponItem: GashaponRewardPublicView$GashaponItem.fromJson(
+      gashaponItem: GashaponItemPublicView.fromJson(
           json['gashapon_item'] as Map<String, dynamic>),
-      gashaponMachine: GashaponRewardPublicView$GashaponMachine.fromJson(
+      gashaponMachine: GashaponMachinePublicView.fromJson(
           json['gashapon_machine'] as Map<String, dynamic>),
     );
 
@@ -1525,10 +1553,9 @@ Map<String, dynamic> _$LineSignInToJson(LineSignIn instance) =>
     };
 
 Location _$LocationFromJson(Map<String, dynamic> json) => Location(
-      latitude: (json['latitude'] as num?)?.toDouble(),
-      longitude: (json['longitude'] as num?)?.toDouble(),
-      address: json['address'] as String,
-      addressTh: json['address_th'] as String,
+      latitude: json['latitude'],
+      longitude: json['longitude'],
+      address: json['address'],
       radius: json['radius'],
       locationUrl: json['location_url'],
     );
@@ -1537,7 +1564,6 @@ Map<String, dynamic> _$LocationToJson(Location instance) => <String, dynamic>{
       'latitude': instance.latitude,
       'longitude': instance.longitude,
       'address': instance.address,
-      'address_th': instance.addressTh,
       'radius': instance.radius,
       'location_url': instance.locationUrl,
     };
@@ -1551,9 +1577,9 @@ Popup _$PopupFromJson(Map<String, dynamic> json) => Popup(
       id: json['id'] as String,
       createdDate: DateTime.parse(json['created_date'] as String),
       createdBy:
-          Popup$CreatedBy.fromJson(json['created_by'] as Map<String, dynamic>),
+          BackOfficeUser.fromJson(json['created_by'] as Map<String, dynamic>),
       updatedBy:
-          Popup$UpdatedBy.fromJson(json['updated_by'] as Map<String, dynamic>),
+          BackOfficeUser.fromJson(json['updated_by'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$PopupToJson(Popup instance) => <String, dynamic>{
@@ -1690,9 +1716,9 @@ Shop _$ShopFromJson(Map<String, dynamic> json) => Shop(
       createdDate: DateTime.parse(json['created_date'] as String),
       updatedDate: DateTime.parse(json['updated_date'] as String),
       createdBy:
-          Shop$CreatedBy.fromJson(json['created_by'] as Map<String, dynamic>),
+          BackOfficeUser.fromJson(json['created_by'] as Map<String, dynamic>),
       updatedBy:
-          Shop$UpdatedBy.fromJson(json['updated_by'] as Map<String, dynamic>),
+          BackOfficeUser.fromJson(json['updated_by'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$ShopToJson(Shop instance) => <String, dynamic>{
@@ -1721,11 +1747,11 @@ ShopItem _$ShopItemFromJson(Map<String, dynamic> json) => ShopItem(
       id: json['id'] as String,
       createdDate: DateTime.parse(json['created_date'] as String),
       updatedDate: DateTime.parse(json['updated_date'] as String),
-      shop: ShopItem$Shop.fromJson(json['shop'] as Map<String, dynamic>),
-      createdBy: ShopItem$CreatedBy.fromJson(
-          json['created_by'] as Map<String, dynamic>),
-      updatedBy: ShopItem$UpdatedBy.fromJson(
-          json['updated_by'] as Map<String, dynamic>),
+      shop: Shop.fromJson(json['shop'] as Map<String, dynamic>),
+      createdBy:
+          BackOfficeUser.fromJson(json['created_by'] as Map<String, dynamic>),
+      updatedBy:
+          BackOfficeUser.fromJson(json['updated_by'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$ShopItemToJson(ShopItem instance) => <String, dynamic>{
@@ -1842,7 +1868,7 @@ ShopUserRole _$ShopUserRoleFromJson(Map<String, dynamic> json) => ShopUserRole(
       createdDate: DateTime.parse(json['created_date'] as String),
       updatedDate: DateTime.parse(json['updated_date'] as String),
       role: shopUserRoleRoleFromJson(json['role']),
-      backOfficeUser: ShopUserRole$BackOfficeUser.fromJson(
+      backOfficeUser: BackOfficeUser.fromJson(
           json['back_office_user'] as Map<String, dynamic>),
     );
 
@@ -1870,10 +1896,10 @@ ShopWithRoles _$ShopWithRolesFromJson(Map<String, dynamic> json) =>
       id: json['id'] as String,
       createdDate: DateTime.parse(json['created_date'] as String),
       updatedDate: DateTime.parse(json['updated_date'] as String),
-      createdBy: ShopWithRoles$CreatedBy.fromJson(
-          json['created_by'] as Map<String, dynamic>),
-      updatedBy: ShopWithRoles$UpdatedBy.fromJson(
-          json['updated_by'] as Map<String, dynamic>),
+      createdBy:
+          BackOfficeUser.fromJson(json['created_by'] as Map<String, dynamic>),
+      updatedBy:
+          BackOfficeUser.fromJson(json['updated_by'] as Map<String, dynamic>),
       roles: shopWithRolesRolesListFromJson(json['roles'] as List?),
     );
 
@@ -1971,10 +1997,10 @@ StepMission _$StepMissionFromJson(Map<String, dynamic> json) => StepMission(
       rewardCoins: (json['reward_coins'] as num).toInt(),
       startedDate: json['started_date'],
       endedDate: json['ended_date'],
-      createdBy: StepMission$CreatedBy.fromJson(
-          json['created_by'] as Map<String, dynamic>),
-      updatedBy: StepMission$UpdatedBy.fromJson(
-          json['updated_by'] as Map<String, dynamic>),
+      createdBy:
+          BackOfficeUser.fromJson(json['created_by'] as Map<String, dynamic>),
+      updatedBy:
+          BackOfficeUser.fromJson(json['updated_by'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$StepMissionToJson(StepMission instance) =>
@@ -2023,9 +2049,9 @@ Tag _$TagFromJson(Map<String, dynamic> json) => Tag(
       createdDate: DateTime.parse(json['created_date'] as String),
       updatedDate: DateTime.parse(json['updated_date'] as String),
       createdBy:
-          Tag$CreatedBy.fromJson(json['created_by'] as Map<String, dynamic>),
+          BackOfficeUser.fromJson(json['created_by'] as Map<String, dynamic>),
       updatedBy:
-          Tag$UpdatedBy.fromJson(json['updated_by'] as Map<String, dynamic>),
+          BackOfficeUser.fromJson(json['updated_by'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$TagToJson(Tag instance) => <String, dynamic>{
@@ -2045,10 +2071,10 @@ TermAndCondition _$TermAndConditionFromJson(Map<String, dynamic> json) =>
       id: json['id'] as String,
       createdDate: DateTime.parse(json['created_date'] as String),
       updatedDate: DateTime.parse(json['updated_date'] as String),
-      createdBy: TermAndCondition$CreatedBy.fromJson(
-          json['created_by'] as Map<String, dynamic>),
-      updatedBy: TermAndCondition$UpdatedBy.fromJson(
-          json['updated_by'] as Map<String, dynamic>),
+      createdBy:
+          BackOfficeUser.fromJson(json['created_by'] as Map<String, dynamic>),
+      updatedBy:
+          BackOfficeUser.fromJson(json['updated_by'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$TermAndConditionToJson(TermAndCondition instance) =>
@@ -2168,8 +2194,7 @@ Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
 UserChallengeProgressPublicView _$UserChallengeProgressPublicViewFromJson(
         Map<String, dynamic> json) =>
     UserChallengeProgressPublicView(
-      user: UserChallengeProgressPublicView$User.fromJson(
-          json['user'] as Map<String, dynamic>),
+      user: UserPublicView.fromJson(json['user'] as Map<String, dynamic>),
       totalSteps: (json['total_steps'] as num).toInt(),
     );
 
@@ -2182,14 +2207,13 @@ Map<String, dynamic> _$UserChallengeProgressPublicViewToJson(
 
 UserGashaponReward _$UserGashaponRewardFromJson(Map<String, dynamic> json) =>
     UserGashaponReward(
-      user: UserGashaponReward$User.fromJson(
-          json['user'] as Map<String, dynamic>),
+      user: UserPublicView.fromJson(json['user'] as Map<String, dynamic>),
       createdDate: DateTime.parse(json['created_date'] as String),
       updatedDate: DateTime.parse(json['updated_date'] as String),
       id: json['id'] as String,
-      gashaponReward: UserGashaponReward$GashaponReward.fromJson(
+      gashaponReward: GashaponReward.fromJson(
           json['gashapon_reward'] as Map<String, dynamic>),
-      gashaponMachine: UserGashaponReward$GashaponMachine.fromJson(
+      gashaponMachine: GashaponMachine.fromJson(
           json['gashapon_machine'] as Map<String, dynamic>),
       redeemed: json['redeemed'] as bool,
       redeemedBy: json['redeemed_by'],
@@ -2211,13 +2235,23 @@ Map<String, dynamic> _$UserGashaponRewardToJson(UserGashaponReward instance) =>
       'shipping_info': instance.shippingInfo,
     };
 
+UserPublicView _$UserPublicViewFromJson(Map<String, dynamic> json) =>
+    UserPublicView(
+      username: json['username'] as String,
+    );
+
+Map<String, dynamic> _$UserPublicViewToJson(UserPublicView instance) =>
+    <String, dynamic>{
+      'username': instance.username,
+    };
+
 UserShopItem _$UserShopItemFromJson(Map<String, dynamic> json) => UserShopItem(
-      user: UserShopItem$User.fromJson(json['user'] as Map<String, dynamic>),
+      user: UserPublicView.fromJson(json['user'] as Map<String, dynamic>),
       createdDate: DateTime.parse(json['created_date'] as String),
       updatedDate: DateTime.parse(json['updated_date'] as String),
       id: json['id'] as String,
-      shop: UserShopItem$Shop.fromJson(json['shop'] as Map<String, dynamic>),
-      shopItem: UserShopItem$ShopItem.fromJson(
+      shop: ShopPublicView.fromJson(json['shop'] as Map<String, dynamic>),
+      shopItem: ShopItemPublicView.fromJson(
           json['shop_item'] as Map<String, dynamic>),
       shopItemSnapshot: ShopItemSnapshot.fromJson(
           json['shop_item_snapshot'] as Map<String, dynamic>),
@@ -2309,450 +2343,4 @@ Map<String, dynamic> _$WalletTransactionToJson(WalletTransaction instance) =>
       'carbon_coins': instance.carbonCoins,
       'id': instance.id,
       'created_date': instance.createdDate.toIso8601String(),
-    };
-
-Challenge$CreatedBy _$Challenge$CreatedByFromJson(Map<String, dynamic> json) =>
-    Challenge$CreatedBy(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$Challenge$CreatedByToJson(
-        Challenge$CreatedBy instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-Challenge$UpdatedBy _$Challenge$UpdatedByFromJson(Map<String, dynamic> json) =>
-    Challenge$UpdatedBy(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$Challenge$UpdatedByToJson(
-        Challenge$UpdatedBy instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-ChallengeTeam$Challenge _$ChallengeTeam$ChallengeFromJson(
-        Map<String, dynamic> json) =>
-    ChallengeTeam$Challenge(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$ChallengeTeam$ChallengeToJson(
-        ChallengeTeam$Challenge instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-ChallengeTeam$CreatedBy _$ChallengeTeam$CreatedByFromJson(
-        Map<String, dynamic> json) =>
-    ChallengeTeam$CreatedBy(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$ChallengeTeam$CreatedByToJson(
-        ChallengeTeam$CreatedBy instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-ChallengeTeam$UpdatedBy _$ChallengeTeam$UpdatedByFromJson(
-        Map<String, dynamic> json) =>
-    ChallengeTeam$UpdatedBy(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$ChallengeTeam$UpdatedByToJson(
-        ChallengeTeam$UpdatedBy instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-ChallengeTeamMember$User _$ChallengeTeamMember$UserFromJson(
-        Map<String, dynamic> json) =>
-    ChallengeTeamMember$User(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$ChallengeTeamMember$UserToJson(
-        ChallengeTeamMember$User instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-ChallengeTeamMember$Team _$ChallengeTeamMember$TeamFromJson(
-        Map<String, dynamic> json) =>
-    ChallengeTeamMember$Team(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$ChallengeTeamMember$TeamToJson(
-        ChallengeTeamMember$Team instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-ChallengeTeamPublicView$Challenge _$ChallengeTeamPublicView$ChallengeFromJson(
-        Map<String, dynamic> json) =>
-    ChallengeTeamPublicView$Challenge(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$ChallengeTeamPublicView$ChallengeToJson(
-        ChallengeTeamPublicView$Challenge instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-GashaponItem$CreatedBy _$GashaponItem$CreatedByFromJson(
-        Map<String, dynamic> json) =>
-    GashaponItem$CreatedBy(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$GashaponItem$CreatedByToJson(
-        GashaponItem$CreatedBy instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-GashaponItem$UpdatedBy _$GashaponItem$UpdatedByFromJson(
-        Map<String, dynamic> json) =>
-    GashaponItem$UpdatedBy(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$GashaponItem$UpdatedByToJson(
-        GashaponItem$UpdatedBy instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-GashaponMachine$CreatedBy _$GashaponMachine$CreatedByFromJson(
-        Map<String, dynamic> json) =>
-    GashaponMachine$CreatedBy(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$GashaponMachine$CreatedByToJson(
-        GashaponMachine$CreatedBy instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-GashaponMachine$UpdatedBy _$GashaponMachine$UpdatedByFromJson(
-        Map<String, dynamic> json) =>
-    GashaponMachine$UpdatedBy(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$GashaponMachine$UpdatedByToJson(
-        GashaponMachine$UpdatedBy instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-GashaponReward$GashaponItem _$GashaponReward$GashaponItemFromJson(
-        Map<String, dynamic> json) =>
-    GashaponReward$GashaponItem(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$GashaponReward$GashaponItemToJson(
-        GashaponReward$GashaponItem instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-GashaponReward$GashaponMachine _$GashaponReward$GashaponMachineFromJson(
-        Map<String, dynamic> json) =>
-    GashaponReward$GashaponMachine(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$GashaponReward$GashaponMachineToJson(
-        GashaponReward$GashaponMachine instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-GashaponRewardPublicView$GashaponItem
-    _$GashaponRewardPublicView$GashaponItemFromJson(
-            Map<String, dynamic> json) =>
-        GashaponRewardPublicView$GashaponItem(
-          attr: json['attr'] as String,
-        );
-
-Map<String, dynamic> _$GashaponRewardPublicView$GashaponItemToJson(
-        GashaponRewardPublicView$GashaponItem instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-GashaponRewardPublicView$GashaponMachine
-    _$GashaponRewardPublicView$GashaponMachineFromJson(
-            Map<String, dynamic> json) =>
-        GashaponRewardPublicView$GashaponMachine(
-          attr: json['attr'] as String,
-        );
-
-Map<String, dynamic> _$GashaponRewardPublicView$GashaponMachineToJson(
-        GashaponRewardPublicView$GashaponMachine instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-Popup$CreatedBy _$Popup$CreatedByFromJson(Map<String, dynamic> json) =>
-    Popup$CreatedBy(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$Popup$CreatedByToJson(Popup$CreatedBy instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-Popup$UpdatedBy _$Popup$UpdatedByFromJson(Map<String, dynamic> json) =>
-    Popup$UpdatedBy(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$Popup$UpdatedByToJson(Popup$UpdatedBy instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-Shop$CreatedBy _$Shop$CreatedByFromJson(Map<String, dynamic> json) =>
-    Shop$CreatedBy(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$Shop$CreatedByToJson(Shop$CreatedBy instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-Shop$UpdatedBy _$Shop$UpdatedByFromJson(Map<String, dynamic> json) =>
-    Shop$UpdatedBy(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$Shop$UpdatedByToJson(Shop$UpdatedBy instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-ShopItem$Shop _$ShopItem$ShopFromJson(Map<String, dynamic> json) =>
-    ShopItem$Shop(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$ShopItem$ShopToJson(ShopItem$Shop instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-ShopItem$CreatedBy _$ShopItem$CreatedByFromJson(Map<String, dynamic> json) =>
-    ShopItem$CreatedBy(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$ShopItem$CreatedByToJson(ShopItem$CreatedBy instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-ShopItem$UpdatedBy _$ShopItem$UpdatedByFromJson(Map<String, dynamic> json) =>
-    ShopItem$UpdatedBy(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$ShopItem$UpdatedByToJson(ShopItem$UpdatedBy instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-ShopUserRole$BackOfficeUser _$ShopUserRole$BackOfficeUserFromJson(
-        Map<String, dynamic> json) =>
-    ShopUserRole$BackOfficeUser(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$ShopUserRole$BackOfficeUserToJson(
-        ShopUserRole$BackOfficeUser instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-ShopWithRoles$CreatedBy _$ShopWithRoles$CreatedByFromJson(
-        Map<String, dynamic> json) =>
-    ShopWithRoles$CreatedBy(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$ShopWithRoles$CreatedByToJson(
-        ShopWithRoles$CreatedBy instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-ShopWithRoles$UpdatedBy _$ShopWithRoles$UpdatedByFromJson(
-        Map<String, dynamic> json) =>
-    ShopWithRoles$UpdatedBy(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$ShopWithRoles$UpdatedByToJson(
-        ShopWithRoles$UpdatedBy instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-StepMission$CreatedBy _$StepMission$CreatedByFromJson(
-        Map<String, dynamic> json) =>
-    StepMission$CreatedBy(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$StepMission$CreatedByToJson(
-        StepMission$CreatedBy instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-StepMission$UpdatedBy _$StepMission$UpdatedByFromJson(
-        Map<String, dynamic> json) =>
-    StepMission$UpdatedBy(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$StepMission$UpdatedByToJson(
-        StepMission$UpdatedBy instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-Tag$CreatedBy _$Tag$CreatedByFromJson(Map<String, dynamic> json) =>
-    Tag$CreatedBy(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$Tag$CreatedByToJson(Tag$CreatedBy instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-Tag$UpdatedBy _$Tag$UpdatedByFromJson(Map<String, dynamic> json) =>
-    Tag$UpdatedBy(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$Tag$UpdatedByToJson(Tag$UpdatedBy instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-TermAndCondition$CreatedBy _$TermAndCondition$CreatedByFromJson(
-        Map<String, dynamic> json) =>
-    TermAndCondition$CreatedBy(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$TermAndCondition$CreatedByToJson(
-        TermAndCondition$CreatedBy instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-TermAndCondition$UpdatedBy _$TermAndCondition$UpdatedByFromJson(
-        Map<String, dynamic> json) =>
-    TermAndCondition$UpdatedBy(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$TermAndCondition$UpdatedByToJson(
-        TermAndCondition$UpdatedBy instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-UserChallengeProgressPublicView$User
-    _$UserChallengeProgressPublicView$UserFromJson(Map<String, dynamic> json) =>
-        UserChallengeProgressPublicView$User(
-          attr: json['attr'] as String,
-        );
-
-Map<String, dynamic> _$UserChallengeProgressPublicView$UserToJson(
-        UserChallengeProgressPublicView$User instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-UserGashaponReward$User _$UserGashaponReward$UserFromJson(
-        Map<String, dynamic> json) =>
-    UserGashaponReward$User(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$UserGashaponReward$UserToJson(
-        UserGashaponReward$User instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-UserGashaponReward$GashaponReward _$UserGashaponReward$GashaponRewardFromJson(
-        Map<String, dynamic> json) =>
-    UserGashaponReward$GashaponReward(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$UserGashaponReward$GashaponRewardToJson(
-        UserGashaponReward$GashaponReward instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-UserGashaponReward$GashaponMachine _$UserGashaponReward$GashaponMachineFromJson(
-        Map<String, dynamic> json) =>
-    UserGashaponReward$GashaponMachine(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$UserGashaponReward$GashaponMachineToJson(
-        UserGashaponReward$GashaponMachine instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-UserShopItem$User _$UserShopItem$UserFromJson(Map<String, dynamic> json) =>
-    UserShopItem$User(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$UserShopItem$UserToJson(UserShopItem$User instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-UserShopItem$Shop _$UserShopItem$ShopFromJson(Map<String, dynamic> json) =>
-    UserShopItem$Shop(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$UserShopItem$ShopToJson(UserShopItem$Shop instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
-    };
-
-UserShopItem$ShopItem _$UserShopItem$ShopItemFromJson(
-        Map<String, dynamic> json) =>
-    UserShopItem$ShopItem(
-      attr: json['attr'] as String,
-    );
-
-Map<String, dynamic> _$UserShopItem$ShopItemToJson(
-        UserShopItem$ShopItem instance) =>
-    <String, dynamic>{
-      'attr': instance.attr,
     };

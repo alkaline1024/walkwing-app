@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/home_controller.dart';
-import 'package:walkwing/app/controllers/missed_coins_controller.dart';
+import 'package:walkwing/app/controllers/missed_points_controller.dart';
 import 'package:walkwing/app/data/repositories/health_repository.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
 import 'package:walkwing/app/data/repositories/wallet_repository.dart';
@@ -16,10 +16,9 @@ class HomeBinding implements Bindings {
           healthRepository: Get.find<HealthRepository>(),
         ),
       )
-      ..lazyPut<MissedCoinsController>(
-        () => MissedCoinsController(
+      ..lazyPut<MissedPointsController>(
+        () => MissedPointsController(
           userRepository: Get.find<UserRepository>(),
-          walletRepository: Get.find<WalletRepository>(),
           healthRepository: Get.find<HealthRepository>(),
         ),
       );

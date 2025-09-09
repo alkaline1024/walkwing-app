@@ -37,6 +37,7 @@ class RegistrationController extends GetxController {
   final birthDate = DateTime.now().obs;
   final address1 = ''.obs;
   final address2 = ''.obs;
+  final _thailandCountryIsoCode = 'TH';
 
   // Loading state
   final isLoading = false.obs;
@@ -52,7 +53,8 @@ class RegistrationController extends GetxController {
   final RxList<String> globalCityList = <String>[].obs;
 
   // Track if Thailand is selected
-  final isThailand = false.obs;
+  final isThailand = true.obs;
+  String get defaultCountryIsoCode => _thailandCountryIsoCode;
 
   Future<void> _initThailandAddressData() async {
     await ThailandAddressService.load();
@@ -61,6 +63,30 @@ class RegistrationController extends GetxController {
 
   Future<Result<void>> register() async {
     isLoading.value = true;
+
+    Address addressData;
+    if (isThailand.value) {
+      // For Thailand: use the structured address fields
+      addressData = Address(
+        address1: address1.toString(),
+        address2: address2.toString(),
+        city: subdistrict.toString(),
+        country: country.toString(),
+        state: province.toString(),
+        zipCode: zipCode.toString(),
+      );
+    } else {
+      // For non-Thailand: use the single address field
+      addressData = Address(
+        address1: address1.toString(),
+        address2: '',
+        city: '',
+        country: country.toString(),
+        state: '',
+        zipCode: '',
+      );
+    }
+
     final result = await _authRepository.register(
       username: username.toString(),
       password: password.toString(),
@@ -71,14 +97,7 @@ class RegistrationController extends GetxController {
       lastName: lastName.toString(),
       birthdate: birthDate.value,
       gender: gender.toString(),
-      address: Address(
-        address1: address1.toString(),
-        address2: address2.toString(),
-        city: subdistrict.toString(),
-        country: country.toString(),
-        state: province.toString(),
-        zipCode: zipCode.toString(),
-      ),
+      address: addressData,
     );
     isLoading.value = false;
     if (result is Error) {
@@ -90,30 +109,39 @@ class RegistrationController extends GetxController {
   }
 
   void updateCountry(CountryCode? code) {
+    logger.d(code?.code);
     if (code != null) {
-      countryCode.value = code.dialCode.toString();
       country.value = code.code.toString();
-      isThailand.value = code.code == 'TH';
-      if (isThailand.value) {
-        provinceList.value = ThailandAddressService.getProvinces();
-        districtList.clear();
-        subdistrictList.clear();
-        zipCodeList.clear();
-        province.value = '';
-        district.value = '';
-        subdistrict.value = '';
-        zipCode.value = '';
-      } else {
-        provinceList.clear();
-        districtList.clear();
-        subdistrictList.clear();
-        zipCodeList.clear();
-        province.value = '';
-        district.value = '';
-        subdistrict.value = '';
-        zipCode.value = '';
-      }
+      countryCode.value = code.dialCode.toString();
+      isThailand.value = code.code == _thailandCountryIsoCode;
     }
+  }
+
+  // DEBUG: Skip to step 2 with autofill
+  void debugAutoFillForm() {
+    username.value = 'testuser';
+    password.value = 'Testuser123';
+    firstName.value = 'Test';
+    lastName.value = 'User';
+    email.value = 'test@example.com';
+    phoneNumber.value = '0812345678';
+    country.value = _thailandCountryIsoCode;
+    province.value = 'Bangkok';
+    district.value = 'Pathum Wan';
+    subdistrict.value = 'Lumphini';
+    zipCode.value = '10330';
+    address1.value =
+        '123 Test Street, Test City, Test Country'; // For non-Thailand testing
+    gender.value = 'Male';
+    birthDate.value = DateTime(1990);
+    districtList.value = ThailandAddressService.getDistricts(province.value);
+    subdistrictList.value =
+        ThailandAddressService.getSubdistricts(province.value, district.value);
+    zipCodeList.value = ThailandAddressService.getPostalCodes(
+      province.value,
+      district.value,
+      subdistrict.value,
+    );
   }
 
   void updateProvince(String? province) {

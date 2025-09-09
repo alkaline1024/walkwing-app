@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:form_builder_validators/localization/l10n.dart';
 import 'package:get/get.dart';
+import 'package:walkwing/app/data/services/locale_service.dart';
 import 'package:walkwing/app/data/services/theme_service.dart';
 import 'package:walkwing/app/routes/app_pages.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
@@ -21,7 +22,7 @@ class App extends StatelessWidget {
           theme: Themes().lightTheme,
           darkTheme: Themes().darkTheme,
           themeMode: ThemeService.instance.themeMode,
-          locale: const Locale('en'),
+          locale: LocaleService.instance.locale,
           fallbackLocale: const Locale('en'),
           initialRoute: AppRoutes.LOGIN_OPTION,
           unknownRoute: AppPages.unknownRoutePage,

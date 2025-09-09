@@ -20,8 +20,8 @@ class ThailandAddressService {
     final provinces = _entries
         .map((e) => _useThai ? e.provinceNameTh : e.provinceNameEn)
         .toSet()
-        .toList();
-    provinces.sort();
+        .toList()
+      ..sort();
     return provinces;
   }
 
@@ -32,8 +32,8 @@ class ThailandAddressService {
         )
         .map((e) => _useThai ? e.districtNameTh : e.districtNameEn)
         .toSet()
-        .toList();
-    districts.sort();
+        .toList()
+      ..sort();
     return districts;
   }
 
@@ -46,8 +46,8 @@ class ThailandAddressService {
         )
         .map((e) => _useThai ? e.subdistrictNameTh : e.subdistrictNameEn)
         .toSet()
-        .toList();
-    subdistricts.sort();
+        .toList()
+      ..sort();
     return subdistricts;
   }
 
@@ -66,8 +66,8 @@ class ThailandAddressService {
         )
         .map((e) => e.postalCode.toString())
         .toSet()
-        .toList();
-    codes.sort();
+        .toList()
+      ..sort();
     return codes;
   }
 }

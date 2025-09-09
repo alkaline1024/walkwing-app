@@ -12,4 +12,10 @@ class AppRoutes {
   static const SHOP = '/shop';
   static const SHOP_ITEMS = '/shop/items';
   static const SHOP_ITEM_DETAIL = '/shop/item-detail';
+  static const BACKPACK = '/backpack';
+  static const BACKPACK_ITEM_DETAIL = '/backpack/item-detail';
+  static const PROFILE = '/profile';
+  static const LANGUAGE_SETTINGS = '/settings/language';
+  static const NOTIFICATION_SETTINGS = '/settings/notifications';
+  static const TERMS_CONDITIONS = '/settings/terms';
 }

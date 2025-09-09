@@ -1,5 +1,10 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:get/get.dart';
 import 'package:walkwing/app/data/services/api/api_client.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
+import 'package:walkwing/app/utils/api_url_helper.dart';
 import 'package:walkwing/app/utils/exception_helper.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
@@ -11,8 +16,10 @@ class UserRepository {
 
   final Walkwingapi _api;
   User? _user;
+  final RxInt _imageVersion = 0.obs;
 
   User? get user => _user;
+  int get imageVersion => _imageVersion.value;
 
   /// Fetch the current user's information
   Future<Result<void>> fetchUser() async {
@@ -26,8 +33,120 @@ class UserRepository {
     }
   }
 
+  /// Update user information
+  Future<Result<UpdateUserInfo>> updateUser(UpdateUserInfo updateInfo) async {
+    try {
+      final response = await _api.apiV1UsersPut(body: updateInfo);
+      if (response.isSuccessful) {
+        logger.i('User information updated successfully');
+        // Refresh user data after update
+        await fetchUser();
+        return Result.ok(response.body!);
+      } else {
+        final error = AppException(response.error!);
+        logger.e('Failed to update user information: $error');
+        return Result.error(error);
+      }
+    } catch (e) {
+      final error = AppException(e.toString());
+      logger.e('Error updating user information: $error');
+      return Result.error(error);
+    }
+  }
+
+  /// Change user password
+  Future<Result<User>> changePassword({
+    required String currentPassword,
+    required String newPassword,
+    required String confirmNewPassword,
+  }) async {
+    try {
+      final changePasswordRequest = ChangeUserPassword(
+        currentPassword: currentPassword,
+        newPassword: newPassword,
+        confirmNewPassword: confirmNewPassword,
+      );
+
+      final response = await _api.apiV1UsersChangePasswordPost(
+        body: changePasswordRequest,
+      );
+
+      if (response.isSuccessful) {
+        _user = response.body;
+        logger.i('Password changed successfully');
+        return Result.ok(response.body!);
+      } else {
+        final error = AppException(response.error!);
+        logger.e('Failed to change password: $error');
+        return Result.error(error);
+      }
+    } catch (e) {
+      final error = AppException(e.toString());
+      logger.e('Error changing password: $error');
+      return Result.error(error);
+    }
+  }
+
+  /// Upload profile image
+  Future<Result<User>> uploadProfileImage(File imageFile) async {
+    try {
+      // Convert file to base64 string for multipart upload
+      final bytes = await imageFile.readAsBytes();
+      final base64String = base64Encode(bytes);
+
+      final body = BodyCreateProfileImageApiV1UsersProfileImagePost(
+        profileImage: base64String,
+      );
+
+      final response = await _api.apiV1UsersProfileImagePost(body: body);
+
+      if (response.isSuccessful) {
+        _user = response.body;
+        _imageVersion.value++; // Increment version to bust cache
+        logger.i('Profile image uploaded successfully');
+        return Result.ok(response.body!);
+      } else {
+        final error = AppException(response.error!);
+        logger.e('Failed to upload profile image: $error');
+        return Result.error(error);
+      }
+    } catch (e) {
+      final error = AppException(e.toString());
+      logger.e('Error uploading profile image: $error');
+      return Result.error(error);
+    }
+  }
+
+  /// Delete profile image
+  Future<Result<User>> deleteProfileImage() async {
+    try {
+      final response = await _api.apiV1UsersProfileImageDelete();
+
+      if (response.isSuccessful) {
+        _user = response.body;
+        _imageVersion.value++; // Increment version to bust cache
+        logger.i('Profile image deleted successfully');
+        return Result.ok(response.body!);
+      } else {
+        final error = AppException(response.error!);
+        logger.e('Failed to delete profile image: $error');
+        return Result.error(error);
+      }
+    } catch (e) {
+      final error = AppException(e.toString());
+      logger.e('Error deleting profile image: $error');
+      return Result.error(error);
+    }
+  }
+
+  /// Get profile image URL for a specific user
+  String? getProfileImageUrl(String userId) {
+    return ApiUrlHelper.getUserProfileImageUrl(userId);
+  }
+
   /// Reset user state (useful for logout)
   void reset() {
     _user = null;
+    _imageVersion.value = 0;
   }
 }

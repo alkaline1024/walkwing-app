@@ -13,8 +13,8 @@ class WalletRepository {
   final Walkwingapi _api;
 
   // Reactive properties for wallet state
-  final RxInt wwCoins = 0.obs;
-  final RxDouble carbonCoins = 0.0.obs;
+  final RxInt wwPoints = 0.obs;
+  final RxDouble carbonPoints = 0.0.obs;
 
   /// Fetch the current user's wallet balance
   Future<Result<Wallet>> fetchWalletBalance() async {
@@ -70,11 +70,11 @@ class WalletRepository {
     }
   }
 
-  /// Fetch the number of coins claimed today from wallet transactions
-  Future<Result<int>> fetchClaimedCoinsToday({
+  /// Fetch the number of points claimed today from wallet transactions
+  Future<Result<int>> fetchClaimedPointsToday({
     required String walletId,
   }) async {
-    logger.t('Fetching claimed coins today for wallet: $walletId');
+    logger.t('Fetching claimed points today for wallet: $walletId');
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final tomorrow = today.add(const Duration(days: 1));
@@ -94,19 +94,19 @@ class WalletRepository {
         for (final tx in items) {
           sum += tx.coins;
         }
-        logger.d('Claimed coins today: $sum');
+        logger.d('Claimed points today: $sum');
         return Result.ok(sum);
       case Error<CustomizedPageWalletTransaction>():
         return Result.error(result.error);
     }
   }
 
-  /// Get total coins (WW coins + carbon coins)
-  double get totalCoins => wwCoins.value + carbonCoins.value;
+  /// Get total points (WW points + carbon points)
+  double get totalPoints => wwPoints.value + carbonPoints.value;
 
   /// Reset wallet state (useful for logout)
   void reset() {
-    wwCoins.value = 0;
-    carbonCoins.value = 0.0;
+    wwPoints.value = 0;
+    carbonPoints.value = 0.0;
   }
 }

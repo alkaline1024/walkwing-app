@@ -3,9 +3,9 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:walkwing/app/controllers/shop_items_controller.dart';
 import 'package:walkwing/app/data/models/shop_models.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
-import 'package:walkwing/app/ui/pages/shop/shop_items_controller.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 
 export 'shop_items_page.dart';
@@ -17,19 +17,29 @@ class ShopItemsPage extends GetView<ShopItemsController> {
   Widget build(BuildContext context) {
     return const MainLayout(
       title: 'Shops',
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-        child: Column(
-          spacing: 10,
-          children: [
-            _ShopSearchBar(),
-            _BalanceDisplay(),
-            _ShopNameDisplay(),
-            _ItemCatalogsButton(),
-            Expanded(child: _ShopItemsGrid()),
-            BottomNavBar(currentIndex: 4),
-          ],
-        ),
+      child: Column(
+        spacing: 10,
+        children: [
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _ShopSearchBar(),
+                _BalanceDisplay(),
+                _ShopNameDisplay(),
+                _ItemCatalogsButton(),
+              ],
+            ),
+          ),
+          Expanded(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16),
+              child: _ShopItemsGrid(),
+            ),
+          ),
+          BottomNavBar(currentIndex: 4),
+        ],
       ),
     );
   }
@@ -40,21 +50,24 @@ class _ShopSearchBar extends GetView<ShopItemsController> {
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
-      onChanged: controller.updateSearch,
-      decoration: InputDecoration(
-        hintText: "What's you looking for?",
-        hintStyle: const TextStyle(color: Color(0xFFF7F9FB), fontSize: 14),
-        prefixIcon: const Icon(Icons.search, color: Colors.white),
-        filled: true,
-        fillColor: const Color(0xFF1F292B),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: Color(0xFFF7F9FB)),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: Color(0xFFF7F9FB)),
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 16),
+      child: TextField(
+        onChanged: (value) => controller.selectedCategoryIndex = value,
+        decoration: InputDecoration(
+          hintText: "What's you looking for?",
+          hintStyle: const TextStyle(color: Color(0xFFF7F9FB), fontSize: 14),
+          prefixIcon: const Icon(Icons.search, color: Colors.white),
+          filled: true,
+          fillColor: const Color(0xFF1F292B),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(14),
+            borderSide: const BorderSide(color: Color(0xFFF7F9FB)),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(14),
+            borderSide: const BorderSide(color: Color(0xFFF7F9FB)),
+          ),
         ),
       ),
     );
@@ -77,7 +90,7 @@ class _BalanceDisplay extends GetView<ShopItemsController> {
         const SizedBox(width: 8),
         Obx(
           () => Text(
-            'Balance ${controller.userBalance.value} \$WW Coins',
+            'Balance ${controller.userBalance.value} \$WW Points',
             style: const TextStyle(
               color: Color(0xFFF7F9FB),
               fontSize: 20,
@@ -101,7 +114,7 @@ class _ShopNameDisplay extends GetView<ShopItemsController> {
       child: Text(
         controller.shopName,
         style: const TextStyle(
-          color: Color(0xFFF7F9FB),
+          color: Colors.white,
           fontSize: 20,
           fontWeight: FontWeight.w400,
         ),
@@ -121,7 +134,7 @@ class _ItemCatalogsButton extends StatelessWidget {
       margin: const EdgeInsets.symmetric(vertical: 8),
       child: ElevatedButton(
         onPressed: () {
-          // TODO: Implement item catalogs functionality
+          // TODO(cotton): Implement item catalogs functionality
         },
         style: ElevatedButton.styleFrom(
           backgroundColor: const Color(0xFF01DF71),
@@ -188,6 +201,7 @@ class _ShopItemsGrid extends GetView<ShopItemsController> {
           crossAxisCount: 2,
           mainAxisSpacing: 16,
           crossAxisSpacing: 16,
+          childAspectRatio: 0.75, // Adjust aspect ratio to prevent overflow
         ),
         itemCount: controller.filteredItems.length,
         itemBuilder: (context, index) {
@@ -211,10 +225,10 @@ class _ShopItemCard extends StatelessWidget {
       },
       child: Container(
         decoration: BoxDecoration(
-          color: const Color(0xFF1F292B),
+          color: context.theme.colorScheme.surface,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-            color: const Color(0xFF1F292B),
+            color: context.theme.colorScheme.surface,
           ),
         ),
         child: Column(
@@ -225,58 +239,39 @@ class _ShopItemCard extends StatelessWidget {
                 topLeft: Radius.circular(14),
                 topRight: Radius.circular(14),
               ),
-              child: item.imageUrl.isNotEmpty
-                  ? Image.network(
-                      item.imageUrl,
-                      width: double.infinity,
-                      height: 188,
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) {
-                        return Container(
-                          width: double.infinity,
-                          height: 188,
-                          color: Colors.grey[800],
-                          child: const Icon(
-                            Icons.inventory,
-                            color: Colors.white,
-                            size: 40,
-                          ),
-                        );
-                      },
-                    )
-                  : Container(
-                      width: double.infinity,
-                      height: 188,
-                      color: Colors.grey[800],
-                      child: const Icon(
-                        Icons.inventory,
-                        color: Colors.white,
-                        size: 40,
-                      ),
-                    ),
+              child: _buildImageWidget(),
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 8), // Reduced from 10
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 8,
+              ), // Reduced padding
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     item.name.getLocalizedName(),
                     style: const TextStyle(
-                      color: Color(0xFFF7F9FB),
-                      fontSize: 14,
+                      color: Colors.white,
+                      fontSize: 12,
                       fontWeight: FontWeight.w400,
                     ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 4), // Reduced from 8
                   Text(
-                    '${item.price} \$WW Coins',
+                    '${item.price} \$WW Points',
                     style: const TextStyle(
-                      color: Color(0xFFF7F9FB),
-                      fontSize: 14,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                  Text(
+                    '${item.carbonPrice} \$CC Points',
+                    style: const TextStyle(
+                      fontSize: 12,
                       fontWeight: FontWeight.w400,
                     ),
                   ),
@@ -286,6 +281,44 @@ class _ShopItemCard extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildImageWidget() {
+    return Image.network(
+      item.imageUrl,
+      width: double.infinity,
+      height: 120, // Reduced from 188 to prevent overflow
+      fit: BoxFit.contain,
+      loadingBuilder: (context, child, loadingProgress) {
+        if (loadingProgress == null) return child;
+        return Container(
+          width: double.infinity,
+          height: 160,
+          color: Colors.grey[800],
+          child: Center(
+            child: CircularProgressIndicator(
+              value: loadingProgress.expectedTotalBytes != null
+                  ? loadingProgress.cumulativeBytesLoaded /
+                      loadingProgress.expectedTotalBytes!
+                  : null,
+              valueColor: const AlwaysStoppedAnimation<Color>(Colors.white),
+            ),
+          ),
+        );
+      },
+      errorBuilder: (context, error, stackTrace) {
+        return Container(
+          width: double.infinity,
+          height: 160, // Reduced from 188 to prevent overflow
+          color: Colors.grey[800],
+          child: const Icon(
+            Icons.inventory,
+            color: Colors.white,
+            size: 30, // Reduced icon size
+          ),
+        );
+      },
     );
   }
 }

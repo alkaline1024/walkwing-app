@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/main_controller.dart';
+import 'package:walkwing/app/routes/app_routes.dart';
 
 export 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -26,19 +27,19 @@ class MainLayout extends GetView<MainController> {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.backpack_outlined),
+            icon: const Icon(Icons.backpack),
             color: Colors.white,
-            onPressed: () {},
+            onPressed: () => Get.toNamed(AppRoutes.BACKPACK),
           ),
           IconButton(
             icon: const Icon(Icons.notifications_none),
             color: Colors.white,
-            onPressed: () {},
+            onPressed: () => Get.toNamed(AppRoutes.NOTIFICATION_SETTINGS),
           ),
           IconButton(
             icon: const Icon(Icons.account_circle_outlined),
             color: Colors.white,
-            onPressed: () {},
+            onPressed: () => Get.toNamed(AppRoutes.PROFILE),
           ),
         ],
       ),

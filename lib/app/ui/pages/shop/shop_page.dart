@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:walkwing/app/controllers/shop_controller.dart';
 import 'package:walkwing/app/data/models/shop_models.dart';
-import 'package:walkwing/app/data/services/api/api_client.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
-import 'package:walkwing/app/ui/pages/shop/shop_controller.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 
 export 'shop_page.dart';
@@ -15,17 +14,32 @@ class ShopPage extends GetView<ShopController> {
   Widget build(BuildContext context) {
     return const MainLayout(
       title: 'Shop',
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-        child: Column(
-          spacing: 10,
-          children: [
-            _ShopSearchBar(),
-            _ShopCategorySelector(),
-            Expanded(child: _ShopGrid()),
-            BottomNavBar(currentIndex: 4),
-          ],
-        ),
+      child: Column(
+        children: [
+          Expanded(
+            child: SafeArea(
+              minimum: EdgeInsets.symmetric(horizontal: 16),
+              bottom: false,
+              child: Column(
+                spacing: 10,
+                children: [
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SizedBox(height: 8),
+                      _ShopSearchBar(),
+                      _ShopCategorySelector(),
+                    ],
+                  ),
+                  Expanded(
+                    child: _ShopGrid(),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          BottomNavBar(currentIndex: 4),
+        ],
       ),
     );
   }
@@ -36,23 +50,21 @@ class _ShopSearchBar extends GetView<ShopController> {
 
   @override
   Widget build(BuildContext context) {
-    return Obx(
-      () => TextField(
-        onChanged: controller.updateSearch,
-        decoration: InputDecoration(
-          hintText: "What's you looking for?",
-          hintStyle: const TextStyle(color: Color(0xFFF7F9FB), fontSize: 14),
-          prefixIcon: const Icon(Icons.search, color: Colors.white),
-          filled: true,
-          fillColor: const Color(0xFF1F292B),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
-            borderSide: const BorderSide(color: Color(0xFFF7F9FB)),
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
-            borderSide: const BorderSide(color: Color(0xFFF7F9FB)),
-          ),
+    return TextField(
+      onChanged: (value) => controller.searchQuery = value,
+      decoration: InputDecoration(
+        hintText: "What's you looking for?",
+        hintStyle: const TextStyle(color: Color(0xFFF7F9FB), fontSize: 14),
+        prefixIcon: const Icon(Icons.search, color: Colors.white),
+        filled: true,
+        fillColor: const Color(0xFF1F292B),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: Color(0xFFF7F9FB)),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: Color(0xFFF7F9FB)),
         ),
       ),
     );
@@ -73,42 +85,44 @@ class _ShopCategorySelector extends GetView<ShopController> {
         constraints: const BoxConstraints(maxHeight: 50),
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(vertical: 4),
+          padding: const EdgeInsets.symmetric(vertical: 8),
           clipBehavior: Clip.none,
-          itemCount: controller.categories.length,
+          itemCount: controller.categoryDisplayNames.length,
           separatorBuilder: (_, __) => const SizedBox(width: 8),
           itemBuilder: (context, index) {
-            final category = controller.categories[index];
-            final isSelected = controller.selectedCategoryIndex == index;
-
-            return InkWell(
-              borderRadius: BorderRadius.circular(12),
-              onTap: () => controller.selectCategory(index),
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 8,
-                ),
-                decoration: BoxDecoration(
-                  color: isSelected
-                      ? const Color(0xFF01DF71) // Figma green
-                      : Theme.of(context)
-                          .colorScheme
-                          .surface, // dark background
-                  borderRadius: BorderRadius.circular(5),
-                ),
-                child: Center(
-                  child: Text(
-                    category.name.getLocalizedName(),
-                    style: TextStyle(
-                      color: isSelected ? Colors.black : Colors.white,
-                      fontWeight: FontWeight.w400,
-                      fontSize: 14,
+            return Obx(
+              () {
+                final isSelected = controller.selectedCategoryIndex == index;
+                return InkWell(
+                  borderRadius: BorderRadius.circular(12),
+                  onTap: () => controller.selectedCategoryIndex = index,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
                     ),
-                    overflow: TextOverflow.visible,
-                    softWrap: true,
+                    decoration: BoxDecoration(
+                      color: isSelected
+                          ? context.theme.colorScheme.primary
+                          : Theme.of(context)
+                              .colorScheme
+                              .surface, // dark background
+                      borderRadius: BorderRadius.circular(5),
+                    ),
+                    child: Center(
+                      child: Text(
+                        controller.categoryDisplayNames[index],
+                        style: TextStyle(
+                          color: isSelected ? Colors.black : Colors.white,
+                          fontWeight: FontWeight.w400,
+                          fontSize: 14,
+                        ),
+                        overflow: TextOverflow.visible,
+                        softWrap: true,
+                      ),
+                    ),
                   ),
-                ),
-              ),
+                );
+              },
             );
           },
         ),
@@ -145,10 +159,10 @@ class _ShopGrid extends GetView<ShopController> {
         );
       }
 
-      if (controller.shops.isEmpty) {
+      if (controller.filteredShops.isEmpty) {
         return const Center(
           child: Text(
-            'No shops available',
+            'No filteredShops available',
             style: TextStyle(color: Colors.white),
           ),
         );
@@ -161,9 +175,9 @@ class _ShopGrid extends GetView<ShopController> {
           crossAxisSpacing: 20,
           childAspectRatio: 0.75, // Increase card height relative to width
         ),
-        itemCount: controller.shops.length,
+        itemCount: controller.filteredShops.length,
         itemBuilder: (context, index) {
-          final shop = controller.shops[index];
+          final shop = controller.filteredShops[index];
           return _ShopCard(shop: shop);
         },
       );
@@ -196,7 +210,7 @@ class _ShopCard extends StatelessWidget {
                 topRight: Radius.circular(16),
               ),
               child: FutureBuilder<Widget>(
-                future: _loadShopImage(shop.id),
+                future: _loadShopImage(),
                 builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.waiting) {
                     return Container(
@@ -250,46 +264,24 @@ class _ShopCard extends StatelessWidget {
     );
   }
 
-  Future<Widget> _loadShopImage(String shopId) async {
-    try {
-      final apiClient = Get.find<ApiClient>();
-      final response =
-          await apiClient.api.apiV1ShopsShopIdShopImageGet(shopId: shopId);
-
-      if (response.isSuccessful) {
-        return Image.memory(
-          response.bodyBytes,
+  Future<Widget> _loadShopImage() async {
+    return Image.network(
+      shop.imageUrl,
+      width: double.infinity,
+      height: 160, // Increased from 120 to 160
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stackTrace) {
+        return Container(
           width: double.infinity,
           height: 160, // Increased from 120 to 160
-          fit: BoxFit.cover,
-          errorBuilder: (context, error, stackTrace) {
-            return Container(
-              width: double.infinity,
-              height: 160, // Increased from 120 to 160
-              color: Colors.grey[800],
-              child: const Icon(
-                Icons.store,
-                color: Colors.white,
-                size: 50, // Slightly larger icon
-              ),
-            );
-          },
+          color: Colors.grey[800],
+          child: const Icon(
+            Icons.store,
+            color: Colors.white,
+            size: 50, // Slightly larger icon
+          ),
         );
-      } else {
-        throw Exception('Failed to load image');
-      }
-    } catch (e) {
-      // Return fallback widget
-      return Container(
-        width: double.infinity,
-        height: 160, // Increased from 120 to 160
-        color: Colors.grey[800],
-        child: const Icon(
-          Icons.store,
-          color: Colors.white,
-          size: 50, // Slightly larger icon
-        ),
-      );
-    }
+      },
+    );
   }
 }

@@ -1,5 +1,5 @@
 name: walkwing
-description: Earn Coins with Every Step
+description: Earn Points with Every Step
 version: 1.0.0+1
 publish_to: none
 
@@ -14,18 +14,19 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_animate: ^4.5.2
+  flutter_dotenv: ^5.1.0
   flutter_form_builder: ^10.0.1
   flutter_localizations:
     sdk: flutter
   flutter_screenutil: ^5.9.3
-  flutter_dotenv: ^5.1.0
   form_builder_validators: ^11.1.2
   freezed_annotation: ^3.0.0
   get: 4.7.2
   get_storage: ^2.1.1
   google_fonts: ^6.2.1
   health: ^13.1.1
-  intl: 0.20.2
+  image_picker: ^1.0.7
+  intl: ^0.20.0
   json_annotation: ^4.9.0
   location: ^8.0.0
   logger: ^2.5.0
@@ -68,9 +69,9 @@ dev_dependencies:
 
 flutter:
   assets:
-    - assets/icons/
+    # - assets/icons/
     - assets/images/
-    - assets/animation/
+    # - assets/animation/
     - assets/thailand/geography.json
     - .env
   uses-material-design: true

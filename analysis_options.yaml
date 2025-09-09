@@ -15,3 +15,4 @@ analyzer:
     inference_failure_on_function_invocation: ignore
     strict_raw_type: ignore
     avoid_setters_without_getters: ignore
+    lines_longer_than_80_chars: ignore

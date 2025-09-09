@@ -53,7 +53,7 @@
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>NSHealthShareUsageDescription</key>
-	<string>This app reads your step count from HealthKit to reward you with coins for walking. The more steps you take, the more coins you earn.</string>
+	    <string>This app reads your step count from HealthKit to reward you with points for walking. The more steps you take, the more points you earn.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>This app does not update any data in HealthKit, only reads your step count.</string>
 	<key>CFBundleURLTypes</key>
@@ -63,10 +63,11 @@
 			<string>Editor</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>com.googleusercontent.apps.412037042027-3aphrll5gmehqc9f2sj798d0f1209oj1</string>
-				<string>com.googleusercontent.apps.412037042027-7pqfv3s4dmaq6r21sct2ivt5v13u1cvs</string>
+				<string>$(URL_SCHEME)</string>
 			</array>
 		</dict>
 	</array>
+	<key>GIDClientID</key>
+	<string>$(GID_CLIENT_ID)</string>
 </dict>
 </plist>

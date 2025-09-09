@@ -2,22 +2,18 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:walkwing/app/data/repositories/health_repository.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
-import 'package:walkwing/app/data/repositories/wallet_repository.dart';
-import 'package:walkwing/app/utils/coin_calculator.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
+import 'package:walkwing/app/utils/walkwing_calculator.dart';
 
-class MissedCoinsController extends GetxController {
-  MissedCoinsController({
+class MissedPointsController extends GetxController {
+  MissedPointsController({
     required UserRepository userRepository,
-    required WalletRepository walletRepository,
     required HealthRepository healthRepository,
   })  : _userRepository = userRepository,
-        _walletRepository = walletRepository,
         _healthRepository = healthRepository;
 
   final UserRepository _userRepository;
-  final WalletRepository _walletRepository;
   final HealthRepository _healthRepository;
 
   final RxList<StepTransactions> missedDays = <StepTransactions>[].obs;
@@ -65,7 +61,7 @@ class MissedCoinsController extends GetxController {
             unclaimedSteps: 0,
             canClaim: false,
             claimed: false,
-            coins: 0,
+            points: 0,
           ),
         );
         continue;
@@ -82,19 +78,20 @@ class MissedCoinsController extends GetxController {
       };
 
       final unclaimedSteps = healthSteps - claimedSteps;
-      final unclaimedCoins = CoinCalculator.calculateWWCoins(unclaimedSteps);
-      final canClaim = unclaimedCoins > 0;
-      final claimed = unclaimedCoins <= 0;
-      var coins = 0;
+      final unclaimedPoints =
+          WalkwingCalculator.calculateWWPoints(unclaimedSteps);
+      final canClaim = unclaimedPoints > 0;
+      final claimed = unclaimedPoints <= 0;
+      var points = 0;
       if (canClaim) {
-        coins = unclaimedCoins;
+        points = unclaimedPoints;
       } else {
-        coins = CoinCalculator.calculateWWCoins(healthSteps);
+        points = WalkwingCalculator.calculateWWPoints(healthSteps);
       }
       logger.d('Day start: ${DateFormat('yyyy-MM-dd').format(start)} '
           ', end: ${DateFormat('yyyy-MM-dd').format(end)} '
           'health=$healthSteps, claimedSteps=$claimedSteps, '
-          'unclaimedCoins=$unclaimedCoins, '
+          'unclaimedPoints=$unclaimedPoints, '
           'unclaimedSteps=$unclaimedSteps, '
           'canClaim=$canClaim, claimed=$claimed');
 
@@ -105,7 +102,7 @@ class MissedCoinsController extends GetxController {
           unclaimedSteps: unclaimedSteps,
           canClaim: canClaim,
           claimed: claimed,
-          coins: coins,
+          points: points,
         ),
       );
     }
@@ -164,7 +161,7 @@ class MissedCoinsController extends GetxController {
         .subtract(const Duration(milliseconds: 1));
 
     // Only claim for unclaimed steps
-    final result = await _healthRepository.claimCoins(
+    final result = await _healthRepository.claimPoints(
       healthTrackerId: user!.healthTracker,
       steps: day.unclaimedSteps, // Use unclaimed steps instead of total steps
       speed: 1,
@@ -179,12 +176,12 @@ class MissedCoinsController extends GetxController {
         day.unclaimedSteps = 0; // Reset unclaimed steps after claiming
         day.canClaim = false; // Disable claim button
         logger.d(
-          'Successfully claimed ${result.value} coins for day ${DateFormat('yyyy-MM-dd').format(day.date)}',
+          'Successfully claimed ${result.value} points for day ${DateFormat('yyyy-MM-dd').format(day.date)}',
         );
         update();
       case Error<int>():
         logger.e(
-          'Failed to claim coins for day ${DateFormat('yyyy-MM-dd').format(day.date)}',
+          'Failed to claim points for day ${DateFormat('yyyy-MM-dd').format(day.date)}',
           error: result.error,
         );
     }
@@ -198,7 +195,7 @@ class StepTransactions {
     required this.unclaimedSteps,
     required this.canClaim,
     required this.claimed,
-    required this.coins,
+    required this.points,
   });
 
   final DateTime date;
@@ -206,5 +203,5 @@ class StepTransactions {
   int unclaimedSteps;
   bool canClaim;
   bool claimed;
-  final int coins;
+  final int points;
 }
