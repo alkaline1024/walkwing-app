@@ -1,6 +1,4 @@
-import 'dart:convert';
-import 'dart:io';
-
+import 'package:chopper/chopper.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/data/services/api/api_client.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
@@ -15,10 +13,10 @@ class UserRepository {
   }) : _api = apiClient.api;
 
   final Walkwingapi _api;
-  User? _user;
+  UserProfile? _user;
   final RxInt _imageVersion = 0.obs;
 
-  User? get user => _user;
+  UserProfile? get user => _user;
   int get imageVersion => _imageVersion.value;
 
   /// Fetch the current user's information
@@ -72,7 +70,7 @@ class UserRepository {
       );
 
       if (response.isSuccessful) {
-        _user = response.body;
+        await fetchUser();
         logger.i('Password changed successfully');
         return Result.ok(response.body!);
       } else {
@@ -88,20 +86,25 @@ class UserRepository {
   }
 
   /// Upload profile image
-  Future<Result<User>> uploadProfileImage(File imageFile) async {
+  Future<Result<User>> uploadProfileImage(String filePath) async {
     try {
-      // Convert file to base64 string for multipart upload
-      final bytes = await imageFile.readAsBytes();
-      final base64String = base64Encode(bytes);
-
-      final body = BodyCreateProfileImageApiV1UsersProfileImagePost(
-        profileImage: base64String,
+      // generated code wrong so build custom one
+      final request = Request(
+        'POST',
+        Uri.parse('/api/v1/users/profile-image'),
+        _api.client.baseUrl,
+        parts: [
+          PartValueFile(
+            'profile_image',
+            filePath,
+          ),
+        ],
+        multipart: true,
       );
+      final response = await _api.client.send<User, User>(request);
 
-      final response = await _api.apiV1UsersProfileImagePost(body: body);
-
-      if (response.isSuccessful) {
-        _user = response.body;
+      if (response.isSuccessful && response.body != null) {
+        await fetchUser();
         _imageVersion.value++; // Increment version to bust cache
         logger.i('Profile image uploaded successfully');
         return Result.ok(response.body!);
@@ -123,7 +126,7 @@ class UserRepository {
       final response = await _api.apiV1UsersProfileImageDelete();
 
       if (response.isSuccessful) {
-        _user = response.body;
+        await fetchUser();
         _imageVersion.value++; // Increment version to bust cache
         logger.i('Profile image deleted successfully');
         return Result.ok(response.body!);
@@ -142,6 +145,108 @@ class UserRepository {
   /// Get profile image URL for a specific user
   String? getProfileImageUrl(String userId) {
     return ApiUrlHelper.getUserProfileImageUrl(userId);
+  }
+
+  /// Get available profile tags
+  Future<Result<List<TagPublicView>>> getProfileTags() async {
+    try {
+      final response = await _api.apiV1TagsProfileGet();
+      if (response.isSuccessful) {
+        return Result.ok(response.body!);
+      } else {
+        final error = AppException(response.error!);
+        logger.e('Failed to get profile tags: $error');
+        return Result.error(error);
+      }
+    } catch (e) {
+      final error = AppException(e.toString());
+      logger.e('Error getting profile tags: $error');
+      return Result.error(error);
+    }
+  }
+
+  /// Update user display tag
+  Future<Result<User>> updateDisplayTag(String tagId) async {
+    try {
+      final updateRequest = UpdateUserDisplayTag(tagId: tagId);
+      final response =
+          await _api.apiV1UsersDisplayTagPatch(body: updateRequest);
+
+      if (response.isSuccessful) {
+        await fetchUser(); // Refresh user data
+        logger.i('Display tag updated successfully');
+        return Result.ok(response.body!);
+      } else {
+        final error = AppException(response.error!);
+        logger.e('Failed to update display tag: $error');
+        return Result.error(error);
+      }
+    } catch (e) {
+      final error = AppException(e.toString());
+      logger.e('Error updating display tag: $error');
+      return Result.error(error);
+    }
+  }
+
+  /// Get user's available gashapon rewards (badges)
+  Future<Result<List<UserGashaponRewardPublicView>>> getUserAvailableBadges({
+    int? page,
+    int? size,
+  }) async {
+    try {
+      final response = await _api.apiV1UserGashaponRewardsGet(
+        page: page,
+        size: size,
+      );
+      logger.i('getUserAvailableBadges: ${response.body}');
+      if (response.isSuccessful) {
+        final badges = response.body?.items ?? [];
+        return Result.ok(badges);
+      } else {
+        final error = AppException(response.error!);
+        logger.e('Failed to get user available badges: $error');
+        return Result.error(error);
+      }
+    } catch (e) {
+      final error = AppException(e.toString());
+      logger.e('Error getting user available badges: $error');
+      return Result.error(error);
+    }
+  }
+
+  /// Update user display badges
+  Future<Result<User>> updateDisplayBadges(List<String> badgeIds) async {
+    try {
+      final updateRequest = UpdateUserDisplayBadges(badgeIds: badgeIds);
+      final response =
+          await _api.apiV1UsersDisplayBadgesPatch(body: updateRequest);
+
+      if (response.isSuccessful) {
+        await fetchUser(); // Refresh user data
+        logger.i('Display badges updated successfully');
+        return Result.ok(response.body!);
+      } else {
+        final error = AppException(response.error!);
+        logger.e('Failed to update display badges: $error');
+        return Result.error(error);
+      }
+    } catch (e) {
+      final error = AppException(e.toString());
+      logger.e('Error updating display badges: $error');
+      return Result.error(error);
+    }
+  }
+
+  bool isUserAddressFilled() {
+    if (user != null && user!.address is Map<String, dynamic>) {
+      final addr = Address.fromJson(user!.address as Map<String, dynamic>);
+      return addr.address1.toString().isNotEmpty == true &&
+          addr.city.toString().isNotEmpty == true &&
+          addr.state.toString().isNotEmpty == true &&
+          addr.zipCode.toString().isNotEmpty == true &&
+          addr.country.isNotEmpty == true;
+    }
+    return false;
   }
 
   /// Reset user state (useful for logout)

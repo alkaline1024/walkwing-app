@@ -133,22 +133,13 @@ class HistoryController extends GetxController {
   }
 
   // Only include transactions that mint coins from steps.
-  // If the swagger model doesn't expose the type, fall back to positive amounts.
   bool _isMintStepTransaction(WalletTransaction tx) {
-    try {
-      final dynamic dyn = tx;
-      final dynamic txnType = dyn.transactionType;
-      if (txnType is String) {
-        return txnType == 'mint_step_transaction_coins';
-      }
-      if (txnType != null &&
-          txnType.toString() == 'mint_step_transaction_coins') {
-        return true;
-      }
-    } catch (_) {
-      // ignore and use fallback below
+    final isMintbyStep = tx.transactionType ==
+        WalletTransactionTransactionType.mintStepTransactionCoins;
+    if (isMintbyStep) {
+      return true;
     }
-    return tx.coins > 0 || tx.carbonCoins > 0;
+    return false;
   }
 
   Future<void> _fetchStepHistory(

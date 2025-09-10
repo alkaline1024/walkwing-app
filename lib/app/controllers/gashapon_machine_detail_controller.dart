@@ -1,0 +1,128 @@
+import 'package:get/get.dart';
+import 'package:walkwing/app/data/models/gashapon_model.dart';
+import 'package:walkwing/app/data/repositories/gashapon_repository.dart';
+import 'package:walkwing/app/data/repositories/wallet_repository.dart';
+import 'package:walkwing/app/utils/logger.dart';
+import 'package:walkwing/app/utils/result.dart';
+
+class GashaponMachineDetailController extends GetxController {
+  GashaponMachineDetailController(
+      {required GashaponRepository gashaponRepository,
+      required WalletRepository walletRepository})
+      : _gashaponRepository = gashaponRepository,
+        _walletRepository = walletRepository;
+
+  final GashaponRepository _gashaponRepository;
+  final WalletRepository _walletRepository;
+
+  // Reactive state
+  final RxBool isLoading = false.obs;
+  final RxString error = ''.obs;
+
+  final RxInt userBalance = 0.obs;
+  final RxBool isRolling = false.obs;
+
+  final RxList<GashaponRewardModel> gashaponRewards =
+      <GashaponRewardModel>[].obs;
+
+  final Rxn<GashaponRolledRewardItemModel> rolledRewardItem =
+      Rxn<GashaponRolledRewardItemModel>();
+  GashaponMachineModel? gashaponMachine;
+
+  @override
+  void onInit() {
+    super.onInit();
+    _loadInitialData();
+  }
+
+  Future<void> _loadInitialData() async {
+    try {
+      isLoading.value = true;
+
+      // Get gashapon machine from arguments
+      gashaponMachine = Get.arguments as GashaponMachineModel?;
+      logger.d('gashaponMachine: $gashaponMachine');
+
+      if (gashaponMachine == null) {
+        logger.e('Gashapon machine not found in arguments');
+        return;
+      }
+
+      // Load user balance
+      await _loadUserBalance();
+      // Load gashapon rewards
+      await _loadGashaponRewards();
+    } catch (e) {
+      logger.e('Error loading initial data', error: e);
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  Future<void> _loadUserBalance() async {
+    try {
+      final result = await _walletRepository.fetchWalletBalance();
+
+      switch (result) {
+        case Ok():
+          userBalance.value = result.value.coins;
+        case Error():
+          logger.e('Failed to load user balance: ${result.error}');
+          userBalance.value = 0;
+      }
+    } catch (e) {
+      logger.e('Error loading user balance', error: e);
+      userBalance.value = 0;
+    }
+  }
+
+  Future<void> _loadGashaponRewards() async {
+    try {
+      final result = await _gashaponRepository
+          .getGashaponRewardsByGashaponMachineId(gashaponMachine!.id);
+      switch (result) {
+        case Ok():
+          gashaponRewards.value = result.value;
+          logger.d(
+            'Loaded ${gashaponRewards.length} gashapon rewards for gashapon machine ${gashaponMachine!.id}',
+          );
+          error.value = '';
+        case Error():
+          logger.e('Failed to load gashapon rewards: ${result.error}');
+          error.value = result.error.toString();
+          gashaponRewards.value = [];
+      }
+    } catch (e) {
+      error.value = e.toString();
+      logger.e('Error loading gashapon rewards', error: e);
+    }
+  }
+
+  Future<Result<bool>> rollGashaponMachine() async {
+    isRolling.value = true;
+
+    final result = await _gashaponRepository.rollGashaponMachine(
+      gashaponMachineId: gashaponMachine!.id,
+    );
+
+    isRolling.value = false;
+    switch (result) {
+      case Ok():
+        logger.d('Gashapon machine rolled successfully');
+        rolledRewardItem.value = result.value;
+        return const Result.ok(true);
+      case Error():
+        logger.e('Failed to roll gashapon machine: ${result.error}');
+        return Result.error(result.error);
+    }
+  }
+
+  // Getters for UI
+  bool get canRoll =>
+      gashaponMachine != null &&
+      userBalance.value >= (gashaponMachine?.price ?? 0);
+  String get gashaponMachineName =>
+      gashaponMachine?.name.getLocalizedName() ?? 'Gashapon Name';
+  int get gashaponMachinePrice => gashaponMachine?.price ?? 0;
+  int get gashaponMachinePurchaseLimit => gashaponMachine?.purchaseLimit ?? 0;
+}

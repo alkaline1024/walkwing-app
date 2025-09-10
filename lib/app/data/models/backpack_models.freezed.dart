@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$BackpackItemModel {
-  UserShopItem get apiModel;
+  UserShopItemPublicView get apiModel;
   String get imageUrl;
 
   /// Create a copy of BackpackItemModel
@@ -56,7 +56,7 @@ abstract mixin class $BackpackItemModelCopyWith<$Res> {
           BackpackItemModel value, $Res Function(BackpackItemModel) _then) =
       _$BackpackItemModelCopyWithImpl;
   @useResult
-  $Res call({UserShopItem apiModel, String imageUrl});
+  $Res call({UserShopItemPublicView apiModel, String imageUrl});
 }
 
 /// @nodoc
@@ -79,7 +79,7 @@ class _$BackpackItemModelCopyWithImpl<$Res>
       apiModel: null == apiModel
           ? _self.apiModel
           : apiModel // ignore: cast_nullable_to_non_nullable
-              as UserShopItem,
+              as UserShopItemPublicView,
       imageUrl: null == imageUrl
           ? _self.imageUrl
           : imageUrl // ignore: cast_nullable_to_non_nullable
@@ -96,7 +96,7 @@ class _BackpackItemModel implements BackpackItemModel {
       _$BackpackItemModelFromJson(json);
 
   @override
-  final UserShopItem apiModel;
+  final UserShopItemPublicView apiModel;
   @override
   final String imageUrl;
 
@@ -144,7 +144,7 @@ abstract mixin class _$BackpackItemModelCopyWith<$Res>
       __$BackpackItemModelCopyWithImpl;
   @override
   @useResult
-  $Res call({UserShopItem apiModel, String imageUrl});
+  $Res call({UserShopItemPublicView apiModel, String imageUrl});
 }
 
 /// @nodoc
@@ -167,11 +167,160 @@ class __$BackpackItemModelCopyWithImpl<$Res>
       apiModel: null == apiModel
           ? _self.apiModel
           : apiModel // ignore: cast_nullable_to_non_nullable
-              as UserShopItem,
+              as UserShopItemPublicView,
       imageUrl: null == imageUrl
           ? _self.imageUrl
           : imageUrl // ignore: cast_nullable_to_non_nullable
               as String,
+    ));
+  }
+}
+
+/// @nodoc
+mixin _$RequestToScanResponseModel {
+  ScanRequest get apiModel;
+
+  /// Create a copy of RequestToScanResponseModel
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $RequestToScanResponseModelCopyWith<RequestToScanResponseModel>
+      get copyWith =>
+          _$RequestToScanResponseModelCopyWithImpl<RequestToScanResponseModel>(
+              this as RequestToScanResponseModel, _$identity);
+
+  /// Serializes this RequestToScanResponseModel to a JSON map.
+  Map<String, dynamic> toJson();
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is RequestToScanResponseModel &&
+            (identical(other.apiModel, apiModel) ||
+                other.apiModel == apiModel));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, apiModel);
+
+  @override
+  String toString() {
+    return 'RequestToScanResponseModel(apiModel: $apiModel)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $RequestToScanResponseModelCopyWith<$Res> {
+  factory $RequestToScanResponseModelCopyWith(RequestToScanResponseModel value,
+          $Res Function(RequestToScanResponseModel) _then) =
+      _$RequestToScanResponseModelCopyWithImpl;
+  @useResult
+  $Res call({ScanRequest apiModel});
+}
+
+/// @nodoc
+class _$RequestToScanResponseModelCopyWithImpl<$Res>
+    implements $RequestToScanResponseModelCopyWith<$Res> {
+  _$RequestToScanResponseModelCopyWithImpl(this._self, this._then);
+
+  final RequestToScanResponseModel _self;
+  final $Res Function(RequestToScanResponseModel) _then;
+
+  /// Create a copy of RequestToScanResponseModel
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? apiModel = null,
+  }) {
+    return _then(_self.copyWith(
+      apiModel: null == apiModel
+          ? _self.apiModel
+          : apiModel // ignore: cast_nullable_to_non_nullable
+              as ScanRequest,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _RequestToScanResponseModel implements RequestToScanResponseModel {
+  const _RequestToScanResponseModel({required this.apiModel});
+  factory _RequestToScanResponseModel.fromJson(Map<String, dynamic> json) =>
+      _$RequestToScanResponseModelFromJson(json);
+
+  @override
+  final ScanRequest apiModel;
+
+  /// Create a copy of RequestToScanResponseModel
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  _$RequestToScanResponseModelCopyWith<_RequestToScanResponseModel>
+      get copyWith => __$RequestToScanResponseModelCopyWithImpl<
+          _RequestToScanResponseModel>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$RequestToScanResponseModelToJson(
+      this,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _RequestToScanResponseModel &&
+            (identical(other.apiModel, apiModel) ||
+                other.apiModel == apiModel));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, apiModel);
+
+  @override
+  String toString() {
+    return 'RequestToScanResponseModel(apiModel: $apiModel)';
+  }
+}
+
+/// @nodoc
+abstract mixin class _$RequestToScanResponseModelCopyWith<$Res>
+    implements $RequestToScanResponseModelCopyWith<$Res> {
+  factory _$RequestToScanResponseModelCopyWith(
+          _RequestToScanResponseModel value,
+          $Res Function(_RequestToScanResponseModel) _then) =
+      __$RequestToScanResponseModelCopyWithImpl;
+  @override
+  @useResult
+  $Res call({ScanRequest apiModel});
+}
+
+/// @nodoc
+class __$RequestToScanResponseModelCopyWithImpl<$Res>
+    implements _$RequestToScanResponseModelCopyWith<$Res> {
+  __$RequestToScanResponseModelCopyWithImpl(this._self, this._then);
+
+  final _RequestToScanResponseModel _self;
+  final $Res Function(_RequestToScanResponseModel) _then;
+
+  /// Create a copy of RequestToScanResponseModel
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? apiModel = null,
+  }) {
+    return _then(_RequestToScanResponseModel(
+      apiModel: null == apiModel
+          ? _self.apiModel
+          : apiModel // ignore: cast_nullable_to_non_nullable
+              as ScanRequest,
     ));
   }
 }

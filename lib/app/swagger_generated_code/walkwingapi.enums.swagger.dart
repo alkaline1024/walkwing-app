@@ -77,20 +77,6 @@ enum ChallengePublicViewStatus {
   const ChallengePublicViewStatus(this.value);
 }
 
-enum CreateBackOfficeUserInfoRoles {
-  @JsonValue(null)
-  swaggerGeneratedUnknown(null),
-
-  @JsonValue('admin')
-  admin('admin'),
-  @JsonValue('shop_partner')
-  shopPartner('shop_partner');
-
-  final String? value;
-
-  const CreateBackOfficeUserInfoRoles(this.value);
-}
-
 enum CreateOrUpdateHighlightStatus {
   @JsonValue(null)
   swaggerGeneratedUnknown(null),
@@ -381,14 +367,28 @@ enum RedeemInfoMethod {
   @JsonValue(null)
   swaggerGeneratedUnknown(null),
 
-  @JsonValue('self_redeem')
-  selfRedeem('self_redeem'),
   @JsonValue('scan')
-  scan('scan');
+  scan('scan'),
+  @JsonValue('self_redeem')
+  selfRedeem('self_redeem');
 
   final String? value;
 
   const RedeemInfoMethod(this.value);
+}
+
+enum ScanRequestType {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('user_gashapon_rewards')
+  userGashaponRewards('user_gashapon_rewards'),
+  @JsonValue('user_shop_items')
+  userShopItems('user_shop_items');
+
+  final String? value;
+
+  const ScanRequestType(this.value);
 }
 
 enum ShippingInfoStatus {
@@ -631,18 +631,20 @@ enum TagStatus {
   const TagStatus(this.value);
 }
 
-enum UpdateBackOfficeUserInfoRoles {
+enum WalletTransactionTransactionType {
   @JsonValue(null)
   swaggerGeneratedUnknown(null),
 
-  @JsonValue('admin')
-  admin('admin'),
-  @JsonValue('shop_partner')
-  shopPartner('shop_partner');
+  @JsonValue('mint_step_transaction_coins')
+  mintStepTransactionCoins('mint_step_transaction_coins'),
+  @JsonValue('purchase_gashapon_machine')
+  purchaseGashaponMachine('purchase_gashapon_machine'),
+  @JsonValue('purchase_shop_item')
+  purchaseShopItem('purchase_shop_item');
 
   final String? value;
 
-  const UpdateBackOfficeUserInfoRoles(this.value);
+  const WalletTransactionTransactionType(this.value);
 }
 
 enum ApiV1BackOfficeTagsGetTagType {

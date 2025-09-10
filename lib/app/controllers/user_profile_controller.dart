@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:walkwing/app/controllers/username_login_controller.dart';
@@ -38,12 +36,24 @@ class UserProfileController extends GetxController {
   final RxString country = ''.obs;
   final RxInt totalSteps = 0.obs;
 
-  // Badges list
-  final RxList<String> badges = <String>[].obs;
+  // Badges list - display badges from user profile
+  final RxList<UserGashaponRewardPublicView> displayBadges =
+      <UserGashaponRewardPublicView>[].obs;
+
+  // Available badges for selection with pagination
+  final RxList<UserGashaponRewardPublicView> availableBadges =
+      <UserGashaponRewardPublicView>[].obs;
+  final RxBool isLoadingBadges = false.obs;
+  final RxBool hasMoreBadges = true.obs;
+  int _badgesCurrentPage = 1;
+  static const int _badgesPageSize = 20;
 
   // Loading states
   final RxBool isLoading = false.obs;
   final RxBool isUpdatingProfile = false.obs;
+
+  // Display tag (from UserProfile.displayTag)
+  dynamic get displayTag => _userRepository.user?.displayTag;
 
   @override
   void onInit() {
@@ -60,7 +70,15 @@ class UserProfileController extends GetxController {
         final user = _userRepository.user;
         if (user != null) {
           username.value = (user.username as String?) ?? '';
-          tagName.value = '@${username.value.toLowerCase()}';
+
+          // Set tag name from displayTag or fallback to username
+          tagName.value = 'no tag'; // default tag name
+          if (user.displayTag != null &&
+              user.displayTag is Map<String, dynamic>) {
+            final displayTagMap = user.displayTag as Map<String, dynamic>;
+            tagName.value = displayTagMap['name'].toString();
+          }
+
           firstName.value = (user.firstName as String?) ?? '';
           lastName.value = (user.lastName as String?) ?? '';
           email.value = (user.email as String?) ?? '';
@@ -69,27 +87,26 @@ class UserProfileController extends GetxController {
           birthDate.value = (user.birthdate as String?) ?? '';
 
           if (user.address is Map<String, dynamic>) {
-            final addr = user.address as Map<String, dynamic>;
-            addressLine1.value = (addr['addressLine1'] as String?) ?? '';
-            addressLine2.value = (addr['addressLine2'] as String?) ?? '';
-            city.value = (addr['city'] as String?) ?? '';
-            state.value = (addr['state'] as String?) ?? '';
-            zipCode.value = (addr['zipCode'] as String?) ?? '';
-            country.value = (addr['country'] as String?) ?? '';
+            final addr = Address.fromJson(user.address as Map<String, dynamic>);
+            addressLine1.value = addr.address1?.toString() ?? '';
+            addressLine2.value = addr.address2?.toString() ?? '';
+            city.value = addr.city?.toString() ?? '';
+            state.value = addr.state?.toString() ?? '';
+            zipCode.value = addr.zipCode?.toString() ?? '';
+            country.value = addr.country;
+          }
+
+          totalSteps.value = user.totalSteps;
+
+          // Load display badges from user profile
+          if (user.displayBadges != null) {
+            displayBadges.value =
+                List<UserGashaponRewardPublicView>.from(user.displayBadges!);
+          } else {
+            displayBadges.clear();
           }
         }
       }
-
-      // Mock data for now - replace with actual API calls
-      totalSteps.value = 10000;
-
-      // Mock badges
-      badges.value = [
-        'assets/images/badge1.png',
-        'assets/images/badge2.png',
-        'assets/images/badge3.png',
-        'assets/images/badge4.png',
-      ];
     } catch (e) {
       logger.e('Error loading user profile: $e');
       Get.snackbar(
@@ -115,8 +132,7 @@ class UserProfileController extends GetxController {
       );
 
       if (pickedFile != null) {
-        final imageFile = File(pickedFile.path);
-        await _uploadProfileImage(imageFile);
+        await _uploadProfileImage(pickedFile.path);
       }
     } catch (e) {
       logger.e('Error picking image from camera: $e');
@@ -143,8 +159,7 @@ class UserProfileController extends GetxController {
       );
 
       if (pickedFile != null) {
-        final imageFile = File(pickedFile.path);
-        await _uploadProfileImage(imageFile);
+        await _uploadProfileImage(pickedFile.path);
       }
     } catch (e) {
       logger.e('Error picking image from gallery: $e');
@@ -161,9 +176,9 @@ class UserProfileController extends GetxController {
   }
 
   /// Upload profile image to backend
-  Future<void> _uploadProfileImage(File imageFile) async {
+  Future<void> _uploadProfileImage(String imagePath) async {
     try {
-      final result = await _userRepository.uploadProfileImage(imageFile);
+      final result = await _userRepository.uploadProfileImage(imagePath);
 
       if (result is Ok<User>) {
         Get.snackbar(
@@ -299,6 +314,143 @@ class UserProfileController extends GetxController {
 
   void navigateToTermsAndConditions() {
     Get.toNamed(AppRoutes.TERMS_CONDITIONS);
+  }
+
+  /// Get available profile tags
+  Future<List<TagPublicView>> getAvailableTags() async {
+    try {
+      final response = await _userRepository.getProfileTags();
+      if (response is Ok<List<TagPublicView>>) {
+        return response.value;
+      } else if (response is Error<List<TagPublicView>>) {
+        logger.e('Failed to get profile tags: ${response.error}');
+        return [];
+      } else {
+        logger.e('Unknown response type for profile tags');
+        return [];
+      }
+    } catch (e) {
+      logger.e('Error getting profile tags: $e');
+      return [];
+    }
+  }
+
+  /// Update user display tag
+  Future<bool> updateDisplayTag(String tagId) async {
+    isUpdatingProfile.value = true;
+    try {
+      final result = await _userRepository.updateDisplayTag(tagId);
+      if (result is Ok<User>) {
+        // Refresh user profile to get updated data
+        await refreshProfile();
+        return true;
+      } else if (result is Error<User>) {
+        logger.e('Failed to update display tag: ${result.error}');
+        return false;
+      } else {
+        logger.e('Unknown response type for display tag update');
+        return false;
+      }
+    } catch (e) {
+      logger.e('Error updating display tag: $e');
+      return false;
+    } finally {
+      isUpdatingProfile.value = false;
+    }
+  }
+
+  /// Get available badges for selection with pagination
+  Future<void> loadAvailableBadges({bool refresh = false}) async {
+    if (refresh) {
+      _badgesCurrentPage = 1;
+      hasMoreBadges.value = true;
+      availableBadges.clear();
+    }
+
+    if (isLoadingBadges.value || !hasMoreBadges.value) return;
+
+    isLoadingBadges.value = true;
+    try {
+      final result = await _userRepository.getUserAvailableBadges(
+        page: _badgesCurrentPage,
+        size: _badgesPageSize,
+      );
+
+      if (result is Ok<List<UserGashaponRewardPublicView>>) {
+        final newBadges = result.value;
+
+        if (refresh) {
+          availableBadges.value = newBadges;
+        } else {
+          availableBadges.addAll(newBadges);
+        }
+
+        // Check if we have more pages
+        hasMoreBadges.value = newBadges.length >= _badgesPageSize;
+        _badgesCurrentPage++;
+      } else if (result is Error<List<UserGashaponRewardPublicView>>) {
+        logger.e('Failed to load available badges: ${result.error}');
+      }
+    } catch (e) {
+      logger.e('Error loading available badges: $e');
+    } finally {
+      isLoadingBadges.value = false;
+    }
+  }
+
+  /// Load more badges for pagination
+  Future<void> loadMoreBadges() async {
+    await loadAvailableBadges();
+  }
+
+  /// Refresh badges list
+  Future<void> refreshBadges() async {
+    await loadAvailableBadges(refresh: true);
+  }
+
+  /// Update user display badges
+  Future<bool> updateDisplayBadges(List<String> badgeIds) async {
+    isUpdatingProfile.value = true;
+    try {
+      final result = await _userRepository.updateDisplayBadges(badgeIds);
+      if (result is Ok<User>) {
+        // Refresh user profile to get updated data
+        await refreshProfile();
+        Get.snackbar(
+          'Success',
+          'Display badges updated successfully',
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Get.theme.colorScheme.primary,
+          colorText: Get.theme.colorScheme.onPrimary,
+        );
+        return true;
+      } else if (result is Error<User>) {
+        logger.e('Failed to update display badges: ${result.error}');
+        Get.snackbar(
+          'Error',
+          'Failed to update display badges: ${result.error}',
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Get.theme.colorScheme.error,
+          colorText: Get.theme.colorScheme.onError,
+        );
+        return false;
+      } else {
+        logger.e('Unknown response type for display badge update');
+        return false;
+      }
+    } catch (e) {
+      logger.e('Error updating display badges: $e');
+      Get.snackbar(
+        'Error',
+        'Failed to update display badges',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Get.theme.colorScheme.error,
+        colorText: Get.theme.colorScheme.onError,
+      );
+      return false;
+    } finally {
+      isUpdatingProfile.value = false;
+    }
   }
 
   void logout() {

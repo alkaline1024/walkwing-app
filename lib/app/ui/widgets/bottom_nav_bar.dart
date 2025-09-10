@@ -46,7 +46,7 @@ class BottomNavBar extends StatelessWidget {
             icon: Icons.confirmation_num,
             label: 'Gashapons',
             active: currentIndex == 3,
-            onTap: () => onTap?.call(3),
+            onTap: () => routeTo(AppRoutes.GASHAPON_MACHINES),
           ),
           _NavBarItem(
             icon: Icons.store,

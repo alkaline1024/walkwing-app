@@ -76,30 +76,34 @@ class BackpackPage extends GetView<BackpackController> {
           const SizedBox(height: 24),
 
           // Filter dropdowns
-          Row(
-            children: [
-              Expanded(
-                child: _buildFilterDropdown(
-                  hint: 'Redeem Method',
-                  value: controller.selectedRedeemMethod.value,
-                  items: controller.availableRedeemMethods,
-                  onChanged: (value) =>
-                      controller.selectedRedeemMethod.value = value ?? '',
-                  context: context,
-                ),
-              ),
-              const SizedBox(width: 24),
-              Expanded(
-                child: _buildFilterDropdown(
-                  hint: 'Shipping Status',
-                  value: controller.selectedShippingStatus.value,
-                  items: controller.availableShippingStatuses,
-                  onChanged: (value) =>
-                      controller.selectedShippingStatus.value = value ?? '',
-                  context: context,
-                ),
-              ),
-            ],
+          Obx(
+            () {
+              return Row(
+                children: [
+                  Expanded(
+                    child: _buildFilterDropdown(
+                      hint: 'Redeem Method',
+                      value: controller.selectedRedeemMethod.value,
+                      items: controller.availableRedeemMethods,
+                      onChanged: (value) =>
+                          controller.selectedRedeemMethod.value = value ?? '',
+                      context: context,
+                    ),
+                  ),
+                  const SizedBox(width: 24),
+                  Expanded(
+                    child: _buildFilterDropdown(
+                      hint: 'Shipping Status',
+                      value: controller.selectedShippingStatus.value,
+                      items: controller.availableShippingStatuses,
+                      onChanged: (value) =>
+                          controller.selectedShippingStatus.value = value ?? '',
+                      context: context,
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
 
           const SizedBox(height: 24),
