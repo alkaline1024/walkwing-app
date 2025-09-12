@@ -255,12 +255,20 @@ class HomePage extends GetView<HomeController> {
                                           style: TextStyle(fontSize: 12),
                                         ),
                                       ),
-                                      SubmitButton(
-                                        title: 'Claim Missed Points',
-                                        fontSize: 14,
-                                        onPressed: () =>
-                                            _showMissedPointsDialog(context),
-                                      ),
+                                      Obx(() {
+                                        return SubmitButton(
+                                          title: 'Claim Missed Points',
+                                          fontSize: 14,
+                                          enabled: controller
+                                              .missedPointsController
+                                              .hasClaimablePoints,
+                                          onPressed: () =>
+                                              _showMissedPointsDialog(
+                                            context,
+                                            controller.missedPointsController,
+                                          ),
+                                        );
+                                      }),
                                     ],
                                   ),
                                 ),
@@ -525,8 +533,11 @@ class _StatCard extends StatelessWidget {
   }
 }
 
-void _showMissedPointsDialog(BuildContext context) {
-  final controller = Get.find<MissedPointsController>()..fetchMissedDays();
+void _showMissedPointsDialog(
+  BuildContext context,
+  MissedPointsController controller,
+) {
+  controller.fetchMissedDays();
   showDialog(
     context: context,
     builder: (context) => MissedPointsDialog(controller: controller),

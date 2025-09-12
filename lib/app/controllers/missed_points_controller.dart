@@ -19,6 +19,9 @@ class MissedPointsController extends GetxController {
   final RxList<StepTransactions> missedDays = <StepTransactions>[].obs;
   final RxBool isLoading = false.obs;
 
+  /// Returns true if there are any missed days that can be claimed
+  bool get hasClaimablePoints => missedDays.any((day) => day.canClaim);
+
   /// Fetches the user's missed days (up to the last 3 days) for which points
   /// can be claimed.
   ///

@@ -10,18 +10,20 @@ class HomeBinding implements Bindings {
   @override
   void dependencies() {
     Get
+      // Register MissedPointsController first so it can be injected into HomeController
+      ..lazyPut<MissedPointsController>(
+        () => MissedPointsController(
+          userRepository: Get.find<UserRepository>(),
+          healthRepository: Get.find<HealthRepository>(),
+        ),
+      )
       ..put<HomeController>(
         HomeController(
           userRepository: Get.find<UserRepository>(),
           walletRepository: Get.find<WalletRepository>(),
           healthRepository: Get.find<HealthRepository>(),
           bannerRepository: Get.find<BannerRepository>(),
-        ),
-      )
-      ..lazyPut<MissedPointsController>(
-        () => MissedPointsController(
-          userRepository: Get.find<UserRepository>(),
-          healthRepository: Get.find<HealthRepository>(),
+          missedPointsController: Get.find<MissedPointsController>(),
         ),
       );
   }

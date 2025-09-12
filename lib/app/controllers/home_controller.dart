@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:walkwing/app/controllers/missed_points_controller.dart';
 import 'package:walkwing/app/data/repositories/banner_repository.dart';
 import 'package:walkwing/app/data/repositories/health_repository.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
@@ -14,15 +15,18 @@ class HomeController extends GetxController {
     required WalletRepository walletRepository,
     required HealthRepository healthRepository,
     required BannerRepository bannerRepository,
+    required MissedPointsController missedPointsController,
   })  : _userRepository = userRepository,
         _walletRepository = walletRepository,
         _healthRepository = healthRepository,
-        _bannerRepository = bannerRepository;
+        _bannerRepository = bannerRepository,
+        _missedPointsController = missedPointsController;
 
   final UserRepository _userRepository;
   final WalletRepository _walletRepository;
   final HealthRepository _healthRepository;
   final BannerRepository _bannerRepository;
+  final MissedPointsController _missedPointsController;
 
   final username = ''.obs;
   final RxnString currentUserId = RxnString();
@@ -40,6 +44,9 @@ class HomeController extends GetxController {
   // Banner state
   final RxList<Banner> banners = <Banner>[].obs;
   final RxBool bannersLoading = false.obs;
+
+  // Getters
+  MissedPointsController get missedPointsController => _missedPointsController;
 
   /// Claim today's points and return the number of points claimed
   Future<Result<int>> claimTodayPoints() async {
@@ -101,6 +108,15 @@ class HomeController extends GetxController {
     await _fetchClaimedPointsToday();
     await _fetchUnclaimedSteps();
     await _fetchBanners();
+    await _fetchMissedDays();
+  }
+
+  Future<void> _fetchMissedDays() async {
+    try {
+      await _missedPointsController.fetchMissedDays();
+    } catch (e) {
+      logger.e('Error fetching missed days', error: e);
+    }
   }
 
   Future<void> _fetchTotalSteps() async {
