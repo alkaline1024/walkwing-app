@@ -143,6 +143,11 @@ class _LoginButtonList extends GetView<UsernameLoginController> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        // _LoginButton(
+        //   text: 'Continue with WhatsApp',
+        //   icon: CupertinoIcons.padlock_solid,
+        //   onPressed: () {},
+        // ),
         _LoginButton(
           text: 'Continue with Line',
           icon: CupertinoIcons.padlock_solid,
