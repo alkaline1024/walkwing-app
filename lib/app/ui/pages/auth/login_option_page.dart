@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -11,8 +12,6 @@ import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/utils/exception_helper.dart';
 import 'package:walkwing/app/utils/result.dart';
 import 'package:walkwing/l10n/l10n.dart';
-import 'package:walkwing/app/config/app_key.dart';
-import 'package:walkwing/app/controllers/username_login_controller.dart';
 
 class LoginOptionPage extends StatelessWidget {
   const LoginOptionPage({super.key});
@@ -145,7 +144,7 @@ class _LoginButtonList extends GetView<UsernameLoginController> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _LoginButton(
-          text: 'Continue with WhatsApp',
+          text: 'Continue with Line',
           icon: CupertinoIcons.padlock_solid,
           onPressed: () {},
         ),
@@ -153,11 +152,6 @@ class _LoginButtonList extends GetView<UsernameLoginController> {
           text: 'Continue with Google',
           icon: CupertinoIcons.padlock_solid,
           onPressed: () async => _authenticateWithGoogle(context),
-        ),
-        _LoginButton(
-          text: 'Continue with Line',
-          icon: CupertinoIcons.padlock_solid,
-          onPressed: () {},
         ),
         _LoginButton(
           text: 'Sign Up',
