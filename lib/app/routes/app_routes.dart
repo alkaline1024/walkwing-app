@@ -22,4 +22,6 @@ class AppRoutes {
   static const EDIT_ADDRESS = '/profile/edit-address';
   static const GASHAPON_MACHINES = '/gashapon/machines';
   static const GASHAPON_MACHINE_DETAIL = '/gashapon/machine-detail';
+  static const CHALLENGE = '/challenge';
+  static const CHALLENGE_DETAIL = '/challenge/detail';
 }

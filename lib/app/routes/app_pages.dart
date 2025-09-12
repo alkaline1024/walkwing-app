@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:walkwing/app/bindings/backpack_binding.dart';
+import 'package:walkwing/app/bindings/challenge_binding.dart';
 import 'package:walkwing/app/bindings/counter_binding.dart';
 import 'package:walkwing/app/bindings/edit_account_binding.dart';
 import 'package:walkwing/app/bindings/edit_address_binding.dart';
@@ -20,6 +21,8 @@ import 'package:walkwing/app/ui/pages/auth/otp_page.dart';
 import 'package:walkwing/app/ui/pages/auth/username_login_page.dart';
 import 'package:walkwing/app/ui/pages/backpack/backpack_page.dart';
 import 'package:walkwing/app/ui/pages/backpack/backpack_shop_item_detail_page.dart';
+import 'package:walkwing/app/ui/pages/challenge/challenge_detail_page.dart';
+import 'package:walkwing/app/ui/pages/challenge/challenge_page.dart';
 import 'package:walkwing/app/ui/pages/counter/counter_page.dart';
 import 'package:walkwing/app/ui/pages/gashapon/gashapon_machine_detail_page.dart';
 import 'package:walkwing/app/ui/pages/gashapon/gashapon_machines_page.dart';
@@ -183,6 +186,20 @@ class AppPages {
       name: AppRoutes.GASHAPON_MACHINE_DETAIL,
       page: () => const GashaponMachineDetailPage(),
       binding: GashaponBinding(),
+      middlewares: [AuthGuard()],
+      transition: _defaultTransition,
+    ),
+    GetPage(
+      name: AppRoutes.CHALLENGE,
+      page: () => const ChallengePage(),
+      binding: ChallengeBinding(),
+      middlewares: [AuthGuard()],
+      transition: _defaultTransition,
+    ),
+    GetPage(
+      name: AppRoutes.CHALLENGE_DETAIL,
+      page: () => const ChallengeDetailPage(),
+      binding: ChallengeBinding(),
       middlewares: [AuthGuard()],
       transition: _defaultTransition,
     ),

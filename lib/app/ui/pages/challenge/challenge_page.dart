@@ -1,0 +1,186 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:walkwing/app/controllers/challenge_controller.dart';
+import 'package:walkwing/app/data/models/challenges_models.dart';
+import 'package:walkwing/app/routes/app_routes.dart';
+import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
+import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
+
+class ChallengePage extends GetView<ChallengeController> {
+  const ChallengePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MainLayout(
+      title: 'Challenges',
+      child: Column(
+        spacing: 10,
+        children: [
+          const SizedBox(height: 10),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: ElevatedButton(
+              onPressed: () {},
+              style: ElevatedButton.styleFrom(
+                backgroundColor: context.theme.colorScheme.primary,
+                foregroundColor: context.theme.colorScheme.onPrimary,
+              ),
+              child: const Text(
+                'interested in organizing Challenges? Click Here',
+              ),
+            ),
+          ),
+          const Expanded(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16),
+              child: _ChallengeGrid(),
+            ),
+          ),
+          const BottomNavBar(currentIndex: 2),
+        ],
+      ),
+    );
+  }
+}
+
+class _ChallengeGrid extends GetView<ChallengeController> {
+  const _ChallengeGrid();
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(
+      () {
+        if (controller.isLoading.value) {
+          return const Center(child: CircularProgressIndicator());
+        }
+
+        if (controller.error.value != null) {
+          return Center(
+              child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                'Error: ${controller.error.value}',
+                style: const TextStyle(color: Colors.red),
+              ),
+              ElevatedButton(
+                onPressed: () => controller.loadChallenges(),
+                child: const Text('Retry'),
+              ),
+            ],
+          ));
+        }
+
+        if (controller.challenges.isEmpty) {
+          return const Center(child: Text('No challenges available.'));
+        }
+
+        return GridView.builder(
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            crossAxisSpacing: 10,
+            mainAxisSpacing: 10,
+            childAspectRatio: 0.75,
+          ),
+          itemCount: controller.challenges.length,
+          itemBuilder: (context, index) {
+            final challenge = controller.challenges[index];
+            return _ChallengeCard(challenge: challenge);
+          },
+        );
+      },
+    );
+  }
+}
+
+class _ChallengeCard extends StatelessWidget {
+  const _ChallengeCard({
+    required this.challenge,
+  });
+
+  final ChallengeModel challenge;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(16),
+      onTap: () {
+        Get.toNamed(
+          AppRoutes.CHALLENGE_DETAIL,
+          arguments: challenge,
+        );
+      },
+      child: Card(
+        color: context.theme.colorScheme.surface,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: ClipRRect(
+                borderRadius: const BorderRadius.only(
+                  topLeft: Radius.circular(16),
+                  topRight: Radius.circular(16),
+                ),
+                child: _buildImage(),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16,
+              ),
+              child: Text(
+                challenge.name,
+                style: context.textTheme.bodyMedium,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 8,
+              ),
+              child: Text(
+                challenge.displayStatus,
+                style: context.textTheme.bodyMedium?.copyWith(
+                  color: challenge.isOngoing
+                      ? context.theme.colorScheme.primary
+                      : null,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildImage() {
+    return Image.network(challenge.imageUrl,
+        width: double.infinity,
+        fit: BoxFit.cover, loadingBuilder: (context, child, loadingProgress) {
+      if (loadingProgress == null) return child;
+      return Center(
+        child: CircularProgressIndicator(
+          value: loadingProgress.expectedTotalBytes != null
+              ? loadingProgress.cumulativeBytesLoaded /
+                  loadingProgress.expectedTotalBytes!
+              : null,
+          valueColor: const AlwaysStoppedAnimation<Color>(Colors.white),
+        ),
+      );
+    }, errorBuilder: (context, error, stackTrace) {
+      return Container(
+        width: double.infinity,
+        color: Colors.grey[800],
+        child: const Icon(
+          Icons.broken_image,
+          color: Colors.white,
+          size: 30,
+        ),
+      );
+    });
+  }
+}
