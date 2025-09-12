@@ -121,54 +121,202 @@ class _EditAddressForm extends GetView<EditAddressController> {
         spacing: 14,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          AppTextFormField(
-            name: 'address_line1',
-            label: 'Address Line 1',
-            required: true,
-            hintText: 'Enter your address line 1',
-            initialValue: controller.addressLine1.value,
-            onSaved: (v) => controller.addressLine1.value = v ?? '',
-            onChanged: (v) => controller.addressLine1.value = v ?? '',
-          ),
-          AppTextFormField(
-            name: 'address_line2',
-            label: 'Address Line 2',
-            hintText: 'Enter your address line 2 (optional)',
-            initialValue: controller.addressLine2.value,
-            onSaved: (v) => controller.addressLine2.value = v ?? '',
-            onChanged: (v) => controller.addressLine2.value = v ?? '',
-          ),
-          AppTextFormField(
-            name: 'city',
-            label: 'City',
-            required: true,
-            hintText: 'Enter your city',
-            initialValue: controller.city.value,
-            onSaved: (v) => controller.city.value = v ?? '',
-            onChanged: (v) => controller.city.value = v ?? '',
-          ),
-          AppTextFormField(
-            name: 'state',
-            label: 'State / Province',
-            required: true,
-            hintText: 'Enter your state or province',
-            initialValue: controller.state.value,
-            onSaved: (v) => controller.state.value = v ?? '',
-            onChanged: (v) => controller.state.value = v ?? '',
-          ),
-          AppTextFormField(
-            name: 'zip_code',
-            label: 'Zip / Postal Code',
-            required: true,
-            hintText: 'Enter your zip or postal code',
-            initialValue: controller.zipCode.value,
-            onSaved: (v) => controller.zipCode.value = v ?? '',
-            onChanged: (v) => controller.zipCode.value = v ?? '',
-            additionalValidators: [
-              FormBuilderValidators.zipCode(),
-            ],
-          ),
           const _CountryPicker(label: 'Country', required: true),
+          Obx(() {
+            if (controller.isThailand.value) {
+              return Column(
+                children: [
+                  const SizedBox(height: 14),
+                  Obx(
+                    () => Row(
+                      children: [
+                        Expanded(
+                          child: AppDropdownButtonFormField<String>(
+                            label: 'Province',
+                            required: true,
+                            isExpanded: true,
+                            hint: const Text('Province'),
+                            items: controller.provinceList
+                                .map(
+                                  (p) => DropdownMenuItem(
+                                    value: p,
+                                    child: Text(p),
+                                  ),
+                                )
+                                .toList(),
+                            value: controller.province.value.isNotEmpty
+                                ? controller.province.value
+                                : null,
+                            onChanged: controller.updateProvince,
+                          ),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: AppDropdownButtonFormField<String>(
+                            label: 'District',
+                            required: true,
+                            isExpanded: true,
+                            hint: const Text('District'),
+                            items: controller.districtList
+                                .map(
+                                  (d) => DropdownMenuItem(
+                                    value: d,
+                                    child: Text(d),
+                                  ),
+                                )
+                                .toList(),
+                            value: controller.district.value.isNotEmpty
+                                ? controller.district.value
+                                : null,
+                            onChanged: controller.province.value.isNotEmpty
+                                ? controller.updateDistrict
+                                : null,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  Obx(
+                    () => Row(
+                      children: [
+                        Expanded(
+                          child: AppDropdownButtonFormField<String>(
+                            label: 'Subdistrict',
+                            required: true,
+                            isExpanded: true,
+                            hint: const Text('Subdistrict'),
+                            items: controller.subdistrictList
+                                .map(
+                                  (s) => DropdownMenuItem(
+                                    value: s,
+                                    child: Text(s),
+                                  ),
+                                )
+                                .toList(),
+                            value: controller.subdistrict.value.isNotEmpty
+                                ? controller.subdistrict.value
+                                : null,
+                            onChanged: controller.district.value.isNotEmpty
+                                ? controller.updateSubdistrict
+                                : null,
+                          ),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: AppDropdownButtonFormField<String>(
+                            label: 'Zip Code',
+                            required: true,
+                            isExpanded: true,
+                            hint: const Text('Zip Code'),
+                            items: controller.zipCodeList
+                                .map(
+                                  (z) => DropdownMenuItem(
+                                    value: z,
+                                    child: Text(z),
+                                  ),
+                                )
+                                .toList(),
+                            value: controller.thailandZipCode.value.isNotEmpty
+                                ? controller.thailandZipCode.value
+                                : null,
+                            onChanged: controller.subdistrict.value.isNotEmpty
+                                ? controller.updateZipCode
+                                : null,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  Obx(
+                    () => AppTextFormField(
+                      name: 'address_line1',
+                      label: 'Address Line 1 (Optional)',
+                      hintText: 'Enter additional address details',
+                      initialValue: controller.addressLine1.value,
+                      onSaved: (v) => controller.addressLine1.value = v ?? '',
+                      onChanged: (v) => controller.addressLine1.value = v ?? '',
+                    ),
+                  ),
+                  Obx(
+                    () => AppTextFormField(
+                      name: 'address_line2',
+                      label: 'Address Line 2 (Optional)',
+                      hintText: 'Enter additional address details',
+                      initialValue: controller.addressLine2.value,
+                      onSaved: (v) => controller.addressLine2.value = v ?? '',
+                      onChanged: (v) => controller.addressLine2.value = v ?? '',
+                    ),
+                  ),
+                ],
+              );
+            } else {
+              // Non-Thailand: Show manual address fields
+              return Column(
+                children: [
+                  const SizedBox(height: 14),
+                  Obx(
+                    () => AppTextFormField(
+                      name: 'address_line1',
+                      label: 'Address Line 1',
+                      required: true,
+                      hintText: 'Enter your address line 1',
+                      initialValue: controller.addressLine1.value,
+                      onSaved: (v) => controller.addressLine1.value = v ?? '',
+                      onChanged: (v) => controller.addressLine1.value = v ?? '',
+                    ),
+                  ),
+                  Obx(
+                    () => AppTextFormField(
+                      name: 'address_line2',
+                      label: 'Address Line 2',
+                      hintText: 'Enter your address line 2 (optional)',
+                      initialValue: controller.addressLine2.value,
+                      onSaved: (v) => controller.addressLine2.value = v ?? '',
+                      onChanged: (v) => controller.addressLine2.value = v ?? '',
+                    ),
+                  ),
+                  Obx(
+                    () => AppTextFormField(
+                      name: 'city',
+                      label: 'City',
+                      required: true,
+                      hintText: 'Enter your city',
+                      initialValue: controller.city.value,
+                      onSaved: (v) => controller.city.value = v ?? '',
+                      onChanged: (v) => controller.city.value = v ?? '',
+                    ),
+                  ),
+                  Obx(
+                    () => AppTextFormField(
+                      name: 'state',
+                      label: 'State / Province',
+                      required: true,
+                      hintText: 'Enter your state or province',
+                      initialValue: controller.state.value,
+                      onSaved: (v) => controller.state.value = v ?? '',
+                      onChanged: (v) => controller.state.value = v ?? '',
+                    ),
+                  ),
+                  Obx(
+                    () => AppTextFormField(
+                      name: 'zip_code',
+                      label: 'Zip / Postal Code',
+                      required: true,
+                      hintText: 'Enter your zip or postal code',
+                      initialValue: controller.zipCode.value,
+                      onSaved: (v) => controller.zipCode.value = v ?? '',
+                      onChanged: (v) => controller.zipCode.value = v ?? '',
+                      additionalValidators: [
+                        FormBuilderValidators.zipCode(),
+                      ],
+                    ),
+                  ),
+                ],
+              );
+            }
+          }),
         ],
       ),
     );
@@ -213,24 +361,26 @@ class _CountryPicker extends GetView<EditAddressController> {
                 border: field.hasError ? Border.all(color: Colors.red) : null,
               ),
               padding: EdgeInsets.zero,
-              child: CountryCodePicker(
-                searchDecoration: const InputDecoration(
-                  hintText: 'Search country',
-                  border: OutlineInputBorder(),
+              child: Obx(
+                () => CountryCodePicker(
+                  searchDecoration: const InputDecoration(
+                    hintText: 'Search country',
+                    border: OutlineInputBorder(),
+                  ),
+                  onChanged: (CountryCode countryCode) {
+                    controller.updateCountry(countryCode);
+                    field.didChange(countryCode.code);
+                  },
+                  initialSelection: controller.country.value.isNotEmpty
+                      ? controller.country.value
+                      : 'TH', // Default to Thailand
+                  favorite: const ['TH'],
+                  showDropDownButton: true,
+                  alignLeft: true,
+                  dialogBackgroundColor: Colors.black,
+                  textStyle: const TextStyle(color: Colors.black),
+                  barrierColor: Colors.black54,
                 ),
-                onChanged: (CountryCode countryCode) {
-                  controller.updateCountry(countryCode);
-                  field.didChange(countryCode.code);
-                },
-                initialSelection: controller.country.value.isNotEmpty
-                    ? controller.country.value
-                    : 'TH', // Default to Thailand
-                favorite: const ['TH'],
-                showDropDownButton: true,
-                alignLeft: true,
-                dialogBackgroundColor: Colors.black,
-                textStyle: const TextStyle(color: Colors.black),
-                barrierColor: Colors.black54,
               ),
             ),
             if (field.hasError)
