@@ -7,8 +7,12 @@ enum BackOfficeUserRoles {
 
   @JsonValue('admin')
   admin('admin'),
+  @JsonValue('staff')
+  staff('staff'),
   @JsonValue('shop_partner')
-  shopPartner('shop_partner');
+  shopPartner('shop_partner'),
+  @JsonValue('user')
+  user('user');
 
   final String? value;
 
@@ -75,6 +79,24 @@ enum ChallengePublicViewStatus {
   final String? value;
 
   const ChallengePublicViewStatus(this.value);
+}
+
+enum CreateBackOfficeUserInfoRoles {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('admin')
+  admin('admin'),
+  @JsonValue('staff')
+  staff('staff'),
+  @JsonValue('shop_partner')
+  shopPartner('shop_partner'),
+  @JsonValue('user')
+  user('user');
+
+  final String? value;
+
+  const CreateBackOfficeUserInfoRoles(this.value);
 }
 
 enum CreateOrUpdateHighlightStatus {
@@ -631,12 +653,30 @@ enum TagStatus {
   const TagStatus(this.value);
 }
 
+enum UpdateBackOfficeUserInfoRoles {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('admin')
+  admin('admin'),
+  @JsonValue('staff')
+  staff('staff'),
+  @JsonValue('shop_partner')
+  shopPartner('shop_partner'),
+  @JsonValue('user')
+  user('user');
+
+  final String? value;
+
+  const UpdateBackOfficeUserInfoRoles(this.value);
+}
+
 enum WalletTransactionTransactionType {
   @JsonValue(null)
   swaggerGeneratedUnknown(null),
 
-  @JsonValue('mint_step_transaction_coins')
-  mintStepTransactionCoins('mint_step_transaction_coins'),
+  @JsonValue('mint_step_transaction_point')
+  mintStepTransactionPoint('mint_step_transaction_point'),
   @JsonValue('purchase_gashapon_machine')
   purchaseGashaponMachine('purchase_gashapon_machine'),
   @JsonValue('purchase_shop_item')

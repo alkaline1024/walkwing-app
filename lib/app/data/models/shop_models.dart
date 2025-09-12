@@ -119,7 +119,7 @@ extension ShopModelExtension on ShopModel {
   dynamic get categories => apiModel.categories;
   dynamic get status => apiModel.status;
   List<SocialMedia> get socialMedias => apiModel.socialMedias;
-  Location get location => apiModel.location;
+  Location get location => apiModel.location as Location;
   DateTime get createdDate => apiModel.createdDate;
   DateTime get updatedDate => apiModel.updatedDate;
 
@@ -172,8 +172,8 @@ extension ShopItemModelExtension on ShopItemModel {
   String get id => apiModel.id;
   Object get name => apiModel.name;
   Object get description => apiModel.description;
-  int get price => apiModel.price;
-  double get carbonPrice => apiModel.carbonPrice;
+  int get price => apiModel.point;
+  double get carbonPrice => apiModel.carbonPoint;
   int get stockAmount => apiModel.stockAmount;
   int get purchaseLimit => apiModel.purchaseLimit;
   dynamic get redeemInfo => apiModel.redeemInfo;

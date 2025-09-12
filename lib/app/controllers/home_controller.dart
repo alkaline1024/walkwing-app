@@ -174,8 +174,8 @@ class HomeController extends GetxController {
       case Ok():
         final wallet = result.value;
         // Directly update controller's reactive properties
-        wwPoints.value = wallet.coins;
-        carbonPoints.value = wallet.carbonCoins;
+        wwPoints.value = wallet.point;
+        carbonPoints.value = wallet.carbonPoint;
       case Error():
         logger.e('Failed to fetch wallet balance', error: result.error);
     }

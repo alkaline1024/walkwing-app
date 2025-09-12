@@ -25,8 +25,8 @@ class WalletRepository {
       if (response.isSuccessful && response.body != null) {
         final wallet = response.body!;
         logger.d(
-          'Wallet balance fetched: ${wallet.coins} WW, '
-          '${wallet.carbonCoins} CC',
+          'Wallet balance fetched: ${wallet.point} WW, '
+          '${wallet.carbonPoint} CC',
         );
         return Result.ok(wallet);
       } else {
@@ -92,7 +92,7 @@ class WalletRepository {
         final items = result.value.items;
         var sum = 0;
         for (final tx in items) {
-          sum += tx.coins;
+          sum += tx.point;
         }
         logger.d('Claimed points today: $sum');
         return Result.ok(sum);

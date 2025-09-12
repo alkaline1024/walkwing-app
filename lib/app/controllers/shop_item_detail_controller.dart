@@ -57,7 +57,7 @@ class ShopItemDetailController extends GetxController {
 
       switch (result) {
         case Ok():
-          userBalance.value = result.value.coins;
+          userBalance.value = result.value.point;
         case Error():
           logger.e('Failed to load user balance: ${result.error}');
           userBalance.value = 0;

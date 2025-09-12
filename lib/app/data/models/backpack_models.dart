@@ -43,8 +43,8 @@ extension BackpackItemModelExtension on BackpackItemModel {
       apiModel.shopItemSnapshot.description.getLocalizedName();
 
   // Numbers from snapshot
-  int get price => apiModel.shopItemSnapshot.price;
-  double get carbonPrice => apiModel.shopItemSnapshot.carbonPrice;
+  int get price => apiModel.shopItemSnapshot.point;
+  double get carbonPrice => apiModel.shopItemSnapshot.carbonPoint;
 
   // Dates
   DateTime get purchaseDate => apiModel.createdDate;
@@ -113,7 +113,7 @@ extension BackpackItemModelExtension on BackpackItemModel {
   // Redeem location
   Location? get redeemLocation {
     if (isRedeemable) {
-      return redeemInfo.location;
+      return redeemInfo.location as Location?;
     }
     return null;
   }

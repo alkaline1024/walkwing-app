@@ -105,11 +105,11 @@ class HistoryController extends GetxController {
           daily.update(
             key,
             (v) => v.copyWith(
-              coins: v.coins + tx.coins,
-              carbonCoins: v.carbonCoins + tx.carbonCoins,
+              coins: v.coins + tx.point,
+              carbonCoins: v.carbonCoins + tx.carbonPoint,
             ),
             ifAbsent: () =>
-                _WalletDaySum(coins: tx.coins, carbonCoins: tx.carbonCoins),
+                _WalletDaySum(coins: tx.point, carbonCoins: tx.carbonPoint),
           );
         }
 
@@ -135,7 +135,7 @@ class HistoryController extends GetxController {
   // Only include transactions that mint coins from steps.
   bool _isMintStepTransaction(WalletTransaction tx) {
     final isMintbyStep = tx.transactionType ==
-        WalletTransactionTransactionType.mintStepTransactionCoins;
+        WalletTransactionTransactionType.mintStepTransactionPoint;
     if (isMintbyStep) {
       return true;
     }

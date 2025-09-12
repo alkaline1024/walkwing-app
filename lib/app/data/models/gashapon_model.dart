@@ -110,8 +110,8 @@ extension GashaponMachineModelExtension on GashaponMachineModel {
   String get id => apiModel.id;
   Object get name => apiModel.name;
   Object get description => apiModel.description;
-  int get price => apiModel.price;
-  double get carbonPrice => apiModel.carbonPrice;
+  int get price => apiModel.point;
+  double get carbonPrice => apiModel.carbonPoint;
   int get purchaseLimit => apiModel.purchaseLimit;
   DateTime get startedDate => apiModel.startedDate;
   DateTime get endedDate => apiModel.endedDate;
@@ -187,7 +187,8 @@ abstract class GashaponRolledRewardItemModel
     return GashaponRolledRewardItemModel(
       apiModel: apiModel,
       imageUrl: ApiUrlHelper.getGashaponItemImageUrl(
-          apiModel.gashaponReward.gashaponItem.id),
+        apiModel.gashaponReward.gashaponItem.id,
+      ),
     );
   }
 }

@@ -7,10 +7,10 @@ import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
 class GashaponMachineController extends GetxController {
-  GashaponMachineController(
-      {required GashaponRepository gashaponRepository,
-      required WalletRepository walletRepository})
-      : _gashaponRepository = gashaponRepository,
+  GashaponMachineController({
+    required GashaponRepository gashaponRepository,
+    required WalletRepository walletRepository,
+  })  : _gashaponRepository = gashaponRepository,
         _walletRepository = walletRepository;
 
   final GashaponRepository _gashaponRepository;
@@ -46,7 +46,7 @@ class GashaponMachineController extends GetxController {
 
       switch (result) {
         case Ok():
-          userBalance.value = result.value.coins;
+          userBalance.value = result.value.point;
         case Error():
           logger.e('Failed to load user balance: ${result.error}');
           userBalance.value = 0;
