@@ -277,15 +277,15 @@ class HomePage extends GetView<HomeController> {
                                 children: [
                                   Obx(
                                     () => _StatCard(
-                                      title: 'Carbon Points (\u0024CC)',
-                                      value: controller.carbonPoints.value
-                                          .toStringAsFixed(1),
+                                      title: r'WW Points ($WW)',
+                                      value:
+                                          controller.wwPoints.value.toString(),
                                       icon: Icons.monetization_on,
                                       color: const Color(0xFFDEDEDE),
                                       onTap: () {
                                         Get.toNamed(
                                           AppRoutes.HISTORY,
-                                          arguments: 0, // Carbon points index
+                                          arguments: 1, // WW points index
                                         );
                                       },
                                     ),
@@ -308,15 +308,15 @@ class HomePage extends GetView<HomeController> {
                                   ),
                                   Obx(
                                     () => _StatCard(
-                                      title: r'WW Points ($WW)',
-                                      value:
-                                          controller.wwPoints.value.toString(),
+                                      title: 'Carbon Points (\u0024CC)',
+                                      value: controller.carbonPoints.value
+                                          .toStringAsFixed(1),
                                       icon: Icons.monetization_on,
                                       color: const Color(0xFFDEDEDE),
                                       onTap: () {
                                         Get.toNamed(
                                           AppRoutes.HISTORY,
-                                          arguments: 1, // WW points index
+                                          arguments: 0, // Carbon points index
                                         );
                                       },
                                     ),
