@@ -120,8 +120,8 @@ extension ShopModelExtension on ShopModel {
   dynamic get status => apiModel.status;
   List<SocialMedia> get socialMedias => apiModel.socialMedias;
   Location get location => apiModel.location as Location;
-  DateTime get createdDate => apiModel.createdDate;
-  DateTime get updatedDate => apiModel.updatedDate;
+  DateTime get createdDate => apiModel.createdDate.toLocal();
+  DateTime get updatedDate => apiModel.updatedDate.toLocal();
 
   /// Get category names as strings (convenience method)
   List<String> get categoryNames =>
@@ -178,8 +178,8 @@ extension ShopItemModelExtension on ShopItemModel {
   int get purchaseLimit => apiModel.purchaseLimit;
   dynamic get redeemInfo => apiModel.redeemInfo;
   dynamic get status => apiModel.status;
-  DateTime get createdDate => apiModel.createdDate;
-  DateTime get updatedDate => apiModel.updatedDate;
+  DateTime get createdDate => apiModel.createdDate.toLocal();
+  DateTime get updatedDate => apiModel.updatedDate.toLocal();
 
   /// Get status as string (convenience method)
   String get statusName => apiModel.status.value?.toString() ?? '';

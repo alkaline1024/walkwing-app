@@ -101,7 +101,7 @@ class HistoryController extends GetxController {
         final filtered = items.where(_isMintStepTransaction);
         final daily = <String, _WalletDaySum>{};
         for (final tx in filtered) {
-          final key = DateFormat('yyyy-MM-dd').format(tx.createdDate);
+          final key = DateFormat('yyyy-MM-dd').format(tx.createdDate.toLocal());
           daily.update(
             key,
             (v) => v.copyWith(

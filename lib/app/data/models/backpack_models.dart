@@ -47,13 +47,13 @@ extension BackpackItemModelExtension on BackpackItemModel {
   double get carbonPrice => apiModel.shopItemSnapshot.carbonPoint;
 
   // Dates
-  DateTime get purchaseDate => apiModel.createdDate;
+  DateTime get purchaseDate => apiModel.createdDate.toLocal();
   DateTime? get redeemedDate {
     final value = apiModel.redeemedDate;
     if (value == null) return null;
-    if (value is DateTime) return value;
+    if (value is DateTime) return value.toLocal();
     if (value is String) {
-      return DateTime.tryParse(value);
+      return DateTime.tryParse(value)?.toLocal();
     }
     return null;
   }
@@ -61,9 +61,9 @@ extension BackpackItemModelExtension on BackpackItemModel {
   DateTime? get redeemCodeExpiredDate {
     final value = apiModel.redeemCodeExpiredDate;
     if (value == null) return null;
-    if (value is DateTime) return value;
+    if (value is DateTime) return value.toLocal();
     if (value is String) {
-      return DateTime.tryParse(value);
+      return DateTime.tryParse(value)?.toLocal();
     }
     return null;
   }

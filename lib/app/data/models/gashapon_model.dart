@@ -113,11 +113,11 @@ extension GashaponMachineModelExtension on GashaponMachineModel {
   int get price => apiModel.point;
   double get carbonPrice => apiModel.carbonPoint;
   int get purchaseLimit => apiModel.purchaseLimit;
-  DateTime get startedDate => apiModel.startedDate;
-  DateTime get endedDate => apiModel.endedDate;
+  DateTime get startedDate => apiModel.startedDate.toLocal();
+  DateTime get endedDate => apiModel.endedDate.toLocal();
   dynamic get status => apiModel.status;
-  DateTime get createdDate => apiModel.createdDate;
-  DateTime get updatedDate => apiModel.updatedDate;
+  DateTime get createdDate => apiModel.createdDate.toLocal();
+  DateTime get updatedDate => apiModel.updatedDate.toLocal();
 
   /// Get status as string (convenience method)
   String get statusName => apiModel.status.value?.toString() ?? '';
