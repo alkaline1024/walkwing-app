@@ -79,8 +79,8 @@ class HistoryController extends GetxController {
     final walletId = _userRepository.user?.wallet;
     if (walletId == null || walletId.isEmpty) {
       logger.e('No wallet ID available to fetch wallet transactions');
-      _data['WW points'] = _buildEmptyDays(startInclusive, endExclusive);
-      _data['Carbon points'] = _buildEmptyDays(startInclusive, endExclusive);
+      _data['WW points'] = <HistoryItem>[];
+      _data['Carbon points'] = <HistoryItem>[];
       _data.refresh();
       return;
     }
@@ -126,9 +126,6 @@ class HistoryController extends GetxController {
         _data.refresh();
       case Error<CustomizedPageWalletTransaction>():
         logger.e('Failed to fetch wallet transactions', error: result.error);
-        _data['WW points'] = _buildEmptyDays(startInclusive, endExclusive);
-        _data['Carbon points'] = _buildEmptyDays(startInclusive, endExclusive);
-        _data.refresh();
     }
   }
 
@@ -149,8 +146,8 @@ class HistoryController extends GetxController {
     final healthTrackerId = _userRepository.user?.healthTracker;
     if (healthTrackerId == null || healthTrackerId.isEmpty) {
       logger.e('No health tracker ID available to fetch step transactions');
-      _data['Carbon Reduction'] = _buildEmptyDays(startInclusive, endExclusive);
-      _data['Calories Burning'] = _buildEmptyDays(startInclusive, endExclusive);
+      _data['Carbon Reduction'] = <HistoryItem>[];
+      _data['Calories Burning'] = <HistoryItem>[];
       _data.refresh();
       return;
     }
@@ -197,18 +194,6 @@ class HistoryController extends GetxController {
     _data.refresh();
   }
 
-  List<HistoryItem> _buildEmptyDays(
-    DateTime startInclusive,
-    DateTime endExclusive,
-  ) {
-    final items = <HistoryItem>[];
-    for (var i = 0; i < 7; i++) {
-      final date = endExclusive.subtract(Duration(days: i + 1));
-      items.add(HistoryItem(date: date, point: 0));
-    }
-    return items;
-  }
-
   List<HistoryItem> _mapDays(
     DateTime startInclusive,
     DateTime endExclusive,
@@ -216,10 +201,14 @@ class HistoryController extends GetxController {
   ) {
     final items = <HistoryItem>[];
     // Build in reverse chronological order: today, yesterday, ...
+    // Only include dates where there is actual data (point > 0)
     for (var i = 0; i < 7; i++) {
       final date = endExclusive.subtract(Duration(days: i + 1));
       final dateKey = DateFormat('yyyy-MM-dd').format(date);
-      items.add(HistoryItem(date: date, point: valueFor(dateKey)));
+      final point = valueFor(dateKey);
+      if (point > 0) {
+        items.add(HistoryItem(date: date, point: point));
+      }
     }
     return items;
   }
