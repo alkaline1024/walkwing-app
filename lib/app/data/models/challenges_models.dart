@@ -120,8 +120,8 @@ extension ChallengeModelExtension on ChallengeModel {
   String get slug => apiModel.slug;
 
   // Additional reward info
-  Map<String, dynamic>? get additionalRewardInfo =>
-      apiModel.additionalRewardInfo;
+  // Map<String, dynamic>? get additionalRewardInfo =>
+  //     apiModel.additionalRewardInfo;
 
   // Dates
   DateTime get registrationStartedDate => apiModel.registrationStartedDate;
