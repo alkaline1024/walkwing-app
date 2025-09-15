@@ -22,6 +22,7 @@ import 'package:walkwing/app/ui/pages/auth/username_login_page.dart';
 import 'package:walkwing/app/ui/pages/backpack/backpack_page.dart';
 import 'package:walkwing/app/ui/pages/backpack/backpack_shop_item_detail_page.dart';
 import 'package:walkwing/app/ui/pages/challenge/challenge_detail_page.dart';
+import 'package:walkwing/app/ui/pages/challenge/challenge_leaderboard_page.dart';
 import 'package:walkwing/app/ui/pages/challenge/challenge_page.dart';
 import 'package:walkwing/app/ui/pages/counter/counter_page.dart';
 import 'package:walkwing/app/ui/pages/gashapon/gashapon_machine_detail_page.dart';
@@ -199,6 +200,13 @@ class AppPages {
     GetPage(
       name: AppRoutes.CHALLENGE_DETAIL,
       page: () => const ChallengeDetailPage(),
+      binding: ChallengeBinding(),
+      middlewares: [AuthGuard()],
+      transition: _defaultTransition,
+    ),
+    GetPage(
+      name: AppRoutes.CHALLENGE_LEADERBOARD,
+      page: () => const ChallengeLeaderboardPage(),
       binding: ChallengeBinding(),
       middlewares: [AuthGuard()],
       transition: _defaultTransition,

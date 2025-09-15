@@ -24,4 +24,5 @@ class AppRoutes {
   static const GASHAPON_MACHINE_DETAIL = '/gashapon/machine-detail';
   static const CHALLENGE = '/challenge';
   static const CHALLENGE_DETAIL = '/challenge/detail';
+  static const CHALLENGE_LEADERBOARD = '/challenge/leaderboard';
 }

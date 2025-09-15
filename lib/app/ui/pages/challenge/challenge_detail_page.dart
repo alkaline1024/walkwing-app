@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/challenge_controller.dart';
-import 'package:walkwing/app/data/models/challenges_models.dart';
+import 'package:walkwing/app/data/models/challenge_models.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/challenge_nav_bar.dart';
@@ -17,6 +17,7 @@ class ChallengeDetailPage extends GetView<ChallengeController> {
     return MainLayout(
       title: 'Challenges',
       child: challenge == null
+          // If challenge is null (should not happend), show error message
           ? const Center(
               child: Text(
                 'Challenge not found',
@@ -160,7 +161,7 @@ class ChallengeDetailPage extends GetView<ChallengeController> {
               ),
               const SizedBox(width: 6),
               Text(
-                'Team winner will earn.....',
+                challenge.additionalRewardInfo,
                 style: context.theme.textTheme.bodyMedium,
               ),
             ],

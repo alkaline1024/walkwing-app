@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:walkwing/app/data/models/challenges_models.dart';
+import 'package:walkwing/app/data/models/challenge_models.dart';
 import 'package:walkwing/app/data/repositories/challenge_repository.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';

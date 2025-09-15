@@ -1,4 +1,4 @@
-import 'package:walkwing/app/data/models/challenges_models.dart';
+import 'package:walkwing/app/data/models/challenge_models.dart';
 import 'package:walkwing/app/data/services/api/api_client.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/exception_helper.dart';
@@ -29,6 +29,37 @@ class ChallengeRepository {
     } catch (e) {
       logger.e('Error fetching challenges', error: e);
       return Result.error(AppException('Failed to fetch challenges: $e'));
+    }
+  }
+
+  /// Fetch challenge leaderboard by challenge ID
+  Future<Result<List<ChallengeLeaderboardModel>>> getChallengeLeaderboard(
+    String challengeId,
+  ) async {
+    try {
+      logger.t('Fetching challenge leaderboard for challengeId: $challengeId');
+      final response = await _api.apiV1ChallengesChallengeIdLeaderboardGet(
+        challengeId: challengeId,
+      );
+
+      if (response.isSuccessful && response.body != null) {
+        final leaderboard = (response.body as List)
+            .map(
+              (item) => ChallengeLeaderboardModel.fromJson(
+                item as Map<String, dynamic>,
+              ),
+            )
+            .toList();
+        logger.d('Fetched challenge leaderboard for challengeId: $challengeId');
+        return Result.ok(leaderboard);
+      } else {
+        return Result.error(AppException(response.error!));
+      }
+    } catch (e) {
+      logger.e('Error fetching challenge leaderboard', error: e);
+      return Result.error(
+        AppException('Failed to fetch challenge leaderboard: $e'),
+      );
     }
   }
 }

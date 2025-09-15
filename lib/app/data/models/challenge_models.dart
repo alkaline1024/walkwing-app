@@ -3,8 +3,8 @@ import 'package:get/get.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/api_url_helper.dart';
 
-part 'challenges_models.freezed.dart';
-part 'challenges_models.g.dart';
+part 'challenge_models.freezed.dart';
+part 'challenge_models.g.dart';
 
 /// Extension to handle localized names from API models
 ///
@@ -120,8 +120,8 @@ extension ChallengeModelExtension on ChallengeModel {
   String get slug => apiModel.slug;
 
   // Additional reward info
-  // Map<String, dynamic>? get additionalRewardInfo =>
-  //     apiModel.additionalRewardInfo;
+  String get additionalRewardInfo =>
+      apiModel.additionalRewardInfo.getLocalizedName();
 
   // Dates
   DateTime get registrationStartedDate => apiModel.registrationStartedDate;
@@ -154,4 +154,55 @@ extension ChallengeModelExtension on ChallengeModel {
   }
 
   String get displayStatus => isEnded ? 'Ended' : 'Ongoing';
+}
+
+// Challenge Leaderboard Models
+/// Challenge leaderboard model
+@freezed
+abstract class ChallengeLeaderboardModel with _$ChallengeLeaderboardModel {
+  const factory ChallengeLeaderboardModel({
+    required LeaderboardTeamModel team,
+    @JsonKey(name: 'total_steps') required int totalSteps,
+    @JsonKey(name: 'member_progresses')
+    required List<LeaderboardMemberProgressModel> memberProgresses,
+  }) = _ChallengeLeaderboardModel;
+
+  factory ChallengeLeaderboardModel.fromJson(Map<String, dynamic> json) =>
+      _$ChallengeLeaderboardModelFromJson(json);
+}
+
+/// Leaderboard team model for challenge leaderboard
+@freezed
+abstract class LeaderboardTeamModel with _$LeaderboardTeamModel {
+  const factory LeaderboardTeamModel({
+    required String id,
+    required String name,
+  }) = _LeaderboardTeamModel;
+
+  factory LeaderboardTeamModel.fromJson(Map<String, dynamic> json) =>
+      _$LeaderboardTeamModelFromJson(json);
+}
+
+/// Leaderboard member progress model for challenge leaderboard
+@freezed
+abstract class LeaderboardMemberProgressModel
+    with _$LeaderboardMemberProgressModel {
+  const factory LeaderboardMemberProgressModel({
+    required MemberProgressUserModel user,
+    @JsonKey(name: 'total_steps') required int totalSteps,
+  }) = _LeaderboardMemberProgressModel;
+
+  factory LeaderboardMemberProgressModel.fromJson(Map<String, dynamic> json) =>
+      _$LeaderboardMemberProgressModelFromJson(json);
+}
+
+/// Member progress user model for member progress in challenge leaderboard
+@freezed
+abstract class MemberProgressUserModel with _$MemberProgressUserModel {
+  const factory MemberProgressUserModel({
+    required String username,
+  }) = _MemberProgressUserModel;
+
+  factory MemberProgressUserModel.fromJson(Map<String, dynamic> json) =>
+      _$MemberProgressUserModelFromJson(json);
 }

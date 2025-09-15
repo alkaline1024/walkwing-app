@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:walkwing/app/data/models/challenges_models.dart';
+import 'package:walkwing/app/data/models/challenge_models.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 
 class ChallengeBottomNavBar extends StatelessWidget {
@@ -17,7 +17,11 @@ class ChallengeBottomNavBar extends StatelessWidget {
 
   void routeTo(String route) {
     if (Get.currentRoute == route) return;
-    Get.offAllNamed(route);
+    if (route == AppRoutes.HOME) {
+      Get.offAllNamed(route);
+    } else {
+      Get.offNamed(route, arguments: challenge);
+    }
   }
 
   @override
@@ -43,13 +47,13 @@ class ChallengeBottomNavBar extends StatelessWidget {
                 icon: Icons.info_outline,
                 label: 'Detail',
                 active: currentIndex == 1,
-                onTap: () => onTap?.call(1),
+                onTap: () => routeTo(AppRoutes.CHALLENGE_DETAIL),
               ),
               _NavBarItem(
                 icon: Icons.emoji_events_outlined,
                 label: 'Leaderboard',
                 active: currentIndex == 2,
-                onTap: () => onTap?.call(2),
+                onTap: () => routeTo(AppRoutes.CHALLENGE_LEADERBOARD),
               ),
               _NavBarItem(
                 icon: Icons.confirmation_num,

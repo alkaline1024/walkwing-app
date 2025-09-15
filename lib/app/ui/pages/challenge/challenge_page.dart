@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/challenge_controller.dart';
-import 'package:walkwing/app/data/models/challenges_models.dart';
+import 'package:walkwing/app/data/models/challenge_models.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
@@ -27,7 +27,7 @@ class ChallengePage extends GetView<ChallengeController> {
                 foregroundColor: context.theme.colorScheme.onPrimary,
               ),
               child: const Text(
-                'interested in organizing Challenges? Click Here',
+                'Interested in organizing Challenges? Click Here',
               ),
             ),
           ),
@@ -57,19 +57,20 @@ class _ChallengeGrid extends GetView<ChallengeController> {
 
         if (controller.error.value != null) {
           return Center(
-              child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                'Error: ${controller.error.value}',
-                style: const TextStyle(color: Colors.red),
-              ),
-              ElevatedButton(
-                onPressed: () => controller.loadChallenges(),
-                child: const Text('Retry'),
-              ),
-            ],
-          ));
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  'Error: ${controller.error.value}',
+                  style: const TextStyle(color: Colors.red),
+                ),
+                ElevatedButton(
+                  onPressed: () => controller.loadChallenges(),
+                  child: const Text('Retry'),
+                ),
+              ],
+            ),
+          );
         }
 
         if (controller.challenges.isEmpty) {
@@ -158,29 +159,33 @@ class _ChallengeCard extends StatelessWidget {
   }
 
   Widget _buildImage() {
-    return Image.network(challenge.imageUrl,
-        width: double.infinity,
-        fit: BoxFit.cover, loadingBuilder: (context, child, loadingProgress) {
-      if (loadingProgress == null) return child;
-      return Center(
-        child: CircularProgressIndicator(
-          value: loadingProgress.expectedTotalBytes != null
-              ? loadingProgress.cumulativeBytesLoaded /
-                  loadingProgress.expectedTotalBytes!
-              : null,
-          valueColor: const AlwaysStoppedAnimation<Color>(Colors.white),
-        ),
-      );
-    }, errorBuilder: (context, error, stackTrace) {
-      return Container(
-        width: double.infinity,
-        color: Colors.grey[800],
-        child: const Icon(
-          Icons.broken_image,
-          color: Colors.white,
-          size: 30,
-        ),
-      );
-    });
+    return Image.network(
+      challenge.imageUrl,
+      width: double.infinity,
+      fit: BoxFit.cover,
+      loadingBuilder: (context, child, loadingProgress) {
+        if (loadingProgress == null) return child;
+        return Center(
+          child: CircularProgressIndicator(
+            value: loadingProgress.expectedTotalBytes != null
+                ? loadingProgress.cumulativeBytesLoaded /
+                    loadingProgress.expectedTotalBytes!
+                : null,
+            valueColor: const AlwaysStoppedAnimation<Color>(Colors.white),
+          ),
+        );
+      },
+      errorBuilder: (context, error, stackTrace) {
+        return Container(
+          width: double.infinity,
+          color: Colors.grey[800],
+          child: const Icon(
+            Icons.broken_image,
+            color: Colors.white,
+            size: 30,
+          ),
+        );
+      },
+    );
   }
 }
