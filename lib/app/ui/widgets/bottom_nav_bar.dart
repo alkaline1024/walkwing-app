@@ -42,7 +42,7 @@ class BottomNavBar extends StatelessWidget {
             icon: Icons.sports_martial_arts,
             label: l10n.challenges,
             active: currentIndex == 2,
-            onTap: () => onTap?.call(2),
+            onTap: () => routeTo(AppRoutes.CHALLENGE),
           ),
           _NavBarItem(
             icon: Icons.confirmation_num,
