@@ -28,6 +28,7 @@ class ChallengeController extends GetxController {
 
   Future<void> loadChallenges() async {
     isLoading.value = true;
+    error.value = null;
 
     try {
       final result = await _challengeRepository.getChallenges();

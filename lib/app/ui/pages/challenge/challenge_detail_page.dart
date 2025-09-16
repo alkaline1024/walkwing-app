@@ -76,14 +76,14 @@ class ChallengeDetailPage extends GetView<ChallengeController> {
         children: [
           const Icon(
             Icons.sports_martial_arts,
-            color: Colors.black,
+            color: Colors.white,
             size: 48, // Reduced size
           ),
           const SizedBox(height: 8), // Reduced spacing
           Text(
             'No Image Available',
             style: context.theme.textTheme.bodyMedium?.copyWith(
-              color: Colors.black,
+              color: Colors.white,
             ),
           ),
         ],

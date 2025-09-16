@@ -1,4 +1,5 @@
 import 'package:walkwing/app/data/models/challenge_models.dart';
+import 'package:walkwing/app/data/models/gashapon_model.dart';
 import 'package:walkwing/app/data/services/api/api_client.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/exception_helper.dart';
@@ -59,6 +60,39 @@ class ChallengeRepository {
       logger.e('Error fetching challenge leaderboard', error: e);
       return Result.error(
         AppException('Failed to fetch challenge leaderboard: $e'),
+      );
+    }
+  }
+
+  /// Fetch challenge gashapon machine by challenge ID
+  Future<Result<GashaponMachineModel?>> getChallengeGashaponMachine(
+    String challengeId,
+  ) async {
+    try {
+      logger.t(
+        'Fetching challenge gashapon machine for challengeId: $challengeId',
+      );
+      final response = await _api.apiV1ChallengesChallengeIdGashaponMachinesGet(
+        challengeId: challengeId,
+      );
+
+      if (response.isSuccessful && response.body != null) {
+        final gashaponMachines =
+            response.body!.map(GashaponMachineModel.fromApiModel).toList();
+        logger.d(
+          'Fetched challenge gashapon machine for challengeId: $challengeId',
+        );
+        if (gashaponMachines.isEmpty) {
+          return const Result.ok(null);
+        }
+        return Result.ok(gashaponMachines[0]);
+      } else {
+        return Result.error(AppException(response.error!));
+      }
+    } catch (e) {
+      logger.e('Error fetching challenge gashapon machine', error: e);
+      return Result.error(
+        AppException('Failed to fetch challenge gashapon machine: $e'),
       );
     }
   }

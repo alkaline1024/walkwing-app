@@ -166,7 +166,7 @@ extension GashaponRewardModelExtension on GashaponRewardModel {
   String get id => api.id;
 
   /// Get the gashapon item name and chance percentage for UI
-  Object get gashaponItemName => api.gashaponItem.name;
+  String get gashaponItemName => api.gashaponItem.name.getLocalizedName();
   double get chancePercentage => api.chancePercentage;
 }
 

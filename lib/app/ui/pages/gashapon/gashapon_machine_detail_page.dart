@@ -288,7 +288,7 @@ class _GashaponRewardTable extends GetView<GashaponMachineDetailController> {
                     ),
                     Expanded(
                       child: Text(
-                        reward.gashaponItemName.getLocalizedName(),
+                        reward.gashaponItemName,
                         style:
                             const TextStyle(color: Colors.white, fontSize: 13),
                         overflow: TextOverflow.visible,

@@ -39,6 +39,7 @@ class ChallengeLeaderboardController extends GetxController {
 
   Future<void> loadChallengeLeaderboard(String challengeId) async {
     isLoading.value = true;
+    error.value = null;
 
     try {
       final result =
