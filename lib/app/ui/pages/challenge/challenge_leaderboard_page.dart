@@ -6,7 +6,7 @@ import 'package:walkwing/app/data/models/challenge_models.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/challenge_nav_bar.dart';
 
-class ChallengeLeaderboardPage extends StatelessWidget {
+class ChallengeLeaderboardPage extends GetView<ChallengeLeaderboardController> {
   const ChallengeLeaderboardPage({super.key});
 
   @override
@@ -23,22 +23,27 @@ class ChallengeLeaderboardPage extends StatelessWidget {
                 style: TextStyle(color: Colors.white),
               ),
             )
-          : Column(
-              children: [
-                Expanded(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: _buildLeaderboardDetails(context, challenge),
-                        ),
-                      ],
+          : RefreshIndicator(
+              onRefresh: () =>
+                  controller.loadChallengeLeaderboard(challenge.id),
+              child: Column(
+                children: [
+                  Expanded(
+                    child: SingleChildScrollView(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      child: Column(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: _buildLeaderboardDetails(context, challenge),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-                ChallengeBottomNavBar(challenge: challenge, currentIndex: 2),
-              ],
+                  ChallengeBottomNavBar(challenge: challenge, currentIndex: 2),
+                ],
+              ),
             ),
     );
   }

@@ -14,7 +14,7 @@ class ChallengeLeaderboardController extends GetxController {
   // Reactive state
   final RxBool isLoading = false.obs;
   final RxnString error = RxnString();
-  final Rxn<ChallengeModel> challengeId = Rxn<ChallengeModel>();
+  final Rxn<ChallengeModel> challenge = Rxn<ChallengeModel>();
 
   final RxList<ChallengeLeaderboardModel> leaderboard =
       <ChallengeLeaderboardModel>[].obs;
@@ -29,9 +29,8 @@ class ChallengeLeaderboardController extends GetxController {
     // Get challengeId from arguments
     final args = Get.arguments;
     if (args is ChallengeModel) {
-      isLoading.value = true;
-      challengeId.value = args;
-      await loadChallengeLeaderboard(challengeId.value!.id);
+      challenge.value = args;
+      await loadChallengeLeaderboard(challenge.value!.id);
     } else {
       error.value = 'Challenge not found';
       logger.e('Challenge not found');
@@ -39,6 +38,8 @@ class ChallengeLeaderboardController extends GetxController {
   }
 
   Future<void> loadChallengeLeaderboard(String challengeId) async {
+    isLoading.value = true;
+
     try {
       final result =
           await _challengeRepository.getChallengeLeaderboard(challengeId);
