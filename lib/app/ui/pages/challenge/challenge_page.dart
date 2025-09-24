@@ -77,18 +77,23 @@ class _ChallengeGrid extends GetView<ChallengeController> {
           return const Center(child: Text('No challenges available.'));
         }
 
-        return GridView.builder(
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            crossAxisSpacing: 10,
-            mainAxisSpacing: 10,
-            childAspectRatio: 0.75,
-          ),
-          itemCount: controller.challenges.length,
-          itemBuilder: (context, index) {
-            final challenge = controller.challenges[index];
-            return _ChallengeCard(challenge: challenge);
+        return RefreshIndicator(
+          onRefresh: () async {
+            await controller.loadChallenges();
           },
+          child: GridView.builder(
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              crossAxisSpacing: 10,
+              mainAxisSpacing: 10,
+              childAspectRatio: 0.75,
+            ),
+            itemCount: controller.challenges.length,
+            itemBuilder: (context, index) {
+              final challenge = controller.challenges[index];
+              return _ChallengeCard(challenge: challenge);
+            },
+          ),
         );
       },
     );

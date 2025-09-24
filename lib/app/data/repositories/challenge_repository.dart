@@ -96,4 +96,25 @@ class ChallengeRepository {
       );
     }
   }
+
+  /// Fetch challenge by ID
+  Future<Result<ChallengeModel?>> getChallengeById(String id) async {
+    try {
+      logger.t('Fetching challenge by id: $id');
+      final response = await _api.apiV1ChallengesChallengeIdGet(
+        challengeId: id,
+      );
+
+      if (response.isSuccessful && response.body != null) {
+        final challenge = ChallengeModel.fromApiModel(response.body!);
+        logger.d('Fetched challenge by id: $id');
+        return Result.ok(challenge);
+      } else {
+        return Result.error(AppException(response.error!));
+      }
+    } catch (e) {
+      logger.e('Error fetching challenge by id', error: e);
+      return Result.error(AppException('Failed to fetch challenge: $e'));
+    }
+  }
 }

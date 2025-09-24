@@ -11,11 +11,9 @@ class ChallengeGashaponPage extends GetView<ChallengeGashaponController> {
 
   @override
   Widget build(BuildContext context) {
-    final challenge = Get.arguments as ChallengeModel?;
-
     return MainLayout(
       title: 'Challenges',
-      child: challenge == null
+      child: controller.challenge.value == null
           // If challenge is null (should not happen), show error message
           ? const Center(
               child: Text(
@@ -25,7 +23,7 @@ class ChallengeGashaponPage extends GetView<ChallengeGashaponController> {
             )
           : RefreshIndicator(
               onRefresh: () async {
-                await controller.refreshData(challenge.id);
+                await controller.refreshGashapon();
               },
               child: Column(
                 children: [
@@ -33,10 +31,15 @@ class ChallengeGashaponPage extends GetView<ChallengeGashaponController> {
                     child: SingleChildScrollView(
                       padding: const EdgeInsets.all(16),
                       physics: const AlwaysScrollableScrollPhysics(),
-                      child: _GashaponDetails(challenge: challenge),
+                      child: _GashaponDetails(
+                        challenge: controller.challenge.value,
+                      ),
                     ),
                   ),
-                  ChallengeBottomNavBar(challenge: challenge, currentIndex: 3),
+                  ChallengeBottomNavBar(
+                    challenge: controller.challenge.value!,
+                    currentIndex: 3,
+                  ),
                 ],
               ),
             ),
@@ -68,7 +71,7 @@ class _GashaponDetails extends GetView<ChallengeGashaponController> {
                 style: const TextStyle(color: Colors.red),
               ),
               ElevatedButton(
-                onPressed: () => controller.refreshData(challenge!.id),
+                onPressed: () => controller.refreshGashapon(),
                 child: const Text('Retry'),
               ),
             ],

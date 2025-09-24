@@ -27,6 +27,9 @@ class ChallengeController extends GetxController {
   }
 
   Future<void> loadChallenges() async {
+    // Prevent multiple simultaneous loads
+    if (isLoading.value) return;
+
     isLoading.value = true;
     error.value = null;
 
@@ -46,6 +49,32 @@ class ChallengeController extends GetxController {
       logger.e('Error loading challenges', error: e);
     } finally {
       isLoading.value = false;
+    }
+  }
+
+  Future<ChallengeModel?> loadChallengeById(String id) async {
+    try {
+      final result = await _challengeRepository.getChallengeById(id);
+
+      switch (result) {
+        case Ok():
+          return result.value;
+        case Error():
+          logger.e('Failed to load challenge by id $id: ${result.error}');
+          return null;
+      }
+    } catch (e) {
+      logger.e('Error loading challenge by id $id', error: e);
+      return null;
+    }
+  }
+
+  ChallengeModel? getChallengeById(String id) {
+    try {
+      return challenges.firstWhere((challenge) => challenge.id == id);
+    } catch (e) {
+      logger.w('Challenge with id $id not found');
+      return null;
     }
   }
 }

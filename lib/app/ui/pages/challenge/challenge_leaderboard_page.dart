@@ -11,11 +11,9 @@ class ChallengeLeaderboardPage extends GetView<ChallengeLeaderboardController> {
 
   @override
   Widget build(BuildContext context) {
-    final challenge = Get.arguments as ChallengeModel?;
-
     return MainLayout(
       title: 'Challenges',
-      child: challenge == null
+      child: controller.challenge.value == null
           // If challenge is null (should not happend), show error message
           ? const Center(
               child: Text(
@@ -24,8 +22,7 @@ class ChallengeLeaderboardPage extends GetView<ChallengeLeaderboardController> {
               ),
             )
           : RefreshIndicator(
-              onRefresh: () =>
-                  controller.loadChallengeLeaderboard(challenge.id),
+              onRefresh: () async => {await controller.refreshLeaderboard()},
               child: Column(
                 children: [
                   Expanded(
@@ -35,13 +32,19 @@ class ChallengeLeaderboardPage extends GetView<ChallengeLeaderboardController> {
                         children: [
                           Padding(
                             padding: const EdgeInsets.all(16),
-                            child: _buildLeaderboardDetails(context, challenge),
+                            child: _buildLeaderboardDetails(
+                              context,
+                              controller.challenge.value!,
+                            ),
                           ),
                         ],
                       ),
                     ),
                   ),
-                  ChallengeBottomNavBar(challenge: challenge, currentIndex: 2),
+                  ChallengeBottomNavBar(
+                    challenge: controller.challenge.value!,
+                    currentIndex: 2,
+                  ),
                 ],
               ),
             ),
