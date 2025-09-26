@@ -71,8 +71,19 @@ class ChallengeTeamController extends GetxController {
   Future<void> joinTeam({
     required String challengeId,
     required String teamId,
-    required String teamName,
   }) async {
+    // Validate team selection
+    if (teamId.isEmpty) {
+      Get.snackbar(
+        'Error',
+        'Please select a team to join',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Get.theme.colorScheme.error,
+        colorText: Get.theme.colorScheme.onError,
+      );
+      return;
+    }
+
     // Prevent multiple simultaneous join attempts
     if (isJoining.value) return;
 
@@ -89,10 +100,11 @@ class ChallengeTeamController extends GetxController {
           logger
               .d('Successfully joined team $teamId in challenge $challengeId');
 
+          isJoining.value = false;
           Get.back(result: true, closeOverlays: true);
           Get.snackbar(
             'Joined Team',
-            'Successfully joined team $teamName',
+            'Successfully joined the team',
             snackPosition: SnackPosition.BOTTOM,
             backgroundColor: Get.theme.colorScheme.primary,
             colorText: Get.theme.colorScheme.onPrimary,
@@ -103,9 +115,10 @@ class ChallengeTeamController extends GetxController {
             'Failed to join team $teamId in challenge $challengeId: ${result.error}',
           );
 
+          isJoining.value = false;
           Get.snackbar(
             'Error',
-            'Failed to join team $teamName: ${result.error}',
+            'Failed to join the team: ${result.error}',
             snackPosition: SnackPosition.BOTTOM,
             backgroundColor: Get.theme.colorScheme.error,
             colorText: Get.theme.colorScheme.onError,
@@ -115,15 +128,14 @@ class ChallengeTeamController extends GetxController {
       error.value = e.toString();
       logger.e('Error joining challenge team', error: e);
 
+      isJoining.value = false;
       Get.snackbar(
         'Error',
-        'Failed to join team $teamName: $e',
+        'Failed to join the team: $e',
         snackPosition: SnackPosition.BOTTOM,
         backgroundColor: Get.theme.colorScheme.error,
         colorText: Get.theme.colorScheme.onError,
       );
-    } finally {
-      isJoining.value = false;
     }
   }
 

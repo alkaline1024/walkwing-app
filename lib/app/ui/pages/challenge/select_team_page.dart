@@ -11,31 +11,57 @@ class SelectTeamPage extends GetView<ChallengeTeamController> {
   Widget build(BuildContext context) {
     return MainLayout(
       title: 'Challenges',
-      child: controller.challenge.value == null
+      child: Obx(
+        () {
           // If challenge is null (should not happen), show error message
-          ? const Center(
+          if (controller.challenge.value == null) {
+            return const Center(
               child: Text(
                 'Challenge not found',
                 style: TextStyle(color: Colors.white),
               ),
-            )
-          : RefreshIndicator(
-              onRefresh: () async => {
-                await controller
-                    .loadChallengeTeams(controller.challenge.value!.id)
-              },
-              child: Column(
-                children: [
-                  Expanded(
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.all(16),
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      child: _buildTeamList(context),
+            );
+          }
+
+          return Stack(
+            children: [
+              RefreshIndicator(
+                onRefresh: () async => {
+                  await controller
+                      .loadChallengeTeams(controller.challenge.value!.id),
+                },
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: SingleChildScrollView(
+                        padding: const EdgeInsets.all(16),
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        child: _buildTeamList(context),
+                      ),
+                    ),
+                    _buildConfirmBar(
+                      context,
+                      challengeId: controller.challenge.value!.id,
+                      teamId: controller.selectedTeamId.value,
+                    ),
+                  ],
+                ),
+              ),
+
+              // Joining overlay
+              if (controller.isJoining.value)
+                Positioned.fill(
+                  child: ColoredBox(
+                    color: Colors.black.withValues(alpha: .5),
+                    child: const Center(
+                      child: CircularProgressIndicator(),
                     ),
                   ),
-                ],
-              ),
-            ),
+                ),
+            ],
+          );
+        },
+      ),
     );
   }
 
@@ -59,6 +85,77 @@ class SelectTeamPage extends GetView<ChallengeTeamController> {
           Text('Please Select Team', style: context.textTheme.titleLarge),
           const SizedBox(height: 16),
           _TeamList(challengeId: controller.challenge.value!.id),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildConfirmBar(
+    BuildContext context, {
+    required String challengeId,
+    required String teamId,
+  }) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: context.theme.colorScheme.surface,
+        borderRadius: const BorderRadius.vertical(
+          top: Radius.circular(24),
+        ),
+      ),
+      child: Column(
+        children: [
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              onPressed: () {
+                controller.joinTeam(
+                  challengeId: challengeId,
+                  teamId: teamId,
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: context.theme.colorScheme.primary,
+                foregroundColor: context.theme.colorScheme.surface,
+                padding: const EdgeInsets.symmetric(
+                  vertical: 8,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+              child: Text(
+                'Confirm',
+                style: context.textTheme.titleLarge
+                    ?.copyWith(color: context.theme.colorScheme.onPrimary),
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton(
+              onPressed: () {
+                Get.back(result: false, closeOverlays: true);
+              },
+              style: OutlinedButton.styleFrom(
+                foregroundColor: Colors.white,
+                side: const BorderSide(color: Colors.white),
+                padding: const EdgeInsets.symmetric(
+                  vertical: 8,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+              child: Text(
+                'Cancel',
+                style:
+                    context.textTheme.titleLarge?.copyWith(color: Colors.white),
+              ),
+            ),
+          )
         ],
       ),
     );
