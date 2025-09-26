@@ -25,6 +25,7 @@ import 'package:walkwing/app/ui/pages/challenge/challenge_detail_page.dart';
 import 'package:walkwing/app/ui/pages/challenge/challenge_gashapon_page.dart';
 import 'package:walkwing/app/ui/pages/challenge/challenge_leaderboard_page.dart';
 import 'package:walkwing/app/ui/pages/challenge/challenge_page.dart';
+import 'package:walkwing/app/ui/pages/challenge/select_team_page.dart';
 import 'package:walkwing/app/ui/pages/counter/counter_page.dart';
 import 'package:walkwing/app/ui/pages/gashapon/gashapon_machine_detail_page.dart';
 import 'package:walkwing/app/ui/pages/gashapon/gashapon_machines_page.dart';
@@ -215,6 +216,13 @@ class AppPages {
     GetPage(
       name: AppRoutes.CHALLENGE_GASHAPON,
       page: () => const ChallengeGashaponPage(),
+      binding: ChallengeBinding(),
+      middlewares: [AuthGuard()],
+      transition: _defaultTransition,
+    ),
+    GetPage(
+      name: AppRoutes.SELECT_TEAM,
+      page: () => const SelectTeamPage(),
       binding: ChallengeBinding(),
       middlewares: [AuthGuard()],
       transition: _defaultTransition,

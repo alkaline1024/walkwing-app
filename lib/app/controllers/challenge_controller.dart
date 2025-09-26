@@ -12,6 +12,7 @@ class ChallengeController extends GetxController {
 
   // Reactive state
   final RxBool isLoading = false.obs;
+  final RxBool isAcceptTermssAndConditions = false.obs;
   final RxnString error = RxnString();
 
   final RxList<ChallengeModel> challenges = <ChallengeModel>[].obs;
@@ -76,5 +77,9 @@ class ChallengeController extends GetxController {
       logger.w('Challenge with id $id not found');
       return null;
     }
+  }
+
+  void toggleAcceptTermsAndConditions() {
+    isAcceptTermssAndConditions.value = !isAcceptTermssAndConditions.value;
   }
 }

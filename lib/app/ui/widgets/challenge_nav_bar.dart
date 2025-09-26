@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:walkwing/app/controllers/challenge_controller.dart';
+import 'package:walkwing/app/controllers/challenge_gashapon_controller.dart';
+import 'package:walkwing/app/controllers/challenge_leaderboard_controller.dart';
 import 'package:walkwing/app/data/models/challenge_models.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 
@@ -64,7 +67,7 @@ class ChallengeBottomNavBar extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          const _BottomButton(),
+          _BottomButton(currentIndex: currentIndex, challenge: challenge),
         ],
       ),
     );
@@ -116,28 +119,208 @@ class _NavBarItem extends StatelessWidget {
 }
 
 class _BottomButton extends StatelessWidget {
-  const _BottomButton();
+  const _BottomButton({
+    required this.currentIndex,
+    required this.challenge,
+  });
+
+  final int currentIndex;
+  final ChallengeModel challenge;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
-      child: ElevatedButton(
-        onPressed: () {},
-        style: ElevatedButton.styleFrom(
-          backgroundColor: context.theme.colorScheme.primary,
-          foregroundColor: context.theme.colorScheme.surface,
-          padding: const EdgeInsets.symmetric(
-            vertical: 6,
-          ),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-          ),
+      child: _buildJoinButton(context),
+    );
+  }
+
+  Widget _buildJoinButton(BuildContext context) {
+    return ElevatedButton(
+      onPressed: () {
+        Get.dialog<bool>(const _TermsConditionsDialog()).then((accepted) async {
+          if (accepted != null && accepted == true) {
+            // User accepted the terms and conditions
+            // Navigate to Select Team Page
+            final result = await Get.toNamed(
+              AppRoutes.SELECT_TEAM,
+              arguments: challenge,
+            );
+
+            // Refresh current page
+            if (result == true) {
+              switch (currentIndex) {
+                case 1:
+                // TODO : Refresh Challenge Detail Page
+                case 2:
+                  final challengeLeaderboardController =
+                      Get.find<ChallengeLeaderboardController>();
+                  await challengeLeaderboardController.refreshLeaderboard();
+                case 3:
+                  final challengeGashaponController =
+                      Get.find<ChallengeGashaponController>();
+                  await challengeGashaponController.refreshGashapon();
+              }
+            }
+          }
+        });
+      },
+      style: ElevatedButton.styleFrom(
+        backgroundColor: context.theme.colorScheme.primary,
+        foregroundColor: context.theme.colorScheme.surface,
+        padding: const EdgeInsets.symmetric(
+          vertical: 6,
         ),
-        child: Text(
-          'Join',
-          style: context.theme.textTheme.titleLarge?.copyWith(
-            color: context.theme.colorScheme.onPrimary,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+        ),
+      ),
+      child: Text(
+        'Join',
+        style: context.theme.textTheme.titleLarge?.copyWith(
+          color: context.theme.colorScheme.onPrimary,
+        ),
+      ),
+    );
+  }
+}
+
+class _TermsConditionsDialog extends GetView<ChallengeController> {
+  const _TermsConditionsDialog();
+
+  @override
+  Widget build(BuildContext context) {
+    // Reset the acceptance state when the dialog is built
+    controller.isAcceptTermssAndConditions.value = false;
+
+    return Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'Terms & Conditions',
+              style: Theme.of(context).textTheme.titleLarge,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 24),
+            Text(
+              'Welcome! Before you continue, please review and accept our Terms & Conditions:\n\n'
+              '- By using this app, you agree to comply with our terms and policies.\n'
+              '- We may collect basic information to improve your experience. Please review our Privacy Policy for details.\n'
+              '- You must not misuse the app or attempt to access it in unauthorized ways.\n'
+              '- Violation of these terms may result in suspension or termination of your account.\n\n'
+              'Please read the full Terms & Conditions for more details. By tapping "Accept", you agree to these terms.',
+              style: context.theme.textTheme.bodySmall,
+            ),
+            const SizedBox(height: 16),
+            const _CheckBox(),
+            const SizedBox(height: 16),
+            const _ContinueButton(),
+            const SizedBox(height: 4),
+            _buildCancelButton(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCancelButton() {
+    return SizedBox(
+      width: double.infinity,
+      child: OutlinedButton(
+        onPressed: () {
+          Get.back(result: false);
+        },
+        style: OutlinedButton.styleFrom(
+          foregroundColor: Colors.white,
+          side: const BorderSide(color: Colors.white),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        ),
+        child: const Padding(
+          padding: EdgeInsets.symmetric(vertical: 8),
+          child: Text('Back',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w400)),
+        ),
+      ),
+    );
+  }
+}
+
+class _CheckBox extends GetView<ChallengeController> {
+  const _CheckBox();
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() => Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            GestureDetector(
+              onTap: () => controller.toggleAcceptTermsAndConditions(),
+              child: Container(
+                width: 20,
+                height: 20,
+                decoration: BoxDecoration(
+                  color: controller.isAcceptTermssAndConditions.value
+                      ? context.theme.colorScheme.primary
+                      : Colors.transparent,
+                  border: Border.all(
+                    color: controller.isAcceptTermssAndConditions.value
+                        ? context.theme.colorScheme.primary
+                        : context.theme.colorScheme.onSurface
+                            .withValues(alpha: 0.3),
+                  ),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: controller.isAcceptTermssAndConditions.value
+                    ? const Icon(
+                        Icons.check,
+                        size: 16,
+                        color: Colors.white,
+                      )
+                    : null,
+              ),
+            ),
+            const SizedBox(width: 10),
+            Text(
+              'Accept Terms & Condition',
+              style: context.theme.textTheme.bodyLarge,
+            ),
+          ],
+        ));
+  }
+}
+
+class _ContinueButton extends GetView<ChallengeController> {
+  const _ContinueButton();
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(
+      () => SizedBox(
+        width: double.infinity,
+        child: ElevatedButton(
+          onPressed: controller.isAcceptTermssAndConditions.value
+              ? () {
+                  Get.back(result: true);
+                }
+              : null,
+          style: ElevatedButton.styleFrom(
+            backgroundColor: context.theme.colorScheme.primary,
+            foregroundColor: context.theme.colorScheme.onPrimary,
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          ),
+          child: const Padding(
+            padding: EdgeInsets.symmetric(vertical: 8),
+            child: Text(
+              'Continue',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w400),
+            ),
           ),
         ),
       ),

@@ -117,4 +117,59 @@ class ChallengeRepository {
       return Result.error(AppException('Failed to fetch challenge: $e'));
     }
   }
+
+  /// Fetch challenge teams by challenge ID
+  Future<Result<List<ChallengeTeamModel>>> getChallengeTeams(
+    String challengeId,
+  ) async {
+    try {
+      logger.t('Fetching challenge teams for challengeId: $challengeId');
+      final response = await _api.apiV1ChallengesChallengeIdChallengeTeamsGet(
+        challengeId: challengeId,
+      );
+
+      if (response.isSuccessful && response.body != null) {
+        final teams =
+            response.body!.map(ChallengeTeamModel.fromApiModel).toList();
+        logger.d(
+          'Fetched ${teams.length} challenge teams for challengeId: $challengeId',
+        );
+        return Result.ok(teams);
+      } else {
+        return Result.error(AppException(response.error!));
+      }
+    } catch (e) {
+      logger.e('Error fetching challenge teams', error: e);
+      return Result.error(AppException('Failed to fetch challenge teams: $e'));
+    }
+  }
+
+  /// Join a challenge team
+  Future<Result<void>> joinChallengeTeam({
+    required String challengeId,
+    required String teamId,
+  }) async {
+    try {
+      logger.t(
+        'Joining challenge team for challengeId: $challengeId, teamId: $teamId',
+      );
+      final response = await _api
+          .apiV1ChallengesChallengeIdChallengeTeamsChallengeTeamIdJoinPost(
+        challengeId: challengeId,
+        challengeTeamId: teamId,
+      );
+
+      if (response.isSuccessful) {
+        logger.d(
+          'Joined challenge team for challengeId: $challengeId, teamId: $teamId',
+        );
+        return const Result.ok(null);
+      } else {
+        return Result.error(AppException(response.error!));
+      }
+    } catch (e) {
+      logger.e('Error joining challenge team', error: e);
+      return Result.error(AppException('Failed to join challenge team: $e'));
+    }
+  }
 }

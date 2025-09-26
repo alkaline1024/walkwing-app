@@ -1,0 +1,142 @@
+import 'package:get/get.dart';
+import 'package:walkwing/app/data/models/challenge_models.dart';
+import 'package:walkwing/app/data/repositories/challenge_repository.dart';
+import 'package:walkwing/app/utils/logger.dart';
+import 'package:walkwing/app/utils/result.dart';
+
+class ChallengeTeamController extends GetxController {
+  ChallengeTeamController({required ChallengeRepository challengeRepository})
+      : _challengeRepository = challengeRepository;
+
+  final ChallengeRepository _challengeRepository;
+
+  // Reactive state
+  final RxBool isLoading = false.obs;
+  final RxBool isJoining = false.obs;
+  final RxString selectedTeamId = ''.obs;
+  final RxnString error = RxnString();
+
+  final Rxn<ChallengeModel> challenge = Rxn<ChallengeModel>();
+
+  final RxList<ChallengeTeamModel> teams = <ChallengeTeamModel>[].obs;
+
+  @override
+  void onInit() {
+    super.onInit();
+    _loadInitialData();
+  }
+
+  Future<void> _loadInitialData() async {
+    // Get challengeId from arguments
+    final args = Get.arguments;
+    if (args is ChallengeModel) {
+      challenge.value = args;
+      await loadChallengeTeams(challenge.value!.id);
+    } else {
+      error.value = 'Challenge not found';
+      logger.e('Challenge not found');
+    }
+  }
+
+  Future<void> loadChallengeTeams(String challengeId) async {
+    // Prevent multiple simultaneous loads
+    if (isLoading.value) return;
+
+    isLoading.value = true;
+    error.value = null;
+
+    try {
+      final result = await _challengeRepository.getChallengeTeams(challengeId);
+
+      switch (result) {
+        case Ok():
+          teams.value = result.value;
+          logger.d(
+            'Loaded ${teams.length} teams for challengeId: $challengeId',
+          );
+        case Error():
+          error.value = result.error.toString();
+          logger.e(
+            'Failed to load teams for challengeId $challengeId: ${result.error}',
+          );
+      }
+    } catch (e) {
+      error.value = e.toString();
+      logger.e('Error loading challenge teams', error: e);
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  Future<void> joinTeam({
+    required String challengeId,
+    required String teamId,
+    required String teamName,
+  }) async {
+    // Prevent multiple simultaneous join attempts
+    if (isJoining.value) return;
+
+    isJoining.value = true;
+
+    try {
+      final result = await _challengeRepository.joinChallengeTeam(
+        challengeId: challengeId,
+        teamId: teamId,
+      );
+
+      switch (result) {
+        case Ok():
+          logger
+              .d('Successfully joined team $teamId in challenge $challengeId');
+
+          Get.back(result: true, closeOverlays: true);
+          Get.snackbar(
+            'Joined Team',
+            'Successfully joined team $teamName',
+            snackPosition: SnackPosition.BOTTOM,
+            backgroundColor: Get.theme.colorScheme.primary,
+            colorText: Get.theme.colorScheme.onPrimary,
+          );
+
+        case Error():
+          logger.e(
+            'Failed to join team $teamId in challenge $challengeId: ${result.error}',
+          );
+
+          Get.snackbar(
+            'Error',
+            'Failed to join team $teamName: ${result.error}',
+            snackPosition: SnackPosition.BOTTOM,
+            backgroundColor: Get.theme.colorScheme.error,
+            colorText: Get.theme.colorScheme.onError,
+          );
+      }
+    } catch (e) {
+      error.value = e.toString();
+      logger.e('Error joining challenge team', error: e);
+
+      Get.snackbar(
+        'Error',
+        'Failed to join team $teamName: $e',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Get.theme.colorScheme.error,
+        colorText: Get.theme.colorScheme.onError,
+      );
+    } finally {
+      isJoining.value = false;
+    }
+  }
+
+  void selectTeam(String teamId) {
+    if (selectedTeamId.value == teamId) {
+      // Deselect if already selected
+      selectedTeamId.value = '';
+      return;
+    }
+    selectedTeamId.value = teamId;
+  }
+
+  bool isTeamSelected(String teamId) {
+    return selectedTeamId.value == teamId;
+  }
+}

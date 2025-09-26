@@ -206,3 +206,34 @@ abstract class MemberProgressUserModel with _$MemberProgressUserModel {
   factory MemberProgressUserModel.fromJson(Map<String, dynamic> json) =>
       _$MemberProgressUserModelFromJson(json);
 }
+
+/// Challenge team model that composes the swagger `ChallengeTeamPublicView`.
+/// This is used when fetching the list of teams in a challenge.
+@freezed
+abstract class ChallengeTeamModel with _$ChallengeTeamModel {
+  const factory ChallengeTeamModel({
+    required ChallengeTeamPublicView apiModel,
+  }) = _ChallengeTeamModel;
+
+  factory ChallengeTeamModel.fromJson(Map<String, dynamic> json) =>
+      _$ChallengeTeamModelFromJson(json);
+
+  /// Factory to create from API model and compute image URL
+  factory ChallengeTeamModel.fromApiModel(ChallengeTeamPublicView apiModel) {
+    return ChallengeTeamModel(
+      apiModel: apiModel,
+    );
+  }
+}
+
+/// Convenience accessors for UI and filtering
+extension ChallengeTeamModelExtension on ChallengeTeamModel {
+  // Underlying API model
+  ChallengeTeamPublicView get api => apiModel;
+
+  // Basic identifiers
+  String get id => apiModel.id;
+
+  // Localized fields
+  String get name => apiModel.name.getLocalizedName();
+}

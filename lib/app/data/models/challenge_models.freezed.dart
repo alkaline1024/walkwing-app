@@ -912,4 +912,150 @@ class __$MemberProgressUserModelCopyWithImpl<$Res>
   }
 }
 
+/// @nodoc
+mixin _$ChallengeTeamModel {
+  ChallengeTeamPublicView get apiModel;
+
+  /// Create a copy of ChallengeTeamModel
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $ChallengeTeamModelCopyWith<ChallengeTeamModel> get copyWith =>
+      _$ChallengeTeamModelCopyWithImpl<ChallengeTeamModel>(
+          this as ChallengeTeamModel, _$identity);
+
+  /// Serializes this ChallengeTeamModel to a JSON map.
+  Map<String, dynamic> toJson();
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is ChallengeTeamModel &&
+            (identical(other.apiModel, apiModel) ||
+                other.apiModel == apiModel));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, apiModel);
+
+  @override
+  String toString() {
+    return 'ChallengeTeamModel(apiModel: $apiModel)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $ChallengeTeamModelCopyWith<$Res> {
+  factory $ChallengeTeamModelCopyWith(
+          ChallengeTeamModel value, $Res Function(ChallengeTeamModel) _then) =
+      _$ChallengeTeamModelCopyWithImpl;
+  @useResult
+  $Res call({ChallengeTeamPublicView apiModel});
+}
+
+/// @nodoc
+class _$ChallengeTeamModelCopyWithImpl<$Res>
+    implements $ChallengeTeamModelCopyWith<$Res> {
+  _$ChallengeTeamModelCopyWithImpl(this._self, this._then);
+
+  final ChallengeTeamModel _self;
+  final $Res Function(ChallengeTeamModel) _then;
+
+  /// Create a copy of ChallengeTeamModel
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? apiModel = null,
+  }) {
+    return _then(_self.copyWith(
+      apiModel: null == apiModel
+          ? _self.apiModel
+          : apiModel // ignore: cast_nullable_to_non_nullable
+              as ChallengeTeamPublicView,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _ChallengeTeamModel implements ChallengeTeamModel {
+  const _ChallengeTeamModel({required this.apiModel});
+  factory _ChallengeTeamModel.fromJson(Map<String, dynamic> json) =>
+      _$ChallengeTeamModelFromJson(json);
+
+  @override
+  final ChallengeTeamPublicView apiModel;
+
+  /// Create a copy of ChallengeTeamModel
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  _$ChallengeTeamModelCopyWith<_ChallengeTeamModel> get copyWith =>
+      __$ChallengeTeamModelCopyWithImpl<_ChallengeTeamModel>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$ChallengeTeamModelToJson(
+      this,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _ChallengeTeamModel &&
+            (identical(other.apiModel, apiModel) ||
+                other.apiModel == apiModel));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, apiModel);
+
+  @override
+  String toString() {
+    return 'ChallengeTeamModel(apiModel: $apiModel)';
+  }
+}
+
+/// @nodoc
+abstract mixin class _$ChallengeTeamModelCopyWith<$Res>
+    implements $ChallengeTeamModelCopyWith<$Res> {
+  factory _$ChallengeTeamModelCopyWith(
+          _ChallengeTeamModel value, $Res Function(_ChallengeTeamModel) _then) =
+      __$ChallengeTeamModelCopyWithImpl;
+  @override
+  @useResult
+  $Res call({ChallengeTeamPublicView apiModel});
+}
+
+/// @nodoc
+class __$ChallengeTeamModelCopyWithImpl<$Res>
+    implements _$ChallengeTeamModelCopyWith<$Res> {
+  __$ChallengeTeamModelCopyWithImpl(this._self, this._then);
+
+  final _ChallengeTeamModel _self;
+  final $Res Function(_ChallengeTeamModel) _then;
+
+  /// Create a copy of ChallengeTeamModel
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? apiModel = null,
+  }) {
+    return _then(_ChallengeTeamModel(
+      apiModel: null == apiModel
+          ? _self.apiModel
+          : apiModel // ignore: cast_nullable_to_non_nullable
+              as ChallengeTeamPublicView,
+    ));
+  }
+}
+
 // dart format on
