@@ -151,7 +151,9 @@ class _BottomButton extends StatelessWidget {
             if (result == true) {
               switch (currentIndex) {
                 case 1:
-                // TODO : Refresh Challenge Detail Page
+                  final challengeController = Get.find<ChallengeController>();
+                  await challengeController
+                      .refreshChallengeDetail(challenge.id);
                 case 2:
                   final challengeLeaderboardController =
                       Get.find<ChallengeLeaderboardController>();

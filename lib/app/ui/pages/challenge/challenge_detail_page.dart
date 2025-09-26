@@ -16,33 +16,62 @@ class ChallengeDetailPage extends GetView<ChallengeController> {
 
     return MainLayout(
       title: 'Challenges',
-      child: challenge == null
-          // If challenge is null (should not happend), show error message
-          ? const Center(
+      child: Obx(
+        () {
+          // If challenge is null (should not happen), show error message
+          if (challenge == null) {
+            return const Center(
               child: Text(
                 'Challenge not found',
                 style: TextStyle(color: Colors.white),
               ),
-            )
-          : Column(
-              children: [
-                Expanded(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _buildChallengeImage(context, challenge),
-                        _buildChallengeDetails(context, challenge),
-                        const SizedBox(height: 24),
-                        _buildChallengeRewardTable(context, challenge),
-                        const SizedBox(height: 24),
-                      ],
+            );
+          }
+
+          return Stack(
+            children: [
+              RefreshIndicator(
+                onRefresh: () async {
+                  await controller.refreshChallengeDetail(challenge.id);
+                },
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: SingleChildScrollView(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _buildChallengeImage(context, challenge),
+                            _buildChallengeDetails(context, challenge),
+                            const SizedBox(height: 24),
+                            _buildChallengeRewardTable(context, challenge),
+                            const SizedBox(height: 24),
+                          ],
+                        ),
+                      ),
+                    ),
+                    ChallengeBottomNavBar(
+                      challenge: challenge,
+                      currentIndex: 1,
+                    ),
+                  ],
+                ),
+              ),
+
+              // Loading overlay
+              if (controller.isLoading.value)
+                Positioned.fill(
+                  child: ColoredBox(
+                    color: Colors.black.withValues(alpha: .5),
+                    child: const Center(
+                      child: CircularProgressIndicator(),
                     ),
                   ),
                 ),
-                ChallengeBottomNavBar(challenge: challenge, currentIndex: 1),
-              ],
-            ),
+            ],
+          );
+        },
+      ),
     );
   }
 
