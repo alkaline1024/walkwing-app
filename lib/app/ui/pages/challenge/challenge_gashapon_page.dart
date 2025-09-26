@@ -13,36 +13,42 @@ class ChallengeGashaponPage extends GetView<ChallengeGashaponController> {
   Widget build(BuildContext context) {
     return MainLayout(
       title: 'Challenges',
-      child: controller.challenge.value == null
+      child: Obx(
+        () {
           // If challenge is null (should not happen), show error message
-          ? const Center(
+          if (controller.challenge.value == null) {
+            return const Center(
               child: Text(
                 'Challenge not found',
                 style: TextStyle(color: Colors.white),
               ),
-            )
-          : RefreshIndicator(
-              onRefresh: () async {
-                await controller.refreshGashapon();
-              },
-              child: Column(
-                children: [
-                  Expanded(
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.all(16),
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      child: _GashaponDetails(
-                        challenge: controller.challenge.value,
-                      ),
+            );
+          }
+
+          return RefreshIndicator(
+            onRefresh: () async {
+              await controller.refreshGashapon();
+            },
+            child: Column(
+              children: [
+                Expanded(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(16),
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    child: _GashaponDetails(
+                      challenge: controller.challenge.value,
                     ),
                   ),
-                  ChallengeBottomNavBar(
-                    challenge: controller.challenge.value!,
-                    currentIndex: 3,
-                  ),
-                ],
-              ),
+                ),
+                ChallengeBottomNavBar(
+                  challenge: controller.challenge.value!,
+                  currentIndex: 3,
+                ),
+              ],
             ),
+          );
+        },
+      ),
     );
   }
 }

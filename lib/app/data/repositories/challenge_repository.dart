@@ -172,4 +172,35 @@ class ChallengeRepository {
       return Result.error(AppException('Failed to join challenge team: $e'));
     }
   }
+
+  /// Fetch user's challenge progress by challenge ID
+  Future<Result<UserChallengeProgressModel>> getUserChallengeProgress(
+    String challengeId,
+  ) async {
+    try {
+      logger.t(
+        'Fetching user challenge progress for challengeId: $challengeId',
+      );
+      final response =
+          await _api.apiV1ChallengesChallengeIdUserChallengeProgressGet(
+        challengeId: challengeId,
+      );
+
+      if (response.isSuccessful && response.body != null) {
+        final progress =
+            UserChallengeProgressModel.fromApiModel(response.body!);
+        logger.d(
+          'Fetched user challenge progress for challengeId: $challengeId',
+        );
+        return Result.ok(progress);
+      } else {
+        return Result.error(AppException(response.error!));
+      }
+    } catch (e) {
+      logger.e('Error fetching user challenge progress', error: e);
+      return Result.error(
+        AppException('Failed to fetch user challenge progress: $e'),
+      );
+    }
+  }
 }

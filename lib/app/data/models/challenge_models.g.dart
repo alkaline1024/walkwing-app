@@ -89,3 +89,16 @@ Map<String, dynamic> _$ChallengeTeamModelToJson(_ChallengeTeamModel instance) =>
     <String, dynamic>{
       'apiModel': instance.apiModel,
     };
+
+_UserChallengeProgressModel _$UserChallengeProgressModelFromJson(
+        Map<String, dynamic> json) =>
+    _UserChallengeProgressModel(
+      apiModel: UserChallengeProgressPublicView.fromJson(
+          json['apiModel'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$UserChallengeProgressModelToJson(
+        _UserChallengeProgressModel instance) =>
+    <String, dynamic>{
+      'apiModel': instance.apiModel,
+    };

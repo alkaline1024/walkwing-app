@@ -13,41 +13,47 @@ class ChallengeLeaderboardPage extends GetView<ChallengeLeaderboardController> {
   Widget build(BuildContext context) {
     return MainLayout(
       title: 'Challenges',
-      child: controller.challenge.value == null
+      child: Obx(
+        () {
           // If challenge is null (should not happend), show error message
-          ? const Center(
+          if (controller.challenge.value == null) {
+            return const Center(
               child: Text(
                 'Challenge not found',
                 style: TextStyle(color: Colors.white),
               ),
-            )
-          : RefreshIndicator(
-              onRefresh: () async => {await controller.refreshLeaderboard()},
-              child: Column(
-                children: [
-                  Expanded(
-                    child: SingleChildScrollView(
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      child: Column(
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.all(16),
-                            child: _buildLeaderboardDetails(
-                              context,
-                              controller.challenge.value!,
-                            ),
+            );
+          }
+
+          return RefreshIndicator(
+            onRefresh: () async => {await controller.refreshLeaderboard()},
+            child: Column(
+              children: [
+                Expanded(
+                  child: SingleChildScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    child: Column(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: _buildLeaderboardDetails(
+                            context,
+                            controller.challenge.value!,
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
-                  ChallengeBottomNavBar(
-                    challenge: controller.challenge.value!,
-                    currentIndex: 2,
-                  ),
-                ],
-              ),
+                ),
+                ChallengeBottomNavBar(
+                  challenge: controller.challenge.value!,
+                  currentIndex: 2,
+                ),
+              ],
             ),
+          );
+        },
+      ),
     );
   }
 
@@ -78,7 +84,7 @@ class ChallengeLeaderboardPage extends GetView<ChallengeLeaderboardController> {
             style: context.textTheme.titleLarge?.copyWith(color: Colors.white),
           ),
           const SizedBox(height: 16),
-          _LeaderBoard(challengeId: challenge.id),
+          _LeaderBoard(isJoinedChallenge: challenge.isJoined),
         ],
       ),
     );
@@ -86,9 +92,9 @@ class ChallengeLeaderboardPage extends GetView<ChallengeLeaderboardController> {
 }
 
 class _LeaderBoard extends GetView<ChallengeLeaderboardController> {
-  const _LeaderBoard({required this.challengeId});
+  const _LeaderBoard({required this.isJoinedChallenge});
 
-  final String challengeId;
+  final bool isJoinedChallenge;
 
   @override
   Widget build(BuildContext context) {
@@ -107,8 +113,7 @@ class _LeaderBoard extends GetView<ChallengeLeaderboardController> {
                 style: const TextStyle(color: Colors.red),
               ),
               ElevatedButton(
-                onPressed: () =>
-                    controller.loadChallengeLeaderboard(challengeId),
+                onPressed: () => controller.refreshLeaderboard(),
                 child: const Text('Retry'),
               ),
             ],
@@ -122,7 +127,9 @@ class _LeaderBoard extends GetView<ChallengeLeaderboardController> {
 
       final teams = controller.leaderboard;
       if (teams.length < 2) {
-        return const Center(child: Text('Leaderboard requires two teams.'));
+        return const Center(
+          child: Text('Leaderboard requires two teams or more.'),
+        );
       }
 
       return Column(
@@ -145,6 +152,7 @@ class _LeaderBoard extends GetView<ChallengeLeaderboardController> {
             ],
           ),
           const SizedBox(height: 8),
+
           // Team total steps
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -154,22 +162,45 @@ class _LeaderBoard extends GetView<ChallengeLeaderboardController> {
               _buildTeamSteps(context, teams[1].totalSteps),
             ],
           ),
+
+          // If user has joined the challenge, show user progress and team progress bar
+          if (isJoinedChallenge) ...[
+            const SizedBox(height: 16),
+            // Linear progress bar for team steps
+            _buildTeamStepsProgressBar(
+              teamOneSteps: teams[0].totalSteps,
+              teamTwoSteps: teams[1].totalSteps,
+            ),
+            const SizedBox(height: 10),
+            _buildUserStepsProgress(
+              context,
+              rank:
+                  0, // TODO: Implement user rank (Wait for Backend to Implement user rank on UserProgress data in Backend)
+              username: controller.userProgress.value?.username ?? 'You',
+              steps: controller.userProgress.value?.totalSteps ?? 0,
+            ),
+          ],
           const SizedBox(height: 8),
+
           // Members list
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
                 child: _buildMembersList(
+                  context,
                   members: teams[0].memberProgresses,
                   highlightColor: Colors.amber,
+                  isJoinedChallenge: isJoinedChallenge,
                 ),
               ),
               const SizedBox(width: 16),
               Expanded(
                 child: _buildMembersList(
+                  context,
                   members: teams[1].memberProgresses,
                   highlightColor: Colors.amber,
+                  isJoinedChallenge: isJoinedChallenge,
                 ),
               ),
             ],
@@ -214,54 +245,145 @@ class _LeaderBoard extends GetView<ChallengeLeaderboardController> {
     );
   }
 
-  Widget _buildMembersList({
+  Widget _buildMembersList(
+    BuildContext context, {
     required List<LeaderboardMemberProgressModel> members,
     required Color highlightColor,
+    required bool isJoinedChallenge,
   }) {
     return Column(
-      spacing: 4,
-      children: List.generate(members.length, (index) {
-        final member = members[index];
-        final formattedTotalSteps =
-            NumberFormat.decimalPattern().format(member.totalSteps);
+      children: [
+        if (isJoinedChallenge)
+          Container(
+            width: double.infinity,
+            alignment: Alignment.center,
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+            decoration: BoxDecoration(
+              color: Colors.black,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: context.theme.colorScheme.primary),
+            ),
+            child: Text(
+              '${members.length} Players',
+              style: context.textTheme.bodyLarge?.copyWith(
+                color: Colors.white,
+              ),
+            ),
+          ),
+        const SizedBox(height: 4),
+        Column(
+          spacing: 4,
+          children: List.generate(
+            members.length,
+            (index) {
+              final member = members[index];
+              final formattedTotalSteps =
+                  NumberFormat.decimalPattern().format(member.totalSteps);
 
-        return Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-          decoration: BoxDecoration(
-            color: Colors.black,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: highlightColor),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Expanded(
-                child: Text(
-                  '${index + 1} ${member.user.username}',
-                  style: const TextStyle(color: Colors.white),
-                  softWrap: true,
-                  overflow: TextOverflow.visible,
-                ),
-              ),
-              const SizedBox(width: 4),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+              return Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                 decoration: BoxDecoration(
-                  color: highlightColor,
-                  borderRadius: BorderRadius.circular(8),
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: highlightColor),
                 ),
-                child: Text(
-                  formattedTotalSteps,
-                  style: const TextStyle(
-                    color: Colors.black,
-                    fontWeight: FontWeight.bold,
-                  ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        '${index + 1} ${member.user.username}',
+                        style: context.textTheme.bodyMedium?.copyWith(
+                          color: Colors.black,
+                        ),
+                        softWrap: true,
+                        overflow: TextOverflow.visible,
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      formattedTotalSteps,
+                      style: context.textTheme.bodyMedium?.copyWith(
+                        color: Colors.black,
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-            ],
+              );
+            },
           ),
-        );
-      }),
+        ),
+      ],
     );
+  }
+
+  Widget _buildTeamStepsProgressBar({
+    required int teamOneSteps,
+    required int teamTwoSteps,
+    Color backgroundColor = Colors.redAccent,
+    Color valueColor = Colors.cyanAccent,
+  }) {
+    return LinearProgressIndicator(
+      value: _calculateTeamStepsRatio(teamOneSteps, teamTwoSteps),
+      minHeight: 8,
+      backgroundColor: backgroundColor,
+      valueColor: AlwaysStoppedAnimation<Color>(valueColor),
+      borderRadius: BorderRadius.circular(3),
+    );
+  }
+
+  Widget _buildUserStepsProgress(
+    BuildContext context, {
+    required int rank,
+    required String username,
+    required int steps,
+    Color borderColor = Colors.cyanAccent,
+  }) {
+    final formattedSteps = NumberFormat.decimalPattern().format(steps);
+
+    return Container(
+      margin: const EdgeInsets.symmetric(vertical: 4),
+      padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 12),
+      decoration: BoxDecoration(
+        color: Colors.grey[800],
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: borderColor),
+      ),
+      child: Row(
+        children: [
+          Text(
+            '$rank',
+            style: context.textTheme.bodyMedium?.copyWith(
+              color: Colors.white,
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              username,
+              style: context.textTheme.bodyMedium?.copyWith(
+                color: Colors.white,
+              ),
+              overflow: TextOverflow.visible,
+            ),
+          ),
+          Text(
+            formattedSteps,
+            style: context.textTheme.bodyMedium?.copyWith(
+              color: Colors.white,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  double _calculateTeamStepsRatio(
+    int teamOneSteps,
+    int teamTwoSteps,
+  ) {
+    final totalSteps = teamOneSteps + teamTwoSteps;
+    if (totalSteps == 0) return 0.5; // Avoid division by zero
+    return teamOneSteps / totalSteps;
   }
 }

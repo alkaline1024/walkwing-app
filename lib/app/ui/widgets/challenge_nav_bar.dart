@@ -12,11 +12,13 @@ class ChallengeBottomNavBar extends StatelessWidget {
     super.key,
     this.currentIndex = 0,
     this.onTap,
+    this.availableRolls = 'Unknown',
   });
 
   final int currentIndex;
   final ValueChanged<int>? onTap;
   final ChallengeModel challenge;
+  final String availableRolls;
 
   void routeTo(String route) {
     if (Get.currentRoute == route) return;
@@ -67,7 +69,46 @@ class ChallengeBottomNavBar extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          _BottomButton(currentIndex: currentIndex, challenge: challenge),
+          if (challenge.isJoined && currentIndex == 3)
+            _AvailableRollsText(availableRolls: availableRolls),
+          const SizedBox(height: 8),
+          _BottomButton(
+            currentIndex: currentIndex,
+            challenge: challenge,
+            availableRolls: availableRolls,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _AvailableRollsText extends StatelessWidget {
+  const _AvailableRollsText({
+    required this.availableRolls,
+  });
+
+  final String availableRolls;
+
+  @override
+  Widget build(BuildContext context) {
+    return RichText(
+      text: TextSpan(
+        children: [
+          TextSpan(
+            text: 'Available Rolls: ',
+            style: context.theme.textTheme.bodyLarge?.copyWith(
+              color: Colors.white,
+            ),
+          ),
+          TextSpan(
+            text: availableRolls,
+            style: context.theme.textTheme.bodyLarge?.copyWith(
+              color: availableRolls == 'Unknown'
+                  ? context.theme.colorScheme.secondary
+                  : context.theme.colorScheme.primary,
+            ),
+          ),
         ],
       ),
     );
@@ -122,16 +163,24 @@ class _BottomButton extends StatelessWidget {
   const _BottomButton({
     required this.currentIndex,
     required this.challenge,
+    required this.availableRolls,
   });
 
   final int currentIndex;
   final ChallengeModel challenge;
+  final String availableRolls;
 
   @override
   Widget build(BuildContext context) {
+    final availableRollsInt = int.tryParse(availableRolls) ?? 0;
+
     return SizedBox(
       width: double.infinity,
-      child: _buildJoinButton(context),
+      child: !challenge.isJoined
+          ? _buildJoinButton(context)
+          : currentIndex != 3
+              ? _buildGetInviteLinkButton(context)
+              : _buildRollButton(context, availableRolls: availableRollsInt),
     );
   }
 
@@ -181,6 +230,53 @@ class _BottomButton extends StatelessWidget {
         'Join',
         style: context.theme.textTheme.titleLarge?.copyWith(
           color: context.theme.colorScheme.onPrimary,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildGetInviteLinkButton(BuildContext context) {
+    return ElevatedButton(
+      onPressed: () {},
+      style: ElevatedButton.styleFrom(
+        backgroundColor: context.theme.colorScheme.primary,
+        foregroundColor: context.theme.colorScheme.surface,
+        padding: const EdgeInsets.symmetric(
+          vertical: 6,
+        ),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+        ),
+      ),
+      child: Text(
+        'Get Invite Link',
+        style: context.theme.textTheme.titleLarge?.copyWith(
+          color: context.theme.colorScheme.onPrimary,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildRollButton(BuildContext context, {required int availableRolls}) {
+    return ElevatedButton(
+      onPressed: availableRolls > 0 ? () {} : null,
+      style: ElevatedButton.styleFrom(
+        backgroundColor: context.theme.colorScheme.primary,
+        foregroundColor: context.theme.colorScheme.surface,
+        padding: const EdgeInsets.symmetric(
+          vertical: 6,
+        ),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+        ),
+        disabledBackgroundColor: Colors.grey[800],
+      ),
+      child: Text(
+        'Roll',
+        style: context.theme.textTheme.titleLarge?.copyWith(
+          color: availableRolls > 0
+              ? context.theme.colorScheme.onPrimary
+              : Colors.white,
         ),
       ),
     );
@@ -244,8 +340,10 @@ class _TermsConditionsDialog extends GetView<ChallengeController> {
         ),
         child: const Padding(
           padding: EdgeInsets.symmetric(vertical: 8),
-          child: Text('Back',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w400)),
+          child: Text(
+            'Back',
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w400),
+          ),
         ),
       ),
     );
@@ -257,43 +355,45 @@ class _CheckBox extends GetView<ChallengeController> {
 
   @override
   Widget build(BuildContext context) {
-    return Obx(() => Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            GestureDetector(
-              onTap: () => controller.toggleAcceptTermsAndConditions(),
-              child: Container(
-                width: 20,
-                height: 20,
-                decoration: BoxDecoration(
+    return Obx(
+      () => Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          GestureDetector(
+            onTap: () => controller.toggleAcceptTermsAndConditions(),
+            child: Container(
+              width: 20,
+              height: 20,
+              decoration: BoxDecoration(
+                color: controller.isAcceptTermssAndConditions.value
+                    ? context.theme.colorScheme.primary
+                    : Colors.transparent,
+                border: Border.all(
                   color: controller.isAcceptTermssAndConditions.value
                       ? context.theme.colorScheme.primary
-                      : Colors.transparent,
-                  border: Border.all(
-                    color: controller.isAcceptTermssAndConditions.value
-                        ? context.theme.colorScheme.primary
-                        : context.theme.colorScheme.onSurface
-                            .withValues(alpha: 0.3),
-                  ),
-                  borderRadius: BorderRadius.circular(16),
+                      : context.theme.colorScheme.onSurface
+                          .withValues(alpha: 0.3),
                 ),
-                child: controller.isAcceptTermssAndConditions.value
-                    ? const Icon(
-                        Icons.check,
-                        size: 16,
-                        color: Colors.white,
-                      )
-                    : null,
+                borderRadius: BorderRadius.circular(16),
               ),
+              child: controller.isAcceptTermssAndConditions.value
+                  ? const Icon(
+                      Icons.check,
+                      size: 16,
+                      color: Colors.white,
+                    )
+                  : null,
             ),
-            const SizedBox(width: 10),
-            Text(
-              'Accept Terms & Condition',
-              style: context.theme.textTheme.bodyLarge,
-            ),
-          ],
-        ));
+          ),
+          const SizedBox(width: 10),
+          Text(
+            'Accept Terms & Condition',
+            style: context.theme.textTheme.bodyLarge,
+          ),
+        ],
+      ),
+    );
   }
 }
 

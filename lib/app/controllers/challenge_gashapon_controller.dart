@@ -33,7 +33,8 @@ class ChallengeGashaponController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    _loadInitialData();
+    // Schedule initial data load after build phase
+    Future.microtask(_loadInitialData);
   }
 
   Future<void> _loadInitialData() async {
@@ -41,29 +42,24 @@ class ChallengeGashaponController extends GetxController {
     final args = Get.arguments;
     if (args is ChallengeModel) {
       challenge.value = args;
-      error.value = null;
-      isLoading.value = true;
 
-      try {
-        await _loadGashaponMachine(challenge.value!.id);
-        if (gashaponMachine.value != null) {
-          await _loadGashaponRewards(gashaponMachine.value!.id);
-        } else {
-          error.value = 'Gashapon machine not found for this challenge';
-          logger.e(
-            'Gashapon machine not found for challengeId: ${challenge.value!.id}',
-          );
-        }
-      } catch (e) {
-        logger.e('Error loading initial data', error: e);
-        error.value = e.toString();
-      } finally {
-        isLoading.value = false;
-      }
+      await _initialGashapon();
     } else {
-      isLoading.value = false;
       error.value = 'Challenge not found';
       logger.e('Challenge not found in arguments');
+    }
+  }
+
+  Future<void> _initialGashapon() async {
+    isLoading.value = true;
+
+    try {
+      await _refreshChallengeAndLoadGashapon();
+    } catch (e) {
+      error.value = e.toString();
+      logger.e('Error loading initial data', error: e);
+    } finally {
+      isLoading.value = false;
     }
   }
 
@@ -84,7 +80,6 @@ class ChallengeGashaponController extends GetxController {
               .e('Failed to load challenge gashapon machine: ${result.error}');
       }
     } catch (e) {
-      error.value = e.toString();
       logger.e('Error loading challenge gashapon machine', error: e);
     }
   }
@@ -105,18 +100,11 @@ class ChallengeGashaponController extends GetxController {
           logger.e('Failed to load gashapon rewards: ${result.error}');
       }
     } catch (e) {
-      error.value = e.toString();
       logger.e('Error loading gashapon rewards', error: e);
     }
   }
 
-  Future<void> refreshGashapon() async {
-    // Prevent multiple simultaneous loads
-    if (isLoading.value) return;
-
-    error.value = null;
-    isLoading.value = true;
-
+  Future<void> _refreshChallengeAndLoadGashapon() async {
     try {
       final refreshedChallenge =
           await _challengeController.loadChallengeById(challenge.value!.id);
@@ -139,7 +127,21 @@ class ChallengeGashaponController extends GetxController {
       }
     } catch (e) {
       logger.e('Error refreshing gashapon', error: e);
+    }
+  }
+
+  Future<void> refreshGashapon() async {
+    // Prevent multiple simultaneous loads
+    if (isLoading.value) return;
+
+    isLoading.value = true;
+    error.value = null;
+
+    try {
+      await _refreshChallengeAndLoadGashapon();
+    } catch (e) {
       error.value = e.toString();
+      logger.e('Error refreshing gashapon', error: e);
     } finally {
       isLoading.value = false;
     }

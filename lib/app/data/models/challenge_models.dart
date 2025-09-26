@@ -82,6 +82,7 @@ extension LocalizedNameExtension on Object {
   }
 }
 
+//-------------------------- Challenge Model-----------------------------
 /// Challenge model that composes the swagger `ChallengePublicView` and
 /// adds a few convenience fields (e.g., computed image URL).
 @freezed
@@ -154,9 +155,11 @@ extension ChallengeModelExtension on ChallengeModel {
   }
 
   String get displayStatus => isEnded ? 'Ended' : 'Ongoing';
+
+  bool get isJoined => true;
 }
 
-// Challenge Leaderboard Models
+//-------------------------- Challenge Leaderboard Models-----------------------------
 /// Challenge leaderboard model
 @freezed
 abstract class ChallengeLeaderboardModel with _$ChallengeLeaderboardModel {
@@ -207,6 +210,7 @@ abstract class MemberProgressUserModel with _$MemberProgressUserModel {
       _$MemberProgressUserModelFromJson(json);
 }
 
+//-------------------------- Challenge Team Model-----------------------------
 /// Challenge team model that composes the swagger `ChallengeTeamPublicView`.
 /// This is used when fetching the list of teams in a challenge.
 @freezed
@@ -218,7 +222,7 @@ abstract class ChallengeTeamModel with _$ChallengeTeamModel {
   factory ChallengeTeamModel.fromJson(Map<String, dynamic> json) =>
       _$ChallengeTeamModelFromJson(json);
 
-  /// Factory to create from API model and compute image URL
+  /// Factory to create from API model
   factory ChallengeTeamModel.fromApiModel(ChallengeTeamPublicView apiModel) {
     return ChallengeTeamModel(
       apiModel: apiModel,
@@ -236,4 +240,37 @@ extension ChallengeTeamModelExtension on ChallengeTeamModel {
 
   // Localized fields
   String get name => apiModel.name.getLocalizedName();
+}
+
+// -------------------------- User Challenge Progress Model-----------------------------
+
+@freezed
+abstract class UserChallengeProgressModel with _$UserChallengeProgressModel {
+  const factory UserChallengeProgressModel({
+    required UserChallengeProgressPublicView apiModel,
+  }) = _UserChallengeProgressModel;
+
+  factory UserChallengeProgressModel.fromJson(Map<String, dynamic> json) =>
+      _$UserChallengeProgressModelFromJson(json);
+
+  /// Factory to create from API model
+  factory UserChallengeProgressModel.fromApiModel(
+    UserChallengeProgressPublicView apiModel,
+  ) {
+    return UserChallengeProgressModel(
+      apiModel: apiModel,
+    );
+  }
+}
+
+/// Convenience accessors for UI and filtering
+extension UserChallengeProgressModelExtension on UserChallengeProgressModel {
+  // Underlying API model
+  UserChallengeProgressPublicView get api => apiModel;
+
+  // Basic identifiers
+  String get username => apiModel.user.username;
+
+  // Localized fields
+  int get totalSteps => apiModel.totalSteps;
 }
