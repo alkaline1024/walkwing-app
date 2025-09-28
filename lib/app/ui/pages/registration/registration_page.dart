@@ -10,14 +10,16 @@ import 'package:walkwing/app/ui/layouts/noauth/noauth_layout.dart';
 import 'package:walkwing/app/ui/widgets/button.dart'
     show AbortButton, SubmitButton;
 import 'package:walkwing/app/ui/widgets/form.dart';
+import 'package:walkwing/l10n/l10n.dart';
 
 class RegistrationPage extends GetView<RegistrationController> {
   const RegistrationPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return NoauthLayout(
-      title: 'Registration',
+      title: l10n.registration,
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 480),
@@ -38,7 +40,6 @@ class _RegistrationStepper extends StatefulWidget {
 }
 
 // Stepper-specific constants (private to this file)
-const List<String> _stepTitles = ['Account', 'Personal', 'Review'];
 const double _stepperCardRadius = 14;
 const double _stepperCardPaddingH = 24;
 const double _stepperCardPaddingV = 32;
@@ -184,9 +185,11 @@ class _StepperHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final localizedStepTitles = [l10n.account, l10n.personal, l10n.review];
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: List.generate(_stepTitles.length, (i) {
+      children: List.generate(localizedStepTitles.length, (i) {
         final isActive = i == currentStep;
         return Expanded(
           child: Column(
@@ -205,7 +208,7 @@ class _StepperHeader extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               Text(
-                _stepTitles[i],
+                localizedStepTitles[i],
                 style: TextStyle(
                   fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
                   color: isActive
@@ -238,24 +241,25 @@ class _StepperButtonRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         if (currentStep > 0)
           AbortButton(
             onPressed: onBack,
-            title: currentStep == 1 ? 'Back' : 'Cancel',
+            title: currentStep == 1 ? l10n.back : l10n.cancel,
           )
         else
           const SizedBox(width: 100),
         if (currentStep < 2)
           SubmitButton(
-            title: 'Next',
+            title: l10n.next,
             onPressed: onNext,
           )
         else
           SubmitButton(
-            title: isLoading ? 'Submitting...' : 'Submit',
+            title: isLoading ? l10n.submitting : l10n.submit,
             onPressed: isLoading ? null : onSubmit,
             enabled: !isLoading,
           ),
@@ -276,6 +280,7 @@ class AccountStepForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return FormBuilder(
       key: formKey,
       child: Column(
@@ -284,9 +289,9 @@ class AccountStepForm extends StatelessWidget {
         children: [
           AppTextFormField(
             name: 'username',
-            label: 'Username',
+            label: l10n.username,
             required: true,
-            hintText: 'Enter your username',
+            hintText: l10n.enterYourUsername,
             initialValue: controller.username.value,
             onSaved: (v) => controller.username.value = v ?? '',
             additionalValidators: [
@@ -295,41 +300,40 @@ class AccountStepForm extends StatelessWidget {
           ),
           AppTextFormField(
             name: 'password',
-            label: 'Password',
+            label: l10n.password,
             required: true,
             obscureText: true,
-            hintText: 'Enter your password',
+            hintText: l10n.enterYourPassword,
             initialValue: controller.password.value,
             onSaved: (v) => controller.password.value = v ?? '',
             additionalValidators: [
               FormBuilderValidators.password(
                 minSpecialCharCount: 0,
-                errorText: 'Password must have digit, uppercase and lowercase. '
-                    'Great than 8 characters',
+                errorText: l10n.passwordMustHaveDigitUppercaseAndLowercase,
               ),
             ],
           ),
           AppTextFormField(
             name: 'first_name',
-            label: 'First Name',
+            label: l10n.firstName,
             required: true,
-            hintText: 'Enter your first name',
+            hintText: l10n.enterYourFirstName,
             initialValue: controller.firstName.value,
             onSaved: (v) => controller.firstName.value = v ?? '',
           ),
           AppTextFormField(
             name: 'last_name',
-            label: 'Last Name',
+            label: l10n.lastName,
             required: true,
-            hintText: 'Enter your last name',
+            hintText: l10n.enterYourLastName,
             initialValue: controller.lastName.value,
             onSaved: (v) => controller.lastName.value = v ?? '',
           ),
           AppTextFormField(
             name: 'email',
-            label: 'Email',
+            label: l10n.email,
             required: true,
-            hintText: 'Enter your email',
+            hintText: l10n.enterYourEmail,
             initialValue: controller.email.value,
             onSaved: (v) => controller.email.value = v ?? '',
             additionalValidators: [
@@ -354,6 +358,7 @@ class PersonalStepForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return FormBuilder(
       key: formKey,
       child: Column(
@@ -361,9 +366,9 @@ class PersonalStepForm extends StatelessWidget {
         children: [
           AppTextFormField(
             name: 'phoneNumber',
-            label: 'Phone Number',
+            label: l10n.phoneNumber,
             required: true,
-            hintText: 'Enter your phone number',
+            hintText: l10n.enterYourPhoneNumber,
             initialValue: controller.phoneNumber.value,
             onSaved: (v) => controller.phoneNumber.value = v ?? '',
             additionalValidators: [
@@ -371,7 +376,7 @@ class PersonalStepForm extends StatelessWidget {
             ],
           ),
           const SizedBox(height: _stepSpacing),
-          const _CountryPicker(label: 'Country', required: true),
+          _CountryPicker(label: l10n.country, required: true),
           const SizedBox(height: _stepSpacing),
           Obx(() {
             if (controller.isThailand.value) {
@@ -381,10 +386,10 @@ class PersonalStepForm extends StatelessWidget {
                     children: [
                       Expanded(
                         child: AppDropdownButtonFormField<String>(
-                          label: 'Province',
+                          label: l10n.province,
                           required: true,
                           isExpanded: true,
-                          hint: const Text('Province'),
+                          hint: Text(l10n.province),
                           items: controller.provinceList
                               .map(
                                 (p) =>
@@ -400,10 +405,10 @@ class PersonalStepForm extends StatelessWidget {
                       const SizedBox(width: _stepSpacing),
                       Expanded(
                         child: AppDropdownButtonFormField<String>(
-                          label: 'District',
+                          label: l10n.district,
                           required: true,
                           isExpanded: true,
-                          hint: const Text('District'),
+                          hint: Text(l10n.district),
                           items: controller.districtList
                               .map(
                                 (d) =>
@@ -425,10 +430,10 @@ class PersonalStepForm extends StatelessWidget {
                     children: [
                       Expanded(
                         child: AppDropdownButtonFormField<String>(
-                          label: 'Subdistrict',
+                          label: l10n.subdistrict,
                           required: true,
                           isExpanded: true,
-                          hint: const Text('Subdistrict'),
+                          hint: Text(l10n.subdistrict),
                           items: controller.subdistrictList
                               .map(
                                 (s) =>
@@ -446,10 +451,10 @@ class PersonalStepForm extends StatelessWidget {
                       const SizedBox(width: _stepSpacing),
                       Expanded(
                         child: AppDropdownButtonFormField<String>(
-                          label: 'Zip Code',
+                          label: l10n.zipCode,
                           required: true,
                           isExpanded: true,
-                          hint: const Text('Zip Code'),
+                          hint: Text(l10n.zipCode),
                           items: controller.zipCodeList
                               .map(
                                 (z) =>
@@ -472,9 +477,9 @@ class PersonalStepForm extends StatelessWidget {
               // Non-Thailand: Show only single Address field
               return AppTextFormField(
                 name: 'address',
-                label: 'Address',
+                label: l10n.address,
                 required: true,
-                hintText: 'Enter your full address',
+                hintText: l10n.enterYourFullAddress,
                 initialValue: controller.address1.value,
                 onChanged: (v) => controller.address1.value = v ?? '',
                 onSaved: (v) => controller.address1.value = v ?? '',
@@ -483,9 +488,9 @@ class PersonalStepForm extends StatelessWidget {
           }),
           const SizedBox(height: _stepSpacing),
           AppDropdownButtonFormField(
-            label: 'Gender',
+            label: l10n.gender,
             required: true,
-            hint: const Text('Select Gender'),
+            hint: Text(l10n.selectGender),
             value: controller.gender.value.isNotEmpty
                 ? controller.gender.value
                 : null,
@@ -496,7 +501,7 @@ class PersonalStepForm extends StatelessWidget {
           ),
           const SizedBox(height: _stepSpacing),
           AppDateTimePickerFormField(
-            label: 'Birth Date',
+            label: l10n.birthDate,
             inputType: InputType.date,
             required: true,
             hintText: 'dd/mm/yyyy',
@@ -507,7 +512,7 @@ class PersonalStepForm extends StatelessWidget {
             onChanged: (v) => controller.birthDate.value = v ?? DateTime.now(),
             additionalValidators: [
               (date) => date != null && date.isAfter(DateTime.now())
-                  ? 'Birth date must be in the past'
+                  ? l10n.birthDateMustBeInThePast
                   : null,
             ],
           ),
@@ -524,6 +529,7 @@ class ReviewStepForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Container(
       decoration: BoxDecoration(
         color: const Color(0xFF191919),
@@ -544,23 +550,23 @@ class ReviewStepForm extends StatelessWidget {
         () => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _reviewRow('Username', controller.username.value),
-            _reviewRow('First Name', controller.firstName.value),
-            _reviewRow('Last Name', controller.lastName.value),
-            _reviewRow('Email', controller.email.value),
-            _reviewRow('Phone', controller.phoneNumber.value),
-            _reviewRow('Country', controller.country.value),
+            _reviewRow(l10n.username, controller.username.value),
+            _reviewRow(l10n.firstName, controller.firstName.value),
+            _reviewRow(l10n.lastName, controller.lastName.value),
+            _reviewRow(l10n.email, controller.email.value),
+            _reviewRow(l10n.phoneNumber, controller.phoneNumber.value),
+            _reviewRow(l10n.country, controller.country.value),
             if (controller.isThailand.value) ...[
-              _reviewRow('Province', controller.province.value),
-              _reviewRow('District', controller.district.value),
-              _reviewRow('Subdistrict', controller.subdistrict.value),
-              _reviewRow('Zip Code', controller.zipCode.value),
+              _reviewRow(l10n.province, controller.province.value),
+              _reviewRow(l10n.district, controller.district.value),
+              _reviewRow(l10n.subdistrict, controller.subdistrict.value),
+              _reviewRow(l10n.zipCode, controller.zipCode.value),
             ] else ...[
-              _reviewRow('Address', controller.address1.value),
+              _reviewRow(l10n.address, controller.address1.value),
             ],
-            _reviewRow('Gender', controller.gender.value),
+            _reviewRow(l10n.gender, controller.gender.value),
             _reviewRow(
-              'Birth Date',
+              l10n.birthDate,
               DateFormat('dd/MM/yyyy').format(controller.birthDate.value),
             ),
           ],
@@ -611,9 +617,9 @@ class _CountryPicker extends GetView<RegistrationController> {
           ),
           padding: EdgeInsets.zero,
           child: CountryCodePicker(
-            searchDecoration: const InputDecoration(
-              hintText: 'Search country',
-              border: OutlineInputBorder(),
+            searchDecoration: InputDecoration(
+              hintText: context.l10n.searchCountry,
+              border: const OutlineInputBorder(),
             ),
             onChanged: controller.updateCountry,
             initialSelection: controller.country.value.isNotEmpty

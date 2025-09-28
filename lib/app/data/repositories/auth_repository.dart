@@ -1,4 +1,3 @@
-import 'package:google_sign_in/google_sign_in.dart';
 import 'package:walkwing/app/data/services/api/auth_api_client.dart';
 import 'package:walkwing/app/data/services/get_storage_service.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';

@@ -21,4 +21,463 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get login => '登录';
+
+  @override
+  String get welcomeTo => '欢迎来到';
+
+  @override
+  String get walkwing => 'WalkWing';
+
+  @override
+  String get continueWithLine => '使用 Line 继续';
+
+  @override
+  String get continueWithGoogle => '使用 Google 继续';
+
+  @override
+  String get signUp => '注册';
+
+  @override
+  String get failedToLogin => '登录失败';
+
+  @override
+  String get email => '邮箱';
+
+  @override
+  String get enterYourEmail => '请输入您的邮箱';
+
+  @override
+  String get password => '密码';
+
+  @override
+  String get enterYourPassword => '请输入您的密码';
+
+  @override
+  String get settings => '设置';
+
+  @override
+  String get changeLanguages => '更改语言';
+
+  @override
+  String get notifications => '通知';
+
+  @override
+  String get termsAndConditions => '条款与条件';
+
+  @override
+  String get cancel => '取消';
+
+  @override
+  String get success => '成功';
+
+  @override
+  String get empty => '空';
+
+  @override
+  String get badge => '徽章';
+
+  @override
+  String get registration => '注册';
+
+  @override
+  String get account => '账户';
+
+  @override
+  String get personal => '个人信息';
+
+  @override
+  String get review => '审核';
+
+  @override
+  String get back => '返回';
+
+  @override
+  String get next => '下一步';
+
+  @override
+  String get submit => '提交';
+
+  @override
+  String get submitting => '提交中...';
+
+  @override
+  String get username => '用户名';
+
+  @override
+  String get enterYourUsername => '请输入您的用户名';
+
+  @override
+  String get firstName => '名字';
+
+  @override
+  String get enterYourFirstName => '请输入您的名字';
+
+  @override
+  String get lastName => '姓氏';
+
+  @override
+  String get enterYourLastName => '请输入您的姓氏';
+
+  @override
+  String get phoneNumber => '电话号码';
+
+  @override
+  String get enterYourPhoneNumber => '请输入您的电话号码';
+
+  @override
+  String get country => '国家';
+
+  @override
+  String get searchCountry => '搜索国家';
+
+  @override
+  String get province => '省份';
+
+  @override
+  String get district => '地区';
+
+  @override
+  String get subdistrict => '子地区';
+
+  @override
+  String get zipCode => '邮政编码';
+
+  @override
+  String get address => '地址';
+
+  @override
+  String get enterYourFullAddress => '请输入您的完整地址';
+
+  @override
+  String get gender => '性别';
+
+  @override
+  String get selectGender => '选择性别';
+
+  @override
+  String get birthDate => '出生日期';
+
+  @override
+  String get birthDateMustBeInThePast => '出生日期必须是过去的日期';
+
+  @override
+  String get passwordMustHaveDigitUppercaseAndLowercase =>
+      '密码必须包含数字、大写字母和小写字母。长度大于8个字符';
+
+  @override
+  String get successfullyRegistered => '注册成功';
+
+  @override
+  String get continueToOtpVerification => '继续OTP验证';
+
+  @override
+  String get failedToRegister => '注册失败';
+
+  @override
+  String get history => '历史记录';
+
+  @override
+  String get filterByDate => '按日期筛选';
+
+  @override
+  String get carbonPoints => '碳积分';
+
+  @override
+  String get received => '已收到';
+
+  @override
+  String get home => '首页';
+
+  @override
+  String get campaigns => '活动';
+
+  @override
+  String get challenges => '挑战';
+
+  @override
+  String get gashapons => '扭蛋';
+
+  @override
+  String get shops => '商店';
+
+  @override
+  String get failedToLoadProfileData => '加载个人资料数据失败';
+
+  @override
+  String get failedToCaptureImage => '拍摄图片失败';
+
+  @override
+  String get failedToSelectImage => '选择图片失败';
+
+  @override
+  String get profilePictureUpdatedSuccessfully => '头像更新成功';
+
+  @override
+  String get failedToUpdateProfilePicture => '更新头像失败';
+
+  @override
+  String get failedToUploadProfilePicture => '上传头像失败';
+
+  @override
+  String get profilePictureRemovedSuccessfully => '头像移除成功';
+
+  @override
+  String get failedToRemoveProfilePicture => '移除头像失败';
+
+  @override
+  String get passwordChangedSuccessfully => '密码更改成功';
+
+  @override
+  String get failedToChangePassword => '更改密码失败';
+
+  @override
+  String get displayBadgesUpdatedSuccessfully => '显示徽章更新成功';
+
+  @override
+  String get failedToUpdateDisplayBadges => '更新显示徽章失败';
+
+  @override
+  String get failedToLogout => '退出登录失败';
+
+  @override
+  String get formIsNotInitializedProperly => '表单未正确初始化';
+
+  @override
+  String get validationError => '验证错误';
+
+  @override
+  String get pleaseFixTheErrorsInTheFormBeforeSaving => '请在保存前修复表单中的错误';
+
+  @override
+  String get addressInformationUpdatedSuccessfully => '地址信息更新成功';
+
+  @override
+  String get failedToUpdateAddressInformation => '更新地址信息失败';
+
+  @override
+  String get anUnexpectedErrorOccurred => '发生意外错误';
+
+  @override
+  String get accountInformationUpdatedSuccessfully => '账户信息更新成功';
+
+  @override
+  String get failedToUpdateAccountInformation => '更新账户信息失败';
+
+  @override
+  String get failedToRequestToRedeemItem => '请求兑换物品失败';
+
+  @override
+  String get failedToRequestToShipItem => '请求发货物品失败';
+
+  @override
+  String get notificationsEnabledSuccessfully => '通知启用成功';
+
+  @override
+  String get notificationsDisabledSuccessfully => '通知禁用成功';
+
+  @override
+  String get thisLanguageWillBeAvailableSoon => '此语言即将推出';
+
+  @override
+  String get languageChangedSuccessfully => '语言更改成功';
+
+  @override
+  String get failedToChangeLanguage => '更改语言失败';
+
+  @override
+  String get selectTag => '选择标签';
+
+  @override
+  String get selectAvailableTag => '选择可用标签';
+
+  @override
+  String get tagName => '标签名称';
+
+  @override
+  String get save => '保存';
+
+  @override
+  String get failedToLoadAvailableTags => '加载可用标签失败';
+
+  @override
+  String get pleaseSelectATag => '请选择一个标签';
+
+  @override
+  String get tagUpdatedSuccessfully => '标签更新成功';
+
+  @override
+  String get failedToUpdateTag => '更新标签失败';
+
+  @override
+  String get requiredFieldMarker => ' *';
+
+  @override
+  String get pointsClaimed => '积分已领取!';
+
+  @override
+  String get congratulations => '恭喜!!';
+
+  @override
+  String get youveReceived => '您已获得';
+
+  @override
+  String get wwPoints => '\$WW 积分';
+
+  @override
+  String get backToHomepage => '返回首页';
+
+  @override
+  String get claimFailed => '领取失败';
+
+  @override
+  String welcomeUser(String username) {
+    return '欢迎 $username';
+  }
+
+  @override
+  String get otp => 'OTP';
+
+  @override
+  String get todaysSteps => '今日步数';
+
+  @override
+  String get canBeConvertedInto => '可转换为';
+
+  @override
+  String get steps => '步';
+
+  @override
+  String get didYouReceivedYourPointsToday => '您今天收到积分了吗?';
+
+  @override
+  String get claimYourPoints => '领取您的积分';
+
+  @override
+  String get missedADayClaimPastPoints => '错过了一天? 领取过去的积分';
+
+  @override
+  String get claimMissedPoints => '领取错过的积分';
+
+  @override
+  String get dailyCarbonReduction => '每日碳减排 (g)';
+
+  @override
+  String get caloriesBurnedToday => '今日燃烧卡路里 (Cal)';
+
+  @override
+  String get highlightChallenges => '重点挑战';
+
+  @override
+  String get challengeName => '挑战名称';
+
+  @override
+  String get dontMissOutClaimYourPoints => '不要错过! 领取您的积分,\n过去3天';
+
+  @override
+  String get stepWalked => '步行步数';
+
+  @override
+  String get claimed => '已领取';
+
+  @override
+  String get willReceived => '将获得';
+
+  @override
+  String get wwPoint => 'WW积分';
+
+  @override
+  String get cannotConvertToWwPoint => '无法转换为WW积分';
+
+  @override
+  String get profile => '个人资料';
+
+  @override
+  String get addBadge => '添加徽章';
+
+  @override
+  String get totalSteps => '总步数';
+
+  @override
+  String get accountInformation => '账户信息';
+
+  @override
+  String get name => '姓名';
+
+  @override
+  String get surname => '姓氏';
+
+  @override
+  String get addressInformation => '地址信息';
+
+  @override
+  String get addressLine1 => '地址行1';
+
+  @override
+  String get addressLine2 => '地址行2';
+
+  @override
+  String get city => '城市';
+
+  @override
+  String get stateProvince => '州/省';
+
+  @override
+  String get zipPostalCode => '邮政编码';
+
+  @override
+  String get logout => '退出登录';
+
+  @override
+  String get shop => '商店';
+
+  @override
+  String get whatAreYouLookingFor => '您在寻找什么?';
+
+  @override
+  String get error => '错误';
+
+  @override
+  String get retry => '重试';
+
+  @override
+  String get noFilteredShopsAvailable => '没有可用的筛选商店';
+
+  @override
+  String get claim => '领取';
+
+  @override
+  String get intro => '介绍';
+
+  @override
+  String get video => '视频';
+
+  @override
+  String get continueButton => '继续';
+
+  @override
+  String get comingSoon => '即将推出';
+
+  @override
+  String get carbonPointsWithSymbol => '碳积分 (\$CC)';
+
+  @override
+  String get notificationsEnabled => '通知已启用';
+
+  @override
+  String get notificationsDisabled => '通知已禁用';
+
+  @override
+  String get enable => '启用';
+
+  @override
+  String get disable => '禁用';
+
+  @override
+  String get notificationsEnabledSuccess => '通知启用成功';
+
+  @override
+  String get notificationsDisabledSuccess => '通知禁用成功';
+
+  @override
+  String get failedToUpdateNotificationSettings => '无法更新通知设置';
 }

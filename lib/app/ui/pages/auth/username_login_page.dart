@@ -34,7 +34,7 @@ class UsernameLoginPage extends GetView<UsernameLoginController> {
       } else if (result is Error) {
         if (context.mounted) {
           Get.snackbar(
-            'Failed to Login',
+            context.l10n.failedToLogin,
             exceptionToMessage(result.error),
             snackPosition: SnackPosition.BOTTOM,
             backgroundColor: Theme.of(context).colorScheme.error,
@@ -61,11 +61,11 @@ class UsernameLoginPage extends GetView<UsernameLoginController> {
                 child: Column(
                   spacing: 8,
                   children: [
-                    const AppTextFormField(
+                    AppTextFormField(
                       name: 'email',
-                      label: 'email',
+                      label: l10n.email,
                       required: true,
-                      hintText: 'Enter your email',
+                      hintText: l10n.enterYourEmail,
                       // TODO(karn): turn on after have email as username
                       // additionalValidators: [
                       //   FormBuilderValidators.email(),
@@ -73,10 +73,10 @@ class UsernameLoginPage extends GetView<UsernameLoginController> {
                     ),
                     AppTextFormField(
                       name: 'password',
-                      label: 'password',
+                      label: l10n.password,
                       required: true,
                       obscureText: true,
-                      hintText: 'Enter your password',
+                      hintText: l10n.enterYourPassword,
                       onChanged: (val) {},
                     ),
                     const SizedBox(height: 12),

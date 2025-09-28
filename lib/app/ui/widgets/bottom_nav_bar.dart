@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
+import 'package:walkwing/l10n/l10n.dart';
 
 class BottomNavBar extends StatelessWidget {
   const BottomNavBar({super.key, this.currentIndex = 0, this.onTap});
@@ -15,6 +16,7 @@ class BottomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
@@ -26,31 +28,31 @@ class BottomNavBar extends StatelessWidget {
         children: [
           _NavBarItem(
             icon: Icons.home,
-            label: 'Home',
+            label: l10n.home,
             active: currentIndex == 0,
             onTap: () => routeTo(AppRoutes.HOME),
           ),
           _NavBarItem(
             icon: Icons.emoji_events,
-            label: 'Campaigns',
+            label: l10n.campaigns,
             active: currentIndex == 1,
             onTap: () => onTap?.call(1),
           ),
           _NavBarItem(
             icon: Icons.sports_martial_arts,
-            label: 'Challenges',
+            label: l10n.challenges,
             active: currentIndex == 2,
             onTap: () => onTap?.call(2),
           ),
           _NavBarItem(
             icon: Icons.confirmation_num,
-            label: 'Gashapons',
+            label: l10n.gashapons,
             active: currentIndex == 3,
             onTap: () => routeTo(AppRoutes.GASHAPON_MACHINES),
           ),
           _NavBarItem(
             icon: Icons.store,
-            label: 'Shops',
+            label: l10n.shops,
             active: currentIndex == 4,
             onTap: () => routeTo(AppRoutes.SHOP),
           ),

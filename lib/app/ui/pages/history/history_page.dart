@@ -6,14 +6,16 @@ import 'package:walkwing/app/controllers/history_controller.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 import 'package:walkwing/app/ui/widgets/form.dart';
+import 'package:walkwing/l10n/l10n.dart';
 
 class HistoryPage extends GetView<HistoryController> {
   const HistoryPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return MainLayout(
-      title: 'History',
+      title: l10n.history,
       child: Column(
         children: [
           Expanded(
@@ -73,7 +75,7 @@ class HistoryPage extends GetView<HistoryController> {
                   // Date filter
                   Obx(
                     () => AppDateTimePickerFormField(
-                      label: 'Filter by date',
+                      label: l10n.filterByDate,
                       onChanged: (v) => controller.selectDate = v,
                       inputType: InputType.date,
                       hintText: 'dd/mm/yyyy',
@@ -125,7 +127,7 @@ class HistoryPage extends GetView<HistoryController> {
                             margin: const EdgeInsets.symmetric(vertical: 8),
                             child: ListTile(
                               title: Text(
-                                '${categories[selectedCategoryIndex]} Received',
+                                '${categories[selectedCategoryIndex]} ${l10n.received}',
                                 style: const TextStyle(
                                   fontSize: 18,
                                 ),

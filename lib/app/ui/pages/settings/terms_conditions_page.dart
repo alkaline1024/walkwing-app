@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
+import 'package:walkwing/l10n/l10n.dart';
 
 class TermsConditionsPage extends StatelessWidget {
   const TermsConditionsPage({super.key});
@@ -8,8 +9,9 @@ class TermsConditionsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = context.l10n;
     return MainLayout(
-      title: 'Settings',
+      title: l10n.settings,
       child: ColoredBox(
         color: theme.scaffoldBackgroundColor,
         child: SafeArea(
@@ -57,7 +59,7 @@ class TermsConditionsPage extends StatelessWidget {
         children: [
           // Header
           Text(
-            'Terms & Conditions',
+            context.l10n.termsAndConditions,
             style: theme.textTheme.headlineSmall?.copyWith(
               color: theme.colorScheme.onSurface,
             ),

@@ -21,5 +21,619 @@
     "login": "Login",
     "@login": {
         "description": "Text for the login button."
+    },
+    "welcomeTo": "Welcome to",
+    "@welcomeTo": {
+        "description": "Welcome message text"
+    },
+    "walkwing": "WalkWing",
+    "@walkwing": {
+        "description": "App name"
+    },
+    "continueWithLine": "Continue with Line",
+    "@continueWithLine": {
+        "description": "Login with Line button text"
+    },
+    "continueWithGoogle": "Continue with Google",
+    "@continueWithGoogle": {
+        "description": "Login with Google button text"
+    },
+    "signUp": "Sign Up",
+    "@signUp": {
+        "description": "Sign up button text"
+    },
+    "failedToLogin": "Failed to Login",
+    "@failedToLogin": {
+        "description": "Error message when login fails"
+    },
+    "email": "Email",
+    "@email": {
+        "description": "Email field label"
+    },
+    "enterYourEmail": "Enter your email",
+    "@enterYourEmail": {
+        "description": "Email field hint text"
+    },
+    "password": "Password",
+    "@password": {
+        "description": "Password field label"
+    },
+    "enterYourPassword": "Enter your password",
+    "@enterYourPassword": {
+        "description": "Password field hint text"
+    },
+    "settings": "Settings",
+    "@settings": {
+        "description": "Settings title"
+    },
+    "changeLanguages": "Change Languages",
+    "@changeLanguages": {
+        "description": "Change languages option"
+    },
+    "notifications": "Notifications",
+    "@notifications": {
+        "description": "Notifications option"
+    },
+    "termsAndConditions": "Terms & Conditions",
+    "@termsAndConditions": {
+        "description": "Terms and conditions option"
+    },
+    "cancel": "Cancel",
+    "@cancel": {
+        "description": "Cancel button text"
+    },
+    "success": "Success",
+    "@success": {
+        "description": "Success label"
+    },
+    "empty": "Empty",
+    "@empty": {
+        "description": "Empty state text"
+    },
+    "badge": "Badge",
+    "@badge": {
+        "description": "Badge label"
+    },
+    "registration": "Registration",
+    "@registration": {
+        "description": "Registration page title"
+    },
+    "account": "Account",
+    "@account": {
+        "description": "Account step title"
+    },
+    "personal": "Personal",
+    "@personal": {
+        "description": "Personal step title"
+    },
+    "review": "Review",
+    "@review": {
+        "description": "Review step title"
+    },
+    "back": "Back",
+    "@back": {
+        "description": "Back button text"
+    },
+    "next": "Next",
+    "@next": {
+        "description": "Next button text"
+    },
+    "submit": "Submit",
+    "@submit": {
+        "description": "Submit button text"
+    },
+    "submitting": "Submitting...",
+    "@submitting": {
+        "description": "Submitting button text"
+    },
+    "username": "Username",
+    "@username": {
+        "description": "Username field label"
+    },
+    "enterYourUsername": "Enter your username",
+    "@enterYourUsername": {
+        "description": "Username field hint text"
+    },
+    "firstName": "First Name",
+    "@firstName": {
+        "description": "First name field label"
+    },
+    "enterYourFirstName": "Enter your first name",
+    "@enterYourFirstName": {
+        "description": "First name field hint text"
+    },
+    "lastName": "Last Name",
+    "@lastName": {
+        "description": "Last name field label"
+    },
+    "enterYourLastName": "Enter your last name",
+    "@enterYourLastName": {
+        "description": "Last name field hint text"
+    },
+    "phoneNumber": "Phone Number",
+    "@phoneNumber": {
+        "description": "Phone number field label"
+    },
+    "enterYourPhoneNumber": "Enter your phone number",
+    "@enterYourPhoneNumber": {
+        "description": "Phone number field hint text"
+    },
+    "country": "Country",
+    "@country": {
+        "description": "Country field label"
+    },
+    "searchCountry": "Search country",
+    "@searchCountry": {
+        "description": "Search country hint text"
+    },
+    "province": "Province",
+    "@province": {
+        "description": "Province field label"
+    },
+    "district": "District",
+    "@district": {
+        "description": "District field label"
+    },
+    "subdistrict": "Subdistrict",
+    "@subdistrict": {
+        "description": "Subdistrict field label"
+    },
+    "zipCode": "Zip Code",
+    "@zipCode": {
+        "description": "Zip code field label"
+    },
+    "address": "Address",
+    "@address": {
+        "description": "Address field label"
+    },
+    "enterYourFullAddress": "Enter your full address",
+    "@enterYourFullAddress": {
+        "description": "Address field hint text"
+    },
+    "gender": "Gender",
+    "@gender": {
+        "description": "Gender field label"
+    },
+    "selectGender": "Select Gender",
+    "@selectGender": {
+        "description": "Gender field hint text"
+    },
+    "birthDate": "Birth Date",
+    "@birthDate": {
+        "description": "Birth date field label"
+    },
+    "birthDateMustBeInThePast": "Birth date must be in the past",
+    "@birthDateMustBeInThePast": {
+        "description": "Birth date validation error"
+    },
+    "passwordMustHaveDigitUppercaseAndLowercase": "Password must have digit, uppercase and lowercase. Great than 8 characters",
+    "@passwordMustHaveDigitUppercaseAndLowercase": {
+        "description": "Password validation error"
+    },
+    "successfullyRegistered": "Successfully registered",
+    "@successfullyRegistered": {
+        "description": "Registration success message"
+    },
+    "continueToOtpVerification": "Continue to OTP verification",
+    "@continueToOtpVerification": {
+        "description": "Registration success description"
+    },
+    "failedToRegister": "Failed to Register",
+    "@failedToRegister": {
+        "description": "Registration error message"
+    },
+    "history": "History",
+    "@history": {
+        "description": "History page title"
+    },
+    "filterByDate": "Filter by date",
+    "@filterByDate": {
+        "description": "Date filter label"
+    },
+    "carbonPoints": "Carbon points",
+    "@carbonPoints": {
+        "description": "Carbon points category"
+    },
+    "received": "Received",
+    "@received": {
+        "description": "Received text for history items"
+    },
+    "home": "Home",
+    "@home": {
+        "description": "Home navigation label"
+    },
+    "campaigns": "Campaigns",
+    "@campaigns": {
+        "description": "Campaigns navigation label"
+    },
+    "challenges": "Challenges",
+    "@challenges": {
+        "description": "Challenges navigation label"
+    },
+    "gashapons": "Gashapons",
+    "@gashapons": {
+        "description": "Gashapons navigation label"
+    },
+    "shops": "Shops",
+    "@shops": {
+        "description": "Shops navigation label"
+    },
+    "failedToLoadProfileData": "Failed to load profile data",
+    "@failedToLoadProfileData": {
+        "description": "Profile load error message"
+    },
+    "failedToCaptureImage": "Failed to capture image",
+    "@failedToCaptureImage": {
+        "description": "Image capture error message"
+    },
+    "failedToSelectImage": "Failed to select image",
+    "@failedToSelectImage": {
+        "description": "Image selection error message"
+    },
+    "profilePictureUpdatedSuccessfully": "Profile picture updated successfully",
+    "@profilePictureUpdatedSuccessfully": {
+        "description": "Profile picture update success message"
+    },
+    "failedToUpdateProfilePicture": "Failed to update profile picture",
+    "@failedToUpdateProfilePicture": {
+        "description": "Profile picture update error message"
+    },
+    "failedToUploadProfilePicture": "Failed to upload profile picture",
+    "@failedToUploadProfilePicture": {
+        "description": "Profile picture upload error message"
+    },
+    "profilePictureRemovedSuccessfully": "Profile picture removed successfully",
+    "@profilePictureRemovedSuccessfully": {
+        "description": "Profile picture removal success message"
+    },
+    "failedToRemoveProfilePicture": "Failed to remove profile picture",
+    "@failedToRemoveProfilePicture": {
+        "description": "Profile picture removal error message"
+    },
+    "passwordChangedSuccessfully": "Password changed successfully",
+    "@passwordChangedSuccessfully": {
+        "description": "Password change success message"
+    },
+    "failedToChangePassword": "Failed to change password",
+    "@failedToChangePassword": {
+        "description": "Password change error message"
+    },
+    "displayBadgesUpdatedSuccessfully": "Display badges updated successfully",
+    "@displayBadgesUpdatedSuccessfully": {
+        "description": "Display badges update success message"
+    },
+    "failedToUpdateDisplayBadges": "Failed to update display badges",
+    "@failedToUpdateDisplayBadges": {
+        "description": "Display badges update error message"
+    },
+    "failedToLogout": "Failed to logout",
+    "@failedToLogout": {
+        "description": "Logout error message"
+    },
+    "formIsNotInitializedProperly": "Form is not initialized properly",
+    "@formIsNotInitializedProperly": {
+        "description": "Form initialization error message"
+    },
+    "validationError": "Validation Error",
+    "@validationError": {
+        "description": "Validation error title"
+    },
+    "pleaseFixTheErrorsInTheFormBeforeSaving": "Please fix the errors in the form before saving",
+    "@pleaseFixTheErrorsInTheFormBeforeSaving": {
+        "description": "Form validation error message"
+    },
+    "addressInformationUpdatedSuccessfully": "Address information updated successfully",
+    "@addressInformationUpdatedSuccessfully": {
+        "description": "Address update success message"
+    },
+    "failedToUpdateAddressInformation": "Failed to update address information",
+    "@failedToUpdateAddressInformation": {
+        "description": "Address update error message"
+    },
+    "anUnexpectedErrorOccurred": "An unexpected error occurred",
+    "@anUnexpectedErrorOccurred": {
+        "description": "Generic unexpected error message"
+    },
+    "accountInformationUpdatedSuccessfully": "Account information updated successfully",
+    "@accountInformationUpdatedSuccessfully": {
+        "description": "Account update success message"
+    },
+    "failedToUpdateAccountInformation": "Failed to update account information",
+    "@failedToUpdateAccountInformation": {
+        "description": "Account update error message"
+    },
+    "failedToRequestToRedeemItem": "Failed to request to redeem item",
+    "@failedToRequestToRedeemItem": {
+        "description": "Item redemption error message"
+    },
+    "failedToRequestToShipItem": "Failed to request to ship item",
+    "@failedToRequestToShipItem": {
+        "description": "Item shipping error message"
+    },
+    "notificationsEnabledSuccessfully": "Notifications enabled successfully",
+    "@notificationsEnabledSuccessfully": {
+        "description": "Notifications enabled success message"
+    },
+    "notificationsDisabledSuccessfully": "Notifications disabled successfully",
+    "@notificationsDisabledSuccessfully": {
+        "description": "Notifications disabled success message"
+    },
+    "thisLanguageWillBeAvailableSoon": "This language will be available soon",
+    "@thisLanguageWillBeAvailableSoon": {
+        "description": "Language availability message"
+    },
+    "languageChangedSuccessfully": "Language changed successfully",
+    "@languageChangedSuccessfully": {
+        "description": "Language change success message"
+    },
+    "failedToChangeLanguage": "Failed to change language",
+    "@failedToChangeLanguage": {
+        "description": "Language change error message"
+    },
+    "selectTag": "Select Tag",
+    "@selectTag": {
+        "description": "Select tag modal title"
+    },
+    "selectAvailableTag": "Select Available Tag",
+    "@selectAvailableTag": {
+        "description": "Available tag selection label"
+    },
+    "tagName": "Tag Name",
+    "@tagName": {
+        "description": "Tag name placeholder"
+    },
+    "save": "Save",
+    "@save": {
+        "description": "Save button text"
+    },
+    "failedToLoadAvailableTags": "Failed to load available tags",
+    "@failedToLoadAvailableTags": {
+        "description": "Tag loading error message"
+    },
+    "pleaseSelectATag": "Please select a tag",
+    "@pleaseSelectATag": {
+        "description": "Tag selection validation message"
+    },
+    "tagUpdatedSuccessfully": "Tag updated successfully",
+    "@tagUpdatedSuccessfully": {
+        "description": "Tag update success message"
+    },
+    "failedToUpdateTag": "Failed to update tag",
+    "@failedToUpdateTag": {
+        "description": "Tag update error message"
+    },
+    "requiredFieldMarker": " *",
+    "@requiredFieldMarker": {
+        "description": "Required field asterisk marker"
+    },
+    "pointsClaimed": "Points Claimed!",
+    "@pointsClaimed": {
+        "description": "Points claimed dialog title"
+    },
+    "congratulations": "Congratulations!!",
+    "@congratulations": {
+        "description": "Congratulations message"
+    },
+    "youveReceived": "You've received",
+    "@youveReceived": {
+        "description": "Points received message"
+    },
+    "wwPoints": "$WW Points",
+    "@wwPoints": {
+        "description": "$WW Points label"
+    },
+    "backToHomepage": "Back to Homepage",
+    "@backToHomepage": {
+        "description": "Back to homepage button"
+    },
+    "claimFailed": "Claim Failed",
+    "@claimFailed": {
+        "description": "Claim failed error message"
+    },
+    "welcomeUser": "Welcome {username}",
+    "@welcomeUser": {
+        "description": "Welcome message",
+        "placeholders": {
+            "username": {
+                "type": "String",
+                "example": "John Doe"
+            }
+        }
+    },
+    "otp": "OTP",
+    "@otp": {
+        "description": "OTP button text"
+    },
+    "todaysSteps": "Today's Steps",
+    "@todaysSteps": {
+        "description": "Today's steps label"
+    },
+    "canBeConvertedInto": "Can be converted into",
+    "@canBeConvertedInto": {
+        "description": "Conversion message"
+    },
+    "steps": "Steps",
+    "@steps": {
+        "description": "Steps unit"
+    },
+    "didYouReceivedYourPointsToday": "Did you received your points today?",
+    "@didYouReceivedYourPointsToday": {
+        "description": "Points claim question"
+    },
+    "claimYourPoints": "Claim your points",
+    "@claimYourPoints": {
+        "description": "Claim points button"
+    },
+    "missedADayClaimPastPoints": "Missed a day? Claim past points",
+    "@missedADayClaimPastPoints": {
+        "description": "Missed points message"
+    },
+    "claimMissedPoints": "Claim Missed Points",
+    "@claimMissedPoints": {
+        "description": "Claim missed points button"
+    },
+    "dailyCarbonReduction": "Daily Carbon Reduction (g)",
+    "@dailyCarbonReduction": {
+        "description": "Carbon reduction label"
+    },
+    "caloriesBurnedToday": "Calories Burned Today (Cal)",
+    "@caloriesBurnedToday": {
+        "description": "Calories burned label"
+    },
+    "highlightChallenges": "Highlight Challenges",
+    "@highlightChallenges": {
+        "description": "Highlight challenges section"
+    },
+    "challengeName": "Challenge Name",
+    "@challengeName": {
+        "description": "Challenge name placeholder"
+    },
+    "dontMissOutClaimYourPoints": "Don't miss out! Claim your points,\nfor the last 3 days.",
+    "@dontMissOutClaimYourPoints": {
+        "description": "Missed points dialog message"
+    },
+    "stepWalked": "Step Walked",
+    "@stepWalked": {
+        "description": "Step walked label"
+    },
+    "claimed": "Claimed",
+    "@claimed": {
+        "description": "Claimed status"
+    },
+    "willReceived": "Will received",
+    "@willReceived": {
+        "description": "Will received message"
+    },
+    "wwPoint": "$WW Point",
+    "@wwPoint": {
+        "description": "$WW Point singular"
+    },
+    "cannotConvertToWwPoint": "Cannot convert to $WW Point",
+    "@cannotConvertToWwPoint": {
+        "description": "Cannot convert message"
+    },
+    "profile": "Profile",
+    "@profile": {
+        "description": "Profile page title"
+    },
+    "addBadge": "Add Badge",
+    "@addBadge": {
+        "description": "Add badge text"
+    },
+    "totalSteps": "Total Steps",
+    "@totalSteps": {
+        "description": "Total steps label"
+    },
+    "accountInformation": "Account Information",
+    "@accountInformation": {
+        "description": "Account information section"
+    },
+    "name": "Name",
+    "@name": {
+        "description": "Name field label"
+    },
+    "surname": "Surname",
+    "@surname": {
+        "description": "Surname field label"
+    },
+    "addressInformation": "Address Information",
+    "@addressInformation": {
+        "description": "Address information section"
+    },
+    "addressLine1": "Address Line 1",
+    "@addressLine1": {
+        "description": "Address line 1 label"
+    },
+    "addressLine2": "Address Line 2",
+    "@addressLine2": {
+        "description": "Address line 2 label"
+    },
+    "city": "City",
+    "@city": {
+        "description": "City field label"
+    },
+    "stateProvince": "State / Province",
+    "@stateProvince": {
+        "description": "State/Province field label"
+    },
+    "zipPostalCode": "Zip / Postal Code",
+    "@zipPostalCode": {
+        "description": "Zip/Postal code field label"
+    },
+    "logout": "Logout",
+    "@logout": {
+        "description": "Logout button text"
+    },
+    "shop": "Shop",
+    "@shop": {
+        "description": "Shop page title"
+    },
+    "whatAreYouLookingFor": "What's you looking for?",
+    "@whatAreYouLookingFor": {
+        "description": "Shop search placeholder"
+    },
+    "error": "Error",
+    "@error": {
+        "description": "Error message"
+    },
+    "retry": "Retry",
+    "@retry": {
+        "description": "Retry button text"
+    },
+    "noFilteredShopsAvailable": "No filteredShops available",
+    "@noFilteredShopsAvailable": {
+        "description": "No shops available message"
+    },
+    "claim": "Claim",
+    "@claim": {
+        "description": "Claim button text"
+    },
+    "intro": "Intro",
+    "@intro": {
+        "description": "Intro page title"
+    },
+    "video": "video",
+    "@video": {
+        "description": "Video placeholder text"
+    },
+    "continueButton": "Continue",
+    "@continueButton": {
+        "description": "Continue button text"
+    },
+    "comingSoon": "Coming Soon",
+    "@comingSoon": {
+        "description": "Coming soon text"
+    },
+    "carbonPointsWithSymbol": "Carbon Points ($CC)",
+    "@carbonPointsWithSymbol": {
+        "description": "Carbon points with symbol"
+    },
+    "notificationsEnabled": "Notifications are currently enabled",
+    "@notificationsEnabled": {
+        "description": "Notifications enabled status"
+    },
+    "notificationsDisabled": "Notifications are currently disabled",
+    "@notificationsDisabled": {
+        "description": "Notifications disabled status"
+    },
+    "enable": "Enable",
+    "@enable": {
+        "description": "Enable button text"
+    },
+    "disable": "Disable",
+    "@disable": {
+        "description": "Disable button text"
+    },
+    "notificationsEnabledSuccess": "Notifications enabled successfully",
+    "@notificationsEnabledSuccess": {
+        "description": "Notifications enabled success message"
+    },
+    "notificationsDisabledSuccess": "Notifications disabled successfully",
+    "@notificationsDisabledSuccess": {
+        "description": "Notifications disabled success message"
+    },
+    "failedToUpdateNotificationSettings": "Failed to update notification settings",
+    "@failedToUpdateNotificationSettings": {
+        "description": "Failed to update notification settings error message"
     }
 }

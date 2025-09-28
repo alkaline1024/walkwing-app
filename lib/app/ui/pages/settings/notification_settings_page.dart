@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/notification_settings_controller.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
+import 'package:walkwing/l10n/l10n.dart';
 
 class NotificationSettingsPage extends GetView<NotificationSettingsController> {
   const NotificationSettingsPage({super.key});
@@ -10,8 +11,9 @@ class NotificationSettingsPage extends GetView<NotificationSettingsController> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = context.l10n;
     return MainLayout(
-      title: 'Settings',
+      title: l10n.settings,
       child: ColoredBox(
         color: theme.scaffoldBackgroundColor,
         child: SafeArea(
@@ -44,6 +46,7 @@ class NotificationSettingsPage extends GetView<NotificationSettingsController> {
 
   Widget _buildNotificationCard(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = context.l10n;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(24),
@@ -57,7 +60,7 @@ class NotificationSettingsPage extends GetView<NotificationSettingsController> {
           Row(
             children: [
               Text(
-                'Notifications',
+                l10n.notifications,
                 style: theme.textTheme.headlineSmall?.copyWith(
                   color: theme.colorScheme.onSurface,
                 ),

@@ -21,5 +21,631 @@
   "login": "登录",
   "@login": {
     "description": "登录按钮文本。"
+  },
+  "welcomeTo": "欢迎来到",
+  "@welcomeTo": {
+    "description": "欢迎信息文本"
+  },
+  "walkwing": "WalkWing",
+  "@walkwing": {
+    "description": "应用名称"
+  },
+  "continueWithLine": "使用 Line 继续",
+  "@continueWithLine": {
+    "description": "Line 登录按钮文本"
+  },
+  "continueWithGoogle": "使用 Google 继续",
+  "@continueWithGoogle": {
+    "description": "Google 登录按钮文本"
+  },
+  "signUp": "注册",
+  "@signUp": {
+    "description": "注册按钮文本"
+  },
+  "failedToLogin": "登录失败",
+  "@failedToLogin": {
+    "description": "登录失败时的错误消息"
+  },
+  "email": "邮箱",
+  "@email": {
+    "description": "邮箱字段标签"
+  },
+  "enterYourEmail": "请输入您的邮箱",
+  "@enterYourEmail": {
+    "description": "邮箱字段提示文本"
+  },
+  "password": "密码",
+  "@password": {
+    "description": "密码字段标签"
+  },
+  "enterYourPassword": "请输入您的密码",
+  "@enterYourPassword": {
+    "description": "密码字段提示文本"
+  },
+  "settings": "设置",
+  "@settings": {
+    "description": "设置标题"
+  },
+  "changeLanguages": "更改语言",
+  "@changeLanguages": {
+    "description": "更改语言选项"
+  },
+  "notifications": "通知",
+  "@notifications": {
+    "description": "通知选项"
+  },
+  "termsAndConditions": "条款与条件",
+  "@termsAndConditions": {
+    "description": "条款与条件选项"
+  },
+  "cancel": "取消",
+  "@cancel": {
+    "description": "取消按钮文本"
+  },
+  "error": "错误",
+  "@error": {
+    "description": "错误标签"
+  },
+  "success": "成功",
+  "@success": {
+    "description": "成功标签"
+  },
+  "empty": "空",
+  "@empty": {
+    "description": "空状态文本"
+  },
+  "badge": "徽章",
+  "@badge": {
+    "description": "徽章标签"
+  },
+  "registration": "注册",
+  "@registration": {
+    "description": "注册页面标题"
+  },
+  "account": "账户",
+  "@account": {
+    "description": "账户步骤标题"
+  },
+  "personal": "个人信息",
+  "@personal": {
+    "description": "个人信息步骤标题"
+  },
+  "review": "审核",
+  "@review": {
+    "description": "审核步骤标题"
+  },
+  "back": "返回",
+  "@back": {
+    "description": "返回按钮文本"
+  },
+  "next": "下一步",
+  "@next": {
+    "description": "下一步按钮文本"
+  },
+  "submit": "提交",
+  "@submit": {
+    "description": "提交按钮文本"
+  },
+  "submitting": "提交中...",
+  "@submitting": {
+    "description": "提交中按钮文本"
+  },
+  "username": "用户名",
+  "@username": {
+    "description": "用户名字段标签"
+  },
+  "enterYourUsername": "请输入您的用户名",
+  "@enterYourUsername": {
+    "description": "用户名字段提示文本"
+  },
+  "firstName": "名字",
+  "@firstName": {
+    "description": "名字字段标签"
+  },
+  "enterYourFirstName": "请输入您的名字",
+  "@enterYourFirstName": {
+    "description": "名字字段提示文本"
+  },
+  "lastName": "姓氏",
+  "@lastName": {
+    "description": "姓氏字段标签"
+  },
+  "enterYourLastName": "请输入您的姓氏",
+  "@enterYourLastName": {
+    "description": "姓氏字段提示文本"
+  },
+  "phoneNumber": "电话号码",
+  "@phoneNumber": {
+    "description": "电话号码字段标签"
+  },
+  "enterYourPhoneNumber": "请输入您的电话号码",
+  "@enterYourPhoneNumber": {
+    "description": "电话号码字段提示文本"
+  },
+  "country": "国家",
+  "@country": {
+    "description": "国家字段标签"
+  },
+  "searchCountry": "搜索国家",
+  "@searchCountry": {
+    "description": "搜索国家提示文本"
+  },
+  "province": "省份",
+  "@province": {
+    "description": "省份字段标签"
+  },
+  "district": "地区",
+  "@district": {
+    "description": "地区字段标签"
+  },
+  "subdistrict": "子地区",
+  "@subdistrict": {
+    "description": "子地区字段标签"
+  },
+  "zipCode": "邮政编码",
+  "@zipCode": {
+    "description": "邮政编码字段标签"
+  },
+  "address": "地址",
+  "@address": {
+    "description": "地址字段标签"
+  },
+  "enterYourFullAddress": "请输入您的完整地址",
+  "@enterYourFullAddress": {
+    "description": "地址字段提示文本"
+  },
+  "gender": "性别",
+  "@gender": {
+    "description": "性别字段标签"
+  },
+  "selectGender": "选择性别",
+  "@selectGender": {
+    "description": "性别字段提示文本"
+  },
+  "birthDate": "出生日期",
+  "@birthDate": {
+    "description": "出生日期字段标签"
+  },
+  "birthDateMustBeInThePast": "出生日期必须是过去的日期",
+  "@birthDateMustBeInThePast": {
+    "description": "出生日期验证错误"
+  },
+  "passwordMustHaveDigitUppercaseAndLowercase": "密码必须包含数字、大写字母和小写字母。长度大于8个字符",
+  "@passwordMustHaveDigitUppercaseAndLowercase": {
+    "description": "密码验证错误"
+  },
+  "successfullyRegistered": "注册成功",
+  "@successfullyRegistered": {
+    "description": "注册成功消息"
+  },
+  "continueToOtpVerification": "继续OTP验证",
+  "@continueToOtpVerification": {
+    "description": "注册成功描述"
+  },
+  "failedToRegister": "注册失败",
+  "@failedToRegister": {
+    "description": "注册错误消息"
+  },
+  "history": "历史记录",
+  "@history": {
+    "description": "历史记录页面标题"
+  },
+  "filterByDate": "按日期筛选",
+  "@filterByDate": {
+    "description": "日期筛选标签"
+  },
+  "carbonPoints": "碳积分",
+  "@carbonPoints": {
+    "description": "碳积分类别"
+  },
+  "received": "已收到",
+  "@received": {
+    "description": "历史记录项目的已收到文本"
+  },
+  "home": "首页",
+  "@home": {
+    "description": "首页导航标签"
+  },
+  "campaigns": "活动",
+  "@campaigns": {
+    "description": "活动导航标签"
+  },
+  "challenges": "挑战",
+  "@challenges": {
+    "description": "挑战导航标签"
+  },
+  "gashapons": "扭蛋",
+  "@gashapons": {
+    "description": "扭蛋导航标签"
+  },
+  "shops": "商店",
+  "@shops": {
+    "description": "商店导航标签"
+  },
+  "claimFailed": "领取失败",
+  "@claimFailed": {
+    "description": "领取失败错误消息"
+  },
+  "failedToLoadProfileData": "加载个人资料数据失败",
+  "@failedToLoadProfileData": {
+    "description": "个人资料加载错误消息"
+  },
+  "failedToCaptureImage": "拍摄图片失败",
+  "@failedToCaptureImage": {
+    "description": "图片拍摄错误消息"
+  },
+  "failedToSelectImage": "选择图片失败",
+  "@failedToSelectImage": {
+    "description": "图片选择错误消息"
+  },
+  "profilePictureUpdatedSuccessfully": "头像更新成功",
+  "@profilePictureUpdatedSuccessfully": {
+    "description": "头像更新成功消息"
+  },
+  "failedToUpdateProfilePicture": "更新头像失败",
+  "@failedToUpdateProfilePicture": {
+    "description": "头像更新错误消息"
+  },
+  "failedToUploadProfilePicture": "上传头像失败",
+  "@failedToUploadProfilePicture": {
+    "description": "头像上传错误消息"
+  },
+  "profilePictureRemovedSuccessfully": "头像移除成功",
+  "@profilePictureRemovedSuccessfully": {
+    "description": "头像移除成功消息"
+  },
+  "failedToRemoveProfilePicture": "移除头像失败",
+  "@failedToRemoveProfilePicture": {
+    "description": "头像移除错误消息"
+  },
+  "passwordChangedSuccessfully": "密码更改成功",
+  "@passwordChangedSuccessfully": {
+    "description": "密码更改成功消息"
+  },
+  "failedToChangePassword": "更改密码失败",
+  "@failedToChangePassword": {
+    "description": "密码更改错误消息"
+  },
+  "displayBadgesUpdatedSuccessfully": "显示徽章更新成功",
+  "@displayBadgesUpdatedSuccessfully": {
+    "description": "显示徽章更新成功消息"
+  },
+  "failedToUpdateDisplayBadges": "更新显示徽章失败",
+  "@failedToUpdateDisplayBadges": {
+    "description": "显示徽章更新错误消息"
+  },
+  "failedToLogout": "退出登录失败",
+  "@failedToLogout": {
+    "description": "退出登录错误消息"
+  },
+  "formIsNotInitializedProperly": "表单未正确初始化",
+  "@formIsNotInitializedProperly": {
+    "description": "表单初始化错误消息"
+  },
+  "validationError": "验证错误",
+  "@validationError": {
+    "description": "验证错误标题"
+  },
+  "pleaseFixTheErrorsInTheFormBeforeSaving": "请在保存前修复表单中的错误",
+  "@pleaseFixTheErrorsInTheFormBeforeSaving": {
+    "description": "表单验证错误消息"
+  },
+  "addressInformationUpdatedSuccessfully": "地址信息更新成功",
+  "@addressInformationUpdatedSuccessfully": {
+    "description": "地址更新成功消息"
+  },
+  "failedToUpdateAddressInformation": "更新地址信息失败",
+  "@failedToUpdateAddressInformation": {
+    "description": "地址更新错误消息"
+  },
+  "anUnexpectedErrorOccurred": "发生意外错误",
+  "@anUnexpectedErrorOccurred": {
+    "description": "通用意外错误消息"
+  },
+  "accountInformationUpdatedSuccessfully": "账户信息更新成功",
+  "@accountInformationUpdatedSuccessfully": {
+    "description": "账户更新成功消息"
+  },
+  "failedToUpdateAccountInformation": "更新账户信息失败",
+  "@failedToUpdateAccountInformation": {
+    "description": "账户更新错误消息"
+  },
+  "failedToRequestToRedeemItem": "请求兑换物品失败",
+  "@failedToRequestToRedeemItem": {
+    "description": "物品兑换错误消息"
+  },
+  "failedToRequestToShipItem": "请求发货物品失败",
+  "@failedToRequestToShipItem": {
+    "description": "物品发货错误消息"
+  },
+  "notificationsEnabledSuccessfully": "通知启用成功",
+  "@notificationsEnabledSuccessfully": {
+    "description": "通知启用成功消息"
+  },
+  "notificationsDisabledSuccessfully": "通知禁用成功",
+  "@notificationsDisabledSuccessfully": {
+    "description": "通知禁用成功消息"
+  },
+  "failedToUpdateNotificationSettings": "更新通知设置失败",
+  "@failedToUpdateNotificationSettings": {
+    "description": "通知设置更新错误消息"
+  },
+  "comingSoon": "即将推出",
+  "@comingSoon": {
+    "description": "即将推出消息"
+  },
+  "thisLanguageWillBeAvailableSoon": "此语言即将推出",
+  "@thisLanguageWillBeAvailableSoon": {
+    "description": "语言可用性消息"
+  },
+  "languageChangedSuccessfully": "语言更改成功",
+  "@languageChangedSuccessfully": {
+    "description": "语言更改成功消息"
+  },
+  "failedToChangeLanguage": "更改语言失败",
+  "@failedToChangeLanguage": {
+    "description": "语言更改错误消息"
+  },
+  "selectTag": "选择标签",
+  "@selectTag": {
+    "description": "选择标签模态标题"
+  },
+  "selectAvailableTag": "选择可用标签",
+  "@selectAvailableTag": {
+    "description": "可用标签选择标签"
+  },
+  "tagName": "标签名称",
+  "@tagName": {
+    "description": "标签名称占位符"
+  },
+  "save": "保存",
+  "@save": {
+    "description": "保存按钮文本"
+  },
+  "failedToLoadAvailableTags": "加载可用标签失败",
+  "@failedToLoadAvailableTags": {
+    "description": "标签加载错误消息"
+  },
+  "pleaseSelectATag": "请选择一个标签",
+  "@pleaseSelectATag": {
+    "description": "标签选择验证消息"
+  },
+  "tagUpdatedSuccessfully": "标签更新成功",
+  "@tagUpdatedSuccessfully": {
+    "description": "标签更新成功消息"
+  },
+  "failedToUpdateTag": "更新标签失败",
+  "@failedToUpdateTag": {
+    "description": "标签更新错误消息"
+  },
+  "requiredFieldMarker": " *",
+  "@requiredFieldMarker": {
+    "description": "必填字段星号标记"
+  },
+  "pointsClaimed": "积分已领取!",
+  "@pointsClaimed": {
+    "description": "Points claimed dialog title"
+  },
+  "congratulations": "恭喜!!",
+  "@congratulations": {
+    "description": "Congratulations message"
+  },
+  "youveReceived": "您已获得",
+  "@youveReceived": {
+    "description": "Points received message"
+  },
+  "wwPoints": "$WW 积分",
+  "@wwPoints": {
+    "description": "$WW Points label"
+  },
+  "backToHomepage": "返回首页",
+  "@backToHomepage": {
+    "description": "Back to homepage button"
+  },
+  "welcomeUser": "欢迎 {username}",
+  "@welcomeUser": {
+    "description": "Welcome message",
+    "placeholders": {
+      "username": {
+        "type": "String",
+        "example": "John Doe"
+      }
+    }
+  },
+  "otp": "OTP",
+  "@otp": {
+    "description": "OTP button text"
+  },
+  "todaysSteps": "今日步数",
+  "@todaysSteps": {
+    "description": "Today's steps label"
+  },
+  "canBeConvertedInto": "可转换为",
+  "@canBeConvertedInto": {
+    "description": "Conversion message"
+  },
+  "steps": "步",
+  "@steps": {
+    "description": "Steps unit"
+  },
+  "didYouReceivedYourPointsToday": "您今天收到积分了吗?",
+  "@didYouReceivedYourPointsToday": {
+    "description": "Points claim question"
+  },
+  "claimYourPoints": "领取您的积分",
+  "@claimYourPoints": {
+    "description": "Claim points button"
+  },
+  "missedADayClaimPastPoints": "错过了一天? 领取过去的积分",
+  "@missedADayClaimPastPoints": {
+    "description": "Missed points message"
+  },
+  "claimMissedPoints": "领取错过的积分",
+  "@claimMissedPoints": {
+    "description": "Claim missed points button"
+  },
+  "dailyCarbonReduction": "每日碳减排 (g)",
+  "@dailyCarbonReduction": {
+    "description": "Carbon reduction label"
+  },
+  "caloriesBurnedToday": "今日燃烧卡路里 (Cal)",
+  "@caloriesBurnedToday": {
+    "description": "Calories burned label"
+  },
+  "highlightChallenges": "重点挑战",
+  "@highlightChallenges": {
+    "description": "Highlight challenges section"
+  },
+  "challengeName": "挑战名称",
+  "@challengeName": {
+    "description": "Challenge name placeholder"
+  },
+  "dontMissOutClaimYourPoints": "不要错过! 领取您的积分,\n过去3天",
+  "@dontMissOutClaimYourPoints": {
+    "description": "Missed points dialog message"
+  },
+  "stepWalked": "步行步数",
+  "@stepWalked": {
+    "description": "Step walked label"
+  },
+  "claimed": "已领取",
+  "@claimed": {
+    "description": "Claimed status"
+  },
+  "willReceived": "将获得",
+  "@willReceived": {
+    "description": "Will received message"
+  },
+  "wwPoint": "WW积分",
+  "@wwPoint": {
+    "description": "WW Point singular"
+  },
+  "cannotConvertToWwPoint": "无法转换为WW积分",
+  "@cannotConvertToWwPoint": {
+    "description": "Cannot convert message"
+  },
+  "profile": "个人资料",
+  "@profile": {
+    "description": "Profile page title"
+  },
+  "addBadge": "添加徽章",
+  "@addBadge": {
+    "description": "Add badge text"
+  },
+  "totalSteps": "总步数",
+  "@totalSteps": {
+    "description": "Total steps label"
+  },
+  "accountInformation": "账户信息",
+  "@accountInformation": {
+    "description": "Account information section"
+  },
+  "name": "姓名",
+  "@name": {
+    "description": "Name field label"
+  },
+  "surname": "姓氏",
+  "@surname": {
+    "description": "Surname field label"
+  },
+  "addressInformation": "地址信息",
+  "@addressInformation": {
+    "description": "Address information section"
+  },
+  "addressLine1": "地址行1",
+  "@addressLine1": {
+    "description": "Address line 1 label"
+  },
+  "addressLine2": "地址行2",
+  "@addressLine2": {
+    "description": "Address line 2 label"
+  },
+  "city": "城市",
+  "@city": {
+    "description": "City field label"
+  },
+  "stateProvince": "州/省",
+  "@stateProvince": {
+    "description": "State/Province field label"
+  },
+  "zipPostalCode": "邮政编码",
+  "@zipPostalCode": {
+    "description": "Zip/Postal code field label"
+  },
+  "logout": "退出登录",
+  "@logout": {
+    "description": "Logout button text"
+  },
+  "shop": "商店",
+  "@shop": {
+    "description": "Shop page title"
+  },
+  "whatAreYouLookingFor": "您在寻找什么?",
+  "@whatAreYouLookingFor": {
+    "description": "Shop search placeholder"
+  },
+  "retry": "重试",
+  "@retry": {
+    "description": "Retry button text"
+  },
+  "noFilteredShopsAvailable": "没有可用的筛选商店",
+  "@noFilteredShopsAvailable": {
+    "description": "No shops available message"
+  },
+  "claim": "领取",
+  "@claim": {
+    "description": "Claim button text"
+  },
+  "intro": "介绍",
+  "@intro": {
+    "description": "Intro page title"
+  },
+  "video": "视频",
+  "@video": {
+    "description": "Video placeholder text"
+  },
+  "continueButton": "继续",
+  "@continueButton": {
+    "description": "Continue button text"
+  },
+  "carbonPointsWithSymbol": "碳积分 ($CC)",
+  "@carbonPointsWithSymbol": {
+    "description": "Carbon points with symbol"
+  },
+  "notifications": "通知",
+  "@notifications": {
+    "description": "Notifications header"
+  },
+  "notificationsEnabled": "通知已启用",
+  "@notificationsEnabled": {
+    "description": "Notifications enabled status"
+  },
+  "notificationsDisabled": "通知已禁用",
+  "@notificationsDisabled": {
+    "description": "Notifications disabled status"
+  },
+  "enable": "启用",
+  "@enable": {
+    "description": "Enable button text"
+  },
+  "disable": "禁用",
+  "@disable": {
+    "description": "Disable button text"
+  },
+  "success": "成功",
+  "@success": {
+    "description": "Success message title"
+  },
+  "notificationsEnabledSuccess": "通知启用成功",
+  "@notificationsEnabledSuccess": {
+    "description": "Notifications enabled success message"
+  },
+  "notificationsDisabledSuccess": "通知禁用成功",
+  "@notificationsDisabledSuccess": {
+    "description": "Notifications disabled success message"
+  },
+  "failedToUpdateNotificationSettings": "无法更新通知设置",
+  "@failedToUpdateNotificationSettings": {
+    "description": "Failed to update notification settings error message"
   }
 }

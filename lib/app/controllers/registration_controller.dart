@@ -9,6 +9,7 @@ import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/exception_helper.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
+import 'package:walkwing/l10n/l10n.dart';
 
 class RegistrationController extends GetxController {
   RegistrationController({
@@ -200,8 +201,8 @@ class RegistrationController extends GetxController {
   ) async {
     if (result is Ok) {
       Get.snackbar(
-        'Successfully registered',
-        'Continue to OTP verification',
+        context.l10n.successfullyRegistered,
+        context.l10n.continueToOtpVerification,
         snackPosition: SnackPosition.BOTTOM,
         backgroundColor: Theme.of(context).colorScheme.primary,
       );
@@ -209,7 +210,7 @@ class RegistrationController extends GetxController {
       await Get.offAllNamed(AppRoutes.HOME);
     } else if (result is Error) {
       Get.snackbar(
-        'Failed to Register',
+        context.l10n.failedToRegister,
         exceptionToMessage(result.error),
         snackPosition: SnackPosition.BOTTOM,
         backgroundColor: Theme.of(context).colorScheme.error,

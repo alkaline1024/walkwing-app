@@ -123,6 +123,918 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Login'**
   String get login;
+
+  /// Welcome message text
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to'**
+  String get welcomeTo;
+
+  /// App name
+  ///
+  /// In en, this message translates to:
+  /// **'WalkWing'**
+  String get walkwing;
+
+  /// Login with Line button text
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Line'**
+  String get continueWithLine;
+
+  /// Login with Google button text
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get continueWithGoogle;
+
+  /// Sign up button text
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Up'**
+  String get signUp;
+
+  /// Error message when login fails
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to Login'**
+  String get failedToLogin;
+
+  /// Email field label
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// Email field hint text
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email'**
+  String get enterYourEmail;
+
+  /// Password field label
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// Password field hint text
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get enterYourPassword;
+
+  /// Settings title
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// Change languages option
+  ///
+  /// In en, this message translates to:
+  /// **'Change Languages'**
+  String get changeLanguages;
+
+  /// Notifications option
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifications;
+
+  /// Terms and conditions option
+  ///
+  /// In en, this message translates to:
+  /// **'Terms & Conditions'**
+  String get termsAndConditions;
+
+  /// Cancel button text
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// Success label
+  ///
+  /// In en, this message translates to:
+  /// **'Success'**
+  String get success;
+
+  /// Empty state text
+  ///
+  /// In en, this message translates to:
+  /// **'Empty'**
+  String get empty;
+
+  /// Badge label
+  ///
+  /// In en, this message translates to:
+  /// **'Badge'**
+  String get badge;
+
+  /// Registration page title
+  ///
+  /// In en, this message translates to:
+  /// **'Registration'**
+  String get registration;
+
+  /// Account step title
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get account;
+
+  /// Personal step title
+  ///
+  /// In en, this message translates to:
+  /// **'Personal'**
+  String get personal;
+
+  /// Review step title
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get review;
+
+  /// Back button text
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// Next button text
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// Submit button text
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get submit;
+
+  /// Submitting button text
+  ///
+  /// In en, this message translates to:
+  /// **'Submitting...'**
+  String get submitting;
+
+  /// Username field label
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get username;
+
+  /// Username field hint text
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your username'**
+  String get enterYourUsername;
+
+  /// First name field label
+  ///
+  /// In en, this message translates to:
+  /// **'First Name'**
+  String get firstName;
+
+  /// First name field hint text
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your first name'**
+  String get enterYourFirstName;
+
+  /// Last name field label
+  ///
+  /// In en, this message translates to:
+  /// **'Last Name'**
+  String get lastName;
+
+  /// Last name field hint text
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your last name'**
+  String get enterYourLastName;
+
+  /// Phone number field label
+  ///
+  /// In en, this message translates to:
+  /// **'Phone Number'**
+  String get phoneNumber;
+
+  /// Phone number field hint text
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your phone number'**
+  String get enterYourPhoneNumber;
+
+  /// Country field label
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get country;
+
+  /// Search country hint text
+  ///
+  /// In en, this message translates to:
+  /// **'Search country'**
+  String get searchCountry;
+
+  /// Province field label
+  ///
+  /// In en, this message translates to:
+  /// **'Province'**
+  String get province;
+
+  /// District field label
+  ///
+  /// In en, this message translates to:
+  /// **'District'**
+  String get district;
+
+  /// Subdistrict field label
+  ///
+  /// In en, this message translates to:
+  /// **'Subdistrict'**
+  String get subdistrict;
+
+  /// Zip code field label
+  ///
+  /// In en, this message translates to:
+  /// **'Zip Code'**
+  String get zipCode;
+
+  /// Address field label
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get address;
+
+  /// Address field hint text
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your full address'**
+  String get enterYourFullAddress;
+
+  /// Gender field label
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get gender;
+
+  /// Gender field hint text
+  ///
+  /// In en, this message translates to:
+  /// **'Select Gender'**
+  String get selectGender;
+
+  /// Birth date field label
+  ///
+  /// In en, this message translates to:
+  /// **'Birth Date'**
+  String get birthDate;
+
+  /// Birth date validation error
+  ///
+  /// In en, this message translates to:
+  /// **'Birth date must be in the past'**
+  String get birthDateMustBeInThePast;
+
+  /// Password validation error
+  ///
+  /// In en, this message translates to:
+  /// **'Password must have digit, uppercase and lowercase. Great than 8 characters'**
+  String get passwordMustHaveDigitUppercaseAndLowercase;
+
+  /// Registration success message
+  ///
+  /// In en, this message translates to:
+  /// **'Successfully registered'**
+  String get successfullyRegistered;
+
+  /// Registration success description
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to OTP verification'**
+  String get continueToOtpVerification;
+
+  /// Registration error message
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to Register'**
+  String get failedToRegister;
+
+  /// History page title
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get history;
+
+  /// Date filter label
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by date'**
+  String get filterByDate;
+
+  /// Carbon points category
+  ///
+  /// In en, this message translates to:
+  /// **'Carbon points'**
+  String get carbonPoints;
+
+  /// Received text for history items
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get received;
+
+  /// Home navigation label
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get home;
+
+  /// Campaigns navigation label
+  ///
+  /// In en, this message translates to:
+  /// **'Campaigns'**
+  String get campaigns;
+
+  /// Challenges navigation label
+  ///
+  /// In en, this message translates to:
+  /// **'Challenges'**
+  String get challenges;
+
+  /// Gashapons navigation label
+  ///
+  /// In en, this message translates to:
+  /// **'Gashapons'**
+  String get gashapons;
+
+  /// Shops navigation label
+  ///
+  /// In en, this message translates to:
+  /// **'Shops'**
+  String get shops;
+
+  /// Profile load error message
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load profile data'**
+  String get failedToLoadProfileData;
+
+  /// Image capture error message
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to capture image'**
+  String get failedToCaptureImage;
+
+  /// Image selection error message
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to select image'**
+  String get failedToSelectImage;
+
+  /// Profile picture update success message
+  ///
+  /// In en, this message translates to:
+  /// **'Profile picture updated successfully'**
+  String get profilePictureUpdatedSuccessfully;
+
+  /// Profile picture update error message
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to update profile picture'**
+  String get failedToUpdateProfilePicture;
+
+  /// Profile picture upload error message
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to upload profile picture'**
+  String get failedToUploadProfilePicture;
+
+  /// Profile picture removal success message
+  ///
+  /// In en, this message translates to:
+  /// **'Profile picture removed successfully'**
+  String get profilePictureRemovedSuccessfully;
+
+  /// Profile picture removal error message
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to remove profile picture'**
+  String get failedToRemoveProfilePicture;
+
+  /// Password change success message
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed successfully'**
+  String get passwordChangedSuccessfully;
+
+  /// Password change error message
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to change password'**
+  String get failedToChangePassword;
+
+  /// Display badges update success message
+  ///
+  /// In en, this message translates to:
+  /// **'Display badges updated successfully'**
+  String get displayBadgesUpdatedSuccessfully;
+
+  /// Display badges update error message
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to update display badges'**
+  String get failedToUpdateDisplayBadges;
+
+  /// Logout error message
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to logout'**
+  String get failedToLogout;
+
+  /// Form initialization error message
+  ///
+  /// In en, this message translates to:
+  /// **'Form is not initialized properly'**
+  String get formIsNotInitializedProperly;
+
+  /// Validation error title
+  ///
+  /// In en, this message translates to:
+  /// **'Validation Error'**
+  String get validationError;
+
+  /// Form validation error message
+  ///
+  /// In en, this message translates to:
+  /// **'Please fix the errors in the form before saving'**
+  String get pleaseFixTheErrorsInTheFormBeforeSaving;
+
+  /// Address update success message
+  ///
+  /// In en, this message translates to:
+  /// **'Address information updated successfully'**
+  String get addressInformationUpdatedSuccessfully;
+
+  /// Address update error message
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to update address information'**
+  String get failedToUpdateAddressInformation;
+
+  /// Generic unexpected error message
+  ///
+  /// In en, this message translates to:
+  /// **'An unexpected error occurred'**
+  String get anUnexpectedErrorOccurred;
+
+  /// Account update success message
+  ///
+  /// In en, this message translates to:
+  /// **'Account information updated successfully'**
+  String get accountInformationUpdatedSuccessfully;
+
+  /// Account update error message
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to update account information'**
+  String get failedToUpdateAccountInformation;
+
+  /// Item redemption error message
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to request to redeem item'**
+  String get failedToRequestToRedeemItem;
+
+  /// Item shipping error message
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to request to ship item'**
+  String get failedToRequestToShipItem;
+
+  /// Notifications enabled success message
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications enabled successfully'**
+  String get notificationsEnabledSuccessfully;
+
+  /// Notifications disabled success message
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications disabled successfully'**
+  String get notificationsDisabledSuccessfully;
+
+  /// Language availability message
+  ///
+  /// In en, this message translates to:
+  /// **'This language will be available soon'**
+  String get thisLanguageWillBeAvailableSoon;
+
+  /// Language change success message
+  ///
+  /// In en, this message translates to:
+  /// **'Language changed successfully'**
+  String get languageChangedSuccessfully;
+
+  /// Language change error message
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to change language'**
+  String get failedToChangeLanguage;
+
+  /// Select tag modal title
+  ///
+  /// In en, this message translates to:
+  /// **'Select Tag'**
+  String get selectTag;
+
+  /// Available tag selection label
+  ///
+  /// In en, this message translates to:
+  /// **'Select Available Tag'**
+  String get selectAvailableTag;
+
+  /// Tag name placeholder
+  ///
+  /// In en, this message translates to:
+  /// **'Tag Name'**
+  String get tagName;
+
+  /// Save button text
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// Tag loading error message
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load available tags'**
+  String get failedToLoadAvailableTags;
+
+  /// Tag selection validation message
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a tag'**
+  String get pleaseSelectATag;
+
+  /// Tag update success message
+  ///
+  /// In en, this message translates to:
+  /// **'Tag updated successfully'**
+  String get tagUpdatedSuccessfully;
+
+  /// Tag update error message
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to update tag'**
+  String get failedToUpdateTag;
+
+  /// Required field asterisk marker
+  ///
+  /// In en, this message translates to:
+  /// **' *'**
+  String get requiredFieldMarker;
+
+  /// Points claimed dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Points Claimed!'**
+  String get pointsClaimed;
+
+  /// Congratulations message
+  ///
+  /// In en, this message translates to:
+  /// **'Congratulations!!'**
+  String get congratulations;
+
+  /// Points received message
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve received'**
+  String get youveReceived;
+
+  /// $WW Points label
+  ///
+  /// In en, this message translates to:
+  /// **'\$WW Points'**
+  String get wwPoints;
+
+  /// Back to homepage button
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Homepage'**
+  String get backToHomepage;
+
+  /// Claim failed error message
+  ///
+  /// In en, this message translates to:
+  /// **'Claim Failed'**
+  String get claimFailed;
+
+  /// Welcome message
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome {username}'**
+  String welcomeUser(String username);
+
+  /// OTP button text
+  ///
+  /// In en, this message translates to:
+  /// **'OTP'**
+  String get otp;
+
+  /// Today's steps label
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Steps'**
+  String get todaysSteps;
+
+  /// Conversion message
+  ///
+  /// In en, this message translates to:
+  /// **'Can be converted into'**
+  String get canBeConvertedInto;
+
+  /// Steps unit
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get steps;
+
+  /// Points claim question
+  ///
+  /// In en, this message translates to:
+  /// **'Did you received your points today?'**
+  String get didYouReceivedYourPointsToday;
+
+  /// Claim points button
+  ///
+  /// In en, this message translates to:
+  /// **'Claim your points'**
+  String get claimYourPoints;
+
+  /// Missed points message
+  ///
+  /// In en, this message translates to:
+  /// **'Missed a day? Claim past points'**
+  String get missedADayClaimPastPoints;
+
+  /// Claim missed points button
+  ///
+  /// In en, this message translates to:
+  /// **'Claim Missed Points'**
+  String get claimMissedPoints;
+
+  /// Carbon reduction label
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Carbon Reduction (g)'**
+  String get dailyCarbonReduction;
+
+  /// Calories burned label
+  ///
+  /// In en, this message translates to:
+  /// **'Calories Burned Today (Cal)'**
+  String get caloriesBurnedToday;
+
+  /// Highlight challenges section
+  ///
+  /// In en, this message translates to:
+  /// **'Highlight Challenges'**
+  String get highlightChallenges;
+
+  /// Challenge name placeholder
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge Name'**
+  String get challengeName;
+
+  /// Missed points dialog message
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t miss out! Claim your points,\nfor the last 3 days.'**
+  String get dontMissOutClaimYourPoints;
+
+  /// Step walked label
+  ///
+  /// In en, this message translates to:
+  /// **'Step Walked'**
+  String get stepWalked;
+
+  /// Claimed status
+  ///
+  /// In en, this message translates to:
+  /// **'Claimed'**
+  String get claimed;
+
+  /// Will received message
+  ///
+  /// In en, this message translates to:
+  /// **'Will received'**
+  String get willReceived;
+
+  /// $WW Point singular
+  ///
+  /// In en, this message translates to:
+  /// **'\$WW Point'**
+  String get wwPoint;
+
+  /// Cannot convert message
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot convert to \$WW Point'**
+  String get cannotConvertToWwPoint;
+
+  /// Profile page title
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profile;
+
+  /// Add badge text
+  ///
+  /// In en, this message translates to:
+  /// **'Add Badge'**
+  String get addBadge;
+
+  /// Total steps label
+  ///
+  /// In en, this message translates to:
+  /// **'Total Steps'**
+  String get totalSteps;
+
+  /// Account information section
+  ///
+  /// In en, this message translates to:
+  /// **'Account Information'**
+  String get accountInformation;
+
+  /// Name field label
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get name;
+
+  /// Surname field label
+  ///
+  /// In en, this message translates to:
+  /// **'Surname'**
+  String get surname;
+
+  /// Address information section
+  ///
+  /// In en, this message translates to:
+  /// **'Address Information'**
+  String get addressInformation;
+
+  /// Address line 1 label
+  ///
+  /// In en, this message translates to:
+  /// **'Address Line 1'**
+  String get addressLine1;
+
+  /// Address line 2 label
+  ///
+  /// In en, this message translates to:
+  /// **'Address Line 2'**
+  String get addressLine2;
+
+  /// City field label
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get city;
+
+  /// State/Province field label
+  ///
+  /// In en, this message translates to:
+  /// **'State / Province'**
+  String get stateProvince;
+
+  /// Zip/Postal code field label
+  ///
+  /// In en, this message translates to:
+  /// **'Zip / Postal Code'**
+  String get zipPostalCode;
+
+  /// Logout button text
+  ///
+  /// In en, this message translates to:
+  /// **'Logout'**
+  String get logout;
+
+  /// Shop page title
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get shop;
+
+  /// Shop search placeholder
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s you looking for?'**
+  String get whatAreYouLookingFor;
+
+  /// Error message
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get error;
+
+  /// Retry button text
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No shops available message
+  ///
+  /// In en, this message translates to:
+  /// **'No filteredShops available'**
+  String get noFilteredShopsAvailable;
+
+  /// Claim button text
+  ///
+  /// In en, this message translates to:
+  /// **'Claim'**
+  String get claim;
+
+  /// Intro page title
+  ///
+  /// In en, this message translates to:
+  /// **'Intro'**
+  String get intro;
+
+  /// Video placeholder text
+  ///
+  /// In en, this message translates to:
+  /// **'video'**
+  String get video;
+
+  /// Continue button text
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueButton;
+
+  /// Coming soon text
+  ///
+  /// In en, this message translates to:
+  /// **'Coming Soon'**
+  String get comingSoon;
+
+  /// Carbon points with symbol
+  ///
+  /// In en, this message translates to:
+  /// **'Carbon Points (\$CC)'**
+  String get carbonPointsWithSymbol;
+
+  /// Notifications enabled status
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are currently enabled'**
+  String get notificationsEnabled;
+
+  /// Notifications disabled status
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are currently disabled'**
+  String get notificationsDisabled;
+
+  /// Enable button text
+  ///
+  /// In en, this message translates to:
+  /// **'Enable'**
+  String get enable;
+
+  /// Disable button text
+  ///
+  /// In en, this message translates to:
+  /// **'Disable'**
+  String get disable;
+
+  /// Notifications enabled success message
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications enabled successfully'**
+  String get notificationsEnabledSuccess;
+
+  /// Notifications disabled success message
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications disabled successfully'**
+  String get notificationsDisabledSuccess;
+
+  /// Failed to update notification settings error message
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to update notification settings'**
+  String get failedToUpdateNotificationSettings;
 }
 
 class _AppLocalizationsDelegate

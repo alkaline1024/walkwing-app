@@ -21,5 +21,639 @@
     "login": "เข้าสู่ระบบ",
     "@login": {
         "description": "Text for the login button."
+    },
+    "welcomeTo": "ยินดีต้อนรับสู่",
+    "@welcomeTo": {
+        "description": "Welcome message text"
+    },
+    "walkwing": "WalkWing",
+    "@walkwing": {
+        "description": "App name"
+    },
+    "continueWithLine": "ดำเนินการต่อด้วย Line",
+    "@continueWithLine": {
+        "description": "Login with Line button text"
+    },
+    "continueWithGoogle": "ดำเนินการต่อด้วย Google",
+    "@continueWithGoogle": {
+        "description": "Login with Google button text"
+    },
+    "signUp": "สมัครสมาชิก",
+    "@signUp": {
+        "description": "Sign up button text"
+    },
+    "failedToLogin": "เข้าสู่ระบบไม่สำเร็จ",
+    "@failedToLogin": {
+        "description": "Error message when login fails"
+    },
+    "email": "อีเมล",
+    "@email": {
+        "description": "Email field label"
+    },
+    "enterYourEmail": "กรอกอีเมลของคุณ",
+    "@enterYourEmail": {
+        "description": "Email field hint text"
+    },
+    "password": "รหัสผ่าน",
+    "@password": {
+        "description": "Password field label"
+    },
+    "enterYourPassword": "กรอกรหัสผ่านของคุณ",
+    "@enterYourPassword": {
+        "description": "Password field hint text"
+    },
+    "settings": "การตั้งค่า",
+    "@settings": {
+        "description": "Settings title"
+    },
+    "changeLanguages": "เปลี่ยนภาษา",
+    "@changeLanguages": {
+        "description": "Change languages option"
+    },
+    "notifications": "การแจ้งเตือน",
+    "@notifications": {
+        "description": "Notifications option"
+    },
+    "termsAndConditions": "ข้อกำหนดและเงื่อนไข",
+    "@termsAndConditions": {
+        "description": "Terms and conditions option"
+    },
+    "cancel": "ยกเลิก",
+    "@cancel": {
+        "description": "Cancel button text"
+    },
+    "error": "ข้อผิดพลาด",
+    "@error": {
+        "description": "Error label"
+    },
+    "success": "สำเร็จ",
+    "@success": {
+        "description": "Success label"
+    },
+    "empty": "ว่าง",
+    "@empty": {
+        "description": "Empty state text"
+    },
+    "badge": "ป้าย",
+    "@badge": {
+        "description": "Badge label"
+    },
+    "registration": "การลงทะเบียน",
+    "@registration": {
+        "description": "Registration page title"
+    },
+    "account": "บัญชี",
+    "@account": {
+        "description": "Account step title"
+    },
+    "personal": "ข้อมูลส่วนบุคคล",
+    "@personal": {
+        "description": "Personal step title"
+    },
+    "review": "ตรวจสอบ",
+    "@review": {
+        "description": "Review step title"
+    },
+    "back": "กลับ",
+    "@back": {
+        "description": "Back button text"
+    },
+    "next": "ถัดไป",
+    "@next": {
+        "description": "Next button text"
+    },
+    "submit": "ส่ง",
+    "@submit": {
+        "description": "Submit button text"
+    },
+    "submitting": "กำลังส่ง...",
+    "@submitting": {
+        "description": "Submitting button text"
+    },
+    "username": "ชื่อผู้ใช้",
+    "@username": {
+        "description": "Username field label"
+    },
+    "enterYourUsername": "กรอกชื่อผู้ใช้ของคุณ",
+    "@enterYourUsername": {
+        "description": "Username field hint text"
+    },
+    "firstName": "ชื่อจริง",
+    "@firstName": {
+        "description": "First name field label"
+    },
+    "enterYourFirstName": "กรอกชื่อจริงของคุณ",
+    "@enterYourFirstName": {
+        "description": "First name field hint text"
+    },
+    "lastName": "นามสกุล",
+    "@lastName": {
+        "description": "Last name field label"
+    },
+    "enterYourLastName": "กรอกนามสกุลของคุณ",
+    "@enterYourLastName": {
+        "description": "Last name field hint text"
+    },
+    "phoneNumber": "หมายเลขโทรศัพท์",
+    "@phoneNumber": {
+        "description": "Phone number field label"
+    },
+    "enterYourPhoneNumber": "กรอกหมายเลขโทรศัพท์ของคุณ",
+    "@enterYourPhoneNumber": {
+        "description": "Phone number field hint text"
+    },
+    "country": "ประเทศ",
+    "@country": {
+        "description": "Country field label"
+    },
+    "searchCountry": "ค้นหาประเทศ",
+    "@searchCountry": {
+        "description": "Search country hint text"
+    },
+    "province": "จังหวัด",
+    "@province": {
+        "description": "Province field label"
+    },
+    "district": "อำเภอ",
+    "@district": {
+        "description": "District field label"
+    },
+    "subdistrict": "ตำบล",
+    "@subdistrict": {
+        "description": "Subdistrict field label"
+    },
+    "zipCode": "รหัสไปรษณีย์",
+    "@zipCode": {
+        "description": "Zip code field label"
+    },
+    "address": "ที่อยู่",
+    "@address": {
+        "description": "Address field label"
+    },
+    "enterYourFullAddress": "กรอกที่อยู่ของคุณ",
+    "@enterYourFullAddress": {
+        "description": "Address field hint text"
+    },
+    "gender": "เพศ",
+    "@gender": {
+        "description": "Gender field label"
+    },
+    "selectGender": "เลือกเพศ",
+    "@selectGender": {
+        "description": "Gender field hint text"
+    },
+    "birthDate": "วันเกิด",
+    "@birthDate": {
+        "description": "Birth date field label"
+    },
+    "birthDateMustBeInThePast": "วันเกิดต้องเป็นวันที่ผ่านมาแล้ว",
+    "@birthDateMustBeInThePast": {
+        "description": "Birth date validation error"
+    },
+    "passwordMustHaveDigitUppercaseAndLowercase": "รหัสผ่านต้องมีตัวเลข ตัวพิมพ์ใหญ่ และตัวพิมพ์เล็ก มากกว่า 8 ตัวอักษร",
+    "@passwordMustHaveDigitUppercaseAndLowercase": {
+        "description": "Password validation error"
+    },
+    "successfullyRegistered": "ลงทะเบียนสำเร็จ",
+    "@successfullyRegistered": {
+        "description": "Registration success message"
+    },
+    "continueToOtpVerification": "ดำเนินการต่อเพื่อยืนยัน OTP",
+    "@continueToOtpVerification": {
+        "description": "Registration success description"
+    },
+    "failedToRegister": "ลงทะเบียนไม่สำเร็จ",
+    "@failedToRegister": {
+        "description": "Registration error message"
+    },
+    "history": "ประวัติ",
+    "@history": {
+        "description": "History page title"
+    },
+    "filterByDate": "กรองตามวันที่",
+    "@filterByDate": {
+        "description": "Date filter label"
+    },
+    "carbonPoints": "คะแนนคาร์บอน",
+    "@carbonPoints": {
+        "description": "Carbon points category"
+    },
+    "received": "ได้รับ",
+    "@received": {
+        "description": "Received text for history items"
+    },
+    "home": "หน้าหลัก",
+    "@home": {
+        "description": "Home navigation label"
+    },
+    "campaigns": "แคมเปญ",
+    "@campaigns": {
+        "description": "Campaigns navigation label"
+    },
+    "challenges": "ความท้าทาย",
+    "@challenges": {
+        "description": "Challenges navigation label"
+    },
+    "gashapons": "กาชาปอง",
+    "@gashapons": {
+        "description": "Gashapons navigation label"
+    },
+    "shops": "ร้านค้า",
+    "@shops": {
+        "description": "Shops navigation label"
+    },
+    "failedToLoadProfileData": "โหลดข้อมูลโปรไฟล์ไม่สำเร็จ",
+    "@failedToLoadProfileData": {
+        "description": "Profile load error message"
+    },
+    "failedToCaptureImage": "ถ่ายภาพไม่สำเร็จ",
+    "@failedToCaptureImage": {
+        "description": "Image capture error message"
+    },
+    "failedToSelectImage": "เลือกภาพไม่สำเร็จ",
+    "@failedToSelectImage": {
+        "description": "Image selection error message"
+    },
+    "profilePictureUpdatedSuccessfully": "อัปเดตรูปโปรไฟล์สำเร็จ",
+    "@profilePictureUpdatedSuccessfully": {
+        "description": "Profile picture update success message"
+    },
+    "failedToUpdateProfilePicture": "อัปเดตรูปโปรไฟล์ไม่สำเร็จ",
+    "@failedToUpdateProfilePicture": {
+        "description": "Profile picture update error message"
+    },
+    "failedToUploadProfilePicture": "อัปโหลดรูปโปรไฟล์ไม่สำเร็จ",
+    "@failedToUploadProfilePicture": {
+        "description": "Profile picture upload error message"
+    },
+    "profilePictureRemovedSuccessfully": "ลบรูปโปรไฟล์สำเร็จ",
+    "@profilePictureRemovedSuccessfully": {
+        "description": "Profile picture removal success message"
+    },
+    "failedToRemoveProfilePicture": "ลบรูปโปรไฟล์ไม่สำเร็จ",
+    "@failedToRemoveProfilePicture": {
+        "description": "Profile picture removal error message"
+    },
+    "passwordChangedSuccessfully": "เปลี่ยนรหัสผ่านสำเร็จ",
+    "@passwordChangedSuccessfully": {
+        "description": "Password change success message"
+    },
+    "failedToChangePassword": "เปลี่ยนรหัสผ่านไม่สำเร็จ",
+    "@failedToChangePassword": {
+        "description": "Password change error message"
+    },
+    "displayBadgesUpdatedSuccessfully": "อัปเดตป้ายแสดงผลสำเร็จ",
+    "@displayBadgesUpdatedSuccessfully": {
+        "description": "Display badges update success message"
+    },
+    "failedToUpdateDisplayBadges": "อัปเดตป้ายแสดงผลไม่สำเร็จ",
+    "@failedToUpdateDisplayBadges": {
+        "description": "Display badges update error message"
+    },
+    "failedToLogout": "ออกจากระบบไม่สำเร็จ",
+    "@failedToLogout": {
+        "description": "Logout error message"
+    },
+    "formIsNotInitializedProperly": "ฟอร์มไม่ได้เริ่มต้นอย่างถูกต้อง",
+    "@formIsNotInitializedProperly": {
+        "description": "Form initialization error message"
+    },
+    "validationError": "ข้อผิดพลาดในการตรวจสอบ",
+    "@validationError": {
+        "description": "Validation error title"
+    },
+    "pleaseFixTheErrorsInTheFormBeforeSaving": "กรุณาแก้ไขข้อผิดพลาดในฟอร์มก่อนบันทึก",
+    "@pleaseFixTheErrorsInTheFormBeforeSaving": {
+        "description": "Form validation error message"
+    },
+    "addressInformationUpdatedSuccessfully": "อัปเดตข้อมูลที่อยู่สำเร็จ",
+    "@addressInformationUpdatedSuccessfully": {
+        "description": "Address update success message"
+    },
+    "failedToUpdateAddressInformation": "อัปเดตข้อมูลที่อยู่ไม่สำเร็จ",
+    "@failedToUpdateAddressInformation": {
+        "description": "Address update error message"
+    },
+    "anUnexpectedErrorOccurred": "เกิดข้อผิดพลาดที่ไม่คาดคิด",
+    "@anUnexpectedErrorOccurred": {
+        "description": "Generic unexpected error message"
+    },
+    "accountInformationUpdatedSuccessfully": "อัปเดตข้อมูลบัญชีสำเร็จ",
+    "@accountInformationUpdatedSuccessfully": {
+        "description": "Account update success message"
+    },
+    "failedToUpdateAccountInformation": "อัปเดตข้อมูลบัญชีไม่สำเร็จ",
+    "@failedToUpdateAccountInformation": {
+        "description": "Account update error message"
+    },
+    "failedToRequestToRedeemItem": "ขอแลกไอเทมไม่สำเร็จ",
+    "@failedToRequestToRedeemItem": {
+        "description": "Item redemption error message"
+    },
+    "failedToRequestToShipItem": "ขอจัดส่งไอเทมไม่สำเร็จ",
+    "@failedToRequestToShipItem": {
+        "description": "Item shipping error message"
+    },
+    "notificationsEnabledSuccessfully": "เปิดการแจ้งเตือนสำเร็จ",
+    "@notificationsEnabledSuccessfully": {
+        "description": "Notifications enabled success message"
+    },
+    "notificationsDisabledSuccessfully": "ปิดการแจ้งเตือนสำเร็จ",
+    "@notificationsDisabledSuccessfully": {
+        "description": "Notifications disabled success message"
+    },
+    "failedToUpdateNotificationSettings": "อัปเดตการตั้งค่าการแจ้งเตือนไม่สำเร็จ",
+    "@failedToUpdateNotificationSettings": {
+        "description": "Notification settings update error message"
+    },
+    "thisLanguageWillBeAvailableSoon": "ภาษานี้จะพร้อมใช้งานเร็วๆ นี้",
+    "@thisLanguageWillBeAvailableSoon": {
+        "description": "Language availability message"
+    },
+    "languageChangedSuccessfully": "เปลี่ยนภาษาสำเร็จ",
+    "@languageChangedSuccessfully": {
+        "description": "Language change success message"
+    },
+    "failedToChangeLanguage": "เปลี่ยนภาษาไม่สำเร็จ",
+    "@failedToChangeLanguage": {
+        "description": "Language change error message"
+    },
+    "selectTag": "เลือกป้าย",
+    "@selectTag": {
+        "description": "Select tag modal title"
+    },
+    "selectAvailableTag": "เลือกป้ายที่มีอยู่",
+    "@selectAvailableTag": {
+        "description": "Available tag selection label"
+    },
+    "tagName": "ชื่อป้าย",
+    "@tagName": {
+        "description": "Tag name placeholder"
+    },
+    "save": "บันทึก",
+    "@save": {
+        "description": "Save button text"
+    },
+    "failedToLoadAvailableTags": "โหลดป้ายที่มีอยู่ไม่สำเร็จ",
+    "@failedToLoadAvailableTags": {
+        "description": "Tag loading error message"
+    },
+    "pleaseSelectATag": "กรุณาเลือกป้าย",
+    "@pleaseSelectATag": {
+        "description": "Tag selection validation message"
+    },
+    "tagUpdatedSuccessfully": "อัปเดตป้ายสำเร็จ",
+    "@tagUpdatedSuccessfully": {
+        "description": "Tag update success message"
+    },
+    "failedToUpdateTag": "อัปเดตป้ายไม่สำเร็จ",
+    "@failedToUpdateTag": {
+        "description": "Tag update error message"
+    },
+    "requiredFieldMarker": " *",
+    "@requiredFieldMarker": {
+        "description": "Required field asterisk marker"
+    },
+    "pointsClaimed": "ได้รับคะแนนแล้ว!",
+    "@pointsClaimed": {
+        "description": "Points claimed dialog title"
+    },
+    "congratulations": "ยินดีด้วย!!",
+    "@congratulations": {
+        "description": "Congratulations message"
+    },
+    "youveReceived": "คุณได้รับ",
+    "@youveReceived": {
+        "description": "Points received message"
+    },
+    "wwPoints": "คะแนน $WW",
+    "@wwPoints": {
+        "description": "$WW Points label"
+    },
+    "backToHomepage": "กลับสู่หน้าหลัก",
+    "@backToHomepage": {
+        "description": "Back to homepage button"
+    },
+    "claimFailed": "เคลมไม่สำเร็จ",
+    "@claimFailed": {
+        "description": "Claim failed error message"
+    },
+    "welcomeUser": "ยินดีต้อนรับ {username}",
+    "@welcomeUser": {
+        "description": "Welcome message",
+        "placeholders": {
+            "username": {
+                "type": "String",
+                "example": "John Doe"
+            }
+        }
+    },
+    "otp": "OTP",
+    "@otp": {
+        "description": "OTP button text"
+    },
+    "todaysSteps": "จำนวนก้าวเดินวันนี้",
+    "@todaysSteps": {
+        "description": "Today's steps label"
+    },
+    "canBeConvertedInto": "สามารถแปลงเป็น",
+    "@canBeConvertedInto": {
+        "description": "Conversion message"
+    },
+    "steps": "ก้าว",
+    "@steps": {
+        "description": "Steps unit"
+    },
+    "didYouReceivedYourPointsToday": "คุณได้รับคะแนนวันนี้หรือยัง?",
+    "@didYouReceivedYourPointsToday": {
+        "description": "Points claim question"
+    },
+    "claimYourPoints": "รับคะแนนของคุณ",
+    "@claimYourPoints": {
+        "description": "Claim points button"
+    },
+    "missedADayClaimPastPoints": "ลิมรับเหรียญ? รับคะแนนที่ผ่านมา",
+    "@missedADayClaimPastPoints": {
+        "description": "Missed points message"
+    },
+    "claimMissedPoints": "รับคะแนนที่พลาด",
+    "@claimMissedPoints": {
+        "description": "Claim missed points button"
+    },
+    "dailyCarbonReduction": "การลดคาร์บอนรายวัน (g)",
+    "@dailyCarbonReduction": {
+        "description": "Carbon reduction label"
+    },
+    "caloriesBurnedToday": "แคลอรี่ที่เผาผลาญวันนี้ (Cal)",
+    "@caloriesBurnedToday": {
+        "description": "Calories burned label"
+    },
+    "highlightChallenges": "ความท้าทายเด่น",
+    "@highlightChallenges": {
+        "description": "Highlight challenges section"
+    },
+    "challengeName": "ชื่อความท้าทาย",
+    "@challengeName": {
+        "description": "Challenge name placeholder"
+    },
+    "dontMissOutClaimYourPoints": "อย่าพลาด! รับคะแนนของคุณ,\nสำหรับ 3 วันที่ผ่านมา",
+    "@dontMissOutClaimYourPoints": {
+        "description": "Missed points dialog message"
+    },
+    "stepWalked": "ก้าวเดิน",
+    "@stepWalked": {
+        "description": "Step walked label"
+    },
+    "claimed": "รับแล้ว",
+    "@claimed": {
+        "description": "Claimed status"
+    },
+    "willReceived": "จะได้รับ",
+    "@willReceived": {
+        "description": "Will received message"
+    },
+    "wwPoint": "คะแนน $WW",
+    "@wwPoint": {
+        "description": "$WW Point singular"
+    },
+    "cannotConvertToWwPoint": "ไม่สามารถแปลงเป็นคะแนน WW",
+    "@cannotConvertToWwPoint": {
+        "description": "Cannot convert message"
+    },
+    "profile": "โปรไฟล์",
+    "@profile": {
+        "description": "Profile page title"
+    },
+    "addBadge": "เพิ่มป้าย",
+    "@addBadge": {
+        "description": "Add badge text"
+    },
+    "totalSteps": "ก้าวเดินทั้งหมด",
+    "@totalSteps": {
+        "description": "Total steps label"
+    },
+    "accountInformation": "ข้อมูลบัญชี",
+    "@accountInformation": {
+        "description": "Account information section"
+    },
+    "name": "ชื่อ",
+    "@name": {
+        "description": "Name field label"
+    },
+    "surname": "นามสกุล",
+    "@surname": {
+        "description": "Surname field label"
+    },
+    "addressInformation": "ข้อมูลที่อยู่",
+    "@addressInformation": {
+        "description": "Address information section"
+    },
+    "addressLine1": "ที่อยู่บรรทัดที่ 1",
+    "@addressLine1": {
+        "description": "Address line 1 label"
+    },
+    "addressLine2": "ที่อยู่บรรทัดที่ 2",
+    "@addressLine2": {
+        "description": "Address line 2 label"
+    },
+    "city": "เมือง",
+    "@city": {
+        "description": "City field label"
+    },
+    "stateProvince": "รัฐ / จังหวัด",
+    "@stateProvince": {
+        "description": "State/Province field label"
+    },
+    "zipPostalCode": "รหัสไปรษณีย์",
+    "@zipPostalCode": {
+        "description": "Zip/Postal code field label"
+    },
+    "logout": "ออกจากระบบ",
+    "@logout": {
+        "description": "Logout button text"
+    },
+    "shop": "ร้านค้า",
+    "@shop": {
+        "description": "Shop page title"
+    },
+    "whatAreYouLookingFor": "คุณกำลังมองหาอะไร?",
+    "@whatAreYouLookingFor": {
+        "description": "Shop search placeholder"
+    },
+    "retry": "ลองใหม่",
+    "@retry": {
+        "description": "Retry button text"
+    },
+    "noFilteredShopsAvailable": "ไม่มีร้านค้าที่กรองแล้ว",
+    "@noFilteredShopsAvailable": {
+        "description": "No shops available message"
+    },
+    "claim": "รับ",
+    "@claim": {
+        "description": "Claim button text"
+    },
+    "intro": "แนะนำ",
+    "@intro": {
+        "description": "Intro page title"
+    },
+    "video": "วิดีโอ",
+    "@video": {
+        "description": "Video placeholder text"
+    },
+    "continueButton": "ดำเนินการต่อ",
+    "@continueButton": {
+        "description": "Continue button text"
+    },
+    "comingSoon": "เร็วๆ นี้",
+    "@comingSoon": {
+        "description": "Coming soon text"
+    },
+    "wwPointsShort": "คะแนน WW",
+    "@wwPointsShort": {
+        "description": "WW Points short label"
+    },
+    "wwPointsTitle": "คะแนน WW",
+    "@wwPointsTitle": {
+        "description": "WW Points title"
+    },
+    "carbonPointsWithSymbol": "คะแนนคาร์บอน ($CC)",
+    "@carbonPointsWithSymbol": {
+        "description": "Carbon points with symbol"
+    },
+    "notifications": "การแจ้งเตือน",
+    "@notifications": {
+        "description": "Notifications header"
+    },
+    "notificationsEnabled": "การแจ้งเตือนเปิดใช้งานอยู่",
+    "@notificationsEnabled": {
+        "description": "Notifications enabled status"
+    },
+    "notificationsDisabled": "การแจ้งเตือนปิดใช้งานอยู่",
+    "@notificationsDisabled": {
+        "description": "Notifications disabled status"
+    },
+    "enable": "เปิดใช้งาน",
+    "@enable": {
+        "description": "Enable button text"
+    },
+    "disable": "ปิดใช้งาน",
+    "@disable": {
+        "description": "Disable button text"
+    },
+    "success": "สำเร็จ",
+    "@success": {
+        "description": "Success message title"
+    },
+    "notificationsEnabledSuccess": "เปิดใช้งานการแจ้งเตือนสำเร็จ",
+    "@notificationsEnabledSuccess": {
+        "description": "Notifications enabled success message"
+    },
+    "notificationsDisabledSuccess": "ปิดใช้งานการแจ้งเตือนสำเร็จ",
+    "@notificationsDisabledSuccess": {
+        "description": "Notifications disabled success message"
+    },
+    "failedToUpdateNotificationSettings": "ไม่สามารถอัปเดตการตั้งค่าการแจ้งเตือนได้",
+    "@failedToUpdateNotificationSettings": {
+        "description": "Failed to update notification settings error message"
     }
 }

@@ -4,6 +4,7 @@ import 'package:walkwing/app/controllers/shop_controller.dart';
 import 'package:walkwing/app/data/models/shop_models.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
+import 'package:walkwing/l10n/l10n.dart';
 
 export 'shop_page.dart';
 
@@ -12,9 +13,10 @@ class ShopPage extends GetView<ShopController> {
 
   @override
   Widget build(BuildContext context) {
-    return const MainLayout(
-      title: 'Shop',
-      child: Column(
+    final l10n = context.l10n;
+    return MainLayout(
+      title: l10n.shop,
+      child: const Column(
         children: [
           Expanded(
             child: SafeArea(
@@ -50,10 +52,11 @@ class _ShopSearchBar extends GetView<ShopController> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return TextField(
       onChanged: (value) => controller.searchQuery = value,
       decoration: InputDecoration(
-        hintText: "What's you looking for?",
+        hintText: l10n.whatAreYouLookingFor,
         hintStyle: const TextStyle(color: Color(0xFFF7F9FB), fontSize: 14),
         prefixIcon: const Icon(Icons.search, color: Colors.white),
         filled: true,
@@ -147,12 +150,12 @@ class _ShopGrid extends GetView<ShopController> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                'Error: ${controller.error}',
+                '${context.l10n.error}: ${controller.error}',
                 style: const TextStyle(color: Colors.red),
               ),
               ElevatedButton(
                 onPressed: () => controller.loadShops(),
-                child: const Text('Retry'),
+                child: Text(context.l10n.retry),
               ),
             ],
           ),
@@ -160,10 +163,10 @@ class _ShopGrid extends GetView<ShopController> {
       }
 
       if (controller.filteredShops.isEmpty) {
-        return const Center(
+        return Center(
           child: Text(
-            'No filteredShops available',
-            style: TextStyle(color: Colors.white),
+            context.l10n.noFilteredShopsAvailable,
+            style: const TextStyle(color: Colors.white),
           ),
         );
       }

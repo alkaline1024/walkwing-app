@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/user_profile_controller.dart';
+import 'package:walkwing/l10n/l10n.dart';
 
 class SettingsModal extends StatelessWidget {
   const SettingsModal({super.key});
@@ -9,6 +10,7 @@ class SettingsModal extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.find<UserProfileController>();
     final theme = Theme.of(context);
+    final l10n = context.l10n;
 
     return Container(
       decoration: BoxDecoration(
@@ -24,7 +26,7 @@ class SettingsModal extends StatelessWidget {
         children: [
           // Title
           Text(
-            'Settings',
+            l10n.settings,
             style: theme.textTheme.headlineSmall?.copyWith(
               color: theme.colorScheme.onSurface,
             ),
@@ -38,7 +40,7 @@ class SettingsModal extends StatelessWidget {
               _buildOption(
                 context: context,
                 icon: Icons.language,
-                title: 'Change Languages',
+                title: l10n.changeLanguages,
                 onTap: () {
                   Get.back();
                   controller.navigateToLanguageSettings();
@@ -49,7 +51,7 @@ class SettingsModal extends StatelessWidget {
               _buildOption(
                 context: context,
                 icon: Icons.notifications,
-                title: 'Notifications',
+                title: l10n.notifications,
                 onTap: () {
                   Get.back();
                   controller.navigateToNotifications();
@@ -60,7 +62,7 @@ class SettingsModal extends StatelessWidget {
               _buildOption(
                 context: context,
                 icon: Icons.description,
-                title: 'Terms & Conditions',
+                title: l10n.termsAndConditions,
                 onTap: () {
                   Get.back();
                   controller.navigateToTermsAndConditions();
@@ -85,7 +87,7 @@ class SettingsModal extends StatelessWidget {
                 ),
               ),
               child: Text(
-                'Cancel',
+                l10n.cancel,
                 style: theme.textTheme.headlineSmall?.copyWith(
                   color: theme.colorScheme.onError,
                 ),

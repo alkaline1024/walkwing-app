@@ -61,11 +61,12 @@ class _HeaderText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = context.l10n;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          'Welcome to',
+          l10n.welcomeTo,
           style: GoogleFonts.staatliches(
             color: theme.colorScheme.primary,
             fontSize: 24,
@@ -74,7 +75,7 @@ class _HeaderText extends StatelessWidget {
           ),
         ),
         Text(
-          'WalkWing',
+          l10n.walkwing,
           style: GoogleFonts.staatliches(
             color: theme.colorScheme.primary,
             fontSize: 48,
@@ -109,7 +110,7 @@ class _LoginButtonList extends GetView<UsernameLoginController> {
       print('Google Sign-In failed: $error');
       if (context.mounted) {
         Get.snackbar(
-          'Failed to Login',
+          context.l10n.failedToLogin,
           exceptionToMessage(error),
           snackPosition: SnackPosition.BOTTOM,
           backgroundColor: Theme.of(context).colorScheme.error,
@@ -149,17 +150,17 @@ class _LoginButtonList extends GetView<UsernameLoginController> {
         //   onPressed: () {},
         // ),
         _LoginButton(
-          text: 'Continue with Line',
+          text: l10n.continueWithLine,
           icon: CupertinoIcons.padlock_solid,
           onPressed: () {},
         ),
         _LoginButton(
-          text: 'Continue with Google',
+          text: l10n.continueWithGoogle,
           icon: CupertinoIcons.padlock_solid,
           onPressed: () async => _authenticateWithGoogle(context),
         ),
         _LoginButton(
-          text: 'Sign Up',
+          text: l10n.signUp,
           icon: CupertinoIcons.person_add_solid,
           onPressed: () async => await Get.toNamed(AppRoutes.REGISTRATION),
         ),

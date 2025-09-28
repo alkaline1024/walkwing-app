@@ -21,4 +21,467 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get login => 'เข้าสู่ระบบ';
+
+  @override
+  String get welcomeTo => 'ยินดีต้อนรับสู่';
+
+  @override
+  String get walkwing => 'WalkWing';
+
+  @override
+  String get continueWithLine => 'ดำเนินการต่อด้วย Line';
+
+  @override
+  String get continueWithGoogle => 'ดำเนินการต่อด้วย Google';
+
+  @override
+  String get signUp => 'สมัครสมาชิก';
+
+  @override
+  String get failedToLogin => 'เข้าสู่ระบบไม่สำเร็จ';
+
+  @override
+  String get email => 'อีเมล';
+
+  @override
+  String get enterYourEmail => 'กรอกอีเมลของคุณ';
+
+  @override
+  String get password => 'รหัสผ่าน';
+
+  @override
+  String get enterYourPassword => 'กรอกรหัสผ่านของคุณ';
+
+  @override
+  String get settings => 'การตั้งค่า';
+
+  @override
+  String get changeLanguages => 'เปลี่ยนภาษา';
+
+  @override
+  String get notifications => 'การแจ้งเตือน';
+
+  @override
+  String get termsAndConditions => 'ข้อกำหนดและเงื่อนไข';
+
+  @override
+  String get cancel => 'ยกเลิก';
+
+  @override
+  String get success => 'สำเร็จ';
+
+  @override
+  String get empty => 'ว่าง';
+
+  @override
+  String get badge => 'ป้าย';
+
+  @override
+  String get registration => 'การลงทะเบียน';
+
+  @override
+  String get account => 'บัญชี';
+
+  @override
+  String get personal => 'ข้อมูลส่วนบุคคล';
+
+  @override
+  String get review => 'ตรวจสอบ';
+
+  @override
+  String get back => 'กลับ';
+
+  @override
+  String get next => 'ถัดไป';
+
+  @override
+  String get submit => 'ส่ง';
+
+  @override
+  String get submitting => 'กำลังส่ง...';
+
+  @override
+  String get username => 'ชื่อผู้ใช้';
+
+  @override
+  String get enterYourUsername => 'กรอกชื่อผู้ใช้ของคุณ';
+
+  @override
+  String get firstName => 'ชื่อจริง';
+
+  @override
+  String get enterYourFirstName => 'กรอกชื่อจริงของคุณ';
+
+  @override
+  String get lastName => 'นามสกุล';
+
+  @override
+  String get enterYourLastName => 'กรอกนามสกุลของคุณ';
+
+  @override
+  String get phoneNumber => 'หมายเลขโทรศัพท์';
+
+  @override
+  String get enterYourPhoneNumber => 'กรอกหมายเลขโทรศัพท์ของคุณ';
+
+  @override
+  String get country => 'ประเทศ';
+
+  @override
+  String get searchCountry => 'ค้นหาประเทศ';
+
+  @override
+  String get province => 'จังหวัด';
+
+  @override
+  String get district => 'อำเภอ';
+
+  @override
+  String get subdistrict => 'ตำบล';
+
+  @override
+  String get zipCode => 'รหัสไปรษณีย์';
+
+  @override
+  String get address => 'ที่อยู่';
+
+  @override
+  String get enterYourFullAddress => 'กรอกที่อยู่ของคุณ';
+
+  @override
+  String get gender => 'เพศ';
+
+  @override
+  String get selectGender => 'เลือกเพศ';
+
+  @override
+  String get birthDate => 'วันเกิด';
+
+  @override
+  String get birthDateMustBeInThePast => 'วันเกิดต้องเป็นวันที่ผ่านมาแล้ว';
+
+  @override
+  String get passwordMustHaveDigitUppercaseAndLowercase =>
+      'รหัสผ่านต้องมีตัวเลข ตัวพิมพ์ใหญ่ และตัวพิมพ์เล็ก มากกว่า 8 ตัวอักษร';
+
+  @override
+  String get successfullyRegistered => 'ลงทะเบียนสำเร็จ';
+
+  @override
+  String get continueToOtpVerification => 'ดำเนินการต่อเพื่อยืนยัน OTP';
+
+  @override
+  String get failedToRegister => 'ลงทะเบียนไม่สำเร็จ';
+
+  @override
+  String get history => 'ประวัติ';
+
+  @override
+  String get filterByDate => 'กรองตามวันที่';
+
+  @override
+  String get carbonPoints => 'คะแนนคาร์บอน';
+
+  @override
+  String get received => 'ได้รับ';
+
+  @override
+  String get home => 'หน้าหลัก';
+
+  @override
+  String get campaigns => 'แคมเปญ';
+
+  @override
+  String get challenges => 'ความท้าทาย';
+
+  @override
+  String get gashapons => 'กาชาปอง';
+
+  @override
+  String get shops => 'ร้านค้า';
+
+  @override
+  String get failedToLoadProfileData => 'โหลดข้อมูลโปรไฟล์ไม่สำเร็จ';
+
+  @override
+  String get failedToCaptureImage => 'ถ่ายภาพไม่สำเร็จ';
+
+  @override
+  String get failedToSelectImage => 'เลือกภาพไม่สำเร็จ';
+
+  @override
+  String get profilePictureUpdatedSuccessfully => 'อัปเดตรูปโปรไฟล์สำเร็จ';
+
+  @override
+  String get failedToUpdateProfilePicture => 'อัปเดตรูปโปรไฟล์ไม่สำเร็จ';
+
+  @override
+  String get failedToUploadProfilePicture => 'อัปโหลดรูปโปรไฟล์ไม่สำเร็จ';
+
+  @override
+  String get profilePictureRemovedSuccessfully => 'ลบรูปโปรไฟล์สำเร็จ';
+
+  @override
+  String get failedToRemoveProfilePicture => 'ลบรูปโปรไฟล์ไม่สำเร็จ';
+
+  @override
+  String get passwordChangedSuccessfully => 'เปลี่ยนรหัสผ่านสำเร็จ';
+
+  @override
+  String get failedToChangePassword => 'เปลี่ยนรหัสผ่านไม่สำเร็จ';
+
+  @override
+  String get displayBadgesUpdatedSuccessfully => 'อัปเดตป้ายแสดงผลสำเร็จ';
+
+  @override
+  String get failedToUpdateDisplayBadges => 'อัปเดตป้ายแสดงผลไม่สำเร็จ';
+
+  @override
+  String get failedToLogout => 'ออกจากระบบไม่สำเร็จ';
+
+  @override
+  String get formIsNotInitializedProperly => 'ฟอร์มไม่ได้เริ่มต้นอย่างถูกต้อง';
+
+  @override
+  String get validationError => 'ข้อผิดพลาดในการตรวจสอบ';
+
+  @override
+  String get pleaseFixTheErrorsInTheFormBeforeSaving =>
+      'กรุณาแก้ไขข้อผิดพลาดในฟอร์มก่อนบันทึก';
+
+  @override
+  String get addressInformationUpdatedSuccessfully =>
+      'อัปเดตข้อมูลที่อยู่สำเร็จ';
+
+  @override
+  String get failedToUpdateAddressInformation => 'อัปเดตข้อมูลที่อยู่ไม่สำเร็จ';
+
+  @override
+  String get anUnexpectedErrorOccurred => 'เกิดข้อผิดพลาดที่ไม่คาดคิด';
+
+  @override
+  String get accountInformationUpdatedSuccessfully => 'อัปเดตข้อมูลบัญชีสำเร็จ';
+
+  @override
+  String get failedToUpdateAccountInformation => 'อัปเดตข้อมูลบัญชีไม่สำเร็จ';
+
+  @override
+  String get failedToRequestToRedeemItem => 'ขอแลกไอเทมไม่สำเร็จ';
+
+  @override
+  String get failedToRequestToShipItem => 'ขอจัดส่งไอเทมไม่สำเร็จ';
+
+  @override
+  String get notificationsEnabledSuccessfully => 'เปิดการแจ้งเตือนสำเร็จ';
+
+  @override
+  String get notificationsDisabledSuccessfully => 'ปิดการแจ้งเตือนสำเร็จ';
+
+  @override
+  String get thisLanguageWillBeAvailableSoon => 'ภาษานี้จะพร้อมใช้งานเร็วๆ นี้';
+
+  @override
+  String get languageChangedSuccessfully => 'เปลี่ยนภาษาสำเร็จ';
+
+  @override
+  String get failedToChangeLanguage => 'เปลี่ยนภาษาไม่สำเร็จ';
+
+  @override
+  String get selectTag => 'เลือกป้าย';
+
+  @override
+  String get selectAvailableTag => 'เลือกป้ายที่มีอยู่';
+
+  @override
+  String get tagName => 'ชื่อป้าย';
+
+  @override
+  String get save => 'บันทึก';
+
+  @override
+  String get failedToLoadAvailableTags => 'โหลดป้ายที่มีอยู่ไม่สำเร็จ';
+
+  @override
+  String get pleaseSelectATag => 'กรุณาเลือกป้าย';
+
+  @override
+  String get tagUpdatedSuccessfully => 'อัปเดตป้ายสำเร็จ';
+
+  @override
+  String get failedToUpdateTag => 'อัปเดตป้ายไม่สำเร็จ';
+
+  @override
+  String get requiredFieldMarker => ' *';
+
+  @override
+  String get pointsClaimed => 'ได้รับคะแนนแล้ว!';
+
+  @override
+  String get congratulations => 'ยินดีด้วย!!';
+
+  @override
+  String get youveReceived => 'คุณได้รับ';
+
+  @override
+  String get wwPoints => 'คะแนน \$WW';
+
+  @override
+  String get backToHomepage => 'กลับสู่หน้าหลัก';
+
+  @override
+  String get claimFailed => 'เคลมไม่สำเร็จ';
+
+  @override
+  String welcomeUser(String username) {
+    return 'ยินดีต้อนรับ $username';
+  }
+
+  @override
+  String get otp => 'OTP';
+
+  @override
+  String get todaysSteps => 'จำนวนก้าวเดินวันนี้';
+
+  @override
+  String get canBeConvertedInto => 'สามารถแปลงเป็น';
+
+  @override
+  String get steps => 'ก้าว';
+
+  @override
+  String get didYouReceivedYourPointsToday => 'คุณได้รับคะแนนวันนี้หรือยัง?';
+
+  @override
+  String get claimYourPoints => 'รับคะแนนของคุณ';
+
+  @override
+  String get missedADayClaimPastPoints => 'ลิมรับเหรียญ? รับคะแนนที่ผ่านมา';
+
+  @override
+  String get claimMissedPoints => 'รับคะแนนที่พลาด';
+
+  @override
+  String get dailyCarbonReduction => 'การลดคาร์บอนรายวัน (g)';
+
+  @override
+  String get caloriesBurnedToday => 'แคลอรี่ที่เผาผลาญวันนี้ (Cal)';
+
+  @override
+  String get highlightChallenges => 'ความท้าทายเด่น';
+
+  @override
+  String get challengeName => 'ชื่อความท้าทาย';
+
+  @override
+  String get dontMissOutClaimYourPoints =>
+      'อย่าพลาด! รับคะแนนของคุณ,\nสำหรับ 3 วันที่ผ่านมา';
+
+  @override
+  String get stepWalked => 'ก้าวเดิน';
+
+  @override
+  String get claimed => 'รับแล้ว';
+
+  @override
+  String get willReceived => 'จะได้รับ';
+
+  @override
+  String get wwPoint => 'คะแนน \$WW';
+
+  @override
+  String get cannotConvertToWwPoint => 'ไม่สามารถแปลงเป็นคะแนน WW';
+
+  @override
+  String get profile => 'โปรไฟล์';
+
+  @override
+  String get addBadge => 'เพิ่มป้าย';
+
+  @override
+  String get totalSteps => 'ก้าวเดินทั้งหมด';
+
+  @override
+  String get accountInformation => 'ข้อมูลบัญชี';
+
+  @override
+  String get name => 'ชื่อ';
+
+  @override
+  String get surname => 'นามสกุล';
+
+  @override
+  String get addressInformation => 'ข้อมูลที่อยู่';
+
+  @override
+  String get addressLine1 => 'ที่อยู่บรรทัดที่ 1';
+
+  @override
+  String get addressLine2 => 'ที่อยู่บรรทัดที่ 2';
+
+  @override
+  String get city => 'เมือง';
+
+  @override
+  String get stateProvince => 'รัฐ / จังหวัด';
+
+  @override
+  String get zipPostalCode => 'รหัสไปรษณีย์';
+
+  @override
+  String get logout => 'ออกจากระบบ';
+
+  @override
+  String get shop => 'ร้านค้า';
+
+  @override
+  String get whatAreYouLookingFor => 'คุณกำลังมองหาอะไร?';
+
+  @override
+  String get error => 'ข้อผิดพลาด';
+
+  @override
+  String get retry => 'ลองใหม่';
+
+  @override
+  String get noFilteredShopsAvailable => 'ไม่มีร้านค้าที่กรองแล้ว';
+
+  @override
+  String get claim => 'รับ';
+
+  @override
+  String get intro => 'แนะนำ';
+
+  @override
+  String get video => 'วิดีโอ';
+
+  @override
+  String get continueButton => 'ดำเนินการต่อ';
+
+  @override
+  String get comingSoon => 'เร็วๆ นี้';
+
+  @override
+  String get carbonPointsWithSymbol => 'คะแนนคาร์บอน (\$CC)';
+
+  @override
+  String get notificationsEnabled => 'การแจ้งเตือนเปิดใช้งานอยู่';
+
+  @override
+  String get notificationsDisabled => 'การแจ้งเตือนปิดใช้งานอยู่';
+
+  @override
+  String get enable => 'เปิดใช้งาน';
+
+  @override
+  String get disable => 'ปิดใช้งาน';
+
+  @override
+  String get notificationsEnabledSuccess => 'เปิดใช้งานการแจ้งเตือนสำเร็จ';
+
+  @override
+  String get notificationsDisabledSuccess => 'ปิดใช้งานการแจ้งเตือนสำเร็จ';
+
+  @override
+  String get failedToUpdateNotificationSettings =>
+      'ไม่สามารถอัปเดตการตั้งค่าการแจ้งเตือนได้';
 }

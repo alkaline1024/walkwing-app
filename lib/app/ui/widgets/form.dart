@@ -4,6 +4,7 @@ import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:walkwing/app/ui/theme/colors.dart';
+import 'package:walkwing/l10n/l10n.dart';
 
 class AppTextFormField extends StatelessWidget {
   const AppTextFormField({
@@ -50,7 +51,8 @@ class AppTextFormField extends StatelessWidget {
           children: [
             Text(label.capitalizeFirst!),
             if (required)
-              const Text(' *', style: TextStyle(color: Colors.red))
+              Text(context.l10n.requiredFieldMarker,
+                  style: const TextStyle(color: Colors.red))
             else
               const SizedBox(),
           ],
@@ -130,7 +132,8 @@ class AppDropdownButtonFormField<T> extends StatelessWidget {
               style: const TextStyle(color: Colors.white),
             ),
             if (required)
-              const Text(' *', style: TextStyle(color: Colors.red))
+              Text(context.l10n.requiredFieldMarker,
+                  style: const TextStyle(color: Colors.red))
             else
               const SizedBox(),
           ],
@@ -229,7 +232,8 @@ class AppDateTimePickerFormField extends StatelessWidget {
               style: const TextStyle(color: Colors.white),
             ),
             if (required)
-              const Text(' *', style: TextStyle(color: Colors.red))
+              Text(context.l10n.requiredFieldMarker,
+                  style: const TextStyle(color: Colors.red))
             else
               const SizedBox(),
           ],

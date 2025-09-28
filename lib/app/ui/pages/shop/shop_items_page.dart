@@ -7,6 +7,7 @@ import 'package:walkwing/app/controllers/shop_items_controller.dart';
 import 'package:walkwing/app/data/models/shop_models.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
+import 'package:walkwing/l10n/l10n.dart';
 
 export 'shop_items_page.dart';
 
@@ -15,9 +16,10 @@ class ShopItemsPage extends GetView<ShopItemsController> {
 
   @override
   Widget build(BuildContext context) {
-    return const MainLayout(
-      title: 'Shops',
-      child: Column(
+    final l10n = context.l10n;
+    return MainLayout(
+      title: l10n.shop,
+      child: const Column(
         spacing: 10,
         children: [
           Padding(
@@ -50,12 +52,13 @@ class _ShopSearchBar extends GetView<ShopItemsController> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 16),
       child: TextField(
         onChanged: (value) => controller.selectedCategoryIndex = value,
         decoration: InputDecoration(
-          hintText: "What's you looking for?",
+          hintText: l10n.whatAreYouLookingFor,
           hintStyle: const TextStyle(color: Color(0xFFF7F9FB), fontSize: 14),
           prefixIcon: const Icon(Icons.search, color: Colors.white),
           filled: true,
@@ -79,6 +82,7 @@ class _BalanceDisplay extends GetView<ShopItemsController> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -90,7 +94,7 @@ class _BalanceDisplay extends GetView<ShopItemsController> {
         const SizedBox(width: 8),
         Obx(
           () => Text(
-            'Balance ${controller.userBalance.value} \$WW Points',
+            'Balance ${controller.userBalance.value} ${l10n.wwPoints}',
             style: const TextStyle(
               color: Color(0xFFF7F9FB),
               fontSize: 20,

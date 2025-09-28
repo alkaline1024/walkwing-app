@@ -13,11 +13,13 @@ import 'package:walkwing/app/ui/widgets/button.dart';
 import 'package:walkwing/app/ui/widgets/user_avatar.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
+import 'package:walkwing/l10n/l10n.dart';
 
 class HomePage extends GetView<HomeController> {
   const HomePage({super.key});
 
   Future<void> _claimPoints(BuildContext context) async {
+    final l10n = context.l10n;
     unawaited(
       Get.dialog(
         const Center(child: CircularProgressIndicator()),
@@ -31,26 +33,27 @@ class HomePage extends GetView<HomeController> {
     if (result is Ok<int>) {
       final points = result.value;
       await Get.defaultDialog(
-        title: 'Points Claimed!',
+        title: l10n.pointsClaimed,
         barrierDismissible: false,
         backgroundColor: Theme.of(context).colorScheme.surface,
         contentPadding: const EdgeInsets.all(16),
         content: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text(
-              'Congratulations!!',
-              style: TextStyle(fontSize: 16),
+            Text(
+              l10n.congratulations,
+              style: const TextStyle(fontSize: 16),
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Text(
-                  "You've received ",
-                  style: TextStyle(fontSize: 16),
-                ),
                 Text(
-                  '$points WW Points',
+                  l10n.youveReceived,
+                  style: const TextStyle(fontSize: 16),
+                ),
+                const Text(' '),
+                Text(
+                  '$points ${l10n.wwPoints}',
                   style: TextStyle(
                     color: Theme.of(context).colorScheme.primary,
                     fontSize: 16,
@@ -61,13 +64,13 @@ class HomePage extends GetView<HomeController> {
           ],
         ),
         confirm: SubmitButton(
-          title: 'Back to Homepage',
+          title: l10n.backToHomepage,
           onPressed: () => Get.back(closeOverlays: true),
         ),
       );
     } else if (result is Error<int>) {
       Get.snackbar(
-        'Claim Failed',
+        l10n.claimFailed,
         result.error.toString(),
         snackPosition: SnackPosition.BOTTOM,
         backgroundColor: Theme.of(context).colorScheme.error,
@@ -77,9 +80,9 @@ class HomePage extends GetView<HomeController> {
 
   @override
   Widget build(BuildContext context) {
-    Theme.of(context);
+    final l10n = context.l10n;
     return MainLayout(
-      title: 'Home',
+      title: l10n.home,
       child: ColoredBox(
         color: Colors.white, // Set screen background to white
         child: RefreshIndicator(
@@ -137,7 +140,9 @@ class HomePage extends GetView<HomeController> {
                                   const SizedBox(width: 12),
                                   Obx(
                                     () => Text(
-                                      'Welcome, ${controller.username}',
+                                      l10n.welcomeUser(
+                                        controller.username.value,
+                                      ),
                                       style: const TextStyle(
                                         fontSize: 14,
                                         color: Colors.white,
@@ -146,7 +151,7 @@ class HomePage extends GetView<HomeController> {
                                   ),
                                   TextButton(
                                     onPressed: () => Get.toNamed(AppRoutes.OTP),
-                                    child: const Text('OTP'),
+                                    child: Text(l10n.otp),
                                   ),
                                 ],
                               ),
@@ -157,9 +162,9 @@ class HomePage extends GetView<HomeController> {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        const Text(
-                                          "Today's Steps",
-                                          style: TextStyle(
+                                        Text(
+                                          l10n.todaysSteps,
+                                          style: const TextStyle(
                                             fontSize: 24,
                                             color: Colors.white,
                                           ),
@@ -179,13 +184,14 @@ class HomePage extends GetView<HomeController> {
                                         const SizedBox(height: 4),
                                         Row(
                                           children: [
-                                            const Text(
-                                              'Can be converted into ',
+                                            Text(
+                                              l10n.canBeConvertedInto,
                                             ),
+                                            const Text(' '),
                                             Obx(
                                               () => Text(
-                                                '${controller.claimablePointsToday}'
-                                                'WW Points (\u0024WW)',
+                                                '${controller.claimablePointsToday} '
+                                                '${l10n.wwPoints}',
                                                 style: const TextStyle(
                                                   fontSize: 14,
                                                   color: Color(0xFF01DF71),
@@ -207,9 +213,9 @@ class HomePage extends GetView<HomeController> {
                               Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  const Text(
-                                    'Did you received your points today?',
-                                    style: TextStyle(
+                                  Text(
+                                    l10n.didYouReceivedYourPointsToday,
+                                    style: const TextStyle(
                                       fontSize: 14,
                                       color: Colors.white,
                                     ),
@@ -217,7 +223,7 @@ class HomePage extends GetView<HomeController> {
                                   Obx(
                                     () => SubmitButton(
                                       icon: const Icon(Icons.waving_hand_sharp),
-                                      title: 'Claim your points',
+                                      title: l10n.claimYourPoints,
                                       enabled:
                                           controller.claimablePointsToday > 0,
                                       onPressed: () => _claimPoints(context),
@@ -249,15 +255,15 @@ class HomePage extends GetView<HomeController> {
                                   child: Row(
                                     spacing: 16,
                                     children: [
-                                      const Expanded(
+                                      Expanded(
                                         child: Text(
-                                          'Missed a day? Claim past points',
-                                          style: TextStyle(fontSize: 12),
+                                          l10n.missedADayClaimPastPoints,
+                                          style: const TextStyle(fontSize: 12),
                                         ),
                                       ),
                                       Obx(() {
                                         return SubmitButton(
-                                          title: 'Claim Missed Points',
+                                          title: l10n.claimMissedPoints,
                                           fontSize: 14,
                                           enabled: controller
                                               .missedPointsController
@@ -285,7 +291,7 @@ class HomePage extends GetView<HomeController> {
                                 children: [
                                   Obx(
                                     () => _StatCard(
-                                      title: r'WW Points ($WW)',
+                                      title: l10n.wwPoints,
                                       value:
                                           controller.wwPoints.value.toString(),
                                       icon: Icons.monetization_on,
@@ -300,7 +306,7 @@ class HomePage extends GetView<HomeController> {
                                   ),
                                   Obx(
                                     () => _StatCard(
-                                      title: 'Daily Carbon Reduction (g)',
+                                      title: l10n.dailyCarbonReduction,
                                       value: controller.carbonReduction.value
                                           .toStringAsFixed(1),
                                       icon: Icons.eco,
@@ -316,7 +322,7 @@ class HomePage extends GetView<HomeController> {
                                   ),
                                   Obx(
                                     () => _StatCard(
-                                      title: 'Carbon Points (\u0024CC)',
+                                      title: l10n.carbonPointsWithSymbol,
                                       value: controller.carbonPoints.value
                                           .toStringAsFixed(1),
                                       icon: Icons.monetization_on,
@@ -331,7 +337,7 @@ class HomePage extends GetView<HomeController> {
                                   ),
                                   Obx(
                                     () => _StatCard(
-                                      title: 'Calories Burned Today (Cal)',
+                                      title: l10n.caloriesBurnedToday,
                                       value: controller.calories.value
                                           .toStringAsFixed(1),
                                       icon: Icons.local_fire_department,
@@ -394,9 +400,9 @@ class HomePage extends GetView<HomeController> {
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const Text(
-                                    'Highlight Challenges',
-                                    style: TextStyle(
+                                  Text(
+                                    l10n.highlightChallenges,
+                                    style: const TextStyle(
                                       fontSize: 18,
                                       color: Color(0xFF010516),
                                     ),
@@ -409,10 +415,10 @@ class HomePage extends GetView<HomeController> {
                                       color: Colors.grey[200],
                                       borderRadius: BorderRadius.circular(16),
                                     ),
-                                    child: const Center(
+                                    child: Center(
                                       child: Text(
-                                        'Challenge Name',
-                                        style: TextStyle(
+                                        l10n.challengeName,
+                                        style: const TextStyle(
                                           fontSize: 14,
                                           color: Color(0xFF010516),
                                         ),
@@ -550,6 +556,7 @@ class MissedPointsDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Dialog(
       backgroundColor: Theme.of(context).colorScheme.surface,
       child: Padding(
@@ -563,13 +570,13 @@ class MissedPointsDialog extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Padding(
-                  padding: EdgeInsets.only(bottom: 12),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
                   child: Center(
                     child: Text(
-                      "Don't miss out! Claim your points,\nfor the last 3 days.",
+                      l10n.dontMissOutClaimYourPoints,
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w400,
                       ),
@@ -585,7 +592,7 @@ class MissedPointsDialog extends StatelessWidget {
                       child: Row(
                         children: [
                           Expanded(
-                            child: _MissedDayStatus(day: day),
+                            child: _MissedDayStatus(day: day, l10n: l10n),
                           ),
                           if (day.claimed)
                             Center(
@@ -597,7 +604,7 @@ class MissedPointsDialog extends StatelessWidget {
                             )
                           else
                             SubmitButton(
-                              title: 'Claim',
+                              title: l10n.claim,
                               enabled: day.canClaim,
                               onPressed: () async {
                                 await controller.claimDay(day);
@@ -611,7 +618,7 @@ class MissedPointsDialog extends StatelessWidget {
                 }),
                 const SizedBox(height: 16),
                 SubmitButton(
-                  title: 'Back to Homepage',
+                  title: l10n.backToHomepage,
                   onPressed: () => Navigator.of(context).pop(),
                 ),
               ],
@@ -624,8 +631,9 @@ class MissedPointsDialog extends StatelessWidget {
 }
 
 class _MissedDayStatus extends StatelessWidget {
-  const _MissedDayStatus({required this.day});
+  const _MissedDayStatus({required this.day, required this.l10n});
   final StepTransactions day;
+  final AppLocalizations l10n;
 
   @override
   Widget build(BuildContext context) {
@@ -640,7 +648,7 @@ class _MissedDayStatus extends StatelessWidget {
           ),
         ),
         Text(
-          'Step Walked: ${day.steps}',
+          '${l10n.stepWalked}: ${day.steps}',
           style: const TextStyle(fontSize: 12),
         ),
         _buildStatusText(context),
@@ -658,12 +666,12 @@ class _MissedDayStatus extends StatelessWidget {
             fontWeight: FontWeight.w400,
           ),
           children: <TextSpan>[
-            const TextSpan(text: 'Claimed '),
+            TextSpan(text: '${l10n.claimed} '),
             TextSpan(
               text: '+${day.points}',
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
-            const TextSpan(text: ' WW Points '),
+            TextSpan(text: ' ${l10n.wwPoints} '),
           ],
         ),
       );
@@ -676,19 +684,19 @@ class _MissedDayStatus extends StatelessWidget {
             fontWeight: FontWeight.w400,
           ),
           children: <TextSpan>[
-            const TextSpan(text: 'Will received '),
+            TextSpan(text: '${l10n.willReceived} '),
             TextSpan(
               text: '+${day.points}',
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
-            const TextSpan(text: ' WW Point'),
+            TextSpan(text: ' ${l10n.wwPoint}'),
           ],
         ),
       );
     } else {
-      return const Text(
-        'Cannot convert to WW Point',
-        style: TextStyle(color: Colors.red, fontSize: 12),
+      return Text(
+        l10n.cannotConvertToWwPoint,
+        style: const TextStyle(color: Colors.red, fontSize: 12),
       );
     }
   }

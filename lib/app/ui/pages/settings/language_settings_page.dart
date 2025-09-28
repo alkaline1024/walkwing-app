@@ -4,6 +4,7 @@ import 'package:walkwing/app/controllers/language_settings_controller.dart';
 import 'package:walkwing/app/data/services/locale_service.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
+import 'package:walkwing/l10n/l10n.dart';
 
 class LanguageSettingsPage extends GetView<LanguageSettingsController> {
   const LanguageSettingsPage({super.key});
@@ -11,8 +12,9 @@ class LanguageSettingsPage extends GetView<LanguageSettingsController> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = context.l10n;
     return MainLayout(
-      title: 'Settings',
+      title: l10n.settings,
       child: ColoredBox(
         color: theme.scaffoldBackgroundColor,
         child: SafeArea(
@@ -61,7 +63,7 @@ class LanguageSettingsPage extends GetView<LanguageSettingsController> {
           Row(
             children: [
               Text(
-                'Change Languages',
+                context.l10n.changeLanguages,
                 style: theme.textTheme.headlineSmall?.copyWith(
                   color: theme.colorScheme.onSurface,
                 ),
@@ -148,7 +150,7 @@ class LanguageSettingsPage extends GetView<LanguageSettingsController> {
             )
           else
             Text(
-              'Coming Soon',
+              context.l10n.comingSoon,
               style: theme.textTheme.bodyLarge?.copyWith(
                 color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
               ),

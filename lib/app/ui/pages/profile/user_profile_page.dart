@@ -11,6 +11,7 @@ import 'package:walkwing/app/ui/widgets/settings_modal.dart';
 import 'package:walkwing/app/ui/widgets/tag_edit_modal.dart';
 import 'package:walkwing/app/ui/widgets/user_avatar.dart';
 import 'package:walkwing/app/utils/logger.dart';
+import 'package:walkwing/l10n/l10n.dart';
 
 class UserProfilePage extends GetView<UserProfileController> {
   const UserProfilePage({super.key});
@@ -18,8 +19,9 @@ class UserProfilePage extends GetView<UserProfileController> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = context.l10n;
     return MainLayout(
-      title: 'Profile',
+      title: l10n.profile,
       child: ColoredBox(
         color: theme.scaffoldBackgroundColor,
         child: SafeArea(
@@ -181,6 +183,7 @@ class UserProfilePage extends GetView<UserProfileController> {
 
   Widget _buildBadgesSection(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = context.l10n;
     return SizedBox(
       height: 80,
       child: Obx(() {
@@ -226,7 +229,7 @@ class UserProfilePage extends GetView<UserProfileController> {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              'Add Badge',
+                              l10n.addBadge,
                               style: theme.textTheme.bodySmall?.copyWith(
                                 color: theme.colorScheme.primary
                                     .withValues(alpha: 0.7),
@@ -236,7 +239,7 @@ class UserProfilePage extends GetView<UserProfileController> {
                             ),
                           ],
                         )
-                      : _buildBadgeDisplay(badge, theme),
+                      : _buildBadgeDisplay(badge, theme, l10n),
                 ),
               ),
             );
@@ -246,7 +249,11 @@ class UserProfilePage extends GetView<UserProfileController> {
     );
   }
 
-  Widget _buildBadgeDisplay(dynamic badge, ThemeData theme) {
+  Widget _buildBadgeDisplay(
+    dynamic badge,
+    ThemeData theme,
+    AppLocalizations l10n,
+  ) {
     // For now, show a placeholder with badge info
     // In a real implementation, you would load the actual badge image
     return Column(
@@ -259,7 +266,7 @@ class UserProfilePage extends GetView<UserProfileController> {
         ),
         const SizedBox(height: 4),
         Text(
-          _getBadgeName(badge),
+          _getBadgeName(badge, l10n),
           style: theme.textTheme.bodySmall?.copyWith(
             fontSize: 8,
             color: theme.colorScheme.onSurface,
@@ -272,7 +279,7 @@ class UserProfilePage extends GetView<UserProfileController> {
     );
   }
 
-  String _getBadgeName(dynamic badge) {
+  String _getBadgeName(dynamic badge, AppLocalizations l10n) {
     try {
       if (badge?.gashaponReward?.gashaponItem?.name != null) {
         final name = badge.gashaponReward.gashaponItem.name;
@@ -283,18 +290,19 @@ class UserProfilePage extends GetView<UserProfileController> {
           return name['en']?.toString() ??
               name['default']?.toString() ??
               name.values.first?.toString() ??
-              'Badge';
+              l10n.badge;
         }
       }
-      return 'Badge';
+      return l10n.badge;
     } catch (e) {
       logger.e('Error getting badge name: $e');
-      return 'Badge';
+      return l10n.badge;
     }
   }
 
   Widget _buildAccountInformationSection(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = context.l10n;
     return Column(
       children: [
         // Total Steps Card
@@ -313,7 +321,7 @@ class UserProfilePage extends GetView<UserProfileController> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Total Steps',
+                      l10n.totalSteps,
                       style: theme.textTheme.bodyLarge?.copyWith(
                         color: theme.colorScheme.onSurface,
                       ),
@@ -330,7 +338,7 @@ class UserProfilePage extends GetView<UserProfileController> {
                         ),
                         const SizedBox(width: 4),
                         Text(
-                          'Steps',
+                          l10n.steps,
                           style: theme.textTheme.bodyLarge?.copyWith(
                             color: theme.colorScheme.onSurface,
                           ),
@@ -360,7 +368,7 @@ class UserProfilePage extends GetView<UserProfileController> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Account Information',
+                    l10n.accountInformation,
                     style: theme.textTheme.headlineSmall?.copyWith(
                       color: theme.colorScheme.onSurface,
                     ),
@@ -393,17 +401,17 @@ class UserProfilePage extends GetView<UserProfileController> {
               // Account details
               Column(
                 children: [
-                  _buildInfoRow('Name', controller.firstName, context),
-                  _buildInfoRow('Surname', controller.lastName, context),
-                  _buildInfoRow('Email', controller.email, context),
+                  _buildInfoRow(l10n.name, controller.firstName, context),
+                  _buildInfoRow(l10n.surname, controller.lastName, context),
+                  _buildInfoRow(l10n.email, controller.email, context),
                   _buildInfoRow(
-                    'Phone Number',
+                    l10n.phoneNumber,
                     controller.phoneNumber,
                     context,
                   ),
-                  _buildInfoRow('Gender', controller.gender, context),
+                  _buildInfoRow(l10n.gender, controller.gender, context),
                   _buildInfoRow(
-                    'Birth Date',
+                    l10n.birthDate,
                     controller.birthDate,
                     context,
                   ),
@@ -429,7 +437,7 @@ class UserProfilePage extends GetView<UserProfileController> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Address Information',
+                    l10n.addressInformation,
                     style: theme.textTheme.headlineSmall?.copyWith(
                       color: theme.colorScheme.onSurface,
                     ),
@@ -464,27 +472,27 @@ class UserProfilePage extends GetView<UserProfileController> {
               Column(
                 children: [
                   _buildInfoRow(
-                    'Address Line 1',
+                    l10n.addressLine1,
                     controller.addressLine1,
                     context,
                   ),
                   _buildInfoRow(
-                    'Address Line 2',
+                    l10n.addressLine2,
                     controller.addressLine2,
                     context,
                   ),
-                  _buildInfoRow('City', controller.city, context),
+                  _buildInfoRow(l10n.city, controller.city, context),
                   _buildInfoRow(
-                    'State / Province',
+                    l10n.stateProvince,
                     controller.state,
                     context,
                   ),
                   _buildInfoRow(
-                    'Zip / Postal Code',
+                    l10n.zipPostalCode,
                     controller.zipCode,
                     context,
                   ),
-                  _buildInfoRow('Country', controller.country, context),
+                  _buildInfoRow(l10n.country, controller.country, context),
                 ],
               ),
             ],
@@ -496,6 +504,7 @@ class UserProfilePage extends GetView<UserProfileController> {
 
   Widget _buildSettingsAndLogoutSection(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = context.l10n;
     return Column(
       children: [
         // Settings Button
@@ -517,7 +526,7 @@ class UserProfilePage extends GetView<UserProfileController> {
                 ),
                 const SizedBox(width: 16),
                 Text(
-                  'Settings',
+                  l10n.settings,
                   style: theme.textTheme.headlineSmall?.copyWith(
                     color: theme.colorScheme.surface,
                   ),
@@ -546,7 +555,7 @@ class UserProfilePage extends GetView<UserProfileController> {
                 ),
                 const SizedBox(width: 16),
                 Text(
-                  'Logout',
+                  l10n.logout,
                   style: theme.textTheme.headlineSmall?.copyWith(
                     color: theme.colorScheme.onError,
                   ),

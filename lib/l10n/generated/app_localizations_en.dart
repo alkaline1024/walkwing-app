@@ -21,4 +21,479 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get login => 'Login';
+
+  @override
+  String get welcomeTo => 'Welcome to';
+
+  @override
+  String get walkwing => 'WalkWing';
+
+  @override
+  String get continueWithLine => 'Continue with Line';
+
+  @override
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
+  String get signUp => 'Sign Up';
+
+  @override
+  String get failedToLogin => 'Failed to Login';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get enterYourEmail => 'Enter your email';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get enterYourPassword => 'Enter your password';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get changeLanguages => 'Change Languages';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String get termsAndConditions => 'Terms & Conditions';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get success => 'Success';
+
+  @override
+  String get empty => 'Empty';
+
+  @override
+  String get badge => 'Badge';
+
+  @override
+  String get registration => 'Registration';
+
+  @override
+  String get account => 'Account';
+
+  @override
+  String get personal => 'Personal';
+
+  @override
+  String get review => 'Review';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get submit => 'Submit';
+
+  @override
+  String get submitting => 'Submitting...';
+
+  @override
+  String get username => 'Username';
+
+  @override
+  String get enterYourUsername => 'Enter your username';
+
+  @override
+  String get firstName => 'First Name';
+
+  @override
+  String get enterYourFirstName => 'Enter your first name';
+
+  @override
+  String get lastName => 'Last Name';
+
+  @override
+  String get enterYourLastName => 'Enter your last name';
+
+  @override
+  String get phoneNumber => 'Phone Number';
+
+  @override
+  String get enterYourPhoneNumber => 'Enter your phone number';
+
+  @override
+  String get country => 'Country';
+
+  @override
+  String get searchCountry => 'Search country';
+
+  @override
+  String get province => 'Province';
+
+  @override
+  String get district => 'District';
+
+  @override
+  String get subdistrict => 'Subdistrict';
+
+  @override
+  String get zipCode => 'Zip Code';
+
+  @override
+  String get address => 'Address';
+
+  @override
+  String get enterYourFullAddress => 'Enter your full address';
+
+  @override
+  String get gender => 'Gender';
+
+  @override
+  String get selectGender => 'Select Gender';
+
+  @override
+  String get birthDate => 'Birth Date';
+
+  @override
+  String get birthDateMustBeInThePast => 'Birth date must be in the past';
+
+  @override
+  String get passwordMustHaveDigitUppercaseAndLowercase =>
+      'Password must have digit, uppercase and lowercase. Great than 8 characters';
+
+  @override
+  String get successfullyRegistered => 'Successfully registered';
+
+  @override
+  String get continueToOtpVerification => 'Continue to OTP verification';
+
+  @override
+  String get failedToRegister => 'Failed to Register';
+
+  @override
+  String get history => 'History';
+
+  @override
+  String get filterByDate => 'Filter by date';
+
+  @override
+  String get carbonPoints => 'Carbon points';
+
+  @override
+  String get received => 'Received';
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get campaigns => 'Campaigns';
+
+  @override
+  String get challenges => 'Challenges';
+
+  @override
+  String get gashapons => 'Gashapons';
+
+  @override
+  String get shops => 'Shops';
+
+  @override
+  String get failedToLoadProfileData => 'Failed to load profile data';
+
+  @override
+  String get failedToCaptureImage => 'Failed to capture image';
+
+  @override
+  String get failedToSelectImage => 'Failed to select image';
+
+  @override
+  String get profilePictureUpdatedSuccessfully =>
+      'Profile picture updated successfully';
+
+  @override
+  String get failedToUpdateProfilePicture => 'Failed to update profile picture';
+
+  @override
+  String get failedToUploadProfilePicture => 'Failed to upload profile picture';
+
+  @override
+  String get profilePictureRemovedSuccessfully =>
+      'Profile picture removed successfully';
+
+  @override
+  String get failedToRemoveProfilePicture => 'Failed to remove profile picture';
+
+  @override
+  String get passwordChangedSuccessfully => 'Password changed successfully';
+
+  @override
+  String get failedToChangePassword => 'Failed to change password';
+
+  @override
+  String get displayBadgesUpdatedSuccessfully =>
+      'Display badges updated successfully';
+
+  @override
+  String get failedToUpdateDisplayBadges => 'Failed to update display badges';
+
+  @override
+  String get failedToLogout => 'Failed to logout';
+
+  @override
+  String get formIsNotInitializedProperly => 'Form is not initialized properly';
+
+  @override
+  String get validationError => 'Validation Error';
+
+  @override
+  String get pleaseFixTheErrorsInTheFormBeforeSaving =>
+      'Please fix the errors in the form before saving';
+
+  @override
+  String get addressInformationUpdatedSuccessfully =>
+      'Address information updated successfully';
+
+  @override
+  String get failedToUpdateAddressInformation =>
+      'Failed to update address information';
+
+  @override
+  String get anUnexpectedErrorOccurred => 'An unexpected error occurred';
+
+  @override
+  String get accountInformationUpdatedSuccessfully =>
+      'Account information updated successfully';
+
+  @override
+  String get failedToUpdateAccountInformation =>
+      'Failed to update account information';
+
+  @override
+  String get failedToRequestToRedeemItem => 'Failed to request to redeem item';
+
+  @override
+  String get failedToRequestToShipItem => 'Failed to request to ship item';
+
+  @override
+  String get notificationsEnabledSuccessfully =>
+      'Notifications enabled successfully';
+
+  @override
+  String get notificationsDisabledSuccessfully =>
+      'Notifications disabled successfully';
+
+  @override
+  String get thisLanguageWillBeAvailableSoon =>
+      'This language will be available soon';
+
+  @override
+  String get languageChangedSuccessfully => 'Language changed successfully';
+
+  @override
+  String get failedToChangeLanguage => 'Failed to change language';
+
+  @override
+  String get selectTag => 'Select Tag';
+
+  @override
+  String get selectAvailableTag => 'Select Available Tag';
+
+  @override
+  String get tagName => 'Tag Name';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get failedToLoadAvailableTags => 'Failed to load available tags';
+
+  @override
+  String get pleaseSelectATag => 'Please select a tag';
+
+  @override
+  String get tagUpdatedSuccessfully => 'Tag updated successfully';
+
+  @override
+  String get failedToUpdateTag => 'Failed to update tag';
+
+  @override
+  String get requiredFieldMarker => ' *';
+
+  @override
+  String get pointsClaimed => 'Points Claimed!';
+
+  @override
+  String get congratulations => 'Congratulations!!';
+
+  @override
+  String get youveReceived => 'You\'ve received';
+
+  @override
+  String get wwPoints => '\$WW Points';
+
+  @override
+  String get backToHomepage => 'Back to Homepage';
+
+  @override
+  String get claimFailed => 'Claim Failed';
+
+  @override
+  String welcomeUser(String username) {
+    return 'Welcome $username';
+  }
+
+  @override
+  String get otp => 'OTP';
+
+  @override
+  String get todaysSteps => 'Today\'s Steps';
+
+  @override
+  String get canBeConvertedInto => 'Can be converted into';
+
+  @override
+  String get steps => 'Steps';
+
+  @override
+  String get didYouReceivedYourPointsToday =>
+      'Did you received your points today?';
+
+  @override
+  String get claimYourPoints => 'Claim your points';
+
+  @override
+  String get missedADayClaimPastPoints => 'Missed a day? Claim past points';
+
+  @override
+  String get claimMissedPoints => 'Claim Missed Points';
+
+  @override
+  String get dailyCarbonReduction => 'Daily Carbon Reduction (g)';
+
+  @override
+  String get caloriesBurnedToday => 'Calories Burned Today (Cal)';
+
+  @override
+  String get highlightChallenges => 'Highlight Challenges';
+
+  @override
+  String get challengeName => 'Challenge Name';
+
+  @override
+  String get dontMissOutClaimYourPoints =>
+      'Don\'t miss out! Claim your points,\nfor the last 3 days.';
+
+  @override
+  String get stepWalked => 'Step Walked';
+
+  @override
+  String get claimed => 'Claimed';
+
+  @override
+  String get willReceived => 'Will received';
+
+  @override
+  String get wwPoint => '\$WW Point';
+
+  @override
+  String get cannotConvertToWwPoint => 'Cannot convert to \$WW Point';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String get addBadge => 'Add Badge';
+
+  @override
+  String get totalSteps => 'Total Steps';
+
+  @override
+  String get accountInformation => 'Account Information';
+
+  @override
+  String get name => 'Name';
+
+  @override
+  String get surname => 'Surname';
+
+  @override
+  String get addressInformation => 'Address Information';
+
+  @override
+  String get addressLine1 => 'Address Line 1';
+
+  @override
+  String get addressLine2 => 'Address Line 2';
+
+  @override
+  String get city => 'City';
+
+  @override
+  String get stateProvince => 'State / Province';
+
+  @override
+  String get zipPostalCode => 'Zip / Postal Code';
+
+  @override
+  String get logout => 'Logout';
+
+  @override
+  String get shop => 'Shop';
+
+  @override
+  String get whatAreYouLookingFor => 'What\'s you looking for?';
+
+  @override
+  String get error => 'Error';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get noFilteredShopsAvailable => 'No filteredShops available';
+
+  @override
+  String get claim => 'Claim';
+
+  @override
+  String get intro => 'Intro';
+
+  @override
+  String get video => 'video';
+
+  @override
+  String get continueButton => 'Continue';
+
+  @override
+  String get comingSoon => 'Coming Soon';
+
+  @override
+  String get carbonPointsWithSymbol => 'Carbon Points (\$CC)';
+
+  @override
+  String get notificationsEnabled => 'Notifications are currently enabled';
+
+  @override
+  String get notificationsDisabled => 'Notifications are currently disabled';
+
+  @override
+  String get enable => 'Enable';
+
+  @override
+  String get disable => 'Disable';
+
+  @override
+  String get notificationsEnabledSuccess =>
+      'Notifications enabled successfully';
+
+  @override
+  String get notificationsDisabledSuccess =>
+      'Notifications disabled successfully';
+
+  @override
+  String get failedToUpdateNotificationSettings =>
+      'Failed to update notification settings';
 }

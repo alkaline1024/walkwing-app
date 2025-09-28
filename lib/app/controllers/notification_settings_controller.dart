@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:walkwing/app/utils/logger.dart';
+import 'package:walkwing/l10n/l10n.dart';
 
 class NotificationSettingsController extends GetxController {
   final RxBool notificationsEnabled = false.obs;
@@ -39,18 +40,22 @@ class NotificationSettingsController extends GetxController {
 
       logger.i('Notifications ${newState ? 'enabled' : 'disabled'}');
 
+      final l10n = Get.context!.l10n;
       Get.snackbar(
-        'Success',
-        'Notifications ${newState ? 'enabled' : 'disabled'} successfully',
+        l10n.success,
+        newState
+            ? l10n.notificationsEnabledSuccess
+            : l10n.notificationsDisabledSuccess,
         snackPosition: SnackPosition.BOTTOM,
         backgroundColor: Get.theme.colorScheme.primary,
         colorText: Get.theme.colorScheme.onPrimary,
       );
     } catch (e) {
       logger.e('Error toggling notifications: $e');
+      final l10n = Get.context!.l10n;
       Get.snackbar(
-        'Error',
-        'Failed to update notification settings',
+        l10n.error,
+        l10n.failedToUpdateNotificationSettings,
         snackPosition: SnackPosition.BOTTOM,
         backgroundColor: Get.theme.colorScheme.error,
         colorText: Get.theme.colorScheme.onError,
@@ -61,12 +66,14 @@ class NotificationSettingsController extends GetxController {
   }
 
   String getStatusText() {
+    final l10n = Get.context!.l10n;
     return notificationsEnabled.value
-        ? 'Notifications are currently enabled'
-        : 'Notifications are currently disabled';
+        ? l10n.notificationsEnabled
+        : l10n.notificationsDisabled;
   }
 
   String getButtonText() {
-    return notificationsEnabled.value ? 'Disable' : 'Enable';
+    final l10n = Get.context!.l10n;
+    return notificationsEnabled.value ? l10n.disable : l10n.enable;
   }
 }
