@@ -14,6 +14,37 @@ class HistoryItem {
   final double point;
 }
 
+class DailyData {
+  const DailyData({
+    this.steps = 0,
+    this.calories = 0.0,
+    this.co2 = 0.0,
+    this.coins = 0,
+    this.carbonCoins = 0.0,
+  });
+
+  final int steps;
+  final double calories;
+  final double co2;
+  final int coins;
+  final double carbonCoins;
+
+  DailyData copyWith({
+    int? steps,
+    double? calories,
+    double? co2,
+    int? coins,
+    double? carbonCoins,
+  }) =>
+      DailyData(
+        steps: steps ?? this.steps,
+        calories: calories ?? this.calories,
+        co2: co2 ?? this.co2,
+        coins: coins ?? this.coins,
+        carbonCoins: carbonCoins ?? this.carbonCoins,
+      );
+}
+
 class HistoryController extends GetxController {
   HistoryController()
       : _userRepository = Get.find<UserRepository>(),
@@ -29,13 +60,13 @@ class HistoryController extends GetxController {
     'WW points',
     'Carbon Reduction',
     'Calories Burning',
+    'Steps',
   ];
 
   final RxInt selectedCategoryIndex = 0.obs;
   final Rx<DateTime?> selectedDate = Rx<DateTime?>(DateTime.now());
 
-  final RxMap<String, List<HistoryItem>> _data =
-      <String, List<HistoryItem>>{}.obs;
+  final RxMap<String, DailyData> _dailyData = <String, DailyData>{}.obs;
 
   @override
   void onInit() {
@@ -52,8 +83,38 @@ class HistoryController extends GetxController {
 
   set selectDate(DateTime? date) => selectedDate.value = date;
 
-  List<HistoryItem> get currentItems =>
-      _data[categories[selectedCategoryIndex.value]] ?? const <HistoryItem>[];
+  List<HistoryItem> get currentItems {
+    final category = categories[selectedCategoryIndex.value];
+    final items = <HistoryItem>[];
+
+    _dailyData.forEach((dateKey, data) {
+      final date = DateTime.parse(dateKey);
+      double value;
+
+      switch (category) {
+        case 'Carbon points':
+          value = data.carbonCoins;
+        case 'WW points':
+          value = data.coins.toDouble();
+        case 'Carbon Reduction':
+          value = data.co2;
+        case 'Calories Burning':
+          value = data.calories;
+        case 'Steps':
+          value = data.steps.toDouble();
+        default:
+          value = 0.0;
+      }
+
+      if (value > 0) {
+        items.add(HistoryItem(date: date, point: value));
+      }
+    });
+
+    // Sort by date descending (newest first)
+    items.sort((a, b) => b.date.compareTo(a.date));
+    return items;
+  }
 
   Future<void> _fetchAll() async {
     // Ensure we have user info
@@ -64,27 +125,31 @@ class HistoryController extends GetxController {
     final baseDate = selectedDate.value ?? DateTime.now();
     final endExclusive = DateTime(baseDate.year, baseDate.month, baseDate.day)
         .add(const Duration(days: 1));
-    final startInclusive = endExclusive.subtract(const Duration(days: 7));
+
+    // Initialize daily data for the 7-day period
+    _dailyData.clear();
+    for (var i = 0; i < 7; i++) {
+      final date = endExclusive.subtract(Duration(days: i + 1));
+      final dateKey = DateFormat('yyyy-MM-dd').format(date);
+      _dailyData[dateKey] = const DailyData();
+    }
 
     await Future.wait([
-      _fetchWalletHistory(startInclusive, endExclusive),
-      _fetchStepHistory(startInclusive, endExclusive),
+      _fetchWalletData(endExclusive),
+      _fetchStepData(endExclusive),
     ]);
+
+    _dailyData.refresh();
   }
 
-  Future<void> _fetchWalletHistory(
-    DateTime startInclusive,
-    DateTime endExclusive,
-  ) async {
+  Future<void> _fetchWalletData(DateTime endExclusive) async {
     final walletId = _userRepository.user?.wallet;
     if (walletId == null || walletId.isEmpty) {
       logger.e('No wallet ID available to fetch wallet transactions');
-      _data['WW points'] = <HistoryItem>[];
-      _data['Carbon points'] = <HistoryItem>[];
-      _data.refresh();
       return;
     }
 
+    final startInclusive = endExclusive.subtract(const Duration(days: 7));
     final startedDate = DateFormat('yyyy-MM-dd').format(startInclusive);
     final endedDate = DateFormat('yyyy-MM-dd').format(endExclusive);
 
@@ -96,34 +161,18 @@ class HistoryController extends GetxController {
 
     switch (result) {
       case Ok<CustomizedPageWalletTransaction>():
-        final items = result.value.items;
-        logger.d(items);
-        final filtered = items.where(_isMintStepTransaction);
-        final daily = <String, _WalletDaySum>{};
-        for (final tx in filtered) {
-          final key = DateFormat('yyyy-MM-dd').format(tx.createdDate.toLocal());
-          daily.update(
-            key,
-            (v) => v.copyWith(
-              coins: v.coins + tx.point,
-              carbonCoins: v.carbonCoins + tx.carbonPoint,
-            ),
-            ifAbsent: () =>
-                _WalletDaySum(coins: tx.point, carbonCoins: tx.carbonPoint),
-          );
-        }
+        final transactions = result.value.items.where(_isMintStepTransaction);
 
-        _data['WW points'] = _mapDays(
-          startInclusive,
-          endExclusive,
-          (dateKey) => (daily[dateKey]?.coins ?? 0).toDouble(),
-        );
-        _data['Carbon points'] = _mapDays(
-          startInclusive,
-          endExclusive,
-          (dateKey) => daily[dateKey]?.carbonCoins ?? 0.0,
-        );
-        _data.refresh();
+        for (final tx in transactions) {
+          final dateKey =
+              DateFormat('yyyy-MM-dd').format(tx.createdDate.toLocal());
+          if (_dailyData.containsKey(dateKey)) {
+            _dailyData[dateKey] = _dailyData[dateKey]!.copyWith(
+              coins: _dailyData[dateKey]!.coins + tx.point,
+              carbonCoins: _dailyData[dateKey]!.carbonCoins + tx.carbonPoint,
+            );
+          }
+        }
       case Error<CustomizedPageWalletTransaction>():
         logger.e('Failed to fetch wallet transactions', error: result.error);
     }
@@ -139,99 +188,44 @@ class HistoryController extends GetxController {
     return false;
   }
 
-  Future<void> _fetchStepHistory(
-    DateTime startInclusive,
-    DateTime endExclusive,
-  ) async {
+  Future<void> _fetchStepData(DateTime endExclusive) async {
     final healthTrackerId = _userRepository.user?.healthTracker;
     if (healthTrackerId == null || healthTrackerId.isEmpty) {
       logger.e('No health tracker ID available to fetch step transactions');
-      _data['Carbon Reduction'] = <HistoryItem>[];
-      _data['Calories Burning'] = <HistoryItem>[];
-      _data.refresh();
       return;
     }
 
-    final daily = <String, _StepDaySum>{};
-    // Iterate day-by-day within the 7-day window
+    // Fetch step data for each day in the 7-day window
     for (var i = 0; i < 7; i++) {
       final dayEnd = endExclusive.subtract(Duration(days: i));
       final dayStart = dayEnd;
       final dateKey = DateFormat('yyyy-MM-dd').format(dayStart);
 
-      // get sum of steps in range
-      final res = await _healthRepository.fetchClaimedStepsForDate(
+      if (!_dailyData.containsKey(dateKey)) continue;
+
+      final result = await _healthRepository.fetchClaimedStepsForDate(
         healthTrackerId: healthTrackerId,
         start: dayStart,
         end: dayEnd,
       );
 
-      switch (res) {
+      switch (result) {
         case Ok<int>():
-          final steps = res.value;
+          final steps = result.value;
           final calories = WalkwingCalculator.calculateCalories(steps);
           final co2 = WalkwingCalculator.calculateCO2Reduction(steps);
-          daily[dateKey] = _StepDaySum(calories: calories, co2: co2);
+
+          _dailyData[dateKey] = _dailyData[dateKey]!.copyWith(
+            steps: steps,
+            calories: calories,
+            co2: co2,
+          );
         case Error<int>():
           logger.e(
             'Failed to fetch claimed steps for $dateKey',
-            error: res.error,
+            error: result.error,
           );
-          daily[dateKey] = const _StepDaySum(calories: 0, co2: 0);
       }
     }
-
-    _data['Calories Burning'] = _mapDays(
-      startInclusive,
-      endExclusive,
-      (dateKey) => daily[dateKey]?.calories ?? 0,
-    );
-    _data['Carbon Reduction'] = _mapDays(
-      startInclusive,
-      endExclusive,
-      (dateKey) => daily[dateKey]?.co2 ?? 0,
-    );
-    _data.refresh();
   }
-
-  List<HistoryItem> _mapDays(
-    DateTime startInclusive,
-    DateTime endExclusive,
-    double Function(String dateKey) valueFor,
-  ) {
-    final items = <HistoryItem>[];
-    // Build in reverse chronological order: today, yesterday, ...
-    // Only include dates where there is actual data (point > 0)
-    for (var i = 0; i < 7; i++) {
-      final date = endExclusive.subtract(Duration(days: i + 1));
-      final dateKey = DateFormat('yyyy-MM-dd').format(date);
-      final point = valueFor(dateKey);
-      if (point > 0) {
-        items.add(HistoryItem(date: date, point: point));
-      }
-    }
-    return items;
-  }
-}
-
-class _WalletDaySum {
-  const _WalletDaySum({required this.coins, required this.carbonCoins});
-  final int coins;
-  final double carbonCoins;
-
-  _WalletDaySum copyWith({int? coins, double? carbonCoins}) => _WalletDaySum(
-        coins: coins ?? this.coins,
-        carbonCoins: carbonCoins ?? this.carbonCoins,
-      );
-}
-
-class _StepDaySum {
-  const _StepDaySum({required this.calories, required this.co2});
-  final double calories;
-  final double co2; // grams
-
-  _StepDaySum copyWith({double? calories, double? co2}) => _StepDaySum(
-        calories: calories ?? this.calories,
-        co2: co2 ?? this.co2,
-      );
 }

@@ -11,6 +11,22 @@ import 'package:walkwing/l10n/l10n.dart';
 class HistoryPage extends GetView<HistoryController> {
   const HistoryPage({super.key});
 
+  String _formatValue(String category, double value) {
+    switch (category) {
+      case 'Carbon points':
+        return value.toStringAsFixed(1);
+      case 'Steps':
+      case 'WW points':
+        return value.toInt().toString();
+      case 'Carbon Reduction':
+        return '${value.toStringAsFixed(1)}g';
+      case 'Calories Burning':
+        return '${value.toStringAsFixed(1)} cal';
+      default:
+        return value.toStringAsFixed(1);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -139,10 +155,10 @@ class HistoryPage extends GetView<HistoryController> {
                                 ),
                               ),
                               trailing: Text(
-                                categories[selectedCategoryIndex] ==
-                                        'Carbon points'
-                                    ? item.point.toStringAsFixed(1)
-                                    : item.point.toInt().toString(),
+                                _formatValue(
+                                  categories[selectedCategoryIndex],
+                                  item.point,
+                                ),
                                 style: TextStyle(
                                   color: Theme.of(context).colorScheme.primary,
                                   fontSize: 16,
