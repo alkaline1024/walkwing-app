@@ -44,14 +44,11 @@ class ChallengeRepository {
       );
 
       if (response.isSuccessful && response.body != null) {
-        final leaderboard = (response.body! as List)
-            .map(
-              (item) => ChallengeLeaderboardModel.fromJson(
-                item as Map<String, dynamic>,
-              ),
-            )
-            .toList();
-        logger.d('Fetched challenge leaderboard for challengeId: $challengeId');
+        final leaderboard =
+            response.body!.map(ChallengeLeaderboardModel.fromApiModel).toList();
+        logger
+          ..d('Fetched challenge leaderboard for challengeId: $challengeId')
+          ..d('Fetched ${leaderboard.length} leaderboard entries');
         return Result.ok(leaderboard);
       } else {
         return Result.error(AppException(response.error!));

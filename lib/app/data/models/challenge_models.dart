@@ -190,55 +190,62 @@ extension ChallengeWithJoinedTeamModelExtension
   bool get isJoined => apiModel.joinedTeam != null;
 }
 
-///-------------------------- Challenge Leaderboard Models-----------------------------
-/// Challenge leaderboard model
+//-------------------------- Challenge Leaderboard Models-----------------------------
+/// Challenge leaderboard model that composes the swagger `ChallengeLeaderboardPublicView`.
 @freezed
+// ignore: freezed_missing_private_empty_constructor
 abstract class ChallengeLeaderboardModel with _$ChallengeLeaderboardModel {
   const factory ChallengeLeaderboardModel({
-    required LeaderboardTeamModel team,
-    @JsonKey(name: 'total_steps') required int totalSteps,
-    @JsonKey(name: 'member_progresses')
-    required List<LeaderboardMemberProgressModel> memberProgresses,
+    required ChallengeTeamProgressPublicView apiModel,
   }) = _ChallengeLeaderboardModel;
 
   factory ChallengeLeaderboardModel.fromJson(Map<String, dynamic> json) =>
       _$ChallengeLeaderboardModelFromJson(json);
+
+  /// Factory to create from API model
+  factory ChallengeLeaderboardModel.fromApiModel(
+    ChallengeTeamProgressPublicView apiModel,
+  ) {
+    return ChallengeLeaderboardModel(
+      apiModel: apiModel,
+    );
+  }
 }
 
-/// Leaderboard team model for challenge leaderboard
-@freezed
-abstract class LeaderboardTeamModel with _$LeaderboardTeamModel {
-  const factory LeaderboardTeamModel({
-    required String id,
-    required String name,
-  }) = _LeaderboardTeamModel;
+/// Convenience accessors for UI
+extension ChallengeLeaderboardModelExtension on ChallengeLeaderboardModel {
+  // Underlying API model
+  ChallengeTeamProgressPublicView get api => apiModel;
 
-  factory LeaderboardTeamModel.fromJson(Map<String, dynamic> json) =>
-      _$LeaderboardTeamModelFromJson(json);
-}
+  // Basic identifiers
+  String get teamId => apiModel.team.id;
 
-/// Leaderboard member progress model for challenge leaderboard
-@freezed
-abstract class LeaderboardMemberProgressModel
-    with _$LeaderboardMemberProgressModel {
-  const factory LeaderboardMemberProgressModel({
-    required MemberProgressUserModel user,
-    @JsonKey(name: 'total_steps') required int totalSteps,
-  }) = _LeaderboardMemberProgressModel;
+  // Localized fields
+  String get teamName => apiModel.team.name;
 
-  factory LeaderboardMemberProgressModel.fromJson(Map<String, dynamic> json) =>
-      _$LeaderboardMemberProgressModelFromJson(json);
-}
+  // Total steps
+  int get totalSteps => apiModel.totalSteps as int? ?? 0;
 
-/// Member progress user model for member progress in challenge leaderboard
-@freezed
-abstract class MemberProgressUserModel with _$MemberProgressUserModel {
-  const factory MemberProgressUserModel({
-    required String username,
-  }) = _MemberProgressUserModel;
+  // Total members
+  int get totalMembers => apiModel.totalMembers as int? ?? 0;
 
-  factory MemberProgressUserModel.fromJson(Map<String, dynamic> json) =>
-      _$MemberProgressUserModelFromJson(json);
+  // Top member progresses
+  List<UserChallengeProgressPublicView> get topMemberProgresses {
+    final top = apiModel.topMembers;
+    if (top == null) return <UserChallengeProgressPublicView>[];
+
+    // Otherwise treat as a dynamic/list of maps and convert via fromJson
+    return (top as List<dynamic>).map<UserChallengeProgressPublicView>((e) {
+      if (e is UserChallengeProgressPublicView) return e;
+      if (e is Map<String, dynamic>) {
+        return UserChallengeProgressPublicView.fromJson(e);
+      }
+      // Fallback: try to convert to Map then parse
+      return UserChallengeProgressPublicView.fromJson(
+        Map<String, dynamic>.from(e as Map),
+      );
+    }).toList();
+  }
 }
 
 //-------------------------- Challenge Team Model-----------------------------

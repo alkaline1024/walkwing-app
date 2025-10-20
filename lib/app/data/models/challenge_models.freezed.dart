@@ -346,11 +346,7 @@ class __$ChallengeWithJoinedTeamModelCopyWithImpl<$Res>
 
 /// @nodoc
 mixin _$ChallengeLeaderboardModel {
-  LeaderboardTeamModel get team;
-  @JsonKey(name: 'total_steps')
-  int get totalSteps;
-  @JsonKey(name: 'member_progresses')
-  List<LeaderboardMemberProgressModel> get memberProgresses;
+  ChallengeTeamProgressPublicView get apiModel;
 
   /// Create a copy of ChallengeLeaderboardModel
   /// with the given fields replaced by the non-null parameter values.
@@ -368,21 +364,17 @@ mixin _$ChallengeLeaderboardModel {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is ChallengeLeaderboardModel &&
-            (identical(other.team, team) || other.team == team) &&
-            (identical(other.totalSteps, totalSteps) ||
-                other.totalSteps == totalSteps) &&
-            const DeepCollectionEquality()
-                .equals(other.memberProgresses, memberProgresses));
+            (identical(other.apiModel, apiModel) ||
+                other.apiModel == apiModel));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, team, totalSteps,
-      const DeepCollectionEquality().hash(memberProgresses));
+  int get hashCode => Object.hash(runtimeType, apiModel);
 
   @override
   String toString() {
-    return 'ChallengeLeaderboardModel(team: $team, totalSteps: $totalSteps, memberProgresses: $memberProgresses)';
+    return 'ChallengeLeaderboardModel(apiModel: $apiModel)';
   }
 }
 
@@ -392,13 +384,7 @@ abstract mixin class $ChallengeLeaderboardModelCopyWith<$Res> {
           $Res Function(ChallengeLeaderboardModel) _then) =
       _$ChallengeLeaderboardModelCopyWithImpl;
   @useResult
-  $Res call(
-      {LeaderboardTeamModel team,
-      @JsonKey(name: 'total_steps') int totalSteps,
-      @JsonKey(name: 'member_progresses')
-      List<LeaderboardMemberProgressModel> memberProgresses});
-
-  $LeaderboardTeamModelCopyWith<$Res> get team;
+  $Res call({ChallengeTeamProgressPublicView apiModel});
 }
 
 /// @nodoc
@@ -414,63 +400,26 @@ class _$ChallengeLeaderboardModelCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? team = null,
-    Object? totalSteps = null,
-    Object? memberProgresses = null,
+    Object? apiModel = null,
   }) {
     return _then(_self.copyWith(
-      team: null == team
-          ? _self.team
-          : team // ignore: cast_nullable_to_non_nullable
-              as LeaderboardTeamModel,
-      totalSteps: null == totalSteps
-          ? _self.totalSteps
-          : totalSteps // ignore: cast_nullable_to_non_nullable
-              as int,
-      memberProgresses: null == memberProgresses
-          ? _self.memberProgresses
-          : memberProgresses // ignore: cast_nullable_to_non_nullable
-              as List<LeaderboardMemberProgressModel>,
+      apiModel: null == apiModel
+          ? _self.apiModel
+          : apiModel // ignore: cast_nullable_to_non_nullable
+              as ChallengeTeamProgressPublicView,
     ));
-  }
-
-  /// Create a copy of ChallengeLeaderboardModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $LeaderboardTeamModelCopyWith<$Res> get team {
-    return $LeaderboardTeamModelCopyWith<$Res>(_self.team, (value) {
-      return _then(_self.copyWith(team: value));
-    });
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _ChallengeLeaderboardModel implements ChallengeLeaderboardModel {
-  const _ChallengeLeaderboardModel(
-      {required this.team,
-      @JsonKey(name: 'total_steps') required this.totalSteps,
-      @JsonKey(name: 'member_progresses')
-      required final List<LeaderboardMemberProgressModel> memberProgresses})
-      : _memberProgresses = memberProgresses;
+  const _ChallengeLeaderboardModel({required this.apiModel});
   factory _ChallengeLeaderboardModel.fromJson(Map<String, dynamic> json) =>
       _$ChallengeLeaderboardModelFromJson(json);
 
   @override
-  final LeaderboardTeamModel team;
-  @override
-  @JsonKey(name: 'total_steps')
-  final int totalSteps;
-  final List<LeaderboardMemberProgressModel> _memberProgresses;
-  @override
-  @JsonKey(name: 'member_progresses')
-  List<LeaderboardMemberProgressModel> get memberProgresses {
-    if (_memberProgresses is EqualUnmodifiableListView)
-      return _memberProgresses;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_memberProgresses);
-  }
+  final ChallengeTeamProgressPublicView apiModel;
 
   /// Create a copy of ChallengeLeaderboardModel
   /// with the given fields replaced by the non-null parameter values.
@@ -494,21 +443,17 @@ class _ChallengeLeaderboardModel implements ChallengeLeaderboardModel {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _ChallengeLeaderboardModel &&
-            (identical(other.team, team) || other.team == team) &&
-            (identical(other.totalSteps, totalSteps) ||
-                other.totalSteps == totalSteps) &&
-            const DeepCollectionEquality()
-                .equals(other._memberProgresses, _memberProgresses));
+            (identical(other.apiModel, apiModel) ||
+                other.apiModel == apiModel));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, team, totalSteps,
-      const DeepCollectionEquality().hash(_memberProgresses));
+  int get hashCode => Object.hash(runtimeType, apiModel);
 
   @override
   String toString() {
-    return 'ChallengeLeaderboardModel(team: $team, totalSteps: $totalSteps, memberProgresses: $memberProgresses)';
+    return 'ChallengeLeaderboardModel(apiModel: $apiModel)';
   }
 }
 
@@ -520,14 +465,7 @@ abstract mixin class _$ChallengeLeaderboardModelCopyWith<$Res>
       __$ChallengeLeaderboardModelCopyWithImpl;
   @override
   @useResult
-  $Res call(
-      {LeaderboardTeamModel team,
-      @JsonKey(name: 'total_steps') int totalSteps,
-      @JsonKey(name: 'member_progresses')
-      List<LeaderboardMemberProgressModel> memberProgresses});
-
-  @override
-  $LeaderboardTeamModelCopyWith<$Res> get team;
+  $Res call({ChallengeTeamProgressPublicView apiModel});
 }
 
 /// @nodoc
@@ -543,539 +481,13 @@ class __$ChallengeLeaderboardModelCopyWithImpl<$Res>
   @override
   @pragma('vm:prefer-inline')
   $Res call({
-    Object? team = null,
-    Object? totalSteps = null,
-    Object? memberProgresses = null,
+    Object? apiModel = null,
   }) {
     return _then(_ChallengeLeaderboardModel(
-      team: null == team
-          ? _self.team
-          : team // ignore: cast_nullable_to_non_nullable
-              as LeaderboardTeamModel,
-      totalSteps: null == totalSteps
-          ? _self.totalSteps
-          : totalSteps // ignore: cast_nullable_to_non_nullable
-              as int,
-      memberProgresses: null == memberProgresses
-          ? _self._memberProgresses
-          : memberProgresses // ignore: cast_nullable_to_non_nullable
-              as List<LeaderboardMemberProgressModel>,
-    ));
-  }
-
-  /// Create a copy of ChallengeLeaderboardModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $LeaderboardTeamModelCopyWith<$Res> get team {
-    return $LeaderboardTeamModelCopyWith<$Res>(_self.team, (value) {
-      return _then(_self.copyWith(team: value));
-    });
-  }
-}
-
-/// @nodoc
-mixin _$LeaderboardTeamModel {
-  String get id;
-  String get name;
-
-  /// Create a copy of LeaderboardTeamModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $LeaderboardTeamModelCopyWith<LeaderboardTeamModel> get copyWith =>
-      _$LeaderboardTeamModelCopyWithImpl<LeaderboardTeamModel>(
-          this as LeaderboardTeamModel, _$identity);
-
-  /// Serializes this LeaderboardTeamModel to a JSON map.
-  Map<String, dynamic> toJson();
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is LeaderboardTeamModel &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.name, name) || other.name == name));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, id, name);
-
-  @override
-  String toString() {
-    return 'LeaderboardTeamModel(id: $id, name: $name)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $LeaderboardTeamModelCopyWith<$Res> {
-  factory $LeaderboardTeamModelCopyWith(LeaderboardTeamModel value,
-          $Res Function(LeaderboardTeamModel) _then) =
-      _$LeaderboardTeamModelCopyWithImpl;
-  @useResult
-  $Res call({String id, String name});
-}
-
-/// @nodoc
-class _$LeaderboardTeamModelCopyWithImpl<$Res>
-    implements $LeaderboardTeamModelCopyWith<$Res> {
-  _$LeaderboardTeamModelCopyWithImpl(this._self, this._then);
-
-  final LeaderboardTeamModel _self;
-  final $Res Function(LeaderboardTeamModel) _then;
-
-  /// Create a copy of LeaderboardTeamModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? name = null,
-  }) {
-    return _then(_self.copyWith(
-      id: null == id
-          ? _self.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String,
-      name: null == name
-          ? _self.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _LeaderboardTeamModel implements LeaderboardTeamModel {
-  const _LeaderboardTeamModel({required this.id, required this.name});
-  factory _LeaderboardTeamModel.fromJson(Map<String, dynamic> json) =>
-      _$LeaderboardTeamModelFromJson(json);
-
-  @override
-  final String id;
-  @override
-  final String name;
-
-  /// Create a copy of LeaderboardTeamModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  _$LeaderboardTeamModelCopyWith<_LeaderboardTeamModel> get copyWith =>
-      __$LeaderboardTeamModelCopyWithImpl<_LeaderboardTeamModel>(
-          this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$LeaderboardTeamModelToJson(
-      this,
-    );
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _LeaderboardTeamModel &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.name, name) || other.name == name));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, id, name);
-
-  @override
-  String toString() {
-    return 'LeaderboardTeamModel(id: $id, name: $name)';
-  }
-}
-
-/// @nodoc
-abstract mixin class _$LeaderboardTeamModelCopyWith<$Res>
-    implements $LeaderboardTeamModelCopyWith<$Res> {
-  factory _$LeaderboardTeamModelCopyWith(_LeaderboardTeamModel value,
-          $Res Function(_LeaderboardTeamModel) _then) =
-      __$LeaderboardTeamModelCopyWithImpl;
-  @override
-  @useResult
-  $Res call({String id, String name});
-}
-
-/// @nodoc
-class __$LeaderboardTeamModelCopyWithImpl<$Res>
-    implements _$LeaderboardTeamModelCopyWith<$Res> {
-  __$LeaderboardTeamModelCopyWithImpl(this._self, this._then);
-
-  final _LeaderboardTeamModel _self;
-  final $Res Function(_LeaderboardTeamModel) _then;
-
-  /// Create a copy of LeaderboardTeamModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $Res call({
-    Object? id = null,
-    Object? name = null,
-  }) {
-    return _then(_LeaderboardTeamModel(
-      id: null == id
-          ? _self.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String,
-      name: null == name
-          ? _self.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
-}
-
-/// @nodoc
-mixin _$LeaderboardMemberProgressModel {
-  MemberProgressUserModel get user;
-  @JsonKey(name: 'total_steps')
-  int get totalSteps;
-
-  /// Create a copy of LeaderboardMemberProgressModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $LeaderboardMemberProgressModelCopyWith<LeaderboardMemberProgressModel>
-      get copyWith => _$LeaderboardMemberProgressModelCopyWithImpl<
-              LeaderboardMemberProgressModel>(
-          this as LeaderboardMemberProgressModel, _$identity);
-
-  /// Serializes this LeaderboardMemberProgressModel to a JSON map.
-  Map<String, dynamic> toJson();
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is LeaderboardMemberProgressModel &&
-            (identical(other.user, user) || other.user == user) &&
-            (identical(other.totalSteps, totalSteps) ||
-                other.totalSteps == totalSteps));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, user, totalSteps);
-
-  @override
-  String toString() {
-    return 'LeaderboardMemberProgressModel(user: $user, totalSteps: $totalSteps)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $LeaderboardMemberProgressModelCopyWith<$Res> {
-  factory $LeaderboardMemberProgressModelCopyWith(
-          LeaderboardMemberProgressModel value,
-          $Res Function(LeaderboardMemberProgressModel) _then) =
-      _$LeaderboardMemberProgressModelCopyWithImpl;
-  @useResult
-  $Res call(
-      {MemberProgressUserModel user,
-      @JsonKey(name: 'total_steps') int totalSteps});
-
-  $MemberProgressUserModelCopyWith<$Res> get user;
-}
-
-/// @nodoc
-class _$LeaderboardMemberProgressModelCopyWithImpl<$Res>
-    implements $LeaderboardMemberProgressModelCopyWith<$Res> {
-  _$LeaderboardMemberProgressModelCopyWithImpl(this._self, this._then);
-
-  final LeaderboardMemberProgressModel _self;
-  final $Res Function(LeaderboardMemberProgressModel) _then;
-
-  /// Create a copy of LeaderboardMemberProgressModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? user = null,
-    Object? totalSteps = null,
-  }) {
-    return _then(_self.copyWith(
-      user: null == user
-          ? _self.user
-          : user // ignore: cast_nullable_to_non_nullable
-              as MemberProgressUserModel,
-      totalSteps: null == totalSteps
-          ? _self.totalSteps
-          : totalSteps // ignore: cast_nullable_to_non_nullable
-              as int,
-    ));
-  }
-
-  /// Create a copy of LeaderboardMemberProgressModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $MemberProgressUserModelCopyWith<$Res> get user {
-    return $MemberProgressUserModelCopyWith<$Res>(_self.user, (value) {
-      return _then(_self.copyWith(user: value));
-    });
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _LeaderboardMemberProgressModel
-    implements LeaderboardMemberProgressModel {
-  const _LeaderboardMemberProgressModel(
-      {required this.user,
-      @JsonKey(name: 'total_steps') required this.totalSteps});
-  factory _LeaderboardMemberProgressModel.fromJson(Map<String, dynamic> json) =>
-      _$LeaderboardMemberProgressModelFromJson(json);
-
-  @override
-  final MemberProgressUserModel user;
-  @override
-  @JsonKey(name: 'total_steps')
-  final int totalSteps;
-
-  /// Create a copy of LeaderboardMemberProgressModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  _$LeaderboardMemberProgressModelCopyWith<_LeaderboardMemberProgressModel>
-      get copyWith => __$LeaderboardMemberProgressModelCopyWithImpl<
-          _LeaderboardMemberProgressModel>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$LeaderboardMemberProgressModelToJson(
-      this,
-    );
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _LeaderboardMemberProgressModel &&
-            (identical(other.user, user) || other.user == user) &&
-            (identical(other.totalSteps, totalSteps) ||
-                other.totalSteps == totalSteps));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, user, totalSteps);
-
-  @override
-  String toString() {
-    return 'LeaderboardMemberProgressModel(user: $user, totalSteps: $totalSteps)';
-  }
-}
-
-/// @nodoc
-abstract mixin class _$LeaderboardMemberProgressModelCopyWith<$Res>
-    implements $LeaderboardMemberProgressModelCopyWith<$Res> {
-  factory _$LeaderboardMemberProgressModelCopyWith(
-          _LeaderboardMemberProgressModel value,
-          $Res Function(_LeaderboardMemberProgressModel) _then) =
-      __$LeaderboardMemberProgressModelCopyWithImpl;
-  @override
-  @useResult
-  $Res call(
-      {MemberProgressUserModel user,
-      @JsonKey(name: 'total_steps') int totalSteps});
-
-  @override
-  $MemberProgressUserModelCopyWith<$Res> get user;
-}
-
-/// @nodoc
-class __$LeaderboardMemberProgressModelCopyWithImpl<$Res>
-    implements _$LeaderboardMemberProgressModelCopyWith<$Res> {
-  __$LeaderboardMemberProgressModelCopyWithImpl(this._self, this._then);
-
-  final _LeaderboardMemberProgressModel _self;
-  final $Res Function(_LeaderboardMemberProgressModel) _then;
-
-  /// Create a copy of LeaderboardMemberProgressModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $Res call({
-    Object? user = null,
-    Object? totalSteps = null,
-  }) {
-    return _then(_LeaderboardMemberProgressModel(
-      user: null == user
-          ? _self.user
-          : user // ignore: cast_nullable_to_non_nullable
-              as MemberProgressUserModel,
-      totalSteps: null == totalSteps
-          ? _self.totalSteps
-          : totalSteps // ignore: cast_nullable_to_non_nullable
-              as int,
-    ));
-  }
-
-  /// Create a copy of LeaderboardMemberProgressModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $MemberProgressUserModelCopyWith<$Res> get user {
-    return $MemberProgressUserModelCopyWith<$Res>(_self.user, (value) {
-      return _then(_self.copyWith(user: value));
-    });
-  }
-}
-
-/// @nodoc
-mixin _$MemberProgressUserModel {
-  String get username;
-
-  /// Create a copy of MemberProgressUserModel
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $MemberProgressUserModelCopyWith<MemberProgressUserModel> get copyWith =>
-      _$MemberProgressUserModelCopyWithImpl<MemberProgressUserModel>(
-          this as MemberProgressUserModel, _$identity);
-
-  /// Serializes this MemberProgressUserModel to a JSON map.
-  Map<String, dynamic> toJson();
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is MemberProgressUserModel &&
-            (identical(other.username, username) ||
-                other.username == username));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, username);
-
-  @override
-  String toString() {
-    return 'MemberProgressUserModel(username: $username)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $MemberProgressUserModelCopyWith<$Res> {
-  factory $MemberProgressUserModelCopyWith(MemberProgressUserModel value,
-          $Res Function(MemberProgressUserModel) _then) =
-      _$MemberProgressUserModelCopyWithImpl;
-  @useResult
-  $Res call({String username});
-}
-
-/// @nodoc
-class _$MemberProgressUserModelCopyWithImpl<$Res>
-    implements $MemberProgressUserModelCopyWith<$Res> {
-  _$MemberProgressUserModelCopyWithImpl(this._self, this._then);
-
-  final MemberProgressUserModel _self;
-  final $Res Function(MemberProgressUserModel) _then;
-
-  /// Create a copy of MemberProgressUserModel
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? username = null,
-  }) {
-    return _then(_self.copyWith(
-      username: null == username
-          ? _self.username
-          : username // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _MemberProgressUserModel implements MemberProgressUserModel {
-  const _MemberProgressUserModel({required this.username});
-  factory _MemberProgressUserModel.fromJson(Map<String, dynamic> json) =>
-      _$MemberProgressUserModelFromJson(json);
-
-  @override
-  final String username;
-
-  /// Create a copy of MemberProgressUserModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  _$MemberProgressUserModelCopyWith<_MemberProgressUserModel> get copyWith =>
-      __$MemberProgressUserModelCopyWithImpl<_MemberProgressUserModel>(
-          this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$MemberProgressUserModelToJson(
-      this,
-    );
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _MemberProgressUserModel &&
-            (identical(other.username, username) ||
-                other.username == username));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, username);
-
-  @override
-  String toString() {
-    return 'MemberProgressUserModel(username: $username)';
-  }
-}
-
-/// @nodoc
-abstract mixin class _$MemberProgressUserModelCopyWith<$Res>
-    implements $MemberProgressUserModelCopyWith<$Res> {
-  factory _$MemberProgressUserModelCopyWith(_MemberProgressUserModel value,
-          $Res Function(_MemberProgressUserModel) _then) =
-      __$MemberProgressUserModelCopyWithImpl;
-  @override
-  @useResult
-  $Res call({String username});
-}
-
-/// @nodoc
-class __$MemberProgressUserModelCopyWithImpl<$Res>
-    implements _$MemberProgressUserModelCopyWith<$Res> {
-  __$MemberProgressUserModelCopyWithImpl(this._self, this._then);
-
-  final _MemberProgressUserModel _self;
-  final $Res Function(_MemberProgressUserModel) _then;
-
-  /// Create a copy of MemberProgressUserModel
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $Res call({
-    Object? username = null,
-  }) {
-    return _then(_MemberProgressUserModel(
-      username: null == username
-          ? _self.username
-          : username // ignore: cast_nullable_to_non_nullable
-              as String,
+      apiModel: null == apiModel
+          ? _self.apiModel
+          : apiModel // ignore: cast_nullable_to_non_nullable
+              as ChallengeTeamProgressPublicView,
     ));
   }
 }
