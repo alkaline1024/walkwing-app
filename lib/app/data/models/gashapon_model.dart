@@ -108,8 +108,8 @@ extension GashaponMachineModelExtension on GashaponMachineModel {
 
   /// Convenience getters to access GashaponMachinePublicView properties directly
   String get id => apiModel.id;
-  Object get name => apiModel.name;
-  Object get description => apiModel.description;
+  Object get name => apiModel.name.getLocalizedName();
+  Object get description => apiModel.description.getLocalizedName();
   int get price => apiModel.point;
   double get carbonPrice => apiModel.carbonPoint;
   int get purchaseLimit => apiModel.purchaseLimit;

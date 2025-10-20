@@ -24,6 +24,7 @@ class ChallengeGashaponController extends GetxController {
   // Reactive state
   final RxBool isLoading = false.obs;
   final RxnString error = RxnString();
+  final RxnString gashaponRewardError = RxnString();
   final Rxn<ChallengeWithJoinedTeamModel> challenge =
       Rxn<ChallengeWithJoinedTeamModel>();
 
@@ -101,7 +102,7 @@ class ChallengeGashaponController extends GetxController {
             'Loaded gashapon rewards for gashaponMachineId: $gashaponMachineId',
           );
         case Error():
-          error.value = result.error.toString();
+          gashaponRewardError.value = result.error.toString();
           logger.e('Failed to load gashapon rewards: ${result.error}');
       }
     } catch (e) {
@@ -145,7 +146,6 @@ class ChallengeGashaponController extends GetxController {
     try {
       await _refreshChallengeAndLoadGashapon(challengeId);
     } catch (e) {
-      error.value = e.toString();
       logger.e('Error refreshing gashapon', error: e);
     } finally {
       isLoading.value = false;

@@ -116,7 +116,7 @@ class _GashaponDetails extends GetView<ChallengeGashaponController> {
       height: 300,
       width: double.infinity,
       decoration: const BoxDecoration(
-        color: Colors.white,
+        color: Color(0xFF232323),
       ),
       child: gashaponMachine.imageUrl.isNotEmpty
           ? ClipRRect(
@@ -161,31 +161,54 @@ class _GashaponRewardTable extends GetView<ChallengeGashaponController> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: const Color(0xFF232323),
-        borderRadius: const BorderRadius.only(
-          topLeft: Radius.circular(16),
-          topRight: Radius.circular(16),
-          bottomLeft: Radius.circular(8),
-          bottomRight: Radius.circular(8),
-        ),
-        border: Border.all(color: Colors.transparent),
-      ),
-      child: Column(
-        children: [
-          // Header
-          _buildHeader(context),
-          // Divider below header
-          _buildDivider(),
-          // Data rows
-          ...controller.gashaponRewards.asMap().entries.map((entry) {
-            final i = entry.key;
-            final reward = entry.value;
-            return _buildDataRow(context, reward, i);
-          }),
-        ],
-      ),
+    return Obx(
+      () {
+        if (controller.isLoading.value) {
+          return const Center(child: CircularProgressIndicator());
+        }
+
+        if (controller.gashaponRewards.isEmpty) {
+          return Column(
+            children: [
+              const Text('No rewards available'),
+              if (controller.gashaponRewardError.value != null)
+                Text(
+                  'Error: ${controller.gashaponRewardError.value}',
+                  style: const TextStyle(color: Colors.red),
+                )
+              else
+                const SizedBox.shrink(),
+            ],
+          );
+        }
+
+        return Container(
+          decoration: BoxDecoration(
+            color: const Color(0xFF232323),
+            borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(16),
+              topRight: Radius.circular(16),
+              bottomLeft: Radius.circular(8),
+              bottomRight: Radius.circular(8),
+            ),
+            border: Border.all(color: Colors.transparent),
+          ),
+          child: Column(
+            children: [
+              // Header
+              _buildHeader(context),
+              // Divider below header
+              _buildDivider(),
+              // Data rows
+              ...controller.gashaponRewards.asMap().entries.map((entry) {
+                final i = entry.key;
+                final reward = entry.value;
+                return _buildDataRow(context, reward, i);
+              }),
+            ],
+          ),
+        );
+      },
     );
   }
 
@@ -205,9 +228,8 @@ class _GashaponRewardTable extends GetView<ChallengeGashaponController> {
             child: Text(
               'Reward',
               textAlign: TextAlign.center,
-              style: TextStyle(
+              style: context.theme.textTheme.bodyMedium?.copyWith(
                 color: context.theme.colorScheme.secondary,
-                fontSize: 16,
               ),
             ),
           ),
@@ -215,9 +237,8 @@ class _GashaponRewardTable extends GetView<ChallengeGashaponController> {
             child: Text(
               'Chance',
               textAlign: TextAlign.center,
-              style: TextStyle(
+              style: context.theme.textTheme.bodyMedium?.copyWith(
                 color: context.theme.colorScheme.secondary,
-                fontSize: 16,
               ),
             ),
           ),
@@ -254,8 +275,9 @@ class _GashaponRewardTable extends GetView<ChallengeGashaponController> {
                     Expanded(
                       child: Text(
                         reward.gashaponItemName,
-                        style:
-                            const TextStyle(color: Colors.white, fontSize: 13),
+                        style: context.theme.textTheme.bodySmall?.copyWith(
+                          color: Colors.white,
+                        ),
                         overflow: TextOverflow.visible,
                       ),
                     ),
@@ -266,7 +288,9 @@ class _GashaponRewardTable extends GetView<ChallengeGashaponController> {
                 child: Text(
                   '${reward.chancePercentage}%',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(color: Colors.white, fontSize: 13),
+                  style: context.theme.textTheme.bodySmall?.copyWith(
+                    color: Colors.white,
+                  ),
                 ),
               ),
             ],
