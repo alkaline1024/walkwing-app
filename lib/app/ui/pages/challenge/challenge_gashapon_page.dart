@@ -11,16 +11,10 @@ class ChallengeGashaponPage extends GetView<ChallengeGashaponController> {
 
   @override
   Widget build(BuildContext context) {
-    final challengeId = Get.arguments as String?;
-
     return MainLayout(
       title: 'Challenges',
       child: Obx(
         () {
-          if (controller.isChallengeLoading.value) {
-            return const Center(child: CircularProgressIndicator());
-          }
-
           // If challenge is null (should not happen), show error message
           if (controller.challenge.value == null) {
             return const Center(
@@ -33,7 +27,7 @@ class ChallengeGashaponPage extends GetView<ChallengeGashaponController> {
 
           return RefreshIndicator(
             onRefresh: () async {
-              await controller.refreshGashapon(challengeId!);
+              await controller.refreshGashapon(controller.challenge.value!.id);
             },
             child: Column(
               children: [

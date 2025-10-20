@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:walkwing/app/controllers/challenge_leaderboard_controller.dart';
 import 'package:walkwing/app/data/models/challenge_models.dart';
+import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/challenge_nav_bar.dart';
 
@@ -15,7 +16,8 @@ class ChallengeLeaderboardPage extends GetView<ChallengeLeaderboardController> {
       title: 'Challenges',
       child: Obx(
         () {
-          if (controller.isChallengeLoading.value) {
+          // If navigated from challenge list page, show loading indicator entry screen while fetching challenge by ID
+          if (controller.isNavigatedFromChallengeListPage.value) {
             return const Center(child: CircularProgressIndicator());
           }
 
@@ -149,13 +151,13 @@ class _LeaderBoard extends GetView<ChallengeLeaderboardController> {
               _buildTeamAvatar(
                 context,
                 color: Colors.cyanAccent,
-                teamName: teams[0].team.name,
+                teamName: teams[0].teamName,
               ),
               const Icon(Icons.sports_kabaddi, color: Colors.white, size: 32),
               _buildTeamAvatar(
                 context,
                 color: Colors.redAccent,
-                teamName: teams[1].team.name,
+                teamName: teams[1].teamName,
               ),
             ],
           ),
@@ -197,7 +199,7 @@ class _LeaderBoard extends GetView<ChallengeLeaderboardController> {
               Expanded(
                 child: _buildMembersList(
                   context,
-                  members: teams[0].memberProgresses,
+                  members: teams[0].topMemberProgresses,
                   highlightColor: Colors.amber,
                   isJoinedChallenge: isJoinedChallenge,
                 ),
@@ -206,7 +208,7 @@ class _LeaderBoard extends GetView<ChallengeLeaderboardController> {
               Expanded(
                 child: _buildMembersList(
                   context,
-                  members: teams[1].memberProgresses,
+                  members: teams[1].topMemberProgresses,
                   highlightColor: Colors.amber,
                   isJoinedChallenge: isJoinedChallenge,
                 ),
@@ -255,7 +257,7 @@ class _LeaderBoard extends GetView<ChallengeLeaderboardController> {
 
   Widget _buildMembersList(
     BuildContext context, {
-    required List<LeaderboardMemberProgressModel> members,
+    required List<UserChallengeProgressPublicView> members,
     required Color highlightColor,
     required bool isJoinedChallenge,
   }) {

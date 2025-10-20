@@ -114,7 +114,10 @@ class _ChallengeCard extends StatelessWidget {
       onTap: () {
         Get.toNamed(
           AppRoutes.CHALLENGE_DETAIL,
-          arguments: challenge.id,
+          arguments: {
+            'challengeId': challenge.id,
+            'isNavigatedFromChallengeListPage': true,
+          },
         );
       },
       child: Card(

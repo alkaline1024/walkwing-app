@@ -12,7 +12,7 @@ class ChallengeDetailController extends GetxController {
 
   // Reactive state
   final RxBool isLoading = false.obs;
-  final RxBool isAcceptTermssAndConditions = false.obs;
+  final RxBool isNavigatedFromChallengeListPage = false.obs;
   final RxnString error = RxnString();
 
   final Rxn<ChallengeWithJoinedTeamModel> challenge =
@@ -25,13 +25,21 @@ class ChallengeDetailController extends GetxController {
   }
 
   Future<void> _loadInitialData() async {
-    // Get challenge id from arguments
-    final args = Get.arguments;
-    if (args is String) {
-      await loadChallengeById(args);
+    // Get challenge, challenge id from arguments
+    final args = Get.arguments as Map<String, dynamic>?;
+    if (args != null) {
+      isNavigatedFromChallengeListPage.value =
+          args['isNavigatedFromChallengeListPage'] as bool;
+
+      if (args['challenge'] != null) {
+        challenge.value = args['challenge'] as ChallengeWithJoinedTeamModel;
+      }
+
+      final challengeId = args['challengeId'] as String;
+      await loadChallengeById(challengeId);
     } else {
-      error.value = 'Challenge ID not found in arguments';
-      logger.e('Challenge ID not found in arguments');
+      error.value = 'No arguments found';
+      logger.e('No arguments found');
     }
   }
 
@@ -57,6 +65,7 @@ class ChallengeDetailController extends GetxController {
       return null;
     } finally {
       isLoading.value = false;
+      isNavigatedFromChallengeListPage.value = false;
     }
   }
 

@@ -12,27 +12,24 @@ class ChallengeDetailPage extends GetView<ChallengeDetailController> {
 
   @override
   Widget build(BuildContext context) {
-    final challengeId = Get.arguments as String?;
-
     return MainLayout(
       title: 'Challenges',
       child: Obx(
         () {
-          // If challenge ID is null (should not happen), show error message
-          if (challengeId == null) {
+          // If navigated from challenge list page, show loading indicator entry screen while fetching challenge by ID
+          if (controller.isNavigatedFromChallengeListPage.value) {
             return const Center(
-              child: Text(
-                'Challenge ID not found',
-                style: TextStyle(color: Colors.white),
-              ),
+              child: CircularProgressIndicator(),
             );
           }
 
-          // If challenge is null. show loading (challenge is being loaded)
-          if (controller.challenge.value == null &&
-              controller.error.value == null) {
+          // If challenge ID is null (should not happen), show error message
+          if (controller.challenge.value == null) {
             return const Center(
-              child: CircularProgressIndicator(),
+              child: Text(
+                'Challenge not found',
+                style: TextStyle(color: Colors.white),
+              ),
             );
           }
 

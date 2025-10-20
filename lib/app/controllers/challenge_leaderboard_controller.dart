@@ -18,7 +18,7 @@ class ChallengeLeaderboardController extends GetxController {
 
   // Reactive state
   final RxBool isLoading = false.obs;
-  final RxBool isChallengeLoading = false.obs;
+  final RxBool isNavigatedFromChallengeListPage = false.obs;
   final RxnString error = RxnString();
   final Rxn<ChallengeWithJoinedTeamModel> challenge =
       Rxn<ChallengeWithJoinedTeamModel>();
@@ -36,15 +36,21 @@ class ChallengeLeaderboardController extends GetxController {
   }
 
   Future<void> _loadInitialData() async {
-    // Get challenge from arguments
-    final args = Get.arguments;
-    if (args is String) {
-      final challengeId = args;
+    // Get challenge, challenge id from arguments
+    final args = Get.arguments as Map<String, dynamic>?;
+    if (args != null) {
+      isNavigatedFromChallengeListPage.value =
+          args['isNavigatedFromChallengeListPage'] as bool;
 
+      if (args['challenge'] != null) {
+        challenge.value = args['challenge'] as ChallengeWithJoinedTeamModel;
+      }
+
+      final challengeId = args['challengeId'] as String;
       await _initialLeaderboardAndUserProgress(challengeId);
     } else {
-      error.value = 'Challenge ID not found';
-      logger.e('Challenge ID not found');
+      error.value = 'No arguments found';
+      logger.e('No arguments found');
     }
   }
 
@@ -52,10 +58,8 @@ class ChallengeLeaderboardController extends GetxController {
     isLoading.value = true;
 
     try {
-      await Future.wait([
-        _refreshChallengeAndLoadLeaderboard(challengeId),
-        if (challenge.value!.isJoined) _loadUserProgress(challengeId),
-      ]);
+      await _refreshChallengeAndLoadLeaderboard(challengeId);
+      if (challenge.value!.isJoined) await _loadUserProgress(challengeId);
     } catch (e) {
       error.value = e.toString();
       logger.e(
@@ -64,6 +68,7 @@ class ChallengeLeaderboardController extends GetxController {
       );
     } finally {
       isLoading.value = false;
+      isNavigatedFromChallengeListPage.value = false;
     }
   }
 
@@ -108,12 +113,8 @@ class ChallengeLeaderboardController extends GetxController {
 
   Future<void> _refreshChallengeAndLoadLeaderboard(String challengeId) async {
     try {
-      isChallengeLoading.value = true;
-
       final refreshedChallenge =
           await _challengeController.loadChallengeById(challengeId);
-
-      isChallengeLoading.value = false;
 
       if (refreshedChallenge != null) {
         challenge.value = refreshedChallenge;
@@ -123,7 +124,6 @@ class ChallengeLeaderboardController extends GetxController {
         logger.e('Challenge not found during refresh');
       }
     } catch (e) {
-      isChallengeLoading.value = false;
       logger.e('Error refreshing challenge and loading leaderboard', error: e);
     }
   }

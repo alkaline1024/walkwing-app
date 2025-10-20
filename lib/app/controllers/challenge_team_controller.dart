@@ -16,7 +16,8 @@ class ChallengeTeamController extends GetxController {
   final RxString selectedTeamId = ''.obs;
   final RxnString error = RxnString();
 
-  final Rxn<ChallengeModel> challenge = Rxn<ChallengeModel>();
+  final Rxn<ChallengeWithJoinedTeamModel> challenge =
+      Rxn<ChallengeWithJoinedTeamModel>();
 
   final RxList<ChallengeTeamModel> teams = <ChallengeTeamModel>[].obs;
 
@@ -29,7 +30,7 @@ class ChallengeTeamController extends GetxController {
   Future<void> _loadInitialData() async {
     // Get challengeId from arguments
     final args = Get.arguments;
-    if (args is ChallengeModel) {
+    if (args is ChallengeWithJoinedTeamModel) {
       challenge.value = args;
       await loadChallengeTeams(challenge.value!.id);
     } else {

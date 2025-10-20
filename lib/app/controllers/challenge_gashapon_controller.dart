@@ -23,7 +23,6 @@ class ChallengeGashaponController extends GetxController {
 
   // Reactive state
   final RxBool isLoading = false.obs;
-  final RxBool isChallengeLoading = false.obs;
   final RxnString error = RxnString();
   final Rxn<ChallengeWithJoinedTeamModel> challenge =
       Rxn<ChallengeWithJoinedTeamModel>();
@@ -40,15 +39,19 @@ class ChallengeGashaponController extends GetxController {
   }
 
   Future<void> _loadInitialData() async {
-    // Get challenge from arguments
-    final args = Get.arguments;
-    if (args is String) {
-      final challengeId = args;
+    // Get challenge, challenge id from arguments
+    final args = Get.arguments as Map<String, dynamic>?;
+    if (args != null) {
+      if (args['challenge'] != null) {
+        challenge.value = args['challenge'] as ChallengeWithJoinedTeamModel;
+      }
+
+      final challengeId = args['challengeId'] as String;
 
       await _initialGashapon(challengeId);
     } else {
-      error.value = 'Challenge ID not found';
-      logger.e('Challenge ID not found in arguments');
+      error.value = 'No arguments found';
+      logger.e('No arguments found');
     }
   }
 
@@ -108,12 +111,8 @@ class ChallengeGashaponController extends GetxController {
 
   Future<void> _refreshChallengeAndLoadGashapon(String challengeId) async {
     try {
-      isChallengeLoading.value = true;
-
       final refreshedChallenge =
           await _challengeController.loadChallengeById(challengeId);
-
-      isChallengeLoading.value = false;
 
       if (refreshedChallenge != null) {
         challenge.value = refreshedChallenge;
@@ -132,7 +131,6 @@ class ChallengeGashaponController extends GetxController {
         logger.e('Challenge not found during refresh');
       }
     } catch (e) {
-      isChallengeLoading.value = false;
       logger.e('Error refreshing gashapon', error: e);
     }
   }

@@ -26,7 +26,14 @@ class ChallengeBottomNavBar extends StatelessWidget {
     if (route == AppRoutes.HOME) {
       Get.offAllNamed(route);
     } else {
-      Get.offNamed(route, arguments: challenge.id);
+      Get.offNamed(
+        route,
+        arguments: {
+          'challengeId': challenge.id,
+          'challenge': challenge,
+          'isNavigatedFromChallengeListPage': false,
+        },
+      );
     }
   }
 
