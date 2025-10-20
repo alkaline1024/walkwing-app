@@ -1,29 +1,56 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:walkwing/app/controllers/challenge_controller.dart';
+import 'package:walkwing/app/controllers/challenge_detail_controller.dart';
 import 'package:walkwing/app/data/models/challenge_models.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/challenge_nav_bar.dart';
 import 'package:walkwing/app/utils/date_utils.dart';
 
-class ChallengeDetailPage extends GetView<ChallengeController> {
+class ChallengeDetailPage extends GetView<ChallengeDetailController> {
   const ChallengeDetailPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final challenge = Get.arguments as ChallengeModel?;
+    final challengeId = Get.arguments as String?;
 
     return MainLayout(
       title: 'Challenges',
       child: Obx(
         () {
-          // If challenge is null (should not happen), show error message
-          if (challenge == null) {
+          // If challenge ID is null (should not happen), show error message
+          if (challengeId == null) {
             return const Center(
               child: Text(
-                'Challenge not found',
+                'Challenge ID not found',
                 style: TextStyle(color: Colors.white),
+              ),
+            );
+          }
+
+          // If challenge is null. show loading (challenge is being loaded)
+          if (controller.challenge.value == null &&
+              controller.error.value == null) {
+            return const Center(
+              child: CircularProgressIndicator(),
+            );
+          }
+
+          if (controller.error.value != null) {
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    'Error: ${controller.error.value}',
+                    style: const TextStyle(color: Colors.red),
+                  ),
+                  ElevatedButton(
+                    onPressed: () => controller
+                        .refreshChallengeDetail(controller.challenge.value!.id),
+                    child: const Text('Retry'),
+                  ),
+                ],
               ),
             );
           }
@@ -32,7 +59,8 @@ class ChallengeDetailPage extends GetView<ChallengeController> {
             children: [
               RefreshIndicator(
                 onRefresh: () async {
-                  await controller.refreshChallengeDetail(challenge.id);
+                  await controller
+                      .refreshChallengeDetail(controller.challenge.value!.id);
                 },
                 child: Column(
                   children: [
@@ -41,17 +69,20 @@ class ChallengeDetailPage extends GetView<ChallengeController> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            _buildChallengeImage(context, challenge),
-                            _buildChallengeDetails(context, challenge),
+                            _buildChallengeImage(
+                                context, controller.challenge.value!),
+                            _buildChallengeDetails(
+                                context, controller.challenge.value!),
                             const SizedBox(height: 24),
-                            _buildChallengeRewardTable(context, challenge),
+                            _buildChallengeRewardTable(
+                                context, controller.challenge.value!),
                             const SizedBox(height: 24),
                           ],
                         ),
                       ),
                     ),
                     ChallengeBottomNavBar(
-                      challenge: challenge,
+                      challenge: controller.challenge.value!,
                       currentIndex: 1,
                     ),
                   ],
@@ -75,7 +106,8 @@ class ChallengeDetailPage extends GetView<ChallengeController> {
     );
   }
 
-  Widget _buildChallengeImage(BuildContext context, ChallengeModel challenge) {
+  Widget _buildChallengeImage(
+      BuildContext context, ChallengeWithJoinedTeamModel challenge) {
     return Container(
       height: 329.5,
       width: double.infinity,
@@ -122,7 +154,7 @@ class ChallengeDetailPage extends GetView<ChallengeController> {
 
   Widget _buildChallengeDetails(
     BuildContext context,
-    ChallengeModel challenge,
+    ChallengeWithJoinedTeamModel challenge,
   ) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -155,9 +187,11 @@ class ChallengeDetailPage extends GetView<ChallengeController> {
                 color: context.theme.colorScheme.primary,
               ),
               const SizedBox(width: 6),
-              Text(
-                'Registration Date ${_formatLocalizedDate(challenge.api.registrationStartedDate)} - ${_formatLocalizedDate(challenge.api.registrationEndedDate)}',
-                style: context.theme.textTheme.bodyMedium,
+              Expanded(
+                child: Text(
+                  'Registration Date ${_formatLocalizedDate(challenge.api.registrationStartedDate)} - ${_formatLocalizedDate(challenge.api.registrationEndedDate)}',
+                  style: context.theme.textTheme.bodyMedium,
+                ),
               ),
             ],
           ),
@@ -172,9 +206,11 @@ class ChallengeDetailPage extends GetView<ChallengeController> {
                 color: context.theme.colorScheme.primary,
               ),
               const SizedBox(width: 6),
-              Text(
-                'Challenge Date ${_formatLocalizedDate(challenge.api.challengeStartedDate)} - ${_formatLocalizedDate(challenge.api.challengeEndedDate)}',
-                style: context.theme.textTheme.bodyMedium,
+              Expanded(
+                child: Text(
+                  'Challenge Date ${_formatLocalizedDate(challenge.api.challengeStartedDate)} - ${_formatLocalizedDate(challenge.api.challengeEndedDate)}',
+                  style: context.theme.textTheme.bodyMedium,
+                ),
               ),
             ],
           ),
@@ -189,9 +225,11 @@ class ChallengeDetailPage extends GetView<ChallengeController> {
                 color: context.theme.colorScheme.primary,
               ),
               const SizedBox(width: 6),
-              Text(
-                challenge.additionalRewardInfo,
-                style: context.theme.textTheme.bodyMedium,
+              Expanded(
+                child: Text(
+                  challenge.additionalRewardInfo,
+                  style: context.theme.textTheme.bodyMedium,
+                ),
               ),
             ],
           ),
@@ -221,7 +259,9 @@ class ChallengeDetailPage extends GetView<ChallengeController> {
   }
 
   Widget _buildChallengeRewardTable(
-      BuildContext context, ChallengeModel challenge) {
+    BuildContext context,
+    ChallengeWithJoinedTeamModel challenge,
+  ) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Column(
@@ -253,7 +293,7 @@ class ChallengeDetailPage extends GetView<ChallengeController> {
 class _ChallengeRewardTable extends StatelessWidget {
   const _ChallengeRewardTable({required this.challenge});
 
-  final ChallengeModel challenge;
+  final ChallengeWithJoinedTeamModel challenge;
 
   @override
   Widget build(BuildContext context) {
@@ -320,8 +360,8 @@ class _ChallengeRewardTable extends StatelessWidget {
     );
   }
 
-  Widget _buildDataRow(BuildContext context, ChallengeModel challenge,
-      RewardTier reward, int i) {
+  Widget _buildDataRow(BuildContext context,
+      ChallengeWithJoinedTeamModel challenge, RewardTier reward, int i) {
     return Column(
       children: [
         Container(

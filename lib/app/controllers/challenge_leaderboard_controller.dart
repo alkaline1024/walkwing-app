@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:walkwing/app/controllers/challenge_controller.dart';
+import 'package:walkwing/app/controllers/challenge_detail_controller.dart';
 import 'package:walkwing/app/data/models/challenge_models.dart';
 import 'package:walkwing/app/data/repositories/challenge_repository.dart';
 import 'package:walkwing/app/utils/logger.dart';
@@ -8,18 +8,20 @@ import 'package:walkwing/app/utils/result.dart';
 class ChallengeLeaderboardController extends GetxController {
   ChallengeLeaderboardController({
     required ChallengeRepository challengeRepository,
-    required ChallengeController challengeController,
+    required ChallengeDetailController challengeController,
   })  : _challengeRepository = challengeRepository,
         _challengeController = challengeController;
 
   final ChallengeRepository _challengeRepository;
 
-  final ChallengeController _challengeController;
+  final ChallengeDetailController _challengeController;
 
   // Reactive state
   final RxBool isLoading = false.obs;
+  final RxBool isChallengeLoading = false.obs;
   final RxnString error = RxnString();
-  final Rxn<ChallengeModel> challenge = Rxn<ChallengeModel>();
+  final Rxn<ChallengeWithJoinedTeamModel> challenge =
+      Rxn<ChallengeWithJoinedTeamModel>();
   final Rxn<UserChallengeProgressModel> userProgress =
       Rxn<UserChallengeProgressModel>();
 
@@ -36,23 +38,23 @@ class ChallengeLeaderboardController extends GetxController {
   Future<void> _loadInitialData() async {
     // Get challenge from arguments
     final args = Get.arguments;
-    if (args is ChallengeModel) {
-      challenge.value = args;
+    if (args is String) {
+      final challengeId = args;
 
-      await _initialLeaderboardAndUserProgress();
+      await _initialLeaderboardAndUserProgress(challengeId);
     } else {
-      error.value = 'Challenge not found';
-      logger.e('Challenge not found');
+      error.value = 'Challenge ID not found';
+      logger.e('Challenge ID not found');
     }
   }
 
-  Future<void> _initialLeaderboardAndUserProgress() async {
+  Future<void> _initialLeaderboardAndUserProgress(String challengeId) async {
     isLoading.value = true;
 
     try {
       await Future.wait([
-        _refreshChallengeAndLoadLeaderboard(),
-        if (challenge.value!.isJoined) _loadUserProgress(challenge.value!.id),
+        _refreshChallengeAndLoadLeaderboard(challengeId),
+        if (challenge.value!.isJoined) _loadUserProgress(challengeId),
       ]);
     } catch (e) {
       error.value = e.toString();
@@ -104,24 +106,29 @@ class ChallengeLeaderboardController extends GetxController {
     }
   }
 
-  Future<void> _refreshChallengeAndLoadLeaderboard() async {
+  Future<void> _refreshChallengeAndLoadLeaderboard(String challengeId) async {
     try {
+      isChallengeLoading.value = true;
+
       final refreshedChallenge =
-          await _challengeController.loadChallengeById(challenge.value!.id);
+          await _challengeController.loadChallengeById(challengeId);
+
+      isChallengeLoading.value = false;
 
       if (refreshedChallenge != null) {
         challenge.value = refreshedChallenge;
-        await _loadChallengeLeaderboard(challenge.value!.id);
+        await _loadChallengeLeaderboard(challengeId);
       } else {
         error.value = 'Challenge not found during refresh';
         logger.e('Challenge not found during refresh');
       }
     } catch (e) {
+      isChallengeLoading.value = false;
       logger.e('Error refreshing challenge and loading leaderboard', error: e);
     }
   }
 
-  Future<void> refreshLeaderboard() async {
+  Future<void> refreshLeaderboard(String challengeId) async {
     // Prevent multiple simultaneous loads
     if (isLoading.value) return;
 
@@ -130,7 +137,7 @@ class ChallengeLeaderboardController extends GetxController {
 
     try {
       await Future.wait([
-        _refreshChallengeAndLoadLeaderboard(),
+        _refreshChallengeAndLoadLeaderboard(challengeId),
         if (challenge.value!.isJoined) _loadUserProgress(challenge.value!.id),
       ]);
     } catch (e) {

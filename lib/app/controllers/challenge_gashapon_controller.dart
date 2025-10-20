@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:walkwing/app/controllers/challenge_controller.dart';
+import 'package:walkwing/app/controllers/challenge_detail_controller.dart';
 import 'package:walkwing/app/data/models/challenge_models.dart';
 import 'package:walkwing/app/data/models/gashapon_model.dart';
 import 'package:walkwing/app/data/repositories/challenge_repository.dart';
@@ -11,7 +11,7 @@ class ChallengeGashaponController extends GetxController {
   ChallengeGashaponController({
     required ChallengeRepository challengeRepository,
     required GashaponRepository gashaponRepository,
-    required ChallengeController challengeController,
+    required ChallengeDetailController challengeController,
   })  : _challengeRepository = challengeRepository,
         _gashaponRepository = gashaponRepository,
         _challengeController = challengeController;
@@ -19,12 +19,14 @@ class ChallengeGashaponController extends GetxController {
   final ChallengeRepository _challengeRepository;
   final GashaponRepository _gashaponRepository;
 
-  final ChallengeController _challengeController;
+  final ChallengeDetailController _challengeController;
 
   // Reactive state
   final RxBool isLoading = false.obs;
+  final RxBool isChallengeLoading = false.obs;
   final RxnString error = RxnString();
-  final Rxn<ChallengeModel> challenge = Rxn<ChallengeModel>();
+  final Rxn<ChallengeWithJoinedTeamModel> challenge =
+      Rxn<ChallengeWithJoinedTeamModel>();
 
   final Rxn<GashaponMachineModel> gashaponMachine = Rxn<GashaponMachineModel>();
   final RxList<GashaponRewardModel> gashaponRewards =
@@ -40,21 +42,21 @@ class ChallengeGashaponController extends GetxController {
   Future<void> _loadInitialData() async {
     // Get challenge from arguments
     final args = Get.arguments;
-    if (args is ChallengeModel) {
-      challenge.value = args;
+    if (args is String) {
+      final challengeId = args;
 
-      await _initialGashapon();
+      await _initialGashapon(challengeId);
     } else {
-      error.value = 'Challenge not found';
-      logger.e('Challenge not found in arguments');
+      error.value = 'Challenge ID not found';
+      logger.e('Challenge ID not found in arguments');
     }
   }
 
-  Future<void> _initialGashapon() async {
+  Future<void> _initialGashapon(String challengeId) async {
     isLoading.value = true;
 
     try {
-      await _refreshChallengeAndLoadGashapon();
+      await _refreshChallengeAndLoadGashapon(challengeId);
     } catch (e) {
       error.value = e.toString();
       logger.e('Error loading initial data', error: e);
@@ -104,10 +106,14 @@ class ChallengeGashaponController extends GetxController {
     }
   }
 
-  Future<void> _refreshChallengeAndLoadGashapon() async {
+  Future<void> _refreshChallengeAndLoadGashapon(String challengeId) async {
     try {
+      isChallengeLoading.value = true;
+
       final refreshedChallenge =
-          await _challengeController.loadChallengeById(challenge.value!.id);
+          await _challengeController.loadChallengeById(challengeId);
+
+      isChallengeLoading.value = false;
 
       if (refreshedChallenge != null) {
         challenge.value = refreshedChallenge;
@@ -126,11 +132,12 @@ class ChallengeGashaponController extends GetxController {
         logger.e('Challenge not found during refresh');
       }
     } catch (e) {
+      isChallengeLoading.value = false;
       logger.e('Error refreshing gashapon', error: e);
     }
   }
 
-  Future<void> refreshGashapon() async {
+  Future<void> refreshGashapon(String challengeId) async {
     // Prevent multiple simultaneous loads
     if (isLoading.value) return;
 
@@ -138,7 +145,7 @@ class ChallengeGashaponController extends GetxController {
     error.value = null;
 
     try {
-      await _refreshChallengeAndLoadGashapon();
+      await _refreshChallengeAndLoadGashapon(challengeId);
     } catch (e) {
       error.value = e.toString();
       logger.e('Error refreshing gashapon', error: e);

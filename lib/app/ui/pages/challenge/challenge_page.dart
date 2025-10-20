@@ -114,7 +114,7 @@ class _ChallengeCard extends StatelessWidget {
       onTap: () {
         Get.toNamed(
           AppRoutes.CHALLENGE_DETAIL,
-          arguments: challenge,
+          arguments: challenge.id,
         );
       },
       child: Card(
@@ -149,7 +149,7 @@ class _ChallengeCard extends StatelessWidget {
                 vertical: 8,
               ),
               child: Text(
-                challenge.displayStatus,
+                challenge.challengeStatus,
                 style: context.textTheme.bodyMedium?.copyWith(
                   color: challenge.isOngoing
                       ? context.theme.colorScheme.primary

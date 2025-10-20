@@ -19,6 +19,21 @@ Map<String, dynamic> _$ChallengeModelToJson(_ChallengeModel instance) =>
       'imageUrl': instance.imageUrl,
     };
 
+_ChallengeWithJoinedTeamModel _$ChallengeWithJoinedTeamModelFromJson(
+        Map<String, dynamic> json) =>
+    _ChallengeWithJoinedTeamModel(
+      apiModel: ChallengeWithJoinedTeam.fromJson(
+          json['apiModel'] as Map<String, dynamic>),
+      imageUrl: json['imageUrl'] as String,
+    );
+
+Map<String, dynamic> _$ChallengeWithJoinedTeamModelToJson(
+        _ChallengeWithJoinedTeamModel instance) =>
+    <String, dynamic>{
+      'apiModel': instance.apiModel,
+      'imageUrl': instance.imageUrl,
+    };
+
 _ChallengeLeaderboardModel _$ChallengeLeaderboardModelFromJson(
         Map<String, dynamic> json) =>
     _ChallengeLeaderboardModel(

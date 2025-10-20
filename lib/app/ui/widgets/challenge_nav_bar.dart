@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/challenge_controller.dart';
+import 'package:walkwing/app/controllers/challenge_detail_controller.dart';
 import 'package:walkwing/app/controllers/challenge_gashapon_controller.dart';
 import 'package:walkwing/app/controllers/challenge_leaderboard_controller.dart';
 import 'package:walkwing/app/data/models/challenge_models.dart';
@@ -17,7 +18,7 @@ class ChallengeBottomNavBar extends StatelessWidget {
 
   final int currentIndex;
   final ValueChanged<int>? onTap;
-  final ChallengeModel challenge;
+  final ChallengeWithJoinedTeamModel challenge;
   final String availableRolls;
 
   void routeTo(String route) {
@@ -25,7 +26,7 @@ class ChallengeBottomNavBar extends StatelessWidget {
     if (route == AppRoutes.HOME) {
       Get.offAllNamed(route);
     } else {
-      Get.offNamed(route, arguments: challenge);
+      Get.offNamed(route, arguments: challenge.id);
     }
   }
 
@@ -167,7 +168,7 @@ class _BottomButton extends StatelessWidget {
   });
 
   final int currentIndex;
-  final ChallengeModel challenge;
+  final ChallengeWithJoinedTeamModel challenge;
   final String availableRolls;
 
   @override
@@ -200,17 +201,20 @@ class _BottomButton extends StatelessWidget {
             if (result == true) {
               switch (currentIndex) {
                 case 1:
-                  final challengeController = Get.find<ChallengeController>();
+                  final challengeController =
+                      Get.find<ChallengeDetailController>();
                   await challengeController
                       .refreshChallengeDetail(challenge.id);
                 case 2:
                   final challengeLeaderboardController =
                       Get.find<ChallengeLeaderboardController>();
-                  await challengeLeaderboardController.refreshLeaderboard();
+                  await challengeLeaderboardController
+                      .refreshLeaderboard(challenge.id);
                 case 3:
                   final challengeGashaponController =
                       Get.find<ChallengeGashaponController>();
-                  await challengeGashaponController.refreshGashapon();
+                  await challengeGashaponController
+                      .refreshGashapon(challenge.id);
               }
             }
           }

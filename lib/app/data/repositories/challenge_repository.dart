@@ -44,7 +44,7 @@ class ChallengeRepository {
       );
 
       if (response.isSuccessful && response.body != null) {
-        final leaderboard = (response.body as List)
+        final leaderboard = (response.body! as List)
             .map(
               (item) => ChallengeLeaderboardModel.fromJson(
                 item as Map<String, dynamic>,
@@ -98,7 +98,9 @@ class ChallengeRepository {
   }
 
   /// Fetch challenge by ID
-  Future<Result<ChallengeModel?>> getChallengeById(String id) async {
+  Future<Result<ChallengeWithJoinedTeamModel?>> getChallengeById(
+    String id,
+  ) async {
     try {
       logger.t('Fetching challenge by id: $id');
       final response = await _api.apiV1ChallengesChallengeIdGet(
@@ -106,7 +108,8 @@ class ChallengeRepository {
       );
 
       if (response.isSuccessful && response.body != null) {
-        final challenge = ChallengeModel.fromApiModel(response.body!);
+        final challenge =
+            ChallengeWithJoinedTeamModel.fromApiModel(response.body!);
         logger.d('Fetched challenge by id: $id');
         return Result.ok(challenge);
       } else {

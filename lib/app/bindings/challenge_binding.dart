@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/challenge_controller.dart';
+import 'package:walkwing/app/controllers/challenge_detail_controller.dart';
 import 'package:walkwing/app/controllers/challenge_gashapon_controller.dart';
 import 'package:walkwing/app/controllers/challenge_leaderboard_controller.dart';
 import 'package:walkwing/app/controllers/challenge_team_controller.dart';
@@ -23,17 +24,22 @@ class ChallengeBinding extends Bindings {
       ..lazyPut<ChallengeController>(
         () => ChallengeController(repository: Get.find<ChallengeRepository>()),
       )
+      ..lazyPut<ChallengeDetailController>(
+        () => ChallengeDetailController(
+          repository: Get.find<ChallengeRepository>(),
+        ),
+      )
       ..lazyPut<ChallengeLeaderboardController>(
         () => ChallengeLeaderboardController(
           challengeRepository: Get.find<ChallengeRepository>(),
-          challengeController: Get.find<ChallengeController>(),
+          challengeController: Get.find<ChallengeDetailController>(),
         ),
       )
       ..lazyPut<ChallengeGashaponController>(
         () => ChallengeGashaponController(
           challengeRepository: Get.find<ChallengeRepository>(),
           gashaponRepository: Get.find<GashaponRepository>(),
-          challengeController: Get.find<ChallengeController>(),
+          challengeController: Get.find<ChallengeDetailController>(),
         ),
       )
       ..lazyPut<ChallengeTeamController>(

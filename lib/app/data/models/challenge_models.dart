@@ -115,6 +115,50 @@ extension ChallengeModelExtension on ChallengeModel {
 
   // Localized fields
   String get name => apiModel.name.getLocalizedName();
+
+  /// Status
+  String get challengeStatus =>
+      apiModel.challengeStatus as String? ?? 'unknown';
+  bool get isOngoing => challengeStatus.toLowerCase() == 'ongoing';
+}
+
+//-------------------------- Challenge With Joined Team Model-----------------------------
+/// Challenge with joined team model that composes the swagger `ChallengeWithJoinedTeam`.
+/// This is used when fetching the challenge along with the user's joined team info.
+@freezed
+abstract class ChallengeWithJoinedTeamModel
+    with _$ChallengeWithJoinedTeamModel {
+  const factory ChallengeWithJoinedTeamModel({
+    required ChallengeWithJoinedTeam apiModel,
+    required String imageUrl,
+  }) = _ChallengeWithJoinedTeamModel;
+
+  factory ChallengeWithJoinedTeamModel.fromJson(Map<String, dynamic> json) =>
+      _$ChallengeWithJoinedTeamModelFromJson(json);
+
+  /// Factory to create from API model and compute image URL
+  factory ChallengeWithJoinedTeamModel.fromApiModel(
+    ChallengeWithJoinedTeam apiModel,
+  ) {
+    final challengeId = apiModel.id;
+    return ChallengeWithJoinedTeamModel(
+      apiModel: apiModel,
+      imageUrl: ApiUrlHelper.getChallengeImageUrl(challengeId),
+    );
+  }
+}
+
+/// Convenience accessors for UI
+extension ChallengeWithJoinedTeamModelExtension
+    on ChallengeWithJoinedTeamModel {
+  // Underlying API model
+  ChallengeWithJoinedTeam get api => apiModel;
+
+  // Basic identifiers
+  String get id => apiModel.id;
+
+  // Localized fields
+  String get name => apiModel.name.getLocalizedName();
   String get description => apiModel.description.getLocalizedName();
 
   // Slug
@@ -142,24 +186,11 @@ extension ChallengeModelExtension on ChallengeModel {
   // Reward tiers
   List<RewardTier> get rewardTiers => apiModel.rewardTiers;
 
-  /// Status
-  bool get isOngoing {
-    final now = DateTime.now();
-    return now.isAfter(challengeStartedDate) &&
-        now.isBefore(challengeEndedDate);
-  }
-
-  bool get isEnded {
-    final now = DateTime.now();
-    return now.isAfter(challengeEndedDate);
-  }
-
-  String get displayStatus => isEnded ? 'Ended' : 'Ongoing';
-
-  bool get isJoined => true;
+  // Status
+  bool get isJoined => apiModel.joinedTeam != null;
 }
 
-//-------------------------- Challenge Leaderboard Models-----------------------------
+///-------------------------- Challenge Leaderboard Models-----------------------------
 /// Challenge leaderboard model
 @freezed
 abstract class ChallengeLeaderboardModel with _$ChallengeLeaderboardModel {

@@ -15,6 +15,10 @@ class ChallengeLeaderboardPage extends GetView<ChallengeLeaderboardController> {
       title: 'Challenges',
       child: Obx(
         () {
+          if (controller.isChallengeLoading.value) {
+            return const Center(child: CircularProgressIndicator());
+          }
+
           // If challenge is null (should not happend), show error message
           if (controller.challenge.value == null) {
             return const Center(
@@ -26,7 +30,10 @@ class ChallengeLeaderboardPage extends GetView<ChallengeLeaderboardController> {
           }
 
           return RefreshIndicator(
-            onRefresh: () async => {await controller.refreshLeaderboard()},
+            onRefresh: () async => {
+              await controller
+                  .refreshLeaderboard(controller.challenge.value!.id),
+            },
             child: Column(
               children: [
                 Expanded(
@@ -59,7 +66,7 @@ class ChallengeLeaderboardPage extends GetView<ChallengeLeaderboardController> {
 
   Widget _buildLeaderboardDetails(
     BuildContext context,
-    ChallengeModel challenge,
+    ChallengeWithJoinedTeamModel challenge,
   ) {
     return Container(
       padding: const EdgeInsets.symmetric(
@@ -113,7 +120,8 @@ class _LeaderBoard extends GetView<ChallengeLeaderboardController> {
                 style: const TextStyle(color: Colors.red),
               ),
               ElevatedButton(
-                onPressed: () => controller.refreshLeaderboard(),
+                onPressed: () => controller
+                    .refreshLeaderboard(controller.challenge.value!.id),
                 child: const Text('Retry'),
               ),
             ],

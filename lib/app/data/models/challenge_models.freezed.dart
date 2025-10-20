@@ -177,6 +177,174 @@ class __$ChallengeModelCopyWithImpl<$Res>
 }
 
 /// @nodoc
+mixin _$ChallengeWithJoinedTeamModel {
+  ChallengeWithJoinedTeam get apiModel;
+  String get imageUrl;
+
+  /// Create a copy of ChallengeWithJoinedTeamModel
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $ChallengeWithJoinedTeamModelCopyWith<ChallengeWithJoinedTeamModel>
+      get copyWith => _$ChallengeWithJoinedTeamModelCopyWithImpl<
+              ChallengeWithJoinedTeamModel>(
+          this as ChallengeWithJoinedTeamModel, _$identity);
+
+  /// Serializes this ChallengeWithJoinedTeamModel to a JSON map.
+  Map<String, dynamic> toJson();
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is ChallengeWithJoinedTeamModel &&
+            (identical(other.apiModel, apiModel) ||
+                other.apiModel == apiModel) &&
+            (identical(other.imageUrl, imageUrl) ||
+                other.imageUrl == imageUrl));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, apiModel, imageUrl);
+
+  @override
+  String toString() {
+    return 'ChallengeWithJoinedTeamModel(apiModel: $apiModel, imageUrl: $imageUrl)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $ChallengeWithJoinedTeamModelCopyWith<$Res> {
+  factory $ChallengeWithJoinedTeamModelCopyWith(
+          ChallengeWithJoinedTeamModel value,
+          $Res Function(ChallengeWithJoinedTeamModel) _then) =
+      _$ChallengeWithJoinedTeamModelCopyWithImpl;
+  @useResult
+  $Res call({ChallengeWithJoinedTeam apiModel, String imageUrl});
+}
+
+/// @nodoc
+class _$ChallengeWithJoinedTeamModelCopyWithImpl<$Res>
+    implements $ChallengeWithJoinedTeamModelCopyWith<$Res> {
+  _$ChallengeWithJoinedTeamModelCopyWithImpl(this._self, this._then);
+
+  final ChallengeWithJoinedTeamModel _self;
+  final $Res Function(ChallengeWithJoinedTeamModel) _then;
+
+  /// Create a copy of ChallengeWithJoinedTeamModel
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? apiModel = null,
+    Object? imageUrl = null,
+  }) {
+    return _then(_self.copyWith(
+      apiModel: null == apiModel
+          ? _self.apiModel
+          : apiModel // ignore: cast_nullable_to_non_nullable
+              as ChallengeWithJoinedTeam,
+      imageUrl: null == imageUrl
+          ? _self.imageUrl
+          : imageUrl // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _ChallengeWithJoinedTeamModel implements ChallengeWithJoinedTeamModel {
+  const _ChallengeWithJoinedTeamModel(
+      {required this.apiModel, required this.imageUrl});
+  factory _ChallengeWithJoinedTeamModel.fromJson(Map<String, dynamic> json) =>
+      _$ChallengeWithJoinedTeamModelFromJson(json);
+
+  @override
+  final ChallengeWithJoinedTeam apiModel;
+  @override
+  final String imageUrl;
+
+  /// Create a copy of ChallengeWithJoinedTeamModel
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  _$ChallengeWithJoinedTeamModelCopyWith<_ChallengeWithJoinedTeamModel>
+      get copyWith => __$ChallengeWithJoinedTeamModelCopyWithImpl<
+          _ChallengeWithJoinedTeamModel>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$ChallengeWithJoinedTeamModelToJson(
+      this,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _ChallengeWithJoinedTeamModel &&
+            (identical(other.apiModel, apiModel) ||
+                other.apiModel == apiModel) &&
+            (identical(other.imageUrl, imageUrl) ||
+                other.imageUrl == imageUrl));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, apiModel, imageUrl);
+
+  @override
+  String toString() {
+    return 'ChallengeWithJoinedTeamModel(apiModel: $apiModel, imageUrl: $imageUrl)';
+  }
+}
+
+/// @nodoc
+abstract mixin class _$ChallengeWithJoinedTeamModelCopyWith<$Res>
+    implements $ChallengeWithJoinedTeamModelCopyWith<$Res> {
+  factory _$ChallengeWithJoinedTeamModelCopyWith(
+          _ChallengeWithJoinedTeamModel value,
+          $Res Function(_ChallengeWithJoinedTeamModel) _then) =
+      __$ChallengeWithJoinedTeamModelCopyWithImpl;
+  @override
+  @useResult
+  $Res call({ChallengeWithJoinedTeam apiModel, String imageUrl});
+}
+
+/// @nodoc
+class __$ChallengeWithJoinedTeamModelCopyWithImpl<$Res>
+    implements _$ChallengeWithJoinedTeamModelCopyWith<$Res> {
+  __$ChallengeWithJoinedTeamModelCopyWithImpl(this._self, this._then);
+
+  final _ChallengeWithJoinedTeamModel _self;
+  final $Res Function(_ChallengeWithJoinedTeamModel) _then;
+
+  /// Create a copy of ChallengeWithJoinedTeamModel
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? apiModel = null,
+    Object? imageUrl = null,
+  }) {
+    return _then(_ChallengeWithJoinedTeamModel(
+      apiModel: null == apiModel
+          ? _self.apiModel
+          : apiModel // ignore: cast_nullable_to_non_nullable
+              as ChallengeWithJoinedTeam,
+      imageUrl: null == imageUrl
+          ? _self.imageUrl
+          : imageUrl // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
 mixin _$ChallengeLeaderboardModel {
   LeaderboardTeamModel get team;
   @JsonKey(name: 'total_steps')
