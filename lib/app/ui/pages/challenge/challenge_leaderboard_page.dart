@@ -184,9 +184,8 @@ class _LeaderBoard extends GetView<ChallengeLeaderboardController> {
             const SizedBox(height: 10),
             _buildUserStepsProgress(
               context,
-              rank:
-                  0, // TODO: Implement user rank (Wait for Backend to Implement user rank on UserProgress data in Backend)
-              username: controller.userProgress.value?.username ?? 'You',
+              rank: controller.userProgress.value?.rank ?? 0,
+              username: controller.userName.value,
               steps: controller.userProgress.value?.totalSteps ?? 0,
             ),
           ],

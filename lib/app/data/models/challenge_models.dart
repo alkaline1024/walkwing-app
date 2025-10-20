@@ -120,6 +120,7 @@ extension ChallengeModelExtension on ChallengeModel {
   String get challengeStatus =>
       apiModel.challengeStatus as String? ?? 'unknown';
   bool get isOngoing => challengeStatus.toLowerCase() == 'ongoing';
+  bool get isEnded => challengeStatus.toLowerCase() == 'ended';
 }
 
 //-------------------------- Challenge With Joined Team Model-----------------------------
@@ -280,35 +281,40 @@ extension ChallengeTeamModelExtension on ChallengeTeamModel {
   String get name => apiModel.name.getLocalizedName();
 }
 
-// -------------------------- User Challenge Progress Model-----------------------------
+// -------------------------- My Challenge Progress Summary Model-----------------------------
 
 @freezed
-abstract class UserChallengeProgressModel with _$UserChallengeProgressModel {
-  const factory UserChallengeProgressModel({
-    required UserChallengeProgressPublicView apiModel,
-  }) = _UserChallengeProgressModel;
+abstract class MyChallengeProgressSummaryModel
+    with _$MyChallengeProgressSummaryModel {
+  const factory MyChallengeProgressSummaryModel({
+    required UserChallengeSummary apiModel,
+  }) = _MyChallengeProgressSummaryModel;
 
-  factory UserChallengeProgressModel.fromJson(Map<String, dynamic> json) =>
-      _$UserChallengeProgressModelFromJson(json);
+  factory MyChallengeProgressSummaryModel.fromJson(Map<String, dynamic> json) =>
+      _$MyChallengeProgressSummaryModelFromJson(json);
 
   /// Factory to create from API model
-  factory UserChallengeProgressModel.fromApiModel(
-    UserChallengeProgressPublicView apiModel,
+  factory MyChallengeProgressSummaryModel.fromApiModel(
+    UserChallengeSummary apiModel,
   ) {
-    return UserChallengeProgressModel(
+    return MyChallengeProgressSummaryModel(
       apiModel: apiModel,
     );
   }
 }
 
 /// Convenience accessors for UI and filtering
-extension UserChallengeProgressModelExtension on UserChallengeProgressModel {
+extension MyChallengeProgressSummaryModelExtension
+    on MyChallengeProgressSummaryModel {
   // Underlying API model
-  UserChallengeProgressPublicView get api => apiModel;
+  UserChallengeSummary get api => apiModel;
 
-  // Basic identifiers
-  String get username => apiModel.user.username;
-
-  // Localized fields
+  // Total steps
   int get totalSteps => apiModel.totalSteps;
+
+  // Rank
+  int get rank => apiModel.rank as int? ?? 0;
+
+  // Status
+  bool get isRewardClaimed => apiModel.claimedReward != null;
 }

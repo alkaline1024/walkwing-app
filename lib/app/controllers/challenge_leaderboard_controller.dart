@@ -2,17 +2,21 @@ import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/challenge_detail_controller.dart';
 import 'package:walkwing/app/data/models/challenge_models.dart';
 import 'package:walkwing/app/data/repositories/challenge_repository.dart';
+import 'package:walkwing/app/data/repositories/user_repository.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
 class ChallengeLeaderboardController extends GetxController {
   ChallengeLeaderboardController({
     required ChallengeRepository challengeRepository,
+    required UserRepository userRepository,
     required ChallengeDetailController challengeController,
   })  : _challengeRepository = challengeRepository,
+        _userRepository = userRepository,
         _challengeController = challengeController;
 
   final ChallengeRepository _challengeRepository;
+  final UserRepository _userRepository;
 
   final ChallengeDetailController _challengeController;
 
@@ -22,11 +26,13 @@ class ChallengeLeaderboardController extends GetxController {
   final RxnString error = RxnString();
   final Rxn<ChallengeWithJoinedTeamModel> challenge =
       Rxn<ChallengeWithJoinedTeamModel>();
-  final Rxn<UserChallengeProgressModel> userProgress =
-      Rxn<UserChallengeProgressModel>();
+  final Rxn<MyChallengeProgressSummaryModel> userProgress =
+      Rxn<MyChallengeProgressSummaryModel>();
 
   final RxList<ChallengeLeaderboardModel> leaderboard =
       <ChallengeLeaderboardModel>[].obs;
+
+  final RxString userName = 'You'.obs;
 
   @override
   void onInit() {
@@ -36,6 +42,8 @@ class ChallengeLeaderboardController extends GetxController {
   }
 
   Future<void> _loadInitialData() async {
+    userName.value = _userRepository.getUserName();
+
     // Get challenge, challenge id from arguments
     final args = Get.arguments as Map<String, dynamic>?;
     if (args != null) {

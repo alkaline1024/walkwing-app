@@ -639,26 +639,26 @@ class __$ChallengeTeamModelCopyWithImpl<$Res>
 }
 
 /// @nodoc
-mixin _$UserChallengeProgressModel {
-  UserChallengeProgressPublicView get apiModel;
+mixin _$MyChallengeProgressSummaryModel {
+  UserChallengeSummary get apiModel;
 
-  /// Create a copy of UserChallengeProgressModel
+  /// Create a copy of MyChallengeProgressSummaryModel
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $UserChallengeProgressModelCopyWith<UserChallengeProgressModel>
-      get copyWith =>
-          _$UserChallengeProgressModelCopyWithImpl<UserChallengeProgressModel>(
-              this as UserChallengeProgressModel, _$identity);
+  $MyChallengeProgressSummaryModelCopyWith<MyChallengeProgressSummaryModel>
+      get copyWith => _$MyChallengeProgressSummaryModelCopyWithImpl<
+              MyChallengeProgressSummaryModel>(
+          this as MyChallengeProgressSummaryModel, _$identity);
 
-  /// Serializes this UserChallengeProgressModel to a JSON map.
+  /// Serializes this MyChallengeProgressSummaryModel to a JSON map.
   Map<String, dynamic> toJson();
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is UserChallengeProgressModel &&
+            other is MyChallengeProgressSummaryModel &&
             (identical(other.apiModel, apiModel) ||
                 other.apiModel == apiModel));
   }
@@ -669,28 +669,29 @@ mixin _$UserChallengeProgressModel {
 
   @override
   String toString() {
-    return 'UserChallengeProgressModel(apiModel: $apiModel)';
+    return 'MyChallengeProgressSummaryModel(apiModel: $apiModel)';
   }
 }
 
 /// @nodoc
-abstract mixin class $UserChallengeProgressModelCopyWith<$Res> {
-  factory $UserChallengeProgressModelCopyWith(UserChallengeProgressModel value,
-          $Res Function(UserChallengeProgressModel) _then) =
-      _$UserChallengeProgressModelCopyWithImpl;
+abstract mixin class $MyChallengeProgressSummaryModelCopyWith<$Res> {
+  factory $MyChallengeProgressSummaryModelCopyWith(
+          MyChallengeProgressSummaryModel value,
+          $Res Function(MyChallengeProgressSummaryModel) _then) =
+      _$MyChallengeProgressSummaryModelCopyWithImpl;
   @useResult
-  $Res call({UserChallengeProgressPublicView apiModel});
+  $Res call({UserChallengeSummary apiModel});
 }
 
 /// @nodoc
-class _$UserChallengeProgressModelCopyWithImpl<$Res>
-    implements $UserChallengeProgressModelCopyWith<$Res> {
-  _$UserChallengeProgressModelCopyWithImpl(this._self, this._then);
+class _$MyChallengeProgressSummaryModelCopyWithImpl<$Res>
+    implements $MyChallengeProgressSummaryModelCopyWith<$Res> {
+  _$MyChallengeProgressSummaryModelCopyWithImpl(this._self, this._then);
 
-  final UserChallengeProgressModel _self;
-  final $Res Function(UserChallengeProgressModel) _then;
+  final MyChallengeProgressSummaryModel _self;
+  final $Res Function(MyChallengeProgressSummaryModel) _then;
 
-  /// Create a copy of UserChallengeProgressModel
+  /// Create a copy of MyChallengeProgressSummaryModel
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
@@ -701,33 +702,35 @@ class _$UserChallengeProgressModelCopyWithImpl<$Res>
       apiModel: null == apiModel
           ? _self.apiModel
           : apiModel // ignore: cast_nullable_to_non_nullable
-              as UserChallengeProgressPublicView,
+              as UserChallengeSummary,
     ));
   }
 }
 
 /// @nodoc
 @JsonSerializable()
-class _UserChallengeProgressModel implements UserChallengeProgressModel {
-  const _UserChallengeProgressModel({required this.apiModel});
-  factory _UserChallengeProgressModel.fromJson(Map<String, dynamic> json) =>
-      _$UserChallengeProgressModelFromJson(json);
+class _MyChallengeProgressSummaryModel
+    implements MyChallengeProgressSummaryModel {
+  const _MyChallengeProgressSummaryModel({required this.apiModel});
+  factory _MyChallengeProgressSummaryModel.fromJson(
+          Map<String, dynamic> json) =>
+      _$MyChallengeProgressSummaryModelFromJson(json);
 
   @override
-  final UserChallengeProgressPublicView apiModel;
+  final UserChallengeSummary apiModel;
 
-  /// Create a copy of UserChallengeProgressModel
+  /// Create a copy of MyChallengeProgressSummaryModel
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  _$UserChallengeProgressModelCopyWith<_UserChallengeProgressModel>
-      get copyWith => __$UserChallengeProgressModelCopyWithImpl<
-          _UserChallengeProgressModel>(this, _$identity);
+  _$MyChallengeProgressSummaryModelCopyWith<_MyChallengeProgressSummaryModel>
+      get copyWith => __$MyChallengeProgressSummaryModelCopyWithImpl<
+          _MyChallengeProgressSummaryModel>(this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$UserChallengeProgressModelToJson(
+    return _$MyChallengeProgressSummaryModelToJson(
       this,
     );
   }
@@ -736,7 +739,7 @@ class _UserChallengeProgressModel implements UserChallengeProgressModel {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _UserChallengeProgressModel &&
+            other is _MyChallengeProgressSummaryModel &&
             (identical(other.apiModel, apiModel) ||
                 other.apiModel == apiModel));
   }
@@ -747,42 +750,42 @@ class _UserChallengeProgressModel implements UserChallengeProgressModel {
 
   @override
   String toString() {
-    return 'UserChallengeProgressModel(apiModel: $apiModel)';
+    return 'MyChallengeProgressSummaryModel(apiModel: $apiModel)';
   }
 }
 
 /// @nodoc
-abstract mixin class _$UserChallengeProgressModelCopyWith<$Res>
-    implements $UserChallengeProgressModelCopyWith<$Res> {
-  factory _$UserChallengeProgressModelCopyWith(
-          _UserChallengeProgressModel value,
-          $Res Function(_UserChallengeProgressModel) _then) =
-      __$UserChallengeProgressModelCopyWithImpl;
+abstract mixin class _$MyChallengeProgressSummaryModelCopyWith<$Res>
+    implements $MyChallengeProgressSummaryModelCopyWith<$Res> {
+  factory _$MyChallengeProgressSummaryModelCopyWith(
+          _MyChallengeProgressSummaryModel value,
+          $Res Function(_MyChallengeProgressSummaryModel) _then) =
+      __$MyChallengeProgressSummaryModelCopyWithImpl;
   @override
   @useResult
-  $Res call({UserChallengeProgressPublicView apiModel});
+  $Res call({UserChallengeSummary apiModel});
 }
 
 /// @nodoc
-class __$UserChallengeProgressModelCopyWithImpl<$Res>
-    implements _$UserChallengeProgressModelCopyWith<$Res> {
-  __$UserChallengeProgressModelCopyWithImpl(this._self, this._then);
+class __$MyChallengeProgressSummaryModelCopyWithImpl<$Res>
+    implements _$MyChallengeProgressSummaryModelCopyWith<$Res> {
+  __$MyChallengeProgressSummaryModelCopyWithImpl(this._self, this._then);
 
-  final _UserChallengeProgressModel _self;
-  final $Res Function(_UserChallengeProgressModel) _then;
+  final _MyChallengeProgressSummaryModel _self;
+  final $Res Function(_MyChallengeProgressSummaryModel) _then;
 
-  /// Create a copy of UserChallengeProgressModel
+  /// Create a copy of MyChallengeProgressSummaryModel
   /// with the given fields replaced by the non-null parameter values.
   @override
   @pragma('vm:prefer-inline')
   $Res call({
     Object? apiModel = null,
   }) {
-    return _then(_UserChallengeProgressModel(
+    return _then(_MyChallengeProgressSummaryModel(
       apiModel: null == apiModel
           ? _self.apiModel
           : apiModel // ignore: cast_nullable_to_non_nullable
-              as UserChallengeProgressPublicView,
+              as UserChallengeSummary,
     ));
   }
 }
