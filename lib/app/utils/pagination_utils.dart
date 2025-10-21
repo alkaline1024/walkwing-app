@@ -19,6 +19,11 @@ class PaginationUtils {
       final response = await fetchPage(currentPage, pageSize);
 
       if (!response.isSuccessful) {
+        // Handle 404 errors gracefully - no data found
+        if (response.statusCode == 404) {
+          // Return empty list for 404 (no data found)
+          return const Result.ok([]);
+        }
         return Result.error(Exception('API call failed on page $currentPage'));
       }
 

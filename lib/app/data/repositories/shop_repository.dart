@@ -25,6 +25,12 @@ class ShopRepository {
         logger.d('Fetched ${shops.length} shops');
         return Result.ok(shops);
       } else {
+        // Handle 404 errors gracefully - no shops found
+        if (response.statusCode == 404) {
+          logger.t('No shops found (404) - returning empty list');
+          return const Result.ok(<ShopModel>[]);
+        }
+
         logger.e('API error: ${response.error}');
         return Result.error(AppException(response.error!));
       }
@@ -54,6 +60,14 @@ class ShopRepository {
         logger.d('Fetched ${items.length} shop items for shop $shopId');
         return Result.ok(items);
       } else {
+        // Handle 404 errors gracefully - no shop items found
+        if (response.statusCode == 404) {
+          logger.t(
+            'No shop items found for shop $shopId (404) - returning empty list',
+          );
+          return const Result.ok(<ShopItemModel>[]);
+        }
+
         logger.e('API error: ${response.error}');
         return Result.error(AppException(response.error!));
       }

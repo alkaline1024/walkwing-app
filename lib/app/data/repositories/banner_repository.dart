@@ -31,6 +31,12 @@ class BannerRepository {
         logger.d('${activeBanners.length} active banners found');
         return Result.ok(activeBanners);
       } else {
+        // // Handle 404 errors gracefully - no banners found
+        // if (response.statusCode == 404) {
+        //   logger.t('No banners found (404) - returning empty list');
+        //   return const Result.ok(<Banner>[]);
+        // }
+
         logger.e('API error: ${response.error}');
         return Result.error(AppException(response.error!));
       }

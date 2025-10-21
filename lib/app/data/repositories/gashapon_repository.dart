@@ -1,6 +1,5 @@
 import 'package:walkwing/app/data/models/gashapon_model.dart';
 import 'package:walkwing/app/data/services/api/api_client.dart';
-
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/exception_helper.dart';
 import 'package:walkwing/app/utils/logger.dart';
@@ -25,6 +24,12 @@ class GashaponRepository {
         logger.d('Fetched ${gashaponMachines.length} gashapon machines');
         return Result.ok(gashaponMachines);
       } else {
+        // Handle 404 errors gracefully - no gashapon machines found
+        if (response.statusCode == 404) {
+          logger.t('No gashapon machines found (404) - returning empty list');
+          return const Result.ok(<GashaponMachineModel>[]);
+        }
+
         logger.e('API error: ${response.error}');
         return Result.error(AppException(response.error!));
       }
@@ -53,16 +58,25 @@ class GashaponRepository {
           return GashaponRewardModel.fromApiModel(reward);
         }).toList();
         logger.d(
-            'Fetched ${rewards.length} gashapon rewards for gashapon machine $gashaponMachineId');
+          'Fetched ${rewards.length} gashapon rewards for gashapon machine $gashaponMachineId',
+        );
         return Result.ok(rewards);
       } else {
+        // Handle 404 errors gracefully - no gashapon rewards found
+        if (response.statusCode == 404) {
+          logger.t(
+              'No gashapon rewards found for machine $gashaponMachineId (404) - returning empty list');
+          return const Result.ok(<GashaponRewardModel>[]);
+        }
+
         logger.e('API error: ${response.error}');
         return Result.error(AppException(response.error!));
       }
     } catch (e) {
       logger.e(
-          'Error fetching gashapon rewards for gashapon machine $gashaponMachineId',
-          error: e);
+        'Error fetching gashapon rewards for gashapon machine $gashaponMachineId',
+        error: e,
+      );
       return Result.error(AppException('Failed to fetch gashapon rewards: $e'));
     }
   }
@@ -75,7 +89,8 @@ class GashaponRepository {
       logger.t('Rolling gashapon machine: $gashaponMachineId');
       final response =
           await _api.apiV1GashaponMachinesGashaponMachineIdPurchasePost(
-              gashaponMachineId: gashaponMachineId);
+        gashaponMachineId: gashaponMachineId,
+      );
 
       if (response.isSuccessful && response.body != null) {
         logger.d('Successfully rolled gashapon machine: $gashaponMachineId');

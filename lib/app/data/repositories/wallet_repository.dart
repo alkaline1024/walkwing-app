@@ -61,6 +61,20 @@ class WalletRepository {
         logger.d('Fetched ${response.body!.items.length} transactions');
         return Result.ok(response.body!);
       } else {
+        // Handle 404 errors gracefully - no data found
+        if (response.statusCode == 404) {
+          logger
+              .t('No wallet transactions found (404) - returning empty result');
+          // Return an empty CustomizedPageWalletTransaction
+          final emptyResult = CustomizedPageWalletTransaction(
+            items: [],
+            total: 0,
+            page: page - 1,
+            size: size,
+          );
+          return Result.ok(emptyResult);
+        }
+
         logger.e('API error: ${response.error}');
         return Result.error(AppException(response.error!));
       }
@@ -97,7 +111,9 @@ class WalletRepository {
         logger.d('Claimed points today: $sum');
         return Result.ok(sum);
       case Error<CustomizedPageWalletTransaction>():
-        return Result.error(result.error);
+        // If there's an error (including 404), return 0 points claimed today
+        logger.t('No claimed points found today, returning 0');
+        return const Result.ok(0);
     }
   }
 

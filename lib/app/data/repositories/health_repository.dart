@@ -65,7 +65,7 @@ class HealthRepository {
           );
         }
 
-        logger.d('Fetched $steps steps from device');
+        logger.d('Fetched $steps steps from device, start: $start, end: $end');
         return Result.ok(steps);
       } catch (e) {
         logger.d('Error fetching steps from device: $e');

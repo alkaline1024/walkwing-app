@@ -30,6 +30,12 @@ class BackpackRepository {
         logger.d('Fetched ${items.length} backpack items');
         return Result.ok(items);
       } else {
+        // Handle 404 errors gracefully - no backpack items found
+        if (response.statusCode == 404) {
+          logger.t('No backpack items found (404) - returning empty list');
+          return const Result.ok(<BackpackItemModel>[]);
+        }
+
         logger.e('API error: ${response.error}');
         return Result.error(AppException(response.error!));
       }
@@ -61,7 +67,8 @@ class BackpackRepository {
     } catch (e) {
       logger.e('Error requesting to redeem backpack shop item', error: e);
       return Result.error(
-          Exception('Failed to request to redeem backpack shop item: $e'));
+        Exception('Failed to request to redeem backpack shop item: $e'),
+      );
     }
   }
 
