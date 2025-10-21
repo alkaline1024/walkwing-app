@@ -627,7 +627,9 @@ class _ChallengeEndedLeaderboard
         return const Center(child: Text('No leaderboard data available.'));
       }
 
-      final team = controller.leaderboard[4];
+      final team = controller.leaderboard[0];
+      final isUserInFirstRankTeam = controller.leaderboard[0].teamId ==
+          controller.userProgress.value!.teamId;
       return Column(
         children: [
           Text(
@@ -645,15 +647,18 @@ class _ChallengeEndedLeaderboard
           const SizedBox(height: 16),
 
           // My rank leaderboard
-          _buildMyRankLeaderboard(
-            context,
-            controller.userProgress.value!,
-          ),
+          // Check if user in the first rank team
+          if (isUserInFirstRankTeam) ...[
+            _buildMyRankLeaderboard(
+              context,
+              controller.userProgress.value!,
+            ),
 
-          const SizedBox(height: 16),
+            const SizedBox(height: 16),
 
-          // Claim prize button
-          _buildClaimPrizeButton(context),
+            // Claim prize button
+            _buildClaimPrizeButton(context),
+          ],
         ],
       );
     });
@@ -771,9 +776,8 @@ class _ChallengeEndedLeaderboard
             backgroundColor = Colors.brown.shade300.withValues(alpha: .4);
             textColor = Colors.brown.shade300;
           } else if (isCurrentUser) {
-            backgroundColor =
-                context.theme.colorScheme.primary.withValues(alpha: .4);
-            textColor = context.theme.colorScheme.primary;
+            backgroundColor = Colors.black;
+            textColor = Colors.white;
             borderColor = context.theme.colorScheme.primary;
           } else {
             backgroundColor = Colors.black;
@@ -833,15 +837,35 @@ class _ChallengeEndedLeaderboard
   ) {
     final formattedSteps =
         NumberFormat.decimalPattern().format(userProgress.totalSteps);
+    final rank = userProgress.rank;
+
+    Color backgroundColor;
+    Color textColor;
+    var borderColor = Colors.transparent;
+
+    if (rank == 1) {
+      backgroundColor = Colors.amber.shade600.withValues(alpha: .4);
+      textColor = Colors.amber.shade600;
+    } else if (rank == 2) {
+      backgroundColor = Colors.grey.shade400.withValues(alpha: .4);
+      textColor = Colors.grey.shade400;
+    } else if (rank == 3) {
+      backgroundColor = Colors.brown.shade300.withValues(alpha: .4);
+      textColor = Colors.brown.shade300;
+    } else {
+      backgroundColor = Colors.black;
+      textColor = Colors.white;
+      borderColor = context.theme.colorScheme.primary;
+    }
 
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 2),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
-        color: Colors.black,
+        color: backgroundColor,
         borderRadius: BorderRadius.circular(28),
         border: Border.all(
-          color: context.theme.colorScheme.primary,
+          color: borderColor,
         ),
       ),
       child: Row(
@@ -851,7 +875,7 @@ class _ChallengeEndedLeaderboard
             child: Text(
               '${userProgress.rank}',
               style: context.textTheme.bodyMedium?.copyWith(
-                color: Colors.white,
+                color: textColor,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -861,7 +885,7 @@ class _ChallengeEndedLeaderboard
             child: Text(
               controller.userName.value,
               style: context.textTheme.bodyMedium?.copyWith(
-                color: Colors.white,
+                color: textColor,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -869,7 +893,7 @@ class _ChallengeEndedLeaderboard
           Text(
             '$formattedSteps Steps',
             style: context.textTheme.bodyMedium?.copyWith(
-              color: Colors.white,
+              color: textColor,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -883,6 +907,11 @@ class _ChallengeEndedLeaderboard
       child: ElevatedButton(
         onPressed: () {
           // TODO (dev): Handle claim prize action (waiting for backend API)
+          Get.snackbar(
+            'Work in progress',
+            'Claim prize functionality is work in progress.',
+            snackPosition: SnackPosition.BOTTOM,
+          );
         },
         style: ElevatedButton.styleFrom(
           padding: const EdgeInsets.symmetric(

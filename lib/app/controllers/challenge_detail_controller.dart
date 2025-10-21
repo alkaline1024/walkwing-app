@@ -53,7 +53,9 @@ class ChallengeDetailController extends GetxController {
       await loadChallengeById(challengeId);
 
       // If user has joined the challenge, update user challenge progress
-      if (challenge.value!.isJoined) {
+      if (challenge.value!.isJoined &&
+          !challenge.value!.isEnded &&
+          !challenge.value!.isUpcoming) {
         await _challengeController.updateUserChallengeProgress(challengeId);
       }
     } else {

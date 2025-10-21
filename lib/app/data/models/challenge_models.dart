@@ -318,6 +318,12 @@ extension MyChallengeProgressSummaryModelExtension
   // Underlying API model
   UserChallengeSummary get api => apiModel;
 
+  // Team info
+  ChallengeTeamPublicView get team => ChallengeTeamPublicView.fromJson(
+        apiModel.team as Map<String, dynamic>,
+      );
+  String get teamId => team.id;
+
   // Total steps
   int get totalSteps => apiModel.totalSteps;
 
