@@ -19,7 +19,7 @@ class UsernameLoginPage extends GetView<UsernameLoginController> {
     _formKey.currentState?.saveAndValidate();
     if (_formKey.currentState!.isValid) {
       final result = await controller.login(
-        _formKey.currentState!.value['email'].toString(),
+        _formKey.currentState!.value['username'].toString(),
         _formKey.currentState!.value['password'].toString(),
       );
       if (result is Ok) {
@@ -53,45 +53,46 @@ class UsernameLoginPage extends GetView<UsernameLoginController> {
         key: _formKey,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  spacing: 8,
-                  children: [
-                    AppTextFormField(
-                      name: 'email',
-                      label: l10n.email,
-                      required: true,
-                      hintText: l10n.enterYourEmail,
-                      // TODO(karn): turn on after have email as username
-                      // additionalValidators: [
-                      //   FormBuilderValidators.email(),
-                      // ],
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Center(
+                child: Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Column(
+                      spacing: 8,
+                      children: [
+                        AppTextFormField(
+                          name: 'username',
+                          label: l10n.username,
+                          required: true,
+                          hintText: l10n.enterYourUsername,
+                        ),
+                        AppTextFormField(
+                          name: 'password',
+                          label: l10n.password,
+                          required: true,
+                          obscureText: true,
+                          hintText: l10n.enterYourPassword,
+                          onChanged: (val) {},
+                        ),
+                        const SizedBox(height: 12),
+                        Obx(
+                          () => controller.isLoading.value
+                              ? const CircularProgressIndicator()
+                              : SizedBox(
+                                  width: double.infinity,
+                                  child: SubmitButton(
+                                    title: l10n.login,
+                                    onPressed: () => _login(context),
+                                  ),
+                                ),
+                        ),
+                      ],
                     ),
-                    AppTextFormField(
-                      name: 'password',
-                      label: l10n.password,
-                      required: true,
-                      obscureText: true,
-                      hintText: l10n.enterYourPassword,
-                      onChanged: (val) {},
-                    ),
-                    const SizedBox(height: 12),
-                    Obx(
-                      () => controller.isLoading.value
-                          ? const CircularProgressIndicator()
-                          : SizedBox(
-                              width: double.infinity,
-                              child: SubmitButton(
-                                title: l10n.login,
-                                onPressed: () => _login(context),
-                              ),
-                            ),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),
