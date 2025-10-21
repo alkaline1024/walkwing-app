@@ -203,4 +203,33 @@ class ChallengeRepository {
       );
     }
   }
+
+  /// Update user's challenge progress by challenge ID
+  Future<Result<void>> updateUserChallengeProgress(
+    String challengeId,
+  ) async {
+    try {
+      logger.t(
+        'Updating user challenge progress for challengeId: $challengeId',
+      );
+      final response =
+          await _api.apiV1ChallengesChallengeIdUserChallengeProgressPost(
+        challengeId: challengeId,
+      );
+
+      if (response.isSuccessful) {
+        logger.d(
+          'Updated user challenge progress for challengeId: $challengeId',
+        );
+        return const Result.ok(null);
+      } else {
+        return Result.error(AppException(response.error!));
+      }
+    } catch (e) {
+      logger.e('Error updating user challenge progress', error: e);
+      return Result.error(
+        AppException('Failed to update user challenge progress: $e'),
+      );
+    }
+  }
 }

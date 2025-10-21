@@ -1,14 +1,20 @@
 import 'package:get/get.dart';
+import 'package:walkwing/app/controllers/challenge_controller.dart';
 import 'package:walkwing/app/data/models/challenge_models.dart';
 import 'package:walkwing/app/data/repositories/challenge_repository.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
 class ChallengeDetailController extends GetxController {
-  ChallengeDetailController({required ChallengeRepository repository})
-      : _challengeRepository = repository;
+  ChallengeDetailController(
+      {required ChallengeRepository repository,
+      required ChallengeController challengeController})
+      : _challengeRepository = repository,
+        _challengeController = challengeController;
 
   final ChallengeRepository _challengeRepository;
+
+  final ChallengeController _challengeController;
 
   // Reactive state
   final RxBool isLoading = false.obs;
@@ -45,6 +51,11 @@ class ChallengeDetailController extends GetxController {
       // Get challenge id and load challenge
       final challengeId = args['challengeId'] as String;
       await loadChallengeById(challengeId);
+
+      // If user has joined the challenge, update user challenge progress
+      if (challenge.value!.isJoined) {
+        await _challengeController.updateUserChallengeProgress(challengeId);
+      }
     } else {
       error.value = 'No arguments found';
       logger.e('No arguments found');

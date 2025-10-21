@@ -11,15 +11,15 @@ class ChallengeGashaponController extends GetxController {
   ChallengeGashaponController({
     required ChallengeRepository challengeRepository,
     required GashaponRepository gashaponRepository,
-    required ChallengeDetailController challengeController,
+    required ChallengeDetailController challengeDetailController,
   })  : _challengeRepository = challengeRepository,
         _gashaponRepository = gashaponRepository,
-        _challengeController = challengeController;
+        _challengeDetailController = challengeDetailController;
 
   final ChallengeRepository _challengeRepository;
   final GashaponRepository _gashaponRepository;
 
-  final ChallengeDetailController _challengeController;
+  final ChallengeDetailController _challengeDetailController;
 
   // Reactive state
   final RxBool isLoading = false.obs;
@@ -120,7 +120,7 @@ class ChallengeGashaponController extends GetxController {
   Future<void> _refreshChallengeAndLoadGashapon(String challengeId) async {
     try {
       final refreshedChallenge =
-          await _challengeController.loadChallengeById(challengeId);
+          await _challengeDetailController.loadChallengeById(challengeId);
 
       if (refreshedChallenge != null) {
         challenge.value = refreshedChallenge;

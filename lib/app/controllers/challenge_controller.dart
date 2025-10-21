@@ -54,6 +54,26 @@ class ChallengeController extends GetxController {
     }
   }
 
+  Future<void> updateUserChallengeProgress(String challengeId) async {
+    try {
+      logger
+          .t('Updating user challenge progress for challengeId: $challengeId');
+      final result =
+          await _challengeRepository.updateUserChallengeProgress(challengeId);
+
+      switch (result) {
+        case Ok():
+          logger.d(
+            'Successfully updated user challenge progress for challengeId: $challengeId',
+          );
+        case Error():
+          logger.e('Failed to update user challenge progress: ${result.error}');
+      }
+    } catch (e) {
+      logger.e('Error updating user challenge progress', error: e);
+    }
+  }
+
   Future<void> navigateToChallengeDetail(ChallengeModel challenge) async {
     // ignore: unawaited_futures
     Get.toNamed(

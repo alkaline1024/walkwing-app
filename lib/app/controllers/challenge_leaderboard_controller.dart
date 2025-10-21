@@ -10,15 +10,15 @@ class ChallengeLeaderboardController extends GetxController {
   ChallengeLeaderboardController({
     required ChallengeRepository challengeRepository,
     required UserRepository userRepository,
-    required ChallengeDetailController challengeController,
+    required ChallengeDetailController challengeDetailController,
   })  : _challengeRepository = challengeRepository,
         _userRepository = userRepository,
-        _challengeController = challengeController;
+        _challengeDetailController = challengeDetailController;
 
   final ChallengeRepository _challengeRepository;
   final UserRepository _userRepository;
 
-  final ChallengeDetailController _challengeController;
+  final ChallengeDetailController _challengeDetailController;
 
   // Reactive state
   final RxBool isLoading = false.obs;
@@ -130,7 +130,7 @@ class ChallengeLeaderboardController extends GetxController {
   Future<void> _refreshChallengeAndLoadLeaderboard(String challengeId) async {
     try {
       final refreshedChallenge =
-          await _challengeController.loadChallengeById(challengeId);
+          await _challengeDetailController.loadChallengeById(challengeId);
 
       if (refreshedChallenge != null) {
         challenge.value = refreshedChallenge;
@@ -174,7 +174,8 @@ class ChallengeLeaderboardController extends GetxController {
   ChallengeLeaderboardModel? getFirstRankTeam() {
     if (leaderboard.isEmpty) return null;
 
-    return leaderboard.reduce((current, next) =>
-        next.totalSteps > current.totalSteps ? next : current);
+    return leaderboard.reduce(
+      (current, next) => next.totalSteps > current.totalSteps ? next : current,
+    );
   }
 }
