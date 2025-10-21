@@ -43,13 +43,26 @@ class ChallengeLeaderboardPage extends GetView<ChallengeLeaderboardController> {
                     physics: const AlwaysScrollableScrollPhysics(),
                     child: Column(
                       children: [
-                        Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: _buildLeaderboardDetails(
-                            context,
-                            controller.challenge.value!,
+                        if (!controller.challenge.value!.isEnded) ...[
+                          Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: _buildLeaderboardDetails(
+                              context,
+                              controller.challenge.value!,
+                            ),
                           ),
-                        ),
+                        ] else ...[
+                          Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: !controller
+                                    .isClaimRewardsAndViewResultsClicked.value
+                                ? _buildCongratulationBanner(
+                                    context,
+                                    controller.challenge.value!,
+                                  )
+                                : _buildChallengeEndedLeaderboard(context),
+                          ),
+                        ],
                       ],
                     ),
                   ),
@@ -57,6 +70,8 @@ class ChallengeLeaderboardPage extends GetView<ChallengeLeaderboardController> {
                 ChallengeBottomNavBar(
                   challenge: controller.challenge.value!,
                   currentIndex: 2,
+                  isClaimRewardsAndViewResultsClicked:
+                      controller.isClaimRewardsAndViewResultsClicked.value,
                 ),
               ],
             ),
@@ -96,6 +111,63 @@ class ChallengeLeaderboardPage extends GetView<ChallengeLeaderboardController> {
           _LeaderBoard(isJoinedChallenge: challenge.isJoined),
         ],
       ),
+    );
+  }
+
+  Widget _buildCongratulationBanner(
+    BuildContext context,
+    ChallengeWithJoinedTeamModel challenge,
+  ) {
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: 16,
+        vertical: 16,
+      ),
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: const Color(0xFF232323),
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(16),
+          topRight: Radius.circular(16),
+          bottomLeft: Radius.circular(8),
+          bottomRight: Radius.circular(8),
+        ),
+        border: Border.all(color: Colors.transparent),
+      ),
+      child: Column(
+        children: [
+          Text(
+            '${challenge.name} Completed!',
+            style: context.textTheme.bodyLarge?.copyWith(color: Colors.white),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 54),
+          const _CongratulationBanner(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildChallengeEndedLeaderboard(
+    BuildContext context,
+  ) {
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: 16,
+        vertical: 16,
+      ),
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: const Color(0xFF232323),
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(16),
+          topRight: Radius.circular(16),
+          bottomLeft: Radius.circular(8),
+          bottomRight: Radius.circular(8),
+        ),
+        border: Border.all(color: Colors.transparent),
+      ),
+      child: const _ChallengeEndedLeaderboard(),
     );
   }
 }
@@ -142,6 +214,8 @@ class _LeaderBoard extends GetView<ChallengeLeaderboardController> {
         );
       }
 
+      final firstRankTeam = controller.leaderboard[4];
+      final secondRankTeam = controller.leaderboard[5];
       return Column(
         children: [
           // Team avatars and names
@@ -151,13 +225,13 @@ class _LeaderBoard extends GetView<ChallengeLeaderboardController> {
               _buildTeamAvatar(
                 context,
                 color: Colors.cyanAccent,
-                teamName: teams[0].teamName,
+                teamName: firstRankTeam.teamName,
               ),
               const Icon(Icons.sports_kabaddi, color: Colors.white, size: 32),
               _buildTeamAvatar(
                 context,
                 color: Colors.redAccent,
-                teamName: teams[1].teamName,
+                teamName: secondRankTeam.teamName,
               ),
             ],
           ),
@@ -167,9 +241,9 @@ class _LeaderBoard extends GetView<ChallengeLeaderboardController> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              _buildTeamSteps(context, teams[0].totalSteps),
+              _buildTeamSteps(context, firstRankTeam.totalSteps),
               const SizedBox(width: 32),
-              _buildTeamSteps(context, teams[1].totalSteps),
+              _buildTeamSteps(context, secondRankTeam.totalSteps),
             ],
           ),
 
@@ -178,8 +252,8 @@ class _LeaderBoard extends GetView<ChallengeLeaderboardController> {
             const SizedBox(height: 16),
             // Linear progress bar for team steps
             _buildTeamStepsProgressBar(
-              teamOneSteps: teams[0].totalSteps,
-              teamTwoSteps: teams[1].totalSteps,
+              teamOneSteps: firstRankTeam.totalSteps,
+              teamTwoSteps: secondRankTeam.totalSteps,
             ),
             const SizedBox(height: 10),
             _buildUserStepsProgress(
@@ -198,7 +272,7 @@ class _LeaderBoard extends GetView<ChallengeLeaderboardController> {
               Expanded(
                 child: _buildMembersList(
                   context,
-                  members: teams[0].topMemberProgresses,
+                  members: firstRankTeam.topMemberProgresses,
                   highlightColor: Colors.amber,
                   isJoinedChallenge: isJoinedChallenge,
                 ),
@@ -207,7 +281,7 @@ class _LeaderBoard extends GetView<ChallengeLeaderboardController> {
               Expanded(
                 child: _buildMembersList(
                   context,
-                  members: teams[1].topMemberProgresses,
+                  members: secondRankTeam.topMemberProgresses,
                   highlightColor: Colors.amber,
                   isJoinedChallenge: isJoinedChallenge,
                 ),
@@ -394,5 +468,439 @@ class _LeaderBoard extends GetView<ChallengeLeaderboardController> {
     final totalSteps = teamOneSteps + teamTwoSteps;
     if (totalSteps == 0) return 0.5; // Avoid division by zero
     return teamOneSteps / totalSteps;
+  }
+}
+
+class _CongratulationBanner extends GetView<ChallengeLeaderboardController> {
+  const _CongratulationBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() {
+      if (controller.isLoading.value) {
+        return const Center(child: CircularProgressIndicator());
+      }
+
+      if (controller.error.value != null) {
+        return Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                'Error: ${controller.error.value}',
+                style: const TextStyle(color: Colors.red),
+              ),
+              ElevatedButton(
+                onPressed: () => controller
+                    .refreshLeaderboard(controller.challenge.value!.id),
+                child: const Text('Retry'),
+              ),
+            ],
+          ),
+        );
+      }
+
+      if (controller.leaderboard.isEmpty) {
+        return const Center(child: Text('No teams found.'));
+      }
+
+      final team = controller.leaderboard[0];
+
+      return Column(
+        children: [
+          Text(
+            'Congratulations!',
+            style: context.textTheme.displaySmall
+                ?.copyWith(color: context.theme.colorScheme.secondary),
+          ),
+          const SizedBox(height: 16),
+          _buildTeamAvatar(context, color: Colors.redAccent),
+          const SizedBox(height: 22),
+          Text(
+            team.teamName,
+            style: context.textTheme.bodyLarge?.copyWith(color: Colors.white),
+          ),
+          RichText(
+            text: TextSpan(
+              children: [
+                TextSpan(
+                  text: 'has won this challenge with ',
+                  style: context.textTheme.bodyLarge
+                      ?.copyWith(color: Colors.white),
+                ),
+                TextSpan(
+                  text: NumberFormat.decimalPattern().format(team.totalSteps),
+                  style: context.textTheme.bodyLarge?.copyWith(
+                    color: context.theme.colorScheme.primary,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                TextSpan(
+                  text: ' steps!',
+                  style: context.textTheme.bodyLarge
+                      ?.copyWith(color: Colors.white),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 44),
+          _buildClaimRewardsAndViewResultsButton(context),
+        ],
+      );
+    });
+  }
+
+  Widget _buildTeamAvatar(
+    BuildContext context, {
+    required Color color,
+  }) {
+    return Column(
+      children: [
+        Container(
+          width: 192,
+          height: 192,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(color: color, width: 4),
+            color: Colors.black,
+          ),
+          child: const Icon(Icons.person, color: Colors.white, size: 120),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildClaimRewardsAndViewResultsButton(BuildContext context) {
+    return ElevatedButton(
+      onPressed: () {
+        controller.claimRewardsAndViewResultsOnClick();
+      },
+      style: ElevatedButton.styleFrom(
+        backgroundColor: context.theme.colorScheme.primary,
+        foregroundColor: context.theme.colorScheme.surface,
+        padding: const EdgeInsets.symmetric(horizontal: 32),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+        ),
+      ),
+      child: Text(
+        'Claim Rewards & View Results',
+        style: context.textTheme.bodyLarge?.copyWith(
+          color: context.theme.colorScheme.onPrimary,
+        ),
+      ),
+    );
+  }
+}
+
+class _ChallengeEndedLeaderboard
+    extends GetView<ChallengeLeaderboardController> {
+  const _ChallengeEndedLeaderboard();
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() {
+      if (controller.isLoading.value) {
+        return const Center(child: CircularProgressIndicator());
+      }
+
+      if (controller.error.value != null) {
+        return Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                'Error: ${controller.error.value}',
+                style: const TextStyle(color: Colors.red),
+              ),
+              ElevatedButton(
+                onPressed: () => controller
+                    .refreshLeaderboard(controller.challenge.value!.id),
+                child: const Text('Retry'),
+              ),
+            ],
+          ),
+        );
+      }
+
+      if (controller.leaderboard.isEmpty) {
+        return const Center(child: Text('No leaderboard data available.'));
+      }
+
+      final team = controller.leaderboard[4];
+      return Column(
+        children: [
+          Text(
+            'Player Results',
+            style: context.textTheme.titleLarge?.copyWith(color: Colors.white),
+          ),
+          const SizedBox(height: 24),
+
+          // Top 3 podium
+          _buildPodium(context, team.topMemberProgresses),
+
+          // Full leaderboard list
+          _buildLeaderboardList(context, team.topMemberProgresses),
+
+          const SizedBox(height: 16),
+
+          // My rank leaderboard
+          _buildMyRankLeaderboard(
+            context,
+            controller.userProgress.value!,
+          ),
+
+          const SizedBox(height: 16),
+
+          // Claim prize button
+          _buildClaimPrizeButton(context),
+        ],
+      );
+    });
+  }
+
+  Widget _buildPodium(
+    BuildContext context,
+    List<UserChallengeProgressPublicView> members,
+  ) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        // 2nd place
+        if (members.length > 1)
+          _buildPodiumPlayer(
+            context,
+            member: members[1],
+            place: 2,
+            color: Colors.grey.shade400,
+            bottomPaddingHeight: 20,
+          ),
+
+        // 1st place
+        _buildPodiumPlayer(
+          context,
+          member: members[0],
+          place: 1,
+          color: Colors.amber.shade600,
+          bottomPaddingHeight: members.length > 2 ? 60 : 20,
+        ),
+
+        // 3rd place
+        if (members.length > 2)
+          _buildPodiumPlayer(
+            context,
+            member: members[2],
+            place: 3,
+            color: Colors.brown.shade300,
+            bottomPaddingHeight: 20,
+          ),
+      ],
+    );
+  }
+
+  Widget _buildPodiumPlayer(
+    BuildContext context, {
+    required UserChallengeProgressPublicView member,
+    required int place,
+    required Color color,
+    required double bottomPaddingHeight,
+  }) {
+    return Column(
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          decoration: BoxDecoration(
+            color: color.withValues(alpha: .4),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Text(
+            '${place == 1 ? '1st' : place == 2 ? '2nd' : '3rd'} Place',
+            style: context.textTheme.bodySmall?.copyWith(
+              color: color,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Container(
+          width: 80,
+          height: 80,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(color: color, width: 3),
+            color: Colors.black,
+          ),
+          child: const Icon(Icons.person, color: Colors.white, size: 40),
+        ),
+        SizedBox(
+          width: 80,
+          height: bottomPaddingHeight,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildLeaderboardList(
+    BuildContext context,
+    List<UserChallengeProgressPublicView> members,
+  ) {
+    final myUserName = controller.userName.value;
+
+    return Column(
+      children: List.generate(
+        members.length,
+        (index) {
+          final member = members[index];
+          final formattedSteps =
+              NumberFormat.decimalPattern().format(member.totalSteps);
+          final isCurrentUser = member.user.username == myUserName;
+          final rank = index + 1;
+
+          Color backgroundColor;
+          Color textColor;
+          var borderColor = Colors.transparent;
+
+          if (rank == 1) {
+            backgroundColor = Colors.amber.shade600.withValues(alpha: .4);
+            textColor = Colors.amber.shade600;
+          } else if (rank == 2) {
+            backgroundColor = Colors.grey.shade400.withValues(alpha: .4);
+            textColor = Colors.grey.shade400;
+          } else if (rank == 3) {
+            backgroundColor = Colors.brown.shade300.withValues(alpha: .4);
+            textColor = Colors.brown.shade300;
+          } else if (isCurrentUser) {
+            backgroundColor =
+                context.theme.colorScheme.primary.withValues(alpha: .4);
+            textColor = context.theme.colorScheme.primary;
+            borderColor = context.theme.colorScheme.primary;
+          } else {
+            backgroundColor = Colors.black;
+            textColor = Colors.white;
+          }
+
+          return Container(
+            margin: const EdgeInsets.symmetric(vertical: 2),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            decoration: BoxDecoration(
+              color: backgroundColor,
+              borderRadius: BorderRadius.circular(28),
+              border: Border.all(
+                color: borderColor,
+              ),
+            ),
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 20,
+                  child: Text(
+                    '$rank',
+                    style: context.textTheme.bodyMedium?.copyWith(
+                      color: textColor,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Text(
+                    member.user.username,
+                    style: context.textTheme.bodyMedium?.copyWith(
+                      color: textColor,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                Text(
+                  '$formattedSteps Steps',
+                  style: context.textTheme.bodyMedium?.copyWith(
+                    color: textColor,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildMyRankLeaderboard(
+    BuildContext context,
+    MyChallengeProgressSummaryModel userProgress,
+  ) {
+    final formattedSteps =
+        NumberFormat.decimalPattern().format(userProgress.totalSteps);
+
+    return Container(
+      margin: const EdgeInsets.symmetric(vertical: 2),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      decoration: BoxDecoration(
+        color: Colors.black,
+        borderRadius: BorderRadius.circular(28),
+        border: Border.all(
+          color: context.theme.colorScheme.primary,
+        ),
+      ),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 20,
+            child: Text(
+              '${userProgress.rank}',
+              style: context.textTheme.bodyMedium?.copyWith(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Text(
+              controller.userName.value,
+              style: context.textTheme.bodyMedium?.copyWith(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+          Text(
+            '$formattedSteps Steps',
+            style: context.textTheme.bodyMedium?.copyWith(
+              color: Colors.white,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildClaimPrizeButton(BuildContext context) {
+    return SizedBox(
+      child: ElevatedButton(
+        onPressed: () {
+          // TODO (dev): Handle claim prize action (waiting for backend API)
+        },
+        style: ElevatedButton.styleFrom(
+          padding: const EdgeInsets.symmetric(
+            horizontal: 64,
+          ),
+          backgroundColor: context.theme.colorScheme.secondary,
+          foregroundColor: context.theme.colorScheme.onSecondary,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+        ),
+        child: Text(
+          'Claim your prize!',
+          style: context.textTheme.bodyLarge?.copyWith(
+            color: context.theme.colorScheme.onSecondary,
+          ),
+        ),
+      ),
+    );
   }
 }

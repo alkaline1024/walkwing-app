@@ -67,12 +67,18 @@ class ChallengeDetailPage extends GetView<ChallengeDetailController> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             _buildChallengeImage(
-                                context, controller.challenge.value!),
+                              context,
+                              controller.challenge.value!,
+                            ),
                             _buildChallengeDetails(
-                                context, controller.challenge.value!),
+                              context,
+                              controller.challenge.value!,
+                            ),
                             const SizedBox(height: 24),
                             _buildChallengeRewardTable(
-                                context, controller.challenge.value!),
+                              context,
+                              controller.challenge.value!,
+                            ),
                             const SizedBox(height: 24),
                           ],
                         ),
@@ -81,6 +87,8 @@ class ChallengeDetailPage extends GetView<ChallengeDetailController> {
                     ChallengeBottomNavBar(
                       challenge: controller.challenge.value!,
                       currentIndex: 1,
+                      isClaimRewardsAndViewResultsClicked:
+                          controller.isClaimRewardsAndViewResultsClicked.value,
                     ),
                   ],
                 ),
@@ -104,7 +112,9 @@ class ChallengeDetailPage extends GetView<ChallengeDetailController> {
   }
 
   Widget _buildChallengeImage(
-      BuildContext context, ChallengeWithJoinedTeamModel challenge) {
+    BuildContext context,
+    ChallengeWithJoinedTeamModel challenge,
+  ) {
     return Container(
       height: 329.5,
       width: double.infinity,
@@ -357,8 +367,12 @@ class _ChallengeRewardTable extends StatelessWidget {
     );
   }
 
-  Widget _buildDataRow(BuildContext context,
-      ChallengeWithJoinedTeamModel challenge, RewardTier reward, int i) {
+  Widget _buildDataRow(
+    BuildContext context,
+    ChallengeWithJoinedTeamModel challenge,
+    RewardTier reward,
+    int i,
+  ) {
     return Column(
       children: [
         Container(

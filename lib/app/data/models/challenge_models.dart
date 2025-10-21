@@ -120,6 +120,7 @@ extension ChallengeModelExtension on ChallengeModel {
   String get challengeStatus =>
       apiModel.challengeStatus as String? ?? 'unknown';
   bool get isOngoing => challengeStatus.toLowerCase() == 'ongoing';
+  bool get isUpcoming => challengeStatus.toLowerCase() == 'upcoming';
   bool get isEnded => challengeStatus.toLowerCase() == 'ended';
 }
 
@@ -189,6 +190,14 @@ extension ChallengeWithJoinedTeamModelExtension
 
   // Status
   bool get isJoined => apiModel.joinedTeam != null;
+
+  // Challenge status
+  /// Status
+  String get challengeStatus =>
+      apiModel.challengeStatus as String? ?? 'unknown';
+  bool get isOngoing => challengeStatus.toLowerCase() == 'ongoing';
+  bool get isUpcoming => challengeStatus.toLowerCase() == 'upcoming';
+  bool get isEnded => challengeStatus.toLowerCase() == 'ended';
 }
 
 //-------------------------- Challenge Leaderboard Models-----------------------------

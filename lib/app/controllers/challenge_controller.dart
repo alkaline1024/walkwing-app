@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:walkwing/app/data/models/challenge_models.dart';
 import 'package:walkwing/app/data/repositories/challenge_repository.dart';
+import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
@@ -51,6 +52,30 @@ class ChallengeController extends GetxController {
     } finally {
       isLoading.value = false;
     }
+  }
+
+  Future<void> navigateToChallengeDetail(ChallengeModel challenge) async {
+    // ignore: unawaited_futures
+    Get.toNamed(
+      AppRoutes.CHALLENGE_DETAIL,
+      arguments: {
+        'challengeId': challenge.id,
+        'isNavigatedFromChallengeListPage': true,
+        'isClaimRewardsAndViewResultsClicked': false,
+      },
+    );
+  }
+
+  Future<void> navigateToChallengeLeaderboard(ChallengeModel challenge) async {
+    // ignore: unawaited_futures
+    Get.toNamed(
+      AppRoutes.CHALLENGE_LEADERBOARD,
+      arguments: {
+        'challengeId': challenge.id,
+        'isNavigatedFromChallengeListPage': true,
+        'isClaimRewardsAndViewResultsClicked': false,
+      },
+    );
   }
 
   void toggleAcceptTermsAndConditions() {

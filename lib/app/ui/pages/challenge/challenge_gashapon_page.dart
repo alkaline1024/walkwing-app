@@ -41,9 +41,10 @@ class ChallengeGashaponPage extends GetView<ChallengeGashaponController> {
                   ),
                 ),
                 ChallengeBottomNavBar(
-                  challenge: controller.challenge.value!,
-                  currentIndex: 3,
-                ),
+                    challenge: controller.challenge.value!,
+                    currentIndex: 3,
+                    isClaimRewardsAndViewResultsClicked:
+                        controller.isClaimRewardsAndViewResultsClicked.value),
               ],
             ),
           );
@@ -101,6 +102,17 @@ class _GashaponDetails extends GetView<ChallengeGashaponController> {
             ),
           ),
           const SizedBox(height: 24),
+
+          if (challenge!.isEnded) ...[
+            _buildAvailableRollsText(context, text: 'Unknown'),
+            _buildRollButton(
+              context,
+              availableRolls: 0,
+              challenge: challenge!,
+            ),
+            const SizedBox(height: 16),
+          ],
+
           const _GashaponRewardTable(),
           const SizedBox(height: 24),
         ],
@@ -151,6 +163,68 @@ class _GashaponDetails extends GetView<ChallengeGashaponController> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildAvailableRollsText(
+    BuildContext context, {
+    required String text,
+  }) {
+    return RichText(
+      text: TextSpan(
+        children: [
+          TextSpan(
+            text: 'Available Rolls: ',
+            style: context.theme.textTheme.bodyLarge?.copyWith(
+              color: Colors.white,
+            ),
+          ),
+          TextSpan(
+            text: text,
+            style: context.theme.textTheme.bodyLarge?.copyWith(
+              color: text == 'Unknown'
+                  ? context.theme.colorScheme.secondary
+                  : context.theme.colorScheme.primary,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildRollButton(
+    BuildContext context, {
+    required int availableRolls,
+    required ChallengeWithJoinedTeamModel challenge,
+  }) {
+    return SizedBox(
+      width: double.infinity,
+      child: ElevatedButton(
+        onPressed: (availableRolls > 0 && challenge.isUpcoming)
+            ? () {
+                // TODO (dev): Handle roll action
+              }
+            : null,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: context.theme.colorScheme.primary,
+          foregroundColor: context.theme.colorScheme.surface,
+          padding: const EdgeInsets.symmetric(
+            vertical: 6,
+          ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+          disabledBackgroundColor: Colors.grey[800],
+        ),
+        child: Text(
+          'Roll',
+          style: context.theme.textTheme.titleLarge?.copyWith(
+            color: availableRolls > 0
+                ? context.theme.colorScheme.onPrimary
+                : Colors.white,
+          ),
+        ),
       ),
     );
   }

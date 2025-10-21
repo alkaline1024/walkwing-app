@@ -13,6 +13,7 @@ class ChallengeDetailController extends GetxController {
   // Reactive state
   final RxBool isLoading = false.obs;
   final RxBool isNavigatedFromChallengeListPage = false.obs;
+  final RxBool isClaimRewardsAndViewResultsClicked = false.obs;
   final RxnString error = RxnString();
 
   final Rxn<ChallengeWithJoinedTeamModel> challenge =
@@ -28,13 +29,20 @@ class ChallengeDetailController extends GetxController {
     // Get challenge, challenge id from arguments
     final args = Get.arguments as Map<String, dynamic>?;
     if (args != null) {
+      // Get navigation flags
       isNavigatedFromChallengeListPage.value =
           args['isNavigatedFromChallengeListPage'] as bool;
 
+      // Get claim rewards flag
+      isClaimRewardsAndViewResultsClicked.value =
+          args['isClaimRewardsAndViewResultsClicked'] as bool;
+
+      // Get challenge object
       if (args['challenge'] != null) {
         challenge.value = args['challenge'] as ChallengeWithJoinedTeamModel;
       }
 
+      // Get challenge id and load challenge
       final challengeId = args['challengeId'] as String;
       await loadChallengeById(challengeId);
     } else {

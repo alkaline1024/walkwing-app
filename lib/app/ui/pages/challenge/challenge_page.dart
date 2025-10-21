@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/challenge_controller.dart';
 import 'package:walkwing/app/data/models/challenge_models.dart';
-import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 
@@ -21,7 +20,14 @@ class ChallengePage extends GetView<ChallengeController> {
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: ElevatedButton(
-              onPressed: () {},
+              onPressed: () {
+                // TODO (dev): Handle organize challenges action
+                Get.snackbar(
+                  'Work in Progress',
+                  'Organize Challenges feature is work in progress',
+                  snackPosition: SnackPosition.BOTTOM,
+                );
+              },
               style: ElevatedButton.styleFrom(
                 backgroundColor: context.theme.colorScheme.primary,
                 foregroundColor: context.theme.colorScheme.onPrimary,
@@ -100,7 +106,7 @@ class _ChallengeGrid extends GetView<ChallengeController> {
   }
 }
 
-class _ChallengeCard extends StatelessWidget {
+class _ChallengeCard extends GetView<ChallengeController> {
   const _ChallengeCard({
     required this.challenge,
   });
@@ -112,13 +118,15 @@ class _ChallengeCard extends StatelessWidget {
     return InkWell(
       borderRadius: BorderRadius.circular(16),
       onTap: () {
-        Get.toNamed(
-          AppRoutes.CHALLENGE_DETAIL,
-          arguments: {
-            'challengeId': challenge.id,
-            'isNavigatedFromChallengeListPage': true,
-          },
-        );
+        // Reset terms and conditions acceptance state
+        controller.isAcceptTermssAndConditions.value = false;
+
+        // Navigate based on challenge status
+        if (challenge.isEnded) {
+          controller.navigateToChallengeLeaderboard(challenge);
+        } else {
+          controller.navigateToChallengeDetail(challenge);
+        }
       },
       child: Card(
         color: context.theme.colorScheme.surface,
@@ -156,7 +164,9 @@ class _ChallengeCard extends StatelessWidget {
                 style: context.textTheme.bodyMedium?.copyWith(
                   color: challenge.isOngoing
                       ? context.theme.colorScheme.primary
-                      : null,
+                      : challenge.isUpcoming
+                          ? context.theme.colorScheme.secondary
+                          : null,
                 ),
               ),
             ),

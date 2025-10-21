@@ -10,6 +10,7 @@ import 'package:walkwing/app/routes/app_routes.dart';
 class ChallengeBottomNavBar extends StatelessWidget {
   const ChallengeBottomNavBar({
     required this.challenge,
+    required this.isClaimRewardsAndViewResultsClicked,
     super.key,
     this.currentIndex = 0,
     this.onTap,
@@ -20,6 +21,7 @@ class ChallengeBottomNavBar extends StatelessWidget {
   final ValueChanged<int>? onTap;
   final ChallengeWithJoinedTeamModel challenge;
   final String availableRolls;
+  final bool isClaimRewardsAndViewResultsClicked;
 
   void routeTo(String route) {
     if (Get.currentRoute == route) return;
@@ -32,6 +34,8 @@ class ChallengeBottomNavBar extends StatelessWidget {
           'challengeId': challenge.id,
           'challenge': challenge,
           'isNavigatedFromChallengeListPage': false,
+          'isClaimRewardsAndViewResultsClicked':
+              isClaimRewardsAndViewResultsClicked,
         },
       );
     }
@@ -76,15 +80,17 @@ class ChallengeBottomNavBar extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 12),
-          if (challenge.isJoined && currentIndex == 3)
-            _AvailableRollsText(availableRolls: availableRolls),
-          const SizedBox(height: 8),
-          _BottomButton(
-            currentIndex: currentIndex,
-            challenge: challenge,
-            availableRolls: availableRolls,
-          ),
+          if (!challenge.isEnded) ...[
+            const SizedBox(height: 12),
+            if (challenge.isJoined && currentIndex == 3)
+              _AvailableRollsText(availableRolls: availableRolls),
+            const SizedBox(height: 8),
+            _BottomButton(
+              currentIndex: currentIndex,
+              challenge: challenge,
+              availableRolls: availableRolls,
+            ),
+          ],
         ],
       ),
     );
@@ -185,48 +191,58 @@ class _BottomButton extends StatelessWidget {
     return SizedBox(
       width: double.infinity,
       child: !challenge.isJoined
-          ? _buildJoinButton(context)
+          ? _buildJoinButton(context, challenge)
           : currentIndex != 3
               ? _buildGetInviteLinkButton(context)
-              : _buildRollButton(context, availableRolls: availableRollsInt),
+              : _buildRollButton(
+                  context,
+                  availableRolls: availableRollsInt,
+                  challenge: challenge,
+                ),
     );
   }
 
-  Widget _buildJoinButton(BuildContext context) {
+  Widget _buildJoinButton(
+    BuildContext context,
+    ChallengeWithJoinedTeamModel challenge,
+  ) {
     return ElevatedButton(
-      onPressed: () {
-        Get.dialog<bool>(const _TermsConditionsDialog()).then((accepted) async {
-          if (accepted != null && accepted == true) {
-            // User accepted the terms and conditions
-            // Navigate to Select Team Page
-            final result = await Get.toNamed(
-              AppRoutes.SELECT_TEAM,
-              arguments: challenge,
-            );
+      onPressed: challenge.isUpcoming
+          ? null
+          : () {
+              Get.dialog<bool>(const _TermsConditionsDialog())
+                  .then((accepted) async {
+                if (accepted != null && accepted == true) {
+                  // User accepted the terms and conditions
+                  // Navigate to Select Team Page
+                  final result = await Get.toNamed(
+                    AppRoutes.SELECT_TEAM,
+                    arguments: challenge,
+                  );
 
-            // Refresh current page
-            if (result == true) {
-              switch (currentIndex) {
-                case 1:
-                  final challengeController =
-                      Get.find<ChallengeDetailController>();
-                  await challengeController
-                      .refreshChallengeDetail(challenge.id);
-                case 2:
-                  final challengeLeaderboardController =
-                      Get.find<ChallengeLeaderboardController>();
-                  await challengeLeaderboardController
-                      .refreshLeaderboard(challenge.id);
-                case 3:
-                  final challengeGashaponController =
-                      Get.find<ChallengeGashaponController>();
-                  await challengeGashaponController
-                      .refreshGashapon(challenge.id);
-              }
-            }
-          }
-        });
-      },
+                  // Refresh current page
+                  if (result == true) {
+                    switch (currentIndex) {
+                      case 1:
+                        final challengeController =
+                            Get.find<ChallengeDetailController>();
+                        await challengeController
+                            .refreshChallengeDetail(challenge.id);
+                      case 2:
+                        final challengeLeaderboardController =
+                            Get.find<ChallengeLeaderboardController>();
+                        await challengeLeaderboardController
+                            .refreshLeaderboard(challenge.id);
+                      case 3:
+                        final challengeGashaponController =
+                            Get.find<ChallengeGashaponController>();
+                        await challengeGashaponController
+                            .refreshGashapon(challenge.id);
+                    }
+                  }
+                }
+              });
+            },
       style: ElevatedButton.styleFrom(
         backgroundColor: context.theme.colorScheme.primary,
         foregroundColor: context.theme.colorScheme.surface,
@@ -248,7 +264,14 @@ class _BottomButton extends StatelessWidget {
 
   Widget _buildGetInviteLinkButton(BuildContext context) {
     return ElevatedButton(
-      onPressed: () {},
+      onPressed: () {
+        // TODO (dev): Handle get invite link action
+        Get.snackbar(
+          'Work in Progress',
+          'Get Invite Link feature is work in progress',
+          snackPosition: SnackPosition.BOTTOM,
+        );
+      },
       style: ElevatedButton.styleFrom(
         backgroundColor: context.theme.colorScheme.primary,
         foregroundColor: context.theme.colorScheme.surface,
@@ -268,9 +291,17 @@ class _BottomButton extends StatelessWidget {
     );
   }
 
-  Widget _buildRollButton(BuildContext context, {required int availableRolls}) {
+  Widget _buildRollButton(
+    BuildContext context, {
+    required int availableRolls,
+    required ChallengeWithJoinedTeamModel challenge,
+  }) {
     return ElevatedButton(
-      onPressed: availableRolls > 0 ? () {} : null,
+      onPressed: (availableRolls > 0 && challenge.isUpcoming)
+          ? () {
+              // TODO (dev): Handle roll action
+            }
+          : null,
       style: ElevatedButton.styleFrom(
         backgroundColor: context.theme.colorScheme.primary,
         foregroundColor: context.theme.colorScheme.surface,

@@ -23,6 +23,7 @@ class ChallengeGashaponController extends GetxController {
 
   // Reactive state
   final RxBool isLoading = false.obs;
+  final RxBool isClaimRewardsAndViewResultsClicked = false.obs;
   final RxnString error = RxnString();
   final RxnString gashaponRewardError = RxnString();
   final Rxn<ChallengeWithJoinedTeamModel> challenge =
@@ -43,10 +44,16 @@ class ChallengeGashaponController extends GetxController {
     // Get challenge, challenge id from arguments
     final args = Get.arguments as Map<String, dynamic>?;
     if (args != null) {
+      // Get claim rewards flag
+      isClaimRewardsAndViewResultsClicked.value =
+          args['isClaimRewardsAndViewResultsClicked'] as bool;
+
+      // Get challenge object
       if (args['challenge'] != null) {
         challenge.value = args['challenge'] as ChallengeWithJoinedTeamModel;
       }
 
+      // Get challenge id and load challenge
       final challengeId = args['challengeId'] as String;
 
       await _initialGashapon(challengeId);
