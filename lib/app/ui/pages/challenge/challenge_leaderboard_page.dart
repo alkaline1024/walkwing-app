@@ -214,8 +214,8 @@ class _LeaderBoard extends GetView<ChallengeLeaderboardController> {
         );
       }
 
-      final firstRankTeam = controller.leaderboard[4];
-      final secondRankTeam = controller.leaderboard[5];
+      final firstRankTeam = controller.leaderboard[0];
+      final secondRankTeam = controller.leaderboard[1];
       return Column(
         children: [
           // Team avatars and names
