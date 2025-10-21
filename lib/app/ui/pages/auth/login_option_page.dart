@@ -149,16 +149,16 @@ class _LoginButtonList extends GetView<UsernameLoginController> {
         //   icon: CupertinoIcons.padlock_solid,
         //   onPressed: () {},
         // ),
-        _LoginButton(
-          text: l10n.continueWithLine,
-          icon: CupertinoIcons.padlock_solid,
-          onPressed: () {},
-        ),
-        _LoginButton(
-          text: l10n.continueWithGoogle,
-          icon: CupertinoIcons.padlock_solid,
-          onPressed: () async => _authenticateWithGoogle(context),
-        ),
+        // _LoginButton(
+        //   text: l10n.continueWithLine,
+        //   icon: CupertinoIcons.padlock_solid,
+        //   onPressed: () {},
+        // ),
+        // _LoginButton(
+        //   text: l10n.continueWithGoogle,
+        //   icon: CupertinoIcons.padlock_solid,
+        //   onPressed: () async => _authenticateWithGoogle(context),
+        // ),
         _LoginButton(
           text: l10n.signUp,
           icon: CupertinoIcons.person_add_solid,
