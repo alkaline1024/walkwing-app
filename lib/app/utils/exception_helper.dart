@@ -25,5 +25,5 @@ class AppException implements Exception {
 String extractErrorDetail(Exception e) {
   return ErrorResponseModel.fromJson(
     jsonDecode(e.toString()) as Map<String, dynamic>,
-  ).detail;
+  ).errorMessage;
 }

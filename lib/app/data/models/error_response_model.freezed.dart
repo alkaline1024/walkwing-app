@@ -15,8 +15,9 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$ErrorResponseModel {
+  /// Detail can be either a String or a List of validation errors
   @JsonKey(name: 'detail')
-  String get detail;
+  Object get detail;
 
   /// Create a copy of ErrorResponseModel
   /// with the given fields replaced by the non-null parameter values.
@@ -34,12 +35,13 @@ mixin _$ErrorResponseModel {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is ErrorResponseModel &&
-            (identical(other.detail, detail) || other.detail == detail));
+            const DeepCollectionEquality().equals(other.detail, detail));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, detail);
+  int get hashCode =>
+      Object.hash(runtimeType, const DeepCollectionEquality().hash(detail));
 
   @override
   String toString() {
@@ -53,7 +55,7 @@ abstract mixin class $ErrorResponseModelCopyWith<$Res> {
           ErrorResponseModel value, $Res Function(ErrorResponseModel) _then) =
       _$ErrorResponseModelCopyWithImpl;
   @useResult
-  $Res call({@JsonKey(name: 'detail') String detail});
+  $Res call({@JsonKey(name: 'detail') Object detail});
 }
 
 /// @nodoc
@@ -72,10 +74,7 @@ class _$ErrorResponseModelCopyWithImpl<$Res>
     Object? detail = null,
   }) {
     return _then(_self.copyWith(
-      detail: null == detail
-          ? _self.detail
-          : detail // ignore: cast_nullable_to_non_nullable
-              as String,
+      detail: null == detail ? _self.detail : detail,
     ));
   }
 }
@@ -87,9 +86,10 @@ class _ErrorResponseModel implements ErrorResponseModel {
   factory _ErrorResponseModel.fromJson(Map<String, dynamic> json) =>
       _$ErrorResponseModelFromJson(json);
 
+  /// Detail can be either a String or a List of validation errors
   @override
   @JsonKey(name: 'detail')
-  final String detail;
+  final Object detail;
 
   /// Create a copy of ErrorResponseModel
   /// with the given fields replaced by the non-null parameter values.
@@ -111,12 +111,13 @@ class _ErrorResponseModel implements ErrorResponseModel {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _ErrorResponseModel &&
-            (identical(other.detail, detail) || other.detail == detail));
+            const DeepCollectionEquality().equals(other.detail, detail));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, detail);
+  int get hashCode =>
+      Object.hash(runtimeType, const DeepCollectionEquality().hash(detail));
 
   @override
   String toString() {
@@ -132,7 +133,7 @@ abstract mixin class _$ErrorResponseModelCopyWith<$Res>
       __$ErrorResponseModelCopyWithImpl;
   @override
   @useResult
-  $Res call({@JsonKey(name: 'detail') String detail});
+  $Res call({@JsonKey(name: 'detail') Object detail});
 }
 
 /// @nodoc
@@ -151,10 +152,7 @@ class __$ErrorResponseModelCopyWithImpl<$Res>
     Object? detail = null,
   }) {
     return _then(_ErrorResponseModel(
-      detail: null == detail
-          ? _self.detail
-          : detail // ignore: cast_nullable_to_non_nullable
-              as String,
+      detail: null == detail ? _self.detail : detail,
     ));
   }
 }

@@ -118,28 +118,19 @@ class AuthRepository {
   Future<Result<void>> register({
     required String username,
     required String password,
-    required String phone,
-    required String countryCode,
-    required String email,
-    required String firstName,
-    required String lastName,
-    required DateTime birthdate,
-    required String gender,
-    required Address address,
+    String? email,
+    String? firstName,
+    String? lastName,
   }) async {
+    final signUpParams = {
+      'username': username,
+      'password': password,
+      if (email != null) 'email': email,
+      if (firstName != null) 'first_name': firstName,
+      if (lastName != null) 'last_name': lastName,
+    };
     final result = await _authApiClient.register(
-      SignUp(
-        username: username,
-        password: password,
-        phone: phone,
-        countryCode: countryCode,
-        email: email,
-        firstName: firstName,
-        lastName: lastName,
-        birthdate: birthdate,
-        gender: gender,
-        address: address,
-      ),
+      SignUp.fromJson(signUpParams),
     );
     switch (result) {
       case Ok():

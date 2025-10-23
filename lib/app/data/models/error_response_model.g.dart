@@ -8,7 +8,7 @@ part of 'error_response_model.dart';
 
 _ErrorResponseModel _$ErrorResponseModelFromJson(Map<String, dynamic> json) =>
     _ErrorResponseModel(
-      detail: json['detail'] as String,
+      detail: json['detail'] as Object,
     );
 
 Map<String, dynamic> _$ErrorResponseModelToJson(_ErrorResponseModel instance) =>

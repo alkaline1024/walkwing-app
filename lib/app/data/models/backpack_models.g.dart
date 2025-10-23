@@ -22,11 +22,12 @@ Map<String, dynamic> _$BackpackItemModelToJson(_BackpackItemModel instance) =>
 _RequestToScanResponseModel _$RequestToScanResponseModelFromJson(
         Map<String, dynamic> json) =>
     _RequestToScanResponseModel(
-      apiModel: ScanRequest.fromJson(json['apiModel'] as Map<String, dynamic>),
+      apiModel:
+          _redeemWithScanFromJson(json['apiModel'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$RequestToScanResponseModelToJson(
         _RequestToScanResponseModel instance) =>
     <String, dynamic>{
-      'apiModel': instance.apiModel,
+      'apiModel': _redeemWithScanToJson(instance.apiModel),
     };

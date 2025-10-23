@@ -81,6 +81,22 @@ enum ChallengePublicViewStatus {
   const ChallengePublicViewStatus(this.value);
 }
 
+enum ChallengeWithJoinedTeamStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('draft')
+  draft('draft'),
+  @JsonValue('publish')
+  publish('publish'),
+  @JsonValue('disactive')
+  disactive('disactive');
+
+  final String? value;
+
+  const ChallengeWithJoinedTeamStatus(this.value);
+}
+
 enum CreateBackOfficeUserInfoRoles {
   @JsonValue(null)
   swaggerGeneratedUnknown(null),
@@ -399,7 +415,7 @@ enum RedeemInfoMethod {
   const RedeemInfoMethod(this.value);
 }
 
-enum ScanRequestType {
+enum RedeemWithScanType {
   @JsonValue(null)
   swaggerGeneratedUnknown(null),
 
@@ -410,7 +426,7 @@ enum ScanRequestType {
 
   final String? value;
 
-  const ScanRequestType(this.value);
+  const RedeemWithScanType(this.value);
 }
 
 enum ShippingInfoStatus {

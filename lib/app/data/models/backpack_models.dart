@@ -140,16 +140,27 @@ extension BackpackItemModelExtension on BackpackItemModel {
 @freezed
 abstract class RequestToScanResponseModel with _$RequestToScanResponseModel {
   const factory RequestToScanResponseModel({
-    required ScanRequest apiModel,
+    @JsonKey(
+      fromJson: _redeemWithScanFromJson,
+      toJson: _redeemWithScanToJson,
+    )
+    required RedeemWithScan apiModel,
   }) = _RequestToScanResponseModel;
 
   factory RequestToScanResponseModel.fromJson(Map<String, dynamic> json) =>
       _$RequestToScanResponseModelFromJson(json);
 
   /// Factory to create from API model
-  factory RequestToScanResponseModel.fromApiModel(ScanRequest apiModel) {
+  factory RequestToScanResponseModel.fromApiModel(RedeemWithScan apiModel) {
     return RequestToScanResponseModel(
       apiModel: apiModel,
     );
   }
 }
+
+// Custom converters for RedeemWithScan
+RedeemWithScan _redeemWithScanFromJson(Map<String, dynamic> json) =>
+    RedeemWithScan.fromJson(json);
+
+Map<String, dynamic> _redeemWithScanToJson(RedeemWithScan apiModel) =>
+    apiModel.toJson();

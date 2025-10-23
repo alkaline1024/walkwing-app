@@ -372,6 +372,34 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
+  Future<Response<dynamic>> _apiV1BackOfficeRedeemScanPost(
+      {required RedeemWithScan? body}) {
+    final Uri $url = Uri.parse('/api/v1/back-office/redeem/scan');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+    );
+    return client.send<dynamic, dynamic>($request);
+  }
+
+  @override
+  Future<Response<dynamic>> _apiV1BackOfficeRedeemCodePost(
+      {required RedeemWithCode? body}) {
+    final Uri $url = Uri.parse('/api/v1/back-office/redeem/code');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+    );
+    return client.send<dynamic, dynamic>($request);
+  }
+
+  @override
   Future<Response<CustomizedPageShop>> _apiV1BackOfficeShopsGet({
     String? orderBy,
     String? name,
@@ -1733,20 +1761,6 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
-  Future<Response<dynamic>> _apiV1BackOfficeScanRedeemPost(
-      {required ScanRequest? body}) {
-    final Uri $url = Uri.parse('/api/v1/back-office/scan/redeem');
-    final $body = body;
-    final Request $request = Request(
-      'POST',
-      $url,
-      client.baseUrl,
-      body: $body,
-    );
-    return client.send<dynamic, dynamic>($request);
-  }
-
-  @override
   Future<Response<ChallengeTeamMember>>
       _apiV1BackOfficeChallengeTeamMembersChallengeTeamMemberIdDelete(
           {required String? challengeTeamMemberId}) {
@@ -2477,7 +2491,7 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
-  Future<Response<ScanRequest>>
+  Future<Response<RedeemWithScan>>
       _apiV1UserShopItemsUserShopItemIdRequestToScanPost(
           {required String? userShopItemId}) {
     final Uri $url =
@@ -2487,7 +2501,7 @@ final class _$Walkwingapi extends Walkwingapi {
       $url,
       client.baseUrl,
     );
-    return client.send<ScanRequest, ScanRequest>($request);
+    return client.send<RedeemWithScan, RedeemWithScan>($request);
   }
 
   @override
@@ -2673,7 +2687,7 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
-  Future<Response<ScanRequest>>
+  Future<Response<RedeemWithScan>>
       _apiV1UserGashaponRewardsUserGashaponRewardIdRequestToScanPost(
           {required String? userGashaponRewardId}) {
     final Uri $url = Uri.parse(
@@ -2683,7 +2697,7 @@ final class _$Walkwingapi extends Walkwingapi {
       $url,
       client.baseUrl,
     );
-    return client.send<ScanRequest, ScanRequest>($request);
+    return client.send<RedeemWithScan, RedeemWithScan>($request);
   }
 
   @override
@@ -2718,7 +2732,7 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
-  Future<Response<ChallengePublicView>> _apiV1ChallengesChallengeIdGet(
+  Future<Response<ChallengeWithJoinedTeam>> _apiV1ChallengesChallengeIdGet(
       {required String? challengeId}) {
     final Uri $url = Uri.parse('/api/v1/challenges/${challengeId}');
     final Request $request = Request(
@@ -2726,7 +2740,8 @@ final class _$Walkwingapi extends Walkwingapi {
       $url,
       client.baseUrl,
     );
-    return client.send<ChallengePublicView, ChallengePublicView>($request);
+    return client
+        .send<ChallengeWithJoinedTeam, ChallengeWithJoinedTeam>($request);
   }
 
   @override
@@ -2836,15 +2851,31 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
-  Future<Response<dynamic>> _apiV1ChallengesChallengeIdLeaderboardGet(
-      {required String? challengeId}) {
+  Future<Response<List<ChallengeTeamProgressPublicView>>>
+      _apiV1ChallengesChallengeIdLeaderboardGet(
+          {required String? challengeId}) {
     final Uri $url = Uri.parse('/api/v1/challenges/${challengeId}/leaderboard');
     final Request $request = Request(
       'GET',
       $url,
       client.baseUrl,
     );
-    return client.send<dynamic, dynamic>($request);
+    return client.send<List<ChallengeTeamProgressPublicView>,
+        ChallengeTeamProgressPublicView>($request);
+  }
+
+  @override
+  Future<Response<UserChallengeSummary>>
+      _apiV1ChallengesChallengeIdMyProgressSummaryGet(
+          {required String? challengeId}) {
+    final Uri $url =
+        Uri.parse('/api/v1/challenges/${challengeId}/my-progress-summary');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<UserChallengeSummary, UserChallengeSummary>($request);
   }
 
   @override

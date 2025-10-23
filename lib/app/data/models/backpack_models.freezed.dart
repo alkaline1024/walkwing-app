@@ -178,7 +178,8 @@ class __$BackpackItemModelCopyWithImpl<$Res>
 
 /// @nodoc
 mixin _$RequestToScanResponseModel {
-  ScanRequest get apiModel;
+  @JsonKey(fromJson: _redeemWithScanFromJson, toJson: _redeemWithScanToJson)
+  RedeemWithScan get apiModel;
 
   /// Create a copy of RequestToScanResponseModel
   /// with the given fields replaced by the non-null parameter values.
@@ -197,13 +198,13 @@ mixin _$RequestToScanResponseModel {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is RequestToScanResponseModel &&
-            (identical(other.apiModel, apiModel) ||
-                other.apiModel == apiModel));
+            const DeepCollectionEquality().equals(other.apiModel, apiModel));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, apiModel);
+  int get hashCode =>
+      Object.hash(runtimeType, const DeepCollectionEquality().hash(apiModel));
 
   @override
   String toString() {
@@ -217,7 +218,10 @@ abstract mixin class $RequestToScanResponseModelCopyWith<$Res> {
           $Res Function(RequestToScanResponseModel) _then) =
       _$RequestToScanResponseModelCopyWithImpl;
   @useResult
-  $Res call({ScanRequest apiModel});
+  $Res call(
+      {@JsonKey(
+          fromJson: _redeemWithScanFromJson, toJson: _redeemWithScanToJson)
+      RedeemWithScan apiModel});
 }
 
 /// @nodoc
@@ -233,13 +237,13 @@ class _$RequestToScanResponseModelCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? apiModel = null,
+    Object? apiModel = freezed,
   }) {
     return _then(_self.copyWith(
-      apiModel: null == apiModel
+      apiModel: freezed == apiModel
           ? _self.apiModel
           : apiModel // ignore: cast_nullable_to_non_nullable
-              as ScanRequest,
+              as RedeemWithScan,
     ));
   }
 }
@@ -247,12 +251,16 @@ class _$RequestToScanResponseModelCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _RequestToScanResponseModel implements RequestToScanResponseModel {
-  const _RequestToScanResponseModel({required this.apiModel});
+  const _RequestToScanResponseModel(
+      {@JsonKey(
+          fromJson: _redeemWithScanFromJson, toJson: _redeemWithScanToJson)
+      required this.apiModel});
   factory _RequestToScanResponseModel.fromJson(Map<String, dynamic> json) =>
       _$RequestToScanResponseModelFromJson(json);
 
   @override
-  final ScanRequest apiModel;
+  @JsonKey(fromJson: _redeemWithScanFromJson, toJson: _redeemWithScanToJson)
+  final RedeemWithScan apiModel;
 
   /// Create a copy of RequestToScanResponseModel
   /// with the given fields replaced by the non-null parameter values.
@@ -275,13 +283,13 @@ class _RequestToScanResponseModel implements RequestToScanResponseModel {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _RequestToScanResponseModel &&
-            (identical(other.apiModel, apiModel) ||
-                other.apiModel == apiModel));
+            const DeepCollectionEquality().equals(other.apiModel, apiModel));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, apiModel);
+  int get hashCode =>
+      Object.hash(runtimeType, const DeepCollectionEquality().hash(apiModel));
 
   @override
   String toString() {
@@ -298,7 +306,10 @@ abstract mixin class _$RequestToScanResponseModelCopyWith<$Res>
       __$RequestToScanResponseModelCopyWithImpl;
   @override
   @useResult
-  $Res call({ScanRequest apiModel});
+  $Res call(
+      {@JsonKey(
+          fromJson: _redeemWithScanFromJson, toJson: _redeemWithScanToJson)
+      RedeemWithScan apiModel});
 }
 
 /// @nodoc
@@ -314,13 +325,13 @@ class __$RequestToScanResponseModelCopyWithImpl<$Res>
   @override
   @pragma('vm:prefer-inline')
   $Res call({
-    Object? apiModel = null,
+    Object? apiModel = freezed,
   }) {
     return _then(_RequestToScanResponseModel(
-      apiModel: null == apiModel
+      apiModel: freezed == apiModel
           ? _self.apiModel
           : apiModel // ignore: cast_nullable_to_non_nullable
-              as ScanRequest,
+              as RedeemWithScan,
     ));
   }
 }
