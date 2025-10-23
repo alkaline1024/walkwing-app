@@ -151,6 +151,19 @@ class _EditAccountForm extends GetView<EditAccountController> {
               FormBuilderValidators.email(),
             ],
           ),
+          AppTextFormField(
+            name: 'phone',
+            label: 'Phone',
+            required: true,
+            hintText: 'Enter your phone number',
+            initialValue: controller.phone.value,
+            onSaved: (v) => controller.phone.value = v ?? '',
+            onChanged: (v) => controller.phone.value = v ?? '',
+            additionalValidators: [
+              FormBuilderValidators.numeric(),
+              FormBuilderValidators.minLength(9),
+            ],
+          ),
           AppDropdownButtonFormField<String>(
             label: 'Gender',
             required: true,

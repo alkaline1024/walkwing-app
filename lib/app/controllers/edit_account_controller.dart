@@ -21,6 +21,7 @@ class EditAccountController extends GetxController {
   final RxString firstName = ''.obs;
   final RxString lastName = ''.obs;
   final RxString email = ''.obs;
+  final RxString phone = ''.obs;
   final RxString gender = ''.obs;
   final Rx<DateTime> birthDate = DateTime.now().obs;
   final List<String> genderList = AppInformation.genderList;
@@ -40,6 +41,7 @@ class EditAccountController extends GetxController {
       firstName.value = (user.firstName as String?) ?? '';
       lastName.value = (user.lastName as String?) ?? '';
       email.value = (user.email as String?) ?? '';
+      phone.value = (user.phone as String?) ?? '';
 
       // Normalize gender value to match dropdown options
       final userGender = (user.gender as String?) ?? '';
@@ -120,17 +122,18 @@ class EditAccountController extends GetxController {
 
       // Create UpdateUserInfo object
       final updateInfo = UpdateUserInfo(
-        username: (user.username as String?) ?? '',
+        username: user.username.toString(),
         email: email.value,
-        phone: (user.phone as String?) ?? '',
-        countryCode: (user.countryCode as String?) ?? '',
+        phone: phone.value,
+        countryCode: (user.countryCode as String?) ?? 'TH',
         firstName: firstName.value,
         lastName: lastName.value,
         gender: _normalizeGenderForAPI(gender.value), // Send lowercase to API
         birthdate: birthDate.value,
-        address: Address.fromJson(user.address as Map<String, dynamic>),
+        address: user.address != null
+            ? Address.fromJson(user.address as Map<String, dynamic>)
+            : const Address(country: 'TH'),
       );
-
       final result = await _userRepository.updateUser(updateInfo);
 
       switch (result) {
