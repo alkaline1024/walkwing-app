@@ -62,6 +62,18 @@
     "@enterYourPassword": {
         "description": "Password field hint text"
     },
+    "confirmPassword": "ยืนยันรหัสผ่าน",
+    "@confirmPassword": {
+        "description": "Confirm password field label"
+    },
+    "enterYourPasswordAgain": "กรอกรหัสผ่านอีกครั้ง",
+    "@enterYourPasswordAgain": {
+        "description": "Confirm password field hint text"
+    },
+    "passwordsDoNotMatch": "รหัสผ่านไม่ตรงกัน",
+    "@passwordsDoNotMatch": {
+        "description": "Password mismatch validation error"
+    },
     "settings": "การตั้งค่า",
     "@settings": {
         "description": "Settings title"

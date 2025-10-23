@@ -53,6 +53,15 @@ class AppLocalizationsTh extends AppLocalizations {
   String get enterYourPassword => 'กรอกรหัสผ่านของคุณ';
 
   @override
+  String get confirmPassword => 'ยืนยันรหัสผ่าน';
+
+  @override
+  String get enterYourPasswordAgain => 'กรอกรหัสผ่านอีกครั้ง';
+
+  @override
+  String get passwordsDoNotMatch => 'รหัสผ่านไม่ตรงกัน';
+
+  @override
   String get settings => 'การตั้งค่า';
 
   @override

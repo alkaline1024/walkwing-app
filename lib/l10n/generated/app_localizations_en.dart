@@ -53,6 +53,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enterYourPassword => 'Enter your password';
 
   @override
+  String get confirmPassword => 'Confirm Password';
+
+  @override
+  String get enterYourPasswordAgain => 'Enter your password again';
+
+  @override
+  String get passwordsDoNotMatch => 'Passwords do not match';
+
+  @override
   String get settings => 'Settings';
 
   @override

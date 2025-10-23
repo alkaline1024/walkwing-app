@@ -62,6 +62,18 @@
     "@enterYourPassword": {
         "description": "Password field hint text"
     },
+    "confirmPassword": "Confirm Password",
+    "@confirmPassword": {
+        "description": "Confirm password field label"
+    },
+    "enterYourPasswordAgain": "Enter your password again",
+    "@enterYourPasswordAgain": {
+        "description": "Confirm password field hint text"
+    },
+    "passwordsDoNotMatch": "Passwords do not match",
+    "@passwordsDoNotMatch": {
+        "description": "Password mismatch validation error"
+    },
     "settings": "Settings",
     "@settings": {
         "description": "Settings title"

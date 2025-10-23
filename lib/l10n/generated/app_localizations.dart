@@ -184,6 +184,24 @@ abstract class AppLocalizations {
   /// **'Enter your password'**
   String get enterYourPassword;
 
+  /// Confirm password field label
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Password'**
+  String get confirmPassword;
+
+  /// Confirm password field hint text
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password again'**
+  String get enterYourPasswordAgain;
+
+  /// Password mismatch validation error
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get passwordsDoNotMatch;
+
   /// Settings title
   ///
   /// In en, this message translates to:

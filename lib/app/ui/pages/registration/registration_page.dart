@@ -308,6 +308,23 @@ class AccountStepForm extends StatelessWidget {
             ],
           ),
           AppTextFormField(
+            name: 'confirm_password',
+            label: l10n.confirmPassword,
+            required: true,
+            obscureText: true,
+            hintText: l10n.enterYourPasswordAgain,
+            initialValue: controller.confirmPassword.value,
+            onSaved: (v) => controller.confirmPassword.value = v ?? '',
+            additionalValidators: [
+              (value) {
+                if (value != formKey.currentState?.fields['password']?.value) {
+                  return l10n.passwordsDoNotMatch;
+                }
+                return null;
+              },
+            ],
+          ),
+          AppTextFormField(
             name: 'first_name',
             label: l10n.firstName,
             hintText: l10n.enterYourFirstName,

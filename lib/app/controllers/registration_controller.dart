@@ -17,6 +17,7 @@ class RegistrationController extends GetxController {
   // Form fields
   final username = ''.obs;
   final password = ''.obs;
+  final confirmPassword = ''.obs;
   final firstName = ''.obs;
   final lastName = ''.obs;
   final email = ''.obs;
@@ -47,6 +48,7 @@ class RegistrationController extends GetxController {
   void debugAutoFillForm() {
     username.value = 'testuser';
     password.value = 'Testuser123';
+    confirmPassword.value = 'Testuser123';
     firstName.value = 'Test';
     lastName.value = 'User';
     email.value = 'test@example.com';
@@ -59,7 +61,7 @@ class RegistrationController extends GetxController {
     if (result is Ok) {
       Get.snackbar(
         context.l10n.successfullyRegistered,
-        context.l10n.continueToOtpVerification,
+        context.l10n.successfullyRegistered,
         snackPosition: SnackPosition.BOTTOM,
         backgroundColor: Theme.of(context).colorScheme.primary,
       );

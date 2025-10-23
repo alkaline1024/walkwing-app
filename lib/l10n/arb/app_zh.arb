@@ -62,6 +62,18 @@
   "@enterYourPassword": {
     "description": "密码字段提示文本"
   },
+  "confirmPassword": "确认密码",
+  "@confirmPassword": {
+    "description": "确认密码字段标签"
+  },
+  "enterYourPasswordAgain": "请再次输入您的密码",
+  "@enterYourPasswordAgain": {
+    "description": "确认密码字段提示文本"
+  },
+  "passwordsDoNotMatch": "密码不匹配",
+  "@passwordsDoNotMatch": {
+    "description": "密码不匹配验证错误"
+  },
   "settings": "设置",
   "@settings": {
     "description": "设置标题"

@@ -53,6 +53,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get enterYourPassword => '请输入您的密码';
 
   @override
+  String get confirmPassword => '确认密码';
+
+  @override
+  String get enterYourPasswordAgain => '请再次输入您的密码';
+
+  @override
+  String get passwordsDoNotMatch => '密码不匹配';
+
+  @override
   String get settings => '设置';
 
   @override
