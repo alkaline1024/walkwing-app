@@ -24,4 +24,11 @@ class AppInformation {
           ? String.fromEnvironment('FLUTTER_APP_FLAVOR')
           : 'production';
   static bool get isDevelopment => appFlavor.toLowerCase() == 'development';
+
+  // Feature flag for registration page debug mode (auto-fill form)
+  static bool get enableRegistrationDebugMode =>
+      dotenv
+          .get('ENABLE_REGISTRATION_DEBUG_MODE', fallback: 'false')
+          .toLowerCase() ==
+      'true';
 }

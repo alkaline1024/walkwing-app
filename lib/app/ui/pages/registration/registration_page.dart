@@ -158,7 +158,7 @@ class _RegistrationStepperState extends State<_RegistrationStepper> {
   }
 
   bool get _isDebugMode {
-    return AppInformation.isDevelopment;
+    return AppInformation.enableRegistrationDebugMode;
   }
 
   Widget _buildStepContent(int step, RegistrationController controller) {
