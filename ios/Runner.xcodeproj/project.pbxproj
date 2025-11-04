@@ -852,7 +852,7 @@
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = RN2RPDD2NA;
 				ENABLE_BITCODE = NO;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				FLAVOR_APP_NAME = "[DEV] Walkwing";
+				FLAVOR_APP_NAME = Walkwings;
 				FLUTTER_TARGET = lib/main_development.dart;
 				GID_CLIENT_ID = "412037042027-3aphrll5gmehqc9f2sj798d0f1209oj1.apps.googleusercontent.com";
 				INFOPLIST_FILE = Runner/Info.plist;
@@ -964,7 +964,7 @@
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = RN2RPDD2NA;
 				ENABLE_BITCODE = NO;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				FLAVOR_APP_NAME = "[DEV] Walkwing";
+				FLAVOR_APP_NAME = Walkwings;
 				FLUTTER_TARGET = lib/main_development.dart;
 				GID_CLIENT_ID = "412037042027-3aphrll5gmehqc9f2sj798d0f1209oj1.apps.googleusercontent.com";
 				INFOPLIST_FILE = Runner/Info.plist;
@@ -1075,7 +1075,7 @@
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = RN2RPDD2NA;
 				ENABLE_BITCODE = NO;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				FLAVOR_APP_NAME = "[DEV] Walkwing";
+				FLAVOR_APP_NAME = Walkwings;
 				FLUTTER_TARGET = lib/main_development.dart;
 				GID_CLIENT_ID = "412037042027-3aphrll5gmehqc9f2sj798d0f1209oj1.apps.googleusercontent.com";
 				INFOPLIST_FILE = Runner/Info.plist;
