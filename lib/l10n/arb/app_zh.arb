@@ -659,5 +659,41 @@
   "failedToUpdateNotificationSettings": "无法更新通知设置",
   "@failedToUpdateNotificationSettings": {
     "description": "Failed to update notification settings error message"
+  },
+  "deleteAccount": "删除账户",
+  "@deleteAccount": {
+    "description": "Delete account option"
+  },
+  "deleteAccountTitle": "删除账户",
+  "@deleteAccountTitle": {
+    "description": "Delete account dialog title"
+  },
+  "deleteAccountWarning": "警告：此操作无法撤销。您的所有数据将被永久删除。",
+  "@deleteAccountWarning": {
+    "description": "Delete account warning message"
+  },
+  "deleteAccountNow": "立即删除账户",
+  "@deleteAccountNow": {
+    "description": "Delete account button text"
+  },
+  "failedToDeleteAccount": "删除账户失败",
+  "@failedToDeleteAccount": {
+    "description": "Delete account error message"
+  },
+  "areYouSure": "您确定吗？",
+  "@areYouSure": {
+    "description": "Confirmation dialog title"
+  },
+  "deleteAccountConfirmation": "您的账户将丢失且无法恢复！",
+  "@deleteAccountConfirmation": {
+    "description": "Delete account confirmation message"
+  },
+  "yes": "是",
+  "@yes": {
+    "description": "Yes button text"
+  },
+  "no": "否",
+  "@no": {
+    "description": "No button text"
   }
 }

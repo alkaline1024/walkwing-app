@@ -493,4 +493,33 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get failedToUpdateNotificationSettings =>
       'ไม่สามารถอัปเดตการตั้งค่าการแจ้งเตือนได้';
+
+  @override
+  String get deleteAccount => 'ลบบัญชี';
+
+  @override
+  String get deleteAccountTitle => 'ลบบัญชี';
+
+  @override
+  String get deleteAccountWarning =>
+      'คำเตือน: การกระทำนี้ไม่สามารถย้อนกลับได้ ข้อมูลทั้งหมดของคุณจะถูกลบอย่างถาวร';
+
+  @override
+  String get deleteAccountNow => 'ลบบัญชีตอนนี้';
+
+  @override
+  String get failedToDeleteAccount => 'ลบบัญชีไม่สำเร็จ';
+
+  @override
+  String get areYouSure => 'คุณแน่ใจหรือไม่?';
+
+  @override
+  String get deleteAccountConfirmation =>
+      'บัญชีของคุณจะสูญหายและไม่สามารถกู้คืนได้!';
+
+  @override
+  String get yes => 'ใช่';
+
+  @override
+  String get no => 'ไม่';
 }

@@ -489,4 +489,31 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get failedToUpdateNotificationSettings => '无法更新通知设置';
+
+  @override
+  String get deleteAccount => '删除账户';
+
+  @override
+  String get deleteAccountTitle => '删除账户';
+
+  @override
+  String get deleteAccountWarning => '警告：此操作无法撤销。您的所有数据将被永久删除。';
+
+  @override
+  String get deleteAccountNow => '立即删除账户';
+
+  @override
+  String get failedToDeleteAccount => '删除账户失败';
+
+  @override
+  String get areYouSure => '您确定吗？';
+
+  @override
+  String get deleteAccountConfirmation => '您的账户将丢失且无法恢复！';
+
+  @override
+  String get yes => '是';
+
+  @override
+  String get no => '否';
 }

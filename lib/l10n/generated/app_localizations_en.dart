@@ -505,4 +505,33 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get failedToUpdateNotificationSettings =>
       'Failed to update notification settings';
+
+  @override
+  String get deleteAccount => 'Delete Account';
+
+  @override
+  String get deleteAccountTitle => 'Delete Account';
+
+  @override
+  String get deleteAccountWarning =>
+      'Warning: This action cannot be reversed. All your data will be permanently deleted.';
+
+  @override
+  String get deleteAccountNow => 'Delete Account now';
+
+  @override
+  String get failedToDeleteAccount => 'Failed to delete account';
+
+  @override
+  String get areYouSure => 'Are you sure?';
+
+  @override
+  String get deleteAccountConfirmation =>
+      'Your account will be lost and cannot be recovered!';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get no => 'No';
 }

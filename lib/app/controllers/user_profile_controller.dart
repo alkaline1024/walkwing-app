@@ -4,8 +4,10 @@ import 'package:walkwing/app/controllers/username_login_controller.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
+import 'package:walkwing/app/utils/exception_helper.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
+import 'package:walkwing/l10n/l10n.dart';
 
 class UserProfileController extends GetxController {
   UserProfileController({
@@ -466,6 +468,43 @@ class UserProfileController extends GetxController {
           backgroundColor: Get.theme.colorScheme.error,
           colorText: Get.theme.colorScheme.onError,
         );
+    }
+  }
+
+  /// Delete user account
+  Future<bool> deleteAccount(String password) async {
+    final l10n = Get.context!.l10n;
+    try {
+      final result = await _userRepository.deleteAccount(password);
+      if (result is Ok<UserPublicViewWithId>) {
+        logger.i('Account deleted successfully');
+        // Logout and navigate to login page
+        logout();
+        return true;
+      } else if (result is Error<UserPublicViewWithId>) {
+        logger.e('Failed to delete account: ${result.error}');
+        Get.snackbar(
+          l10n.error,
+          '${l10n.failedToDeleteAccount} ${extractErrorDetail(result.error)}',
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Get.theme.colorScheme.error,
+          colorText: Get.theme.colorScheme.onError,
+        );
+        return false;
+      } else {
+        logger.e('Unknown response type for delete account');
+        return false;
+      }
+    } catch (e) {
+      logger.e('Error deleting account: $e');
+      Get.snackbar(
+        l10n.error,
+        l10n.failedToDeleteAccount,
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Get.theme.colorScheme.error,
+        colorText: Get.theme.colorScheme.onError,
+      );
+      return false;
     }
   }
 }

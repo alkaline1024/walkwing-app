@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/user_profile_controller.dart';
+import 'package:walkwing/app/ui/widgets/form.dart';
 import 'package:walkwing/l10n/l10n.dart';
 
 class SettingsModal extends StatelessWidget {
@@ -74,10 +76,19 @@ class SettingsModal extends StatelessWidget {
               _buildOption(
                 context: context,
                 icon: Icons.contact_support,
-                title: 'Contact Walkwing',
+                title: 'Contact',
                 onTap: () {
                   Get.back();
                   _showContactDialog(context);
+                },
+              ),
+              _buildOption(
+                context: context,
+                icon: Icons.delete,
+                title: l10n.deleteAccount,
+                onTap: () {
+                  Get.back();
+                  _showDeleteAccountDialog(context, controller);
                 },
               ),
             ],
@@ -164,6 +175,16 @@ class SettingsModal extends StatelessWidget {
       builder: (context) => const _ContactDialog(),
     );
   }
+
+  void _showDeleteAccountDialog(
+    BuildContext context,
+    UserProfileController controller,
+  ) {
+    showDialog(
+      context: context,
+      builder: (context) => _DeleteAccountDialog(controller: controller),
+    );
+  }
 }
 
 class _ContactDialog extends StatelessWidget {
@@ -186,7 +207,7 @@ class _ContactDialog extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.all(24),
               child: Text(
-                'Contact Walkwing',
+                'Contact',
                 style: theme.textTheme.titleLarge?.copyWith(
                   color: theme.colorScheme.onSurface,
                 ),
@@ -217,15 +238,6 @@ class _ContactDialog extends StatelessWidget {
                     icon: Icons.phone,
                     text: '0888868910',
                     onTap: () => _copyToClipboard(context, '0888868910'),
-                  ),
-                  const SizedBox(height: 16),
-
-                  // Note
-                  Text(
-                    'user can contact to delete your account from company database etc.',
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
-                    ),
                   ),
                 ],
               ),
@@ -315,6 +327,224 @@ class _ContactDialog extends StatelessWidget {
       SnackBar(
         content: Text('Copied to clipboard: $text'),
         duration: const Duration(seconds: 2),
+      ),
+    );
+  }
+}
+
+class _DeleteAccountDialog extends StatefulWidget {
+  const _DeleteAccountDialog({required this.controller});
+
+  final UserProfileController controller;
+
+  @override
+  State<_DeleteAccountDialog> createState() => _DeleteAccountDialogState();
+}
+
+class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
+  final _formKey = GlobalKey<FormBuilderState>();
+  bool _isDeleting = false;
+
+  Future<void> _handleDelete() async {
+    if (_formKey.currentState?.saveAndValidate() ?? false) {
+      final password =
+          _formKey.currentState?.fields['password']?.value as String?;
+      if (password == null || password.isEmpty) {
+        return;
+      }
+
+      // Show confirmation dialog
+      final l10n = context.l10n;
+      final confirmed = await Get.dialog<bool>(
+        Dialog(
+          backgroundColor: Colors.transparent,
+          child: Container(
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.surface,
+              borderRadius: BorderRadius.circular(14),
+            ),
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Title
+                Text(
+                  l10n.areYouSure,
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurface,
+                      ),
+                ),
+                const SizedBox(height: 24),
+                // Message
+                Text(
+                  l10n.deleteAccountConfirmation,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: Theme.of(context).colorScheme.error,
+                      ),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 32),
+                // Buttons
+                Row(
+                  children: [
+                    Expanded(
+                      child: ElevatedButton(
+                        onPressed: () => Get.back(result: false),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.grey[800],
+                          foregroundColor:
+                              Theme.of(context).colorScheme.onSurface,
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                        ),
+                        child: Text(l10n.no),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: ElevatedButton(
+                        onPressed: () => Get.back(result: true),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Theme.of(context).colorScheme.error,
+                          foregroundColor:
+                              Theme.of(context).colorScheme.onError,
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                        ),
+                        child: Text(l10n.yes),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+        barrierDismissible: false,
+      );
+
+      // If user didn't confirm, return early
+      if (confirmed != true) {
+        return;
+      }
+
+      setState(() {
+        _isDeleting = true;
+      });
+
+      final success = await widget.controller.deleteAccount(password);
+
+      if (!mounted) return;
+
+      setState(() {
+        _isDeleting = false;
+      });
+
+      if (success) {
+        Get.back<void>();
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final l10n = context.l10n;
+    return Dialog(
+      backgroundColor: Colors.transparent,
+      child: Container(
+        decoration: BoxDecoration(
+          color: theme.colorScheme.surface,
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: FormBuilder(
+          key: _formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Title
+              Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(
+                  l10n.deleteAccountTitle,
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    color: theme.colorScheme.onSurface,
+                  ),
+                ),
+              ),
+
+              // Warning message
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: Text(
+                  l10n.deleteAccountWarning,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.error,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+
+              const SizedBox(height: 24),
+
+              // Password field
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: AppTextFormField(
+                  name: 'password',
+                  label: l10n.password,
+                  required: true,
+                  obscureText: true,
+                  hintText: l10n.enterYourPassword,
+                ),
+              ),
+
+              const SizedBox(height: 32),
+
+              // Delete button
+              Padding(
+                padding: const EdgeInsets.only(bottom: 24),
+                child: Container(
+                  width: double.infinity,
+                  margin: const EdgeInsets.symmetric(horizontal: 24),
+                  child: ElevatedButton(
+                    onPressed: _isDeleting ? null : _handleDelete,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: theme.colorScheme.error,
+                      foregroundColor: theme.colorScheme.onError,
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      disabledBackgroundColor:
+                          theme.colorScheme.error.withValues(alpha: 0.6),
+                    ),
+                    child: _isDeleting
+                        ? const SizedBox(
+                            height: 20,
+                            width: 20,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              valueColor:
+                                  AlwaysStoppedAnimation<Color>(Colors.white),
+                            ),
+                          )
+                        : Text(
+                            l10n.deleteAccountNow,
+                            style: theme.textTheme.bodyLarge?.copyWith(
+                              color: theme.colorScheme.onError,
+                            ),
+                          ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

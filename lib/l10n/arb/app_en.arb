@@ -647,5 +647,41 @@
     "failedToUpdateNotificationSettings": "Failed to update notification settings",
     "@failedToUpdateNotificationSettings": {
         "description": "Failed to update notification settings error message"
+    },
+    "deleteAccount": "Delete Account",
+    "@deleteAccount": {
+        "description": "Delete account option"
+    },
+    "deleteAccountTitle": "Delete Account",
+    "@deleteAccountTitle": {
+        "description": "Delete account dialog title"
+    },
+    "deleteAccountWarning": "Warning: This action cannot be reversed. All your data will be permanently deleted.",
+    "@deleteAccountWarning": {
+        "description": "Delete account warning message"
+    },
+    "deleteAccountNow": "Delete Account now",
+    "@deleteAccountNow": {
+        "description": "Delete account button text"
+    },
+    "failedToDeleteAccount": "Failed to delete account",
+    "@failedToDeleteAccount": {
+        "description": "Delete account error message"
+    },
+    "areYouSure": "Are you sure?",
+    "@areYouSure": {
+        "description": "Confirmation dialog title"
+    },
+    "deleteAccountConfirmation": "Your account will be lost and cannot be recovered!",
+    "@deleteAccountConfirmation": {
+        "description": "Delete account confirmation message"
+    },
+    "yes": "Yes",
+    "@yes": {
+        "description": "Yes button text"
+    },
+    "no": "No",
+    "@no": {
+        "description": "No button text"
     }
 }

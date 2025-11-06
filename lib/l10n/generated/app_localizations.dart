@@ -1053,6 +1053,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Failed to update notification settings'**
   String get failedToUpdateNotificationSettings;
+
+  /// Delete account option
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Account'**
+  String get deleteAccount;
+
+  /// Delete account dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Account'**
+  String get deleteAccountTitle;
+
+  /// Delete account warning message
+  ///
+  /// In en, this message translates to:
+  /// **'Warning: This action cannot be reversed. All your data will be permanently deleted.'**
+  String get deleteAccountWarning;
+
+  /// Delete account button text
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Account now'**
+  String get deleteAccountNow;
+
+  /// Delete account error message
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to delete account'**
+  String get failedToDeleteAccount;
+
+  /// Confirmation dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure?'**
+  String get areYouSure;
+
+  /// Delete account confirmation message
+  ///
+  /// In en, this message translates to:
+  /// **'Your account will be lost and cannot be recovered!'**
+  String get deleteAccountConfirmation;
+
+  /// Yes button text
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get yes;
+
+  /// No button text
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get no;
 }
 
 class _AppLocalizationsDelegate

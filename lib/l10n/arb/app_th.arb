@@ -667,5 +667,41 @@
     "failedToUpdateNotificationSettings": "ไม่สามารถอัปเดตการตั้งค่าการแจ้งเตือนได้",
     "@failedToUpdateNotificationSettings": {
         "description": "Failed to update notification settings error message"
+    },
+    "deleteAccount": "ลบบัญชี",
+    "@deleteAccount": {
+        "description": "Delete account option"
+    },
+    "deleteAccountTitle": "ลบบัญชี",
+    "@deleteAccountTitle": {
+        "description": "Delete account dialog title"
+    },
+    "deleteAccountWarning": "คำเตือน: การกระทำนี้ไม่สามารถย้อนกลับได้ ข้อมูลทั้งหมดของคุณจะถูกลบอย่างถาวร",
+    "@deleteAccountWarning": {
+        "description": "Delete account warning message"
+    },
+    "deleteAccountNow": "ลบบัญชีตอนนี้",
+    "@deleteAccountNow": {
+        "description": "Delete account button text"
+    },
+    "failedToDeleteAccount": "ลบบัญชีไม่สำเร็จ",
+    "@failedToDeleteAccount": {
+        "description": "Delete account error message"
+    },
+    "areYouSure": "คุณแน่ใจหรือไม่?",
+    "@areYouSure": {
+        "description": "Confirmation dialog title"
+    },
+    "deleteAccountConfirmation": "บัญชีของคุณจะสูญหายและไม่สามารถกู้คืนได้!",
+    "@deleteAccountConfirmation": {
+        "description": "Delete account confirmation message"
+    },
+    "yes": "ใช่",
+    "@yes": {
+        "description": "Yes button text"
+    },
+    "no": "ไม่",
+    "@no": {
+        "description": "No button text"
     }
 }
