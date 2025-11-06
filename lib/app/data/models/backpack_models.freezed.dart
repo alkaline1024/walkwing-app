@@ -198,13 +198,13 @@ mixin _$RequestToScanResponseModel {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is RequestToScanResponseModel &&
-            const DeepCollectionEquality().equals(other.apiModel, apiModel));
+            (identical(other.apiModel, apiModel) ||
+                other.apiModel == apiModel));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(apiModel));
+  int get hashCode => Object.hash(runtimeType, apiModel);
 
   @override
   String toString() {
@@ -237,10 +237,10 @@ class _$RequestToScanResponseModelCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? apiModel = freezed,
+    Object? apiModel = null,
   }) {
     return _then(_self.copyWith(
-      apiModel: freezed == apiModel
+      apiModel: null == apiModel
           ? _self.apiModel
           : apiModel // ignore: cast_nullable_to_non_nullable
               as RedeemWithScan,
@@ -283,13 +283,13 @@ class _RequestToScanResponseModel implements RequestToScanResponseModel {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _RequestToScanResponseModel &&
-            const DeepCollectionEquality().equals(other.apiModel, apiModel));
+            (identical(other.apiModel, apiModel) ||
+                other.apiModel == apiModel));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(apiModel));
+  int get hashCode => Object.hash(runtimeType, apiModel);
 
   @override
   String toString() {
@@ -325,10 +325,10 @@ class __$RequestToScanResponseModelCopyWithImpl<$Res>
   @override
   @pragma('vm:prefer-inline')
   $Res call({
-    Object? apiModel = freezed,
+    Object? apiModel = null,
   }) {
     return _then(_RequestToScanResponseModel(
-      apiModel: freezed == apiModel
+      apiModel: null == apiModel
           ? _self.apiModel
           : apiModel // ignore: cast_nullable_to_non_nullable
               as RedeemWithScan,

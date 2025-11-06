@@ -2401,6 +2401,20 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
+  Future<Response<UserPublicViewWithId>> _apiV1AuthMeDelete(
+      {required DeleteAccount? body}) {
+    final Uri $url = Uri.parse('/api/v1/auth/me');
+    final $body = body;
+    final Request $request = Request(
+      'DELETE',
+      $url,
+      client.baseUrl,
+      body: $body,
+    );
+    return client.send<UserPublicViewWithId, UserPublicViewWithId>($request);
+  }
+
+  @override
   Future<Response<AccessTokenResponse>> _apiV1AuthRefreshTokenPost(
       {required RefreshToken? body}) {
     final Uri $url = Uri.parse('/api/v1/auth/refresh-token');
@@ -2524,13 +2538,17 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
-  Future<Response<List<GashaponMachinePublicView>>>
-      _apiV1GashaponMachinesGet() {
+  Future<Response<List<GashaponMachinePublicView>>> _apiV1GashaponMachinesGet(
+      {String? challengeId}) {
     final Uri $url = Uri.parse('/api/v1/gashapon-machines');
+    final Map<String, dynamic> $params = <String, dynamic>{
+      'challenge_id': challengeId
+    };
     final Request $request = Request(
       'GET',
       $url,
       client.baseUrl,
+      parameters: $params,
     );
     return client.send<List<GashaponMachinePublicView>,
         GashaponMachinePublicView>($request);
@@ -2876,6 +2894,19 @@ final class _$Walkwingapi extends Walkwingapi {
       client.baseUrl,
     );
     return client.send<UserChallengeSummary, UserChallengeSummary>($request);
+  }
+
+  @override
+  Future<Response<RewardTier>> _apiV1ChallengesChallengeIdClaimRewardPost(
+      {required String? challengeId}) {
+    final Uri $url =
+        Uri.parse('/api/v1/challenges/${challengeId}/claim-reward');
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<RewardTier, RewardTier>($request);
   }
 
   @override

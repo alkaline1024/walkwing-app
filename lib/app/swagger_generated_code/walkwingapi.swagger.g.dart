@@ -1325,6 +1325,16 @@ Map<String, dynamic> _$CustomizedPageWalletTransactionToJson(
       'pages': instance.pages,
     };
 
+DeleteAccount _$DeleteAccountFromJson(Map<String, dynamic> json) =>
+    DeleteAccount(
+      password: json['password'] as String,
+    );
+
+Map<String, dynamic> _$DeleteAccountToJson(DeleteAccount instance) =>
+    <String, dynamic>{
+      'password': instance.password,
+    };
+
 EditShippingInfo _$EditShippingInfoFromJson(Map<String, dynamic> json) =>
     EditShippingInfo(
       status: editShippingInfoStatusFromJson(json['status']),
@@ -2594,6 +2604,24 @@ UserPublicView _$UserPublicViewFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$UserPublicViewToJson(UserPublicView instance) =>
     <String, dynamic>{
+      'username': instance.username,
+    };
+
+UserPublicViewWithId _$UserPublicViewWithIdFromJson(
+        Map<String, dynamic> json) =>
+    UserPublicViewWithId(
+      id: json['id'] as String,
+      createdDate: DateTime.parse(json['created_date'] as String),
+      updatedDate: DateTime.parse(json['updated_date'] as String),
+      username: json['username'] as String,
+    );
+
+Map<String, dynamic> _$UserPublicViewWithIdToJson(
+        UserPublicViewWithId instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'created_date': instance.createdDate.toIso8601String(),
+      'updated_date': instance.updatedDate.toIso8601String(),
       'username': instance.username,
     };
 

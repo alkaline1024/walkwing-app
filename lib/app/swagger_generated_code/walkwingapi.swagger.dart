@@ -3296,6 +3296,24 @@ abstract class Walkwingapi extends ChopperService {
   @GET(path: '/api/v1/auth/me')
   Future<chopper.Response<UserProfile>> _apiV1AuthMeGet();
 
+  ///Delete Account
+  Future<chopper.Response<UserPublicViewWithId>> apiV1AuthMeDelete({
+    required DeleteAccount? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      UserPublicViewWithId,
+      () => UserPublicViewWithId.fromJsonFactory,
+    );
+
+    return _apiV1AuthMeDelete(body: body);
+  }
+
+  ///Delete Account
+  @DELETE(path: '/api/v1/auth/me')
+  Future<chopper.Response<UserPublicViewWithId>> _apiV1AuthMeDelete({
+    @Body() required DeleteAccount? body,
+  });
+
   ///Refresh Token
   Future<chopper.Response<AccessTokenResponse>> apiV1AuthRefreshTokenPost({
     required RefreshToken? body,
@@ -3468,20 +3486,22 @@ abstract class Walkwingapi extends ChopperService {
   });
 
   ///Get Published Gashapon Machines
+  ///@param challenge_id
   Future<chopper.Response<List<GashaponMachinePublicView>>>
-  apiV1GashaponMachinesGet() {
+  apiV1GashaponMachinesGet({String? challengeId}) {
     generatedMapping.putIfAbsent(
       GashaponMachinePublicView,
       () => GashaponMachinePublicView.fromJsonFactory,
     );
 
-    return _apiV1GashaponMachinesGet();
+    return _apiV1GashaponMachinesGet(challengeId: challengeId);
   }
 
   ///Get Published Gashapon Machines
+  ///@param challenge_id
   @GET(path: '/api/v1/gashapon-machines')
   Future<chopper.Response<List<GashaponMachinePublicView>>>
-  _apiV1GashaponMachinesGet();
+  _apiV1GashaponMachinesGet({@Query('challenge_id') String? challengeId});
 
   ///Get Published Gashapon Machine By Id
   ///@param gashapon_machine_id
@@ -4027,6 +4047,26 @@ abstract class Walkwingapi extends ChopperService {
   @GET(path: '/api/v1/challenges/{challenge_id}/my-progress-summary')
   Future<chopper.Response<UserChallengeSummary>>
   _apiV1ChallengesChallengeIdMyProgressSummaryGet({
+    @Path('challenge_id') required String? challengeId,
+  });
+
+  ///Claim Challenge Reward
+  ///@param challenge_id
+  Future<chopper.Response<RewardTier>>
+  apiV1ChallengesChallengeIdClaimRewardPost({required String? challengeId}) {
+    generatedMapping.putIfAbsent(RewardTier, () => RewardTier.fromJsonFactory);
+
+    return _apiV1ChallengesChallengeIdClaimRewardPost(challengeId: challengeId);
+  }
+
+  ///Claim Challenge Reward
+  ///@param challenge_id
+  @POST(
+    path: '/api/v1/challenges/{challenge_id}/claim-reward',
+    optionalBody: true,
+  )
+  Future<chopper.Response<RewardTier>>
+  _apiV1ChallengesChallengeIdClaimRewardPost({
     @Path('challenge_id') required String? challengeId,
   });
 
@@ -10386,6 +10426,51 @@ extension $CustomizedPageWalletTransactionExtension
       page: (page != null ? page.value : this.page),
       size: (size != null ? size.value : this.size),
       pages: (pages != null ? pages.value : this.pages),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class DeleteAccount {
+  const DeleteAccount({required this.password});
+
+  factory DeleteAccount.fromJson(Map<String, dynamic> json) =>
+      _$DeleteAccountFromJson(json);
+
+  static const toJsonFactory = _$DeleteAccountToJson;
+  Map<String, dynamic> toJson() => _$DeleteAccountToJson(this);
+
+  @JsonKey(name: 'password')
+  final String password;
+  static const fromJsonFactory = _$DeleteAccountFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is DeleteAccount &&
+            (identical(other.password, password) ||
+                const DeepCollectionEquality().equals(
+                  other.password,
+                  password,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(password) ^ runtimeType.hashCode;
+}
+
+extension $DeleteAccountExtension on DeleteAccount {
+  DeleteAccount copyWith({String? password}) {
+    return DeleteAccount(password: password ?? this.password);
+  }
+
+  DeleteAccount copyWithWrapped({Wrapped<String>? password}) {
+    return DeleteAccount(
+      password: (password != null ? password.value : this.password),
     );
   }
 }
@@ -17400,6 +17485,96 @@ extension $UserPublicViewExtension on UserPublicView {
 
   UserPublicView copyWithWrapped({Wrapped<String>? username}) {
     return UserPublicView(
+      username: (username != null ? username.value : this.username),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class UserPublicViewWithId {
+  const UserPublicViewWithId({
+    required this.id,
+    required this.createdDate,
+    required this.updatedDate,
+    required this.username,
+  });
+
+  factory UserPublicViewWithId.fromJson(Map<String, dynamic> json) =>
+      _$UserPublicViewWithIdFromJson(json);
+
+  static const toJsonFactory = _$UserPublicViewWithIdToJson;
+  Map<String, dynamic> toJson() => _$UserPublicViewWithIdToJson(this);
+
+  @JsonKey(name: 'id')
+  final String id;
+  @JsonKey(name: 'created_date')
+  final DateTime createdDate;
+  @JsonKey(name: 'updated_date')
+  final DateTime updatedDate;
+  @JsonKey(name: 'username')
+  final String username;
+  static const fromJsonFactory = _$UserPublicViewWithIdFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is UserPublicViewWithId &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.createdDate, createdDate) ||
+                const DeepCollectionEquality().equals(
+                  other.createdDate,
+                  createdDate,
+                )) &&
+            (identical(other.updatedDate, updatedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.updatedDate,
+                  updatedDate,
+                )) &&
+            (identical(other.username, username) ||
+                const DeepCollectionEquality().equals(
+                  other.username,
+                  username,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(createdDate) ^
+      const DeepCollectionEquality().hash(updatedDate) ^
+      const DeepCollectionEquality().hash(username) ^
+      runtimeType.hashCode;
+}
+
+extension $UserPublicViewWithIdExtension on UserPublicViewWithId {
+  UserPublicViewWithId copyWith({
+    String? id,
+    DateTime? createdDate,
+    DateTime? updatedDate,
+    String? username,
+  }) {
+    return UserPublicViewWithId(
+      id: id ?? this.id,
+      createdDate: createdDate ?? this.createdDate,
+      updatedDate: updatedDate ?? this.updatedDate,
+      username: username ?? this.username,
+    );
+  }
+
+  UserPublicViewWithId copyWithWrapped({
+    Wrapped<String>? id,
+    Wrapped<DateTime>? createdDate,
+    Wrapped<DateTime>? updatedDate,
+    Wrapped<String>? username,
+  }) {
+    return UserPublicViewWithId(
+      id: (id != null ? id.value : this.id),
+      createdDate: (createdDate != null ? createdDate.value : this.createdDate),
+      updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
       username: (username != null ? username.value : this.username),
     );
   }
