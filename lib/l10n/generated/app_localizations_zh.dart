@@ -516,4 +516,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get no => '否';
+
+  @override
+  String get contact => '联系';
 }

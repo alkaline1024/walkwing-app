@@ -76,7 +76,7 @@ class SettingsModal extends StatelessWidget {
               _buildOption(
                 context: context,
                 icon: Icons.contact_support,
-                title: 'Contact',
+                title: l10n.contact,
                 onTap: () {
                   Get.back();
                   _showContactDialog(context);
@@ -193,6 +193,7 @@ class _ContactDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = context.l10n;
     return Dialog(
       backgroundColor: Colors.transparent,
       child: Container(
@@ -207,7 +208,7 @@ class _ContactDialog extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.all(24),
               child: Text(
-                'Contact',
+                l10n.contact,
                 style: theme.textTheme.titleLarge?.copyWith(
                   color: theme.colorScheme.onSurface,
                 ),
@@ -262,7 +263,7 @@ class _ContactDialog extends StatelessWidget {
                     ),
                   ),
                   child: Text(
-                    'Close',
+                    l10n.cancel,
                     style: theme.textTheme.bodyLarge?.copyWith(
                       color: theme.colorScheme.onError,
                     ),

@@ -695,5 +695,9 @@
   "no": "否",
   "@no": {
     "description": "No button text"
+  },
+  "contact": "联系",
+  "@contact": {
+    "description": "Contact text"
   }
 }

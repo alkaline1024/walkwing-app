@@ -703,5 +703,9 @@
     "no": "ไม่",
     "@no": {
         "description": "No button text"
+    },
+    "contact": "ติดต่อ",
+    "@contact": {
+        "description": "Contact text"
     }
 }

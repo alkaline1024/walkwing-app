@@ -522,4 +522,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get no => 'ไม่';
+
+  @override
+  String get contact => 'ติดต่อ';
 }
