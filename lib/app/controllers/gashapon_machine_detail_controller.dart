@@ -122,7 +122,7 @@ class GashaponMachineDetailController extends GetxController {
       gashaponMachine != null &&
       userBalance.value >= (gashaponMachine?.price ?? 0);
   String get gashaponMachineName =>
-      gashaponMachine?.name.getLocalizedName() ?? 'Gashapon Name';
+      gashaponMachine?.name ?? 'Gashapon Name';
   int get gashaponMachinePrice => gashaponMachine?.price ?? 0;
   int get gashaponMachinePurchaseLimit => gashaponMachine?.purchaseLimit ?? 0;
 }

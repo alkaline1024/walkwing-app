@@ -146,7 +146,7 @@ class _GashaponMachineCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Text(
-                gashaponMachine.name.getLocalizedName(),
+                gashaponMachine.name,
                 style: context.theme.textTheme.bodyMedium,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,

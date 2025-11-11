@@ -469,7 +469,7 @@ class _RollButton extends GetView<GashaponMachineDetailController> {
 
     Get.dialog(
       _RollConfirmationDialog(
-        gashaponMachineName: gashaponMachine.name.getLocalizedName(),
+        gashaponMachineName: gashaponMachine.name,
         price: gashaponMachine.price,
         carbonPrice: gashaponMachine.carbonPrice,
         onConfirm: () {
