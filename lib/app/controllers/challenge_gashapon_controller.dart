@@ -24,6 +24,7 @@ class ChallengeGashaponController extends GetxController {
   // Reactive state
   final RxBool isLoading = false.obs;
   final RxBool isClaimRewardsAndViewResultsClicked = false.obs;
+  final RxInt availableRolls = 0.obs;
   final RxnString error = RxnString();
   final RxnString gashaponRewardError = RxnString();
   final Rxn<ChallengeWithJoinedTeamModel> challenge =
@@ -56,18 +57,19 @@ class ChallengeGashaponController extends GetxController {
       // Get challenge id and load challenge
       final challengeId = args['challengeId'] as String;
 
-      await _initialGashapon(challengeId);
+      await _initialGashaponAndUserProgress(challengeId);
     } else {
       error.value = 'No arguments found';
       logger.e('No arguments found');
     }
   }
 
-  Future<void> _initialGashapon(String challengeId) async {
+  Future<void> _initialGashaponAndUserProgress(String challengeId) async {
     isLoading.value = true;
 
     try {
       await _refreshChallengeAndLoadGashapon(challengeId);
+      if (challenge.value!.isJoined) await _loadUserProgress(challengeId);
     } catch (e) {
       error.value = e.toString();
       logger.e('Error loading initial data', error: e);
@@ -117,6 +119,22 @@ class ChallengeGashaponController extends GetxController {
     }
   }
 
+  Future<void> _loadUserProgress(String challengeId) async {
+    try {
+      final result = await _challengeController.loadUserProgress(challengeId);
+
+      if (result != null) {
+        logger.d('Loaded user progress for challengeId: $challengeId');
+        availableRolls.value = result.rollAmount;
+      } else {
+        error.value = 'Failed to load user progress';
+        logger.e('Failed to load user progress for challengeId: $challengeId');
+      }
+    } catch (e) {
+      logger.e('Error loading user progress', error: e);
+    }
+  }
+
   Future<void> _refreshChallengeAndLoadGashapon(String challengeId) async {
     try {
       final refreshedChallenge =
@@ -124,6 +142,8 @@ class ChallengeGashaponController extends GetxController {
 
       if (refreshedChallenge != null) {
         challenge.value = refreshedChallenge;
+
+        await _loadUserProgress(challengeId);
 
         await _loadGashaponMachine(challenge.value!.id);
         if (gashaponMachine.value != null) {
@@ -152,6 +172,7 @@ class ChallengeGashaponController extends GetxController {
 
     try {
       await _refreshChallengeAndLoadGashapon(challengeId);
+      await _loadUserProgress(challengeId);
     } catch (e) {
       logger.e('Error refreshing gashapon', error: e);
     } finally {

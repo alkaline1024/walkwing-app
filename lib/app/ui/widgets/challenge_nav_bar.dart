@@ -297,7 +297,7 @@ class _BottomButton extends StatelessWidget {
     required ChallengeWithJoinedTeamModel challenge,
   }) {
     return ElevatedButton(
-      onPressed: (availableRolls > 0 && challenge.isEnded)
+      onPressed: (availableRolls > 0)
           ? () {
               // TODO (dev): Handle roll action
             }

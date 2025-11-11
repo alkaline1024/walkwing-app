@@ -41,10 +41,12 @@ class ChallengeGashaponPage extends GetView<ChallengeGashaponController> {
                   ),
                 ),
                 ChallengeBottomNavBar(
-                    challenge: controller.challenge.value!,
-                    currentIndex: 3,
-                    isClaimRewardsAndViewResultsClicked:
-                        controller.isClaimRewardsAndViewResultsClicked.value),
+                  challenge: controller.challenge.value!,
+                  currentIndex: 3,
+                  isClaimRewardsAndViewResultsClicked:
+                      controller.isClaimRewardsAndViewResultsClicked.value,
+                  availableRolls: controller.availableRolls.value.toString(),
+                ),
               ],
             ),
           );
@@ -104,10 +106,11 @@ class _GashaponDetails extends GetView<ChallengeGashaponController> {
           const SizedBox(height: 24),
 
           if (challenge!.isEnded) ...[
-            _buildAvailableRollsText(context, text: 'Unknown'),
+            _buildAvailableRollsText(context,
+                text: controller.availableRolls.value.toString()),
             _buildRollButton(
               context,
-              availableRolls: 0,
+              availableRolls: controller.availableRolls.value,
               challenge: challenge!,
             ),
             const SizedBox(height: 16),
@@ -183,9 +186,7 @@ class _GashaponDetails extends GetView<ChallengeGashaponController> {
           TextSpan(
             text: text,
             style: context.theme.textTheme.bodyLarge?.copyWith(
-              color: text == 'Unknown'
-                  ? context.theme.colorScheme.secondary
-                  : context.theme.colorScheme.primary,
+              color: context.theme.colorScheme.primary,
             ),
           ),
         ],

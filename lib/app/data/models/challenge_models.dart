@@ -365,4 +365,6 @@ extension MyChallengeProgressSummaryModelExtension
 
   // Status
   bool get isRewardClaimed => apiModel.claimedReward != null;
+
+  int get rollAmount => 10;
 }

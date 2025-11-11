@@ -73,6 +73,27 @@ class ChallengeController extends GetxController {
     }
   }
 
+  Future<MyChallengeProgressSummaryModel?> loadUserProgress(
+    String challengeId,
+  ) async {
+    try {
+      final result =
+          await _challengeRepository.getUserChallengeProgress(challengeId);
+
+      switch (result) {
+        case Ok():
+          logger.d('Loaded user progress for challengeId: $challengeId');
+          return result.value;
+        case Error():
+          logger.e('Failed to load user progress: ${result.error}');
+          return null;
+      }
+    } catch (e) {
+      logger.e('Error loading user progress', error: e);
+      return null;
+    }
+  }
+
   Future<void> updateUserChallengeProgress(String challengeId) async {
     try {
       logger
