@@ -207,7 +207,7 @@ class _BottomButton extends StatelessWidget {
     ChallengeWithJoinedTeamModel challenge,
   ) {
     return ElevatedButton(
-      onPressed: challenge.isUpcoming
+      onPressed: challenge.isEnded
           ? null
           : () {
               Get.dialog<bool>(const _TermsConditionsDialog())
@@ -297,7 +297,7 @@ class _BottomButton extends StatelessWidget {
     required ChallengeWithJoinedTeamModel challenge,
   }) {
     return ElevatedButton(
-      onPressed: (availableRolls > 0 && challenge.isUpcoming)
+      onPressed: (availableRolls > 0 && challenge.isEnded)
           ? () {
               // TODO (dev): Handle roll action
             }

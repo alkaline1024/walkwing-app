@@ -201,7 +201,7 @@ class _GashaponDetails extends GetView<ChallengeGashaponController> {
     return SizedBox(
       width: double.infinity,
       child: ElevatedButton(
-        onPressed: (availableRolls > 0 && challenge.isUpcoming)
+        onPressed: (availableRolls > 0 && challenge.isEnded)
             ? () {
                 // TODO (dev): Handle roll action
               }
