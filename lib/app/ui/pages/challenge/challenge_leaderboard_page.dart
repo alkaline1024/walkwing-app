@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:walkwing/app/controllers/challenge_leaderboard_controller.dart';
 import 'package:walkwing/app/data/models/challenge_models.dart';
+import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/challenge_nav_bar.dart';
@@ -657,7 +660,7 @@ class _ChallengeEndedLeaderboard
             const SizedBox(height: 16),
 
             // Claim prize button
-            _buildClaimPrizeButton(context),
+            const _ClaimPrizeButton(),
           ],
         ],
       );
@@ -901,32 +904,157 @@ class _ChallengeEndedLeaderboard
       ),
     );
   }
+}
 
-  Widget _buildClaimPrizeButton(BuildContext context) {
+class _ClaimPrizeButton extends GetView<ChallengeLeaderboardController> {
+  const _ClaimPrizeButton();
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() {
+      if (controller.isClaimingRewards.value) {
+        return const Center(child: CircularProgressIndicator());
+      }
+
+      return SizedBox(
+        child: ElevatedButton(
+          onPressed: () async {
+            final success = await controller
+                .claimChallengeReward(controller.challenge.value!.id);
+
+            if (success) {
+              unawaited(
+                Get.dialog(
+                  const _ClaimRewardsSuccessDialog(),
+                  barrierDismissible: false,
+                ),
+              );
+            }
+          },
+          style: ElevatedButton.styleFrom(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 64,
+            ),
+            backgroundColor: context.theme.colorScheme.secondary,
+            foregroundColor: context.theme.colorScheme.onSecondary,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
+          ),
+          child: Text(
+            'Claim your prize!',
+            style: context.textTheme.bodyLarge?.copyWith(
+              color: context.theme.colorScheme.onSecondary,
+            ),
+          ),
+        ),
+      );
+    });
+  }
+}
+
+class _ClaimRewardsSuccessDialog
+    extends GetView<ChallengeLeaderboardController> {
+  const _ClaimRewardsSuccessDialog();
+
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'Challenge Completed!',
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const SizedBox(height: 24),
+            Text(
+              'Congratulations!',
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+            Text.rich(
+              TextSpan(
+                children: [
+                  const TextSpan(
+                    text: "You're in the ",
+                  ),
+                  TextSpan(
+                    text:
+                        'top ${controller.claimRewardResponse.value?.rankFromPercent}% - ${controller.claimRewardResponse.value?.rankToPercent}% ',
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          color: Theme.of(context).colorScheme.primary,
+                        ),
+                  ),
+                  const TextSpan(
+                    text: '.',
+                  ),
+                ],
+              ),
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+            const SizedBox(height: 24),
+            Text.rich(
+              TextSpan(
+                children: [
+                  const TextSpan(
+                    text: 'You have been rewarded with ',
+                  ),
+                  TextSpan(
+                    text:
+                        '${controller.claimRewardResponse.value?.rollAmount} Rolls',
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          color: Theme.of(context).colorScheme.secondary,
+                        ),
+                  ),
+                ],
+              ),
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+            const SizedBox(height: 24),
+            _buildGoToChallengeGashaponButton(context),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildGoToChallengeGashaponButton(BuildContext context) {
     return SizedBox(
+      width: double.infinity,
       child: ElevatedButton(
         onPressed: () {
-          // TODO (dev): Handle claim prize action (waiting for backend API)
-          Get.snackbar(
-            'Work in progress',
-            'Claim prize functionality is work in progress.',
-            snackPosition: SnackPosition.BOTTOM,
-          );
+          // Close dialog
+          Get
+            ..back()
+
+            // Navigate to Challenge Gashapon Page
+            ..offNamed(
+              AppRoutes.CHALLENGE_GASHAPON,
+              arguments: {
+                'challengeId': controller.challenge.value!.id,
+                'challenge': controller.challenge.value,
+                'isNavigatedFromChallengeListPage': false,
+                'isClaimRewardsAndViewResultsClicked':
+                    controller.isClaimRewardsAndViewResultsClicked.value,
+              },
+            );
         },
         style: ElevatedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 64,
-          ),
-          backgroundColor: context.theme.colorScheme.secondary,
-          foregroundColor: context.theme.colorScheme.onSecondary,
+          backgroundColor: context.theme.colorScheme.primary,
+          foregroundColor: context.theme.colorScheme.onPrimary,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(14),
           ),
         ),
         child: Text(
-          'Claim your prize!',
+          'Go to Gashapon',
           style: context.textTheme.bodyLarge?.copyWith(
-            color: context.theme.colorScheme.onSecondary,
+            color: context.theme.colorScheme.onPrimary,
           ),
         ),
       ),

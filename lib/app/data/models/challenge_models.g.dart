@@ -47,6 +47,18 @@ Map<String, dynamic> _$ChallengeLeaderboardModelToJson(
       'apiModel': instance.apiModel,
     };
 
+_ChallengeClaimRewardResponseModel _$ChallengeClaimRewardResponseModelFromJson(
+        Map<String, dynamic> json) =>
+    _ChallengeClaimRewardResponseModel(
+      apiModel: RewardTier.fromJson(json['apiModel'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$ChallengeClaimRewardResponseModelToJson(
+        _ChallengeClaimRewardResponseModel instance) =>
+    <String, dynamic>{
+      'apiModel': instance.apiModel,
+    };
+
 _ChallengeTeamModel _$ChallengeTeamModelFromJson(Map<String, dynamic> json) =>
     _ChallengeTeamModel(
       apiModel: ChallengeTeamPublicView.fromJson(

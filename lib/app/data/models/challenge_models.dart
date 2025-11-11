@@ -258,6 +258,39 @@ extension ChallengeLeaderboardModelExtension on ChallengeLeaderboardModel {
   }
 }
 
+/// Claim reward response model that composes the swagger `RewardTier`.
+@freezed
+abstract class ChallengeClaimRewardResponseModel
+    with _$ChallengeClaimRewardResponseModel {
+  const factory ChallengeClaimRewardResponseModel({
+    required RewardTier apiModel,
+  }) = _ChallengeClaimRewardResponseModel;
+
+  factory ChallengeClaimRewardResponseModel.fromJson(
+          Map<String, dynamic> json) =>
+      _$ChallengeClaimRewardResponseModelFromJson(json);
+
+  factory ChallengeClaimRewardResponseModel.fromApiModel(
+    RewardTier apiModel,
+  ) {
+    return ChallengeClaimRewardResponseModel(
+      apiModel: apiModel,
+    );
+  }
+}
+
+/// Convenience accessors for UI
+extension ChallengeClaimRewardResponseModelExtension
+    on ChallengeClaimRewardResponseModel {
+  // Underlying API model
+  RewardTier get api => apiModel;
+
+  // Reward tier info
+  double get rankFromPercent => apiModel.rankFromPercent;
+  double get rankToPercent => apiModel.rankToPercent;
+  int get rollAmount => apiModel.rollAmount;
+}
+
 //-------------------------- Challenge Team Model-----------------------------
 /// Challenge team model that composes the swagger `ChallengeTeamPublicView`.
 /// This is used when fetching the list of teams in a challenge.

@@ -232,4 +232,30 @@ class ChallengeRepository {
       );
     }
   }
+
+  /// claim challenge reward by challenge ID
+  Future<Result<ChallengeClaimRewardResponseModel>> claimChallengeReward(
+    String challengeId,
+  ) async {
+    try {
+      logger.t('Claiming challenge reward for challengeId: $challengeId');
+      final response = await _api.apiV1ChallengesChallengeIdClaimRewardPost(
+        challengeId: challengeId,
+      );
+
+      if (response.isSuccessful && response.body != null) {
+        final claimRewardResponse =
+            ChallengeClaimRewardResponseModel.fromApiModel(response.body!);
+        logger.d('Claimed challenge reward for challengeId: $challengeId');
+        return Result.ok(claimRewardResponse);
+      } else {
+        return Result.error(AppException(response.error!));
+      }
+    } catch (e) {
+      logger.e('Error claiming challenge reward', error: e);
+      return Result.error(
+        AppException('Failed to claim challenge reward: $e'),
+      );
+    }
+  }
 }

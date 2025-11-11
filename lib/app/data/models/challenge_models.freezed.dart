@@ -493,6 +493,159 @@ class __$ChallengeLeaderboardModelCopyWithImpl<$Res>
 }
 
 /// @nodoc
+mixin _$ChallengeClaimRewardResponseModel {
+  RewardTier get apiModel;
+
+  /// Create a copy of ChallengeClaimRewardResponseModel
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $ChallengeClaimRewardResponseModelCopyWith<ChallengeClaimRewardResponseModel>
+      get copyWith => _$ChallengeClaimRewardResponseModelCopyWithImpl<
+              ChallengeClaimRewardResponseModel>(
+          this as ChallengeClaimRewardResponseModel, _$identity);
+
+  /// Serializes this ChallengeClaimRewardResponseModel to a JSON map.
+  Map<String, dynamic> toJson();
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is ChallengeClaimRewardResponseModel &&
+            (identical(other.apiModel, apiModel) ||
+                other.apiModel == apiModel));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, apiModel);
+
+  @override
+  String toString() {
+    return 'ChallengeClaimRewardResponseModel(apiModel: $apiModel)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $ChallengeClaimRewardResponseModelCopyWith<$Res> {
+  factory $ChallengeClaimRewardResponseModelCopyWith(
+          ChallengeClaimRewardResponseModel value,
+          $Res Function(ChallengeClaimRewardResponseModel) _then) =
+      _$ChallengeClaimRewardResponseModelCopyWithImpl;
+  @useResult
+  $Res call({RewardTier apiModel});
+}
+
+/// @nodoc
+class _$ChallengeClaimRewardResponseModelCopyWithImpl<$Res>
+    implements $ChallengeClaimRewardResponseModelCopyWith<$Res> {
+  _$ChallengeClaimRewardResponseModelCopyWithImpl(this._self, this._then);
+
+  final ChallengeClaimRewardResponseModel _self;
+  final $Res Function(ChallengeClaimRewardResponseModel) _then;
+
+  /// Create a copy of ChallengeClaimRewardResponseModel
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? apiModel = null,
+  }) {
+    return _then(_self.copyWith(
+      apiModel: null == apiModel
+          ? _self.apiModel
+          : apiModel // ignore: cast_nullable_to_non_nullable
+              as RewardTier,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _ChallengeClaimRewardResponseModel
+    implements ChallengeClaimRewardResponseModel {
+  const _ChallengeClaimRewardResponseModel({required this.apiModel});
+  factory _ChallengeClaimRewardResponseModel.fromJson(
+          Map<String, dynamic> json) =>
+      _$ChallengeClaimRewardResponseModelFromJson(json);
+
+  @override
+  final RewardTier apiModel;
+
+  /// Create a copy of ChallengeClaimRewardResponseModel
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  _$ChallengeClaimRewardResponseModelCopyWith<
+          _ChallengeClaimRewardResponseModel>
+      get copyWith => __$ChallengeClaimRewardResponseModelCopyWithImpl<
+          _ChallengeClaimRewardResponseModel>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$ChallengeClaimRewardResponseModelToJson(
+      this,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _ChallengeClaimRewardResponseModel &&
+            (identical(other.apiModel, apiModel) ||
+                other.apiModel == apiModel));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, apiModel);
+
+  @override
+  String toString() {
+    return 'ChallengeClaimRewardResponseModel(apiModel: $apiModel)';
+  }
+}
+
+/// @nodoc
+abstract mixin class _$ChallengeClaimRewardResponseModelCopyWith<$Res>
+    implements $ChallengeClaimRewardResponseModelCopyWith<$Res> {
+  factory _$ChallengeClaimRewardResponseModelCopyWith(
+          _ChallengeClaimRewardResponseModel value,
+          $Res Function(_ChallengeClaimRewardResponseModel) _then) =
+      __$ChallengeClaimRewardResponseModelCopyWithImpl;
+  @override
+  @useResult
+  $Res call({RewardTier apiModel});
+}
+
+/// @nodoc
+class __$ChallengeClaimRewardResponseModelCopyWithImpl<$Res>
+    implements _$ChallengeClaimRewardResponseModelCopyWith<$Res> {
+  __$ChallengeClaimRewardResponseModelCopyWithImpl(this._self, this._then);
+
+  final _ChallengeClaimRewardResponseModel _self;
+  final $Res Function(_ChallengeClaimRewardResponseModel) _then;
+
+  /// Create a copy of ChallengeClaimRewardResponseModel
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? apiModel = null,
+  }) {
+    return _then(_ChallengeClaimRewardResponseModel(
+      apiModel: null == apiModel
+          ? _self.apiModel
+          : apiModel // ignore: cast_nullable_to_non_nullable
+              as RewardTier,
+    ));
+  }
+}
+
+/// @nodoc
 mixin _$ChallengeTeamModel {
   ChallengeTeamPublicView get apiModel;
 

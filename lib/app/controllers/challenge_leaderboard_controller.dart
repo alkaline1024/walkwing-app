@@ -24,7 +24,10 @@ class ChallengeLeaderboardController extends GetxController {
   final RxBool isLoading = false.obs;
   final RxBool isNavigatedFromChallengeListPage = false.obs;
   final RxBool isClaimRewardsAndViewResultsClicked = false.obs;
+  final RxBool isClaimingRewards = false.obs;
   final RxnString error = RxnString();
+  final Rxn<ChallengeClaimRewardResponseModel> claimRewardResponse =
+      Rxn<ChallengeClaimRewardResponseModel>();
   final Rxn<ChallengeWithJoinedTeamModel> challenge =
       Rxn<ChallengeWithJoinedTeamModel>();
   final Rxn<MyChallengeProgressSummaryModel> userProgress =
@@ -177,5 +180,47 @@ class ChallengeLeaderboardController extends GetxController {
     return leaderboard.reduce(
       (current, next) => next.totalSteps > current.totalSteps ? next : current,
     );
+  }
+
+  Future<bool> claimChallengeReward(String challengeId) async {
+    isClaimingRewards.value = true;
+
+    try {
+      final result =
+          await _challengeRepository.claimChallengeReward(challengeId);
+
+      switch (result) {
+        case Ok():
+          claimRewardResponse.value = result.value;
+          logger.d('Claimed challenge reward for challengeId: $challengeId');
+          return true;
+        case Error():
+          logger.e('Failed to claim challenge reward: ${result.error}');
+
+          Get.snackbar(
+            'Error',
+            'Failed to claim challenge reward: ${result.error}',
+            snackPosition: SnackPosition.BOTTOM,
+            backgroundColor: Get.theme.colorScheme.error,
+            colorText: Get.theme.colorScheme.onError,
+          );
+
+          return false;
+      }
+    } catch (e) {
+      logger.e('Error claiming challenge reward', error: e);
+
+      Get.snackbar(
+        'Error',
+        'Failed to claim challenge reward: $e',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Get.theme.colorScheme.error,
+        colorText: Get.theme.colorScheme.onError,
+      );
+
+      return false;
+    } finally {
+      isClaimingRewards.value = false;
+    }
   }
 }
