@@ -54,6 +54,25 @@ class ChallengeController extends GetxController {
     }
   }
 
+  Future<ChallengeWithJoinedTeamModel?> loadChallengeById(
+    String id,
+  ) async {
+    try {
+      final result = await _challengeRepository.getChallengeById(id);
+
+      switch (result) {
+        case Ok():
+          return result.value;
+        case Error():
+          logger.e('Failed to load challenge by id $id: ${result.error}');
+          return null;
+      }
+    } catch (e) {
+      logger.e('Error loading challenge by id $id', error: e);
+      return null;
+    }
+  }
+
   Future<void> updateUserChallengeProgress(String challengeId) async {
     try {
       logger

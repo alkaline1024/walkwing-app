@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:walkwing/app/controllers/challenge_detail_controller.dart';
+import 'package:walkwing/app/controllers/challenge_controller.dart';
 import 'package:walkwing/app/data/models/challenge_models.dart';
 import 'package:walkwing/app/data/repositories/challenge_repository.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
@@ -10,15 +10,15 @@ class ChallengeLeaderboardController extends GetxController {
   ChallengeLeaderboardController({
     required ChallengeRepository challengeRepository,
     required UserRepository userRepository,
-    required ChallengeDetailController challengeDetailController,
+    required ChallengeController challengeController,
   })  : _challengeRepository = challengeRepository,
         _userRepository = userRepository,
-        _challengeDetailController = challengeDetailController;
+        _challengeController = challengeController;
 
   final ChallengeRepository _challengeRepository;
   final UserRepository _userRepository;
 
-  final ChallengeDetailController _challengeDetailController;
+  final ChallengeController _challengeController;
 
   // Reactive state
   final RxBool isLoading = false.obs;
@@ -130,7 +130,7 @@ class ChallengeLeaderboardController extends GetxController {
   Future<void> _refreshChallengeAndLoadLeaderboard(String challengeId) async {
     try {
       final refreshedChallenge =
-          await _challengeDetailController.loadChallengeById(challengeId);
+          await _challengeController.loadChallengeById(challengeId);
 
       if (refreshedChallenge != null) {
         challenge.value = refreshedChallenge;

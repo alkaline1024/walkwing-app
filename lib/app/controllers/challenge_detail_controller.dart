@@ -1,18 +1,11 @@
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/challenge_controller.dart';
 import 'package:walkwing/app/data/models/challenge_models.dart';
-import 'package:walkwing/app/data/repositories/challenge_repository.dart';
 import 'package:walkwing/app/utils/logger.dart';
-import 'package:walkwing/app/utils/result.dart';
 
 class ChallengeDetailController extends GetxController {
-  ChallengeDetailController(
-      {required ChallengeRepository repository,
-      required ChallengeController challengeController})
-      : _challengeRepository = repository,
-        _challengeController = challengeController;
-
-  final ChallengeRepository _challengeRepository;
+  ChallengeDetailController({required ChallengeController challengeController})
+      : _challengeController = challengeController;
 
   final ChallengeController _challengeController;
 
@@ -52,10 +45,8 @@ class ChallengeDetailController extends GetxController {
       final challengeId = args['challengeId'] as String;
       await loadChallengeById(challengeId);
 
-      // If user has joined the challenge, update user challenge progress
-      if (challenge.value!.isJoined &&
-          !challenge.value!.isEnded &&
-          !challenge.value!.isUpcoming) {
+      // If user has joined the challenge and challenge is ongoing, update user challenge progress on load
+      if (challenge.value!.isJoined && challenge.value!.isOngoing) {
         await _challengeController.updateUserChallengeProgress(challengeId);
       }
     } else {
@@ -64,26 +55,22 @@ class ChallengeDetailController extends GetxController {
     }
   }
 
-  Future<ChallengeWithJoinedTeamModel?> loadChallengeById(String id) async {
+  Future<void> loadChallengeById(String id) async {
     isLoading.value = true;
     error.value = null;
 
     try {
-      final result = await _challengeRepository.getChallengeById(id);
+      final result = await _challengeController.loadChallengeById(id);
 
-      switch (result) {
-        case Ok():
-          challenge.value = result.value;
-          return result.value;
-        case Error():
-          error.value = result.error.toString();
-          logger.e('Failed to load challenge by id $id: ${result.error}');
-          return null;
+      if (result != null) {
+        challenge.value = result;
+      } else {
+        error.value = 'Failed to load challenge with id $id';
+        logger.e('Failed to load challenge with id $id');
       }
     } catch (e) {
       error.value = e.toString();
       logger.e('Error loading challenge by id $id', error: e);
-      return null;
     } finally {
       isLoading.value = false;
       isNavigatedFromChallengeListPage.value = false;

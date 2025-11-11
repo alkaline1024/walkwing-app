@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:walkwing/app/controllers/challenge_detail_controller.dart';
+import 'package:walkwing/app/controllers/challenge_controller.dart';
 import 'package:walkwing/app/data/models/challenge_models.dart';
 import 'package:walkwing/app/data/models/gashapon_model.dart';
 import 'package:walkwing/app/data/repositories/challenge_repository.dart';
@@ -11,15 +11,15 @@ class ChallengeGashaponController extends GetxController {
   ChallengeGashaponController({
     required ChallengeRepository challengeRepository,
     required GashaponRepository gashaponRepository,
-    required ChallengeDetailController challengeDetailController,
+    required ChallengeController challengeController,
   })  : _challengeRepository = challengeRepository,
         _gashaponRepository = gashaponRepository,
-        _challengeDetailController = challengeDetailController;
+        _challengeController = challengeController;
 
   final ChallengeRepository _challengeRepository;
   final GashaponRepository _gashaponRepository;
 
-  final ChallengeDetailController _challengeDetailController;
+  final ChallengeController _challengeController;
 
   // Reactive state
   final RxBool isLoading = false.obs;
@@ -120,7 +120,7 @@ class ChallengeGashaponController extends GetxController {
   Future<void> _refreshChallengeAndLoadGashapon(String challengeId) async {
     try {
       final refreshedChallenge =
-          await _challengeDetailController.loadChallengeById(challengeId);
+          await _challengeController.loadChallengeById(challengeId);
 
       if (refreshedChallenge != null) {
         challenge.value = refreshedChallenge;
