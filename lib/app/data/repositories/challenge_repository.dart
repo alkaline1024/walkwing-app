@@ -69,7 +69,7 @@ class ChallengeRepository {
       logger.t(
         'Fetching challenge gashapon machine for challengeId: $challengeId',
       );
-      final response = await _api.apiV1ChallengesChallengeIdGashaponMachinesGet(
+      final response = await _api.apiV1GashaponMachinesGet(
         challengeId: challengeId,
       );
 

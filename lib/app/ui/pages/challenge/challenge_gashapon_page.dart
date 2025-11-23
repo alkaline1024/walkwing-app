@@ -3,7 +3,10 @@ import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/challenge_gashapon_controller.dart';
 import 'package:walkwing/app/data/models/challenge_models.dart';
 import 'package:walkwing/app/data/models/gashapon_model.dart';
+import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
+import 'package:walkwing/app/ui/widgets/challenge_gashapon_roll_confirm_modal.dart';
+import 'package:walkwing/app/ui/widgets/challenge_gashapon_roll_success_modal.dart';
 import 'package:walkwing/app/ui/widgets/challenge_nav_bar.dart';
 
 class ChallengeGashaponPage extends GetView<ChallengeGashaponController> {
@@ -106,10 +109,11 @@ class _GashaponDetails extends GetView<ChallengeGashaponController> {
           const SizedBox(height: 24),
 
           if (challenge!.isEnded) ...[
-            _buildAvailableRollsText(context,
-                text: controller.availableRolls.value.toString()),
-            _buildRollButton(
+            _buildAvailableRollsText(
               context,
+              text: controller.availableRolls.value.toString(),
+            ),
+            _RollButton(
               availableRolls: controller.availableRolls.value,
               challenge: challenge!,
             ),
@@ -190,42 +194,6 @@ class _GashaponDetails extends GetView<ChallengeGashaponController> {
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildRollButton(
-    BuildContext context, {
-    required int availableRolls,
-    required ChallengeWithJoinedTeamModel challenge,
-  }) {
-    return SizedBox(
-      width: double.infinity,
-      child: ElevatedButton(
-        onPressed: (availableRolls > 0 && challenge.isEnded)
-            ? () {
-                // TODO (dev): Handle roll action
-              }
-            : null,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: context.theme.colorScheme.primary,
-          foregroundColor: context.theme.colorScheme.surface,
-          padding: const EdgeInsets.symmetric(
-            vertical: 6,
-          ),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-          ),
-          disabledBackgroundColor: Colors.grey[800],
-        ),
-        child: Text(
-          'Roll',
-          style: context.theme.textTheme.titleLarge?.copyWith(
-            color: availableRolls > 0
-                ? context.theme.colorScheme.onPrimary
-                : Colors.white,
-          ),
-        ),
       ),
     );
   }
@@ -416,6 +384,95 @@ class _GashaponRewardTable extends GetView<ChallengeGashaponController> {
             Icons.inventory,
             color: Colors.grey,
             size: 20,
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _RollButton extends GetView<ChallengeGashaponController> {
+  const _RollButton({
+    required this.availableRolls,
+    required this.challenge,
+  });
+
+  final int availableRolls;
+  final ChallengeWithJoinedTeamModel challenge;
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(
+      () {
+        if (controller.isRolling.value) {
+          return const Center(child: CircularProgressIndicator());
+        }
+
+        return SizedBox(
+          width: double.infinity,
+          child: ElevatedButton(
+            onPressed: (availableRolls > 0 && challenge.isEnded)
+                ? () {
+                    late final bool rollSuccess;
+                    // Confirm before rolling
+                    // Show confirm dialog
+                    Get.dialog(
+                      ChallengeGashaponRollConfirmModal(
+                        gashaponMachineName:
+                            controller.gashaponMachine.value!.name,
+                        onConfirm: () async {
+                          Get.back(); // Close dialog
+                          rollSuccess = await controller.rollGashaponMachine(
+                            challenge.id,
+                          );
+
+                          if (rollSuccess) {
+                            final rolledItem =
+                                controller.rolledRewardItem.value!;
+                            // Show success modal
+                            await Get.dialog(
+                              ChallengeGashaponRollSuccessModal(
+                                imgUrl:
+                                    controller.rolledRewardItem.value!.imageUrl,
+                                itemName: rolledItem.gashaponItemName,
+                                onGoToBackpack: () =>
+                                    Get.offAllNamed(AppRoutes.BACKPACK),
+                                onUseNow: () => Get.back<
+                                    void>(), // TODO(dev): Implement use now
+                                onGoBack: () => Get.back<void>(),
+                                goBackTitle: 'Back to Gashapon',
+                              ),
+                            );
+                            // Refresh gashapon data
+                            await controller.refreshGashapon(challenge.id);
+                          }
+                        },
+                        onCancel: () async {
+                          Get.back(result: false);
+                        },
+                      ),
+                    );
+                  }
+                : null,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: context.theme.colorScheme.primary,
+              foregroundColor: context.theme.colorScheme.surface,
+              padding: const EdgeInsets.symmetric(
+                vertical: 6,
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+              disabledBackgroundColor: Colors.grey[800],
+            ),
+            child: Text(
+              'Roll',
+              style: context.theme.textTheme.titleLarge?.copyWith(
+                color: availableRolls > 0
+                    ? context.theme.colorScheme.onPrimary
+                    : Colors.white,
+              ),
+            ),
           ),
         );
       },

@@ -24,6 +24,7 @@ class ChallengeGashaponController extends GetxController {
   // Reactive state
   final RxBool isLoading = false.obs;
   final RxBool isClaimRewardsAndViewResultsClicked = false.obs;
+  final RxBool isRolling = false.obs;
   final RxInt availableRolls = 0.obs;
   final RxnString error = RxnString();
   final RxnString gashaponRewardError = RxnString();
@@ -31,6 +32,8 @@ class ChallengeGashaponController extends GetxController {
       Rxn<ChallengeWithJoinedTeamModel>();
 
   final Rxn<GashaponMachineModel> gashaponMachine = Rxn<GashaponMachineModel>();
+  final Rxn<GashaponRolledRewardItemModel> rolledRewardItem =
+      Rxn<GashaponRolledRewardItemModel>();
   final RxList<GashaponRewardModel> gashaponRewards =
       <GashaponRewardModel>[].obs;
 
@@ -162,6 +165,61 @@ class ChallengeGashaponController extends GetxController {
       logger.e('Error refreshing gashapon', error: e);
     }
   }
+
+  Future<bool> rollGashaponMachine(String gashaponMachineId) async {
+    isRolling.value = true;
+
+    try {
+      final result = await _gashaponRepository.rollGashaponMachine(
+        gashaponMachineId: gashaponMachineId,
+      );
+
+      switch (result) {
+        case Ok():
+          logger.d('Gashapon machine rolled successfully');
+          rolledRewardItem.value = result.value;
+          return true;
+        case Error():
+          logger.e('Failed to roll gashapon machine: ${result.error}');
+          Get.snackbar(
+            'Error',
+            'Failed to roll gashapon machine',
+            snackPosition: SnackPosition.BOTTOM,
+            backgroundColor: Get.theme.colorScheme.error,
+            colorText: Get.theme.colorScheme.onError,
+          );
+          return false;
+      }
+    } catch (e) {
+      Get.snackbar(
+        'Error',
+        'Failed to roll gashapon machine: $error',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Get.theme.colorScheme.error,
+        colorText: Get.theme.colorScheme.onError,
+      );
+      logger.e('Error rolling gashapon machine', error: e);
+      return false;
+    } finally {
+      isRolling.value = false;
+    }
+  }
+
+  //   try {
+  //     final rolledItem =
+  //         await _challengeController.rollGashaponMachine(gashaponMachineId);
+  //     if (rolledItem != null) {
+  //       rolledRewardItem.value = rolledItem;
+  //       return true;
+  //     }
+  //     return false;
+  //   } catch (error) {
+  //     logger.e('Error rolling gashapon machine', error: error);
+  //     return false;
+  //   } finally {
+  //     isRolling.value = false;
+  //   }
+  // }
 
   Future<void> refreshGashapon(String challengeId) async {
     // Prevent multiple simultaneous loads

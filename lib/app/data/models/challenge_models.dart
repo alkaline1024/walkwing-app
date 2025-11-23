@@ -364,7 +364,7 @@ extension MyChallengeProgressSummaryModelExtension
   int get rank => apiModel.rank as int? ?? 0;
 
   // Status
-  bool get isRewardClaimed => apiModel.claimedReward != null;
+  bool get isRewardClaimed => apiModel.claimedDate != null;
 
-  int get rollAmount => 10;
+  int get rollAmount => apiModel.remainingRolls as int? ?? 0;
 }
