@@ -507,8 +507,7 @@ class _RollButton extends GetView<GashaponMachineDetailController> {
   void showRollSuccessDialog() {
     Get.dialog(
       _RollSuccessDialog(
-        itemName: controller.rolledRewardItem.value!.gashaponItemName
-            .getLocalizedName(),
+        itemName: controller.rolledRewardItem.value!.gashaponItemName,
         imageUrl: controller.rolledRewardItem.value!.imageUrl,
         onGoToBackpack: () => Get.offAllNamed(AppRoutes.BACKPACK),
         onUseNow: () => Get.back<void>(), // TODO(dev): Implement use now

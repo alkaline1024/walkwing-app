@@ -202,5 +202,5 @@ extension GashaponRolledRewardItemModelExtension
   String get id => api.id;
 
   /// Get the gashapon item name for UI
-  Object get gashaponItemName => api.gashaponReward.gashaponItem.name;
+  String get gashaponItemName => api.gashaponReward.gashaponItem.name.getLocalizedName();
 }
