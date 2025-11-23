@@ -918,19 +918,21 @@ class _ClaimPrizeButton extends GetView<ChallengeLeaderboardController> {
 
       return SizedBox(
         child: ElevatedButton(
-          onPressed: () async {
-            final success = await controller
-                .claimChallengeReward(controller.challenge.value!.id);
+          onPressed: !controller.userProgress.value!.isRewardClaimed
+              ? () async {
+                  final success = await controller
+                      .claimChallengeReward(controller.challenge.value!.id);
 
-            if (success) {
-              unawaited(
-                Get.dialog(
-                  const _ClaimRewardsSuccessDialog(),
-                  barrierDismissible: false,
-                ),
-              );
-            }
-          },
+                  if (success) {
+                    unawaited(
+                      Get.dialog(
+                        const _ClaimRewardsSuccessDialog(),
+                        barrierDismissible: false,
+                      ),
+                    );
+                  }
+                }
+              : null,
           style: ElevatedButton.styleFrom(
             padding: const EdgeInsets.symmetric(
               horizontal: 64,
@@ -940,13 +942,21 @@ class _ClaimPrizeButton extends GetView<ChallengeLeaderboardController> {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
             ),
+            disabledBackgroundColor: Colors.grey[800],
           ),
-          child: Text(
-            'Claim your prize!',
-            style: context.textTheme.bodyLarge?.copyWith(
-              color: context.theme.colorScheme.onSecondary,
-            ),
-          ),
+          child: !controller.userProgress.value!.isRewardClaimed
+              ? Text(
+                  'Claim your prize!',
+                  style: context.textTheme.bodyLarge?.copyWith(
+                    color: context.theme.colorScheme.onSecondary,
+                  ),
+                )
+              : Text(
+                  'Reward Claimed',
+                  style: context.textTheme.bodyLarge?.copyWith(
+                    color: Colors.white,
+                  ),
+                ),
         ),
       );
     });
