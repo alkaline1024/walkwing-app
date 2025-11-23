@@ -448,7 +448,7 @@ class _RollButton extends GetView<ChallengeGashaponController> {
                           }
                         },
                         onCancel: () async {
-                          Get.back(result: false);
+                          Get.back();
                         },
                       ),
                     );
