@@ -67,436 +67,1670 @@ abstract class Walkwingapi extends ChopperService {
   @GET(path: '/privacy-policy')
   Future<chopper.Response> _privacyPolicyGet();
 
-  ///Get Profile Tags
-  Future<chopper.Response<List<TagPublicView>>> apiV1TagsProfileGet() {
+  ///Get Back Office Users
+  ///@param page Page number
+  ///@param size
+  Future<chopper.Response<CustomizedPageBackOfficeUser>>
+  apiV1BackOfficeBackOfficeUsersGet({int? page, int? size}) {
     generatedMapping.putIfAbsent(
-      TagPublicView,
-      () => TagPublicView.fromJsonFactory,
+      CustomizedPageBackOfficeUser,
+      () => CustomizedPageBackOfficeUser.fromJsonFactory,
     );
 
-    return _apiV1TagsProfileGet();
+    return _apiV1BackOfficeBackOfficeUsersGet(page: page, size: size);
   }
 
-  ///Get Profile Tags
-  @GET(path: '/api/v1/tags/profile')
-  Future<chopper.Response<List<TagPublicView>>> _apiV1TagsProfileGet();
-
-  ///Get Published Shops
-  ///@param name
-  ///@param category
-  Future<chopper.Response<List<ShopPublicView>>> apiV1ShopsGet({
-    String? name,
-    String? category,
-  }) {
-    generatedMapping.putIfAbsent(
-      ShopPublicView,
-      () => ShopPublicView.fromJsonFactory,
-    );
-
-    return _apiV1ShopsGet(name: name, category: category);
-  }
-
-  ///Get Published Shops
-  ///@param name
-  ///@param category
-  @GET(path: '/api/v1/shops')
-  Future<chopper.Response<List<ShopPublicView>>> _apiV1ShopsGet({
-    @Query('name') String? name,
-    @Query('category') String? category,
+  ///Get Back Office Users
+  ///@param page Page number
+  ///@param size
+  @GET(path: '/api/v1/back-office/back-office-users')
+  Future<chopper.Response<CustomizedPageBackOfficeUser>>
+  _apiV1BackOfficeBackOfficeUsersGet({
+    @Query('page') int? page,
+    @Query('size') int? size,
   });
 
-  ///Get Published Shop By Id
-  ///@param shop_id
-  Future<chopper.Response<ShopPublicView>> apiV1ShopsShopIdGet({
-    required String? shopId,
+  ///Create Back Office User
+  Future<chopper.Response<BackOfficeUser>> apiV1BackOfficeBackOfficeUsersPost({
+    required CreateBackOfficeUserInfo? body,
   }) {
     generatedMapping.putIfAbsent(
-      ShopPublicView,
-      () => ShopPublicView.fromJsonFactory,
+      BackOfficeUser,
+      () => BackOfficeUser.fromJsonFactory,
     );
 
-    return _apiV1ShopsShopIdGet(shopId: shopId);
+    return _apiV1BackOfficeBackOfficeUsersPost(body: body);
   }
 
-  ///Get Published Shop By Id
-  ///@param shop_id
-  @GET(path: '/api/v1/shops/{shop_id}')
-  Future<chopper.Response<ShopPublicView>> _apiV1ShopsShopIdGet({
-    @Path('shop_id') required String? shopId,
+  ///Create Back Office User
+  @POST(path: '/api/v1/back-office/back-office-users', optionalBody: true)
+  Future<chopper.Response<BackOfficeUser>> _apiV1BackOfficeBackOfficeUsersPost({
+    @Body() required CreateBackOfficeUserInfo? body,
   });
 
-  ///Get Published Shop Image
-  ///@param shop_id
-  Future<chopper.Response> apiV1ShopsShopIdShopImageGet({
-    required String? shopId,
-  }) {
-    return _apiV1ShopsShopIdShopImageGet(shopId: shopId);
-  }
-
-  ///Get Published Shop Image
-  ///@param shop_id
-  @GET(path: '/api/v1/shops/{shop_id}/shop-image')
-  Future<chopper.Response> _apiV1ShopsShopIdShopImageGet({
-    @Path('shop_id') required String? shopId,
-  });
-
-  ///Get Published Shop Item Catalog
-  ///@param shop_id
-  Future<chopper.Response> apiV1ShopsShopIdShopItemCatalogGet({
-    required String? shopId,
-  }) {
-    return _apiV1ShopsShopIdShopItemCatalogGet(shopId: shopId);
-  }
-
-  ///Get Published Shop Item Catalog
-  ///@param shop_id
-  @GET(path: '/api/v1/shops/{shop_id}/shop-item-catalog')
-  Future<chopper.Response> _apiV1ShopsShopIdShopItemCatalogGet({
-    @Path('shop_id') required String? shopId,
-  });
-
-  ///Get Published Shop Items By Shop
-  ///@param shop_id
-  Future<chopper.Response<List<ShopItemPublicView>>>
-  apiV1ShopsShopIdShopItemsGet({required String? shopId}) {
+  ///Get Back Office Users List
+  Future<chopper.Response<List<BackOfficeUserListItem>>>
+  apiV1BackOfficeBackOfficeUsersListGet() {
     generatedMapping.putIfAbsent(
-      ShopItemPublicView,
-      () => ShopItemPublicView.fromJsonFactory,
+      BackOfficeUserListItem,
+      () => BackOfficeUserListItem.fromJsonFactory,
     );
 
-    return _apiV1ShopsShopIdShopItemsGet(shopId: shopId);
+    return _apiV1BackOfficeBackOfficeUsersListGet();
   }
 
-  ///Get Published Shop Items By Shop
-  ///@param shop_id
-  @GET(path: '/api/v1/shops/{shop_id}/shop-items')
-  Future<chopper.Response<List<ShopItemPublicView>>>
-  _apiV1ShopsShopIdShopItemsGet({@Path('shop_id') required String? shopId});
+  ///Get Back Office Users List
+  @GET(path: '/api/v1/back-office/back-office-users/list')
+  Future<chopper.Response<List<BackOfficeUserListItem>>>
+  _apiV1BackOfficeBackOfficeUsersListGet();
 
-  ///Update Current User
-  Future<chopper.Response<UpdateUserInfo>> apiV1UsersPut({
-    required UpdateUserInfo? body,
+  ///Get Back Office User By Id
+  ///@param back_office_user_id
+  Future<chopper.Response<BackOfficeUser>>
+  apiV1BackOfficeBackOfficeUsersBackOfficeUserIdGet({
+    required String? backOfficeUserId,
   }) {
     generatedMapping.putIfAbsent(
-      UpdateUserInfo,
-      () => UpdateUserInfo.fromJsonFactory,
+      BackOfficeUser,
+      () => BackOfficeUser.fromJsonFactory,
     );
 
-    return _apiV1UsersPut(body: body);
+    return _apiV1BackOfficeBackOfficeUsersBackOfficeUserIdGet(
+      backOfficeUserId: backOfficeUserId,
+    );
   }
 
-  ///Update Current User
-  @PUT(path: '/api/v1/users', optionalBody: true)
-  Future<chopper.Response<UpdateUserInfo>> _apiV1UsersPut({
-    @Body() required UpdateUserInfo? body,
+  ///Get Back Office User By Id
+  ///@param back_office_user_id
+  @GET(path: '/api/v1/back-office/back-office-users/{back_office_user_id}')
+  Future<chopper.Response<BackOfficeUser>>
+  _apiV1BackOfficeBackOfficeUsersBackOfficeUserIdGet({
+    @Path('back_office_user_id') required String? backOfficeUserId,
+  });
+
+  ///Update User
+  ///@param back_office_user_id
+  Future<chopper.Response<BackOfficeUser>>
+  apiV1BackOfficeBackOfficeUsersBackOfficeUserIdPut({
+    required String? backOfficeUserId,
+    required UpdateBackOfficeUserInfo? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      BackOfficeUser,
+      () => BackOfficeUser.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeBackOfficeUsersBackOfficeUserIdPut(
+      backOfficeUserId: backOfficeUserId,
+      body: body,
+    );
+  }
+
+  ///Update User
+  ///@param back_office_user_id
+  @PUT(
+    path: '/api/v1/back-office/back-office-users/{back_office_user_id}',
+    optionalBody: true,
+  )
+  Future<chopper.Response<BackOfficeUser>>
+  _apiV1BackOfficeBackOfficeUsersBackOfficeUserIdPut({
+    @Path('back_office_user_id') required String? backOfficeUserId,
+    @Body() required UpdateBackOfficeUserInfo? body,
+  });
+
+  ///Delete User
+  ///@param back_office_user_id
+  Future<chopper.Response<BackOfficeUser>>
+  apiV1BackOfficeBackOfficeUsersBackOfficeUserIdDelete({
+    required String? backOfficeUserId,
+  }) {
+    generatedMapping.putIfAbsent(
+      BackOfficeUser,
+      () => BackOfficeUser.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeBackOfficeUsersBackOfficeUserIdDelete(
+      backOfficeUserId: backOfficeUserId,
+    );
+  }
+
+  ///Delete User
+  ///@param back_office_user_id
+  @DELETE(path: '/api/v1/back-office/back-office-users/{back_office_user_id}')
+  Future<chopper.Response<BackOfficeUser>>
+  _apiV1BackOfficeBackOfficeUsersBackOfficeUserIdDelete({
+    @Path('back_office_user_id') required String? backOfficeUserId,
+  });
+
+  ///Reset Password
+  ///@param back_office_user_id
+  Future<chopper.Response<BackOfficeUser>>
+  apiV1BackOfficeBackOfficeUsersBackOfficeUserIdResetPasswordPost({
+    required String? backOfficeUserId,
+    required ResetBackOfficeUserPassword? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      BackOfficeUser,
+      () => BackOfficeUser.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeBackOfficeUsersBackOfficeUserIdResetPasswordPost(
+      backOfficeUserId: backOfficeUserId,
+      body: body,
+    );
+  }
+
+  ///Reset Password
+  ///@param back_office_user_id
+  @POST(
+    path:
+        '/api/v1/back-office/back-office-users/{back_office_user_id}/reset-password',
+    optionalBody: true,
+  )
+  Future<chopper.Response<BackOfficeUser>>
+  _apiV1BackOfficeBackOfficeUsersBackOfficeUserIdResetPasswordPost({
+    @Path('back_office_user_id') required String? backOfficeUserId,
+    @Body() required ResetBackOfficeUserPassword? body,
   });
 
   ///Change Password
-  Future<chopper.Response<User>> apiV1UsersChangePasswordPost({
-    required ChangeUserPassword? body,
+  Future<chopper.Response<BackOfficeUser>>
+  apiV1BackOfficeBackOfficeUsersChangePasswordPost({
+    required ChangeBackOfficeUserPassword? body,
   }) {
-    generatedMapping.putIfAbsent(User, () => User.fromJsonFactory);
+    generatedMapping.putIfAbsent(
+      BackOfficeUser,
+      () => BackOfficeUser.fromJsonFactory,
+    );
 
-    return _apiV1UsersChangePasswordPost(body: body);
+    return _apiV1BackOfficeBackOfficeUsersChangePasswordPost(body: body);
   }
 
   ///Change Password
-  @POST(path: '/api/v1/users/change-password', optionalBody: true)
-  Future<chopper.Response<User>> _apiV1UsersChangePasswordPost({
-    @Body() required ChangeUserPassword? body,
+  @POST(
+    path: '/api/v1/back-office/back-office-users/change-password',
+    optionalBody: true,
+  )
+  Future<chopper.Response<BackOfficeUser>>
+  _apiV1BackOfficeBackOfficeUsersChangePasswordPost({
+    @Body() required ChangeBackOfficeUserPassword? body,
   });
 
-  ///Update Display Tag
-  Future<chopper.Response<User>> apiV1UsersDisplayTagPatch({
-    required UpdateUserDisplayTag? body,
+  ///Sign Up
+  Future<chopper.Response<BackOfficeUser>> apiV1BackOfficeAuthSignUpPost({
+    required BackOfficeUserSignUp? body,
   }) {
-    generatedMapping.putIfAbsent(User, () => User.fromJsonFactory);
+    generatedMapping.putIfAbsent(
+      BackOfficeUser,
+      () => BackOfficeUser.fromJsonFactory,
+    );
 
-    return _apiV1UsersDisplayTagPatch(body: body);
+    return _apiV1BackOfficeAuthSignUpPost(body: body);
   }
 
-  ///Update Display Tag
-  @PATCH(path: '/api/v1/users/display-tag', optionalBody: true)
-  Future<chopper.Response<User>> _apiV1UsersDisplayTagPatch({
-    @Body() required UpdateUserDisplayTag? body,
+  ///Sign Up
+  @POST(path: '/api/v1/back-office/auth/sign-up', optionalBody: true)
+  Future<chopper.Response<BackOfficeUser>> _apiV1BackOfficeAuthSignUpPost({
+    @Body() required BackOfficeUserSignUp? body,
   });
 
-  ///Update Display Badges
-  Future<chopper.Response<User>> apiV1UsersDisplayBadgesPatch({
-    required UpdateUserDisplayBadges? body,
-  }) {
-    generatedMapping.putIfAbsent(User, () => User.fromJsonFactory);
+  ///Sign In
+  Future<chopper.Response<BackOfficeUserSignInResponse>>
+  apiV1BackOfficeAuthSignInPost({required BackOfficeUserSignIn? body}) {
+    generatedMapping.putIfAbsent(
+      BackOfficeUserSignInResponse,
+      () => BackOfficeUserSignInResponse.fromJsonFactory,
+    );
 
-    return _apiV1UsersDisplayBadgesPatch(body: body);
+    return _apiV1BackOfficeAuthSignInPost(body: body);
   }
 
-  ///Update Display Badges
-  @PATCH(path: '/api/v1/users/display-badges', optionalBody: true)
-  Future<chopper.Response<User>> _apiV1UsersDisplayBadgesPatch({
-    @Body() required UpdateUserDisplayBadges? body,
+  ///Sign In
+  @POST(path: '/api/v1/back-office/auth/sign-in', optionalBody: true)
+  Future<chopper.Response<BackOfficeUserSignInResponse>>
+  _apiV1BackOfficeAuthSignInPost({@Body() required BackOfficeUserSignIn? body});
+
+  ///Refresh Token
+  Future<chopper.Response<AccessTokenResponse>>
+  apiV1BackOfficeAuthRefreshTokenPost({required RefreshToken? body}) {
+    generatedMapping.putIfAbsent(
+      AccessTokenResponse,
+      () => AccessTokenResponse.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeAuthRefreshTokenPost(body: body);
+  }
+
+  ///Refresh Token
+  @POST(path: '/api/v1/back-office/auth/refresh-token', optionalBody: true)
+  Future<chopper.Response<AccessTokenResponse>>
+  _apiV1BackOfficeAuthRefreshTokenPost({@Body() required RefreshToken? body});
+
+  ///Get Me
+  Future<chopper.Response<BackOfficeUser>> apiV1BackOfficeAuthMeGet() {
+    generatedMapping.putIfAbsent(
+      BackOfficeUser,
+      () => BackOfficeUser.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeAuthMeGet();
+  }
+
+  ///Get Me
+  @GET(path: '/api/v1/back-office/auth/me')
+  Future<chopper.Response<BackOfficeUser>> _apiV1BackOfficeAuthMeGet();
+
+  ///Setup Password
+  Future<chopper.Response<BackOfficeUser>>
+  apiV1BackOfficeAuthSetupPasswordPost({
+    required BackOfficeUserSetupPassword? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      BackOfficeUser,
+      () => BackOfficeUser.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeAuthSetupPasswordPost(body: body);
+  }
+
+  ///Setup Password
+  @POST(path: '/api/v1/back-office/auth/setup-password', optionalBody: true)
+  Future<chopper.Response<BackOfficeUser>>
+  _apiV1BackOfficeAuthSetupPasswordPost({
+    @Body() required BackOfficeUserSetupPassword? body,
   });
 
-  ///Create Profile Image
-  Future<chopper.Response<User>> apiV1UsersProfileImagePost({
-    required BodyCreateProfileImageApiV1UsersProfileImagePost body,
+  ///Get Banners
+  ///@param page Page number
+  ///@param size
+  Future<chopper.Response<CustomizedPageBanner>> apiV1BackOfficeBannersGet({
+    int? page,
+    int? size,
   }) {
-    generatedMapping.putIfAbsent(User, () => User.fromJsonFactory);
+    generatedMapping.putIfAbsent(
+      CustomizedPageBanner,
+      () => CustomizedPageBanner.fromJsonFactory,
+    );
 
-    return _apiV1UsersProfileImagePost(body: body);
+    return _apiV1BackOfficeBannersGet(page: page, size: size);
   }
 
-  ///Create Profile Image
-  @POST(path: '/api/v1/users/profile-image', optionalBody: true)
+  ///Get Banners
+  ///@param page Page number
+  ///@param size
+  @GET(path: '/api/v1/back-office/banners')
+  Future<chopper.Response<CustomizedPageBanner>> _apiV1BackOfficeBannersGet({
+    @Query('page') int? page,
+    @Query('size') int? size,
+  });
+
+  ///Create Banner
+  Future<chopper.Response<Banner>> apiV1BackOfficeBannersPost({
+    required BodyCreateBannerApiV1BackOfficeBannersPost body,
+  }) {
+    generatedMapping.putIfAbsent(Banner, () => Banner.fromJsonFactory);
+
+    return _apiV1BackOfficeBannersPost(body: body);
+  }
+
+  ///Create Banner
+  @POST(path: '/api/v1/back-office/banners', optionalBody: true)
   @Multipart()
-  Future<chopper.Response<User>> _apiV1UsersProfileImagePost({
-    @Part() required BodyCreateProfileImageApiV1UsersProfileImagePost body,
+  Future<chopper.Response<Banner>> _apiV1BackOfficeBannersPost({
+    @Part() required BodyCreateBannerApiV1BackOfficeBannersPost body,
   });
 
-  ///Delete Profile Image
-  Future<chopper.Response<User>> apiV1UsersProfileImageDelete() {
-    generatedMapping.putIfAbsent(User, () => User.fromJsonFactory);
-
-    return _apiV1UsersProfileImageDelete();
-  }
-
-  ///Delete Profile Image
-  @DELETE(path: '/api/v1/users/profile-image')
-  Future<chopper.Response<User>> _apiV1UsersProfileImageDelete();
-
-  ///Get Profile Image
-  ///@param user_id
-  Future<chopper.Response> apiV1UsersUserIdProfileImageGet({
-    required String? userId,
+  ///Get Banner By Id
+  ///@param banner_id
+  Future<chopper.Response<Banner>> apiV1BackOfficeBannersBannerIdGet({
+    required String? bannerId,
   }) {
-    return _apiV1UsersUserIdProfileImageGet(userId: userId);
+    generatedMapping.putIfAbsent(Banner, () => Banner.fromJsonFactory);
+
+    return _apiV1BackOfficeBannersBannerIdGet(bannerId: bannerId);
   }
 
-  ///Get Profile Image
-  ///@param user_id
-  @GET(path: '/api/v1/users/{user_id}/profile-image')
-  Future<chopper.Response> _apiV1UsersUserIdProfileImageGet({
-    @Path('user_id') required String? userId,
+  ///Get Banner By Id
+  ///@param banner_id
+  @GET(path: '/api/v1/back-office/banners/{banner_id}')
+  Future<chopper.Response<Banner>> _apiV1BackOfficeBannersBannerIdGet({
+    @Path('banner_id') required String? bannerId,
   });
 
-  ///Get Highlight
-  Future<chopper.Response<List<HighlightPublicView>>> apiV1HighlightsGet() {
+  ///Update Banner
+  ///@param banner_id
+  Future<chopper.Response<Banner>> apiV1BackOfficeBannersBannerIdPut({
+    required String? bannerId,
+    required BodyUpdateBannerApiV1BackOfficeBannersBannerIdPut body,
+  }) {
+    generatedMapping.putIfAbsent(Banner, () => Banner.fromJsonFactory);
+
+    return _apiV1BackOfficeBannersBannerIdPut(bannerId: bannerId, body: body);
+  }
+
+  ///Update Banner
+  ///@param banner_id
+  @PUT(path: '/api/v1/back-office/banners/{banner_id}', optionalBody: true)
+  @Multipart()
+  Future<chopper.Response<Banner>> _apiV1BackOfficeBannersBannerIdPut({
+    @Path('banner_id') required String? bannerId,
+    @Part() required BodyUpdateBannerApiV1BackOfficeBannersBannerIdPut body,
+  });
+
+  ///Delete Banner
+  ///@param banner_id
+  Future<chopper.Response<Banner>> apiV1BackOfficeBannersBannerIdDelete({
+    required String? bannerId,
+  }) {
+    generatedMapping.putIfAbsent(Banner, () => Banner.fromJsonFactory);
+
+    return _apiV1BackOfficeBannersBannerIdDelete(bannerId: bannerId);
+  }
+
+  ///Delete Banner
+  ///@param banner_id
+  @DELETE(path: '/api/v1/back-office/banners/{banner_id}')
+  Future<chopper.Response<Banner>> _apiV1BackOfficeBannersBannerIdDelete({
+    @Path('banner_id') required String? bannerId,
+  });
+
+  ///Get Banner Image File
+  ///@param banner_id
+  Future<chopper.Response> apiV1BackOfficeBannersBannerIdBannerImageGet({
+    required String? bannerId,
+  }) {
+    return _apiV1BackOfficeBannersBannerIdBannerImageGet(bannerId: bannerId);
+  }
+
+  ///Get Banner Image File
+  ///@param banner_id
+  @GET(path: '/api/v1/back-office/banners/{banner_id}/banner-image')
+  Future<chopper.Response> _apiV1BackOfficeBannersBannerIdBannerImageGet({
+    @Path('banner_id') required String? bannerId,
+  });
+
+  ///Get Challenges
+  ///@param page Page number
+  ///@param size
+  Future<chopper.Response<CustomizedPageChallenge>>
+  apiV1BackOfficeChallengesGet({int? page, int? size}) {
     generatedMapping.putIfAbsent(
-      HighlightPublicView,
-      () => HighlightPublicView.fromJsonFactory,
+      CustomizedPageChallenge,
+      () => CustomizedPageChallenge.fromJsonFactory,
     );
 
-    return _apiV1HighlightsGet();
+    return _apiV1BackOfficeChallengesGet(page: page, size: size);
   }
 
-  ///Get Highlight
-  @GET(path: '/api/v1/highlights')
-  Future<chopper.Response<List<HighlightPublicView>>> _apiV1HighlightsGet();
+  ///Get Challenges
+  ///@param page Page number
+  ///@param size
+  @GET(path: '/api/v1/back-office/challenges')
+  Future<chopper.Response<CustomizedPageChallenge>>
+  _apiV1BackOfficeChallengesGet({
+    @Query('page') int? page,
+    @Query('size') int? size,
+  });
+
+  ///Create Challenge
+  Future<chopper.Response<Challenge>> apiV1BackOfficeChallengesPost({
+    required BodyCreateChallengeApiV1BackOfficeChallengesPost body,
+  }) {
+    generatedMapping.putIfAbsent(Challenge, () => Challenge.fromJsonFactory);
+
+    return _apiV1BackOfficeChallengesPost(body: body);
+  }
+
+  ///Create Challenge
+  @POST(path: '/api/v1/back-office/challenges', optionalBody: true)
+  @Multipart()
+  Future<chopper.Response<Challenge>> _apiV1BackOfficeChallengesPost({
+    @Part() required BodyCreateChallengeApiV1BackOfficeChallengesPost body,
+  });
+
+  ///Get Challenge List
+  Future<chopper.Response> apiV1BackOfficeChallengesListGet() {
+    return _apiV1BackOfficeChallengesListGet();
+  }
+
+  ///Get Challenge List
+  @GET(path: '/api/v1/back-office/challenges/list')
+  Future<chopper.Response> _apiV1BackOfficeChallengesListGet();
+
+  ///Get Challenge By Id
+  ///@param challenge_id
+  Future<chopper.Response<Challenge>> apiV1BackOfficeChallengesChallengeIdGet({
+    required String? challengeId,
+  }) {
+    generatedMapping.putIfAbsent(Challenge, () => Challenge.fromJsonFactory);
+
+    return _apiV1BackOfficeChallengesChallengeIdGet(challengeId: challengeId);
+  }
+
+  ///Get Challenge By Id
+  ///@param challenge_id
+  @GET(path: '/api/v1/back-office/challenges/{challenge_id}')
+  Future<chopper.Response<Challenge>> _apiV1BackOfficeChallengesChallengeIdGet({
+    @Path('challenge_id') required String? challengeId,
+  });
+
+  ///Update Challenge
+  ///@param challenge_id
+  Future<chopper.Response<Challenge>> apiV1BackOfficeChallengesChallengeIdPut({
+    required String? challengeId,
+    required BodyUpdateChallengeApiV1BackOfficeChallengesChallengeIdPut body,
+  }) {
+    generatedMapping.putIfAbsent(Challenge, () => Challenge.fromJsonFactory);
+
+    return _apiV1BackOfficeChallengesChallengeIdPut(
+      challengeId: challengeId,
+      body: body,
+    );
+  }
+
+  ///Update Challenge
+  ///@param challenge_id
+  @PUT(
+    path: '/api/v1/back-office/challenges/{challenge_id}',
+    optionalBody: true,
+  )
+  @Multipart()
+  Future<chopper.Response<Challenge>> _apiV1BackOfficeChallengesChallengeIdPut({
+    @Path('challenge_id') required String? challengeId,
+    @Part()
+    required BodyUpdateChallengeApiV1BackOfficeChallengesChallengeIdPut body,
+  });
+
+  ///Delete Challenge
+  ///@param challenge_id
+  Future<chopper.Response<Challenge>>
+  apiV1BackOfficeChallengesChallengeIdDelete({required String? challengeId}) {
+    generatedMapping.putIfAbsent(Challenge, () => Challenge.fromJsonFactory);
+
+    return _apiV1BackOfficeChallengesChallengeIdDelete(
+      challengeId: challengeId,
+    );
+  }
+
+  ///Delete Challenge
+  ///@param challenge_id
+  @DELETE(path: '/api/v1/back-office/challenges/{challenge_id}')
+  Future<chopper.Response<Challenge>>
+  _apiV1BackOfficeChallengesChallengeIdDelete({
+    @Path('challenge_id') required String? challengeId,
+  });
+
+  ///Get Challenge Image
+  ///@param challenge_id
+  Future<chopper.Response>
+  apiV1BackOfficeChallengesChallengeIdChallengeImageGet({
+    required String? challengeId,
+  }) {
+    return _apiV1BackOfficeChallengesChallengeIdChallengeImageGet(
+      challengeId: challengeId,
+    );
+  }
+
+  ///Get Challenge Image
+  ///@param challenge_id
+  @GET(path: '/api/v1/back-office/challenges/{challenge_id}/challenge-image')
+  Future<chopper.Response>
+  _apiV1BackOfficeChallengesChallengeIdChallengeImageGet({
+    @Path('challenge_id') required String? challengeId,
+  });
+
+  ///Get Banner Image
+  ///@param challenge_id
+  Future<chopper.Response> apiV1BackOfficeChallengesChallengeIdBannerImageGet({
+    required String? challengeId,
+  }) {
+    return _apiV1BackOfficeChallengesChallengeIdBannerImageGet(
+      challengeId: challengeId,
+    );
+  }
+
+  ///Get Banner Image
+  ///@param challenge_id
+  @GET(path: '/api/v1/back-office/challenges/{challenge_id}/banner-image')
+  Future<chopper.Response> _apiV1BackOfficeChallengesChallengeIdBannerImageGet({
+    @Path('challenge_id') required String? challengeId,
+  });
+
+  ///Get Challenge Gashapon Machines
+  ///@param challenge_id
+  Future<chopper.Response<List<GashaponMachine>>>
+  apiV1BackOfficeChallengesChallengeIdGashaponMachinesGet({
+    required String? challengeId,
+  }) {
+    generatedMapping.putIfAbsent(
+      GashaponMachine,
+      () => GashaponMachine.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeChallengesChallengeIdGashaponMachinesGet(
+      challengeId: challengeId,
+    );
+  }
+
+  ///Get Challenge Gashapon Machines
+  ///@param challenge_id
+  @GET(path: '/api/v1/back-office/challenges/{challenge_id}/gashapon-machines')
+  Future<chopper.Response<List<GashaponMachine>>>
+  _apiV1BackOfficeChallengesChallengeIdGashaponMachinesGet({
+    @Path('challenge_id') required String? challengeId,
+  });
+
+  ///Get Challenge Teams By Challenge
+  ///@param challenge_id
+  Future<chopper.Response<List<ChallengeTeam>>>
+  apiV1BackOfficeChallengesChallengeIdChallengeTeamsGet({
+    required String? challengeId,
+  }) {
+    generatedMapping.putIfAbsent(
+      ChallengeTeam,
+      () => ChallengeTeam.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeChallengesChallengeIdChallengeTeamsGet(
+      challengeId: challengeId,
+    );
+  }
+
+  ///Get Challenge Teams By Challenge
+  ///@param challenge_id
+  @GET(path: '/api/v1/back-office/challenges/{challenge_id}/challenge-teams')
+  Future<chopper.Response<List<ChallengeTeam>>>
+  _apiV1BackOfficeChallengesChallengeIdChallengeTeamsGet({
+    @Path('challenge_id') required String? challengeId,
+  });
+
+  ///Create Challenge Team
+  ///@param challenge_id
+  Future<chopper.Response<ChallengeTeam>>
+  apiV1BackOfficeChallengesChallengeIdChallengeTeamsPost({
+    required String? challengeId,
+    required BodyCreateChallengeTeamApiV1BackOfficeChallengesChallengeIdChallengeTeamsPost
+    body,
+  }) {
+    generatedMapping.putIfAbsent(
+      ChallengeTeam,
+      () => ChallengeTeam.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeChallengesChallengeIdChallengeTeamsPost(
+      challengeId: challengeId,
+      body: body,
+    );
+  }
+
+  ///Create Challenge Team
+  ///@param challenge_id
+  @POST(
+    path: '/api/v1/back-office/challenges/{challenge_id}/challenge-teams',
+    optionalBody: true,
+  )
+  @Multipart()
+  Future<chopper.Response<ChallengeTeam>>
+  _apiV1BackOfficeChallengesChallengeIdChallengeTeamsPost({
+    @Path('challenge_id') required String? challengeId,
+    @Part()
+    required BodyCreateChallengeTeamApiV1BackOfficeChallengesChallengeIdChallengeTeamsPost
+    body,
+  });
+
+  ///Get Challenge Leaderboard
+  ///@param challenge_id
+  Future<chopper.Response> apiV1BackOfficeChallengesChallengeIdLeaderboardGet({
+    required String? challengeId,
+  }) {
+    return _apiV1BackOfficeChallengesChallengeIdLeaderboardGet(
+      challengeId: challengeId,
+    );
+  }
+
+  ///Get Challenge Leaderboard
+  ///@param challenge_id
+  @GET(path: '/api/v1/back-office/challenges/{challenge_id}/leaderboard')
+  Future<chopper.Response> _apiV1BackOfficeChallengesChallengeIdLeaderboardGet({
+    @Path('challenge_id') required String? challengeId,
+  });
+
+  ///Get Challenge Team By Id
+  ///@param challenge_team_id
+  Future<chopper.Response<ChallengeTeam>>
+  apiV1BackOfficeChallengeTeamsChallengeTeamIdGet({
+    required String? challengeTeamId,
+  }) {
+    generatedMapping.putIfAbsent(
+      ChallengeTeam,
+      () => ChallengeTeam.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeChallengeTeamsChallengeTeamIdGet(
+      challengeTeamId: challengeTeamId,
+    );
+  }
+
+  ///Get Challenge Team By Id
+  ///@param challenge_team_id
+  @GET(path: '/api/v1/back-office/challenge-teams/{challenge_team_id}')
+  Future<chopper.Response<ChallengeTeam>>
+  _apiV1BackOfficeChallengeTeamsChallengeTeamIdGet({
+    @Path('challenge_team_id') required String? challengeTeamId,
+  });
+
+  ///Update Challenge Team
+  ///@param challenge_team_id
+  Future<chopper.Response<ChallengeTeam>>
+  apiV1BackOfficeChallengeTeamsChallengeTeamIdPut({
+    required String? challengeTeamId,
+    required BodyUpdateChallengeTeamApiV1BackOfficeChallengeTeamsChallengeTeamIdPut
+    body,
+  }) {
+    generatedMapping.putIfAbsent(
+      ChallengeTeam,
+      () => ChallengeTeam.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeChallengeTeamsChallengeTeamIdPut(
+      challengeTeamId: challengeTeamId,
+      body: body,
+    );
+  }
+
+  ///Update Challenge Team
+  ///@param challenge_team_id
+  @PUT(
+    path: '/api/v1/back-office/challenge-teams/{challenge_team_id}',
+    optionalBody: true,
+  )
+  @Multipart()
+  Future<chopper.Response<ChallengeTeam>>
+  _apiV1BackOfficeChallengeTeamsChallengeTeamIdPut({
+    @Path('challenge_team_id') required String? challengeTeamId,
+    @Part()
+    required BodyUpdateChallengeTeamApiV1BackOfficeChallengeTeamsChallengeTeamIdPut
+    body,
+  });
+
+  ///Delete Challenge Team
+  ///@param challenge_team_id
+  Future<chopper.Response<ChallengeTeam>>
+  apiV1BackOfficeChallengeTeamsChallengeTeamIdDelete({
+    required String? challengeTeamId,
+  }) {
+    generatedMapping.putIfAbsent(
+      ChallengeTeam,
+      () => ChallengeTeam.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeChallengeTeamsChallengeTeamIdDelete(
+      challengeTeamId: challengeTeamId,
+    );
+  }
+
+  ///Delete Challenge Team
+  ///@param challenge_team_id
+  @DELETE(path: '/api/v1/back-office/challenge-teams/{challenge_team_id}')
+  Future<chopper.Response<ChallengeTeam>>
+  _apiV1BackOfficeChallengeTeamsChallengeTeamIdDelete({
+    @Path('challenge_team_id') required String? challengeTeamId,
+  });
+
+  ///Get Challenge Team Image
+  ///@param challenge_team_id
+  Future<chopper.Response>
+  apiV1BackOfficeChallengeTeamsChallengeTeamIdTeamImageGet({
+    required String? challengeTeamId,
+  }) {
+    return _apiV1BackOfficeChallengeTeamsChallengeTeamIdTeamImageGet(
+      challengeTeamId: challengeTeamId,
+    );
+  }
+
+  ///Get Challenge Team Image
+  ///@param challenge_team_id
+  @GET(
+    path: '/api/v1/back-office/challenge-teams/{challenge_team_id}/team-image',
+  )
+  Future<chopper.Response>
+  _apiV1BackOfficeChallengeTeamsChallengeTeamIdTeamImageGet({
+    @Path('challenge_team_id') required String? challengeTeamId,
+  });
+
+  ///Get Challenge Team Members
+  ///@param challenge_team_id
+  ///@param page Page number
+  ///@param size
+  Future<chopper.Response<CustomizedPageChallengeTeamMember>>
+  apiV1BackOfficeChallengeTeamsChallengeTeamIdMembersGet({
+    required String? challengeTeamId,
+    int? page,
+    int? size,
+  }) {
+    generatedMapping.putIfAbsent(
+      CustomizedPageChallengeTeamMember,
+      () => CustomizedPageChallengeTeamMember.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeChallengeTeamsChallengeTeamIdMembersGet(
+      challengeTeamId: challengeTeamId,
+      page: page,
+      size: size,
+    );
+  }
+
+  ///Get Challenge Team Members
+  ///@param challenge_team_id
+  ///@param page Page number
+  ///@param size
+  @GET(path: '/api/v1/back-office/challenge-teams/{challenge_team_id}/members')
+  Future<chopper.Response<CustomizedPageChallengeTeamMember>>
+  _apiV1BackOfficeChallengeTeamsChallengeTeamIdMembersGet({
+    @Path('challenge_team_id') required String? challengeTeamId,
+    @Query('page') int? page,
+    @Query('size') int? size,
+  });
+
+  ///Delete Challenge Team Member
+  ///@param challenge_team_member_id
+  Future<chopper.Response<ChallengeTeamMember>>
+  apiV1BackOfficeChallengeTeamMembersChallengeTeamMemberIdDelete({
+    required String? challengeTeamMemberId,
+  }) {
+    generatedMapping.putIfAbsent(
+      ChallengeTeamMember,
+      () => ChallengeTeamMember.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeChallengeTeamMembersChallengeTeamMemberIdDelete(
+      challengeTeamMemberId: challengeTeamMemberId,
+    );
+  }
+
+  ///Delete Challenge Team Member
+  ///@param challenge_team_member_id
+  @DELETE(
+    path:
+        '/api/v1/back-office/challenge-team-members/{challenge_team_member_id}',
+  )
+  Future<chopper.Response<ChallengeTeamMember>>
+  _apiV1BackOfficeChallengeTeamMembersChallengeTeamMemberIdDelete({
+    @Path('challenge_team_member_id') required String? challengeTeamMemberId,
+  });
+
+  ///Get Gashapon Items
+  ///@param page Page number
+  ///@param size
+  Future<chopper.Response<CustomizedPageGashaponItem>>
+  apiV1BackOfficeGashaponItemsGet({int? page, int? size}) {
+    generatedMapping.putIfAbsent(
+      CustomizedPageGashaponItem,
+      () => CustomizedPageGashaponItem.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeGashaponItemsGet(page: page, size: size);
+  }
+
+  ///Get Gashapon Items
+  ///@param page Page number
+  ///@param size
+  @GET(path: '/api/v1/back-office/gashapon-items')
+  Future<chopper.Response<CustomizedPageGashaponItem>>
+  _apiV1BackOfficeGashaponItemsGet({
+    @Query('page') int? page,
+    @Query('size') int? size,
+  });
+
+  ///Create Gashapon Item
+  Future<chopper.Response<GashaponItem>> apiV1BackOfficeGashaponItemsPost({
+    required BodyCreateGashaponItemApiV1BackOfficeGashaponItemsPost body,
+  }) {
+    generatedMapping.putIfAbsent(
+      GashaponItem,
+      () => GashaponItem.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeGashaponItemsPost(body: body);
+  }
+
+  ///Create Gashapon Item
+  @POST(path: '/api/v1/back-office/gashapon-items', optionalBody: true)
+  @Multipart()
+  Future<chopper.Response<GashaponItem>> _apiV1BackOfficeGashaponItemsPost({
+    @Part()
+    required BodyCreateGashaponItemApiV1BackOfficeGashaponItemsPost body,
+  });
+
+  ///Get Gashapon Item List
+  Future<chopper.Response> apiV1BackOfficeGashaponItemsListGet() {
+    return _apiV1BackOfficeGashaponItemsListGet();
+  }
+
+  ///Get Gashapon Item List
+  @GET(path: '/api/v1/back-office/gashapon-items/list')
+  Future<chopper.Response> _apiV1BackOfficeGashaponItemsListGet();
+
+  ///Get Gashapon Item By Id
+  ///@param gashapon_item_id
+  Future<chopper.Response<GashaponItem>>
+  apiV1BackOfficeGashaponItemsGashaponItemIdGet({
+    required String? gashaponItemId,
+  }) {
+    generatedMapping.putIfAbsent(
+      GashaponItem,
+      () => GashaponItem.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeGashaponItemsGashaponItemIdGet(
+      gashaponItemId: gashaponItemId,
+    );
+  }
+
+  ///Get Gashapon Item By Id
+  ///@param gashapon_item_id
+  @GET(path: '/api/v1/back-office/gashapon-items/{gashapon_item_id}')
+  Future<chopper.Response<GashaponItem>>
+  _apiV1BackOfficeGashaponItemsGashaponItemIdGet({
+    @Path('gashapon_item_id') required String? gashaponItemId,
+  });
+
+  ///Update Gashapon Item
+  ///@param gashapon_item_id
+  ///@param delete_gashapon_item_image
+  Future<chopper.Response<GashaponItem>>
+  apiV1BackOfficeGashaponItemsGashaponItemIdPut({
+    required String? gashaponItemId,
+    bool? deleteGashaponItemImage,
+    required BodyUpdateGashaponItemApiV1BackOfficeGashaponItemsGashaponItemIdPut
+    body,
+  }) {
+    generatedMapping.putIfAbsent(
+      GashaponItem,
+      () => GashaponItem.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeGashaponItemsGashaponItemIdPut(
+      gashaponItemId: gashaponItemId,
+      deleteGashaponItemImage: deleteGashaponItemImage,
+      body: body,
+    );
+  }
+
+  ///Update Gashapon Item
+  ///@param gashapon_item_id
+  ///@param delete_gashapon_item_image
+  @PUT(
+    path: '/api/v1/back-office/gashapon-items/{gashapon_item_id}',
+    optionalBody: true,
+  )
+  @Multipart()
+  Future<chopper.Response<GashaponItem>>
+  _apiV1BackOfficeGashaponItemsGashaponItemIdPut({
+    @Path('gashapon_item_id') required String? gashaponItemId,
+    @Query('delete_gashapon_item_image') bool? deleteGashaponItemImage,
+    @Part()
+    required BodyUpdateGashaponItemApiV1BackOfficeGashaponItemsGashaponItemIdPut
+    body,
+  });
+
+  ///Delete Gashapon Item
+  ///@param gashapon_item_id
+  Future<chopper.Response<GashaponItem>>
+  apiV1BackOfficeGashaponItemsGashaponItemIdDelete({
+    required String? gashaponItemId,
+  }) {
+    generatedMapping.putIfAbsent(
+      GashaponItem,
+      () => GashaponItem.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeGashaponItemsGashaponItemIdDelete(
+      gashaponItemId: gashaponItemId,
+    );
+  }
+
+  ///Delete Gashapon Item
+  ///@param gashapon_item_id
+  @DELETE(path: '/api/v1/back-office/gashapon-items/{gashapon_item_id}')
+  Future<chopper.Response<GashaponItem>>
+  _apiV1BackOfficeGashaponItemsGashaponItemIdDelete({
+    @Path('gashapon_item_id') required String? gashaponItemId,
+  });
+
+  ///Get Gashapon Item Image
+  ///@param gashapon_item_id
+  Future<chopper.Response>
+  apiV1BackOfficeGashaponItemsGashaponItemIdGashaponItemImageGet({
+    required String? gashaponItemId,
+  }) {
+    return _apiV1BackOfficeGashaponItemsGashaponItemIdGashaponItemImageGet(
+      gashaponItemId: gashaponItemId,
+    );
+  }
+
+  ///Get Gashapon Item Image
+  ///@param gashapon_item_id
+  @GET(
+    path:
+        '/api/v1/back-office/gashapon-items/{gashapon_item_id}/gashapon-item-image',
+  )
+  Future<chopper.Response>
+  _apiV1BackOfficeGashaponItemsGashaponItemIdGashaponItemImageGet({
+    @Path('gashapon_item_id') required String? gashaponItemId,
+  });
+
+  ///Get Gashapon Machines
+  ///@param page Page number
+  ///@param size
+  Future<chopper.Response<CustomizedPageGashaponMachine>>
+  apiV1BackOfficeGashaponMachinesGet({int? page, int? size}) {
+    generatedMapping.putIfAbsent(
+      CustomizedPageGashaponMachine,
+      () => CustomizedPageGashaponMachine.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeGashaponMachinesGet(page: page, size: size);
+  }
+
+  ///Get Gashapon Machines
+  ///@param page Page number
+  ///@param size
+  @GET(path: '/api/v1/back-office/gashapon-machines')
+  Future<chopper.Response<CustomizedPageGashaponMachine>>
+  _apiV1BackOfficeGashaponMachinesGet({
+    @Query('page') int? page,
+    @Query('size') int? size,
+  });
+
+  ///Create Gashapon Machine
+  Future<chopper.Response<GashaponMachine>>
+  apiV1BackOfficeGashaponMachinesPost({
+    required BodyCreateGashaponMachineApiV1BackOfficeGashaponMachinesPost body,
+  }) {
+    generatedMapping.putIfAbsent(
+      GashaponMachine,
+      () => GashaponMachine.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeGashaponMachinesPost(body: body);
+  }
+
+  ///Create Gashapon Machine
+  @POST(path: '/api/v1/back-office/gashapon-machines', optionalBody: true)
+  @Multipart()
+  Future<chopper.Response<GashaponMachine>>
+  _apiV1BackOfficeGashaponMachinesPost({
+    @Part()
+    required BodyCreateGashaponMachineApiV1BackOfficeGashaponMachinesPost body,
+  });
+
+  ///Get Gashapon Machine By Id
+  ///@param gashapon_machine_id
+  Future<chopper.Response<GashaponMachine>>
+  apiV1BackOfficeGashaponMachinesGashaponMachineIdGet({
+    required String? gashaponMachineId,
+  }) {
+    generatedMapping.putIfAbsent(
+      GashaponMachine,
+      () => GashaponMachine.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeGashaponMachinesGashaponMachineIdGet(
+      gashaponMachineId: gashaponMachineId,
+    );
+  }
+
+  ///Get Gashapon Machine By Id
+  ///@param gashapon_machine_id
+  @GET(path: '/api/v1/back-office/gashapon-machines/{gashapon_machine_id}')
+  Future<chopper.Response<GashaponMachine>>
+  _apiV1BackOfficeGashaponMachinesGashaponMachineIdGet({
+    @Path('gashapon_machine_id') required String? gashaponMachineId,
+  });
+
+  ///Update Gashapon Machine
+  ///@param gashapon_machine_id
+  ///@param delete_gashapon_machine_image
+  Future<chopper.Response<GashaponMachine>>
+  apiV1BackOfficeGashaponMachinesGashaponMachineIdPut({
+    required String? gashaponMachineId,
+    bool? deleteGashaponMachineImage,
+    required BodyUpdateGashaponMachineApiV1BackOfficeGashaponMachinesGashaponMachineIdPut
+    body,
+  }) {
+    generatedMapping.putIfAbsent(
+      GashaponMachine,
+      () => GashaponMachine.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeGashaponMachinesGashaponMachineIdPut(
+      gashaponMachineId: gashaponMachineId,
+      deleteGashaponMachineImage: deleteGashaponMachineImage,
+      body: body,
+    );
+  }
+
+  ///Update Gashapon Machine
+  ///@param gashapon_machine_id
+  ///@param delete_gashapon_machine_image
+  @PUT(
+    path: '/api/v1/back-office/gashapon-machines/{gashapon_machine_id}',
+    optionalBody: true,
+  )
+  @Multipart()
+  Future<chopper.Response<GashaponMachine>>
+  _apiV1BackOfficeGashaponMachinesGashaponMachineIdPut({
+    @Path('gashapon_machine_id') required String? gashaponMachineId,
+    @Query('delete_gashapon_machine_image') bool? deleteGashaponMachineImage,
+    @Part()
+    required BodyUpdateGashaponMachineApiV1BackOfficeGashaponMachinesGashaponMachineIdPut
+    body,
+  });
+
+  ///Delete Gashapon Machine
+  ///@param gashapon_machine_id
+  Future<chopper.Response<GashaponMachine>>
+  apiV1BackOfficeGashaponMachinesGashaponMachineIdDelete({
+    required String? gashaponMachineId,
+  }) {
+    generatedMapping.putIfAbsent(
+      GashaponMachine,
+      () => GashaponMachine.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeGashaponMachinesGashaponMachineIdDelete(
+      gashaponMachineId: gashaponMachineId,
+    );
+  }
+
+  ///Delete Gashapon Machine
+  ///@param gashapon_machine_id
+  @DELETE(path: '/api/v1/back-office/gashapon-machines/{gashapon_machine_id}')
+  Future<chopper.Response<GashaponMachine>>
+  _apiV1BackOfficeGashaponMachinesGashaponMachineIdDelete({
+    @Path('gashapon_machine_id') required String? gashaponMachineId,
+  });
+
+  ///Get Gashapon Machine Image
+  ///@param gashapon_machine_id
+  Future<chopper.Response>
+  apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponMachineImageGet({
+    required String? gashaponMachineId,
+  }) {
+    return _apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponMachineImageGet(
+      gashaponMachineId: gashaponMachineId,
+    );
+  }
+
+  ///Get Gashapon Machine Image
+  ///@param gashapon_machine_id
+  @GET(
+    path:
+        '/api/v1/back-office/gashapon-machines/{gashapon_machine_id}/gashapon-machine-image',
+  )
+  Future<chopper.Response>
+  _apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponMachineImageGet({
+    @Path('gashapon_machine_id') required String? gashaponMachineId,
+  });
+
+  ///Get Gashapon Rewards
+  ///@param gashapon_machine_id
+  Future<chopper.Response<List<GashaponRewardWithChancePercentage>>>
+  apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsGet({
+    required String? gashaponMachineId,
+  }) {
+    generatedMapping.putIfAbsent(
+      GashaponRewardWithChancePercentage,
+      () => GashaponRewardWithChancePercentage.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsGet(
+      gashaponMachineId: gashaponMachineId,
+    );
+  }
+
+  ///Get Gashapon Rewards
+  ///@param gashapon_machine_id
+  @GET(
+    path:
+        '/api/v1/back-office/gashapon-machines/{gashapon_machine_id}/gashapon-rewards',
+  )
+  Future<chopper.Response<List<GashaponRewardWithChancePercentage>>>
+  _apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsGet({
+    @Path('gashapon_machine_id') required String? gashaponMachineId,
+  });
+
+  ///Create Gashapon Reward
+  ///@param gashapon_machine_id
+  Future<chopper.Response<GashaponRewardWithChancePercentage>>
+  apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsPost({
+    required String? gashaponMachineId,
+    required CreateGashaponReward? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      GashaponRewardWithChancePercentage,
+      () => GashaponRewardWithChancePercentage.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsPost(
+      gashaponMachineId: gashaponMachineId,
+      body: body,
+    );
+  }
+
+  ///Create Gashapon Reward
+  ///@param gashapon_machine_id
+  @POST(
+    path:
+        '/api/v1/back-office/gashapon-machines/{gashapon_machine_id}/gashapon-rewards',
+    optionalBody: true,
+  )
+  Future<chopper.Response<GashaponRewardWithChancePercentage>>
+  _apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsPost({
+    @Path('gashapon_machine_id') required String? gashaponMachineId,
+    @Body() required CreateGashaponReward? body,
+  });
+
+  ///Get Gashapon Rewards List Options
+  ///@param gashapon_machine_id
+  Future<chopper.Response<List<GashaponReward>>>
+  apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsListGet({
+    required String? gashaponMachineId,
+  }) {
+    generatedMapping.putIfAbsent(
+      GashaponReward,
+      () => GashaponReward.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsListGet(
+      gashaponMachineId: gashaponMachineId,
+    );
+  }
+
+  ///Get Gashapon Rewards List Options
+  ///@param gashapon_machine_id
+  @GET(
+    path:
+        '/api/v1/back-office/gashapon-machines/{gashapon_machine_id}/gashapon-rewards/list',
+  )
+  Future<chopper.Response<List<GashaponReward>>>
+  _apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsListGet({
+    @Path('gashapon_machine_id') required String? gashaponMachineId,
+  });
+
+  ///Update Gashapon Reward
+  ///@param gashapon_reward_id
+  Future<chopper.Response<GashaponReward>>
+  apiV1BackOfficeGashaponRewardsGashaponRewardIdPut({
+    required String? gashaponRewardId,
+    required UpdateGashaponReward? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      GashaponReward,
+      () => GashaponReward.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeGashaponRewardsGashaponRewardIdPut(
+      gashaponRewardId: gashaponRewardId,
+      body: body,
+    );
+  }
+
+  ///Update Gashapon Reward
+  ///@param gashapon_reward_id
+  @PUT(
+    path: '/api/v1/back-office/gashapon-rewards/{gashapon_reward_id}',
+    optionalBody: true,
+  )
+  Future<chopper.Response<GashaponReward>>
+  _apiV1BackOfficeGashaponRewardsGashaponRewardIdPut({
+    @Path('gashapon_reward_id') required String? gashaponRewardId,
+    @Body() required UpdateGashaponReward? body,
+  });
+
+  ///Delete Gashapon Reward
+  ///@param gashapon_reward_id
+  Future<chopper.Response<GashaponReward>>
+  apiV1BackOfficeGashaponRewardsGashaponRewardIdDelete({
+    required String? gashaponRewardId,
+  }) {
+    generatedMapping.putIfAbsent(
+      GashaponReward,
+      () => GashaponReward.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeGashaponRewardsGashaponRewardIdDelete(
+      gashaponRewardId: gashaponRewardId,
+    );
+  }
+
+  ///Delete Gashapon Reward
+  ///@param gashapon_reward_id
+  @DELETE(path: '/api/v1/back-office/gashapon-rewards/{gashapon_reward_id}')
+  Future<chopper.Response<GashaponReward>>
+  _apiV1BackOfficeGashaponRewardsGashaponRewardIdDelete({
+    @Path('gashapon_reward_id') required String? gashaponRewardId,
+  });
+
+  ///Get Highlights
+  ///@param page Page number
+  ///@param size
+  Future<chopper.Response<CustomizedPageHighlight>>
+  apiV1BackOfficeHighlightsGet({int? page, int? size}) {
+    generatedMapping.putIfAbsent(
+      CustomizedPageHighlight,
+      () => CustomizedPageHighlight.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeHighlightsGet(page: page, size: size);
+  }
+
+  ///Get Highlights
+  ///@param page Page number
+  ///@param size
+  @GET(path: '/api/v1/back-office/highlights')
+  Future<chopper.Response<CustomizedPageHighlight>>
+  _apiV1BackOfficeHighlightsGet({
+    @Query('page') int? page,
+    @Query('size') int? size,
+  });
+
+  ///Create Highlight
+  Future<chopper.Response<Highlight>> apiV1BackOfficeHighlightsPost({
+    required CreateOrUpdateHighlight? body,
+  }) {
+    generatedMapping.putIfAbsent(Highlight, () => Highlight.fromJsonFactory);
+
+    return _apiV1BackOfficeHighlightsPost(body: body);
+  }
+
+  ///Create Highlight
+  @POST(path: '/api/v1/back-office/highlights', optionalBody: true)
+  Future<chopper.Response<Highlight>> _apiV1BackOfficeHighlightsPost({
+    @Body() required CreateOrUpdateHighlight? body,
+  });
 
   ///Get Highlight By Id
   ///@param highlight_id
-  Future<chopper.Response<HighlightPublicView>> apiV1HighlightsHighlightIdGet({
+  Future<chopper.Response<Highlight>> apiV1BackOfficeHighlightsHighlightIdGet({
+    required Object? highlightId,
+  }) {
+    generatedMapping.putIfAbsent(Highlight, () => Highlight.fromJsonFactory);
+
+    return _apiV1BackOfficeHighlightsHighlightIdGet(highlightId: highlightId);
+  }
+
+  ///Get Highlight By Id
+  ///@param highlight_id
+  @GET(path: '/api/v1/back-office/highlights/{highlight_id}')
+  Future<chopper.Response<Highlight>> _apiV1BackOfficeHighlightsHighlightIdGet({
+    @Path('highlight_id') required Object? highlightId,
+  });
+
+  ///Update Highlight
+  ///@param highlight_id
+  Future<chopper.Response<Highlight>> apiV1BackOfficeHighlightsHighlightIdPut({
     required String? highlightId,
+    required CreateOrUpdateHighlight? body,
   }) {
-    generatedMapping.putIfAbsent(
-      HighlightPublicView,
-      () => HighlightPublicView.fromJsonFactory,
-    );
+    generatedMapping.putIfAbsent(Highlight, () => Highlight.fromJsonFactory);
 
-    return _apiV1HighlightsHighlightIdGet(highlightId: highlightId);
+    return _apiV1BackOfficeHighlightsHighlightIdPut(
+      highlightId: highlightId,
+      body: body,
+    );
   }
 
-  ///Get Highlight By Id
+  ///Update Highlight
   ///@param highlight_id
-  @GET(path: '/api/v1/highlights/{highlight_id}')
-  Future<chopper.Response<HighlightPublicView>> _apiV1HighlightsHighlightIdGet({
+  @PUT(
+    path: '/api/v1/back-office/highlights/{highlight_id}',
+    optionalBody: true,
+  )
+  Future<chopper.Response<Highlight>> _apiV1BackOfficeHighlightsHighlightIdPut({
+    @Path('highlight_id') required String? highlightId,
+    @Body() required CreateOrUpdateHighlight? body,
+  });
+
+  ///Delete Highlight
+  ///@param highlight_id
+  Future<chopper.Response<Highlight>>
+  apiV1BackOfficeHighlightsHighlightIdDelete({required String? highlightId}) {
+    generatedMapping.putIfAbsent(Highlight, () => Highlight.fromJsonFactory);
+
+    return _apiV1BackOfficeHighlightsHighlightIdDelete(
+      highlightId: highlightId,
+    );
+  }
+
+  ///Delete Highlight
+  ///@param highlight_id
+  @DELETE(path: '/api/v1/back-office/highlights/{highlight_id}')
+  Future<chopper.Response<Highlight>>
+  _apiV1BackOfficeHighlightsHighlightIdDelete({
     @Path('highlight_id') required String? highlightId,
   });
 
   ///Get Highlight Image
   ///@param highlight_id
-  Future<chopper.Response> apiV1HighlightsHighlightIdHighlightImageGet({
+  Future<chopper.Response>
+  apiV1BackOfficeHighlightsHighlightIdHighlightImageGet({
     required String? highlightId,
   }) {
-    return _apiV1HighlightsHighlightIdHighlightImageGet(
+    return _apiV1BackOfficeHighlightsHighlightIdHighlightImageGet(
       highlightId: highlightId,
     );
   }
 
   ///Get Highlight Image
   ///@param highlight_id
-  @GET(path: '/api/v1/highlights/{highlight_id}/highlight-image')
-  Future<chopper.Response> _apiV1HighlightsHighlightIdHighlightImageGet({
+  @GET(path: '/api/v1/back-office/highlights/{highlight_id}/highlight-image')
+  Future<chopper.Response>
+  _apiV1BackOfficeHighlightsHighlightIdHighlightImageGet({
     @Path('highlight_id') required String? highlightId,
   });
 
-  ///Get Current User Wallet
-  Future<chopper.Response<Wallet>> apiV1WalletsGet() {
-    generatedMapping.putIfAbsent(Wallet, () => Wallet.fromJsonFactory);
-
-    return _apiV1WalletsGet();
-  }
-
-  ///Get Current User Wallet
-  @GET(path: '/api/v1/wallets')
-  Future<chopper.Response<Wallet>> _apiV1WalletsGet();
-
-  ///Get Wallet Transactions
-  ///@param wallet_id
-  ///@param transaction_type
-  ///@param has_point
-  ///@param has_carbon_point
-  ///@param started_date
-  ///@param ended_date
+  ///Get Introductions
   ///@param page Page number
   ///@param size
-  Future<chopper.Response<CustomizedPageWalletTransaction>>
-  apiV1WalletsWalletIdTransactionsGet({
-    required String? walletId,
-    String? transactionType,
-    bool? hasPoint,
-    bool? hasCarbonPoint,
-    String? startedDate,
-    String? endedDate,
-    int? page,
-    int? size,
-  }) {
+  Future<chopper.Response<CustomizedPageIntroduction>>
+  apiV1BackOfficeIntroductionsGet({int? page, int? size}) {
     generatedMapping.putIfAbsent(
-      CustomizedPageWalletTransaction,
-      () => CustomizedPageWalletTransaction.fromJsonFactory,
+      CustomizedPageIntroduction,
+      () => CustomizedPageIntroduction.fromJsonFactory,
     );
 
-    return _apiV1WalletsWalletIdTransactionsGet(
-      walletId: walletId,
-      transactionType: transactionType,
-      hasPoint: hasPoint,
-      hasCarbonPoint: hasCarbonPoint,
-      startedDate: startedDate,
-      endedDate: endedDate,
-      page: page,
-      size: size,
-    );
+    return _apiV1BackOfficeIntroductionsGet(page: page, size: size);
   }
 
-  ///Get Wallet Transactions
-  ///@param wallet_id
-  ///@param transaction_type
-  ///@param has_point
-  ///@param has_carbon_point
-  ///@param started_date
-  ///@param ended_date
+  ///Get Introductions
   ///@param page Page number
   ///@param size
-  @GET(path: '/api/v1/wallets/{wallet_id}/transactions')
-  Future<chopper.Response<CustomizedPageWalletTransaction>>
-  _apiV1WalletsWalletIdTransactionsGet({
-    @Path('wallet_id') required String? walletId,
-    @Query('transaction_type') String? transactionType,
-    @Query('has_point') bool? hasPoint,
-    @Query('has_carbon_point') bool? hasCarbonPoint,
-    @Query('started_date') String? startedDate,
-    @Query('ended_date') String? endedDate,
+  @GET(path: '/api/v1/back-office/introductions')
+  Future<chopper.Response<CustomizedPageIntroduction>>
+  _apiV1BackOfficeIntroductionsGet({
     @Query('page') int? page,
     @Query('size') int? size,
   });
 
-  ///Get Tags
-  ///@param tag_type
-  ///@param page Page number
-  ///@param size
-  Future<chopper.Response<CustomizedPageTag>> apiV1BackOfficeTagsGet({
-    required enums.ApiV1BackOfficeTagsGetTagType? tagType,
-    int? page,
-    int? size,
+  ///Create Introduction
+  Future<chopper.Response<Introduction>> apiV1BackOfficeIntroductionsPost({
+    required BodyCreateIntroductionApiV1BackOfficeIntroductionsPost body,
   }) {
     generatedMapping.putIfAbsent(
-      CustomizedPageTag,
-      () => CustomizedPageTag.fromJsonFactory,
+      Introduction,
+      () => Introduction.fromJsonFactory,
     );
 
-    return _apiV1BackOfficeTagsGet(
-      tagType: tagType?.value?.toString(),
-      page: page,
-      size: size,
+    return _apiV1BackOfficeIntroductionsPost(body: body);
+  }
+
+  ///Create Introduction
+  @POST(path: '/api/v1/back-office/introductions', optionalBody: true)
+  @Multipart()
+  Future<chopper.Response<Introduction>> _apiV1BackOfficeIntroductionsPost({
+    @Part()
+    required BodyCreateIntroductionApiV1BackOfficeIntroductionsPost body,
+  });
+
+  ///Get Introduction By Id
+  ///@param introduction_id
+  Future<chopper.Response<Introduction>>
+  apiV1BackOfficeIntroductionsIntroductionIdGet({
+    required String? introductionId,
+  }) {
+    generatedMapping.putIfAbsent(
+      Introduction,
+      () => Introduction.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeIntroductionsIntroductionIdGet(
+      introductionId: introductionId,
     );
   }
 
-  ///Get Tags
-  ///@param tag_type
-  ///@param page Page number
-  ///@param size
-  @GET(path: '/api/v1/back-office/tags')
-  Future<chopper.Response<CustomizedPageTag>> _apiV1BackOfficeTagsGet({
-    @Query('tag_type') required String? tagType,
-    @Query('page') int? page,
-    @Query('size') int? size,
+  ///Get Introduction By Id
+  ///@param introduction_id
+  @GET(path: '/api/v1/back-office/introductions/{introduction_id}')
+  Future<chopper.Response<Introduction>>
+  _apiV1BackOfficeIntroductionsIntroductionIdGet({
+    @Path('introduction_id') required String? introductionId,
   });
 
-  ///Create Tag
-  Future<chopper.Response<Tag>> apiV1BackOfficeTagsPost({
-    required CreateOrUpdateTag? body,
+  ///Update Introduction
+  ///@param introduction_id
+  Future<chopper.Response<Introduction>>
+  apiV1BackOfficeIntroductionsIntroductionIdPut({
+    required String? introductionId,
+    required BodyUpdateIntroductionApiV1BackOfficeIntroductionsIntroductionIdPut
+    body,
   }) {
-    generatedMapping.putIfAbsent(Tag, () => Tag.fromJsonFactory);
+    generatedMapping.putIfAbsent(
+      Introduction,
+      () => Introduction.fromJsonFactory,
+    );
 
-    return _apiV1BackOfficeTagsPost(body: body);
+    return _apiV1BackOfficeIntroductionsIntroductionIdPut(
+      introductionId: introductionId,
+      body: body,
+    );
   }
 
-  ///Create Tag
-  @POST(path: '/api/v1/back-office/tags', optionalBody: true)
-  Future<chopper.Response<Tag>> _apiV1BackOfficeTagsPost({
-    @Body() required CreateOrUpdateTag? body,
+  ///Update Introduction
+  ///@param introduction_id
+  @PUT(
+    path: '/api/v1/back-office/introductions/{introduction_id}',
+    optionalBody: true,
+  )
+  @Multipart()
+  Future<chopper.Response<Introduction>>
+  _apiV1BackOfficeIntroductionsIntroductionIdPut({
+    @Path('introduction_id') required String? introductionId,
+    @Part()
+    required BodyUpdateIntroductionApiV1BackOfficeIntroductionsIntroductionIdPut
+    body,
   });
 
-  ///Get Tag By Id
-  ///@param tag_id
-  Future<chopper.Response<Tag>> apiV1BackOfficeTagsTagIdGet({
-    required String? tagId,
+  ///Delete Introduction
+  ///@param introduction_id
+  Future<chopper.Response<Introduction>>
+  apiV1BackOfficeIntroductionsIntroductionIdDelete({
+    required String? introductionId,
   }) {
-    generatedMapping.putIfAbsent(Tag, () => Tag.fromJsonFactory);
+    generatedMapping.putIfAbsent(
+      Introduction,
+      () => Introduction.fromJsonFactory,
+    );
 
-    return _apiV1BackOfficeTagsTagIdGet(tagId: tagId);
+    return _apiV1BackOfficeIntroductionsIntroductionIdDelete(
+      introductionId: introductionId,
+    );
   }
 
-  ///Get Tag By Id
-  ///@param tag_id
-  @GET(path: '/api/v1/back-office/tags/{tag_id}')
-  Future<chopper.Response<Tag>> _apiV1BackOfficeTagsTagIdGet({
-    @Path('tag_id') required String? tagId,
+  ///Delete Introduction
+  ///@param introduction_id
+  @DELETE(path: '/api/v1/back-office/introductions/{introduction_id}')
+  Future<chopper.Response<Introduction>>
+  _apiV1BackOfficeIntroductionsIntroductionIdDelete({
+    @Path('introduction_id') required String? introductionId,
   });
 
-  ///Update Tag
-  ///@param tag_id
-  Future<chopper.Response<Tag>> apiV1BackOfficeTagsTagIdPut({
-    required String? tagId,
-    required CreateOrUpdateTag? body,
+  ///Get Introduction Image File
+  ///@param introduction_id
+  Future<chopper.Response>
+  apiV1BackOfficeIntroductionsIntroductionIdImageFileGet({
+    required String? introductionId,
   }) {
-    generatedMapping.putIfAbsent(Tag, () => Tag.fromJsonFactory);
-
-    return _apiV1BackOfficeTagsTagIdPut(tagId: tagId, body: body);
+    return _apiV1BackOfficeIntroductionsIntroductionIdImageFileGet(
+      introductionId: introductionId,
+    );
   }
 
-  ///Update Tag
-  ///@param tag_id
-  @PUT(path: '/api/v1/back-office/tags/{tag_id}', optionalBody: true)
-  Future<chopper.Response<Tag>> _apiV1BackOfficeTagsTagIdPut({
-    @Path('tag_id') required String? tagId,
-    @Body() required CreateOrUpdateTag? body,
+  ///Get Introduction Image File
+  ///@param introduction_id
+  @GET(path: '/api/v1/back-office/introductions/{introduction_id}/image-file')
+  Future<chopper.Response>
+  _apiV1BackOfficeIntroductionsIntroductionIdImageFileGet({
+    @Path('introduction_id') required String? introductionId,
   });
 
-  ///Delete Tag
-  ///@param tag_id
-  Future<chopper.Response<Tag>> apiV1BackOfficeTagsTagIdDelete({
-    required String? tagId,
+  ///Get Introduction Video File
+  ///@param introduction_id
+  Future<chopper.Response>
+  apiV1BackOfficeIntroductionsIntroductionIdVideoFileGet({
+    required String? introductionId,
   }) {
-    generatedMapping.putIfAbsent(Tag, () => Tag.fromJsonFactory);
-
-    return _apiV1BackOfficeTagsTagIdDelete(tagId: tagId);
+    return _apiV1BackOfficeIntroductionsIntroductionIdVideoFileGet(
+      introductionId: introductionId,
+    );
   }
 
-  ///Delete Tag
-  ///@param tag_id
-  @DELETE(path: '/api/v1/back-office/tags/{tag_id}')
-  Future<chopper.Response<Tag>> _apiV1BackOfficeTagsTagIdDelete({
-    @Path('tag_id') required String? tagId,
+  ///Get Introduction Video File
+  ///@param introduction_id
+  @GET(path: '/api/v1/back-office/introductions/{introduction_id}/video-file')
+  Future<chopper.Response>
+  _apiV1BackOfficeIntroductionsIntroductionIdVideoFileGet({
+    @Path('introduction_id') required String? introductionId,
+  });
+
+  ///Get Popup
+  Future<chopper.Response<List<Popup>>> apiV1BackOfficePopupsGet() {
+    generatedMapping.putIfAbsent(Popup, () => Popup.fromJsonFactory);
+
+    return _apiV1BackOfficePopupsGet();
+  }
+
+  ///Get Popup
+  @GET(path: '/api/v1/back-office/popups')
+  Future<chopper.Response<List<Popup>>> _apiV1BackOfficePopupsGet();
+
+  ///Create Popup
+  Future<chopper.Response<Popup>> apiV1BackOfficePopupsPost({
+    required CreatePopup? body,
+  }) {
+    generatedMapping.putIfAbsent(Popup, () => Popup.fromJsonFactory);
+
+    return _apiV1BackOfficePopupsPost(body: body);
+  }
+
+  ///Create Popup
+  @POST(path: '/api/v1/back-office/popups', optionalBody: true)
+  Future<chopper.Response<Popup>> _apiV1BackOfficePopupsPost({
+    @Body() required CreatePopup? body,
+  });
+
+  ///Get Popup By Id
+  ///@param popup_id
+  Future<chopper.Response<Popup>> apiV1BackOfficePopupsPopupIdGet({
+    required String? popupId,
+  }) {
+    generatedMapping.putIfAbsent(Popup, () => Popup.fromJsonFactory);
+
+    return _apiV1BackOfficePopupsPopupIdGet(popupId: popupId);
+  }
+
+  ///Get Popup By Id
+  ///@param popup_id
+  @GET(path: '/api/v1/back-office/popups/{popup_id}')
+  Future<chopper.Response<Popup>> _apiV1BackOfficePopupsPopupIdGet({
+    @Path('popup_id') required String? popupId,
+  });
+
+  ///Update Popup
+  ///@param popup_id
+  Future<chopper.Response<Popup>> apiV1BackOfficePopupsPopupIdPut({
+    required String? popupId,
+    required CreatePopup? body,
+  }) {
+    generatedMapping.putIfAbsent(Popup, () => Popup.fromJsonFactory);
+
+    return _apiV1BackOfficePopupsPopupIdPut(popupId: popupId, body: body);
+  }
+
+  ///Update Popup
+  ///@param popup_id
+  @PUT(path: '/api/v1/back-office/popups/{popup_id}', optionalBody: true)
+  Future<chopper.Response<Popup>> _apiV1BackOfficePopupsPopupIdPut({
+    @Path('popup_id') required String? popupId,
+    @Body() required CreatePopup? body,
+  });
+
+  ///Delete Popup
+  ///@param popup_id
+  Future<chopper.Response<Popup>> apiV1BackOfficePopupsPopupIdDelete({
+    required String? popupId,
+  }) {
+    generatedMapping.putIfAbsent(Popup, () => Popup.fromJsonFactory);
+
+    return _apiV1BackOfficePopupsPopupIdDelete(popupId: popupId);
+  }
+
+  ///Delete Popup
+  ///@param popup_id
+  @DELETE(path: '/api/v1/back-office/popups/{popup_id}')
+  Future<chopper.Response<Popup>> _apiV1BackOfficePopupsPopupIdDelete({
+    @Path('popup_id') required String? popupId,
+  });
+
+  ///Upload Popup Image
+  ///@param popup_id
+  Future<chopper.Response> apiV1BackOfficePopupsPopupIdPopupImagePost({
+    required String? popupId,
+    required BodyUploadPopupImageApiV1BackOfficePopupsPopupIdPopupImagePost
+    body,
+  }) {
+    return _apiV1BackOfficePopupsPopupIdPopupImagePost(
+      popupId: popupId,
+      body: body,
+    );
+  }
+
+  ///Upload Popup Image
+  ///@param popup_id
+  @POST(
+    path: '/api/v1/back-office/popups/{popup_id}/popup-image',
+    optionalBody: true,
+  )
+  @Multipart()
+  Future<chopper.Response> _apiV1BackOfficePopupsPopupIdPopupImagePost({
+    @Path('popup_id') required String? popupId,
+    @Part()
+    required BodyUploadPopupImageApiV1BackOfficePopupsPopupIdPopupImagePost
+    body,
+  });
+
+  ///Delete Popup Image
+  ///@param popup_id
+  Future<chopper.Response<Popup>> apiV1BackOfficePopupsPopupIdPopupImageDelete({
+    required String? popupId,
+  }) {
+    generatedMapping.putIfAbsent(Popup, () => Popup.fromJsonFactory);
+
+    return _apiV1BackOfficePopupsPopupIdPopupImageDelete(popupId: popupId);
+  }
+
+  ///Delete Popup Image
+  ///@param popup_id
+  @DELETE(path: '/api/v1/back-office/popups/{popup_id}/popup-image')
+  Future<chopper.Response<Popup>>
+  _apiV1BackOfficePopupsPopupIdPopupImageDelete({
+    @Path('popup_id') required String? popupId,
+  });
+
+  ///Get Popup Image
+  ///@param popup_id
+  Future<chopper.Response> apiV1BackOfficePopupsPopupIdPopupImageGet({
+    required String? popupId,
+  }) {
+    return _apiV1BackOfficePopupsPopupIdPopupImageGet(popupId: popupId);
+  }
+
+  ///Get Popup Image
+  ///@param popup_id
+  @GET(path: '/api/v1/back-office/popups/{popup_id}/popup-image')
+  Future<chopper.Response> _apiV1BackOfficePopupsPopupIdPopupImageGet({
+    @Path('popup_id') required String? popupId,
   });
 
   ///Redeem With Scan Qr Code
@@ -524,6 +1758,60 @@ abstract class Walkwingapi extends ChopperService {
   Future<chopper.Response> _apiV1BackOfficeRedeemCodePost({
     @Body() required RedeemWithCode? body,
   });
+
+  ///Get Daily Mission
+  Future<chopper.Response<StepMission>>
+  apiV1BackOfficeSettingsDailyMissionGet() {
+    generatedMapping.putIfAbsent(
+      StepMission,
+      () => StepMission.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeSettingsDailyMissionGet();
+  }
+
+  ///Get Daily Mission
+  @GET(path: '/api/v1/back-office/settings/daily-mission')
+  Future<chopper.Response<StepMission>>
+  _apiV1BackOfficeSettingsDailyMissionGet();
+
+  ///Update Daily Mission
+  Future<chopper.Response<StepMission>> apiV1BackOfficeSettingsDailyMissionPut({
+    required CreateStepMission? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      StepMission,
+      () => StepMission.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeSettingsDailyMissionPut(body: body);
+  }
+
+  ///Update Daily Mission
+  @PUT(path: '/api/v1/back-office/settings/daily-mission', optionalBody: true)
+  Future<chopper.Response<StepMission>>
+  _apiV1BackOfficeSettingsDailyMissionPut({
+    @Body() required CreateStepMission? body,
+  });
+
+  ///Setup Daily Mission
+  Future<chopper.Response<StepMission>>
+  apiV1BackOfficeSettingsDailyMissionSetupPost() {
+    generatedMapping.putIfAbsent(
+      StepMission,
+      () => StepMission.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeSettingsDailyMissionSetupPost();
+  }
+
+  ///Setup Daily Mission
+  @POST(
+    path: '/api/v1/back-office/settings/daily-mission/setup',
+    optionalBody: true,
+  )
+  Future<chopper.Response<StepMission>>
+  _apiV1BackOfficeSettingsDailyMissionSetupPost();
 
   ///Get Shops
   ///@param order_by
@@ -997,6 +2285,240 @@ abstract class Walkwingapi extends ChopperService {
     @Path('role_id') required String? roleId,
   });
 
+  ///Get Shop Item By Id
+  ///@param shop_item_id
+  Future<chopper.Response<ShopItem>> apiV1BackOfficeShopItemsShopItemIdGet({
+    required String? shopItemId,
+  }) {
+    generatedMapping.putIfAbsent(ShopItem, () => ShopItem.fromJsonFactory);
+
+    return _apiV1BackOfficeShopItemsShopItemIdGet(shopItemId: shopItemId);
+  }
+
+  ///Get Shop Item By Id
+  ///@param shop_item_id
+  @GET(path: '/api/v1/back-office/shop-items/{shop_item_id}')
+  Future<chopper.Response<ShopItem>> _apiV1BackOfficeShopItemsShopItemIdGet({
+    @Path('shop_item_id') required String? shopItemId,
+  });
+
+  ///Update Shop Item
+  ///@param shop_item_id
+  Future<chopper.Response<ShopItem>> apiV1BackOfficeShopItemsShopItemIdPut({
+    required String? shopItemId,
+    required BodyUpdateShopItemApiV1BackOfficeShopItemsShopItemIdPut body,
+  }) {
+    generatedMapping.putIfAbsent(ShopItem, () => ShopItem.fromJsonFactory);
+
+    return _apiV1BackOfficeShopItemsShopItemIdPut(
+      shopItemId: shopItemId,
+      body: body,
+    );
+  }
+
+  ///Update Shop Item
+  ///@param shop_item_id
+  @PUT(
+    path: '/api/v1/back-office/shop-items/{shop_item_id}',
+    optionalBody: true,
+  )
+  @Multipart()
+  Future<chopper.Response<ShopItem>> _apiV1BackOfficeShopItemsShopItemIdPut({
+    @Path('shop_item_id') required String? shopItemId,
+    @Part()
+    required BodyUpdateShopItemApiV1BackOfficeShopItemsShopItemIdPut body,
+  });
+
+  ///Delete Shop Item
+  ///@param shop_item_id
+  Future<chopper.Response<ShopItem>> apiV1BackOfficeShopItemsShopItemIdDelete({
+    required String? shopItemId,
+  }) {
+    generatedMapping.putIfAbsent(ShopItem, () => ShopItem.fromJsonFactory);
+
+    return _apiV1BackOfficeShopItemsShopItemIdDelete(shopItemId: shopItemId);
+  }
+
+  ///Delete Shop Item
+  ///@param shop_item_id
+  @DELETE(path: '/api/v1/back-office/shop-items/{shop_item_id}')
+  Future<chopper.Response<ShopItem>> _apiV1BackOfficeShopItemsShopItemIdDelete({
+    @Path('shop_item_id') required String? shopItemId,
+  });
+
+  ///Get Shop Item Image
+  ///@param shop_item_id
+  Future<chopper.Response> apiV1BackOfficeShopItemsShopItemIdShopItemImageGet({
+    required String? shopItemId,
+  }) {
+    return _apiV1BackOfficeShopItemsShopItemIdShopItemImageGet(
+      shopItemId: shopItemId,
+    );
+  }
+
+  ///Get Shop Item Image
+  ///@param shop_item_id
+  @GET(path: '/api/v1/back-office/shop-items/{shop_item_id}/shop-item-image')
+  Future<chopper.Response> _apiV1BackOfficeShopItemsShopItemIdShopItemImageGet({
+    @Path('shop_item_id') required String? shopItemId,
+  });
+
+  ///Get Tags
+  ///@param tag_type
+  ///@param page Page number
+  ///@param size
+  Future<chopper.Response<CustomizedPageTag>> apiV1BackOfficeTagsGet({
+    required enums.ApiV1BackOfficeTagsGetTagType? tagType,
+    int? page,
+    int? size,
+  }) {
+    generatedMapping.putIfAbsent(
+      CustomizedPageTag,
+      () => CustomizedPageTag.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeTagsGet(
+      tagType: tagType?.value?.toString(),
+      page: page,
+      size: size,
+    );
+  }
+
+  ///Get Tags
+  ///@param tag_type
+  ///@param page Page number
+  ///@param size
+  @GET(path: '/api/v1/back-office/tags')
+  Future<chopper.Response<CustomizedPageTag>> _apiV1BackOfficeTagsGet({
+    @Query('tag_type') required String? tagType,
+    @Query('page') int? page,
+    @Query('size') int? size,
+  });
+
+  ///Create Tag
+  Future<chopper.Response<Tag>> apiV1BackOfficeTagsPost({
+    required CreateOrUpdateTag? body,
+  }) {
+    generatedMapping.putIfAbsent(Tag, () => Tag.fromJsonFactory);
+
+    return _apiV1BackOfficeTagsPost(body: body);
+  }
+
+  ///Create Tag
+  @POST(path: '/api/v1/back-office/tags', optionalBody: true)
+  Future<chopper.Response<Tag>> _apiV1BackOfficeTagsPost({
+    @Body() required CreateOrUpdateTag? body,
+  });
+
+  ///Get Tag By Id
+  ///@param tag_id
+  Future<chopper.Response<Tag>> apiV1BackOfficeTagsTagIdGet({
+    required String? tagId,
+  }) {
+    generatedMapping.putIfAbsent(Tag, () => Tag.fromJsonFactory);
+
+    return _apiV1BackOfficeTagsTagIdGet(tagId: tagId);
+  }
+
+  ///Get Tag By Id
+  ///@param tag_id
+  @GET(path: '/api/v1/back-office/tags/{tag_id}')
+  Future<chopper.Response<Tag>> _apiV1BackOfficeTagsTagIdGet({
+    @Path('tag_id') required String? tagId,
+  });
+
+  ///Update Tag
+  ///@param tag_id
+  Future<chopper.Response<Tag>> apiV1BackOfficeTagsTagIdPut({
+    required String? tagId,
+    required CreateOrUpdateTag? body,
+  }) {
+    generatedMapping.putIfAbsent(Tag, () => Tag.fromJsonFactory);
+
+    return _apiV1BackOfficeTagsTagIdPut(tagId: tagId, body: body);
+  }
+
+  ///Update Tag
+  ///@param tag_id
+  @PUT(path: '/api/v1/back-office/tags/{tag_id}', optionalBody: true)
+  Future<chopper.Response<Tag>> _apiV1BackOfficeTagsTagIdPut({
+    @Path('tag_id') required String? tagId,
+    @Body() required CreateOrUpdateTag? body,
+  });
+
+  ///Delete Tag
+  ///@param tag_id
+  Future<chopper.Response<Tag>> apiV1BackOfficeTagsTagIdDelete({
+    required String? tagId,
+  }) {
+    generatedMapping.putIfAbsent(Tag, () => Tag.fromJsonFactory);
+
+    return _apiV1BackOfficeTagsTagIdDelete(tagId: tagId);
+  }
+
+  ///Delete Tag
+  ///@param tag_id
+  @DELETE(path: '/api/v1/back-office/tags/{tag_id}')
+  Future<chopper.Response<Tag>> _apiV1BackOfficeTagsTagIdDelete({
+    @Path('tag_id') required String? tagId,
+  });
+
+  ///Get Term And Condition
+  Future<chopper.Response<TermAndCondition>>
+  apiV1BackOfficeTermAndConditionsGet() {
+    generatedMapping.putIfAbsent(
+      TermAndCondition,
+      () => TermAndCondition.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeTermAndConditionsGet();
+  }
+
+  ///Get Term And Condition
+  @GET(path: '/api/v1/back-office/term-and-conditions')
+  Future<chopper.Response<TermAndCondition>>
+  _apiV1BackOfficeTermAndConditionsGet();
+
+  ///Update Term And Condition
+  Future<chopper.Response<TermAndCondition>>
+  apiV1BackOfficeTermAndConditionsPut({
+    required CreateOrUpdateTermAndCondition? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      TermAndCondition,
+      () => TermAndCondition.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeTermAndConditionsPut(body: body);
+  }
+
+  ///Update Term And Condition
+  @PUT(path: '/api/v1/back-office/term-and-conditions', optionalBody: true)
+  Future<chopper.Response<TermAndCondition>>
+  _apiV1BackOfficeTermAndConditionsPut({
+    @Body() required CreateOrUpdateTermAndCondition? body,
+  });
+
+  ///Setup Term And Condition
+  Future<chopper.Response<TermAndCondition>>
+  apiV1BackOfficeTermAndConditionsPost({
+    required CreateOrUpdateTermAndCondition? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      TermAndCondition,
+      () => TermAndCondition.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeTermAndConditionsPost(body: body);
+  }
+
+  ///Setup Term And Condition
+  @POST(path: '/api/v1/back-office/term-and-conditions', optionalBody: true)
+  Future<chopper.Response<TermAndCondition>>
+  _apiV1BackOfficeTermAndConditionsPost({
+    @Body() required CreateOrUpdateTermAndCondition? body,
+  });
+
   ///Get Users
   ///@param first_name
   ///@param last_name
@@ -1105,1233 +2627,6 @@ abstract class Walkwingapi extends ChopperService {
   @DELETE(path: '/api/v1/back-office/users/{user_id}')
   Future<chopper.Response<User>> _apiV1BackOfficeUsersUserIdDelete({
     @Path('user_id') required String? userId,
-  });
-
-  ///Get Highlights
-  ///@param page Page number
-  ///@param size
-  Future<chopper.Response<CustomizedPageHighlight>>
-  apiV1BackOfficeHighlightsGet({int? page, int? size}) {
-    generatedMapping.putIfAbsent(
-      CustomizedPageHighlight,
-      () => CustomizedPageHighlight.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeHighlightsGet(page: page, size: size);
-  }
-
-  ///Get Highlights
-  ///@param page Page number
-  ///@param size
-  @GET(path: '/api/v1/back-office/highlights')
-  Future<chopper.Response<CustomizedPageHighlight>>
-  _apiV1BackOfficeHighlightsGet({
-    @Query('page') int? page,
-    @Query('size') int? size,
-  });
-
-  ///Create Highlight
-  Future<chopper.Response<Highlight>> apiV1BackOfficeHighlightsPost({
-    required CreateOrUpdateHighlight? body,
-  }) {
-    generatedMapping.putIfAbsent(Highlight, () => Highlight.fromJsonFactory);
-
-    return _apiV1BackOfficeHighlightsPost(body: body);
-  }
-
-  ///Create Highlight
-  @POST(path: '/api/v1/back-office/highlights', optionalBody: true)
-  Future<chopper.Response<Highlight>> _apiV1BackOfficeHighlightsPost({
-    @Body() required CreateOrUpdateHighlight? body,
-  });
-
-  ///Get Highlight By Id
-  ///@param highlight_id
-  Future<chopper.Response<Highlight>> apiV1BackOfficeHighlightsHighlightIdGet({
-    required Object? highlightId,
-  }) {
-    generatedMapping.putIfAbsent(Highlight, () => Highlight.fromJsonFactory);
-
-    return _apiV1BackOfficeHighlightsHighlightIdGet(highlightId: highlightId);
-  }
-
-  ///Get Highlight By Id
-  ///@param highlight_id
-  @GET(path: '/api/v1/back-office/highlights/{highlight_id}')
-  Future<chopper.Response<Highlight>> _apiV1BackOfficeHighlightsHighlightIdGet({
-    @Path('highlight_id') required Object? highlightId,
-  });
-
-  ///Update Highlight
-  ///@param highlight_id
-  Future<chopper.Response<Highlight>> apiV1BackOfficeHighlightsHighlightIdPut({
-    required String? highlightId,
-    required CreateOrUpdateHighlight? body,
-  }) {
-    generatedMapping.putIfAbsent(Highlight, () => Highlight.fromJsonFactory);
-
-    return _apiV1BackOfficeHighlightsHighlightIdPut(
-      highlightId: highlightId,
-      body: body,
-    );
-  }
-
-  ///Update Highlight
-  ///@param highlight_id
-  @PUT(
-    path: '/api/v1/back-office/highlights/{highlight_id}',
-    optionalBody: true,
-  )
-  Future<chopper.Response<Highlight>> _apiV1BackOfficeHighlightsHighlightIdPut({
-    @Path('highlight_id') required String? highlightId,
-    @Body() required CreateOrUpdateHighlight? body,
-  });
-
-  ///Delete Highlight
-  ///@param highlight_id
-  Future<chopper.Response<Highlight>>
-  apiV1BackOfficeHighlightsHighlightIdDelete({required String? highlightId}) {
-    generatedMapping.putIfAbsent(Highlight, () => Highlight.fromJsonFactory);
-
-    return _apiV1BackOfficeHighlightsHighlightIdDelete(
-      highlightId: highlightId,
-    );
-  }
-
-  ///Delete Highlight
-  ///@param highlight_id
-  @DELETE(path: '/api/v1/back-office/highlights/{highlight_id}')
-  Future<chopper.Response<Highlight>>
-  _apiV1BackOfficeHighlightsHighlightIdDelete({
-    @Path('highlight_id') required String? highlightId,
-  });
-
-  ///Get Highlight Image
-  ///@param highlight_id
-  Future<chopper.Response>
-  apiV1BackOfficeHighlightsHighlightIdHighlightImageGet({
-    required String? highlightId,
-  }) {
-    return _apiV1BackOfficeHighlightsHighlightIdHighlightImageGet(
-      highlightId: highlightId,
-    );
-  }
-
-  ///Get Highlight Image
-  ///@param highlight_id
-  @GET(path: '/api/v1/back-office/highlights/{highlight_id}/highlight-image')
-  Future<chopper.Response>
-  _apiV1BackOfficeHighlightsHighlightIdHighlightImageGet({
-    @Path('highlight_id') required String? highlightId,
-  });
-
-  ///Update Gashapon Reward
-  ///@param gashapon_reward_id
-  Future<chopper.Response<GashaponReward>>
-  apiV1BackOfficeGashaponRewardsGashaponRewardIdPut({
-    required String? gashaponRewardId,
-    required UpdateGashaponReward? body,
-  }) {
-    generatedMapping.putIfAbsent(
-      GashaponReward,
-      () => GashaponReward.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeGashaponRewardsGashaponRewardIdPut(
-      gashaponRewardId: gashaponRewardId,
-      body: body,
-    );
-  }
-
-  ///Update Gashapon Reward
-  ///@param gashapon_reward_id
-  @PUT(
-    path: '/api/v1/back-office/gashapon-rewards/{gashapon_reward_id}',
-    optionalBody: true,
-  )
-  Future<chopper.Response<GashaponReward>>
-  _apiV1BackOfficeGashaponRewardsGashaponRewardIdPut({
-    @Path('gashapon_reward_id') required String? gashaponRewardId,
-    @Body() required UpdateGashaponReward? body,
-  });
-
-  ///Delete Gashapon Reward
-  ///@param gashapon_reward_id
-  Future<chopper.Response<GashaponReward>>
-  apiV1BackOfficeGashaponRewardsGashaponRewardIdDelete({
-    required String? gashaponRewardId,
-  }) {
-    generatedMapping.putIfAbsent(
-      GashaponReward,
-      () => GashaponReward.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeGashaponRewardsGashaponRewardIdDelete(
-      gashaponRewardId: gashaponRewardId,
-    );
-  }
-
-  ///Delete Gashapon Reward
-  ///@param gashapon_reward_id
-  @DELETE(path: '/api/v1/back-office/gashapon-rewards/{gashapon_reward_id}')
-  Future<chopper.Response<GashaponReward>>
-  _apiV1BackOfficeGashaponRewardsGashaponRewardIdDelete({
-    @Path('gashapon_reward_id') required String? gashaponRewardId,
-  });
-
-  ///Get Banners
-  ///@param page Page number
-  ///@param size
-  Future<chopper.Response<CustomizedPageBanner>> apiV1BackOfficeBannersGet({
-    int? page,
-    int? size,
-  }) {
-    generatedMapping.putIfAbsent(
-      CustomizedPageBanner,
-      () => CustomizedPageBanner.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeBannersGet(page: page, size: size);
-  }
-
-  ///Get Banners
-  ///@param page Page number
-  ///@param size
-  @GET(path: '/api/v1/back-office/banners')
-  Future<chopper.Response<CustomizedPageBanner>> _apiV1BackOfficeBannersGet({
-    @Query('page') int? page,
-    @Query('size') int? size,
-  });
-
-  ///Create Banner
-  Future<chopper.Response<Banner>> apiV1BackOfficeBannersPost({
-    required BodyCreateBannerApiV1BackOfficeBannersPost body,
-  }) {
-    generatedMapping.putIfAbsent(Banner, () => Banner.fromJsonFactory);
-
-    return _apiV1BackOfficeBannersPost(body: body);
-  }
-
-  ///Create Banner
-  @POST(path: '/api/v1/back-office/banners', optionalBody: true)
-  @Multipart()
-  Future<chopper.Response<Banner>> _apiV1BackOfficeBannersPost({
-    @Part() required BodyCreateBannerApiV1BackOfficeBannersPost body,
-  });
-
-  ///Get Banner By Id
-  ///@param banner_id
-  Future<chopper.Response<Banner>> apiV1BackOfficeBannersBannerIdGet({
-    required String? bannerId,
-  }) {
-    generatedMapping.putIfAbsent(Banner, () => Banner.fromJsonFactory);
-
-    return _apiV1BackOfficeBannersBannerIdGet(bannerId: bannerId);
-  }
-
-  ///Get Banner By Id
-  ///@param banner_id
-  @GET(path: '/api/v1/back-office/banners/{banner_id}')
-  Future<chopper.Response<Banner>> _apiV1BackOfficeBannersBannerIdGet({
-    @Path('banner_id') required String? bannerId,
-  });
-
-  ///Update Banner
-  ///@param banner_id
-  Future<chopper.Response<Banner>> apiV1BackOfficeBannersBannerIdPut({
-    required String? bannerId,
-    required BodyUpdateBannerApiV1BackOfficeBannersBannerIdPut body,
-  }) {
-    generatedMapping.putIfAbsent(Banner, () => Banner.fromJsonFactory);
-
-    return _apiV1BackOfficeBannersBannerIdPut(bannerId: bannerId, body: body);
-  }
-
-  ///Update Banner
-  ///@param banner_id
-  @PUT(path: '/api/v1/back-office/banners/{banner_id}', optionalBody: true)
-  @Multipart()
-  Future<chopper.Response<Banner>> _apiV1BackOfficeBannersBannerIdPut({
-    @Path('banner_id') required String? bannerId,
-    @Part() required BodyUpdateBannerApiV1BackOfficeBannersBannerIdPut body,
-  });
-
-  ///Delete Banner
-  ///@param banner_id
-  Future<chopper.Response<Banner>> apiV1BackOfficeBannersBannerIdDelete({
-    required String? bannerId,
-  }) {
-    generatedMapping.putIfAbsent(Banner, () => Banner.fromJsonFactory);
-
-    return _apiV1BackOfficeBannersBannerIdDelete(bannerId: bannerId);
-  }
-
-  ///Delete Banner
-  ///@param banner_id
-  @DELETE(path: '/api/v1/back-office/banners/{banner_id}')
-  Future<chopper.Response<Banner>> _apiV1BackOfficeBannersBannerIdDelete({
-    @Path('banner_id') required String? bannerId,
-  });
-
-  ///Get Banner Image File
-  ///@param banner_id
-  Future<chopper.Response> apiV1BackOfficeBannersBannerIdBannerImageGet({
-    required String? bannerId,
-  }) {
-    return _apiV1BackOfficeBannersBannerIdBannerImageGet(bannerId: bannerId);
-  }
-
-  ///Get Banner Image File
-  ///@param banner_id
-  @GET(path: '/api/v1/back-office/banners/{banner_id}/banner-image')
-  Future<chopper.Response> _apiV1BackOfficeBannersBannerIdBannerImageGet({
-    @Path('banner_id') required String? bannerId,
-  });
-
-  ///Get Term And Condition
-  Future<chopper.Response<TermAndCondition>>
-  apiV1BackOfficeTermAndConditionsGet() {
-    generatedMapping.putIfAbsent(
-      TermAndCondition,
-      () => TermAndCondition.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeTermAndConditionsGet();
-  }
-
-  ///Get Term And Condition
-  @GET(path: '/api/v1/back-office/term-and-conditions')
-  Future<chopper.Response<TermAndCondition>>
-  _apiV1BackOfficeTermAndConditionsGet();
-
-  ///Update Term And Condition
-  Future<chopper.Response<TermAndCondition>>
-  apiV1BackOfficeTermAndConditionsPut({
-    required CreateOrUpdateTermAndCondition? body,
-  }) {
-    generatedMapping.putIfAbsent(
-      TermAndCondition,
-      () => TermAndCondition.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeTermAndConditionsPut(body: body);
-  }
-
-  ///Update Term And Condition
-  @PUT(path: '/api/v1/back-office/term-and-conditions', optionalBody: true)
-  Future<chopper.Response<TermAndCondition>>
-  _apiV1BackOfficeTermAndConditionsPut({
-    @Body() required CreateOrUpdateTermAndCondition? body,
-  });
-
-  ///Setup Term And Condition
-  Future<chopper.Response<TermAndCondition>>
-  apiV1BackOfficeTermAndConditionsPost({
-    required CreateOrUpdateTermAndCondition? body,
-  }) {
-    generatedMapping.putIfAbsent(
-      TermAndCondition,
-      () => TermAndCondition.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeTermAndConditionsPost(body: body);
-  }
-
-  ///Setup Term And Condition
-  @POST(path: '/api/v1/back-office/term-and-conditions', optionalBody: true)
-  Future<chopper.Response<TermAndCondition>>
-  _apiV1BackOfficeTermAndConditionsPost({
-    @Body() required CreateOrUpdateTermAndCondition? body,
-  });
-
-  ///Get Gashapon Machines
-  ///@param page Page number
-  ///@param size
-  Future<chopper.Response<CustomizedPageGashaponMachine>>
-  apiV1BackOfficeGashaponMachinesGet({int? page, int? size}) {
-    generatedMapping.putIfAbsent(
-      CustomizedPageGashaponMachine,
-      () => CustomizedPageGashaponMachine.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeGashaponMachinesGet(page: page, size: size);
-  }
-
-  ///Get Gashapon Machines
-  ///@param page Page number
-  ///@param size
-  @GET(path: '/api/v1/back-office/gashapon-machines')
-  Future<chopper.Response<CustomizedPageGashaponMachine>>
-  _apiV1BackOfficeGashaponMachinesGet({
-    @Query('page') int? page,
-    @Query('size') int? size,
-  });
-
-  ///Create Gashapon Machine
-  Future<chopper.Response<GashaponMachine>>
-  apiV1BackOfficeGashaponMachinesPost({
-    required BodyCreateGashaponMachineApiV1BackOfficeGashaponMachinesPost body,
-  }) {
-    generatedMapping.putIfAbsent(
-      GashaponMachine,
-      () => GashaponMachine.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeGashaponMachinesPost(body: body);
-  }
-
-  ///Create Gashapon Machine
-  @POST(path: '/api/v1/back-office/gashapon-machines', optionalBody: true)
-  @Multipart()
-  Future<chopper.Response<GashaponMachine>>
-  _apiV1BackOfficeGashaponMachinesPost({
-    @Part()
-    required BodyCreateGashaponMachineApiV1BackOfficeGashaponMachinesPost body,
-  });
-
-  ///Get Gashapon Machine By Id
-  ///@param gashapon_machine_id
-  Future<chopper.Response<GashaponMachine>>
-  apiV1BackOfficeGashaponMachinesGashaponMachineIdGet({
-    required String? gashaponMachineId,
-  }) {
-    generatedMapping.putIfAbsent(
-      GashaponMachine,
-      () => GashaponMachine.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeGashaponMachinesGashaponMachineIdGet(
-      gashaponMachineId: gashaponMachineId,
-    );
-  }
-
-  ///Get Gashapon Machine By Id
-  ///@param gashapon_machine_id
-  @GET(path: '/api/v1/back-office/gashapon-machines/{gashapon_machine_id}')
-  Future<chopper.Response<GashaponMachine>>
-  _apiV1BackOfficeGashaponMachinesGashaponMachineIdGet({
-    @Path('gashapon_machine_id') required String? gashaponMachineId,
-  });
-
-  ///Update Gashapon Machine
-  ///@param gashapon_machine_id
-  ///@param delete_gashapon_machine_image
-  Future<chopper.Response<GashaponMachine>>
-  apiV1BackOfficeGashaponMachinesGashaponMachineIdPut({
-    required String? gashaponMachineId,
-    bool? deleteGashaponMachineImage,
-    required BodyUpdateGashaponMachineApiV1BackOfficeGashaponMachinesGashaponMachineIdPut
-    body,
-  }) {
-    generatedMapping.putIfAbsent(
-      GashaponMachine,
-      () => GashaponMachine.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeGashaponMachinesGashaponMachineIdPut(
-      gashaponMachineId: gashaponMachineId,
-      deleteGashaponMachineImage: deleteGashaponMachineImage,
-      body: body,
-    );
-  }
-
-  ///Update Gashapon Machine
-  ///@param gashapon_machine_id
-  ///@param delete_gashapon_machine_image
-  @PUT(
-    path: '/api/v1/back-office/gashapon-machines/{gashapon_machine_id}',
-    optionalBody: true,
-  )
-  @Multipart()
-  Future<chopper.Response<GashaponMachine>>
-  _apiV1BackOfficeGashaponMachinesGashaponMachineIdPut({
-    @Path('gashapon_machine_id') required String? gashaponMachineId,
-    @Query('delete_gashapon_machine_image') bool? deleteGashaponMachineImage,
-    @Part()
-    required BodyUpdateGashaponMachineApiV1BackOfficeGashaponMachinesGashaponMachineIdPut
-    body,
-  });
-
-  ///Delete Gashapon Machine
-  ///@param gashapon_machine_id
-  Future<chopper.Response<GashaponMachine>>
-  apiV1BackOfficeGashaponMachinesGashaponMachineIdDelete({
-    required String? gashaponMachineId,
-  }) {
-    generatedMapping.putIfAbsent(
-      GashaponMachine,
-      () => GashaponMachine.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeGashaponMachinesGashaponMachineIdDelete(
-      gashaponMachineId: gashaponMachineId,
-    );
-  }
-
-  ///Delete Gashapon Machine
-  ///@param gashapon_machine_id
-  @DELETE(path: '/api/v1/back-office/gashapon-machines/{gashapon_machine_id}')
-  Future<chopper.Response<GashaponMachine>>
-  _apiV1BackOfficeGashaponMachinesGashaponMachineIdDelete({
-    @Path('gashapon_machine_id') required String? gashaponMachineId,
-  });
-
-  ///Get Gashapon Machine Image
-  ///@param gashapon_machine_id
-  Future<chopper.Response>
-  apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponMachineImageGet({
-    required String? gashaponMachineId,
-  }) {
-    return _apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponMachineImageGet(
-      gashaponMachineId: gashaponMachineId,
-    );
-  }
-
-  ///Get Gashapon Machine Image
-  ///@param gashapon_machine_id
-  @GET(
-    path:
-        '/api/v1/back-office/gashapon-machines/{gashapon_machine_id}/gashapon-machine-image',
-  )
-  Future<chopper.Response>
-  _apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponMachineImageGet({
-    @Path('gashapon_machine_id') required String? gashaponMachineId,
-  });
-
-  ///Get Gashapon Rewards
-  ///@param gashapon_machine_id
-  Future<chopper.Response<List<GashaponRewardWithChancePercentage>>>
-  apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsGet({
-    required String? gashaponMachineId,
-  }) {
-    generatedMapping.putIfAbsent(
-      GashaponRewardWithChancePercentage,
-      () => GashaponRewardWithChancePercentage.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsGet(
-      gashaponMachineId: gashaponMachineId,
-    );
-  }
-
-  ///Get Gashapon Rewards
-  ///@param gashapon_machine_id
-  @GET(
-    path:
-        '/api/v1/back-office/gashapon-machines/{gashapon_machine_id}/gashapon-rewards',
-  )
-  Future<chopper.Response<List<GashaponRewardWithChancePercentage>>>
-  _apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsGet({
-    @Path('gashapon_machine_id') required String? gashaponMachineId,
-  });
-
-  ///Create Gashapon Reward
-  ///@param gashapon_machine_id
-  Future<chopper.Response<GashaponRewardWithChancePercentage>>
-  apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsPost({
-    required String? gashaponMachineId,
-    required CreateGashaponReward? body,
-  }) {
-    generatedMapping.putIfAbsent(
-      GashaponRewardWithChancePercentage,
-      () => GashaponRewardWithChancePercentage.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsPost(
-      gashaponMachineId: gashaponMachineId,
-      body: body,
-    );
-  }
-
-  ///Create Gashapon Reward
-  ///@param gashapon_machine_id
-  @POST(
-    path:
-        '/api/v1/back-office/gashapon-machines/{gashapon_machine_id}/gashapon-rewards',
-    optionalBody: true,
-  )
-  Future<chopper.Response<GashaponRewardWithChancePercentage>>
-  _apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsPost({
-    @Path('gashapon_machine_id') required String? gashaponMachineId,
-    @Body() required CreateGashaponReward? body,
-  });
-
-  ///Get Gashapon Rewards List Options
-  ///@param gashapon_machine_id
-  Future<chopper.Response<List<GashaponReward>>>
-  apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsListGet({
-    required String? gashaponMachineId,
-  }) {
-    generatedMapping.putIfAbsent(
-      GashaponReward,
-      () => GashaponReward.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsListGet(
-      gashaponMachineId: gashaponMachineId,
-    );
-  }
-
-  ///Get Gashapon Rewards List Options
-  ///@param gashapon_machine_id
-  @GET(
-    path:
-        '/api/v1/back-office/gashapon-machines/{gashapon_machine_id}/gashapon-rewards/list',
-  )
-  Future<chopper.Response<List<GashaponReward>>>
-  _apiV1BackOfficeGashaponMachinesGashaponMachineIdGashaponRewardsListGet({
-    @Path('gashapon_machine_id') required String? gashaponMachineId,
-  });
-
-  ///Sign Up
-  Future<chopper.Response<BackOfficeUser>> apiV1BackOfficeAuthSignUpPost({
-    required BackOfficeUserSignUp? body,
-  }) {
-    generatedMapping.putIfAbsent(
-      BackOfficeUser,
-      () => BackOfficeUser.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeAuthSignUpPost(body: body);
-  }
-
-  ///Sign Up
-  @POST(path: '/api/v1/back-office/auth/sign-up', optionalBody: true)
-  Future<chopper.Response<BackOfficeUser>> _apiV1BackOfficeAuthSignUpPost({
-    @Body() required BackOfficeUserSignUp? body,
-  });
-
-  ///Sign In
-  Future<chopper.Response<BackOfficeUserSignInResponse>>
-  apiV1BackOfficeAuthSignInPost({required BackOfficeUserSignIn? body}) {
-    generatedMapping.putIfAbsent(
-      BackOfficeUserSignInResponse,
-      () => BackOfficeUserSignInResponse.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeAuthSignInPost(body: body);
-  }
-
-  ///Sign In
-  @POST(path: '/api/v1/back-office/auth/sign-in', optionalBody: true)
-  Future<chopper.Response<BackOfficeUserSignInResponse>>
-  _apiV1BackOfficeAuthSignInPost({@Body() required BackOfficeUserSignIn? body});
-
-  ///Refresh Token
-  Future<chopper.Response<AccessTokenResponse>>
-  apiV1BackOfficeAuthRefreshTokenPost({required RefreshToken? body}) {
-    generatedMapping.putIfAbsent(
-      AccessTokenResponse,
-      () => AccessTokenResponse.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeAuthRefreshTokenPost(body: body);
-  }
-
-  ///Refresh Token
-  @POST(path: '/api/v1/back-office/auth/refresh-token', optionalBody: true)
-  Future<chopper.Response<AccessTokenResponse>>
-  _apiV1BackOfficeAuthRefreshTokenPost({@Body() required RefreshToken? body});
-
-  ///Get Me
-  Future<chopper.Response<BackOfficeUser>> apiV1BackOfficeAuthMeGet() {
-    generatedMapping.putIfAbsent(
-      BackOfficeUser,
-      () => BackOfficeUser.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeAuthMeGet();
-  }
-
-  ///Get Me
-  @GET(path: '/api/v1/back-office/auth/me')
-  Future<chopper.Response<BackOfficeUser>> _apiV1BackOfficeAuthMeGet();
-
-  ///Setup Password
-  Future<chopper.Response<BackOfficeUser>>
-  apiV1BackOfficeAuthSetupPasswordPost({
-    required BackOfficeUserSetupPassword? body,
-  }) {
-    generatedMapping.putIfAbsent(
-      BackOfficeUser,
-      () => BackOfficeUser.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeAuthSetupPasswordPost(body: body);
-  }
-
-  ///Setup Password
-  @POST(path: '/api/v1/back-office/auth/setup-password', optionalBody: true)
-  Future<chopper.Response<BackOfficeUser>>
-  _apiV1BackOfficeAuthSetupPasswordPost({
-    @Body() required BackOfficeUserSetupPassword? body,
-  });
-
-  ///Get Gashapon Items
-  ///@param page Page number
-  ///@param size
-  Future<chopper.Response<CustomizedPageGashaponItem>>
-  apiV1BackOfficeGashaponItemsGet({int? page, int? size}) {
-    generatedMapping.putIfAbsent(
-      CustomizedPageGashaponItem,
-      () => CustomizedPageGashaponItem.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeGashaponItemsGet(page: page, size: size);
-  }
-
-  ///Get Gashapon Items
-  ///@param page Page number
-  ///@param size
-  @GET(path: '/api/v1/back-office/gashapon-items')
-  Future<chopper.Response<CustomizedPageGashaponItem>>
-  _apiV1BackOfficeGashaponItemsGet({
-    @Query('page') int? page,
-    @Query('size') int? size,
-  });
-
-  ///Create Gashapon Item
-  Future<chopper.Response<GashaponItem>> apiV1BackOfficeGashaponItemsPost({
-    required BodyCreateGashaponItemApiV1BackOfficeGashaponItemsPost body,
-  }) {
-    generatedMapping.putIfAbsent(
-      GashaponItem,
-      () => GashaponItem.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeGashaponItemsPost(body: body);
-  }
-
-  ///Create Gashapon Item
-  @POST(path: '/api/v1/back-office/gashapon-items', optionalBody: true)
-  @Multipart()
-  Future<chopper.Response<GashaponItem>> _apiV1BackOfficeGashaponItemsPost({
-    @Part()
-    required BodyCreateGashaponItemApiV1BackOfficeGashaponItemsPost body,
-  });
-
-  ///Get Gashapon Item List
-  Future<chopper.Response> apiV1BackOfficeGashaponItemsListGet() {
-    return _apiV1BackOfficeGashaponItemsListGet();
-  }
-
-  ///Get Gashapon Item List
-  @GET(path: '/api/v1/back-office/gashapon-items/list')
-  Future<chopper.Response> _apiV1BackOfficeGashaponItemsListGet();
-
-  ///Get Gashapon Item By Id
-  ///@param gashapon_item_id
-  Future<chopper.Response<GashaponItem>>
-  apiV1BackOfficeGashaponItemsGashaponItemIdGet({
-    required String? gashaponItemId,
-  }) {
-    generatedMapping.putIfAbsent(
-      GashaponItem,
-      () => GashaponItem.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeGashaponItemsGashaponItemIdGet(
-      gashaponItemId: gashaponItemId,
-    );
-  }
-
-  ///Get Gashapon Item By Id
-  ///@param gashapon_item_id
-  @GET(path: '/api/v1/back-office/gashapon-items/{gashapon_item_id}')
-  Future<chopper.Response<GashaponItem>>
-  _apiV1BackOfficeGashaponItemsGashaponItemIdGet({
-    @Path('gashapon_item_id') required String? gashaponItemId,
-  });
-
-  ///Update Gashapon Item
-  ///@param gashapon_item_id
-  ///@param delete_gashapon_item_image
-  Future<chopper.Response<GashaponItem>>
-  apiV1BackOfficeGashaponItemsGashaponItemIdPut({
-    required String? gashaponItemId,
-    bool? deleteGashaponItemImage,
-    required BodyUpdateGashaponItemApiV1BackOfficeGashaponItemsGashaponItemIdPut
-    body,
-  }) {
-    generatedMapping.putIfAbsent(
-      GashaponItem,
-      () => GashaponItem.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeGashaponItemsGashaponItemIdPut(
-      gashaponItemId: gashaponItemId,
-      deleteGashaponItemImage: deleteGashaponItemImage,
-      body: body,
-    );
-  }
-
-  ///Update Gashapon Item
-  ///@param gashapon_item_id
-  ///@param delete_gashapon_item_image
-  @PUT(
-    path: '/api/v1/back-office/gashapon-items/{gashapon_item_id}',
-    optionalBody: true,
-  )
-  @Multipart()
-  Future<chopper.Response<GashaponItem>>
-  _apiV1BackOfficeGashaponItemsGashaponItemIdPut({
-    @Path('gashapon_item_id') required String? gashaponItemId,
-    @Query('delete_gashapon_item_image') bool? deleteGashaponItemImage,
-    @Part()
-    required BodyUpdateGashaponItemApiV1BackOfficeGashaponItemsGashaponItemIdPut
-    body,
-  });
-
-  ///Delete Gashapon Item
-  ///@param gashapon_item_id
-  Future<chopper.Response<GashaponItem>>
-  apiV1BackOfficeGashaponItemsGashaponItemIdDelete({
-    required String? gashaponItemId,
-  }) {
-    generatedMapping.putIfAbsent(
-      GashaponItem,
-      () => GashaponItem.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeGashaponItemsGashaponItemIdDelete(
-      gashaponItemId: gashaponItemId,
-    );
-  }
-
-  ///Delete Gashapon Item
-  ///@param gashapon_item_id
-  @DELETE(path: '/api/v1/back-office/gashapon-items/{gashapon_item_id}')
-  Future<chopper.Response<GashaponItem>>
-  _apiV1BackOfficeGashaponItemsGashaponItemIdDelete({
-    @Path('gashapon_item_id') required String? gashaponItemId,
-  });
-
-  ///Get Gashapon Item Image
-  ///@param gashapon_item_id
-  Future<chopper.Response>
-  apiV1BackOfficeGashaponItemsGashaponItemIdGashaponItemImageGet({
-    required String? gashaponItemId,
-  }) {
-    return _apiV1BackOfficeGashaponItemsGashaponItemIdGashaponItemImageGet(
-      gashaponItemId: gashaponItemId,
-    );
-  }
-
-  ///Get Gashapon Item Image
-  ///@param gashapon_item_id
-  @GET(
-    path:
-        '/api/v1/back-office/gashapon-items/{gashapon_item_id}/gashapon-item-image',
-  )
-  Future<chopper.Response>
-  _apiV1BackOfficeGashaponItemsGashaponItemIdGashaponItemImageGet({
-    @Path('gashapon_item_id') required String? gashaponItemId,
-  });
-
-  ///Get Introductions
-  ///@param page Page number
-  ///@param size
-  Future<chopper.Response<CustomizedPageIntroduction>>
-  apiV1BackOfficeIntroductionsGet({int? page, int? size}) {
-    generatedMapping.putIfAbsent(
-      CustomizedPageIntroduction,
-      () => CustomizedPageIntroduction.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeIntroductionsGet(page: page, size: size);
-  }
-
-  ///Get Introductions
-  ///@param page Page number
-  ///@param size
-  @GET(path: '/api/v1/back-office/introductions')
-  Future<chopper.Response<CustomizedPageIntroduction>>
-  _apiV1BackOfficeIntroductionsGet({
-    @Query('page') int? page,
-    @Query('size') int? size,
-  });
-
-  ///Create Introduction
-  Future<chopper.Response<Introduction>> apiV1BackOfficeIntroductionsPost({
-    required BodyCreateIntroductionApiV1BackOfficeIntroductionsPost body,
-  }) {
-    generatedMapping.putIfAbsent(
-      Introduction,
-      () => Introduction.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeIntroductionsPost(body: body);
-  }
-
-  ///Create Introduction
-  @POST(path: '/api/v1/back-office/introductions', optionalBody: true)
-  @Multipart()
-  Future<chopper.Response<Introduction>> _apiV1BackOfficeIntroductionsPost({
-    @Part()
-    required BodyCreateIntroductionApiV1BackOfficeIntroductionsPost body,
-  });
-
-  ///Get Introduction By Id
-  ///@param introduction_id
-  Future<chopper.Response<Introduction>>
-  apiV1BackOfficeIntroductionsIntroductionIdGet({
-    required String? introductionId,
-  }) {
-    generatedMapping.putIfAbsent(
-      Introduction,
-      () => Introduction.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeIntroductionsIntroductionIdGet(
-      introductionId: introductionId,
-    );
-  }
-
-  ///Get Introduction By Id
-  ///@param introduction_id
-  @GET(path: '/api/v1/back-office/introductions/{introduction_id}')
-  Future<chopper.Response<Introduction>>
-  _apiV1BackOfficeIntroductionsIntroductionIdGet({
-    @Path('introduction_id') required String? introductionId,
-  });
-
-  ///Update Introduction
-  ///@param introduction_id
-  Future<chopper.Response<Introduction>>
-  apiV1BackOfficeIntroductionsIntroductionIdPut({
-    required String? introductionId,
-    required BodyUpdateIntroductionApiV1BackOfficeIntroductionsIntroductionIdPut
-    body,
-  }) {
-    generatedMapping.putIfAbsent(
-      Introduction,
-      () => Introduction.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeIntroductionsIntroductionIdPut(
-      introductionId: introductionId,
-      body: body,
-    );
-  }
-
-  ///Update Introduction
-  ///@param introduction_id
-  @PUT(
-    path: '/api/v1/back-office/introductions/{introduction_id}',
-    optionalBody: true,
-  )
-  @Multipart()
-  Future<chopper.Response<Introduction>>
-  _apiV1BackOfficeIntroductionsIntroductionIdPut({
-    @Path('introduction_id') required String? introductionId,
-    @Part()
-    required BodyUpdateIntroductionApiV1BackOfficeIntroductionsIntroductionIdPut
-    body,
-  });
-
-  ///Delete Introduction
-  ///@param introduction_id
-  Future<chopper.Response<Introduction>>
-  apiV1BackOfficeIntroductionsIntroductionIdDelete({
-    required String? introductionId,
-  }) {
-    generatedMapping.putIfAbsent(
-      Introduction,
-      () => Introduction.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeIntroductionsIntroductionIdDelete(
-      introductionId: introductionId,
-    );
-  }
-
-  ///Delete Introduction
-  ///@param introduction_id
-  @DELETE(path: '/api/v1/back-office/introductions/{introduction_id}')
-  Future<chopper.Response<Introduction>>
-  _apiV1BackOfficeIntroductionsIntroductionIdDelete({
-    @Path('introduction_id') required String? introductionId,
-  });
-
-  ///Get Introduction Image File
-  ///@param introduction_id
-  Future<chopper.Response>
-  apiV1BackOfficeIntroductionsIntroductionIdImageFileGet({
-    required String? introductionId,
-  }) {
-    return _apiV1BackOfficeIntroductionsIntroductionIdImageFileGet(
-      introductionId: introductionId,
-    );
-  }
-
-  ///Get Introduction Image File
-  ///@param introduction_id
-  @GET(path: '/api/v1/back-office/introductions/{introduction_id}/image-file')
-  Future<chopper.Response>
-  _apiV1BackOfficeIntroductionsIntroductionIdImageFileGet({
-    @Path('introduction_id') required String? introductionId,
-  });
-
-  ///Get Introduction Video File
-  ///@param introduction_id
-  Future<chopper.Response>
-  apiV1BackOfficeIntroductionsIntroductionIdVideoFileGet({
-    required String? introductionId,
-  }) {
-    return _apiV1BackOfficeIntroductionsIntroductionIdVideoFileGet(
-      introductionId: introductionId,
-    );
-  }
-
-  ///Get Introduction Video File
-  ///@param introduction_id
-  @GET(path: '/api/v1/back-office/introductions/{introduction_id}/video-file')
-  Future<chopper.Response>
-  _apiV1BackOfficeIntroductionsIntroductionIdVideoFileGet({
-    @Path('introduction_id') required String? introductionId,
-  });
-
-  ///Get Daily Mission
-  Future<chopper.Response<StepMission>>
-  apiV1BackOfficeSettingsDailyMissionGet() {
-    generatedMapping.putIfAbsent(
-      StepMission,
-      () => StepMission.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeSettingsDailyMissionGet();
-  }
-
-  ///Get Daily Mission
-  @GET(path: '/api/v1/back-office/settings/daily-mission')
-  Future<chopper.Response<StepMission>>
-  _apiV1BackOfficeSettingsDailyMissionGet();
-
-  ///Update Daily Mission
-  Future<chopper.Response<StepMission>> apiV1BackOfficeSettingsDailyMissionPut({
-    required CreateStepMission? body,
-  }) {
-    generatedMapping.putIfAbsent(
-      StepMission,
-      () => StepMission.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeSettingsDailyMissionPut(body: body);
-  }
-
-  ///Update Daily Mission
-  @PUT(path: '/api/v1/back-office/settings/daily-mission', optionalBody: true)
-  Future<chopper.Response<StepMission>>
-  _apiV1BackOfficeSettingsDailyMissionPut({
-    @Body() required CreateStepMission? body,
-  });
-
-  ///Setup Daily Mission
-  Future<chopper.Response<StepMission>>
-  apiV1BackOfficeSettingsDailyMissionSetupPost() {
-    generatedMapping.putIfAbsent(
-      StepMission,
-      () => StepMission.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeSettingsDailyMissionSetupPost();
-  }
-
-  ///Setup Daily Mission
-  @POST(
-    path: '/api/v1/back-office/settings/daily-mission/setup',
-    optionalBody: true,
-  )
-  Future<chopper.Response<StepMission>>
-  _apiV1BackOfficeSettingsDailyMissionSetupPost();
-
-  ///Get Back Office Users
-  ///@param page Page number
-  ///@param size
-  Future<chopper.Response<CustomizedPageBackOfficeUser>>
-  apiV1BackOfficeBackOfficeUsersGet({int? page, int? size}) {
-    generatedMapping.putIfAbsent(
-      CustomizedPageBackOfficeUser,
-      () => CustomizedPageBackOfficeUser.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeBackOfficeUsersGet(page: page, size: size);
-  }
-
-  ///Get Back Office Users
-  ///@param page Page number
-  ///@param size
-  @GET(path: '/api/v1/back-office/back-office-users')
-  Future<chopper.Response<CustomizedPageBackOfficeUser>>
-  _apiV1BackOfficeBackOfficeUsersGet({
-    @Query('page') int? page,
-    @Query('size') int? size,
-  });
-
-  ///Create Back Office User
-  Future<chopper.Response<BackOfficeUser>> apiV1BackOfficeBackOfficeUsersPost({
-    required CreateBackOfficeUserInfo? body,
-  }) {
-    generatedMapping.putIfAbsent(
-      BackOfficeUser,
-      () => BackOfficeUser.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeBackOfficeUsersPost(body: body);
-  }
-
-  ///Create Back Office User
-  @POST(path: '/api/v1/back-office/back-office-users', optionalBody: true)
-  Future<chopper.Response<BackOfficeUser>> _apiV1BackOfficeBackOfficeUsersPost({
-    @Body() required CreateBackOfficeUserInfo? body,
-  });
-
-  ///Get Back Office Users List
-  Future<chopper.Response<List<BackOfficeUserListItem>>>
-  apiV1BackOfficeBackOfficeUsersListGet() {
-    generatedMapping.putIfAbsent(
-      BackOfficeUserListItem,
-      () => BackOfficeUserListItem.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeBackOfficeUsersListGet();
-  }
-
-  ///Get Back Office Users List
-  @GET(path: '/api/v1/back-office/back-office-users/list')
-  Future<chopper.Response<List<BackOfficeUserListItem>>>
-  _apiV1BackOfficeBackOfficeUsersListGet();
-
-  ///Get Back Office User By Id
-  ///@param back_office_user_id
-  Future<chopper.Response<BackOfficeUser>>
-  apiV1BackOfficeBackOfficeUsersBackOfficeUserIdGet({
-    required String? backOfficeUserId,
-  }) {
-    generatedMapping.putIfAbsent(
-      BackOfficeUser,
-      () => BackOfficeUser.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeBackOfficeUsersBackOfficeUserIdGet(
-      backOfficeUserId: backOfficeUserId,
-    );
-  }
-
-  ///Get Back Office User By Id
-  ///@param back_office_user_id
-  @GET(path: '/api/v1/back-office/back-office-users/{back_office_user_id}')
-  Future<chopper.Response<BackOfficeUser>>
-  _apiV1BackOfficeBackOfficeUsersBackOfficeUserIdGet({
-    @Path('back_office_user_id') required String? backOfficeUserId,
-  });
-
-  ///Update User
-  ///@param back_office_user_id
-  Future<chopper.Response<BackOfficeUser>>
-  apiV1BackOfficeBackOfficeUsersBackOfficeUserIdPut({
-    required String? backOfficeUserId,
-    required UpdateBackOfficeUserInfo? body,
-  }) {
-    generatedMapping.putIfAbsent(
-      BackOfficeUser,
-      () => BackOfficeUser.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeBackOfficeUsersBackOfficeUserIdPut(
-      backOfficeUserId: backOfficeUserId,
-      body: body,
-    );
-  }
-
-  ///Update User
-  ///@param back_office_user_id
-  @PUT(
-    path: '/api/v1/back-office/back-office-users/{back_office_user_id}',
-    optionalBody: true,
-  )
-  Future<chopper.Response<BackOfficeUser>>
-  _apiV1BackOfficeBackOfficeUsersBackOfficeUserIdPut({
-    @Path('back_office_user_id') required String? backOfficeUserId,
-    @Body() required UpdateBackOfficeUserInfo? body,
-  });
-
-  ///Delete User
-  ///@param back_office_user_id
-  Future<chopper.Response<BackOfficeUser>>
-  apiV1BackOfficeBackOfficeUsersBackOfficeUserIdDelete({
-    required String? backOfficeUserId,
-  }) {
-    generatedMapping.putIfAbsent(
-      BackOfficeUser,
-      () => BackOfficeUser.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeBackOfficeUsersBackOfficeUserIdDelete(
-      backOfficeUserId: backOfficeUserId,
-    );
-  }
-
-  ///Delete User
-  ///@param back_office_user_id
-  @DELETE(path: '/api/v1/back-office/back-office-users/{back_office_user_id}')
-  Future<chopper.Response<BackOfficeUser>>
-  _apiV1BackOfficeBackOfficeUsersBackOfficeUserIdDelete({
-    @Path('back_office_user_id') required String? backOfficeUserId,
-  });
-
-  ///Reset Password
-  ///@param back_office_user_id
-  Future<chopper.Response<BackOfficeUser>>
-  apiV1BackOfficeBackOfficeUsersBackOfficeUserIdResetPasswordPost({
-    required String? backOfficeUserId,
-    required ResetBackOfficeUserPassword? body,
-  }) {
-    generatedMapping.putIfAbsent(
-      BackOfficeUser,
-      () => BackOfficeUser.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeBackOfficeUsersBackOfficeUserIdResetPasswordPost(
-      backOfficeUserId: backOfficeUserId,
-      body: body,
-    );
-  }
-
-  ///Reset Password
-  ///@param back_office_user_id
-  @POST(
-    path:
-        '/api/v1/back-office/back-office-users/{back_office_user_id}/reset-password',
-    optionalBody: true,
-  )
-  Future<chopper.Response<BackOfficeUser>>
-  _apiV1BackOfficeBackOfficeUsersBackOfficeUserIdResetPasswordPost({
-    @Path('back_office_user_id') required String? backOfficeUserId,
-    @Body() required ResetBackOfficeUserPassword? body,
-  });
-
-  ///Change Password
-  Future<chopper.Response<BackOfficeUser>>
-  apiV1BackOfficeBackOfficeUsersChangePasswordPost({
-    required ChangeBackOfficeUserPassword? body,
-  }) {
-    generatedMapping.putIfAbsent(
-      BackOfficeUser,
-      () => BackOfficeUser.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeBackOfficeUsersChangePasswordPost(body: body);
-  }
-
-  ///Change Password
-  @POST(
-    path: '/api/v1/back-office/back-office-users/change-password',
-    optionalBody: true,
-  )
-  Future<chopper.Response<BackOfficeUser>>
-  _apiV1BackOfficeBackOfficeUsersChangePasswordPost({
-    @Body() required ChangeBackOfficeUserPassword? body,
   });
 
   ///Get User Gashapon Rewards
@@ -2452,707 +2747,6 @@ abstract class Walkwingapi extends ChopperService {
     @Path('user_gashapon_reward_id') required String? userGashaponRewardId,
   });
 
-  ///Delete Challenge Team Member
-  ///@param challenge_team_member_id
-  Future<chopper.Response<ChallengeTeamMember>>
-  apiV1BackOfficeChallengeTeamMembersChallengeTeamMemberIdDelete({
-    required String? challengeTeamMemberId,
-  }) {
-    generatedMapping.putIfAbsent(
-      ChallengeTeamMember,
-      () => ChallengeTeamMember.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeChallengeTeamMembersChallengeTeamMemberIdDelete(
-      challengeTeamMemberId: challengeTeamMemberId,
-    );
-  }
-
-  ///Delete Challenge Team Member
-  ///@param challenge_team_member_id
-  @DELETE(
-    path:
-        '/api/v1/back-office/challenge-team-members/{challenge_team_member_id}',
-  )
-  Future<chopper.Response<ChallengeTeamMember>>
-  _apiV1BackOfficeChallengeTeamMembersChallengeTeamMemberIdDelete({
-    @Path('challenge_team_member_id') required String? challengeTeamMemberId,
-  });
-
-  ///Get Popup
-  Future<chopper.Response<List<Popup>>> apiV1BackOfficePopupsGet() {
-    generatedMapping.putIfAbsent(Popup, () => Popup.fromJsonFactory);
-
-    return _apiV1BackOfficePopupsGet();
-  }
-
-  ///Get Popup
-  @GET(path: '/api/v1/back-office/popups')
-  Future<chopper.Response<List<Popup>>> _apiV1BackOfficePopupsGet();
-
-  ///Create Popup
-  Future<chopper.Response<Popup>> apiV1BackOfficePopupsPost({
-    required CreatePopup? body,
-  }) {
-    generatedMapping.putIfAbsent(Popup, () => Popup.fromJsonFactory);
-
-    return _apiV1BackOfficePopupsPost(body: body);
-  }
-
-  ///Create Popup
-  @POST(path: '/api/v1/back-office/popups', optionalBody: true)
-  Future<chopper.Response<Popup>> _apiV1BackOfficePopupsPost({
-    @Body() required CreatePopup? body,
-  });
-
-  ///Get Popup By Id
-  ///@param popup_id
-  Future<chopper.Response<Popup>> apiV1BackOfficePopupsPopupIdGet({
-    required String? popupId,
-  }) {
-    generatedMapping.putIfAbsent(Popup, () => Popup.fromJsonFactory);
-
-    return _apiV1BackOfficePopupsPopupIdGet(popupId: popupId);
-  }
-
-  ///Get Popup By Id
-  ///@param popup_id
-  @GET(path: '/api/v1/back-office/popups/{popup_id}')
-  Future<chopper.Response<Popup>> _apiV1BackOfficePopupsPopupIdGet({
-    @Path('popup_id') required String? popupId,
-  });
-
-  ///Update Popup
-  ///@param popup_id
-  Future<chopper.Response<Popup>> apiV1BackOfficePopupsPopupIdPut({
-    required String? popupId,
-    required CreatePopup? body,
-  }) {
-    generatedMapping.putIfAbsent(Popup, () => Popup.fromJsonFactory);
-
-    return _apiV1BackOfficePopupsPopupIdPut(popupId: popupId, body: body);
-  }
-
-  ///Update Popup
-  ///@param popup_id
-  @PUT(path: '/api/v1/back-office/popups/{popup_id}', optionalBody: true)
-  Future<chopper.Response<Popup>> _apiV1BackOfficePopupsPopupIdPut({
-    @Path('popup_id') required String? popupId,
-    @Body() required CreatePopup? body,
-  });
-
-  ///Delete Popup
-  ///@param popup_id
-  Future<chopper.Response<Popup>> apiV1BackOfficePopupsPopupIdDelete({
-    required String? popupId,
-  }) {
-    generatedMapping.putIfAbsent(Popup, () => Popup.fromJsonFactory);
-
-    return _apiV1BackOfficePopupsPopupIdDelete(popupId: popupId);
-  }
-
-  ///Delete Popup
-  ///@param popup_id
-  @DELETE(path: '/api/v1/back-office/popups/{popup_id}')
-  Future<chopper.Response<Popup>> _apiV1BackOfficePopupsPopupIdDelete({
-    @Path('popup_id') required String? popupId,
-  });
-
-  ///Upload Popup Image
-  ///@param popup_id
-  Future<chopper.Response> apiV1BackOfficePopupsPopupIdPopupImagePost({
-    required String? popupId,
-    required BodyUploadPopupImageApiV1BackOfficePopupsPopupIdPopupImagePost
-    body,
-  }) {
-    return _apiV1BackOfficePopupsPopupIdPopupImagePost(
-      popupId: popupId,
-      body: body,
-    );
-  }
-
-  ///Upload Popup Image
-  ///@param popup_id
-  @POST(
-    path: '/api/v1/back-office/popups/{popup_id}/popup-image',
-    optionalBody: true,
-  )
-  @Multipart()
-  Future<chopper.Response> _apiV1BackOfficePopupsPopupIdPopupImagePost({
-    @Path('popup_id') required String? popupId,
-    @Part()
-    required BodyUploadPopupImageApiV1BackOfficePopupsPopupIdPopupImagePost
-    body,
-  });
-
-  ///Delete Popup Image
-  ///@param popup_id
-  Future<chopper.Response<Popup>> apiV1BackOfficePopupsPopupIdPopupImageDelete({
-    required String? popupId,
-  }) {
-    generatedMapping.putIfAbsent(Popup, () => Popup.fromJsonFactory);
-
-    return _apiV1BackOfficePopupsPopupIdPopupImageDelete(popupId: popupId);
-  }
-
-  ///Delete Popup Image
-  ///@param popup_id
-  @DELETE(path: '/api/v1/back-office/popups/{popup_id}/popup-image')
-  Future<chopper.Response<Popup>>
-  _apiV1BackOfficePopupsPopupIdPopupImageDelete({
-    @Path('popup_id') required String? popupId,
-  });
-
-  ///Get Popup Image
-  ///@param popup_id
-  Future<chopper.Response> apiV1BackOfficePopupsPopupIdPopupImageGet({
-    required String? popupId,
-  }) {
-    return _apiV1BackOfficePopupsPopupIdPopupImageGet(popupId: popupId);
-  }
-
-  ///Get Popup Image
-  ///@param popup_id
-  @GET(path: '/api/v1/back-office/popups/{popup_id}/popup-image')
-  Future<chopper.Response> _apiV1BackOfficePopupsPopupIdPopupImageGet({
-    @Path('popup_id') required String? popupId,
-  });
-
-  ///Get Challenges
-  ///@param page Page number
-  ///@param size
-  Future<chopper.Response<CustomizedPageChallenge>>
-  apiV1BackOfficeChallengesGet({int? page, int? size}) {
-    generatedMapping.putIfAbsent(
-      CustomizedPageChallenge,
-      () => CustomizedPageChallenge.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeChallengesGet(page: page, size: size);
-  }
-
-  ///Get Challenges
-  ///@param page Page number
-  ///@param size
-  @GET(path: '/api/v1/back-office/challenges')
-  Future<chopper.Response<CustomizedPageChallenge>>
-  _apiV1BackOfficeChallengesGet({
-    @Query('page') int? page,
-    @Query('size') int? size,
-  });
-
-  ///Create Challenge
-  Future<chopper.Response<Challenge>> apiV1BackOfficeChallengesPost({
-    required BodyCreateChallengeApiV1BackOfficeChallengesPost body,
-  }) {
-    generatedMapping.putIfAbsent(Challenge, () => Challenge.fromJsonFactory);
-
-    return _apiV1BackOfficeChallengesPost(body: body);
-  }
-
-  ///Create Challenge
-  @POST(path: '/api/v1/back-office/challenges', optionalBody: true)
-  @Multipart()
-  Future<chopper.Response<Challenge>> _apiV1BackOfficeChallengesPost({
-    @Part() required BodyCreateChallengeApiV1BackOfficeChallengesPost body,
-  });
-
-  ///Get Challenge List
-  Future<chopper.Response> apiV1BackOfficeChallengesListGet() {
-    return _apiV1BackOfficeChallengesListGet();
-  }
-
-  ///Get Challenge List
-  @GET(path: '/api/v1/back-office/challenges/list')
-  Future<chopper.Response> _apiV1BackOfficeChallengesListGet();
-
-  ///Get Challenge By Id
-  ///@param challenge_id
-  Future<chopper.Response<Challenge>> apiV1BackOfficeChallengesChallengeIdGet({
-    required String? challengeId,
-  }) {
-    generatedMapping.putIfAbsent(Challenge, () => Challenge.fromJsonFactory);
-
-    return _apiV1BackOfficeChallengesChallengeIdGet(challengeId: challengeId);
-  }
-
-  ///Get Challenge By Id
-  ///@param challenge_id
-  @GET(path: '/api/v1/back-office/challenges/{challenge_id}')
-  Future<chopper.Response<Challenge>> _apiV1BackOfficeChallengesChallengeIdGet({
-    @Path('challenge_id') required String? challengeId,
-  });
-
-  ///Update Challenge
-  ///@param challenge_id
-  Future<chopper.Response<Challenge>> apiV1BackOfficeChallengesChallengeIdPut({
-    required String? challengeId,
-    required BodyUpdateChallengeApiV1BackOfficeChallengesChallengeIdPut body,
-  }) {
-    generatedMapping.putIfAbsent(Challenge, () => Challenge.fromJsonFactory);
-
-    return _apiV1BackOfficeChallengesChallengeIdPut(
-      challengeId: challengeId,
-      body: body,
-    );
-  }
-
-  ///Update Challenge
-  ///@param challenge_id
-  @PUT(
-    path: '/api/v1/back-office/challenges/{challenge_id}',
-    optionalBody: true,
-  )
-  @Multipart()
-  Future<chopper.Response<Challenge>> _apiV1BackOfficeChallengesChallengeIdPut({
-    @Path('challenge_id') required String? challengeId,
-    @Part()
-    required BodyUpdateChallengeApiV1BackOfficeChallengesChallengeIdPut body,
-  });
-
-  ///Delete Challenge
-  ///@param challenge_id
-  Future<chopper.Response<Challenge>>
-  apiV1BackOfficeChallengesChallengeIdDelete({required String? challengeId}) {
-    generatedMapping.putIfAbsent(Challenge, () => Challenge.fromJsonFactory);
-
-    return _apiV1BackOfficeChallengesChallengeIdDelete(
-      challengeId: challengeId,
-    );
-  }
-
-  ///Delete Challenge
-  ///@param challenge_id
-  @DELETE(path: '/api/v1/back-office/challenges/{challenge_id}')
-  Future<chopper.Response<Challenge>>
-  _apiV1BackOfficeChallengesChallengeIdDelete({
-    @Path('challenge_id') required String? challengeId,
-  });
-
-  ///Get Challenge Image
-  ///@param challenge_id
-  Future<chopper.Response>
-  apiV1BackOfficeChallengesChallengeIdChallengeImageGet({
-    required String? challengeId,
-  }) {
-    return _apiV1BackOfficeChallengesChallengeIdChallengeImageGet(
-      challengeId: challengeId,
-    );
-  }
-
-  ///Get Challenge Image
-  ///@param challenge_id
-  @GET(path: '/api/v1/back-office/challenges/{challenge_id}/challenge-image')
-  Future<chopper.Response>
-  _apiV1BackOfficeChallengesChallengeIdChallengeImageGet({
-    @Path('challenge_id') required String? challengeId,
-  });
-
-  ///Get Banner Image
-  ///@param challenge_id
-  Future<chopper.Response> apiV1BackOfficeChallengesChallengeIdBannerImageGet({
-    required String? challengeId,
-  }) {
-    return _apiV1BackOfficeChallengesChallengeIdBannerImageGet(
-      challengeId: challengeId,
-    );
-  }
-
-  ///Get Banner Image
-  ///@param challenge_id
-  @GET(path: '/api/v1/back-office/challenges/{challenge_id}/banner-image')
-  Future<chopper.Response> _apiV1BackOfficeChallengesChallengeIdBannerImageGet({
-    @Path('challenge_id') required String? challengeId,
-  });
-
-  ///Get Challenge Gashapon Machines
-  ///@param challenge_id
-  Future<chopper.Response<List<GashaponMachine>>>
-  apiV1BackOfficeChallengesChallengeIdGashaponMachinesGet({
-    required String? challengeId,
-  }) {
-    generatedMapping.putIfAbsent(
-      GashaponMachine,
-      () => GashaponMachine.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeChallengesChallengeIdGashaponMachinesGet(
-      challengeId: challengeId,
-    );
-  }
-
-  ///Get Challenge Gashapon Machines
-  ///@param challenge_id
-  @GET(path: '/api/v1/back-office/challenges/{challenge_id}/gashapon-machines')
-  Future<chopper.Response<List<GashaponMachine>>>
-  _apiV1BackOfficeChallengesChallengeIdGashaponMachinesGet({
-    @Path('challenge_id') required String? challengeId,
-  });
-
-  ///Get Challenge Teams By Challenge
-  ///@param challenge_id
-  Future<chopper.Response<List<ChallengeTeam>>>
-  apiV1BackOfficeChallengesChallengeIdChallengeTeamsGet({
-    required String? challengeId,
-  }) {
-    generatedMapping.putIfAbsent(
-      ChallengeTeam,
-      () => ChallengeTeam.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeChallengesChallengeIdChallengeTeamsGet(
-      challengeId: challengeId,
-    );
-  }
-
-  ///Get Challenge Teams By Challenge
-  ///@param challenge_id
-  @GET(path: '/api/v1/back-office/challenges/{challenge_id}/challenge-teams')
-  Future<chopper.Response<List<ChallengeTeam>>>
-  _apiV1BackOfficeChallengesChallengeIdChallengeTeamsGet({
-    @Path('challenge_id') required String? challengeId,
-  });
-
-  ///Create Challenge Team
-  ///@param challenge_id
-  Future<chopper.Response<ChallengeTeam>>
-  apiV1BackOfficeChallengesChallengeIdChallengeTeamsPost({
-    required String? challengeId,
-    required BodyCreateChallengeTeamApiV1BackOfficeChallengesChallengeIdChallengeTeamsPost
-    body,
-  }) {
-    generatedMapping.putIfAbsent(
-      ChallengeTeam,
-      () => ChallengeTeam.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeChallengesChallengeIdChallengeTeamsPost(
-      challengeId: challengeId,
-      body: body,
-    );
-  }
-
-  ///Create Challenge Team
-  ///@param challenge_id
-  @POST(
-    path: '/api/v1/back-office/challenges/{challenge_id}/challenge-teams',
-    optionalBody: true,
-  )
-  @Multipart()
-  Future<chopper.Response<ChallengeTeam>>
-  _apiV1BackOfficeChallengesChallengeIdChallengeTeamsPost({
-    @Path('challenge_id') required String? challengeId,
-    @Part()
-    required BodyCreateChallengeTeamApiV1BackOfficeChallengesChallengeIdChallengeTeamsPost
-    body,
-  });
-
-  ///Get Challenge Leaderboard
-  ///@param challenge_id
-  Future<chopper.Response> apiV1BackOfficeChallengesChallengeIdLeaderboardGet({
-    required String? challengeId,
-  }) {
-    return _apiV1BackOfficeChallengesChallengeIdLeaderboardGet(
-      challengeId: challengeId,
-    );
-  }
-
-  ///Get Challenge Leaderboard
-  ///@param challenge_id
-  @GET(path: '/api/v1/back-office/challenges/{challenge_id}/leaderboard')
-  Future<chopper.Response> _apiV1BackOfficeChallengesChallengeIdLeaderboardGet({
-    @Path('challenge_id') required String? challengeId,
-  });
-
-  ///Get Shop Item By Id
-  ///@param shop_item_id
-  Future<chopper.Response<ShopItem>> apiV1BackOfficeShopItemsShopItemIdGet({
-    required String? shopItemId,
-  }) {
-    generatedMapping.putIfAbsent(ShopItem, () => ShopItem.fromJsonFactory);
-
-    return _apiV1BackOfficeShopItemsShopItemIdGet(shopItemId: shopItemId);
-  }
-
-  ///Get Shop Item By Id
-  ///@param shop_item_id
-  @GET(path: '/api/v1/back-office/shop-items/{shop_item_id}')
-  Future<chopper.Response<ShopItem>> _apiV1BackOfficeShopItemsShopItemIdGet({
-    @Path('shop_item_id') required String? shopItemId,
-  });
-
-  ///Update Shop Item
-  ///@param shop_item_id
-  Future<chopper.Response<ShopItem>> apiV1BackOfficeShopItemsShopItemIdPut({
-    required String? shopItemId,
-    required BodyUpdateShopItemApiV1BackOfficeShopItemsShopItemIdPut body,
-  }) {
-    generatedMapping.putIfAbsent(ShopItem, () => ShopItem.fromJsonFactory);
-
-    return _apiV1BackOfficeShopItemsShopItemIdPut(
-      shopItemId: shopItemId,
-      body: body,
-    );
-  }
-
-  ///Update Shop Item
-  ///@param shop_item_id
-  @PUT(
-    path: '/api/v1/back-office/shop-items/{shop_item_id}',
-    optionalBody: true,
-  )
-  @Multipart()
-  Future<chopper.Response<ShopItem>> _apiV1BackOfficeShopItemsShopItemIdPut({
-    @Path('shop_item_id') required String? shopItemId,
-    @Part()
-    required BodyUpdateShopItemApiV1BackOfficeShopItemsShopItemIdPut body,
-  });
-
-  ///Delete Shop Item
-  ///@param shop_item_id
-  Future<chopper.Response<ShopItem>> apiV1BackOfficeShopItemsShopItemIdDelete({
-    required String? shopItemId,
-  }) {
-    generatedMapping.putIfAbsent(ShopItem, () => ShopItem.fromJsonFactory);
-
-    return _apiV1BackOfficeShopItemsShopItemIdDelete(shopItemId: shopItemId);
-  }
-
-  ///Delete Shop Item
-  ///@param shop_item_id
-  @DELETE(path: '/api/v1/back-office/shop-items/{shop_item_id}')
-  Future<chopper.Response<ShopItem>> _apiV1BackOfficeShopItemsShopItemIdDelete({
-    @Path('shop_item_id') required String? shopItemId,
-  });
-
-  ///Get Shop Item Image
-  ///@param shop_item_id
-  Future<chopper.Response> apiV1BackOfficeShopItemsShopItemIdShopItemImageGet({
-    required String? shopItemId,
-  }) {
-    return _apiV1BackOfficeShopItemsShopItemIdShopItemImageGet(
-      shopItemId: shopItemId,
-    );
-  }
-
-  ///Get Shop Item Image
-  ///@param shop_item_id
-  @GET(path: '/api/v1/back-office/shop-items/{shop_item_id}/shop-item-image')
-  Future<chopper.Response> _apiV1BackOfficeShopItemsShopItemIdShopItemImageGet({
-    @Path('shop_item_id') required String? shopItemId,
-  });
-
-  ///Get Challenge Team By Id
-  ///@param challenge_team_id
-  Future<chopper.Response<ChallengeTeam>>
-  apiV1BackOfficeChallengeTeamsChallengeTeamIdGet({
-    required String? challengeTeamId,
-  }) {
-    generatedMapping.putIfAbsent(
-      ChallengeTeam,
-      () => ChallengeTeam.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeChallengeTeamsChallengeTeamIdGet(
-      challengeTeamId: challengeTeamId,
-    );
-  }
-
-  ///Get Challenge Team By Id
-  ///@param challenge_team_id
-  @GET(path: '/api/v1/back-office/challenge-teams/{challenge_team_id}')
-  Future<chopper.Response<ChallengeTeam>>
-  _apiV1BackOfficeChallengeTeamsChallengeTeamIdGet({
-    @Path('challenge_team_id') required String? challengeTeamId,
-  });
-
-  ///Update Challenge Team
-  ///@param challenge_team_id
-  Future<chopper.Response<ChallengeTeam>>
-  apiV1BackOfficeChallengeTeamsChallengeTeamIdPut({
-    required String? challengeTeamId,
-    required BodyUpdateChallengeTeamApiV1BackOfficeChallengeTeamsChallengeTeamIdPut
-    body,
-  }) {
-    generatedMapping.putIfAbsent(
-      ChallengeTeam,
-      () => ChallengeTeam.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeChallengeTeamsChallengeTeamIdPut(
-      challengeTeamId: challengeTeamId,
-      body: body,
-    );
-  }
-
-  ///Update Challenge Team
-  ///@param challenge_team_id
-  @PUT(
-    path: '/api/v1/back-office/challenge-teams/{challenge_team_id}',
-    optionalBody: true,
-  )
-  @Multipart()
-  Future<chopper.Response<ChallengeTeam>>
-  _apiV1BackOfficeChallengeTeamsChallengeTeamIdPut({
-    @Path('challenge_team_id') required String? challengeTeamId,
-    @Part()
-    required BodyUpdateChallengeTeamApiV1BackOfficeChallengeTeamsChallengeTeamIdPut
-    body,
-  });
-
-  ///Delete Challenge Team
-  ///@param challenge_team_id
-  Future<chopper.Response<ChallengeTeam>>
-  apiV1BackOfficeChallengeTeamsChallengeTeamIdDelete({
-    required String? challengeTeamId,
-  }) {
-    generatedMapping.putIfAbsent(
-      ChallengeTeam,
-      () => ChallengeTeam.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeChallengeTeamsChallengeTeamIdDelete(
-      challengeTeamId: challengeTeamId,
-    );
-  }
-
-  ///Delete Challenge Team
-  ///@param challenge_team_id
-  @DELETE(path: '/api/v1/back-office/challenge-teams/{challenge_team_id}')
-  Future<chopper.Response<ChallengeTeam>>
-  _apiV1BackOfficeChallengeTeamsChallengeTeamIdDelete({
-    @Path('challenge_team_id') required String? challengeTeamId,
-  });
-
-  ///Get Challenge Team Image
-  ///@param challenge_team_id
-  Future<chopper.Response>
-  apiV1BackOfficeChallengeTeamsChallengeTeamIdTeamImageGet({
-    required String? challengeTeamId,
-  }) {
-    return _apiV1BackOfficeChallengeTeamsChallengeTeamIdTeamImageGet(
-      challengeTeamId: challengeTeamId,
-    );
-  }
-
-  ///Get Challenge Team Image
-  ///@param challenge_team_id
-  @GET(
-    path: '/api/v1/back-office/challenge-teams/{challenge_team_id}/team-image',
-  )
-  Future<chopper.Response>
-  _apiV1BackOfficeChallengeTeamsChallengeTeamIdTeamImageGet({
-    @Path('challenge_team_id') required String? challengeTeamId,
-  });
-
-  ///Get Challenge Team Members
-  ///@param challenge_team_id
-  ///@param page Page number
-  ///@param size
-  Future<chopper.Response<CustomizedPageChallengeTeamMember>>
-  apiV1BackOfficeChallengeTeamsChallengeTeamIdMembersGet({
-    required String? challengeTeamId,
-    int? page,
-    int? size,
-  }) {
-    generatedMapping.putIfAbsent(
-      CustomizedPageChallengeTeamMember,
-      () => CustomizedPageChallengeTeamMember.fromJsonFactory,
-    );
-
-    return _apiV1BackOfficeChallengeTeamsChallengeTeamIdMembersGet(
-      challengeTeamId: challengeTeamId,
-      page: page,
-      size: size,
-    );
-  }
-
-  ///Get Challenge Team Members
-  ///@param challenge_team_id
-  ///@param page Page number
-  ///@param size
-  @GET(path: '/api/v1/back-office/challenge-teams/{challenge_team_id}/members')
-  Future<chopper.Response<CustomizedPageChallengeTeamMember>>
-  _apiV1BackOfficeChallengeTeamsChallengeTeamIdMembersGet({
-    @Path('challenge_team_id') required String? challengeTeamId,
-    @Query('page') int? page,
-    @Query('size') int? size,
-  });
-
-  ///Get Step Transactions
-  ///@param health_tracker_id
-  ///@param started_date
-  ///@param ended_date
-  ///@param page Page number
-  ///@param size
-  Future<chopper.Response<CustomizedPageStepTransaction>>
-  apiV1HealthsHealthTrackerIdTransactionsGet({
-    required String? healthTrackerId,
-    String? startedDate,
-    String? endedDate,
-    int? page,
-    int? size,
-  }) {
-    generatedMapping.putIfAbsent(
-      CustomizedPageStepTransaction,
-      () => CustomizedPageStepTransaction.fromJsonFactory,
-    );
-
-    return _apiV1HealthsHealthTrackerIdTransactionsGet(
-      healthTrackerId: healthTrackerId,
-      startedDate: startedDate,
-      endedDate: endedDate,
-      page: page,
-      size: size,
-    );
-  }
-
-  ///Get Step Transactions
-  ///@param health_tracker_id
-  ///@param started_date
-  ///@param ended_date
-  ///@param page Page number
-  ///@param size
-  @GET(path: '/api/v1/healths/{health_tracker_id}/transactions')
-  Future<chopper.Response<CustomizedPageStepTransaction>>
-  _apiV1HealthsHealthTrackerIdTransactionsGet({
-    @Path('health_tracker_id') required String? healthTrackerId,
-    @Query('started_date') String? startedDate,
-    @Query('ended_date') String? endedDate,
-    @Query('page') int? page,
-    @Query('size') int? size,
-  });
-
-  ///Create Step Transactions
-  ///@param health_tracker_id
-  Future<chopper.Response<StepTransaction>>
-  apiV1HealthsHealthTrackerIdTransactionsPost({
-    required String? healthTrackerId,
-    required CreateStepTransaction? body,
-  }) {
-    generatedMapping.putIfAbsent(
-      StepTransaction,
-      () => StepTransaction.fromJsonFactory,
-    );
-
-    return _apiV1HealthsHealthTrackerIdTransactionsPost(
-      healthTrackerId: healthTrackerId,
-      body: body,
-    );
-  }
-
-  ///Create Step Transactions
-  ///@param health_tracker_id
-  @POST(
-    path: '/api/v1/healths/{health_tracker_id}/transactions',
-    optionalBody: true,
-  )
-  Future<chopper.Response<StepTransaction>>
-  _apiV1HealthsHealthTrackerIdTransactionsPost({
-    @Path('health_tracker_id') required String? healthTrackerId,
-    @Body() required CreateStepTransaction? body,
-  });
-
   ///Get Banners
   Future<chopper.Response<List<Banner>>> apiV1BannersGet() {
     generatedMapping.putIfAbsent(Banner, () => Banner.fromJsonFactory);
@@ -3177,620 +2771,6 @@ abstract class Walkwingapi extends ChopperService {
   @GET(path: '/api/v1/banners/{banner_id}/banner-image')
   Future<chopper.Response> _apiV1BannersBannerIdBannerImageGet({
     @Path('banner_id') required String? bannerId,
-  });
-
-  ///Sign Up
-  Future<chopper.Response<User>> apiV1AuthSignUpPost({required SignUp? body}) {
-    generatedMapping.putIfAbsent(User, () => User.fromJsonFactory);
-
-    return _apiV1AuthSignUpPost(body: body);
-  }
-
-  ///Sign Up
-  @POST(path: '/api/v1/auth/sign-up', optionalBody: true)
-  Future<chopper.Response<User>> _apiV1AuthSignUpPost({
-    @Body() required SignUp? body,
-  });
-
-  ///Sign In
-  Future<chopper.Response<SignInResponse>> apiV1AuthSignInPost({
-    required SignIn? body,
-  }) {
-    generatedMapping.putIfAbsent(
-      SignInResponse,
-      () => SignInResponse.fromJsonFactory,
-    );
-
-    return _apiV1AuthSignInPost(body: body);
-  }
-
-  ///Sign In
-  @POST(path: '/api/v1/auth/sign-in', optionalBody: true)
-  Future<chopper.Response<SignInResponse>> _apiV1AuthSignInPost({
-    @Body() required SignIn? body,
-  });
-
-  ///Get Google Sign In Url
-  Future<chopper.Response> apiV1AuthSignInGoogleGet() {
-    return _apiV1AuthSignInGoogleGet();
-  }
-
-  ///Get Google Sign In Url
-  @GET(path: '/api/v1/auth/sign-in/google')
-  Future<chopper.Response> _apiV1AuthSignInGoogleGet();
-
-  ///Auth Google
-  Future<chopper.Response<SignInResponse>> apiV1AuthSignInGooglePost({
-    required GoogleBrowserSignIn? body,
-  }) {
-    generatedMapping.putIfAbsent(
-      SignInResponse,
-      () => SignInResponse.fromJsonFactory,
-    );
-
-    return _apiV1AuthSignInGooglePost(body: body);
-  }
-
-  ///Auth Google
-  @POST(path: '/api/v1/auth/sign-in/google', optionalBody: true)
-  Future<chopper.Response<SignInResponse>> _apiV1AuthSignInGooglePost({
-    @Body() required GoogleBrowserSignIn? body,
-  });
-
-  ///Get Line Sign In Url
-  Future<chopper.Response> apiV1AuthSignInLineGet() {
-    return _apiV1AuthSignInLineGet();
-  }
-
-  ///Get Line Sign In Url
-  @GET(path: '/api/v1/auth/sign-in/line')
-  Future<chopper.Response> _apiV1AuthSignInLineGet();
-
-  ///Auth Line
-  Future<chopper.Response<SignInResponse>> apiV1AuthSignInLinePost({
-    required LineSignIn? body,
-  }) {
-    generatedMapping.putIfAbsent(
-      SignInResponse,
-      () => SignInResponse.fromJsonFactory,
-    );
-
-    return _apiV1AuthSignInLinePost(body: body);
-  }
-
-  ///Auth Line
-  @POST(path: '/api/v1/auth/sign-in/line', optionalBody: true)
-  Future<chopper.Response<SignInResponse>> _apiV1AuthSignInLinePost({
-    @Body() required LineSignIn? body,
-  });
-
-  ///Auth Google Mobile
-  Future<chopper.Response<SignInResponse>> apiV1AuthSignInGoogleMobilePost({
-    required GoogleMobileSignIn? body,
-  }) {
-    generatedMapping.putIfAbsent(
-      SignInResponse,
-      () => SignInResponse.fromJsonFactory,
-    );
-
-    return _apiV1AuthSignInGoogleMobilePost(body: body);
-  }
-
-  ///Auth Google Mobile
-  @POST(path: '/api/v1/auth/sign-in/google/mobile', optionalBody: true)
-  Future<chopper.Response<SignInResponse>> _apiV1AuthSignInGoogleMobilePost({
-    @Body() required GoogleMobileSignIn? body,
-  });
-
-  ///Get Me
-  Future<chopper.Response<UserProfile>> apiV1AuthMeGet() {
-    generatedMapping.putIfAbsent(
-      UserProfile,
-      () => UserProfile.fromJsonFactory,
-    );
-
-    return _apiV1AuthMeGet();
-  }
-
-  ///Get Me
-  @GET(path: '/api/v1/auth/me')
-  Future<chopper.Response<UserProfile>> _apiV1AuthMeGet();
-
-  ///Delete Account
-  Future<chopper.Response<UserPublicViewWithId>> apiV1AuthMeDelete({
-    required DeleteAccount? body,
-  }) {
-    generatedMapping.putIfAbsent(
-      UserPublicViewWithId,
-      () => UserPublicViewWithId.fromJsonFactory,
-    );
-
-    return _apiV1AuthMeDelete(body: body);
-  }
-
-  ///Delete Account
-  @DELETE(path: '/api/v1/auth/me')
-  Future<chopper.Response<UserPublicViewWithId>> _apiV1AuthMeDelete({
-    @Body() required DeleteAccount? body,
-  });
-
-  ///Refresh Token
-  Future<chopper.Response<AccessTokenResponse>> apiV1AuthRefreshTokenPost({
-    required RefreshToken? body,
-  }) {
-    generatedMapping.putIfAbsent(
-      AccessTokenResponse,
-      () => AccessTokenResponse.fromJsonFactory,
-    );
-
-    return _apiV1AuthRefreshTokenPost(body: body);
-  }
-
-  ///Refresh Token
-  @POST(path: '/api/v1/auth/refresh-token', optionalBody: true)
-  Future<chopper.Response<AccessTokenResponse>> _apiV1AuthRefreshTokenPost({
-    @Body() required RefreshToken? body,
-  });
-
-  ///Request Otp For Verify
-  Future<chopper.Response<RequestOTPResponse>>
-  apiV1AuthRequestOtpForVerifyPost({required RequestOTP? body}) {
-    generatedMapping.putIfAbsent(
-      RequestOTPResponse,
-      () => RequestOTPResponse.fromJsonFactory,
-    );
-
-    return _apiV1AuthRequestOtpForVerifyPost(body: body);
-  }
-
-  ///Request Otp For Verify
-  @POST(path: '/api/v1/auth/request-otp-for-verify', optionalBody: true)
-  Future<chopper.Response<RequestOTPResponse>>
-  _apiV1AuthRequestOtpForVerifyPost({@Body() required RequestOTP? body});
-
-  ///Verify Otp
-  Future<chopper.Response<VerifyOTPResponse>> apiV1AuthVerifyOtpPost({
-    required VerifyOTP? body,
-  }) {
-    generatedMapping.putIfAbsent(
-      VerifyOTPResponse,
-      () => VerifyOTPResponse.fromJsonFactory,
-    );
-
-    return _apiV1AuthVerifyOtpPost(body: body);
-  }
-
-  ///Verify Otp
-  @POST(path: '/api/v1/auth/verify-otp', optionalBody: true)
-  Future<chopper.Response<VerifyOTPResponse>> _apiV1AuthVerifyOtpPost({
-    @Body() required VerifyOTP? body,
-  });
-
-  ///Cancel Otp
-  ///@param request_id
-  Future<chopper.Response> apiV1AuthRequestIdCancelOtpDelete({
-    required String? requestId,
-  }) {
-    return _apiV1AuthRequestIdCancelOtpDelete(requestId: requestId);
-  }
-
-  ///Cancel Otp
-  ///@param request_id
-  @DELETE(path: '/api/v1/auth/{request_id}/cancel_otp')
-  Future<chopper.Response> _apiV1AuthRequestIdCancelOtpDelete({
-    @Path('request_id') required String? requestId,
-  });
-
-  ///Get User Shop Items
-  ///@param page Page number
-  ///@param size
-  Future<chopper.Response<CustomizedPageUserShopItemPublicView>>
-  apiV1UserShopItemsGet({int? page, int? size}) {
-    generatedMapping.putIfAbsent(
-      CustomizedPageUserShopItemPublicView,
-      () => CustomizedPageUserShopItemPublicView.fromJsonFactory,
-    );
-
-    return _apiV1UserShopItemsGet(page: page, size: size);
-  }
-
-  ///Get User Shop Items
-  ///@param page Page number
-  ///@param size
-  @GET(path: '/api/v1/user-shop-items')
-  Future<chopper.Response<CustomizedPageUserShopItemPublicView>>
-  _apiV1UserShopItemsGet({@Query('page') int? page, @Query('size') int? size});
-
-  ///Request To Redeem
-  ///@param user_shop_item_id
-  Future<chopper.Response<UserShopItemPublicView>>
-  apiV1UserShopItemsUserShopItemIdRequestToRedeemPost({
-    required String? userShopItemId,
-  }) {
-    generatedMapping.putIfAbsent(
-      UserShopItemPublicView,
-      () => UserShopItemPublicView.fromJsonFactory,
-    );
-
-    return _apiV1UserShopItemsUserShopItemIdRequestToRedeemPost(
-      userShopItemId: userShopItemId,
-    );
-  }
-
-  ///Request To Redeem
-  ///@param user_shop_item_id
-  @POST(
-    path: '/api/v1/user-shop-items/{user_shop_item_id}/request-to-redeem',
-    optionalBody: true,
-  )
-  Future<chopper.Response<UserShopItemPublicView>>
-  _apiV1UserShopItemsUserShopItemIdRequestToRedeemPost({
-    @Path('user_shop_item_id') required String? userShopItemId,
-  });
-
-  ///Request To Scan
-  ///@param user_shop_item_id
-  Future<chopper.Response<RedeemWithScan>>
-  apiV1UserShopItemsUserShopItemIdRequestToScanPost({
-    required String? userShopItemId,
-  }) {
-    generatedMapping.putIfAbsent(
-      RedeemWithScan,
-      () => RedeemWithScan.fromJsonFactory,
-    );
-
-    return _apiV1UserShopItemsUserShopItemIdRequestToScanPost(
-      userShopItemId: userShopItemId,
-    );
-  }
-
-  ///Request To Scan
-  ///@param user_shop_item_id
-  @POST(
-    path: '/api/v1/user-shop-items/{user_shop_item_id}/request-to-scan',
-    optionalBody: true,
-  )
-  Future<chopper.Response<RedeemWithScan>>
-  _apiV1UserShopItemsUserShopItemIdRequestToScanPost({
-    @Path('user_shop_item_id') required String? userShopItemId,
-  });
-
-  ///Request To Ship
-  ///@param user_shop_item_id
-  Future<chopper.Response<UserShopItemPublicView>>
-  apiV1UserShopItemsUserShopItemIdRequestToShipPost({
-    required String? userShopItemId,
-    required RecipientInfo? body,
-  }) {
-    generatedMapping.putIfAbsent(
-      UserShopItemPublicView,
-      () => UserShopItemPublicView.fromJsonFactory,
-    );
-
-    return _apiV1UserShopItemsUserShopItemIdRequestToShipPost(
-      userShopItemId: userShopItemId,
-      body: body,
-    );
-  }
-
-  ///Request To Ship
-  ///@param user_shop_item_id
-  @POST(
-    path: '/api/v1/user-shop-items/{user_shop_item_id}/request-to-ship',
-    optionalBody: true,
-  )
-  Future<chopper.Response<UserShopItemPublicView>>
-  _apiV1UserShopItemsUserShopItemIdRequestToShipPost({
-    @Path('user_shop_item_id') required String? userShopItemId,
-    @Body() required RecipientInfo? body,
-  });
-
-  ///Get Published Gashapon Machines
-  ///@param challenge_id
-  Future<chopper.Response<List<GashaponMachinePublicView>>>
-  apiV1GashaponMachinesGet({String? challengeId}) {
-    generatedMapping.putIfAbsent(
-      GashaponMachinePublicView,
-      () => GashaponMachinePublicView.fromJsonFactory,
-    );
-
-    return _apiV1GashaponMachinesGet(challengeId: challengeId);
-  }
-
-  ///Get Published Gashapon Machines
-  ///@param challenge_id
-  @GET(path: '/api/v1/gashapon-machines')
-  Future<chopper.Response<List<GashaponMachinePublicView>>>
-  _apiV1GashaponMachinesGet({@Query('challenge_id') String? challengeId});
-
-  ///Get Published Gashapon Machine By Id
-  ///@param gashapon_machine_id
-  Future<chopper.Response<GashaponMachinePublicView>>
-  apiV1GashaponMachinesGashaponMachineIdGet({
-    required String? gashaponMachineId,
-  }) {
-    generatedMapping.putIfAbsent(
-      GashaponMachinePublicView,
-      () => GashaponMachinePublicView.fromJsonFactory,
-    );
-
-    return _apiV1GashaponMachinesGashaponMachineIdGet(
-      gashaponMachineId: gashaponMachineId,
-    );
-  }
-
-  ///Get Published Gashapon Machine By Id
-  ///@param gashapon_machine_id
-  @GET(path: '/api/v1/gashapon-machines/{gashapon_machine_id}')
-  Future<chopper.Response<GashaponMachinePublicView>>
-  _apiV1GashaponMachinesGashaponMachineIdGet({
-    @Path('gashapon_machine_id') required String? gashaponMachineId,
-  });
-
-  ///Get Published Gashapon Machine Image
-  ///@param gashapon_machine_id
-  Future<chopper.Response>
-  apiV1GashaponMachinesGashaponMachineIdGashaponMachineImageGet({
-    required String? gashaponMachineId,
-  }) {
-    return _apiV1GashaponMachinesGashaponMachineIdGashaponMachineImageGet(
-      gashaponMachineId: gashaponMachineId,
-    );
-  }
-
-  ///Get Published Gashapon Machine Image
-  ///@param gashapon_machine_id
-  @GET(
-    path:
-        '/api/v1/gashapon-machines/{gashapon_machine_id}/gashapon-machine-image',
-  )
-  Future<chopper.Response>
-  _apiV1GashaponMachinesGashaponMachineIdGashaponMachineImageGet({
-    @Path('gashapon_machine_id') required String? gashaponMachineId,
-  });
-
-  ///Get Gashapon Machine Rewards
-  ///@param gashapon_machine_id
-  Future<chopper.Response<List<GashaponRewardWithChancePercentagePublicView>>>
-  apiV1GashaponMachinesGashaponMachineIdRewardsGet({
-    required String? gashaponMachineId,
-  }) {
-    generatedMapping.putIfAbsent(
-      GashaponRewardWithChancePercentagePublicView,
-      () => GashaponRewardWithChancePercentagePublicView.fromJsonFactory,
-    );
-
-    return _apiV1GashaponMachinesGashaponMachineIdRewardsGet(
-      gashaponMachineId: gashaponMachineId,
-    );
-  }
-
-  ///Get Gashapon Machine Rewards
-  ///@param gashapon_machine_id
-  @GET(path: '/api/v1/gashapon-machines/{gashapon_machine_id}/rewards')
-  Future<chopper.Response<List<GashaponRewardWithChancePercentagePublicView>>>
-  _apiV1GashaponMachinesGashaponMachineIdRewardsGet({
-    @Path('gashapon_machine_id') required String? gashaponMachineId,
-  });
-
-  ///Purchase Gashapon Machine
-  ///@param gashapon_machine_id
-  Future<chopper.Response<UserGashaponRewardPublicView>>
-  apiV1GashaponMachinesGashaponMachineIdPurchasePost({
-    required String? gashaponMachineId,
-  }) {
-    generatedMapping.putIfAbsent(
-      UserGashaponRewardPublicView,
-      () => UserGashaponRewardPublicView.fromJsonFactory,
-    );
-
-    return _apiV1GashaponMachinesGashaponMachineIdPurchasePost(
-      gashaponMachineId: gashaponMachineId,
-    );
-  }
-
-  ///Purchase Gashapon Machine
-  ///@param gashapon_machine_id
-  @POST(
-    path: '/api/v1/gashapon-machines/{gashapon_machine_id}/purchase',
-    optionalBody: true,
-  )
-  Future<chopper.Response<UserGashaponRewardPublicView>>
-  _apiV1GashaponMachinesGashaponMachineIdPurchasePost({
-    @Path('gashapon_machine_id') required String? gashaponMachineId,
-  });
-
-  ///Get Gashapon Item Image
-  ///@param gashapon_item_id
-  Future<chopper.Response>
-  apiV1GashaponItemsGashaponItemIdGashaponItemImageGet({
-    required String? gashaponItemId,
-  }) {
-    return _apiV1GashaponItemsGashaponItemIdGashaponItemImageGet(
-      gashaponItemId: gashaponItemId,
-    );
-  }
-
-  ///Get Gashapon Item Image
-  ///@param gashapon_item_id
-  @GET(path: '/api/v1/gashapon-items/{gashapon_item_id}/gashapon-item-image')
-  Future<chopper.Response>
-  _apiV1GashaponItemsGashaponItemIdGashaponItemImageGet({
-    @Path('gashapon_item_id') required String? gashaponItemId,
-  });
-
-  ///Get Introductions
-  Future<chopper.Response<List<Introduction>>> apiV1IntroductionsGet() {
-    generatedMapping.putIfAbsent(
-      Introduction,
-      () => Introduction.fromJsonFactory,
-    );
-
-    return _apiV1IntroductionsGet();
-  }
-
-  ///Get Introductions
-  @GET(path: '/api/v1/introductions')
-  Future<chopper.Response<List<Introduction>>> _apiV1IntroductionsGet();
-
-  ///Get Introduction Image File
-  ///@param introduction_id
-  Future<chopper.Response> apiV1IntroductionsIntroductionIdImageFileGet({
-    required String? introductionId,
-  }) {
-    return _apiV1IntroductionsIntroductionIdImageFileGet(
-      introductionId: introductionId,
-    );
-  }
-
-  ///Get Introduction Image File
-  ///@param introduction_id
-  @GET(path: '/api/v1/introductions/{introduction_id}/image-file')
-  Future<chopper.Response> _apiV1IntroductionsIntroductionIdImageFileGet({
-    @Path('introduction_id') required String? introductionId,
-  });
-
-  ///Get Introduction Video File
-  ///@param introduction_id
-  Future<chopper.Response> apiV1IntroductionsIntroductionIdVideoFileGet({
-    required String? introductionId,
-  }) {
-    return _apiV1IntroductionsIntroductionIdVideoFileGet(
-      introductionId: introductionId,
-    );
-  }
-
-  ///Get Introduction Video File
-  ///@param introduction_id
-  @GET(path: '/api/v1/introductions/{introduction_id}/video-file')
-  Future<chopper.Response> _apiV1IntroductionsIntroductionIdVideoFileGet({
-    @Path('introduction_id') required String? introductionId,
-  });
-
-  ///Get User Gashapon Rewards
-  ///@param redeem_method
-  ///@param shipping_status
-  ///@param page Page number
-  ///@param size
-  Future<chopper.Response<CustomizedPageUserGashaponRewardPublicView>>
-  apiV1UserGashaponRewardsGet({
-    String? redeemMethod,
-    String? shippingStatus,
-    int? page,
-    int? size,
-  }) {
-    generatedMapping.putIfAbsent(
-      CustomizedPageUserGashaponRewardPublicView,
-      () => CustomizedPageUserGashaponRewardPublicView.fromJsonFactory,
-    );
-
-    return _apiV1UserGashaponRewardsGet(
-      redeemMethod: redeemMethod,
-      shippingStatus: shippingStatus,
-      page: page,
-      size: size,
-    );
-  }
-
-  ///Get User Gashapon Rewards
-  ///@param redeem_method
-  ///@param shipping_status
-  ///@param page Page number
-  ///@param size
-  @GET(path: '/api/v1/user-gashapon-rewards')
-  Future<chopper.Response<CustomizedPageUserGashaponRewardPublicView>>
-  _apiV1UserGashaponRewardsGet({
-    @Query('redeem_method') String? redeemMethod,
-    @Query('shipping_status') String? shippingStatus,
-    @Query('page') int? page,
-    @Query('size') int? size,
-  });
-
-  ///Request To Redeem
-  ///@param user_gashapon_reward_id
-  Future<chopper.Response<UserGashaponRewardPublicView>>
-  apiV1UserGashaponRewardsUserGashaponRewardIdRequestToRedeemPost({
-    required String? userGashaponRewardId,
-  }) {
-    generatedMapping.putIfAbsent(
-      UserGashaponRewardPublicView,
-      () => UserGashaponRewardPublicView.fromJsonFactory,
-    );
-
-    return _apiV1UserGashaponRewardsUserGashaponRewardIdRequestToRedeemPost(
-      userGashaponRewardId: userGashaponRewardId,
-    );
-  }
-
-  ///Request To Redeem
-  ///@param user_gashapon_reward_id
-  @POST(
-    path:
-        '/api/v1/user-gashapon-rewards/{user_gashapon_reward_id}/request-to-redeem',
-    optionalBody: true,
-  )
-  Future<chopper.Response<UserGashaponRewardPublicView>>
-  _apiV1UserGashaponRewardsUserGashaponRewardIdRequestToRedeemPost({
-    @Path('user_gashapon_reward_id') required String? userGashaponRewardId,
-  });
-
-  ///Request To Scan
-  ///@param user_gashapon_reward_id
-  Future<chopper.Response<RedeemWithScan>>
-  apiV1UserGashaponRewardsUserGashaponRewardIdRequestToScanPost({
-    required String? userGashaponRewardId,
-  }) {
-    generatedMapping.putIfAbsent(
-      RedeemWithScan,
-      () => RedeemWithScan.fromJsonFactory,
-    );
-
-    return _apiV1UserGashaponRewardsUserGashaponRewardIdRequestToScanPost(
-      userGashaponRewardId: userGashaponRewardId,
-    );
-  }
-
-  ///Request To Scan
-  ///@param user_gashapon_reward_id
-  @POST(
-    path:
-        '/api/v1/user-gashapon-rewards/{user_gashapon_reward_id}/request-to-scan',
-    optionalBody: true,
-  )
-  Future<chopper.Response<RedeemWithScan>>
-  _apiV1UserGashaponRewardsUserGashaponRewardIdRequestToScanPost({
-    @Path('user_gashapon_reward_id') required String? userGashaponRewardId,
-  });
-
-  ///Request To Ship
-  ///@param user_gashapon_reward_id
-  Future<chopper.Response<UserGashaponRewardPublicView>>
-  apiV1UserGashaponRewardsUserGashaponRewardIdRequestToShipPost({
-    required String? userGashaponRewardId,
-    required RecipientInfo? body,
-  }) {
-    generatedMapping.putIfAbsent(
-      UserGashaponRewardPublicView,
-      () => UserGashaponRewardPublicView.fromJsonFactory,
-    );
-
-    return _apiV1UserGashaponRewardsUserGashaponRewardIdRequestToShipPost(
-      userGashaponRewardId: userGashaponRewardId,
-      body: body,
-    );
-  }
-
-  ///Request To Ship
-  ///@param user_gashapon_reward_id
-  @POST(
-    path:
-        '/api/v1/user-gashapon-rewards/{user_gashapon_reward_id}/request-to-ship',
-    optionalBody: true,
-  )
-  Future<chopper.Response<UserGashaponRewardPublicView>>
-  _apiV1UserGashaponRewardsUserGashaponRewardIdRequestToShipPost({
-    @Path('user_gashapon_reward_id') required String? userGashaponRewardId,
-    @Body() required RecipientInfo? body,
   });
 
   ///Get Published Challenges
@@ -4070,6 +3050,405 @@ abstract class Walkwingapi extends ChopperService {
     @Path('challenge_id') required String? challengeId,
   });
 
+  ///Get Gashapon Item Image
+  ///@param gashapon_item_id
+  Future<chopper.Response>
+  apiV1GashaponItemsGashaponItemIdGashaponItemImageGet({
+    required String? gashaponItemId,
+  }) {
+    return _apiV1GashaponItemsGashaponItemIdGashaponItemImageGet(
+      gashaponItemId: gashaponItemId,
+    );
+  }
+
+  ///Get Gashapon Item Image
+  ///@param gashapon_item_id
+  @GET(path: '/api/v1/gashapon-items/{gashapon_item_id}/gashapon-item-image')
+  Future<chopper.Response>
+  _apiV1GashaponItemsGashaponItemIdGashaponItemImageGet({
+    @Path('gashapon_item_id') required String? gashaponItemId,
+  });
+
+  ///Get Published Gashapon Machines
+  ///@param challenge_id
+  Future<chopper.Response<List<GashaponMachinePublicView>>>
+  apiV1GashaponMachinesGet({String? challengeId}) {
+    generatedMapping.putIfAbsent(
+      GashaponMachinePublicView,
+      () => GashaponMachinePublicView.fromJsonFactory,
+    );
+
+    return _apiV1GashaponMachinesGet(challengeId: challengeId);
+  }
+
+  ///Get Published Gashapon Machines
+  ///@param challenge_id
+  @GET(path: '/api/v1/gashapon-machines')
+  Future<chopper.Response<List<GashaponMachinePublicView>>>
+  _apiV1GashaponMachinesGet({@Query('challenge_id') String? challengeId});
+
+  ///Get Published Gashapon Machine By Id
+  ///@param gashapon_machine_id
+  Future<chopper.Response<GashaponMachinePublicView>>
+  apiV1GashaponMachinesGashaponMachineIdGet({
+    required String? gashaponMachineId,
+  }) {
+    generatedMapping.putIfAbsent(
+      GashaponMachinePublicView,
+      () => GashaponMachinePublicView.fromJsonFactory,
+    );
+
+    return _apiV1GashaponMachinesGashaponMachineIdGet(
+      gashaponMachineId: gashaponMachineId,
+    );
+  }
+
+  ///Get Published Gashapon Machine By Id
+  ///@param gashapon_machine_id
+  @GET(path: '/api/v1/gashapon-machines/{gashapon_machine_id}')
+  Future<chopper.Response<GashaponMachinePublicView>>
+  _apiV1GashaponMachinesGashaponMachineIdGet({
+    @Path('gashapon_machine_id') required String? gashaponMachineId,
+  });
+
+  ///Get Published Gashapon Machine Image
+  ///@param gashapon_machine_id
+  Future<chopper.Response>
+  apiV1GashaponMachinesGashaponMachineIdGashaponMachineImageGet({
+    required String? gashaponMachineId,
+  }) {
+    return _apiV1GashaponMachinesGashaponMachineIdGashaponMachineImageGet(
+      gashaponMachineId: gashaponMachineId,
+    );
+  }
+
+  ///Get Published Gashapon Machine Image
+  ///@param gashapon_machine_id
+  @GET(
+    path:
+        '/api/v1/gashapon-machines/{gashapon_machine_id}/gashapon-machine-image',
+  )
+  Future<chopper.Response>
+  _apiV1GashaponMachinesGashaponMachineIdGashaponMachineImageGet({
+    @Path('gashapon_machine_id') required String? gashaponMachineId,
+  });
+
+  ///Get Gashapon Machine Rewards
+  ///@param gashapon_machine_id
+  Future<chopper.Response<List<GashaponRewardWithChancePercentagePublicView>>>
+  apiV1GashaponMachinesGashaponMachineIdRewardsGet({
+    required String? gashaponMachineId,
+  }) {
+    generatedMapping.putIfAbsent(
+      GashaponRewardWithChancePercentagePublicView,
+      () => GashaponRewardWithChancePercentagePublicView.fromJsonFactory,
+    );
+
+    return _apiV1GashaponMachinesGashaponMachineIdRewardsGet(
+      gashaponMachineId: gashaponMachineId,
+    );
+  }
+
+  ///Get Gashapon Machine Rewards
+  ///@param gashapon_machine_id
+  @GET(path: '/api/v1/gashapon-machines/{gashapon_machine_id}/rewards')
+  Future<chopper.Response<List<GashaponRewardWithChancePercentagePublicView>>>
+  _apiV1GashaponMachinesGashaponMachineIdRewardsGet({
+    @Path('gashapon_machine_id') required String? gashaponMachineId,
+  });
+
+  ///Purchase Gashapon Machine
+  ///@param gashapon_machine_id
+  Future<chopper.Response<UserGashaponRewardPublicView>>
+  apiV1GashaponMachinesGashaponMachineIdPurchasePost({
+    required String? gashaponMachineId,
+  }) {
+    generatedMapping.putIfAbsent(
+      UserGashaponRewardPublicView,
+      () => UserGashaponRewardPublicView.fromJsonFactory,
+    );
+
+    return _apiV1GashaponMachinesGashaponMachineIdPurchasePost(
+      gashaponMachineId: gashaponMachineId,
+    );
+  }
+
+  ///Purchase Gashapon Machine
+  ///@param gashapon_machine_id
+  @POST(
+    path: '/api/v1/gashapon-machines/{gashapon_machine_id}/purchase',
+    optionalBody: true,
+  )
+  Future<chopper.Response<UserGashaponRewardPublicView>>
+  _apiV1GashaponMachinesGashaponMachineIdPurchasePost({
+    @Path('gashapon_machine_id') required String? gashaponMachineId,
+  });
+
+  ///Get Step Transactions
+  ///@param health_tracker_id
+  ///@param started_date
+  ///@param ended_date
+  ///@param page Page number
+  ///@param size
+  Future<chopper.Response<CustomizedPageStepTransaction>>
+  apiV1HealthsHealthTrackerIdTransactionsGet({
+    required String? healthTrackerId,
+    String? startedDate,
+    String? endedDate,
+    int? page,
+    int? size,
+  }) {
+    generatedMapping.putIfAbsent(
+      CustomizedPageStepTransaction,
+      () => CustomizedPageStepTransaction.fromJsonFactory,
+    );
+
+    return _apiV1HealthsHealthTrackerIdTransactionsGet(
+      healthTrackerId: healthTrackerId,
+      startedDate: startedDate,
+      endedDate: endedDate,
+      page: page,
+      size: size,
+    );
+  }
+
+  ///Get Step Transactions
+  ///@param health_tracker_id
+  ///@param started_date
+  ///@param ended_date
+  ///@param page Page number
+  ///@param size
+  @GET(path: '/api/v1/healths/{health_tracker_id}/transactions')
+  Future<chopper.Response<CustomizedPageStepTransaction>>
+  _apiV1HealthsHealthTrackerIdTransactionsGet({
+    @Path('health_tracker_id') required String? healthTrackerId,
+    @Query('started_date') String? startedDate,
+    @Query('ended_date') String? endedDate,
+    @Query('page') int? page,
+    @Query('size') int? size,
+  });
+
+  ///Create Step Transactions
+  ///@param health_tracker_id
+  Future<chopper.Response<StepTransaction>>
+  apiV1HealthsHealthTrackerIdTransactionsPost({
+    required String? healthTrackerId,
+    required CreateStepTransaction? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      StepTransaction,
+      () => StepTransaction.fromJsonFactory,
+    );
+
+    return _apiV1HealthsHealthTrackerIdTransactionsPost(
+      healthTrackerId: healthTrackerId,
+      body: body,
+    );
+  }
+
+  ///Create Step Transactions
+  ///@param health_tracker_id
+  @POST(
+    path: '/api/v1/healths/{health_tracker_id}/transactions',
+    optionalBody: true,
+  )
+  Future<chopper.Response<StepTransaction>>
+  _apiV1HealthsHealthTrackerIdTransactionsPost({
+    @Path('health_tracker_id') required String? healthTrackerId,
+    @Body() required CreateStepTransaction? body,
+  });
+
+  ///Get Highlight
+  Future<chopper.Response<List<HighlightPublicView>>> apiV1HighlightsGet() {
+    generatedMapping.putIfAbsent(
+      HighlightPublicView,
+      () => HighlightPublicView.fromJsonFactory,
+    );
+
+    return _apiV1HighlightsGet();
+  }
+
+  ///Get Highlight
+  @GET(path: '/api/v1/highlights')
+  Future<chopper.Response<List<HighlightPublicView>>> _apiV1HighlightsGet();
+
+  ///Get Highlight By Id
+  ///@param highlight_id
+  Future<chopper.Response<HighlightPublicView>> apiV1HighlightsHighlightIdGet({
+    required String? highlightId,
+  }) {
+    generatedMapping.putIfAbsent(
+      HighlightPublicView,
+      () => HighlightPublicView.fromJsonFactory,
+    );
+
+    return _apiV1HighlightsHighlightIdGet(highlightId: highlightId);
+  }
+
+  ///Get Highlight By Id
+  ///@param highlight_id
+  @GET(path: '/api/v1/highlights/{highlight_id}')
+  Future<chopper.Response<HighlightPublicView>> _apiV1HighlightsHighlightIdGet({
+    @Path('highlight_id') required String? highlightId,
+  });
+
+  ///Get Highlight Image
+  ///@param highlight_id
+  Future<chopper.Response> apiV1HighlightsHighlightIdHighlightImageGet({
+    required String? highlightId,
+  }) {
+    return _apiV1HighlightsHighlightIdHighlightImageGet(
+      highlightId: highlightId,
+    );
+  }
+
+  ///Get Highlight Image
+  ///@param highlight_id
+  @GET(path: '/api/v1/highlights/{highlight_id}/highlight-image')
+  Future<chopper.Response> _apiV1HighlightsHighlightIdHighlightImageGet({
+    @Path('highlight_id') required String? highlightId,
+  });
+
+  ///Get Introductions
+  Future<chopper.Response<List<Introduction>>> apiV1IntroductionsGet() {
+    generatedMapping.putIfAbsent(
+      Introduction,
+      () => Introduction.fromJsonFactory,
+    );
+
+    return _apiV1IntroductionsGet();
+  }
+
+  ///Get Introductions
+  @GET(path: '/api/v1/introductions')
+  Future<chopper.Response<List<Introduction>>> _apiV1IntroductionsGet();
+
+  ///Get Introduction Image File
+  ///@param introduction_id
+  Future<chopper.Response> apiV1IntroductionsIntroductionIdImageFileGet({
+    required String? introductionId,
+  }) {
+    return _apiV1IntroductionsIntroductionIdImageFileGet(
+      introductionId: introductionId,
+    );
+  }
+
+  ///Get Introduction Image File
+  ///@param introduction_id
+  @GET(path: '/api/v1/introductions/{introduction_id}/image-file')
+  Future<chopper.Response> _apiV1IntroductionsIntroductionIdImageFileGet({
+    @Path('introduction_id') required String? introductionId,
+  });
+
+  ///Get Introduction Video File
+  ///@param introduction_id
+  Future<chopper.Response> apiV1IntroductionsIntroductionIdVideoFileGet({
+    required String? introductionId,
+  }) {
+    return _apiV1IntroductionsIntroductionIdVideoFileGet(
+      introductionId: introductionId,
+    );
+  }
+
+  ///Get Introduction Video File
+  ///@param introduction_id
+  @GET(path: '/api/v1/introductions/{introduction_id}/video-file')
+  Future<chopper.Response> _apiV1IntroductionsIntroductionIdVideoFileGet({
+    @Path('introduction_id') required String? introductionId,
+  });
+
+  ///Get Published Shops
+  ///@param name
+  ///@param category
+  Future<chopper.Response<List<ShopPublicView>>> apiV1ShopsGet({
+    String? name,
+    String? category,
+  }) {
+    generatedMapping.putIfAbsent(
+      ShopPublicView,
+      () => ShopPublicView.fromJsonFactory,
+    );
+
+    return _apiV1ShopsGet(name: name, category: category);
+  }
+
+  ///Get Published Shops
+  ///@param name
+  ///@param category
+  @GET(path: '/api/v1/shops')
+  Future<chopper.Response<List<ShopPublicView>>> _apiV1ShopsGet({
+    @Query('name') String? name,
+    @Query('category') String? category,
+  });
+
+  ///Get Published Shop By Id
+  ///@param shop_id
+  Future<chopper.Response<ShopPublicView>> apiV1ShopsShopIdGet({
+    required String? shopId,
+  }) {
+    generatedMapping.putIfAbsent(
+      ShopPublicView,
+      () => ShopPublicView.fromJsonFactory,
+    );
+
+    return _apiV1ShopsShopIdGet(shopId: shopId);
+  }
+
+  ///Get Published Shop By Id
+  ///@param shop_id
+  @GET(path: '/api/v1/shops/{shop_id}')
+  Future<chopper.Response<ShopPublicView>> _apiV1ShopsShopIdGet({
+    @Path('shop_id') required String? shopId,
+  });
+
+  ///Get Published Shop Image
+  ///@param shop_id
+  Future<chopper.Response> apiV1ShopsShopIdShopImageGet({
+    required String? shopId,
+  }) {
+    return _apiV1ShopsShopIdShopImageGet(shopId: shopId);
+  }
+
+  ///Get Published Shop Image
+  ///@param shop_id
+  @GET(path: '/api/v1/shops/{shop_id}/shop-image')
+  Future<chopper.Response> _apiV1ShopsShopIdShopImageGet({
+    @Path('shop_id') required String? shopId,
+  });
+
+  ///Get Published Shop Item Catalog
+  ///@param shop_id
+  Future<chopper.Response> apiV1ShopsShopIdShopItemCatalogGet({
+    required String? shopId,
+  }) {
+    return _apiV1ShopsShopIdShopItemCatalogGet(shopId: shopId);
+  }
+
+  ///Get Published Shop Item Catalog
+  ///@param shop_id
+  @GET(path: '/api/v1/shops/{shop_id}/shop-item-catalog')
+  Future<chopper.Response> _apiV1ShopsShopIdShopItemCatalogGet({
+    @Path('shop_id') required String? shopId,
+  });
+
+  ///Get Published Shop Items By Shop
+  ///@param shop_id
+  Future<chopper.Response<List<ShopItemPublicView>>>
+  apiV1ShopsShopIdShopItemsGet({required String? shopId}) {
+    generatedMapping.putIfAbsent(
+      ShopItemPublicView,
+      () => ShopItemPublicView.fromJsonFactory,
+    );
+
+    return _apiV1ShopsShopIdShopItemsGet(shopId: shopId);
+  }
+
+  ///Get Published Shop Items By Shop
+  ///@param shop_id
+  @GET(path: '/api/v1/shops/{shop_id}/shop-items')
+  Future<chopper.Response<List<ShopItemPublicView>>>
+  _apiV1ShopsShopIdShopItemsGet({@Path('shop_id') required String? shopId});
+
   ///Get Shop Item
   Future<chopper.Response<List<ShopItemPublicView>>> apiV1ShopItemsGet() {
     generatedMapping.putIfAbsent(
@@ -4137,6 +3516,627 @@ abstract class Walkwingapi extends ChopperService {
   @POST(path: '/api/v1/shop-items/{shop_item_id}/purchase', optionalBody: true)
   Future<chopper.Response<UserShopItem>> _apiV1ShopItemsShopItemIdPurchasePost({
     @Path('shop_item_id') required String? shopItemId,
+  });
+
+  ///Get Profile Tags
+  Future<chopper.Response<List<TagPublicView>>> apiV1TagsProfileGet() {
+    generatedMapping.putIfAbsent(
+      TagPublicView,
+      () => TagPublicView.fromJsonFactory,
+    );
+
+    return _apiV1TagsProfileGet();
+  }
+
+  ///Get Profile Tags
+  @GET(path: '/api/v1/tags/profile')
+  Future<chopper.Response<List<TagPublicView>>> _apiV1TagsProfileGet();
+
+  ///Update Current User
+  Future<chopper.Response<UpdateUserInfo>> apiV1UsersPut({
+    required UpdateUserInfo? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      UpdateUserInfo,
+      () => UpdateUserInfo.fromJsonFactory,
+    );
+
+    return _apiV1UsersPut(body: body);
+  }
+
+  ///Update Current User
+  @PUT(path: '/api/v1/users', optionalBody: true)
+  Future<chopper.Response<UpdateUserInfo>> _apiV1UsersPut({
+    @Body() required UpdateUserInfo? body,
+  });
+
+  ///Change Password
+  Future<chopper.Response<User>> apiV1UsersChangePasswordPost({
+    required ChangeUserPassword? body,
+  }) {
+    generatedMapping.putIfAbsent(User, () => User.fromJsonFactory);
+
+    return _apiV1UsersChangePasswordPost(body: body);
+  }
+
+  ///Change Password
+  @POST(path: '/api/v1/users/change-password', optionalBody: true)
+  Future<chopper.Response<User>> _apiV1UsersChangePasswordPost({
+    @Body() required ChangeUserPassword? body,
+  });
+
+  ///Update Display Tag
+  Future<chopper.Response<User>> apiV1UsersDisplayTagPatch({
+    required UpdateUserDisplayTag? body,
+  }) {
+    generatedMapping.putIfAbsent(User, () => User.fromJsonFactory);
+
+    return _apiV1UsersDisplayTagPatch(body: body);
+  }
+
+  ///Update Display Tag
+  @PATCH(path: '/api/v1/users/display-tag', optionalBody: true)
+  Future<chopper.Response<User>> _apiV1UsersDisplayTagPatch({
+    @Body() required UpdateUserDisplayTag? body,
+  });
+
+  ///Update Display Badges
+  Future<chopper.Response<User>> apiV1UsersDisplayBadgesPatch({
+    required UpdateUserDisplayBadges? body,
+  }) {
+    generatedMapping.putIfAbsent(User, () => User.fromJsonFactory);
+
+    return _apiV1UsersDisplayBadgesPatch(body: body);
+  }
+
+  ///Update Display Badges
+  @PATCH(path: '/api/v1/users/display-badges', optionalBody: true)
+  Future<chopper.Response<User>> _apiV1UsersDisplayBadgesPatch({
+    @Body() required UpdateUserDisplayBadges? body,
+  });
+
+  ///Create Profile Image
+  Future<chopper.Response<User>> apiV1UsersProfileImagePost({
+    required BodyCreateProfileImageApiV1UsersProfileImagePost body,
+  }) {
+    generatedMapping.putIfAbsent(User, () => User.fromJsonFactory);
+
+    return _apiV1UsersProfileImagePost(body: body);
+  }
+
+  ///Create Profile Image
+  @POST(path: '/api/v1/users/profile-image', optionalBody: true)
+  @Multipart()
+  Future<chopper.Response<User>> _apiV1UsersProfileImagePost({
+    @Part() required BodyCreateProfileImageApiV1UsersProfileImagePost body,
+  });
+
+  ///Delete Profile Image
+  Future<chopper.Response<User>> apiV1UsersProfileImageDelete() {
+    generatedMapping.putIfAbsent(User, () => User.fromJsonFactory);
+
+    return _apiV1UsersProfileImageDelete();
+  }
+
+  ///Delete Profile Image
+  @DELETE(path: '/api/v1/users/profile-image')
+  Future<chopper.Response<User>> _apiV1UsersProfileImageDelete();
+
+  ///Get Profile Image
+  ///@param user_id
+  Future<chopper.Response> apiV1UsersUserIdProfileImageGet({
+    required String? userId,
+  }) {
+    return _apiV1UsersUserIdProfileImageGet(userId: userId);
+  }
+
+  ///Get Profile Image
+  ///@param user_id
+  @GET(path: '/api/v1/users/{user_id}/profile-image')
+  Future<chopper.Response> _apiV1UsersUserIdProfileImageGet({
+    @Path('user_id') required String? userId,
+  });
+
+  ///Sign Up
+  Future<chopper.Response<User>> apiV1AuthSignUpPost({required SignUp? body}) {
+    generatedMapping.putIfAbsent(User, () => User.fromJsonFactory);
+
+    return _apiV1AuthSignUpPost(body: body);
+  }
+
+  ///Sign Up
+  @POST(path: '/api/v1/auth/sign-up', optionalBody: true)
+  Future<chopper.Response<User>> _apiV1AuthSignUpPost({
+    @Body() required SignUp? body,
+  });
+
+  ///Sign In
+  Future<chopper.Response<SignInResponse>> apiV1AuthSignInPost({
+    required SignIn? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      SignInResponse,
+      () => SignInResponse.fromJsonFactory,
+    );
+
+    return _apiV1AuthSignInPost(body: body);
+  }
+
+  ///Sign In
+  @POST(path: '/api/v1/auth/sign-in', optionalBody: true)
+  Future<chopper.Response<SignInResponse>> _apiV1AuthSignInPost({
+    @Body() required SignIn? body,
+  });
+
+  ///Get Google Sign In Url
+  Future<chopper.Response> apiV1AuthSignInGoogleGet() {
+    return _apiV1AuthSignInGoogleGet();
+  }
+
+  ///Get Google Sign In Url
+  @GET(path: '/api/v1/auth/sign-in/google')
+  Future<chopper.Response> _apiV1AuthSignInGoogleGet();
+
+  ///Auth Google
+  Future<chopper.Response<SignInResponse>> apiV1AuthSignInGooglePost({
+    required GoogleBrowserSignIn? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      SignInResponse,
+      () => SignInResponse.fromJsonFactory,
+    );
+
+    return _apiV1AuthSignInGooglePost(body: body);
+  }
+
+  ///Auth Google
+  @POST(path: '/api/v1/auth/sign-in/google', optionalBody: true)
+  Future<chopper.Response<SignInResponse>> _apiV1AuthSignInGooglePost({
+    @Body() required GoogleBrowserSignIn? body,
+  });
+
+  ///Get Line Sign In Url
+  Future<chopper.Response> apiV1AuthSignInLineGet() {
+    return _apiV1AuthSignInLineGet();
+  }
+
+  ///Get Line Sign In Url
+  @GET(path: '/api/v1/auth/sign-in/line')
+  Future<chopper.Response> _apiV1AuthSignInLineGet();
+
+  ///Auth Line
+  Future<chopper.Response<SignInResponse>> apiV1AuthSignInLinePost({
+    required LineSignIn? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      SignInResponse,
+      () => SignInResponse.fromJsonFactory,
+    );
+
+    return _apiV1AuthSignInLinePost(body: body);
+  }
+
+  ///Auth Line
+  @POST(path: '/api/v1/auth/sign-in/line', optionalBody: true)
+  Future<chopper.Response<SignInResponse>> _apiV1AuthSignInLinePost({
+    @Body() required LineSignIn? body,
+  });
+
+  ///Auth Google Mobile
+  Future<chopper.Response<SignInResponse>> apiV1AuthSignInGoogleMobilePost({
+    required GoogleMobileSignIn? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      SignInResponse,
+      () => SignInResponse.fromJsonFactory,
+    );
+
+    return _apiV1AuthSignInGoogleMobilePost(body: body);
+  }
+
+  ///Auth Google Mobile
+  @POST(path: '/api/v1/auth/sign-in/google/mobile', optionalBody: true)
+  Future<chopper.Response<SignInResponse>> _apiV1AuthSignInGoogleMobilePost({
+    @Body() required GoogleMobileSignIn? body,
+  });
+
+  ///Get Me
+  Future<chopper.Response<UserProfile>> apiV1AuthMeGet() {
+    generatedMapping.putIfAbsent(
+      UserProfile,
+      () => UserProfile.fromJsonFactory,
+    );
+
+    return _apiV1AuthMeGet();
+  }
+
+  ///Get Me
+  @GET(path: '/api/v1/auth/me')
+  Future<chopper.Response<UserProfile>> _apiV1AuthMeGet();
+
+  ///Delete Account
+  Future<chopper.Response<UserPublicViewWithId>> apiV1AuthMeDelete({
+    required DeleteAccount? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      UserPublicViewWithId,
+      () => UserPublicViewWithId.fromJsonFactory,
+    );
+
+    return _apiV1AuthMeDelete(body: body);
+  }
+
+  ///Delete Account
+  @DELETE(path: '/api/v1/auth/me')
+  Future<chopper.Response<UserPublicViewWithId>> _apiV1AuthMeDelete({
+    @Body() required DeleteAccount? body,
+  });
+
+  ///Refresh Token
+  Future<chopper.Response<AccessTokenResponse>> apiV1AuthRefreshTokenPost({
+    required RefreshToken? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      AccessTokenResponse,
+      () => AccessTokenResponse.fromJsonFactory,
+    );
+
+    return _apiV1AuthRefreshTokenPost(body: body);
+  }
+
+  ///Refresh Token
+  @POST(path: '/api/v1/auth/refresh-token', optionalBody: true)
+  Future<chopper.Response<AccessTokenResponse>> _apiV1AuthRefreshTokenPost({
+    @Body() required RefreshToken? body,
+  });
+
+  ///Request Otp For Verify
+  Future<chopper.Response<RequestOTPResponse>>
+  apiV1AuthRequestOtpForVerifyPost({required RequestOTP? body}) {
+    generatedMapping.putIfAbsent(
+      RequestOTPResponse,
+      () => RequestOTPResponse.fromJsonFactory,
+    );
+
+    return _apiV1AuthRequestOtpForVerifyPost(body: body);
+  }
+
+  ///Request Otp For Verify
+  @POST(path: '/api/v1/auth/request-otp-for-verify', optionalBody: true)
+  Future<chopper.Response<RequestOTPResponse>>
+  _apiV1AuthRequestOtpForVerifyPost({@Body() required RequestOTP? body});
+
+  ///Verify Otp
+  Future<chopper.Response<VerifyOTPResponse>> apiV1AuthVerifyOtpPost({
+    required VerifyOTP? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      VerifyOTPResponse,
+      () => VerifyOTPResponse.fromJsonFactory,
+    );
+
+    return _apiV1AuthVerifyOtpPost(body: body);
+  }
+
+  ///Verify Otp
+  @POST(path: '/api/v1/auth/verify-otp', optionalBody: true)
+  Future<chopper.Response<VerifyOTPResponse>> _apiV1AuthVerifyOtpPost({
+    @Body() required VerifyOTP? body,
+  });
+
+  ///Cancel Otp
+  ///@param request_id
+  Future<chopper.Response> apiV1AuthRequestIdCancelOtpDelete({
+    required String? requestId,
+  }) {
+    return _apiV1AuthRequestIdCancelOtpDelete(requestId: requestId);
+  }
+
+  ///Cancel Otp
+  ///@param request_id
+  @DELETE(path: '/api/v1/auth/{request_id}/cancel_otp')
+  Future<chopper.Response> _apiV1AuthRequestIdCancelOtpDelete({
+    @Path('request_id') required String? requestId,
+  });
+
+  ///Get User Gashapon Rewards
+  ///@param redeem_method
+  ///@param shipping_status
+  ///@param page Page number
+  ///@param size
+  Future<chopper.Response<CustomizedPageUserGashaponRewardPublicView>>
+  apiV1UserGashaponRewardsGet({
+    String? redeemMethod,
+    String? shippingStatus,
+    int? page,
+    int? size,
+  }) {
+    generatedMapping.putIfAbsent(
+      CustomizedPageUserGashaponRewardPublicView,
+      () => CustomizedPageUserGashaponRewardPublicView.fromJsonFactory,
+    );
+
+    return _apiV1UserGashaponRewardsGet(
+      redeemMethod: redeemMethod,
+      shippingStatus: shippingStatus,
+      page: page,
+      size: size,
+    );
+  }
+
+  ///Get User Gashapon Rewards
+  ///@param redeem_method
+  ///@param shipping_status
+  ///@param page Page number
+  ///@param size
+  @GET(path: '/api/v1/user-gashapon-rewards')
+  Future<chopper.Response<CustomizedPageUserGashaponRewardPublicView>>
+  _apiV1UserGashaponRewardsGet({
+    @Query('redeem_method') String? redeemMethod,
+    @Query('shipping_status') String? shippingStatus,
+    @Query('page') int? page,
+    @Query('size') int? size,
+  });
+
+  ///Request To Redeem
+  ///@param user_gashapon_reward_id
+  Future<chopper.Response<UserGashaponRewardPublicView>>
+  apiV1UserGashaponRewardsUserGashaponRewardIdRequestToRedeemPost({
+    required String? userGashaponRewardId,
+  }) {
+    generatedMapping.putIfAbsent(
+      UserGashaponRewardPublicView,
+      () => UserGashaponRewardPublicView.fromJsonFactory,
+    );
+
+    return _apiV1UserGashaponRewardsUserGashaponRewardIdRequestToRedeemPost(
+      userGashaponRewardId: userGashaponRewardId,
+    );
+  }
+
+  ///Request To Redeem
+  ///@param user_gashapon_reward_id
+  @POST(
+    path:
+        '/api/v1/user-gashapon-rewards/{user_gashapon_reward_id}/request-to-redeem',
+    optionalBody: true,
+  )
+  Future<chopper.Response<UserGashaponRewardPublicView>>
+  _apiV1UserGashaponRewardsUserGashaponRewardIdRequestToRedeemPost({
+    @Path('user_gashapon_reward_id') required String? userGashaponRewardId,
+  });
+
+  ///Request To Scan
+  ///@param user_gashapon_reward_id
+  Future<chopper.Response<RedeemWithScan>>
+  apiV1UserGashaponRewardsUserGashaponRewardIdRequestToScanPost({
+    required String? userGashaponRewardId,
+  }) {
+    generatedMapping.putIfAbsent(
+      RedeemWithScan,
+      () => RedeemWithScan.fromJsonFactory,
+    );
+
+    return _apiV1UserGashaponRewardsUserGashaponRewardIdRequestToScanPost(
+      userGashaponRewardId: userGashaponRewardId,
+    );
+  }
+
+  ///Request To Scan
+  ///@param user_gashapon_reward_id
+  @POST(
+    path:
+        '/api/v1/user-gashapon-rewards/{user_gashapon_reward_id}/request-to-scan',
+    optionalBody: true,
+  )
+  Future<chopper.Response<RedeemWithScan>>
+  _apiV1UserGashaponRewardsUserGashaponRewardIdRequestToScanPost({
+    @Path('user_gashapon_reward_id') required String? userGashaponRewardId,
+  });
+
+  ///Request To Ship
+  ///@param user_gashapon_reward_id
+  Future<chopper.Response<UserGashaponRewardPublicView>>
+  apiV1UserGashaponRewardsUserGashaponRewardIdRequestToShipPost({
+    required String? userGashaponRewardId,
+    required RecipientInfo? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      UserGashaponRewardPublicView,
+      () => UserGashaponRewardPublicView.fromJsonFactory,
+    );
+
+    return _apiV1UserGashaponRewardsUserGashaponRewardIdRequestToShipPost(
+      userGashaponRewardId: userGashaponRewardId,
+      body: body,
+    );
+  }
+
+  ///Request To Ship
+  ///@param user_gashapon_reward_id
+  @POST(
+    path:
+        '/api/v1/user-gashapon-rewards/{user_gashapon_reward_id}/request-to-ship',
+    optionalBody: true,
+  )
+  Future<chopper.Response<UserGashaponRewardPublicView>>
+  _apiV1UserGashaponRewardsUserGashaponRewardIdRequestToShipPost({
+    @Path('user_gashapon_reward_id') required String? userGashaponRewardId,
+    @Body() required RecipientInfo? body,
+  });
+
+  ///Get User Shop Items
+  ///@param page Page number
+  ///@param size
+  Future<chopper.Response<CustomizedPageUserShopItemPublicView>>
+  apiV1UserShopItemsGet({int? page, int? size}) {
+    generatedMapping.putIfAbsent(
+      CustomizedPageUserShopItemPublicView,
+      () => CustomizedPageUserShopItemPublicView.fromJsonFactory,
+    );
+
+    return _apiV1UserShopItemsGet(page: page, size: size);
+  }
+
+  ///Get User Shop Items
+  ///@param page Page number
+  ///@param size
+  @GET(path: '/api/v1/user-shop-items')
+  Future<chopper.Response<CustomizedPageUserShopItemPublicView>>
+  _apiV1UserShopItemsGet({@Query('page') int? page, @Query('size') int? size});
+
+  ///Request To Redeem
+  ///@param user_shop_item_id
+  Future<chopper.Response<UserShopItemPublicView>>
+  apiV1UserShopItemsUserShopItemIdRequestToRedeemPost({
+    required String? userShopItemId,
+  }) {
+    generatedMapping.putIfAbsent(
+      UserShopItemPublicView,
+      () => UserShopItemPublicView.fromJsonFactory,
+    );
+
+    return _apiV1UserShopItemsUserShopItemIdRequestToRedeemPost(
+      userShopItemId: userShopItemId,
+    );
+  }
+
+  ///Request To Redeem
+  ///@param user_shop_item_id
+  @POST(
+    path: '/api/v1/user-shop-items/{user_shop_item_id}/request-to-redeem',
+    optionalBody: true,
+  )
+  Future<chopper.Response<UserShopItemPublicView>>
+  _apiV1UserShopItemsUserShopItemIdRequestToRedeemPost({
+    @Path('user_shop_item_id') required String? userShopItemId,
+  });
+
+  ///Request To Scan
+  ///@param user_shop_item_id
+  Future<chopper.Response<RedeemWithScan>>
+  apiV1UserShopItemsUserShopItemIdRequestToScanPost({
+    required String? userShopItemId,
+  }) {
+    generatedMapping.putIfAbsent(
+      RedeemWithScan,
+      () => RedeemWithScan.fromJsonFactory,
+    );
+
+    return _apiV1UserShopItemsUserShopItemIdRequestToScanPost(
+      userShopItemId: userShopItemId,
+    );
+  }
+
+  ///Request To Scan
+  ///@param user_shop_item_id
+  @POST(
+    path: '/api/v1/user-shop-items/{user_shop_item_id}/request-to-scan',
+    optionalBody: true,
+  )
+  Future<chopper.Response<RedeemWithScan>>
+  _apiV1UserShopItemsUserShopItemIdRequestToScanPost({
+    @Path('user_shop_item_id') required String? userShopItemId,
+  });
+
+  ///Request To Ship
+  ///@param user_shop_item_id
+  Future<chopper.Response<UserShopItemPublicView>>
+  apiV1UserShopItemsUserShopItemIdRequestToShipPost({
+    required String? userShopItemId,
+    required RecipientInfo? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      UserShopItemPublicView,
+      () => UserShopItemPublicView.fromJsonFactory,
+    );
+
+    return _apiV1UserShopItemsUserShopItemIdRequestToShipPost(
+      userShopItemId: userShopItemId,
+      body: body,
+    );
+  }
+
+  ///Request To Ship
+  ///@param user_shop_item_id
+  @POST(
+    path: '/api/v1/user-shop-items/{user_shop_item_id}/request-to-ship',
+    optionalBody: true,
+  )
+  Future<chopper.Response<UserShopItemPublicView>>
+  _apiV1UserShopItemsUserShopItemIdRequestToShipPost({
+    @Path('user_shop_item_id') required String? userShopItemId,
+    @Body() required RecipientInfo? body,
+  });
+
+  ///Get Current User Wallet
+  Future<chopper.Response<Wallet>> apiV1WalletsGet() {
+    generatedMapping.putIfAbsent(Wallet, () => Wallet.fromJsonFactory);
+
+    return _apiV1WalletsGet();
+  }
+
+  ///Get Current User Wallet
+  @GET(path: '/api/v1/wallets')
+  Future<chopper.Response<Wallet>> _apiV1WalletsGet();
+
+  ///Get Wallet Transactions
+  ///@param wallet_id
+  ///@param transaction_type
+  ///@param has_point
+  ///@param has_carbon_point
+  ///@param started_date
+  ///@param ended_date
+  ///@param page Page number
+  ///@param size
+  Future<chopper.Response<CustomizedPageWalletTransaction>>
+  apiV1WalletsWalletIdTransactionsGet({
+    required String? walletId,
+    String? transactionType,
+    bool? hasPoint,
+    bool? hasCarbonPoint,
+    String? startedDate,
+    String? endedDate,
+    int? page,
+    int? size,
+  }) {
+    generatedMapping.putIfAbsent(
+      CustomizedPageWalletTransaction,
+      () => CustomizedPageWalletTransaction.fromJsonFactory,
+    );
+
+    return _apiV1WalletsWalletIdTransactionsGet(
+      walletId: walletId,
+      transactionType: transactionType,
+      hasPoint: hasPoint,
+      hasCarbonPoint: hasCarbonPoint,
+      startedDate: startedDate,
+      endedDate: endedDate,
+      page: page,
+      size: size,
+    );
+  }
+
+  ///Get Wallet Transactions
+  ///@param wallet_id
+  ///@param transaction_type
+  ///@param has_point
+  ///@param has_carbon_point
+  ///@param started_date
+  ///@param ended_date
+  ///@param page Page number
+  ///@param size
+  @GET(path: '/api/v1/wallets/{wallet_id}/transactions')
+  Future<chopper.Response<CustomizedPageWalletTransaction>>
+  _apiV1WalletsWalletIdTransactionsGet({
+    @Path('wallet_id') required String? walletId,
+    @Query('transaction_type') String? transactionType,
+    @Query('has_point') bool? hasPoint,
+    @Query('has_carbon_point') bool? hasCarbonPoint,
+    @Query('started_date') String? startedDate,
+    @Query('ended_date') String? endedDate,
+    @Query('page') int? page,
+    @Query('size') int? size,
   });
 }
 
@@ -6617,7 +6617,7 @@ class Challenge {
   @JsonKey(name: 'slug')
   final String slug;
   @JsonKey(name: 'additional_reward_info')
-  final Object additionalRewardInfo;
+  final Map<String, dynamic> additionalRewardInfo;
   @JsonKey(name: 'registration_started_date')
   final DateTime registrationStartedDate;
   @JsonKey(name: 'registration_ended_date')
@@ -6754,7 +6754,7 @@ extension $ChallengeExtension on Challenge {
     Object? name,
     Object? description,
     String? slug,
-    Object? additionalRewardInfo,
+    Map<String, dynamic>? additionalRewardInfo,
     DateTime? registrationStartedDate,
     DateTime? registrationEndedDate,
     DateTime? challengeStartedDate,
@@ -6794,7 +6794,7 @@ extension $ChallengeExtension on Challenge {
     Wrapped<Object>? name,
     Wrapped<Object>? description,
     Wrapped<String>? slug,
-    Wrapped<Object>? additionalRewardInfo,
+    Wrapped<Map<String, dynamic>>? additionalRewardInfo,
     Wrapped<DateTime>? registrationStartedDate,
     Wrapped<DateTime>? registrationEndedDate,
     Wrapped<DateTime>? challengeStartedDate,
@@ -6872,7 +6872,7 @@ class ChallengePublicView {
   @JsonKey(name: 'slug')
   final String slug;
   @JsonKey(name: 'additional_reward_info')
-  final Object additionalRewardInfo;
+  final Map<String, dynamic> additionalRewardInfo;
   @JsonKey(name: 'registration_started_date')
   final DateTime registrationStartedDate;
   @JsonKey(name: 'registration_ended_date')
@@ -7001,7 +7001,7 @@ extension $ChallengePublicViewExtension on ChallengePublicView {
     Object? name,
     Object? description,
     String? slug,
-    Object? additionalRewardInfo,
+    Map<String, dynamic>? additionalRewardInfo,
     DateTime? registrationStartedDate,
     DateTime? registrationEndedDate,
     DateTime? challengeStartedDate,
@@ -7039,7 +7039,7 @@ extension $ChallengePublicViewExtension on ChallengePublicView {
     Wrapped<Object>? name,
     Wrapped<Object>? description,
     Wrapped<String>? slug,
-    Wrapped<Object>? additionalRewardInfo,
+    Wrapped<Map<String, dynamic>>? additionalRewardInfo,
     Wrapped<DateTime>? registrationStartedDate,
     Wrapped<DateTime>? registrationEndedDate,
     Wrapped<DateTime>? challengeStartedDate,
@@ -7552,7 +7552,7 @@ class ChallengeWithJoinedTeam {
   @JsonKey(name: 'slug')
   final String slug;
   @JsonKey(name: 'additional_reward_info')
-  final Object additionalRewardInfo;
+  final Map<String, dynamic> additionalRewardInfo;
   @JsonKey(name: 'registration_started_date')
   final DateTime registrationStartedDate;
   @JsonKey(name: 'registration_ended_date')
@@ -7697,7 +7697,7 @@ extension $ChallengeWithJoinedTeamExtension on ChallengeWithJoinedTeam {
     Object? name,
     Object? description,
     String? slug,
-    Object? additionalRewardInfo,
+    Map<String, dynamic>? additionalRewardInfo,
     DateTime? registrationStartedDate,
     DateTime? registrationEndedDate,
     DateTime? challengeStartedDate,
@@ -7739,7 +7739,7 @@ extension $ChallengeWithJoinedTeamExtension on ChallengeWithJoinedTeam {
     Wrapped<Object>? name,
     Wrapped<Object>? description,
     Wrapped<String>? slug,
-    Wrapped<Object>? additionalRewardInfo,
+    Wrapped<Map<String, dynamic>>? additionalRewardInfo,
     Wrapped<DateTime>? registrationStartedDate,
     Wrapped<DateTime>? registrationEndedDate,
     Wrapped<DateTime>? challengeStartedDate,
@@ -8171,7 +8171,7 @@ class CreateOrUpdateHighlight {
   @JsonKey(name: 'link')
   final String link;
   @JsonKey(name: 'highlight_type')
-  final dynamic highlightType;
+  final String highlightType;
   @JsonKey(
     name: 'status',
     toJson: createOrUpdateHighlightStatusToJson,
@@ -8237,7 +8237,7 @@ extension $CreateOrUpdateHighlightExtension on CreateOrUpdateHighlight {
   CreateOrUpdateHighlight copyWith({
     String? name,
     String? link,
-    dynamic highlightType,
+    String? highlightType,
     enums.CreateOrUpdateHighlightStatus? status,
     DateTime? startedDate,
     DateTime? endedDate,
@@ -8257,7 +8257,7 @@ extension $CreateOrUpdateHighlightExtension on CreateOrUpdateHighlight {
   CreateOrUpdateHighlight copyWithWrapped({
     Wrapped<String>? name,
     Wrapped<String>? link,
-    Wrapped<dynamic>? highlightType,
+    Wrapped<String>? highlightType,
     Wrapped<enums.CreateOrUpdateHighlightStatus>? status,
     Wrapped<DateTime>? startedDate,
     Wrapped<DateTime>? endedDate,
@@ -8587,7 +8587,7 @@ class CreateStepMission {
   Map<String, dynamic> toJson() => _$CreateStepMissionToJson(this);
 
   @JsonKey(name: 'type')
-  final dynamic type;
+  final String type;
   @JsonKey(name: 'target_steps')
   final int targetSteps;
   @JsonKey(name: 'reward_point')
@@ -8641,7 +8641,7 @@ class CreateStepMission {
 
 extension $CreateStepMissionExtension on CreateStepMission {
   CreateStepMission copyWith({
-    dynamic type,
+    String? type,
     int? targetSteps,
     int? rewardPoint,
     dynamic startedDate,
@@ -8657,7 +8657,7 @@ extension $CreateStepMissionExtension on CreateStepMission {
   }
 
   CreateStepMission copyWithWrapped({
-    Wrapped<dynamic>? type,
+    Wrapped<String>? type,
     Wrapped<int>? targetSteps,
     Wrapped<int>? rewardPoint,
     Wrapped<dynamic>? startedDate,
@@ -12001,7 +12001,7 @@ class Highlight {
   @JsonKey(name: 'link')
   final String link;
   @JsonKey(name: 'highlight_type')
-  final dynamic highlightType;
+  final String highlightType;
   @JsonKey(
     name: 'status',
     toJson: highlightStatusToJson,
@@ -12088,7 +12088,7 @@ extension $HighlightExtension on Highlight {
   Highlight copyWith({
     String? name,
     String? link,
-    dynamic highlightType,
+    String? highlightType,
     enums.HighlightStatus? status,
     DateTime? startedDate,
     DateTime? endedDate,
@@ -12114,7 +12114,7 @@ extension $HighlightExtension on Highlight {
   Highlight copyWithWrapped({
     Wrapped<String>? name,
     Wrapped<String>? link,
-    Wrapped<dynamic>? highlightType,
+    Wrapped<String>? highlightType,
     Wrapped<enums.HighlightStatus>? status,
     Wrapped<DateTime>? startedDate,
     Wrapped<DateTime>? endedDate,
@@ -12166,7 +12166,7 @@ class HighlightPublicView {
   @JsonKey(name: 'link')
   final String link;
   @JsonKey(name: 'highlight_type')
-  final dynamic highlightType;
+  final String highlightType;
   @JsonKey(
     name: 'status',
     toJson: highlightPublicViewStatusToJson,
@@ -12253,7 +12253,7 @@ extension $HighlightPublicViewExtension on HighlightPublicView {
   HighlightPublicView copyWith({
     String? name,
     String? link,
-    dynamic highlightType,
+    String? highlightType,
     enums.HighlightPublicViewStatus? status,
     DateTime? startedDate,
     DateTime? endedDate,
@@ -12279,7 +12279,7 @@ extension $HighlightPublicViewExtension on HighlightPublicView {
   HighlightPublicView copyWithWrapped({
     Wrapped<String>? name,
     Wrapped<String>? link,
-    Wrapped<dynamic>? highlightType,
+    Wrapped<String>? highlightType,
     Wrapped<enums.HighlightPublicViewStatus>? status,
     Wrapped<DateTime>? startedDate,
     Wrapped<DateTime>? endedDate,
@@ -13901,7 +13901,7 @@ class ShopItemListItem {
   @JsonKey(name: 'updated_date')
   final DateTime updatedDate;
   @JsonKey(name: 'name')
-  final Object name;
+  final Map<String, dynamic> name;
   static const fromJsonFactory = _$ShopItemListItemFromJson;
 
   @override
@@ -13941,7 +13941,7 @@ extension $ShopItemListItemExtension on ShopItemListItem {
     String? id,
     DateTime? createdDate,
     DateTime? updatedDate,
-    Object? name,
+    Map<String, dynamic>? name,
   }) {
     return ShopItemListItem(
       id: id ?? this.id,
@@ -13955,7 +13955,7 @@ extension $ShopItemListItemExtension on ShopItemListItem {
     Wrapped<String>? id,
     Wrapped<DateTime>? createdDate,
     Wrapped<DateTime>? updatedDate,
-    Wrapped<Object>? name,
+    Wrapped<Map<String, dynamic>>? name,
   }) {
     return ShopItemListItem(
       id: (id != null ? id.value : this.id),
@@ -14175,9 +14175,9 @@ class ShopItemSnapshot {
   Map<String, dynamic> toJson() => _$ShopItemSnapshotToJson(this);
 
   @JsonKey(name: 'name')
-  final Object name;
+  final Map<String, dynamic> name;
   @JsonKey(name: 'description')
-  final Object description;
+  final Map<String, dynamic> description;
   @JsonKey(name: 'point')
   final int point;
   @JsonKey(name: 'carbon_point')
@@ -14218,8 +14218,8 @@ class ShopItemSnapshot {
 
 extension $ShopItemSnapshotExtension on ShopItemSnapshot {
   ShopItemSnapshot copyWith({
-    Object? name,
-    Object? description,
+    Map<String, dynamic>? name,
+    Map<String, dynamic>? description,
     int? point,
     double? carbonPoint,
   }) {
@@ -14232,8 +14232,8 @@ extension $ShopItemSnapshotExtension on ShopItemSnapshot {
   }
 
   ShopItemSnapshot copyWithWrapped({
-    Wrapped<Object>? name,
-    Wrapped<Object>? description,
+    Wrapped<Map<String, dynamic>>? name,
+    Wrapped<Map<String, dynamic>>? description,
     Wrapped<int>? point,
     Wrapped<double>? carbonPoint,
   }) {
@@ -15143,7 +15143,7 @@ class StepMission {
   @JsonKey(name: 'updated_date')
   final DateTime updatedDate;
   @JsonKey(name: 'type')
-  final dynamic type;
+  final String type;
   @JsonKey(name: 'target_steps')
   final int targetSteps;
   @JsonKey(name: 'reward_point')
@@ -15231,7 +15231,7 @@ extension $StepMissionExtension on StepMission {
     String? id,
     DateTime? createdDate,
     DateTime? updatedDate,
-    dynamic type,
+    String? type,
     int? targetSteps,
     int? rewardPoint,
     dynamic startedDate,
@@ -15257,7 +15257,7 @@ extension $StepMissionExtension on StepMission {
     Wrapped<String>? id,
     Wrapped<DateTime>? createdDate,
     Wrapped<DateTime>? updatedDate,
-    Wrapped<dynamic>? type,
+    Wrapped<String>? type,
     Wrapped<int>? targetSteps,
     Wrapped<int>? rewardPoint,
     Wrapped<dynamic>? startedDate,
@@ -16605,6 +16605,8 @@ class UserChallengeSummary {
     this.rank,
     required this.totalSteps,
     this.claimedReward,
+    this.claimedDate,
+    this.remainingRolls,
   });
 
   factory UserChallengeSummary.fromJson(Map<String, dynamic> json) =>
@@ -16621,6 +16623,10 @@ class UserChallengeSummary {
   final int totalSteps;
   @JsonKey(name: 'claimed_reward')
   final dynamic claimedReward;
+  @JsonKey(name: 'claimed_date')
+  final dynamic claimedDate;
+  @JsonKey(name: 'remaining_rolls')
+  final dynamic remainingRolls;
   static const fromJsonFactory = _$UserChallengeSummaryFromJson;
 
   @override
@@ -16640,6 +16646,16 @@ class UserChallengeSummary {
                 const DeepCollectionEquality().equals(
                   other.claimedReward,
                   claimedReward,
+                )) &&
+            (identical(other.claimedDate, claimedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.claimedDate,
+                  claimedDate,
+                )) &&
+            (identical(other.remainingRolls, remainingRolls) ||
+                const DeepCollectionEquality().equals(
+                  other.remainingRolls,
+                  remainingRolls,
                 )));
   }
 
@@ -16652,6 +16668,8 @@ class UserChallengeSummary {
       const DeepCollectionEquality().hash(rank) ^
       const DeepCollectionEquality().hash(totalSteps) ^
       const DeepCollectionEquality().hash(claimedReward) ^
+      const DeepCollectionEquality().hash(claimedDate) ^
+      const DeepCollectionEquality().hash(remainingRolls) ^
       runtimeType.hashCode;
 }
 
@@ -16661,12 +16679,16 @@ extension $UserChallengeSummaryExtension on UserChallengeSummary {
     dynamic rank,
     int? totalSteps,
     dynamic claimedReward,
+    dynamic claimedDate,
+    dynamic remainingRolls,
   }) {
     return UserChallengeSummary(
       team: team ?? this.team,
       rank: rank ?? this.rank,
       totalSteps: totalSteps ?? this.totalSteps,
       claimedReward: claimedReward ?? this.claimedReward,
+      claimedDate: claimedDate ?? this.claimedDate,
+      remainingRolls: remainingRolls ?? this.remainingRolls,
     );
   }
 
@@ -16675,6 +16697,8 @@ extension $UserChallengeSummaryExtension on UserChallengeSummary {
     Wrapped<dynamic>? rank,
     Wrapped<int>? totalSteps,
     Wrapped<dynamic>? claimedReward,
+    Wrapped<dynamic>? claimedDate,
+    Wrapped<dynamic>? remainingRolls,
   }) {
     return UserChallengeSummary(
       team: (team != null ? team.value : this.team),
@@ -16683,6 +16707,10 @@ extension $UserChallengeSummaryExtension on UserChallengeSummary {
       claimedReward: (claimedReward != null
           ? claimedReward.value
           : this.claimedReward),
+      claimedDate: (claimedDate != null ? claimedDate.value : this.claimedDate),
+      remainingRolls: (remainingRolls != null
+          ? remainingRolls.value
+          : this.remainingRolls),
     );
   }
 }
