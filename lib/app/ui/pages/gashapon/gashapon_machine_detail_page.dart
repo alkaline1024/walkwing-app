@@ -299,7 +299,7 @@ class _GashaponRewardTable extends GetView<GashaponMachineDetailController> {
               ),
               Expanded(
                 child: Text(
-                  '${reward.chancePercentage}%',
+                  '${reward.chancePercentage.toStringAsFixed(2)}%',
                   textAlign: TextAlign.center,
                   style: const TextStyle(color: Colors.white, fontSize: 13),
                 ),
