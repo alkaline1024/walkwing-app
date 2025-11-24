@@ -149,10 +149,6 @@ class HomePage extends GetView<HomeController> {
                                       ),
                                     ),
                                   ),
-                                  TextButton(
-                                    onPressed: () => Get.toNamed(AppRoutes.OTP),
-                                    child: Text(l10n.otp),
-                                  ),
                                 ],
                               ),
                               Row(
