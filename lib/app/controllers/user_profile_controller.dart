@@ -1,3 +1,4 @@
+import 'package:flutter_exif_rotation/flutter_exif_rotation.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:walkwing/app/controllers/username_login_controller.dart';
@@ -161,7 +162,9 @@ class UserProfileController extends GetxController {
       );
 
       if (pickedFile != null) {
-        await _uploadProfileImage(pickedFile.path);
+        final rotatedImage =
+            await FlutterExifRotation.rotateImage(path: pickedFile.path);
+        await _uploadProfileImage(rotatedImage.path);
       }
     } catch (e) {
       logger.e('Error picking image from gallery: $e');
