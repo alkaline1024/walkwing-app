@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -11,85 +12,50 @@ import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/utils/date_utils.dart';
 import 'package:walkwing/app/utils/result.dart';
 
-class BackpackShopItemDetailPage extends GetView<BackpackController> {
-  const BackpackShopItemDetailPage({super.key});
+class BackpackItemDetailPage extends GetView<BackpackController> {
+  const BackpackItemDetailPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final item = Get.arguments as BackpackShopItemModel?;
+    final item = Get.arguments as BackpackItemModel?;
 
     return MainLayout(
       title: 'Item Detail',
-      child: Obx(
-        () {
-          // If item is null (should not happen), show error
-          if (item == null) {
-            return const Center(
+      child: item == null
+          ? const Center(
               child: Text(
                 'Item not found',
                 style: TextStyle(color: Colors.white),
               ),
-            );
-          }
+            )
+          : Column(
+              children: [
+                // Scrollable Content
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        // Item Image
+                        _buildItemImage(context, item),
 
-          // Normal case, show item details
-          return Stack(
-            children: [
-              RefreshIndicator(
-                onRefresh: () async {
-                  await controller.refreshItems();
-                  // Find the latest item by id after refresh
-                  final refreshedItem = controller.getItemById(item.id);
-                  if (refreshedItem != null) {
-                    controller.refreshBackpackShopItemDetailPage(refreshedItem);
-                  } else {
-                    controller.refreshBackpackShopItemDetailPage(item);
-                  }
-                },
-                child: Column(
-                  children: [
-                    // Scrollable Content
-                    Expanded(
-                      child: SingleChildScrollView(
-                        child: Column(
-                          children: [
-                            // Item Image
-                            _buildItemImage(context, item),
+                        // Item Details
+                        _buildItemDetails(context, item),
 
-                            // Item Details
-                            _buildItemDetails(context, item),
-
-                            // Add some bottom padding
-                            const SizedBox(height: 16),
-                          ],
-                        ),
-                      ),
-                    ),
-
-                    // Redeem Bar (fixed at bottom)
-                    _buildRedeemBar(context, item),
-                  ],
-                ),
-              ),
-
-              // Loading Overlay
-              if (controller.isLoading.value)
-                Positioned.fill(
-                  child: ColoredBox(
-                    color: Colors.black.withValues(alpha: .5),
-                    child: const Center(
-                      child: CircularProgressIndicator(),
+                        // Add some bottom padding
+                        const SizedBox(height: 16),
+                      ],
                     ),
                   ),
                 ),
-            ],
-          );
-        },
-      ),
+
+                // Redeem Bar (fixed at bottom)
+                _buildRedeemBar(context, item),
+              ],
+            ),
     );
   }
 
-  Widget _buildItemImage(BuildContext context, BackpackShopItemModel item) {
+  Widget _buildItemImage(BuildContext context, BackpackItemModel item) {
     return Container(
       height: 329.5,
       width: double.infinity,
@@ -134,7 +100,7 @@ class BackpackShopItemDetailPage extends GetView<BackpackController> {
     );
   }
 
-  Widget _buildItemDetails(BuildContext context, BackpackShopItemModel item) {
+  Widget _buildItemDetails(BuildContext context, BackpackItemModel item) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Column(
@@ -341,7 +307,7 @@ class BackpackShopItemDetailPage extends GetView<BackpackController> {
     );
   }
 
-  Widget _buildRedeemBar(BuildContext context, BackpackShopItemModel item) {
+  Widget _buildRedeemBar(BuildContext context, BackpackItemModel item) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -373,7 +339,7 @@ class BackpackShopItemDetailPage extends GetView<BackpackController> {
   // Build the widgets for entering the shipping address incase of user didn't save or enter their address yet
   List<Widget> _buildWidgetsEnterAddressToShip(
     BuildContext context,
-    BackpackShopItemModel item,
+    BackpackItemModel item,
   ) {
     return [
       const Text(
@@ -395,7 +361,7 @@ class BackpackShopItemDetailPage extends GetView<BackpackController> {
 
             // Refresh backpack item details UI when user saves address
             if (result != null && result == true) {
-              controller.refreshBackpackShopItemDetailPage(item);
+              controller.refreshBackpackItemDetailPage(item);
             }
           },
           style: ElevatedButton.styleFrom(
@@ -422,7 +388,7 @@ class BackpackShopItemDetailPage extends GetView<BackpackController> {
   // Build the widgets for requesting to ship the reward
   List<Widget> _buildWidgetsRequestToShipReward(
     BuildContext context,
-    BackpackShopItemModel item,
+    BackpackItemModel item,
   ) {
     // Check if the item is shipping requested
     if (item.isShippingRequested) {
@@ -489,8 +455,11 @@ class BackpackShopItemDetailPage extends GetView<BackpackController> {
   // Build the widgets for self redeeming the item
   List<Widget> _buildWidgetsSelfRedeemBar(
     BuildContext context,
-    BackpackShopItemModel item,
+    BackpackItemModel item,
   ) {
+    log('DateTime.now():  ${DateTime.now()}');
+    log('item.redeemCodeExpiredDate: ${item.redeemCodeExpiredDate}');
+    log('_isCodeExpired: ${_isCodeExpired(item)}');
     if (item.isRedeemed || _isCodeExpired(item)) {
       return [
         Text(
@@ -622,7 +591,7 @@ class BackpackShopItemDetailPage extends GetView<BackpackController> {
   // Build the widgets for staff redeeming the item
   List<Widget> _buildWidgetsStaffRedeemBar(
     BuildContext context,
-    BackpackShopItemModel item,
+    BackpackItemModel item,
   ) {
     if (item.isRedeemed) {
       return [
@@ -687,7 +656,7 @@ class BackpackShopItemDetailPage extends GetView<BackpackController> {
     }
   }
 
-  void _showRequestToShipRewardDialog(BackpackShopItemModel item) {
+  void _showRequestToShipRewardDialog(BackpackItemModel item) {
     Get.dialog(_GenericDialog(
       title: 'Confirm Reward Shipping',
       content: Text(
@@ -703,7 +672,7 @@ class BackpackShopItemDetailPage extends GetView<BackpackController> {
             Get.back();
             final result =
                 await controller.requestToShipBackpackShopItem(item.id);
-            if (result is Ok<BackpackShopItemModel>) {
+            if (result is Ok<BackpackItemModel>) {
               _showSuccessfulDialog('Request Successful', item: result.value);
             }
           },
@@ -715,49 +684,46 @@ class BackpackShopItemDetailPage extends GetView<BackpackController> {
     ));
   }
 
-  void _showSelfRedeemConfirmationDialog(BackpackShopItemModel item) {
-    Get.dialog(
-      _GenericDialog(
-        title: 'Confirm Redemption',
-        content: Column(
-          children: [
-            Text(
-              item.itemName.getLocalizedName(),
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 18,
-                fontWeight: FontWeight.w400,
-              ),
+  void _showSelfRedeemConfirmationDialog(BackpackItemModel item) {
+    Get.dialog(_GenericDialog(
+      title: 'Confirm Redemption',
+      content: Column(
+        children: [
+          Text(
+            item.itemName.getLocalizedName(),
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 18,
+              fontWeight: FontWeight.w400,
             ),
-            const SizedBox(height: 24),
-            const Text(
-              'Please make sure to read the redemption conditions before proceeding.',
-              style: TextStyle(
-                color: Colors.red,
-                fontSize: 16,
-                fontWeight: FontWeight.w400,
-              ),
-              textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 24),
+          const Text(
+            'Please make sure to read the redemption conditions before proceeding.',
+            style: TextStyle(
+              color: Colors.red,
+              fontSize: 16,
+              fontWeight: FontWeight.w400,
             ),
-          ],
-        ),
-        actions: [
-          _DialogButton(
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ),
+      actions: [
+        _DialogButton(
             text: 'Confirm',
             onPressed: () {
               Get.back();
               controller.requestToRedeemBackpackShopItem(item.id);
             },
-            filled: true,
-          ),
-          const SizedBox(height: 8),
-          _DialogButton(text: 'Cancel', onPressed: () async => Get.back()),
-        ],
-      ),
-    );
+            filled: true),
+        const SizedBox(height: 8),
+        _DialogButton(text: 'Cancel', onPressed: () async => Get.back()),
+      ],
+    ));
   }
 
-  void _showStaffRedeemConfirmationDialog(BackpackShopItemModel item) {
+  void _showStaffRedeemConfirmationDialog(BackpackItemModel item) {
     Get.dialog(
       _StaffRedeemConfirmationDialog(
         item: item,
@@ -767,37 +733,32 @@ class BackpackShopItemDetailPage extends GetView<BackpackController> {
     );
   }
 
-  void _showSuccessfulDialog(
-    String title, {
-    required BackpackShopItemModel item,
-  }) {
-    Get.dialog(
-      _GenericDialog(
-        title: title,
-        content: Center(
-          child: Container(
-            width: 90,
-            height: 90,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(color: const Color(0xFF01DF71), width: 3),
-            ),
-            child: const Center(
-              child: Icon(Icons.check, color: Color(0xFF01DF71), size: 56),
-            ),
+  void _showSuccessfulDialog(String title, {required BackpackItemModel item}) {
+    Get.dialog(_GenericDialog(
+      title: title,
+      content: Center(
+        child: Container(
+          width: 90,
+          height: 90,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(color: const Color(0xFF01DF71), width: 3),
+          ),
+          child: const Center(
+            child: Icon(Icons.check, color: Color(0xFF01DF71), size: 56),
           ),
         ),
-        actions: [
-          _DialogButton(
-            text: 'Back to Item Detail Page',
-            onPressed: () {
-              Get.back();
-              controller.refreshBackpackShopItemDetailPage(item);
-            },
-          ),
-        ],
       ),
-    );
+      actions: [
+        _DialogButton(
+          text: 'Back to Item Detail Page',
+          onPressed: () {
+            Get.back();
+            controller.refreshBackpackItemDetailPage(item);
+          },
+        ),
+      ],
+    ));
   }
 
   String _formatLocalizedDate(DateTime date) {
@@ -808,7 +769,7 @@ class BackpackShopItemDetailPage extends GetView<BackpackController> {
     return DateFormatter.formatDateWithTime(date);
   }
 
-  bool _isCodeExpired(BackpackShopItemModel item) {
+  bool _isCodeExpired(BackpackItemModel item) {
     final redeemCodeExpiredDate = item.redeemCodeExpiredDate;
     if (redeemCodeExpiredDate == null) return false;
     return redeemCodeExpiredDate.isBefore(DateTime.now());
@@ -872,15 +833,12 @@ class _GenericDialog extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              title,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 24,
-                fontWeight: FontWeight.w400,
-              ),
-              textAlign: TextAlign.center,
-            ),
+            Text(title,
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 24,
+                    fontWeight: FontWeight.w400),
+                textAlign: TextAlign.center),
             if (content != null) ...[const SizedBox(height: 32), content!],
             const SizedBox(height: 32),
             ...actions,
@@ -898,7 +856,7 @@ class _StaffRedeemConfirmationDialog extends GetView<BackpackController> {
     required this.onGoBack,
   });
 
-  final BackpackShopItemModel item;
+  final BackpackItemModel item;
   final VoidCallback onLocationTap;
   final VoidCallback onGoBack;
 
@@ -987,7 +945,7 @@ class _StaffRedeemConfirmationDialog extends GetView<BackpackController> {
             );
           }
 
-          if (controller.requestToScanShopItemResponse.value == null) {
+          if (controller.requestToScanResponse.value == null) {
             return const Text(
               'Failed to generate QR code',
               style: TextStyle(
@@ -1006,8 +964,7 @@ class _StaffRedeemConfirmationDialog extends GetView<BackpackController> {
             child: Center(
               child: QrImageView(
                 data: jsonEncode(
-                  controller.requestToScanShopItemResponse.value!.apiModel
-                      .toJson(),
+                  controller.requestToScanResponse.value!.toJson(),
                 ),
                 size: 133,
               ),

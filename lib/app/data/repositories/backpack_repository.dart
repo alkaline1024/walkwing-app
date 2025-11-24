@@ -13,7 +13,7 @@ class BackpackRepository {
   final Walkwingapi _api;
 
   /// Fetch user's purchased items (backpack items)
-  Future<Result<List<BackpackShopItemModel>>> getUserBackpackShopItems({
+  Future<Result<List<BackpackItemModel>>> getUserBackpackShopItems({
     int page = 1,
     int size = 20,
   }) async {
@@ -25,9 +25,8 @@ class BackpackRepository {
       );
 
       if (response.isSuccessful && response.body != null) {
-        final items = response.body!.items
-            .map(BackpackShopItemModel.fromApiModel)
-            .toList();
+        final items =
+            response.body!.items.map(BackpackItemModel.fromApiModel).toList();
         logger.d('Fetched ${items.length} backpack items');
         return Result.ok(items);
       } else {
@@ -47,7 +46,7 @@ class BackpackRepository {
   }
 
   /// Request to self redeem a backpack shop item
-  Future<Result<BackpackShopItemModel>> requestToRedeemBackpackShopItem(
+  Future<Result<BackpackItemModel>> requestToRedeemBackpackShopItem(
     String itemId,
   ) async {
     try {
@@ -58,7 +57,7 @@ class BackpackRepository {
       );
 
       if (response.isSuccessful && response.body != null) {
-        final redeemedItem = BackpackShopItemModel.fromApiModel(response.body!);
+        final redeemedItem = BackpackItemModel.fromApiModel(response.body!);
         logger.d('Successfully request to redeem backpack shop item: $itemId');
         return Result.ok(redeemedItem);
       } else {
@@ -74,8 +73,7 @@ class BackpackRepository {
   }
 
   /// Request to qr code scan for staff redeem of a backpack shop item
-  Future<Result<RequestToScanShopItemResponseModel>>
-      requestToScanBackpackShopItem(
+  Future<Result<RequestToScanResponseModel>> requestToScanBackpackShopItem(
     String itemId,
   ) async {
     try {
@@ -87,7 +85,7 @@ class BackpackRepository {
 
       if (response.isSuccessful && response.body != null) {
         final scanResponse =
-            RequestToScanShopItemResponseModel.fromApiModel(response.body!);
+            RequestToScanResponseModel.fromApiModel(response.body!);
         logger.d(
           'Successfully requested qr code scan for backpack shop item: $itemId',
         );
@@ -108,7 +106,7 @@ class BackpackRepository {
   }
 
   /// Request to ship a backpack shop item
-  Future<Result<BackpackShopItemModel>> requestToShipBackpackShopItem(
+  Future<Result<BackpackItemModel>> requestToShipBackpackShopItem(
     String itemId, {
     required String name,
     required String phone,
@@ -123,7 +121,7 @@ class BackpackRepository {
       );
 
       if (response.isSuccessful && response.body != null) {
-        final updatedItem = BackpackShopItemModel.fromApiModel(response.body!);
+        final updatedItem = BackpackItemModel.fromApiModel(response.body!);
         logger.d('Successfully requested to ship backpack shop item: $itemId');
         return Result.ok(updatedItem);
       } else {

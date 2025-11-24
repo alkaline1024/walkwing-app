@@ -6,30 +6,28 @@ part of 'backpack_models.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_BackpackShopItemModel _$BackpackShopItemModelFromJson(
-        Map<String, dynamic> json) =>
-    _BackpackShopItemModel(
+_BackpackItemModel _$BackpackItemModelFromJson(Map<String, dynamic> json) =>
+    _BackpackItemModel(
       apiModel: UserShopItemPublicView.fromJson(
           json['apiModel'] as Map<String, dynamic>),
       imageUrl: json['imageUrl'] as String,
     );
 
-Map<String, dynamic> _$BackpackShopItemModelToJson(
-        _BackpackShopItemModel instance) =>
+Map<String, dynamic> _$BackpackItemModelToJson(_BackpackItemModel instance) =>
     <String, dynamic>{
       'apiModel': instance.apiModel,
       'imageUrl': instance.imageUrl,
     };
 
-_RequestToScanShopItemResponseModel
-    _$RequestToScanShopItemResponseModelFromJson(Map<String, dynamic> json) =>
-        _RequestToScanShopItemResponseModel(
-          apiModel:
-              ScanRequest.fromJson(json['apiModel'] as Map<String, dynamic>),
-        );
+_RequestToScanResponseModel _$RequestToScanResponseModelFromJson(
+        Map<String, dynamic> json) =>
+    _RequestToScanResponseModel(
+      apiModel:
+          _redeemWithScanFromJson(json['apiModel'] as Map<String, dynamic>),
+    );
 
-Map<String, dynamic> _$RequestToScanShopItemResponseModelToJson(
-        _RequestToScanShopItemResponseModel instance) =>
+Map<String, dynamic> _$RequestToScanResponseModelToJson(
+        _RequestToScanResponseModel instance) =>
     <String, dynamic>{
       'apiModel': _redeemWithScanToJson(instance.apiModel),
     };

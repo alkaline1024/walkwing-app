@@ -9,19 +9,19 @@ part 'backpack_models.g.dart';
 /// Backpack item model that composes the swagger `UserShopItemPublicView` and
 /// adds a few convenience fields (e.g., computed image URL).
 @freezed
-abstract class BackpackShopItemModel with _$BackpackShopItemModel {
-  const factory BackpackShopItemModel({
+abstract class BackpackItemModel with _$BackpackItemModel {
+  const factory BackpackItemModel({
     required UserShopItemPublicView apiModel,
     required String imageUrl,
-  }) = _BackpackShopItemModel;
+  }) = _BackpackItemModel;
 
-  factory BackpackShopItemModel.fromJson(Map<String, dynamic> json) =>
-      _$BackpackShopItemModelFromJson(json);
+  factory BackpackItemModel.fromJson(Map<String, dynamic> json) =>
+      _$BackpackItemModelFromJson(json);
 
   /// Factory to create from API model and compute image URL
-  factory BackpackShopItemModel.fromApiModel(UserShopItemPublicView apiModel) {
+  factory BackpackItemModel.fromApiModel(UserShopItemPublicView apiModel) {
     final shopItemId = apiModel.shopItem.id;
-    return BackpackShopItemModel(
+    return BackpackItemModel(
       apiModel: apiModel,
       imageUrl: ApiUrlHelper.getShopItemImageUrl(shopItemId),
     );
@@ -29,7 +29,7 @@ abstract class BackpackShopItemModel with _$BackpackShopItemModel {
 }
 
 /// Convenience accessors for UI and filtering
-extension BackpackShopItemModelExtension on BackpackShopItemModel {
+extension BackpackItemModelExtension on BackpackItemModel {
   // Underlying API model
   UserShopItemPublicView get api => apiModel;
 
@@ -140,16 +140,18 @@ extension BackpackShopItemModelExtension on BackpackShopItemModel {
 @freezed
 abstract class RequestToScanResponseModel with _$RequestToScanResponseModel {
   const factory RequestToScanResponseModel({
-    required ScanRequest apiModel,
+    @JsonKey(
+      fromJson: _redeemWithScanFromJson,
+      toJson: _redeemWithScanToJson,
+    )
+    required RedeemWithScan apiModel,
   }) = _RequestToScanResponseModel;
 
-  factory RequestToScanShopItemResponseModel.fromJson(
-    Map<String, dynamic> json,
-  ) =>
-      _$RequestToScanShopItemResponseModelFromJson(json);
+  factory RequestToScanResponseModel.fromJson(Map<String, dynamic> json) =>
+      _$RequestToScanResponseModelFromJson(json);
 
   /// Factory to create from API model
-  factory RequestToScanResponseModel.fromApiModel(ScanRequest apiModel) {
+  factory RequestToScanResponseModel.fromApiModel(RedeemWithScan apiModel) {
     return RequestToScanResponseModel(
       apiModel: apiModel,
     );
