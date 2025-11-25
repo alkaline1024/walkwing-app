@@ -39,7 +39,7 @@ class EditAddressController extends GetxController {
   final RxList<String> zipCodeList = <String>[].obs;
 
   // Track if Thailand is selected
-  final RxBool isThailand = false.obs;
+  final RxBool isThailand = true.obs;
   final String _thailandCountryIsoCode = 'TH';
 
   // Loading state
@@ -253,10 +253,13 @@ class EditAddressController extends GetxController {
         );
       }
 
+      logger.d(user);
+      logger.d(address);
       // Create UpdateUserInfo object with existing user data and new address
       final updateInfo = UpdateUserInfo.fromJson(user.toJson()).copyWith(
         address: address,
       );
+      logger.d(updateInfo);
 
       final result = await _userRepository.updateUser(updateInfo);
 
