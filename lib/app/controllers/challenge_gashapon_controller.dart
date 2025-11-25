@@ -72,7 +72,10 @@ class ChallengeGashaponController extends GetxController {
 
     try {
       await _refreshChallengeAndLoadGashapon(challengeId);
-      if (challenge.value!.isJoined) await _loadUserProgress(challengeId);
+
+      if (challenge.value != null && challenge.value!.isJoined) {
+        await _loadUserProgress(challengeId);
+      }
     } catch (e) {
       error.value = e.toString();
       logger.e('Error loading initial data', error: e);
@@ -146,9 +149,14 @@ class ChallengeGashaponController extends GetxController {
       if (refreshedChallenge != null) {
         challenge.value = refreshedChallenge;
 
-        await _loadUserProgress(challengeId);
+        if (challenge.value != null && challenge.value!.isJoined) {
+          await _loadUserProgress(challengeId);
+        }
 
-        await _loadGashaponMachine(challenge.value!.id);
+        if (challenge.value != null) {
+          await _loadGashaponMachine(challenge.value!.id);
+        }
+
         if (gashaponMachine.value != null) {
           await _loadGashaponRewards(gashaponMachine.value!.id);
         } else {
@@ -166,12 +174,12 @@ class ChallengeGashaponController extends GetxController {
     }
   }
 
-  Future<bool> rollGashaponMachine(String gashaponMachineId) async {
+  Future<bool> rollGashaponMachine() async {
     isRolling.value = true;
 
     try {
       final result = await _gashaponRepository.rollGashaponMachine(
-        gashaponMachineId: gashaponMachineId,
+        gashaponMachineId: gashaponMachine.value!.id,
       );
 
       switch (result) {
@@ -183,7 +191,7 @@ class ChallengeGashaponController extends GetxController {
           logger.e('Failed to roll gashapon machine: ${result.error}');
           Get.snackbar(
             'Error',
-            'Failed to roll gashapon machine',
+            'Failed to roll gashapon machine: ${result.error}',
             snackPosition: SnackPosition.BOTTOM,
             backgroundColor: Get.theme.colorScheme.error,
             colorText: Get.theme.colorScheme.onError,
@@ -193,7 +201,7 @@ class ChallengeGashaponController extends GetxController {
     } catch (e) {
       Get.snackbar(
         'Error',
-        'Failed to roll gashapon machine: $error',
+        'Failed to roll gashapon machine: $e',
         snackPosition: SnackPosition.BOTTOM,
         backgroundColor: Get.theme.colorScheme.error,
         colorText: Get.theme.colorScheme.onError,
@@ -205,22 +213,6 @@ class ChallengeGashaponController extends GetxController {
     }
   }
 
-  //   try {
-  //     final rolledItem =
-  //         await _challengeController.rollGashaponMachine(gashaponMachineId);
-  //     if (rolledItem != null) {
-  //       rolledRewardItem.value = rolledItem;
-  //       return true;
-  //     }
-  //     return false;
-  //   } catch (error) {
-  //     logger.e('Error rolling gashapon machine', error: error);
-  //     return false;
-  //   } finally {
-  //     isRolling.value = false;
-  //   }
-  // }
-
   Future<void> refreshGashapon(String challengeId) async {
     // Prevent multiple simultaneous loads
     if (isLoading.value) return;
@@ -230,7 +222,6 @@ class ChallengeGashaponController extends GetxController {
 
     try {
       await _refreshChallengeAndLoadGashapon(challengeId);
-      await _loadUserProgress(challengeId);
     } catch (e) {
       logger.e('Error refreshing gashapon', error: e);
     } finally {

@@ -291,7 +291,10 @@ class _GashaponRewardTable extends GetView<ChallengeGashaponController> {
   }
 
   Widget _buildDataRow(
-      BuildContext context, GashaponRewardModel reward, int i) {
+    BuildContext context,
+    GashaponRewardModel reward,
+    int i,
+  ) {
     return Column(
       children: [
         Container(
@@ -422,9 +425,7 @@ class _RollButton extends GetView<ChallengeGashaponController> {
                             controller.gashaponMachine.value!.name,
                         onConfirm: () async {
                           Get.back(); // Close dialog
-                          rollSuccess = await controller.rollGashaponMachine(
-                            challenge.id,
-                          );
+                          rollSuccess = await controller.rollGashaponMachine();
 
                           if (rollSuccess) {
                             final rolledItem =

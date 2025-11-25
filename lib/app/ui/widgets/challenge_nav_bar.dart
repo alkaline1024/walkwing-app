@@ -326,9 +326,7 @@ class _RollButton extends GetView<ChallengeGashaponController> {
                           controller.gashaponMachine.value!.name,
                       onConfirm: () async {
                         Get.back(); // Close dialog
-                        rollSuccess = await controller.rollGashaponMachine(
-                          challenge.id,
-                        );
+                        rollSuccess = await controller.rollGashaponMachine();
 
                         if (rollSuccess) {
                           final rolledItem = controller.rolledRewardItem.value!;

@@ -48,6 +48,7 @@ class ChallengeGashaponRollSuccessModal extends StatelessWidget {
               style: context.theme.textTheme.bodyLarge?.copyWith(
                 color: context.theme.colorScheme.primary,
               ),
+              textAlign: TextAlign.center,
             ),
             const SizedBox(height: 32),
             Column(

@@ -32,7 +32,10 @@ class ChallengeTeamController extends GetxController {
     final args = Get.arguments;
     if (args is ChallengeWithJoinedTeamModel) {
       challenge.value = args;
-      await loadChallengeTeams(challenge.value!.id);
+
+      if (challenge.value != null) {
+        await loadChallengeTeams(challenge.value!.id);
+      }
     } else {
       error.value = 'Challenge not found';
       logger.e('Challenge not found');
