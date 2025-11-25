@@ -47,6 +47,7 @@ class ChallengeBinding extends Bindings {
       ..lazyPut<ChallengeTeamController>(
         () => ChallengeTeamController(
           challengeRepository: Get.find<ChallengeRepository>(),
+          challengeController: Get.find<ChallengeController>(),
         ),
       );
   }

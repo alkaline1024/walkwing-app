@@ -1,14 +1,19 @@
 import 'package:get/get.dart';
+import 'package:walkwing/app/controllers/challenge_controller.dart';
 import 'package:walkwing/app/data/models/challenge_models.dart';
 import 'package:walkwing/app/data/repositories/challenge_repository.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
 class ChallengeTeamController extends GetxController {
-  ChallengeTeamController({required ChallengeRepository challengeRepository})
-      : _challengeRepository = challengeRepository;
+  ChallengeTeamController({
+    required ChallengeRepository challengeRepository,
+    required ChallengeController challengeController,
+  })  : _challengeRepository = challengeRepository,
+        _challengeControlelr = challengeController;
 
   final ChallengeRepository _challengeRepository;
+  final ChallengeController _challengeControlelr;
 
   // Reactive state
   final RxBool isLoading = false.obs;
@@ -113,6 +118,10 @@ class ChallengeTeamController extends GetxController {
             backgroundColor: Get.theme.colorScheme.primary,
             colorText: Get.theme.colorScheme.onPrimary,
           );
+
+          // Update challenge user progress in ChallengeController after joining team
+          // To prevent user progress not found errors in leaderboard page
+          await _challengeControlelr.updateUserChallengeProgress(challengeId);
 
         case Error():
           logger.e(
