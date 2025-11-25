@@ -631,8 +631,10 @@ class _ChallengeEndedLeaderboard
       }
 
       final team = controller.leaderboard[0];
-      final isUserInFirstRankTeam = controller.leaderboard[0].teamId ==
-          controller.userProgress.value!.teamId;
+      // Check if user progress is not null and user is in the first rank team
+      final isUserInFirstRankTeam = controller.userProgress.value != null &&
+          controller.leaderboard[0].teamId ==
+              (controller.userProgress.value!.teamId);
       return Column(
         children: [
           Text(
