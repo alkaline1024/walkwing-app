@@ -101,7 +101,7 @@ class _GashaponDetails extends GetView<ChallengeGashaponController> {
           const SizedBox(height: 16),
           // Gashapon Machine Name
           Text(
-            '${controller.gashaponMachine.value!.name}',
+            controller.gashaponMachine.value!.name,
             style: context.theme.textTheme.bodyLarge?.copyWith(
               color: Colors.white,
             ),
@@ -332,7 +332,7 @@ class _GashaponRewardTable extends GetView<ChallengeGashaponController> {
               ),
               Expanded(
                 child: Text(
-                  '${reward.chancePercentage}%',
+                  '${reward.chancePercentage.toStringAsFixed(2)}%',
                   textAlign: TextAlign.center,
                   style: context.theme.textTheme.bodySmall?.copyWith(
                     color: Colors.white,
