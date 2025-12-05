@@ -177,6 +177,174 @@ class __$BackpackItemModelCopyWithImpl<$Res>
 }
 
 /// @nodoc
+mixin _$BackpackGashaponRewardModel {
+  UserGashaponRewardPublicView get apiModel;
+  String get imageUrl;
+
+  /// Create a copy of BackpackGashaponRewardModel
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $BackpackGashaponRewardModelCopyWith<BackpackGashaponRewardModel>
+      get copyWith => _$BackpackGashaponRewardModelCopyWithImpl<
+              BackpackGashaponRewardModel>(
+          this as BackpackGashaponRewardModel, _$identity);
+
+  /// Serializes this BackpackGashaponRewardModel to a JSON map.
+  Map<String, dynamic> toJson();
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is BackpackGashaponRewardModel &&
+            (identical(other.apiModel, apiModel) ||
+                other.apiModel == apiModel) &&
+            (identical(other.imageUrl, imageUrl) ||
+                other.imageUrl == imageUrl));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, apiModel, imageUrl);
+
+  @override
+  String toString() {
+    return 'BackpackGashaponRewardModel(apiModel: $apiModel, imageUrl: $imageUrl)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $BackpackGashaponRewardModelCopyWith<$Res> {
+  factory $BackpackGashaponRewardModelCopyWith(
+          BackpackGashaponRewardModel value,
+          $Res Function(BackpackGashaponRewardModel) _then) =
+      _$BackpackGashaponRewardModelCopyWithImpl;
+  @useResult
+  $Res call({UserGashaponRewardPublicView apiModel, String imageUrl});
+}
+
+/// @nodoc
+class _$BackpackGashaponRewardModelCopyWithImpl<$Res>
+    implements $BackpackGashaponRewardModelCopyWith<$Res> {
+  _$BackpackGashaponRewardModelCopyWithImpl(this._self, this._then);
+
+  final BackpackGashaponRewardModel _self;
+  final $Res Function(BackpackGashaponRewardModel) _then;
+
+  /// Create a copy of BackpackGashaponRewardModel
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? apiModel = null,
+    Object? imageUrl = null,
+  }) {
+    return _then(_self.copyWith(
+      apiModel: null == apiModel
+          ? _self.apiModel
+          : apiModel // ignore: cast_nullable_to_non_nullable
+              as UserGashaponRewardPublicView,
+      imageUrl: null == imageUrl
+          ? _self.imageUrl
+          : imageUrl // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _BackpackGashaponRewardModel implements BackpackGashaponRewardModel {
+  const _BackpackGashaponRewardModel(
+      {required this.apiModel, required this.imageUrl});
+  factory _BackpackGashaponRewardModel.fromJson(Map<String, dynamic> json) =>
+      _$BackpackGashaponRewardModelFromJson(json);
+
+  @override
+  final UserGashaponRewardPublicView apiModel;
+  @override
+  final String imageUrl;
+
+  /// Create a copy of BackpackGashaponRewardModel
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  _$BackpackGashaponRewardModelCopyWith<_BackpackGashaponRewardModel>
+      get copyWith => __$BackpackGashaponRewardModelCopyWithImpl<
+          _BackpackGashaponRewardModel>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$BackpackGashaponRewardModelToJson(
+      this,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _BackpackGashaponRewardModel &&
+            (identical(other.apiModel, apiModel) ||
+                other.apiModel == apiModel) &&
+            (identical(other.imageUrl, imageUrl) ||
+                other.imageUrl == imageUrl));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, apiModel, imageUrl);
+
+  @override
+  String toString() {
+    return 'BackpackGashaponRewardModel(apiModel: $apiModel, imageUrl: $imageUrl)';
+  }
+}
+
+/// @nodoc
+abstract mixin class _$BackpackGashaponRewardModelCopyWith<$Res>
+    implements $BackpackGashaponRewardModelCopyWith<$Res> {
+  factory _$BackpackGashaponRewardModelCopyWith(
+          _BackpackGashaponRewardModel value,
+          $Res Function(_BackpackGashaponRewardModel) _then) =
+      __$BackpackGashaponRewardModelCopyWithImpl;
+  @override
+  @useResult
+  $Res call({UserGashaponRewardPublicView apiModel, String imageUrl});
+}
+
+/// @nodoc
+class __$BackpackGashaponRewardModelCopyWithImpl<$Res>
+    implements _$BackpackGashaponRewardModelCopyWith<$Res> {
+  __$BackpackGashaponRewardModelCopyWithImpl(this._self, this._then);
+
+  final _BackpackGashaponRewardModel _self;
+  final $Res Function(_BackpackGashaponRewardModel) _then;
+
+  /// Create a copy of BackpackGashaponRewardModel
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? apiModel = null,
+    Object? imageUrl = null,
+  }) {
+    return _then(_BackpackGashaponRewardModel(
+      apiModel: null == apiModel
+          ? _self.apiModel
+          : apiModel // ignore: cast_nullable_to_non_nullable
+              as UserGashaponRewardPublicView,
+      imageUrl: null == imageUrl
+          ? _self.imageUrl
+          : imageUrl // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
 mixin _$RequestToScanResponseModel {
   @JsonKey(fromJson: _redeemWithScanFromJson, toJson: _redeemWithScanToJson)
   RedeemWithScan get apiModel;

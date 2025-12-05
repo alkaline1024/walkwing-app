@@ -7,6 +7,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 import 'package:walkwing/app/controllers/backpack_controller.dart';
 import 'package:walkwing/app/data/models/backpack_models.dart';
 import 'package:walkwing/app/data/models/shop_models.dart';
+import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.enums.swagger.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/utils/date_utils.dart';
@@ -357,7 +358,7 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
         child: ElevatedButton(
           onPressed: () async {
             // Navigate to edit address page
-            final result = await Get.toNamed('/profile/edit-address');
+            final result = await Get.toNamed(AppRoutes.EDIT_ADDRESS);
 
             // Refresh backpack item details UI when user saves address
             if (result != null && result == true) {
@@ -630,8 +631,8 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
         SizedBox(
           width: double.infinity,
           child: ElevatedButton(
-            onPressed: () {
-              controller.requestToScanBackpackShopItem(item.id);
+            onPressed: () async {
+              await controller.requestToScanBackpackShopItem(item.id);
               _showStaffRedeemConfirmationDialog(item);
             },
             style: ElevatedButton.styleFrom(
@@ -964,7 +965,7 @@ class _StaffRedeemConfirmationDialog extends GetView<BackpackController> {
             child: Center(
               child: QrImageView(
                 data: jsonEncode(
-                  controller.requestToScanResponse.value!.toJson(),
+                  controller.requestToScanResponse.value!.apiModel.toJson(),
                 ),
                 size: 133,
               ),

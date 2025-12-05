@@ -6,6 +6,8 @@ import 'package:walkwing/app/utils/api_url_helper.dart';
 part 'backpack_models.freezed.dart';
 part 'backpack_models.g.dart';
 
+// ------------------------ Backpack Shop Item Model ------------------------
+
 /// Backpack item model that composes the swagger `UserShopItemPublicView` and
 /// adds a few convenience fields (e.g., computed image URL).
 @freezed
@@ -113,15 +115,13 @@ extension BackpackItemModelExtension on BackpackItemModel {
   // Redeem location
   Location? get redeemLocation {
     if (isRedeemable) {
-      return redeemInfo.location as Location?;
+      final locationJson = Location.fromJson(
+        redeemInfo.location as Map<String, dynamic>,
+      );
+      return locationJson;
     }
     return null;
   }
-
-  // Tracking Number
-  String? get trackingNumber => apiModel.shippingInfo != null
-      ? shippingInfo.trackingNumber as String?
-      : null;
 
   double? get redeemLocationLatitude => redeemLocation?.latitude as double?;
   double? get redeemLocationLongitude => redeemLocation?.longitude as double?;
@@ -129,12 +129,151 @@ extension BackpackItemModelExtension on BackpackItemModel {
   double? get redeemLocationRadius => redeemLocation?.radius as double?;
   String? get redeemLocationUrl => redeemLocation?.locationUrl as String?;
 
+  // Tracking Number
+  String? get trackingNumber => apiModel.shippingInfo != null
+      ? shippingInfo.trackingNumber as String?
+      : null;
+
   // Display shop name; fallback to id when actual name not available in payload
   String get shopNameDisplay => apiModel.shop.name.getLocalizedName();
 
   // Other
   // String? get redeemedBy => apiModel.redeemedBy?.toString();
 }
+
+// ------------------------ Backpack Gashapon Reward Model ------------------------
+
+/// Backpack gashapon reward model that composes the swagger `UserGashaponRewardPublicView` and
+/// adds a few convenience fields (e.g., computed image URL).
+@freezed
+abstract class BackpackGashaponRewardModel with _$BackpackGashaponRewardModel {
+  const factory BackpackGashaponRewardModel({
+    required UserGashaponRewardPublicView apiModel,
+    required String imageUrl,
+  }) = _BackpackGashaponRewardModel;
+
+  factory BackpackGashaponRewardModel.fromJson(Map<String, dynamic> json) =>
+      _$BackpackGashaponRewardModelFromJson(json);
+
+  /// Factory to create from API model and compute image URL
+  factory BackpackGashaponRewardModel.fromApiModel(
+      UserGashaponRewardPublicView apiModel) {
+    final rewardId = apiModel.gashaponReward.id;
+    return BackpackGashaponRewardModel(
+      apiModel: apiModel,
+      imageUrl: ApiUrlHelper.getGashaponItemImageUrl(rewardId),
+    );
+  }
+}
+
+/// Convenience accessors for UI and filtering
+extension BackpackGashaponRewardModelExtension on BackpackGashaponRewardModel {
+  // Underlying API model
+  UserGashaponRewardPublicView get api => apiModel;
+
+  // Basic identifiers
+  String get id => apiModel.id;
+  String get gashaponId => apiModel.gashaponReward.gashaponItem.id;
+
+  // Localized fields from snapshot
+  String get itemName =>
+      apiModel.gashaponReward.gashaponItem.name.getLocalizedName();
+  String get itemDescription =>
+      apiModel.gashaponReward.gashaponItem.description.getLocalizedName();
+
+  // Dates
+  DateTime get purchaseDate => apiModel.createdDate.toLocal();
+  DateTime? get redeemedDate {
+    final value = apiModel.redeemedDate;
+    if (value == null) return null;
+    if (value is DateTime) return value.toLocal();
+    if (value is String) {
+      return DateTime.tryParse(value)?.toLocal();
+    }
+    return null;
+  }
+
+  DateTime? get redeemCodeExpiredDate {
+    final value = apiModel.redeemCodeExpiredDate;
+    if (value == null) return null;
+    if (value is DateTime) return value.toLocal();
+    if (value is String) {
+      return DateTime.tryParse(value)?.toLocal();
+    }
+    return null;
+  }
+
+  // Redeem information
+  RedeemInfo get redeemInfo => RedeemInfo.fromJson(
+        apiModel.gashaponReward.gashaponItem.redeemInfo as Map<String, dynamic>,
+      );
+  // Self Redeem code
+  String? get redeemCode => apiModel.redeemCode as String?;
+
+  // Shipping infomation
+  ShippingInfo get shippingInfo => ShippingInfo.fromJson(
+        apiModel.shippingInfo as Map<String, dynamic>,
+      );
+
+  // Status
+  bool get isRedeemable =>
+      apiModel.gashaponReward.gashaponItem.redeemInfo != null;
+  bool get isRedeemed => apiModel.redeemed;
+  String get redeemMethod {
+    if (isRedeemable) {
+      if (redeemInfo.method == RedeemInfoMethod.selfRedeem) {
+        return 'Redeem by yourself';
+      } else {
+        return 'Redeem by staff';
+      }
+    } else {
+      return 'Unredeemable (Shippable Items)';
+    }
+  }
+
+  bool get isRedeemByYourself => redeemMethod == 'Redeem by yourself';
+
+  bool get isShippingRequested => apiModel.shippingInfo != null;
+  String get shippingStatus {
+    if (apiModel.shippingInfo == null) {
+      return 'Waiting for request to ship';
+    } else if (shippingInfo.status == ShippingInfoStatus.shipped) {
+      return 'Shipping In Progress';
+    } else if (shippingInfo.status == ShippingInfoStatus.received) {
+      return 'Shipping Completed';
+    } else {
+      return 'Shipping Requested';
+    }
+  }
+
+  // Redeem location
+  Location? get redeemLocation {
+    if (isRedeemable) {
+      final locationJson = Location.fromJson(
+        redeemInfo.location as Map<String, dynamic>,
+      );
+      return locationJson;
+    }
+    return null;
+  }
+
+  double? get redeemLocationLatitude => redeemLocation?.latitude as double?;
+  double? get redeemLocationLongitude => redeemLocation?.longitude as double?;
+  String? get redeemLocationAddress => redeemLocation?.address as String?;
+  double? get redeemLocationRadius => redeemLocation?.radius as double?;
+  String? get redeemLocationUrl => redeemLocation?.locationUrl as String?;
+
+  // Tracking Number
+  String? get trackingNumber => apiModel.shippingInfo != null
+      ? shippingInfo.trackingNumber as String?
+      : null;
+
+  // Display gashapon machine name; fallback to id when actual name not available in payload
+  String get gashaponMachineNameDisplay =>
+      apiModel.gashaponMachine.name.getLocalizedName();
+}
+
+// ------------------------ Request To Scan Response Model ------------------------
 
 /// Response model from request to qr code scan
 @freezed

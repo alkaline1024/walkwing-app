@@ -253,13 +253,26 @@ class EditAddressController extends GetxController {
         );
       }
 
-      logger.d(user);
-      logger.d(address);
+      logger
+        ..d('$user')
+        ..d('${address.toJson()}');
+
       // Create UpdateUserInfo object with existing user data and new address
-      final updateInfo = UpdateUserInfo.fromJson(user.toJson()).copyWith(
+      // If any user field that required is null, provide a default fallback value
+      final updateInfo = UpdateUserInfo(
+        username: user.username as String,
+        firstName: user.firstName as String? ?? 'Name',
+        lastName: user.lastName as String? ?? 'Surname',
+        email: user.email,
+        phone: user.phone as String? ?? '0000000000',
+        countryCode: user.countryCode as String? ?? '+66',
+        gender: user.gender as String? ?? 'other',
+        birthdate: user.birthdate is String
+            ? DateTime.parse(user.birthdate as String)
+            : (user.birthdate as DateTime? ??
+                DateTime.parse('1970-01-01T00:00:00Z')),
         address: address,
       );
-      logger.d(updateInfo);
 
       final result = await _userRepository.updateUser(updateInfo);
 
