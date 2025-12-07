@@ -19,8 +19,12 @@ class BackpackController extends GetxController {
   final UserRepository _userRepository;
 
   // Reactive state
-  final RxList<BackpackItemModel> items = <BackpackItemModel>[].obs;
-  final RxList<BackpackItemModel> filteredItems = <BackpackItemModel>[].obs;
+  final RxList<BackpackItemModel> shopItems = <BackpackItemModel>[].obs;
+  final RxList<BackpackItemModel> filteredShopItems = <BackpackItemModel>[].obs;
+  final RxList<BackpackGashaponRewardModel> gashaponRewards =
+      <BackpackGashaponRewardModel>[].obs;
+  final RxList<BackpackGashaponRewardModel> filteredGashaponRewards =
+      <BackpackGashaponRewardModel>[].obs;
   final Rxn<RequestToScanResponseModel> requestToScanResponse =
       Rxn<RequestToScanResponseModel>();
   final RxBool isLoading = false.obs;
@@ -30,10 +34,19 @@ class BackpackController extends GetxController {
   final RxString searchQuery = ''.obs;
   final RxString selectedRedeemMethod = ''.obs;
   final RxString selectedShippingStatus = ''.obs;
+  final RxString selectedBackpackItemType = 'Shop Item'.obs;
+
+  // Available backpack item types
+  final List<String> availableBackpackItemTypes = [
+    'Shop Item',
+    'Gashapon Reward',
+  ];
 
   // Pagination
-  final RxInt currentPage = 1.obs;
-  final RxBool hasMoreItems = true.obs;
+  final RxInt currentShopItemPage = 1.obs;
+  final RxInt currentGashaponRewardPage = 1.obs;
+  final RxBool hasMoreShopItems = true.obs;
+  final RxBool hasMoreGashaponRewards = true.obs;
   static const int pageSize = 20;
   final ScrollController scrollController = ScrollController();
 
@@ -46,7 +59,11 @@ class BackpackController extends GetxController {
     });
 
     // Listen to items changes separately to update filtered items
-    ever(items, (_) {
+    ever(shopItems, (_) {
+      _updateFilteredItems();
+    });
+
+    ever(gashaponRewards, (_) {
       _updateFilteredItems();
     });
 
@@ -56,37 +73,79 @@ class BackpackController extends GetxController {
 
   /// Update filtered items based on current filters
   void _updateFilteredItems() {
-    var filtered = items.toList();
+    // Shop Items filtering
+    if (selectedBackpackItemType.value == 'Shop Item') {
+      var filtered = shopItems.toList();
 
-    // Apply search filter
-    if (searchQuery.value.isNotEmpty) {
-      filtered = filtered.where((item) {
-        final query = searchQuery.value.toLowerCase();
-        return item.itemName.toLowerCase().contains(query) ||
-            item.itemDescription.toLowerCase().contains(query) ||
-            item.shopNameDisplay.toLowerCase().contains(query);
-      }).toList();
+      // Apply search filter
+      if (searchQuery.value.isNotEmpty) {
+        filtered = filtered.where((item) {
+          final query = searchQuery.value.toLowerCase();
+          return item.itemName.toLowerCase().contains(query) ||
+              item.itemDescription.toLowerCase().contains(query) ||
+              item.shopNameDisplay.toLowerCase().contains(query);
+        }).toList();
+      }
+
+      // Apply redeem method filter
+      if (selectedRedeemMethod.value.isNotEmpty) {
+        filtered = filtered.where((item) {
+          return item.redeemMethod == selectedRedeemMethod.value;
+        }).toList();
+      }
+
+      // Apply shipping status filter
+      if (selectedShippingStatus.value.isNotEmpty) {
+        filtered = filtered.where((item) {
+          return item.shippingStatus == selectedShippingStatus.value;
+        }).toList();
+      }
+
+      filteredShopItems.assignAll(filtered);
     }
+    // Gashapon Rewards filtering
+    else {
+      var filtered = gashaponRewards.toList();
 
-    // Apply redeem method filter
-    if (selectedRedeemMethod.value.isNotEmpty) {
-      filtered = filtered.where((item) {
-        return item.redeemMethod == selectedRedeemMethod.value;
-      }).toList();
+      // Apply search filter
+      if (searchQuery.value.isNotEmpty) {
+        filtered = filtered.where((item) {
+          final query = searchQuery.value.toLowerCase();
+          return item.itemName.toLowerCase().contains(query) ||
+              item.itemDescription.toLowerCase().contains(query) ||
+              item.gashaponMachineNameDisplay.toLowerCase().contains(query);
+        }).toList();
+      }
+
+      // Apply redeem method filter
+      if (selectedRedeemMethod.value.isNotEmpty) {
+        filtered = filtered.where((item) {
+          return item.redeemMethod == selectedRedeemMethod.value;
+        }).toList();
+      }
+
+      // Apply shipping status filter
+      if (selectedShippingStatus.value.isNotEmpty) {
+        filtered = filtered.where((item) {
+          return item.shippingStatus == selectedShippingStatus.value;
+        }).toList();
+      }
+
+      filteredGashaponRewards.assignAll(filtered);
     }
-
-    // Apply shipping status filter
-    if (selectedShippingStatus.value.isNotEmpty) {
-      filtered = filtered.where((item) {
-        return item.shippingStatus == selectedShippingStatus.value;
-      }).toList();
-    }
-
-    filteredItems.assignAll(filtered);
   }
 
   void _onScroll() {
-    if (!hasMoreItems.value || isLoading.value) return;
+    // For pagination - load more items when reaching the bottom
+    // check which type is selected
+    if (selectedBackpackItemType.value == 'Shop Item') {
+      if (!hasMoreShopItems.value || isLoading.value) return;
+    }
+    // check which type is selected
+    else {
+      if (!hasMoreGashaponRewards.value || isLoading.value) return;
+    }
+
     if (!scrollController.hasClients) return;
 
     try {
@@ -114,34 +173,34 @@ class BackpackController extends GetxController {
     if (isLoading.value) return;
 
     if (refresh) {
-      currentPage.value = 1;
-      hasMoreItems.value = true;
-      items.clear();
+      currentShopItemPage.value = 1;
+      hasMoreShopItems.value = true;
+      shopItems.clear();
     }
 
-    if (!hasMoreItems.value) return;
+    if (!hasMoreShopItems.value) return;
 
     isLoading.value = true;
     error.value = '';
 
     try {
       final result = await _backpackRepository.getUserBackpackShopItems(
-        page: currentPage.value,
+        page: currentShopItemPage.value,
       );
 
       switch (result) {
         case Ok():
           final newItems = result.value;
           if (refresh) {
-            items.assignAll(newItems);
+            shopItems.assignAll(newItems);
           } else {
-            items.addAll(newItems);
+            shopItems.addAll(newItems);
           }
 
           // Check if we have more items
-          hasMoreItems.value = newItems.length >= pageSize;
-          if (hasMoreItems.value) {
-            currentPage.value++;
+          hasMoreShopItems.value = newItems.length >= pageSize;
+          if (hasMoreShopItems.value) {
+            currentShopItemPage.value++;
           }
 
           logger.d('Loaded ${newItems.length} backpack items');
@@ -157,28 +216,107 @@ class BackpackController extends GetxController {
     }
   }
 
+  /// Load backpack gashapon rewards from API
+  Future<void> loadBackpackGashaponRewards({bool refresh = false}) async {
+    // Prevent multiple simultaneous calls
+    if (isLoading.value) return;
+
+    if (refresh) {
+      currentGashaponRewardPage.value = 1;
+      hasMoreGashaponRewards.value = true;
+      gashaponRewards.clear();
+    }
+
+    if (!hasMoreGashaponRewards.value) return;
+
+    isLoading.value = true;
+    error.value = '';
+
+    try {
+      final result = await _backpackRepository.getUserBackpackGashaponRewards(
+        page: currentGashaponRewardPage.value,
+      );
+
+      switch (result) {
+        case Ok():
+          final newRewards = result.value;
+          if (refresh) {
+            gashaponRewards.assignAll(newRewards);
+          } else {
+            gashaponRewards.addAll(newRewards);
+          }
+
+          // Check if we have more rewards
+          hasMoreGashaponRewards.value = newRewards.length >= pageSize;
+          if (hasMoreGashaponRewards.value) {
+            currentGashaponRewardPage.value++;
+          }
+
+          logger.d('Loaded ${newRewards.length} backpack gashapon rewards');
+        case Error():
+          error.value = result.error.toString();
+          logger.e('Failed to load backpack gashapon rewards: ${result.error}');
+      }
+    } catch (e) {
+      error.value = e.toString();
+      logger.e('Error loading backpack gashapon rewards', error: e);
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
   /// Refresh backpack items
   Future<void> refreshItems() async {
-    await loadBackpackItems(refresh: true);
+    // Refresh based on selected item type
+    if (selectedBackpackItemType.value == 'Shop Item') {
+      await loadBackpackItems(refresh: true);
+    } else {
+      await loadBackpackGashaponRewards(refresh: true);
+    }
   }
 
   /// Load more items (for pagination)
   Future<void> loadMoreItems() async {
-    await loadBackpackItems();
+    // Load more based on selected item type
+    if (selectedBackpackItemType.value == 'Shop Item') {
+      await loadBackpackItems();
+    } else {
+      await loadBackpackGashaponRewards();
+    }
   }
 
   /// Get unique redeem methods for filter dropdown
   List<String> get availableRedeemMethods {
-    final methods = items.map((item) => item.redeemMethod).toSet().toList()
-      ..sort();
-    return methods;
+    // Get redeem methods based on selected item type
+    if (selectedBackpackItemType.value == 'Shop Item') {
+      final methods =
+          shopItems.map((item) => item.redeemMethod).toSet().toList()..sort();
+      return methods;
+    } else {
+      final methods = gashaponRewards
+          .map((reward) => reward.redeemMethod)
+          .toSet()
+          .toList()
+        ..sort();
+      return methods;
+    }
   }
 
   /// Get unique shipping statuses for filter dropdown
   List<String> get availableShippingStatuses {
-    final statuses = items.map((item) => item.shippingStatus).toSet().toList()
-      ..sort();
-    return statuses;
+    // Get shipping statuses based on selected item type
+    if (selectedBackpackItemType.value == 'Shop Item') {
+      final statuses =
+          shopItems.map((item) => item.shippingStatus).toSet().toList()..sort();
+      return statuses;
+    } else {
+      final statuses = gashaponRewards
+          .map((reward) => reward.shippingStatus)
+          .toSet()
+          .toList()
+        ..sort();
+      return statuses;
+    }
   }
 
   /// Clear all filters
@@ -197,9 +335,9 @@ class BackpackController extends GetxController {
       switch (result) {
         case Ok():
           // Update the item in the list
-          final index = items.indexWhere((item) => item.id == itemId);
+          final index = shopItems.indexWhere((item) => item.id == itemId);
           if (index != -1) {
-            items[index] = result.value;
+            shopItems[index] = result.value;
           }
           logger.d('Successfully requested to redeem item: $itemId');
 
@@ -229,6 +367,7 @@ class BackpackController extends GetxController {
     }
   }
 
+  /// Request to scan a shop item QR code
   Future<void> requestToScanBackpackShopItem(String itemId) async {
     isRequestingToScan.value = true;
     requestToScanError.value = '';
@@ -254,6 +393,7 @@ class BackpackController extends GetxController {
     }
   }
 
+  /// Request to ship a shop item
   Future<Result<BackpackItemModel>> requestToShipBackpackShopItem(
     String itemId,
   ) async {
@@ -283,9 +423,9 @@ class BackpackController extends GetxController {
       switch (result) {
         case Ok():
           // Update the item in the list
-          final index = items.indexWhere((item) => item.id == itemId);
+          final index = shopItems.indexWhere((item) => item.id == itemId);
           if (index != -1) {
-            items[index] = result.value;
+            shopItems[index] = result.value;
           }
           logger.d('Successfully request to ship item: $itemId');
 
@@ -314,6 +454,152 @@ class BackpackController extends GetxController {
     }
   }
 
+  /// Request to redeem a gashapon reward
+  Future<void> requestToRedeemBackpackGashaponReward(String rewardId) async {
+    try {
+      final result =
+          await _backpackRepository.requestToRedeemBackpackGashaponReward(
+        rewardId,
+      );
+
+      switch (result) {
+        case Ok():
+          // Update the reward in the list
+          final index =
+              gashaponRewards.indexWhere((reward) => reward.id == rewardId);
+          if (index != -1) {
+            gashaponRewards[index] = result.value;
+          }
+          logger
+              .d('Successfully requested to redeem gashapon reward: $rewardId');
+
+          // Refresh Backpack Item Detail Page
+          refreshBackpackRewardDetailPage(result.value);
+
+        case Error():
+          error.value = result.error.toString();
+          logger.e(
+              'Failed to request to redeem gashapon reward: ${result.error}');
+
+          // Show error message
+          Get.snackbar(
+            'Error',
+            'Failed to request to redeem gashapon reward: ${result.error}',
+            snackPosition: SnackPosition.BOTTOM,
+          );
+      }
+    } catch (e) {
+      error.value = e.toString();
+      logger.e('Error request to redeem gashapon reward', error: e);
+
+      Get.snackbar(
+        'Error',
+        'Failed to request to redeem gashapon reward: $e',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+    }
+  }
+
+  /// Request to scan a gashapon reward QR code
+  Future<void> requestToScanBackpackGashaponReward(
+    String rewardId,
+  ) async {
+    isRequestingToScan.value = true;
+    requestToScanError.value = '';
+
+    try {
+      final result =
+          await _backpackRepository.requestToScanBackpackGashaponReward(
+        rewardId,
+      );
+
+      switch (result) {
+        case Ok():
+          // Update the request to scan response value
+          requestToScanResponse.value = result.value;
+          logger.d(
+              'Successfully requested qr code scan for gashapon reward: $rewardId');
+        case Error():
+          requestToScanError.value = result.error.toString();
+          logger.e(
+              'Failed to request qr code scan for gashapon reward: ${result.error}');
+      }
+    } catch (e) {
+      requestToScanError.value = e.toString();
+      logger.e('Error requesting qr code scan for gashapon reward: $rewardId',
+          error: e);
+    } finally {
+      isRequestingToScan.value = false;
+    }
+  }
+
+  /// Request to ship a gashapon reward
+  Future<Result<BackpackGashaponRewardModel>>
+      requestToShipBackpackGashaponReward(
+    String rewardId,
+  ) async {
+    final addr = Address.fromJson(
+      _userRepository.user?.address as Map<String, dynamic>,
+    );
+
+    final name = _userRepository.user?.firstName as String;
+    final phone = _userRepository.user?.phone as String;
+    final addrRequestBody = Address(
+      country: addr.country,
+      city: addr.city,
+      state: addr.state,
+      zipCode: addr.zipCode,
+      address1: addr.address1,
+      address2: addr.address2,
+    );
+
+    try {
+      final result =
+          await _backpackRepository.requestToShipBackpackGashaponReward(
+        rewardId,
+        name: name,
+        phone: phone,
+        address: addrRequestBody,
+      );
+
+      switch (result) {
+        case Ok():
+          // Update the reward in the list
+          final index =
+              gashaponRewards.indexWhere((reward) => reward.id == rewardId);
+          if (index != -1) {
+            gashaponRewards[index] = result.value;
+          }
+          logger.d('Successfully request to ship gashapon reward: $rewardId');
+
+          return result;
+        case Error():
+          logger
+              .e('Failed to request to ship gashapon reward: ${result.error}');
+
+          // Show error message
+          Get.snackbar(
+            'Error',
+            'Failed to request to ship gashapon reward: ${result.error}',
+            snackPosition: SnackPosition.BOTTOM,
+          );
+
+          return Result.error(
+              Exception('Failed to request to ship gashapon reward'));
+      }
+    } catch (e) {
+      logger.e('Error shipping gashapon reward: $rewardId', error: e);
+      Get.snackbar(
+        'Error',
+        'Failed to request to ship gashapon reward: $e',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+
+      return Result.error(
+          Exception('Failed to request to ship gashapon reward'));
+    }
+  }
+
   /// Refresh backpack item detail page
   void refreshBackpackItemDetailPage(BackpackItemModel item) {
     Get.offNamed(
@@ -323,10 +609,48 @@ class BackpackController extends GetxController {
     );
   }
 
+  /// Refresh backpack gashapon reward detail page
+  void refreshBackpackRewardDetailPage(
+    BackpackGashaponRewardModel reward,
+  ) {
+    Get.offNamed(
+      AppRoutes.BACKPACK_REWARD_DETAIL,
+      arguments: reward,
+      preventDuplicates: false,
+    );
+  }
+
+  Future<void> onItemTypeSelect(String itemType) async {
+    selectedBackpackItemType.value = itemType;
+
+    // Clear filters
+    clearFilters();
+
+    // Load items based on selected type
+    if (itemType == 'Shop Item') {
+      if (shopItems.isEmpty) {
+        await loadBackpackItems();
+      }
+    } else {
+      if (gashaponRewards.isEmpty) {
+        await loadBackpackGashaponRewards();
+      }
+    }
+  }
+
   /// Get item by ID
   BackpackItemModel? getItemById(String id) {
     try {
-      return items.firstWhere((item) => item.id == id);
+      return shopItems.firstWhere((item) => item.id == id);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  /// Get gashapon reward by ID
+  BackpackGashaponRewardModel? getGashaponRewardById(String id) {
+    try {
+      return gashaponRewards.firstWhere((reward) => reward.id == id);
     } catch (e) {
       return null;
     }

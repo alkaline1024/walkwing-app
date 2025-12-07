@@ -181,6 +181,10 @@ extension BackpackGashaponRewardModelExtension on BackpackGashaponRewardModel {
   String get itemDescription =>
       apiModel.gashaponReward.gashaponItem.description.getLocalizedName();
 
+  // Point and carbon point
+  int get point => apiModel.gashaponMachine.point;
+  double get carbonPoint => apiModel.gashaponMachine.carbonPoint;
+
   // Dates
   DateTime get purchaseDate => apiModel.createdDate.toLocal();
   DateTime? get redeemedDate {

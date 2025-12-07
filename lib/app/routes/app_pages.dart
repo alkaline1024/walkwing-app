@@ -21,6 +21,7 @@ import 'package:walkwing/app/ui/pages/auth/otp_page.dart';
 import 'package:walkwing/app/ui/pages/auth/username_login_page.dart';
 import 'package:walkwing/app/ui/pages/backpack/backpack_item_detail_page.dart';
 import 'package:walkwing/app/ui/pages/backpack/backpack_page.dart';
+import 'package:walkwing/app/ui/pages/backpack/backpack_reward_detail_page.dart';
 import 'package:walkwing/app/ui/pages/challenge/challenge_detail_page.dart';
 import 'package:walkwing/app/ui/pages/challenge/challenge_gashapon_page.dart';
 import 'package:walkwing/app/ui/pages/challenge/challenge_leaderboard_page.dart';
@@ -128,6 +129,13 @@ class AppPages {
     GetPage(
       name: AppRoutes.BACKPACK_ITEM_DETAIL,
       page: () => const BackpackItemDetailPage(),
+      binding: BackpackBinding(),
+      middlewares: [AuthGuard()],
+      transition: _defaultTransition,
+    ),
+    GetPage(
+      name: AppRoutes.BACKPACK_REWARD_DETAIL,
+      page: () => const BackpackRewardDetailPage(),
       binding: BackpackBinding(),
       middlewares: [AuthGuard()],
       transition: _defaultTransition,

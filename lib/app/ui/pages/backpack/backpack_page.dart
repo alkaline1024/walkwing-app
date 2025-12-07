@@ -28,7 +28,15 @@ class BackpackPage extends GetView<BackpackController> {
 
           // Items List
           Expanded(
-            child: _buildItemsList(context),
+            child: Obx(
+              () {
+                if (controller.selectedBackpackItemType.value == 'Shop Item') {
+                  return _buildShopItemsList(context);
+                } else {
+                  return _buildGashaponRewardsList(context);
+                }
+              },
+            ),
           ),
 
           // Bottom Navigation Bar
@@ -73,33 +81,56 @@ class BackpackPage extends GetView<BackpackController> {
             ),
           ),
 
-          const SizedBox(height: 24),
+          const SizedBox(height: 12),
 
           // Filter dropdowns
           Obx(
             () {
-              return Row(
+              return Column(
                 children: [
-                  Expanded(
-                    child: _buildFilterDropdown(
-                      hint: 'Redeem Method',
-                      value: controller.selectedRedeemMethod.value,
-                      items: controller.availableRedeemMethods,
-                      onChanged: (value) =>
-                          controller.selectedRedeemMethod.value = value ?? '',
-                      context: context,
-                    ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _buildFilterDropdown(
+                          hint: 'Backpack Item Type',
+                          value: controller.selectedBackpackItemType.value,
+                          items: controller.availableBackpackItemTypes,
+                          onChanged: (value) => controller.onItemTypeSelect(
+                            value ?? 'Shop Item',
+                          ),
+                          context: context,
+                          isHasAllSelection: false,
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(width: 24),
-                  Expanded(
-                    child: _buildFilterDropdown(
-                      hint: 'Shipping Status',
-                      value: controller.selectedShippingStatus.value,
-                      items: controller.availableShippingStatuses,
-                      onChanged: (value) =>
-                          controller.selectedShippingStatus.value = value ?? '',
-                      context: context,
-                    ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _buildFilterDropdown(
+                          hint: 'Redeem Method',
+                          value: controller.selectedRedeemMethod.value,
+                          items: controller.availableRedeemMethods,
+                          onChanged: (value) => controller
+                              .selectedRedeemMethod.value = value ?? '',
+                          context: context,
+                          isHasAllSelection: true,
+                        ),
+                      ),
+                      const SizedBox(width: 24),
+                      Expanded(
+                        child: _buildFilterDropdown(
+                          hint: 'Shipping Status',
+                          value: controller.selectedShippingStatus.value,
+                          items: controller.availableShippingStatuses,
+                          onChanged: (value) => controller
+                              .selectedShippingStatus.value = value ?? '',
+                          context: context,
+                          isHasAllSelection: true,
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               );
@@ -154,6 +185,7 @@ class BackpackPage extends GetView<BackpackController> {
     required List<String> items,
     required ValueChanged<String?> onChanged,
     required BuildContext context,
+    required bool isHasAllSelection,
   }) {
     return Container(
       height: 40,
@@ -173,13 +205,14 @@ class BackpackPage extends GetView<BackpackController> {
           isExpanded: true,
           padding: const EdgeInsets.symmetric(horizontal: 12),
           items: [
-            DropdownMenuItem<String>(
-              value: '',
-              child: Text(
-                'All',
-                style: context.theme.textTheme.bodyMedium,
+            if (isHasAllSelection)
+              DropdownMenuItem<String>(
+                value: '',
+                child: Text(
+                  'All',
+                  style: context.theme.textTheme.bodyMedium,
+                ),
               ),
-            ),
             ...items.map(
               (item) => DropdownMenuItem<String>(
                 value: item,
@@ -200,10 +233,10 @@ class BackpackPage extends GetView<BackpackController> {
     );
   }
 
-  Widget _buildItemsList(BuildContext context) {
+  Widget _buildShopItemsList(BuildContext context) {
     return Obx(() {
       // Handle loading state
-      if (controller.isLoading.value && controller.items.isEmpty) {
+      if (controller.isLoading.value && controller.shopItems.isEmpty) {
         return Center(
           child: CircularProgressIndicator(
             color: context.theme.colorScheme.primary,
@@ -212,7 +245,7 @@ class BackpackPage extends GetView<BackpackController> {
       }
 
       // Handle error state
-      if (controller.error.value.isNotEmpty && controller.items.isEmpty) {
+      if (controller.error.value.isNotEmpty && controller.shopItems.isEmpty) {
         return Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -243,7 +276,7 @@ class BackpackPage extends GetView<BackpackController> {
       }
 
       // Handle empty state
-      if (controller.filteredItems.isEmpty) {
+      if (controller.filteredShopItems.isEmpty) {
         return Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -269,11 +302,11 @@ class BackpackPage extends GetView<BackpackController> {
         child: ListView.builder(
           controller: controller.scrollController,
           padding: const EdgeInsets.symmetric(horizontal: 16),
-          itemCount: controller.filteredItems.length +
-              (controller.hasMoreItems.value ? 1 : 0),
+          itemCount: controller.filteredShopItems.length +
+              (controller.hasMoreShopItems.value ? 1 : 0),
           itemBuilder: (context, index) {
             // Bottom loader placeholder
-            if (index == controller.filteredItems.length) {
+            if (index == controller.filteredShopItems.length) {
               return Center(
                 child: Padding(
                   padding: const EdgeInsets.all(16),
@@ -284,15 +317,132 @@ class BackpackPage extends GetView<BackpackController> {
               );
             }
 
-            final item = controller.filteredItems[index];
-            return _buildItemCard(context, item);
+            final item = controller.filteredShopItems[index];
+            return _buildItemCard(
+              context,
+              () => Get.toNamed(
+                AppRoutes.BACKPACK_ITEM_DETAIL,
+                arguments: item,
+              ),
+              item.imageUrl,
+              item.itemName,
+              item.redeemMethod,
+            );
           },
         ),
       );
     });
   }
 
-  Widget _buildItemCard(BuildContext context, BackpackItemModel item) {
+  Widget _buildGashaponRewardsList(BuildContext context) {
+    return Obx(() {
+      // Handle loading state
+      if (controller.isLoading.value && controller.gashaponRewards.isEmpty) {
+        return Center(
+          child: CircularProgressIndicator(
+            color: context.theme.colorScheme.primary,
+          ),
+        );
+      }
+
+      // Handle error state
+      if (controller.error.value.isNotEmpty &&
+          controller.gashaponRewards.isEmpty) {
+        return Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                Icons.error_outline,
+                color: context.theme.colorScheme.onSurface,
+                size: 48,
+              ),
+              const SizedBox(height: 16),
+              Text(
+                'Error loading rewards',
+                style: context.theme.textTheme.bodyMedium,
+              ),
+              const SizedBox(height: 8),
+              TextButton(
+                onPressed: () => controller.refreshItems(),
+                child: Text(
+                  'Retry',
+                  style: TextStyle(
+                    color: context.theme.colorScheme.primary,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      }
+
+      // Handle empty state
+      if (controller.filteredGashaponRewards.isEmpty) {
+        return Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                Icons.inventory_2_outlined,
+                color: context.theme.colorScheme.onSurface,
+                size: 48,
+              ),
+              const SizedBox(height: 16),
+              Text(
+                'No rewards found',
+                style: context.theme.textTheme.bodyMedium,
+              ),
+            ],
+          ),
+        );
+      }
+
+      // Build the list with controller-driven infinite scroll
+      return RefreshIndicator(
+        onRefresh: controller.refreshItems,
+        child: ListView.builder(
+          controller: controller.scrollController,
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          itemCount: controller.filteredGashaponRewards.length +
+              (controller.hasMoreGashaponRewards.value ? 1 : 0),
+          itemBuilder: (context, index) {
+            // Bottom loader placeholder
+            if (index == controller.filteredGashaponRewards.length) {
+              return Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: CircularProgressIndicator(
+                    color: context.theme.colorScheme.primary,
+                  ),
+                ),
+              );
+            }
+
+            final reward = controller.filteredGashaponRewards[index];
+            return _buildItemCard(
+              context,
+              () => Get.toNamed(
+                AppRoutes.BACKPACK_REWARD_DETAIL,
+                arguments: reward,
+              ),
+              reward.imageUrl,
+              reward.itemName,
+              reward.redeemMethod,
+            );
+          },
+        ),
+      );
+    });
+  }
+
+  Widget _buildItemCard(
+    BuildContext context,
+    VoidCallback onTap,
+    String imageUrl,
+    String itemName,
+    String redeemMethod,
+  ) {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       decoration: BoxDecoration(
@@ -300,10 +450,7 @@ class BackpackPage extends GetView<BackpackController> {
         borderRadius: BorderRadius.circular(14),
       ),
       child: InkWell(
-        onTap: () => Get.toNamed(
-          AppRoutes.BACKPACK_ITEM_DETAIL,
-          arguments: item,
-        ),
+        onTap: () => onTap(),
         borderRadius: BorderRadius.circular(14),
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -312,9 +459,9 @@ class BackpackPage extends GetView<BackpackController> {
               // Item image
               ClipRRect(
                 borderRadius: BorderRadius.circular(8),
-                child: item.imageUrl.isNotEmpty
+                child: imageUrl.isNotEmpty
                     ? Image.network(
-                        item.imageUrl,
+                        imageUrl,
                         width: 48,
                         height: 48,
                         fit: BoxFit.cover,
@@ -349,12 +496,12 @@ class BackpackPage extends GetView<BackpackController> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      item.itemName,
+                      itemName,
                       style: context.theme.textTheme.bodyLarge,
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      item.redeemMethod,
+                      redeemMethod,
                       style: context.theme.textTheme.bodySmall
                           ?.copyWith(color: context.theme.colorScheme.primary),
                     ),
