@@ -1,3 +1,4 @@
+import 'package:walkwing/app/data/models/backpack_models.dart';
 import 'package:walkwing/app/data/models/gashapon_model.dart';
 import 'package:walkwing/app/data/services/api/api_client.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
@@ -82,7 +83,7 @@ class GashaponRepository {
   }
 
   /// Roll the gashapon machine
-  Future<Result<GashaponRolledRewardItemModel>> rollGashaponMachine({
+  Future<Result<BackpackGashaponRewardModel>> rollGashaponMachine({
     required String gashaponMachineId,
   }) async {
     try {
@@ -94,7 +95,7 @@ class GashaponRepository {
 
       if (response.isSuccessful && response.body != null) {
         logger.d('Successfully rolled gashapon machine: $gashaponMachineId');
-        final rolledReward = GashaponRolledRewardItemModel.fromApiModel(
+        final rolledReward = BackpackGashaponRewardModel.fromApiModel(
           response.body!,
         );
         return Result.ok(rolledReward);

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/gashapon_machine_detail_controller.dart';
+import 'package:walkwing/app/data/models/backpack_models.dart';
 import 'package:walkwing/app/data/models/gashapon_model.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
@@ -507,8 +508,8 @@ class _RollButton extends GetView<GashaponMachineDetailController> {
   void showRollSuccessDialog() {
     Get.dialog(
       _RollSuccessDialog(
-        itemName: controller.rolledRewardItem.value!.gashaponItemName,
-        imageUrl: controller.rolledRewardItem.value!.imageUrl,
+        itemName: controller.lastRolledRewardItem.value!.itemName,
+        imageUrl: controller.lastRolledRewardItem.value!.imageUrl,
         onGoToBackpack: () => Get.offAllNamed(AppRoutes.BACKPACK),
         onUseNow: () => Get.back<void>(), // TODO(dev): Implement use now
         onBackToShop: () => Get.offAllNamed(AppRoutes.GASHAPON_MACHINES),

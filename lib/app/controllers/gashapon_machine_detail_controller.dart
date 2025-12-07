@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:walkwing/app/data/models/backpack_models.dart';
 import 'package:walkwing/app/data/models/gashapon_model.dart';
 import 'package:walkwing/app/data/repositories/gashapon_repository.dart';
 import 'package:walkwing/app/data/repositories/wallet_repository.dart';
@@ -25,8 +26,8 @@ class GashaponMachineDetailController extends GetxController {
   final RxList<GashaponRewardModel> gashaponRewards =
       <GashaponRewardModel>[].obs;
 
-  final Rxn<GashaponRolledRewardItemModel> rolledRewardItem =
-      Rxn<GashaponRolledRewardItemModel>();
+  final Rxn<BackpackGashaponRewardModel> lastRolledRewardItem =
+      Rxn<BackpackGashaponRewardModel>();
   GashaponMachineModel? gashaponMachine;
 
   @override
@@ -109,7 +110,7 @@ class GashaponMachineDetailController extends GetxController {
     switch (result) {
       case Ok():
         logger.d('Gashapon machine rolled successfully');
-        rolledRewardItem.value = result.value;
+        lastRolledRewardItem.value = result.value;
         return const Result.ok(true);
       case Error():
         logger.e('Failed to roll gashapon machine: ${result.error}');
@@ -121,8 +122,7 @@ class GashaponMachineDetailController extends GetxController {
   bool get canRoll =>
       gashaponMachine != null &&
       userBalance.value >= (gashaponMachine?.price ?? 0);
-  String get gashaponMachineName =>
-      gashaponMachine?.name ?? 'Gashapon Name';
+  String get gashaponMachineName => gashaponMachine?.name ?? 'Gashapon Name';
   int get gashaponMachinePrice => gashaponMachine?.price ?? 0;
   int get gashaponMachinePurchaseLimit => gashaponMachine?.purchaseLimit ?? 0;
 }

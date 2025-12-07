@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/challenge_controller.dart';
+import 'package:walkwing/app/data/models/backpack_models.dart';
 import 'package:walkwing/app/data/models/challenge_models.dart';
 import 'package:walkwing/app/data/models/gashapon_model.dart';
 import 'package:walkwing/app/data/repositories/challenge_repository.dart';
@@ -32,8 +33,8 @@ class ChallengeGashaponController extends GetxController {
       Rxn<ChallengeWithJoinedTeamModel>();
 
   final Rxn<GashaponMachineModel> gashaponMachine = Rxn<GashaponMachineModel>();
-  final Rxn<GashaponRolledRewardItemModel> rolledRewardItem =
-      Rxn<GashaponRolledRewardItemModel>();
+  final Rxn<BackpackGashaponRewardModel> lastRolledRewardItem =
+      Rxn<BackpackGashaponRewardModel>();
   final RxList<GashaponRewardModel> gashaponRewards =
       <GashaponRewardModel>[].obs;
 
@@ -185,7 +186,7 @@ class ChallengeGashaponController extends GetxController {
       switch (result) {
         case Ok():
           logger.d('Gashapon machine rolled successfully');
-          rolledRewardItem.value = result.value;
+          lastRolledRewardItem.value = result.value;
           return true;
         case Error():
           logger.e('Failed to roll gashapon machine: ${result.error}');

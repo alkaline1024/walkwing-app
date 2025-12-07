@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/challenge_gashapon_controller.dart';
+import 'package:walkwing/app/data/models/backpack_models.dart';
 import 'package:walkwing/app/data/models/challenge_models.dart';
 import 'package:walkwing/app/data/models/gashapon_model.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
@@ -429,13 +430,13 @@ class _RollButton extends GetView<ChallengeGashaponController> {
 
                           if (rollSuccess) {
                             final rolledItem =
-                                controller.rolledRewardItem.value!;
+                                controller.lastRolledRewardItem.value!;
                             // Show success modal
                             await Get.dialog(
                               ChallengeGashaponRollSuccessModal(
-                                imgUrl:
-                                    controller.rolledRewardItem.value!.imageUrl,
-                                itemName: rolledItem.gashaponItemName,
+                                imgUrl: controller
+                                    .lastRolledRewardItem.value!.imageUrl,
+                                itemName: rolledItem.itemName,
                                 onGoToBackpack: () =>
                                     Get.offAllNamed(AppRoutes.BACKPACK),
                                 onUseNow: () => Get.back<
