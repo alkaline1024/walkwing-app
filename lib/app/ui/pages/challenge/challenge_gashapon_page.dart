@@ -439,8 +439,7 @@ class _RollButton extends GetView<ChallengeGashaponController> {
                                 itemName: rolledItem.itemName,
                                 onGoToBackpack: () =>
                                     Get.offAllNamed(AppRoutes.BACKPACK),
-                                onUseNow: () => Get.back<
-                                    void>(), // TODO(dev): Implement use now
+                                onUseNow: () => controller.onUseNow(),
                                 onGoBack: () => Get.back<void>(),
                                 goBackTitle: 'Back to Gashapon',
                               ),

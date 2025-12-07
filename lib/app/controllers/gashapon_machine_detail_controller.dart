@@ -3,6 +3,7 @@ import 'package:walkwing/app/data/models/backpack_models.dart';
 import 'package:walkwing/app/data/models/gashapon_model.dart';
 import 'package:walkwing/app/data/repositories/gashapon_repository.dart';
 import 'package:walkwing/app/data/repositories/wallet_repository.dart';
+import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
@@ -116,6 +117,14 @@ class GashaponMachineDetailController extends GetxController {
         logger.e('Failed to roll gashapon machine: ${result.error}');
         return Result.error(result.error);
     }
+  }
+
+  Future<void> onUseNow() async {
+    Get.back();
+    await Get.toNamed(
+      AppRoutes.BACKPACK_REWARD_DETAIL,
+      arguments: lastRolledRewardItem.value,
+    );
   }
 
   // Getters for UI

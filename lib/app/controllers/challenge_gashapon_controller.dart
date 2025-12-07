@@ -5,6 +5,7 @@ import 'package:walkwing/app/data/models/challenge_models.dart';
 import 'package:walkwing/app/data/models/gashapon_model.dart';
 import 'package:walkwing/app/data/repositories/challenge_repository.dart';
 import 'package:walkwing/app/data/repositories/gashapon_repository.dart';
+import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
@@ -228,5 +229,13 @@ class ChallengeGashaponController extends GetxController {
     } finally {
       isLoading.value = false;
     }
+  }
+
+  Future<void> onUseNow() async {
+    Get.back();
+    await Get.toNamed(
+      AppRoutes.BACKPACK_REWARD_DETAIL,
+      arguments: lastRolledRewardItem.value,
+    );
   }
 }
