@@ -510,7 +510,8 @@ class _RollButton extends GetView<GashaponMachineDetailController> {
       _RollSuccessDialog(
         itemName: controller.lastRolledRewardItem.value!.itemName,
         imageUrl: controller.lastRolledRewardItem.value!.imageUrl,
-        onGoToBackpack: () => Get.offAllNamed(AppRoutes.BACKPACK),
+        onGoToBackpack: () => Get.offAllNamed(AppRoutes.BACKPACK,
+            arguments: controller.lastRolledRewardItem.value),
         onUseNow: () => controller.onUseNow(),
         onBackToShop: () => Get.offAllNamed(AppRoutes.GASHAPON_MACHINES),
       ),

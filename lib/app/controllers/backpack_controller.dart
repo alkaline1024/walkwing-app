@@ -53,6 +53,7 @@ class BackpackController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+
     // Set up listeners for filtering - only listen to filter variables, not items
     everAll([searchQuery, selectedRedeemMethod, selectedShippingStatus], (_) {
       _updateFilteredItems();
@@ -67,7 +68,14 @@ class BackpackController extends GetxController {
       _updateFilteredItems();
     });
 
-    loadBackpackItems();
+    final reward = Get.arguments as BackpackGashaponRewardModel?;
+    if (reward != null) {
+      // If opened from backpack reward detail, switch to gashapon reward tab
+      selectedBackpackItemType.value = 'Gashapon Reward';
+      loadBackpackGashaponRewards();
+    } else {
+      loadBackpackItems();
+    }
     scrollController.addListener(_onScroll);
   }
 

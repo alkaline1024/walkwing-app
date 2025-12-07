@@ -990,6 +990,7 @@ class _ClaimRewardsSuccessDialog
               style: Theme.of(context).textTheme.bodyLarge,
             ),
             Text.rich(
+              textAlign: TextAlign.center,
               TextSpan(
                 children: [
                   const TextSpan(
@@ -1011,6 +1012,7 @@ class _ClaimRewardsSuccessDialog
             ),
             const SizedBox(height: 24),
             Text.rich(
+              textAlign: TextAlign.center,
               TextSpan(
                 children: [
                   const TextSpan(
