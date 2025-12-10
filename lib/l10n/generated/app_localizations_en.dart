@@ -537,4 +537,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contact => 'Contact';
+
+  @override
+  String get socialMedia => 'Social media';
+
+  @override
+  String get url => 'URL';
+
+  @override
+  String get copySuccess => 'Success copy';
+
+  @override
+  String get close => 'Close';
 }

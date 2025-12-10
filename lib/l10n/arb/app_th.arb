@@ -707,5 +707,21 @@
     "contact": "ติดต่อ",
     "@contact": {
         "description": "Contact text"
+    },
+    "socialMedia": "โซเชียลมีเดีย",
+    "@socialMedia": {
+        "description": "Title for the social media section"
+    },
+    "url": "ลิงก์",
+    "@url": {
+        "description": "Label for displaying a URL"
+    },
+    "copySuccess": "คัดลอกสำเร็จ",
+    "@copySuccess": {
+        "description": "Snackbar message when copy succeeds"
+    },
+    "close": "ปิด",
+    "@close": {
+        "description": "Close button text"
     }
 }

@@ -1113,6 +1113,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Contact'**
   String get contact;
+
+  /// Title for the social media section
+  ///
+  /// In en, this message translates to:
+  /// **'Social media'**
+  String get socialMedia;
+
+  /// Label for displaying a URL
+  ///
+  /// In en, this message translates to:
+  /// **'URL'**
+  String get url;
+
+  /// Snackbar message when copy succeeds
+  ///
+  /// In en, this message translates to:
+  /// **'Success copy'**
+  String get copySuccess;
+
+  /// Close button text
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
 }
 
 class _AppLocalizationsDelegate

@@ -525,4 +525,16 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get contact => 'ติดต่อ';
+
+  @override
+  String get socialMedia => 'โซเชียลมีเดีย';
+
+  @override
+  String get url => 'ลิงก์';
+
+  @override
+  String get copySuccess => 'คัดลอกสำเร็จ';
+
+  @override
+  String get close => 'ปิด';
 }

@@ -519,4 +519,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get contact => '联系';
+
+  @override
+  String get socialMedia => '社交媒体';
+
+  @override
+  String get url => '链接';
+
+  @override
+  String get copySuccess => '复制成功';
+
+  @override
+  String get close => '关闭';
 }

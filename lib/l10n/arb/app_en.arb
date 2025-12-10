@@ -687,5 +687,21 @@
     "contact": "Contact",
     "@contact": {
         "description": "Contact text"
+    },
+    "socialMedia": "Social media",
+    "@socialMedia": {
+        "description": "Title for the social media section"
+    },
+    "url": "URL",
+    "@url": {
+        "description": "Label for displaying a URL"
+    },
+    "copySuccess": "Success copy",
+    "@copySuccess": {
+        "description": "Snackbar message when copy succeeds"
+    },
+    "close": "Close",
+    "@close": {
+        "description": "Close button text"
     }
 }

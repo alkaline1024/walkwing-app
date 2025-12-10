@@ -2,9 +2,13 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/shop_items_controller.dart';
 import 'package:walkwing/app/data/models/shop_models.dart';
+import 'package:walkwing/app/swagger_generated_code/walkwingapi.enums.swagger.dart'
+    as enums;
+import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 import 'package:walkwing/l10n/l10n.dart';
@@ -30,6 +34,8 @@ class ShopItemsPage extends GetView<ShopItemsController> {
                 _ShopSearchBar(),
                 _BalanceDisplay(),
                 _ShopNameDisplay(),
+                _ShopDescription(),
+                _ShopSocialMediaSection(),
                 _ItemCatalogsButton(),
               ],
             ),
@@ -125,6 +131,230 @@ class _ShopNameDisplay extends GetView<ShopItemsController> {
         textAlign: TextAlign.center,
       ),
     );
+  }
+}
+
+class _ShopDescription extends GetView<ShopItemsController> {
+  const _ShopDescription();
+
+  @override
+  Widget build(BuildContext context) {
+    final description = controller.shopDescription;
+    if (description.isEmpty) return const SizedBox.shrink();
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Text(
+        description,
+        style: const TextStyle(
+          color: Colors.white70,
+          fontSize: 13,
+        ),
+        textAlign: TextAlign.center,
+      ),
+    );
+  }
+}
+
+class _ShopSocialMediaSection extends GetView<ShopItemsController> {
+  const _ShopSocialMediaSection();
+
+  @override
+  Widget build(BuildContext context) {
+    final socialMedias = controller.shop?.socialMedias ?? <SocialMedia>[];
+    if (socialMedias.isEmpty) return const SizedBox.shrink();
+    final l10n = context.l10n;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 4),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: Text(
+            l10n.socialMedia,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              for (final media in socialMedias)
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: _SocialMediaChip(media: media),
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _SocialMediaChip extends StatelessWidget {
+  const _SocialMediaChip({required this.media});
+
+  final SocialMedia media;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: () => _showMediaDialog(context),
+      child: Container(
+        constraints: const BoxConstraints(maxWidth: 220),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        decoration: BoxDecoration(
+          color: const Color(0xFF1F292B),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: Colors.white12),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 4,
+          children: [
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  _iconForType(media.type),
+                  size: 18,
+                  color: Colors.white,
+                ),
+                const SizedBox(width: 8),
+                Flexible(
+                  child: Text(
+                    media.name,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 13,
+                    ),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
+            ),
+            Text(
+              media.url,
+              style: const TextStyle(
+                color: Colors.white70,
+                fontSize: 12,
+              ),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _showMediaDialog(BuildContext context) {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) {
+        final dialogL10n = dialogContext.l10n;
+        return AlertDialog(
+          backgroundColor: const Color(0xFF101518),
+          title: Row(
+            children: [
+              Icon(_iconForType(media.type), color: Colors.white),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  media.name,
+                  style: const TextStyle(color: Colors.white),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                dialogL10n.url,
+                style: const TextStyle(
+                  color: Colors.white70,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: 6),
+              TextButton(
+                style: TextButton.styleFrom(
+                  foregroundColor: Colors.greenAccent,
+                  padding: EdgeInsets.zero,
+                  alignment: Alignment.centerLeft,
+                ),
+                onPressed: () async {
+                  await Clipboard.setData(ClipboardData(text: media.url));
+                  if (dialogContext.mounted) {
+                    Navigator.of(dialogContext).pop();
+                    Get.snackbar(
+                      dialogL10n.success,
+                      dialogL10n.copySuccess,
+                      snackPosition: SnackPosition.BOTTOM,
+                      backgroundColor: context.theme.colorScheme.primary,
+                      colorText: context.theme.colorScheme.surface,
+                      margin: const EdgeInsets.all(12),
+                    );
+                  }
+                },
+                child: Text(
+                  media.url,
+                  style: const TextStyle(
+                    decoration: TextDecoration.underline,
+                  ),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            ElevatedButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: Text(
+                dialogL10n.close,
+                style: TextStyle(
+                  color: context.theme.colorScheme.onSurface,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w400,
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+IconData _iconForType(enums.SocialMediaType type) {
+  switch (type) {
+    case enums.SocialMediaType.email:
+      return Icons.email;
+    case enums.SocialMediaType.phone:
+      return Icons.phone;
+    case enums.SocialMediaType.x:
+      return Icons.alternate_email;
+    case enums.SocialMediaType.tiktok:
+      return Icons.music_note;
+    case enums.SocialMediaType.facebook:
+      return Icons.facebook;
+    case enums.SocialMediaType.line:
+      return Icons.chat;
+    case enums.SocialMediaType.instagram:
+      return Icons.camera_alt;
+    case enums.SocialMediaType.other:
+    case enums.SocialMediaType.swaggerGeneratedUnknown:
+      return Icons.link;
   }
 }
 

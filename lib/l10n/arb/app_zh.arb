@@ -699,5 +699,21 @@
   "contact": "联系",
   "@contact": {
     "description": "Contact text"
+  },
+  "socialMedia": "社交媒体",
+  "@socialMedia": {
+    "description": "Title for the social media section"
+  },
+  "url": "链接",
+  "@url": {
+    "description": "Label for displaying a URL"
+  },
+  "copySuccess": "复制成功",
+  "@copySuccess": {
+    "description": "Snackbar message when copy succeeds"
+  },
+  "close": "关闭",
+  "@close": {
+    "description": "Close button text"
   }
 }
