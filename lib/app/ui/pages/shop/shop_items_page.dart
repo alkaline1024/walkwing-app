@@ -24,26 +24,34 @@ class ShopItemsPage extends GetView<ShopItemsController> {
     return MainLayout(
       title: l10n.shop,
       child: const Column(
-        spacing: 10,
         children: [
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _ShopSearchBar(),
-                _BalanceDisplay(),
-                _ShopNameDisplay(),
-                _ShopDescription(),
-                _ShopSocialMediaSection(),
-                _ItemCatalogsButton(),
-              ],
-            ),
-          ),
           Expanded(
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              child: _ShopItemsGrid(),
+            child: CustomScrollView(
+              slivers: [
+                SliverSafeArea(
+                  minimum: EdgeInsets.symmetric(horizontal: 16),
+                  bottom: false,
+                  sliver: SliverToBoxAdapter(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        _ShopSearchBar(),
+                        _BalanceDisplay(),
+                        _ShopNameDisplay(),
+                        _ShopDescription(),
+                        _ShopSocialMediaSection(),
+                        _ItemCatalogsButton(),
+                      ],
+                    ),
+                  ),
+                ),
+                SliverPadding(
+                  padding: EdgeInsets.symmetric(horizontal: 16),
+                  sliver: _ShopItemsSliverGrid(),
+                ),
+                // Add bottom padding for better scroll experience
+                SliverToBoxAdapter(child: SizedBox(height: 20)),
+              ],
             ),
           ),
           BottomNavBar(currentIndex: 4),
@@ -393,55 +401,66 @@ class _ItemCatalogsButton extends StatelessWidget {
   }
 }
 
-class _ShopItemsGrid extends GetView<ShopItemsController> {
-  const _ShopItemsGrid();
+class _ShopItemsSliverGrid extends GetView<ShopItemsController> {
+  const _ShopItemsSliverGrid();
 
   @override
   Widget build(BuildContext context) {
     return Obx(() {
       if (controller.isLoading.value) {
-        return const Center(child: CircularProgressIndicator());
+        return const SliverFillRemaining(
+          hasScrollBody: false,
+          child: Center(child: CircularProgressIndicator()),
+        );
       }
 
       if (controller.error.value.isNotEmpty) {
-        return Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                'Error: ${controller.error.value}',
-                style: const TextStyle(color: Colors.red),
-              ),
-              ElevatedButton(
-                onPressed: () => controller.loadShopItems(),
-                child: const Text('Retry'),
-              ),
-            ],
+        return SliverFillRemaining(
+          hasScrollBody: false,
+          child: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  'Error: ${controller.error.value}',
+                  style: const TextStyle(color: Colors.red),
+                ),
+                ElevatedButton(
+                  onPressed: () => controller.loadShopItems(),
+                  child: const Text('Retry'),
+                ),
+              ],
+            ),
           ),
         );
       }
 
       if (controller.filteredItems.isEmpty) {
-        return const Center(
-          child: Text(
-            'No items available',
-            style: TextStyle(color: Colors.white),
+        return const SliverFillRemaining(
+          hasScrollBody: false,
+          child: Center(
+            child: Text(
+              'No items available',
+              style: TextStyle(color: Colors.white),
+            ),
           ),
         );
       }
 
-      return GridView.builder(
+      return SliverGrid(
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 2,
           mainAxisSpacing: 16,
           crossAxisSpacing: 16,
-          childAspectRatio: 0.75, // Adjust aspect ratio to prevent overflow
+          childAspectRatio: 0.75,
         ),
-        itemCount: controller.filteredItems.length,
-        itemBuilder: (context, index) {
-          final item = controller.filteredItems[index];
-          return _ShopItemCard(item: item);
-        },
+        delegate: SliverChildBuilderDelegate(
+          (context, index) {
+            final item = controller.filteredItems[index];
+            return _ShopItemCard(item: item);
+          },
+          childCount: controller.filteredItems.length,
+        ),
       );
     });
   }
