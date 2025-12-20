@@ -81,8 +81,9 @@ class MissedPointsController extends GetxController {
       };
 
       final unclaimedSteps = healthSteps - claimedSteps;
+      // divide by 2 for missed days
       final unclaimedPoints =
-          WalkwingCalculator.calculateWWPoints(unclaimedSteps);
+          WalkwingCalculator.calculateWWPoints(unclaimedSteps) ~/ 2;
       final canClaim = unclaimedPoints > 0;
       final claimed = unclaimedPoints <= 0;
       var points = 0;
