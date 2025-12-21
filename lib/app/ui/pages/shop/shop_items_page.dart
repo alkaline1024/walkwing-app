@@ -514,20 +514,31 @@ class _ShopItemCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 4), // Reduced from 8
-                  Text(
-                    '${item.price} \$WW Points',
-                    style: const TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w400,
+                  if (item.price > 0)
+                    Text(
+                      '${item.price} \$WW Points',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w400,
+                      ),
                     ),
-                  ),
-                  Text(
-                    '${item.carbonPrice} \$CC Points',
-                    style: const TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w400,
+                  if (item.carbonPrice > 0)
+                    Text(
+                      '${item.carbonPrice} \$CC Points',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w400,
+                      ),
                     ),
-                  ),
+                  if (item.price == 0 && item.carbonPrice == 0)
+                    const Text(
+                      'FREE',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w400,
+                        color: Colors.green,
+                      ),
+                    ),
                 ],
               ),
             ),

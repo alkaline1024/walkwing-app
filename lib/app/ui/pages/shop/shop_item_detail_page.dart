@@ -147,7 +147,11 @@ class _ItemPrice extends GetView<ShopItemDetailController> {
         ),
         const SizedBox(width: 8),
         Text(
-          '${controller.itemPrice} \$WW Points, ${controller.itemCarbonPrice} \$CC Points',
+          controller.itemPrice == 0 && controller.itemCarbonPrice == 0
+              ? 'FREE'
+              : controller.itemPrice > 0
+                  ? '${controller.itemPrice} \$WW Points'
+                  : '${controller.itemCarbonPrice} \$CC Points',
           style: const TextStyle(
             color: Colors.white,
             fontSize: 16,
@@ -257,16 +261,20 @@ class _BalanceAndCost extends GetView<ShopItemDetailController> {
                   ),
                 ),
                 TextSpan(
-                  text: '${controller.userBalance.value}',
+                  text: controller.itemCarbonPrice > 0
+                      ? '${controller.userCarbonBalance.value}'
+                      : '${controller.userPointBalance.value}',
                   style: TextStyle(
                     color: context.theme.colorScheme.primary,
                     fontSize: 14,
                     fontWeight: FontWeight.w400,
                   ),
                 ),
-                const TextSpan(
-                  text: r' $WW Points',
-                  style: TextStyle(
+                TextSpan(
+                  text: (controller.itemCarbonPrice > 0)
+                      ? r' $CC Points'
+                      : r' $WW Points',
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 14,
                     fontWeight: FontWeight.w400,
@@ -278,30 +286,46 @@ class _BalanceAndCost extends GetView<ShopItemDetailController> {
           RichText(
             text: TextSpan(
               children: [
-                const TextSpan(
-                  text: 'Cost ',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400,
+                if (controller.itemPrice == 0 &&
+                    controller.itemCarbonPrice == 0)
+                  const TextSpan(
+                    text: 'FREE',
+                    style: TextStyle(
+                      color: Colors.green,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  )
+                else ...[
+                  const TextSpan(
+                    text: 'Cost ',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                    ),
                   ),
-                ),
-                TextSpan(
-                  text: '${controller.itemPrice}',
-                  style: const TextStyle(
-                    color: AppColors.gold,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400,
+                  TextSpan(
+                    text: controller.itemPrice > 0
+                        ? '${controller.itemPrice}'
+                        : '${controller.itemCarbonPrice}',
+                    style: const TextStyle(
+                      color: AppColors.gold,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                    ),
                   ),
-                ),
-                const TextSpan(
-                  text: r' $WW Points',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400,
+                  TextSpan(
+                    text: (controller.itemPrice > 0)
+                        ? r' $WW Points'
+                        : r' $CC Points',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                    ),
                   ),
-                ),
+                ]
               ],
             ),
           ),
@@ -455,7 +479,11 @@ class _RedeemConfirmationDialog extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '$itemPrice \$WW Points, $carbonPrice \$CC Points',
+                  itemPrice == 0 && carbonPrice == 0
+                      ? 'FREE'
+                      : itemPrice > 0
+                          ? '$itemPrice \$WW Points'
+                          : '$carbonPrice \$CC Points',
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 16,

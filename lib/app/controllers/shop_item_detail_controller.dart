@@ -18,7 +18,8 @@ class ShopItemDetailController extends GetxController {
   // Reactive state
   final RxBool isLoading = false.obs;
   final RxString error = ''.obs;
-  final RxInt userBalance = 0.obs;
+  final RxInt userPointBalance = 0.obs;
+  final RxDouble userCarbonBalance = 0.0.obs;
   final RxBool isRedeeming = false.obs;
 
   ShopItemModel? item;
@@ -57,14 +58,17 @@ class ShopItemDetailController extends GetxController {
 
       switch (result) {
         case Ok():
-          userBalance.value = result.value.point;
+          userPointBalance.value = result.value.point;
+          userCarbonBalance.value = result.value.carbonPoint;
         case Error():
           logger.e('Failed to load user balance: ${result.error}');
-          userBalance.value = 0;
+          userPointBalance.value = 0;
+          userCarbonBalance.value = 0.0;
       }
     } catch (e) {
       logger.e('Error loading user balance', error: e);
-      userBalance.value = 0;
+      userPointBalance.value = 0;
+      userCarbonBalance.value = 0.0;
     }
   }
 
@@ -80,7 +84,9 @@ class ShopItemDetailController extends GetxController {
     switch (result) {
       case Ok():
         logger.d('Successfully redeemed item');
-        userBalance.value -= item!.price;
+        userPointBalance.value -= item!.price;
+        userCarbonBalance.value = double.parse(
+            (userCarbonBalance.value - item!.carbonPrice).toStringAsFixed(2));
         return const Result.ok(true);
       case Error():
         error.value = result.error.toString();
@@ -90,7 +96,10 @@ class ShopItemDetailController extends GetxController {
   }
 
   // Getters for UI
-  bool get canRedeem => item != null && userBalance.value >= (item?.price ?? 0);
+  bool get canRedeem =>
+      item != null &&
+      (userPointBalance.value >= item!.price &&
+          userCarbonBalance.value >= item!.carbonPrice);
   String get itemName => item?.name.getLocalizedName() ?? 'Item';
   String get itemDescription =>
       item?.description.getLocalizedName() ?? 'No description available';
