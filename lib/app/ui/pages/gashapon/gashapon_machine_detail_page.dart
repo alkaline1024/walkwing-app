@@ -368,16 +368,20 @@ class _BalanceAndCost extends GetView<GashaponMachineDetailController> {
                   ),
                 ),
                 TextSpan(
-                  text: '${controller.userBalance.value}',
+                  text: controller.gashaponMachineCarbonPoint > 0
+                      ? '${controller.userCarbonBalance.value}'
+                      : '${controller.userPointBalance.value}',
                   style: TextStyle(
                     color: context.theme.colorScheme.primary,
                     fontSize: 14,
                     fontWeight: FontWeight.w400,
                   ),
                 ),
-                const TextSpan(
-                  text: r' $WW Points',
-                  style: TextStyle(
+                TextSpan(
+                  text: (controller.gashaponMachineCarbonPoint > 0)
+                      ? r' $CC Points'
+                      : r' $WW Points',
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 14,
                     fontWeight: FontWeight.w400,
@@ -389,30 +393,46 @@ class _BalanceAndCost extends GetView<GashaponMachineDetailController> {
           RichText(
             text: TextSpan(
               children: [
-                const TextSpan(
-                  text: 'Cost ',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400,
+                if (controller.gashaponMachinePoint == 0 &&
+                    controller.gashaponMachineCarbonPoint == 0)
+                  const TextSpan(
+                    text: 'FREE',
+                    style: TextStyle(
+                      color: Colors.green,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  )
+                else ...[
+                  const TextSpan(
+                    text: 'Cost ',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                    ),
                   ),
-                ),
-                TextSpan(
-                  text: '${controller.gashaponMachinePrice}',
-                  style: TextStyle(
-                    color: context.theme.colorScheme.secondary,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400,
+                  TextSpan(
+                    text: controller.gashaponMachinePoint > 0
+                        ? '${controller.gashaponMachinePoint}'
+                        : '${controller.gashaponMachineCarbonPoint}',
+                    style: TextStyle(
+                      color: context.theme.colorScheme.secondary,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                    ),
                   ),
-                ),
-                const TextSpan(
-                  text: r' $WW Points',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400,
+                  TextSpan(
+                    text: (controller.gashaponMachinePoint > 0)
+                        ? r' $WW Points'
+                        : r' $CC Points',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                    ),
                   ),
-                ),
+                ]
               ],
             ),
           ),
@@ -576,30 +596,66 @@ class _RollConfirmationDialog extends StatelessWidget {
                 RichText(
                   text: TextSpan(
                     children: [
-                      const TextSpan(
-                        text: 'Cost ',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w400,
+                      if (price == 0 && carbonPrice == 0)
+                        const TextSpan(
+                          text: 'FREE',
+                          style: TextStyle(
+                            color: Colors.green,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        )
+                      else if (carbonPrice > 0) ...[
+                        const TextSpan(
+                          text: 'Cost ',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w400,
+                          ),
                         ),
-                      ),
-                      TextSpan(
-                        text: '$price ',
-                        style: TextStyle(
-                          color: context.theme.colorScheme.primary,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w400,
+                        TextSpan(
+                          text: '$carbonPrice ',
+                          style: TextStyle(
+                            color: context.theme.colorScheme.primary,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w400,
+                          ),
                         ),
-                      ),
-                      const TextSpan(
-                        text: r'$WW Points',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w400,
+                        const TextSpan(
+                          text: r'$CC Points',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w400,
+                          ),
                         ),
-                      ),
+                      ] else ...[
+                        const TextSpan(
+                          text: 'Cost ',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                        TextSpan(
+                          text: '$price ',
+                          style: TextStyle(
+                            color: context.theme.colorScheme.primary,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                        const TextSpan(
+                          text: r'$WW Points',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                      ]
                     ],
                   ),
                 )

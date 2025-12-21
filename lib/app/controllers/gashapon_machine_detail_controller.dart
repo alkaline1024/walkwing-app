@@ -21,7 +21,8 @@ class GashaponMachineDetailController extends GetxController {
   final RxBool isLoading = false.obs;
   final RxString error = ''.obs;
 
-  final RxInt userBalance = 0.obs;
+  final RxInt userPointBalance = 0.obs;
+  final RxDouble userCarbonBalance = 0.0.obs;
   final RxBool isRolling = false.obs;
 
   final RxList<GashaponRewardModel> gashaponRewards =
@@ -67,14 +68,17 @@ class GashaponMachineDetailController extends GetxController {
 
       switch (result) {
         case Ok():
-          userBalance.value = result.value.point;
+          userPointBalance.value = result.value.point;
+          userCarbonBalance.value = result.value.carbonPoint;
         case Error():
           logger.e('Failed to load user balance: ${result.error}');
-          userBalance.value = 0;
+          userPointBalance.value = 0;
+          userCarbonBalance.value = 0;
       }
     } catch (e) {
       logger.e('Error loading user balance', error: e);
-      userBalance.value = 0;
+      userPointBalance.value = 0;
+      userCarbonBalance.value = 0;
     }
   }
 
@@ -129,9 +133,10 @@ class GashaponMachineDetailController extends GetxController {
 
   // Getters for UI
   bool get canRoll =>
-      gashaponMachine != null &&
-      userBalance.value >= (gashaponMachine?.price ?? 0);
+      gashaponMachine != null && (userPointBalance.value >= gashaponMachinePoint && userCarbonBalance.value >= gashaponMachineCarbonPoint);
   String get gashaponMachineName => gashaponMachine?.name ?? 'Gashapon Name';
-  int get gashaponMachinePrice => gashaponMachine?.price ?? 0;
+  int get gashaponMachinePoint => gashaponMachine?.price ?? 0;
+  double get gashaponMachineCarbonPoint =>
+      gashaponMachine?.carbonPrice ?? 0;
   int get gashaponMachinePurchaseLimit => gashaponMachine?.purchaseLimit ?? 0;
 }
