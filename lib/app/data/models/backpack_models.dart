@@ -84,6 +84,7 @@ extension BackpackItemModelExtension on BackpackItemModel {
 
   // Status
   bool get isRedeemable => apiModel.shopItem.redeemInfo != null;
+  bool get isShippable => apiModel.shopItem.deliveryMethod == 'shipping';
   bool get isRedeemed => apiModel.redeemed;
   String get redeemMethod {
     if (isRedeemable) {
@@ -92,8 +93,10 @@ extension BackpackItemModelExtension on BackpackItemModel {
       } else {
         return 'Redeem by staff';
       }
+    } else if (isShippable) {
+      return 'Shippable Items';
     } else {
-      return 'Unredeemable (Shippable Items)';
+      return 'Unredeemable';
     }
   }
 
@@ -223,6 +226,9 @@ extension BackpackGashaponRewardModelExtension on BackpackGashaponRewardModel {
   bool get isRedeemable =>
       apiModel.gashaponReward.gashaponItem.redeemInfo != null;
   bool get isRedeemed => apiModel.redeemed;
+  bool get isShippable =>
+      apiModel.gashaponReward.gashaponItem.deliveryMethod ==
+      GashaponItemPublicViewDeliveryMethod.shipping;
   String get redeemMethod {
     if (isRedeemable) {
       if (redeemInfo.method == RedeemInfoMethod.selfRedeem) {
@@ -230,8 +236,10 @@ extension BackpackGashaponRewardModelExtension on BackpackGashaponRewardModel {
       } else {
         return 'Redeem by staff';
       }
+    } else if (isShippable) {
+      return 'Shippable Items';
     } else {
-      return 'Unredeemable (Shippable Items)';
+      return 'Unredeemable';
     }
   }
 

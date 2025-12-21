@@ -179,39 +179,56 @@ class BackpackRewardDetailPage extends GetView<BackpackController> {
                   ),
                 ),
                 const SizedBox(height: 6), // Reduced spacing
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text(
-                      'Point:',
-                    ),
-                    Text(
-                      '${reward.point} WW Points',
-                      style: context.theme.textTheme.bodyMedium?.copyWith(
-                        color: context.theme.colorScheme.primary,
-                        fontWeight: FontWeight.w600,
+                if (reward.point == 0 && reward.carbonPoint == 0)
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        'Point:',
                       ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 3), // Reduced spacing
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text(
-                      'Carbon Price:',
-                    ),
-                    Text(
-                      '${reward.carbonPoint} kg CO2',
-                      style: const TextStyle(
-                        color: Color(0xFF01DF71),
-                        fontSize: 13, // Reduced font size
-                        fontFamily: 'Roboto Condensed',
-                        fontWeight: FontWeight.w600,
+                      Text(
+                        'FREE',
+                        style: context.theme.textTheme.bodyMedium?.copyWith(
+                          color: context.theme.colorScheme.primary,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                  ],
-                ),
+                    ],
+                  )
+                else if (reward.point > 0) ...[
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        'Point:',
+                      ),
+                      Text(
+                        '${reward.point} WW Points',
+                        style: context.theme.textTheme.bodyMedium?.copyWith(
+                          color: context.theme.colorScheme.primary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ] else
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        'Carbon Point:',
+                      ),
+                      Text(
+                        '${reward.carbonPoint} kg CO2',
+                        style: const TextStyle(
+                          color: Color(0xFF01DF71),
+                          fontSize: 13, // Reduced font size
+                          fontFamily: 'Roboto Condensed',
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
               ],
             ),
           ),
@@ -252,7 +269,7 @@ class BackpackRewardDetailPage extends GetView<BackpackController> {
                     ),
                   ],
                 ),
-                if (!reward.isRedeemable) ...[
+                if (!reward.isRedeemable && reward.isShippable) ...[
                   const SizedBox(height: 3), // Reduced spacing
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -322,19 +339,40 @@ class BackpackRewardDetailPage extends GetView<BackpackController> {
         mainAxisSize: MainAxisSize.min, // Prevent unnecessary expansion
         children: [
           // Enter address to ship
-          if (!reward.isRedeemed &&
+          if (reward.isShippable &&
+              !reward.isRedeemed &&
               !reward.isRedeemable &&
               !controller.isUserAddressFilled())
             ..._buildWidgetsEnterAddressToShip(context, reward)
           // Request to ship reward
-          else if (!reward.isRedeemable && controller.isUserAddressFilled())
+          else if (reward.isShippable &&
+              !reward.isRedeemable &&
+              controller.isUserAddressFilled())
             ..._buildWidgetsRequestToShipReward(context, reward)
           // Self redeem
           else if (reward.isRedeemable && reward.isRedeemByYourself)
             ..._buildWidgetsSelfRedeemBar(context, reward)
           // Staff redeem
           else if (reward.isRedeemable && !reward.isRedeemByYourself)
-            ..._buildWidgetsStaffRedeemBar(context, reward),
+            ..._buildWidgetsStaffRedeemBar(context, reward)
+          else
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  padding: const EdgeInsets.only(bottom: 12, top: 4),
+                  child: const Text(
+                    'This reward is unredeemable and non-shippable.',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 13, // Reduced font size
+                      fontFamily: 'Roboto Condensed',
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                )
+              ],
+            )
         ],
       ),
     );
@@ -363,7 +401,7 @@ class BackpackRewardDetailPage extends GetView<BackpackController> {
             // Navigate to edit address page
             final result = await Get.toNamed(AppRoutes.EDIT_ADDRESS);
 
-            // Refresh backpack item details UI when user saves address
+            // Refresh backpack reward details UI when user saves address
             if (result != null && result == true) {
               controller.refreshBackpackRewardDetailPage(reward);
             }
@@ -394,7 +432,7 @@ class BackpackRewardDetailPage extends GetView<BackpackController> {
     BuildContext context,
     BackpackGashaponRewardModel reward,
   ) {
-    // Check if the item is shipping requested
+    // Check if the reward is shipping requested
     if (reward.isShippingRequested) {
       return [
         Text(
@@ -889,7 +927,7 @@ class _StaffRedeemConfirmationDialog extends GetView<BackpackController> {
             _buildQrCode(),
             const SizedBox(height: 32),
             const Text(
-              'Show this QR code to staff to redeem your item At',
+              'Show this QR code to staff to redeem your reward At',
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 16,

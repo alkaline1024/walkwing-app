@@ -159,7 +159,7 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
 
           const SizedBox(height: 12), // Reduced spacing
 
-          // Price information
+          // Point information
           Container(
             padding: const EdgeInsets.all(12), // Reduced padding
             decoration: BoxDecoration(
@@ -170,46 +170,63 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Price Information',
+                  'Point Information',
                   style: context.theme.textTheme.bodyMedium?.copyWith(
                     color: context.theme.colorScheme.primary,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
                 const SizedBox(height: 6), // Reduced spacing
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text(
-                      'Price:',
-                    ),
-                    Text(
-                      '${item.price} WW Points',
-                      style: context.theme.textTheme.bodyMedium?.copyWith(
-                        color: context.theme.colorScheme.primary,
-                        fontWeight: FontWeight.w600,
+                if (item.price == 0 && item.carbonPrice == 0)
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        'Point:',
                       ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 3), // Reduced spacing
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text(
-                      'Carbon Price:',
-                    ),
-                    Text(
-                      '${item.carbonPrice} kg CO2',
-                      style: const TextStyle(
-                        color: Color(0xFF01DF71),
-                        fontSize: 13, // Reduced font size
-                        fontFamily: 'Roboto Condensed',
-                        fontWeight: FontWeight.w600,
+                      Text(
+                        'FREE',
+                        style: context.theme.textTheme.bodyMedium?.copyWith(
+                          color: context.theme.colorScheme.primary,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                  ],
-                ),
+                    ],
+                  )
+                else if (item.price > 0) ...[
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        'Point:',
+                      ),
+                      Text(
+                        '${item.price} WW Points',
+                        style: context.theme.textTheme.bodyMedium?.copyWith(
+                          color: context.theme.colorScheme.primary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ] else
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        'Carbon Point:',
+                      ),
+                      Text(
+                        '${item.carbonPrice} kg CO2',
+                        style: const TextStyle(
+                          color: Color(0xFF01DF71),
+                          fontSize: 13, // Reduced font size
+                          fontFamily: 'Roboto Condensed',
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
               ],
             ),
           ),
@@ -250,7 +267,7 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
                     ),
                   ],
                 ),
-                if (!item.isRedeemable) ...[
+                if (!item.isRedeemable && item.isShippable) ...[
                   const SizedBox(height: 3), // Reduced spacing
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -319,19 +336,40 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
         mainAxisSize: MainAxisSize.min, // Prevent unnecessary expansion
         children: [
           // Enter address to ship
-          if (!item.isRedeemed &&
+          if (item.isShippable &&
+              !item.isRedeemed &&
               !item.isRedeemable &&
               !controller.isUserAddressFilled())
             ..._buildWidgetsEnterAddressToShip(context, item)
           // Request to ship reward
-          else if (!item.isRedeemable && controller.isUserAddressFilled())
+          else if (item.isShippable &&
+              !item.isRedeemable &&
+              controller.isUserAddressFilled())
             ..._buildWidgetsRequestToShipReward(context, item)
           // Self redeem
           else if (item.isRedeemable && item.isRedeemByYourself)
             ..._buildWidgetsSelfRedeemBar(context, item)
           // Staff redeem
           else if (item.isRedeemable && !item.isRedeemByYourself)
-            ..._buildWidgetsStaffRedeemBar(context, item),
+            ..._buildWidgetsStaffRedeemBar(context, item)
+          else
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  padding: const EdgeInsets.only(bottom: 12, top: 4),
+                  child: const Text(
+                    'This reward is unredeemable and non-shippable.',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 13, // Reduced font size
+                      fontFamily: 'Roboto Condensed',
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                )
+              ],
+            )
         ],
       ),
     );
