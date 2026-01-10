@@ -70,11 +70,10 @@ class UsernameLoginPage extends GetView<UsernameLoginController> {
                           required: true,
                           hintText: l10n.enterYourUsername,
                         ),
-                        AppTextFormField(
+                        AppPasswordFormField(
                           name: 'password',
                           label: l10n.password,
                           required: true,
-                          obscureText: true,
                           hintText: l10n.enterYourPassword,
                           onChanged: (val) {},
                         ),

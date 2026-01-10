@@ -292,14 +292,14 @@ class AccountStepForm extends StatelessWidget {
               FormBuilderValidators.minLength(6),
             ],
           ),
-          AppTextFormField(
+          AppPasswordFormField(
             name: 'password',
             label: l10n.password,
             required: true,
-            obscureText: true,
             hintText: l10n.enterYourPassword,
             initialValue: controller.password.value,
             onSaved: (v) => controller.password.value = v ?? '',
+            autovalidateMode: AutovalidateMode.onUserInteraction,
             additionalValidators: [
               FormBuilderValidators.password(
                 minSpecialCharCount: 0,
@@ -307,14 +307,14 @@ class AccountStepForm extends StatelessWidget {
               ),
             ],
           ),
-          AppTextFormField(
+          AppPasswordFormField(
             name: 'confirm_password',
             label: l10n.confirmPassword,
             required: true,
-            obscureText: true,
             hintText: l10n.enterYourPasswordAgain,
             initialValue: controller.confirmPassword.value,
             onSaved: (v) => controller.confirmPassword.value = v ?? '',
+            autovalidateMode: AutovalidateMode.onUserInteraction,
             additionalValidators: [
               (value) {
                 if (value != formKey.currentState?.fields['password']?.value) {
