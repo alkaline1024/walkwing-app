@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/user_profile_controller.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/logger.dart';
@@ -117,7 +118,7 @@ class _BadgeSelectionModalState extends State<BadgeSelectionModal> {
                 ),
                 trailing: currentSelectedBadge == null
                     ? Icon(
-                        Icons.check,
+                        LucideIcons.check,
                         color: theme.colorScheme.primary,
                       )
                     : null,
@@ -174,7 +175,7 @@ class _BadgeSelectionModalState extends State<BadgeSelectionModal> {
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Icon(
-                              Icons.emoji_events,
+                              LucideIcons.trophy,
                               color: theme.colorScheme.secondary,
                               size: 20,
                             ),
@@ -190,7 +191,7 @@ class _BadgeSelectionModalState extends State<BadgeSelectionModal> {
                           ),
                           trailing: isSelected
                               ? Icon(
-                                  Icons.check,
+                                  LucideIcons.check,
                                   color: theme.colorScheme.primary,
                                 )
                               : null,
@@ -294,7 +295,7 @@ class _BadgeSelectionModalState extends State<BadgeSelectionModal> {
                   ),
                   // Chevron Icon
                   Icon(
-                    Icons.keyboard_arrow_down,
+                    LucideIcons.chevronDown,
                     color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
                     size: 24,
                   ),
@@ -411,7 +412,7 @@ class _BadgeSelectionModalState extends State<BadgeSelectionModal> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(
-              Icons.emoji_events,
+              LucideIcons.trophy,
               color: theme.colorScheme.secondary,
               size: 24,
             ),
@@ -444,7 +445,7 @@ class _BadgeSelectionModalState extends State<BadgeSelectionModal> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(
-              Icons.add,
+              LucideIcons.plus,
               color: theme.colorScheme.onSurfaceVariant,
               size: 24,
             ),

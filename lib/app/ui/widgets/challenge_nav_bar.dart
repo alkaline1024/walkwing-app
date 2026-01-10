@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/challenge_controller.dart';
 import 'package:walkwing/app/controllers/challenge_detail_controller.dart';
 import 'package:walkwing/app/controllers/challenge_gashapon_controller.dart';
@@ -59,25 +60,25 @@ class ChallengeBottomNavBar extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
               _NavBarItem(
-                icon: Icons.home,
+                icon: LucideIcons.house,
                 label: 'Home',
                 active: currentIndex == 0,
                 onTap: () => routeTo(AppRoutes.HOME),
               ),
               _NavBarItem(
-                icon: Icons.info_outline,
+                icon: LucideIcons.info,
                 label: 'Detail',
                 active: currentIndex == 1,
                 onTap: () => routeTo(AppRoutes.CHALLENGE_DETAIL),
               ),
               _NavBarItem(
-                icon: Icons.emoji_events_outlined,
+                icon: LucideIcons.chartNoAxesColumn,
                 label: 'Leaderboard',
                 active: currentIndex == 2,
                 onTap: () => routeTo(AppRoutes.CHALLENGE_LEADERBOARD),
               ),
               _NavBarItem(
-                icon: Icons.confirmation_num,
+                icon: LucideIcons.ticket,
                 label: 'Gashapons',
                 active: currentIndex == 3,
                 onTap: () => routeTo(AppRoutes.CHALLENGE_GASHAPON),
@@ -478,7 +479,7 @@ class _CheckBox extends GetView<ChallengeController> {
               ),
               child: controller.isAcceptTermssAndConditions.value
                   ? const Icon(
-                      Icons.check,
+                      LucideIcons.check,
                       size: 16,
                       color: Colors.white,
                     )

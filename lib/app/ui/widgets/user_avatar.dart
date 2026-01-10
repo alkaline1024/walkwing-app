@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
 import 'package:walkwing/app/utils/api_url_helper.dart';
 
@@ -91,7 +92,7 @@ class _DefaultAvatar extends StatelessWidget {
         color: Theme.of(context).colorScheme.surface,
       ),
       child: Icon(
-        Icons.account_circle,
+        LucideIcons.circleUser,
         size: size * 0.8,
         color: Colors.grey[600],
       ),
@@ -176,7 +177,7 @@ class ProfileAvatar extends StatelessWidget {
                 ),
               ),
               child: Icon(
-                Icons.edit,
+                LucideIcons.pencil,
                 size: size * 0.15,
                 color: Theme.of(context).colorScheme.onPrimary,
               ),

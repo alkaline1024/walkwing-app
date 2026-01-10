@@ -3,6 +3,7 @@ import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/ui/theme/colors.dart';
 import 'package:walkwing/l10n/l10n.dart';
 
@@ -144,7 +145,7 @@ class _AppPasswordFormFieldState extends State<AppPasswordFormField> {
         },
         child: Icon(
           color: Colors.black54,
-          _obscureText ? Icons.visibility : Icons.visibility_off,
+          _obscureText ? LucideIcons.eyeClosed : LucideIcons.eye,
         ),
       ),
     );

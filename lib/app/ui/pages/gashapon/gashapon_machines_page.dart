@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/gashapon_machine_controller.dart';
 import 'package:walkwing/app/data/models/gashapon_model.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
@@ -42,7 +43,7 @@ class _BalanceDisplay extends GetView<GashaponMachineController> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         const Icon(
-          Icons.account_balance_wallet,
+          LucideIcons.wallet,
           color: Colors.white,
           size: 24,
         ),
@@ -199,7 +200,7 @@ class _GashaponMachineCard extends StatelessWidget {
           height: 160,
           color: Colors.grey[800],
           child: const Icon(
-            Icons.inventory,
+            LucideIcons.archive,
             color: Colors.white,
             size: 30,
           ),

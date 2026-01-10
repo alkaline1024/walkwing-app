@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/challenge_leaderboard_controller.dart';
 import 'package:walkwing/app/data/models/challenge_models.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
@@ -230,7 +231,7 @@ class _LeaderBoard extends GetView<ChallengeLeaderboardController> {
                 color: Colors.cyanAccent,
                 teamName: firstRankTeam.teamName,
               ),
-              const Icon(Icons.sports_kabaddi, color: Colors.white, size: 32),
+              const Icon(LucideIcons.users, color: Colors.white, size: 32),
               _buildTeamAvatar(
                 context,
                 color: Colors.redAccent,
@@ -312,7 +313,7 @@ class _LeaderBoard extends GetView<ChallengeLeaderboardController> {
             border: Border.all(color: color, width: 4),
             color: Colors.black,
           ),
-          child: const Icon(Icons.person, color: Colors.white, size: 40),
+          child: const Icon(LucideIcons.user, color: Colors.white, size: 40),
         ),
         const SizedBox(height: 4),
         Text(
@@ -567,7 +568,7 @@ class _CongratulationBanner extends GetView<ChallengeLeaderboardController> {
             border: Border.all(color: color, width: 4),
             color: Colors.black,
           ),
-          child: const Icon(Icons.person, color: Colors.white, size: 120),
+          child: const Icon(LucideIcons.user, color: Colors.white, size: 120),
         ),
       ],
     );
@@ -741,7 +742,7 @@ class _ChallengeEndedLeaderboard
             border: Border.all(color: color, width: 3),
             color: Colors.black,
           ),
-          child: const Icon(Icons.person, color: Colors.white, size: 40),
+          child: const Icon(LucideIcons.user, color: Colors.white, size: 40),
         ),
         SizedBox(
           width: 80,

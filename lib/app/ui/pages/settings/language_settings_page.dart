@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/language_settings_controller.dart';
 import 'package:walkwing/app/data/services/locale_service.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
@@ -140,7 +141,7 @@ class LanguageSettingsPage extends GetView<LanguageSettingsController> {
                   ),
                   child: controller.isLanguageSelected(language.code)
                       ? Icon(
-                          Icons.check,
+                          LucideIcons.check,
                           size: 8,
                           color: theme.colorScheme.onPrimary,
                         )

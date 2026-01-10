@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/backpack_controller.dart';
 import 'package:walkwing/app/data/models/backpack_models.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
@@ -61,7 +62,7 @@ class BackpackPage extends GetView<BackpackController> {
               children: [
                 const SizedBox(width: 12),
                 const Icon(
-                  Icons.search,
+                  LucideIcons.search,
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -160,7 +161,7 @@ class BackpackPage extends GetView<BackpackController> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(
-                    Icons.help_outline,
+                    LucideIcons.circleQuestionMark,
                     color: Colors.black,
                   ),
                   SizedBox(width: 8),
@@ -225,7 +226,7 @@ class BackpackPage extends GetView<BackpackController> {
           ],
           onChanged: onChanged,
           icon: Icon(
-            Icons.keyboard_arrow_down,
+            LucideIcons.chevronDown,
             color: context.theme.colorScheme.onSurface,
           ),
         ),
@@ -251,7 +252,7 @@ class BackpackPage extends GetView<BackpackController> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
-                Icons.error_outline,
+                LucideIcons.circleAlert,
                 color: context.theme.colorScheme.onSurface,
                 size: 48,
               ),
@@ -282,7 +283,7 @@ class BackpackPage extends GetView<BackpackController> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
-                Icons.inventory_2_outlined,
+                LucideIcons.archive,
                 color: context.theme.colorScheme.onSurface,
                 size: 48,
               ),
@@ -353,7 +354,7 @@ class BackpackPage extends GetView<BackpackController> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
-                Icons.error_outline,
+                LucideIcons.circleAlert,
                 color: context.theme.colorScheme.onSurface,
                 size: 48,
               ),
@@ -384,7 +385,7 @@ class BackpackPage extends GetView<BackpackController> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
-                Icons.inventory_2_outlined,
+                LucideIcons.archive,
                 color: context.theme.colorScheme.onSurface,
                 size: 48,
               ),
@@ -471,7 +472,7 @@ class BackpackPage extends GetView<BackpackController> {
                             height: 48,
                             color: Colors.white,
                             child: Icon(
-                              Icons.inventory_2_outlined,
+                              LucideIcons.archive,
                               color: context.theme.colorScheme.surface,
                             ),
                           );
@@ -482,7 +483,7 @@ class BackpackPage extends GetView<BackpackController> {
                         height: 48,
                         color: Colors.white,
                         child: Icon(
-                          Icons.inventory_2_outlined,
+                          LucideIcons.archive,
                           color: context.theme.colorScheme.surface,
                         ),
                       ),

@@ -32,14 +32,14 @@
 //     testWidgets('calls increment when increment button is tapped',
 //         (tester) async {
 //       await tester.pumpApp(const CounterPage());
-//       await tester.tap(find.byIcon(Icons.add));
+//       await tester.tap(find.byIcon(LucideIcons.plus));
 //       verify(() => counterController.increment()).called(1);
 //     });
 
 //     testWidgets('calls decrement when decrement button is tapped',
 //         (tester) async {
 //       await tester.pumpApp(const CounterPage());
-//       await tester.tap(find.byIcon(Icons.remove));
+//       await tester.tap(find.byIcon(LucideIcons.minus));
 //       verify(() => counterController.decrement()).called(1);
 //     });
 //   });

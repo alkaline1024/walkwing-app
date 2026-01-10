@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get_utils/get_utils.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class ChallengeGashaponRollSuccessModal extends StatelessWidget {
   const ChallengeGashaponRollSuccessModal({
@@ -109,7 +110,7 @@ class ChallengeGashaponRollSuccessModal extends StatelessWidget {
           height: height,
           color: Colors.white,
           child: const Icon(
-            Icons.inventory,
+            LucideIcons.archive,
             color: Colors.grey,
             size: 20,
           ),

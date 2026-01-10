@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/gashapon_machine_detail_controller.dart';
 import 'package:walkwing/app/data/models/backpack_models.dart';
 import 'package:walkwing/app/data/models/gashapon_model.dart';
@@ -70,7 +71,7 @@ class _GashaponMachineImageAndTextStatus
                           height: 300,
                           color: Colors.grey[800],
                           child: const Icon(
-                            Icons.inventory,
+                            LucideIcons.archive,
                             color: Colors.white,
                             size: 80,
                           ),
@@ -82,7 +83,7 @@ class _GashaponMachineImageAndTextStatus
                       height: 300,
                       color: Colors.grey[800],
                       child: const Icon(
-                        Icons.inventory,
+                        LucideIcons.archive,
                         color: Colors.white,
                         size: 80,
                       ),
@@ -897,7 +898,7 @@ class _BuildImageWidget extends StatelessWidget {
           height: height,
           color: Colors.white,
           child: const Icon(
-            Icons.inventory,
+            LucideIcons.archive,
             color: Colors.grey,
             size: 20,
           ),

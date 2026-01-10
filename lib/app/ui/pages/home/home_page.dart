@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/home_controller.dart';
 import 'package:walkwing/app/controllers/missed_points_controller.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
@@ -130,7 +131,7 @@ class HomePage extends GetView<HomeController> {
                                         radius: 24,
                                         backgroundColor: Colors.white,
                                         child: Icon(
-                                          Icons.account_circle,
+                                          LucideIcons.circleUser,
                                           size: 32,
                                           color: Colors.grey[800],
                                         ),
@@ -200,8 +201,8 @@ class HomePage extends GetView<HomeController> {
                                     ),
                                   ),
                                   const Icon(
-                                    Icons.directions_walk,
-                                    size: 72,
+                                    LucideIcons.footprints200,
+                                    size: 84,
                                     color: Color(0xFF01DF71),
                                   ),
                                 ],
@@ -218,7 +219,7 @@ class HomePage extends GetView<HomeController> {
                                   ),
                                   Obx(
                                     () => SubmitButton(
-                                      icon: const Icon(Icons.waving_hand_sharp),
+                                      icon: const Icon(LucideIcons.handCoins),
                                       title: l10n.claimYourPoints,
                                       enabled:
                                           controller.claimablePointsToday > 0,
@@ -290,7 +291,7 @@ class HomePage extends GetView<HomeController> {
                                       title: l10n.wwPoints,
                                       value:
                                           controller.wwPoints.value.toString(),
-                                      icon: Icons.monetization_on,
+                                      icon: LucideIcons.coins,
                                       color: const Color(0xFFDEDEDE),
                                       onTap: () {
                                         Get.toNamed(
@@ -305,7 +306,7 @@ class HomePage extends GetView<HomeController> {
                                       title: l10n.dailyCarbonReduction,
                                       value: controller.carbonReduction.value
                                           .toStringAsFixed(1),
-                                      icon: Icons.eco,
+                                      icon: LucideIcons.leaf,
                                       color: const Color(0xFFA4B9BE),
                                       onTap: () {
                                         Get.toNamed(
@@ -321,7 +322,7 @@ class HomePage extends GetView<HomeController> {
                                       title: l10n.carbonPointsWithSymbol,
                                       value: controller.carbonPoints.value
                                           .toStringAsFixed(1),
-                                      icon: Icons.monetization_on,
+                                      icon: LucideIcons.coins,
                                       color: const Color(0xFFDEDEDE),
                                       onTap: () {
                                         Get.toNamed(
@@ -336,7 +337,7 @@ class HomePage extends GetView<HomeController> {
                                       title: l10n.caloriesBurnedToday,
                                       value: controller.calories.value
                                           .toStringAsFixed(1),
-                                      icon: Icons.local_fire_department,
+                                      icon: LucideIcons.flame,
                                       color: const Color(0xFFDCF34D),
                                       onTap: () {
                                         Get.toNamed(
@@ -382,7 +383,7 @@ class HomePage extends GetView<HomeController> {
                               //               ),
                               //             ),
                               //             const Icon(
-                              //               Icons.monetization_on,
+                              //               LucideIcons.coins,
                               //               size: 40,
                               //               color: Color(0xFF01DF71),
                               //             ),
@@ -593,7 +594,7 @@ class MissedPointsDialog extends StatelessWidget {
                           if (day.claimed)
                             Center(
                               child: Icon(
-                                Icons.check_circle,
+                                LucideIcons.circleCheck,
                                 color: Theme.of(context).colorScheme.primary,
                                 size: 32,
                               ),

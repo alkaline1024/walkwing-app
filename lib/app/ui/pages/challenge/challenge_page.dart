@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/challenge_controller.dart';
 import 'package:walkwing/app/data/models/challenge_models.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
@@ -198,7 +199,7 @@ class _ChallengeCard extends GetView<ChallengeController> {
           width: double.infinity,
           color: Colors.grey[800],
           child: const Icon(
-            Icons.broken_image,
+            LucideIcons.imageOff,
             color: Colors.white,
             size: 30,
           ),

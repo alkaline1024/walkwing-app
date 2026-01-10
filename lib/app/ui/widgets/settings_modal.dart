@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/user_profile_controller.dart';
 import 'package:walkwing/app/ui/widgets/form.dart';
 import 'package:walkwing/l10n/l10n.dart';
@@ -42,7 +43,7 @@ class SettingsModal extends StatelessWidget {
               // Change Languages option
               _buildOption(
                 context: context,
-                icon: Icons.language,
+                icon: LucideIcons.languages,
                 title: l10n.changeLanguages,
                 onTap: () {
                   Get.back();
@@ -53,7 +54,7 @@ class SettingsModal extends StatelessWidget {
               // Notifications option
               _buildOption(
                 context: context,
-                icon: Icons.notifications,
+                icon: LucideIcons.bell,
                 title: l10n.notifications,
                 onTap: () {
                   Get.back();
@@ -64,7 +65,7 @@ class SettingsModal extends StatelessWidget {
               // Terms & Conditions option
               _buildOption(
                 context: context,
-                icon: Icons.description,
+                icon: LucideIcons.fileText,
                 title: l10n.termsAndConditions,
                 onTap: () {
                   Get.back();
@@ -75,7 +76,7 @@ class SettingsModal extends StatelessWidget {
               // Contact option
               _buildOption(
                 context: context,
-                icon: Icons.contact_support,
+                icon: LucideIcons.headset,
                 title: l10n.contact,
                 onTap: () {
                   Get.back();
@@ -84,7 +85,7 @@ class SettingsModal extends StatelessWidget {
               ),
               _buildOption(
                 context: context,
-                icon: Icons.delete,
+                icon: LucideIcons.delete,
                 title: l10n.deleteAccount,
                 onTap: () {
                   Get.back();
@@ -224,7 +225,7 @@ class _ContactDialog extends StatelessWidget {
                   // Email
                   _buildContactItem(
                     context: context,
-                    icon: Icons.email,
+                    icon: LucideIcons.mail,
                     text: 'walkwing.official@gmail.com',
                     onTap: () => _copyToClipboard(
                       context,
@@ -236,7 +237,7 @@ class _ContactDialog extends StatelessWidget {
                   // Phone
                   _buildContactItem(
                     context: context,
-                    icon: Icons.phone,
+                    icon: LucideIcons.phone,
                     text: '0888868910',
                     onTap: () => _copyToClipboard(context, '0888868910'),
                   ),
@@ -312,7 +313,7 @@ class _ContactDialog extends StatelessWidget {
               ),
             ),
             Icon(
-              Icons.copy,
+              LucideIcons.copy,
               size: 18,
               color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
             ),

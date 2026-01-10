@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/counter_controller.dart';
 import 'package:walkwing/app/ui/layouts/noauth/noauth_layout.dart';
 import 'package:walkwing/l10n/l10n.dart';
@@ -22,13 +23,13 @@ class CounterPage extends GetView<CounterController> {
             FloatingActionButton(
               heroTag: 'incrementFab',
               onPressed: controller.increment,
-              child: const Icon(Icons.add),
+              child: const Icon(LucideIcons.plus),
             ),
             const SizedBox(height: 8),
             FloatingActionButton(
               heroTag: 'decrementFab',
               onPressed: controller.decrement,
-              child: const Icon(Icons.remove),
+              child: const Icon(LucideIcons.minus),
             ),
           ],
         ),

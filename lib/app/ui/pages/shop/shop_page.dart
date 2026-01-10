@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/shop_controller.dart';
 import 'package:walkwing/app/data/models/shop_models.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
@@ -58,7 +59,7 @@ class _ShopSearchBar extends GetView<ShopController> {
       decoration: InputDecoration(
         hintText: l10n.whatAreYouLookingFor,
         hintStyle: const TextStyle(color: Color(0xFFF7F9FB), fontSize: 14),
-        prefixIcon: const Icon(Icons.search, color: Colors.white),
+        prefixIcon: const Icon(LucideIcons.search, color: Colors.white),
         filled: true,
         fillColor: const Color(0xFF1F292B),
         border: OutlineInputBorder(
@@ -238,7 +239,7 @@ class _ShopCard extends StatelessWidget {
                     height: 160, // Increased from 120 to 160
                     color: Colors.grey[800],
                     child: const Icon(
-                      Icons.store,
+                      LucideIcons.store,
                       color: Colors.white,
                       size: 50, // Slightly larger icon
                     ),
@@ -279,7 +280,7 @@ class _ShopCard extends StatelessWidget {
           height: 160, // Increased from 120 to 160
           color: Colors.grey[800],
           child: const Icon(
-            Icons.store,
+            LucideIcons.store,
             color: Colors.white,
             size: 50, // Slightly larger icon
           ),

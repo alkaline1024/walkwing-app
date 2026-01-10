@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/config/app_key.dart';
 import 'package:walkwing/app/controllers/username_login_controller.dart';
 import 'package:walkwing/app/data/services/get_storage_service.dart';
@@ -161,12 +162,12 @@ class _LoginButtonList extends GetView<UsernameLoginController> {
         // ),
         _LoginButton(
           text: l10n.signUp,
-          icon: CupertinoIcons.person_add_solid,
+          icon: LucideIcons.userRoundPlus,
           onPressed: () async => await Get.toNamed(AppRoutes.REGISTRATION),
         ),
         _LoginButton(
           text: l10n.login,
-          icon: CupertinoIcons.arrow_right_circle_fill,
+          icon: LucideIcons.logIn,
           onPressed: () async => await Get.toNamed(AppRoutes.USERNAME_LOGIN),
         ),
       ],

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/history_controller.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
@@ -116,7 +117,7 @@ class HistoryPage extends GetView<HistoryController> {
                           borderSide: const BorderSide(color: Colors.white),
                         ),
                         suffixIcon: const Icon(
-                          Icons.calendar_today,
+                          LucideIcons.calendar,
                           color: Colors.white,
                           size: 32,
                         ),

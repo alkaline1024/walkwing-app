@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/user_profile_controller.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
@@ -87,7 +88,7 @@ class UserProfilePage extends GetView<UserProfileController> {
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
-                  Icons.account_circle,
+                  LucideIcons.circleUser,
                   size: 42,
                   color: Colors.grey[600],
                 ),
@@ -165,7 +166,7 @@ class UserProfilePage extends GetView<UserProfileController> {
                         ),
                         const SizedBox(width: 4),
                         Icon(
-                          Icons.edit,
+                          LucideIcons.pencil,
                           size: 12,
                           color: theme.colorScheme.primary,
                         ),
@@ -222,7 +223,7 @@ class UserProfilePage extends GetView<UserProfileController> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Icon(
-                              Icons.add,
+                              LucideIcons.plus,
                               size: 24,
                               color: theme.colorScheme.primary
                                   .withValues(alpha: 0.7),
@@ -260,7 +261,7 @@ class UserProfilePage extends GetView<UserProfileController> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         const Icon(
-          Icons.emoji_events,
+          LucideIcons.trophy,
           size: 32,
           color: Colors.amber,
         ),
@@ -388,7 +389,7 @@ class UserProfilePage extends GetView<UserProfileController> {
                         borderRadius: BorderRadius.circular(30),
                       ),
                       child: Icon(
-                        Icons.edit,
+                        LucideIcons.pencil,
                         size: 14,
                         color: theme.colorScheme.onPrimary,
                       ),
@@ -458,7 +459,7 @@ class UserProfilePage extends GetView<UserProfileController> {
                         borderRadius: BorderRadius.circular(30),
                       ),
                       child: Icon(
-                        Icons.edit,
+                        LucideIcons.pencil,
                         size: 14,
                         color: theme.colorScheme.onPrimary,
                       ),
@@ -521,7 +522,7 @@ class UserProfilePage extends GetView<UserProfileController> {
             child: Row(
               children: [
                 Icon(
-                  Icons.settings,
+                  LucideIcons.settings,
                   color: theme.colorScheme.surface,
                 ),
                 const SizedBox(width: 16),
@@ -550,7 +551,7 @@ class UserProfilePage extends GetView<UserProfileController> {
             child: Row(
               children: [
                 Icon(
-                  Icons.logout,
+                  LucideIcons.logOut,
                   color: theme.colorScheme.onError,
                 ),
                 const SizedBox(width: 16),

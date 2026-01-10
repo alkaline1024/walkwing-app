@@ -4,6 +4,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/shop_items_controller.dart';
 import 'package:walkwing/app/data/models/shop_models.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.enums.swagger.dart'
@@ -74,7 +75,7 @@ class _ShopSearchBar extends GetView<ShopItemsController> {
         decoration: InputDecoration(
           hintText: l10n.whatAreYouLookingFor,
           hintStyle: const TextStyle(color: Color(0xFFF7F9FB), fontSize: 14),
-          prefixIcon: const Icon(Icons.search, color: Colors.white),
+          prefixIcon: const Icon(LucideIcons.search, color: Colors.white),
           filled: true,
           fillColor: const Color(0xFF1F292B),
           border: OutlineInputBorder(
@@ -101,7 +102,7 @@ class _BalanceDisplay extends GetView<ShopItemsController> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         const Icon(
-          Icons.account_balance_wallet,
+          LucideIcons.wallet,
           color: Colors.white,
           size: 24,
         ),
@@ -347,9 +348,9 @@ class _SocialMediaChip extends StatelessWidget {
 IconData _iconForType(enums.SocialMediaType type) {
   switch (type) {
     case enums.SocialMediaType.email:
-      return Icons.email;
+      return LucideIcons.mail;
     case enums.SocialMediaType.phone:
-      return Icons.phone;
+      return LucideIcons.phone;
     case enums.SocialMediaType.x:
       return Icons.alternate_email;
     case enums.SocialMediaType.tiktok:
@@ -577,7 +578,7 @@ class _ShopItemCard extends StatelessWidget {
           height: 160, // Reduced from 188 to prevent overflow
           color: Colors.grey[800],
           child: const Icon(
-            Icons.inventory,
+            LucideIcons.archive,
             color: Colors.white,
             size: 30, // Reduced icon size
           ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/user_profile_controller.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 
@@ -161,7 +162,7 @@ class _TagEditModalState extends State<TagEditModal> {
                   ),
                   trailing: isSelected
                       ? Icon(
-                          Icons.check,
+                          LucideIcons.check,
                           color: Theme.of(context).colorScheme.primary,
                         )
                       : null,
@@ -251,7 +252,7 @@ class _TagEditModalState extends State<TagEditModal> {
                     )
                   else
                     Icon(
-                      Icons.keyboard_arrow_down,
+                      LucideIcons.chevronDown,
                       color: colorScheme.onSurface.withValues(alpha: 0.6),
                       size: 24,
                     ),

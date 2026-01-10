@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart'
     as api;
 import 'package:walkwing/app/utils/api_url_helper.dart';
@@ -139,7 +140,7 @@ class _BannerCarouselState extends State<BannerCarousel> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Icon(
-                            Icons.image_not_supported,
+                            LucideIcons.imageOff,
                             color: Colors.grey[400],
                             size: 24,
                           ),

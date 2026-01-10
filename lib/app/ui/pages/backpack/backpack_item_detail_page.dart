@@ -3,6 +3,7 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:walkwing/app/controllers/backpack_controller.dart';
 import 'package:walkwing/app/data/models/backpack_models.dart';
@@ -85,7 +86,7 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const Icon(
-            Icons.inventory_2_outlined,
+            LucideIcons.archive,
             color: Colors.black,
             size: 48, // Reduced size
           ),
@@ -129,7 +130,7 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
           Row(
             children: [
               Icon(
-                Icons.calendar_today,
+                LucideIcons.calendarDays,
                 color: context.theme.colorScheme.primary,
               ),
               const SizedBox(width: 6), // Reduced spacing
@@ -146,7 +147,7 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
           Row(
             children: [
               Icon(
-                Icons.location_on,
+                LucideIcons.store,
                 color: context.theme.colorScheme.primary,
               ),
               const SizedBox(width: 6), // Reduced spacing
@@ -784,7 +785,7 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
             border: Border.all(color: const Color(0xFF01DF71), width: 3),
           ),
           child: const Center(
-            child: Icon(Icons.check, color: Color(0xFF01DF71), size: 56),
+            child: Icon(LucideIcons.check, color: Color(0xFF01DF71), size: 56),
           ),
         ),
       ),
@@ -930,7 +931,11 @@ class _StaffRedeemConfirmationDialog extends GetView<BackpackController> {
               textAlign: TextAlign.center,
               overflow: TextOverflow.visible,
             ),
-            _buildLocationButton(context),
+            if (item.redeemLocationAddress != null &&
+                item.redeemLocationAddress!.isNotEmpty)
+              _buildLocationButton(context)
+            else
+              const SizedBox.shrink(),
             const SizedBox(height: 16),
             _DialogButton(
               text: 'Back to Item Detail Page',
@@ -954,7 +959,7 @@ class _StaffRedeemConfirmationDialog extends GetView<BackpackController> {
             borderRadius: BorderRadius.circular(14),
           ),
         ),
-        icon: const Icon(Icons.location_on_outlined),
+        icon: const Icon(LucideIcons.mapPin),
         label: Text(
           item.redeemLocationAddress ?? 'Unknown Location',
           style: const TextStyle(

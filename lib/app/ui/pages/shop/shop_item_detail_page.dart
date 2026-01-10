@@ -3,6 +3,7 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/shop_item_detail_controller.dart';
 import 'package:walkwing/app/data/models/shop_models.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
@@ -61,7 +62,7 @@ class _ItemImage extends GetView<ShopItemDetailController> {
                   height: 329.5,
                   color: Colors.grey[800],
                   child: const Icon(
-                    Icons.inventory,
+                    LucideIcons.archive,
                     color: Colors.white,
                     size: 80,
                   ),
@@ -73,7 +74,7 @@ class _ItemImage extends GetView<ShopItemDetailController> {
               height: 329.5,
               color: Colors.grey[800],
               child: const Icon(
-                Icons.inventory,
+                LucideIcons.archive,
                 color: Colors.white,
                 size: 80,
               ),
@@ -141,7 +142,7 @@ class _ItemPrice extends GetView<ShopItemDetailController> {
     return Row(
       children: [
         Icon(
-          Icons.monetization_on,
+          LucideIcons.coins,
           color: context.theme.colorScheme.primary,
           size: 24,
         ),
@@ -171,7 +172,7 @@ class _ItemDateRange extends GetView<ShopItemDetailController> {
     return Row(
       children: [
         Icon(
-          Icons.calendar_today,
+          LucideIcons.calendar,
           color: context.theme.colorScheme.primary,
           size: 24,
         ),
@@ -197,7 +198,7 @@ class _ItemLocation extends GetView<ShopItemDetailController> {
     return Row(
       children: [
         Icon(
-          Icons.location_on,
+          LucideIcons.mapPin,
           color: context.theme.colorScheme.primary,
           size: 24,
         ),
@@ -584,7 +585,7 @@ class _RedeemSuccessDialog extends StatelessWidget {
             ),
             const SizedBox(height: 32),
             Icon(
-              Icons.check_circle,
+              LucideIcons.circleCheck,
               color: context.theme.colorScheme.primary,
               size: 96,
             ),

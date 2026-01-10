@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/l10n/l10n.dart';
 
@@ -27,31 +28,31 @@ class BottomNavBar extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
           _NavBarItem(
-            icon: Icons.home,
+            icon: LucideIcons.house,
             label: l10n.home,
             active: currentIndex == 0,
             onTap: () => routeTo(AppRoutes.HOME),
           ),
           _NavBarItem(
-            icon: Icons.emoji_events,
+            icon: LucideIcons.trophy,
             label: l10n.campaigns,
             active: currentIndex == 1,
             onTap: () => onTap?.call(1),
           ),
           _NavBarItem(
-            icon: Icons.sports_martial_arts,
+            icon: LucideIcons.swords,
             label: l10n.challenges,
             active: currentIndex == 2,
             onTap: () => routeTo(AppRoutes.CHALLENGE),
           ),
           _NavBarItem(
-            icon: Icons.confirmation_num,
+            icon: LucideIcons.ticket,
             label: l10n.gashapons,
             active: currentIndex == 3,
             onTap: () => routeTo(AppRoutes.GASHAPON_MACHINES),
           ),
           _NavBarItem(
-            icon: Icons.store,
+            icon: LucideIcons.store,
             label: l10n.shops,
             active: currentIndex == 4,
             onTap: () => routeTo(AppRoutes.SHOP),

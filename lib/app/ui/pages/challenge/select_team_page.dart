@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/challenge_team_controller.dart';
 import 'package:walkwing/app/data/models/challenge_models.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
@@ -241,7 +242,7 @@ class _TeamList extends GetView<ChallengeTeamController> {
           color: Colors.white,
         ),
       ),
-      child: const Icon(Icons.person),
+      child: const Icon(LucideIcons.user),
     );
   }
 }
@@ -273,7 +274,7 @@ class _CheckBox extends GetView<ChallengeTeamController> {
           ),
           child: controller.isTeamSelected(teamId)
               ? Icon(
-                  Icons.check,
+                  LucideIcons.check,
                   size: 14,
                   color: context.theme.colorScheme.onPrimary,
                 )

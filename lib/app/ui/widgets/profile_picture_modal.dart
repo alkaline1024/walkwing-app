@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/user_profile_controller.dart';
 
 class ProfilePictureModal extends StatelessWidget {
@@ -37,7 +38,7 @@ class ProfilePictureModal extends StatelessWidget {
               // Open camera option
               _buildOption(
                 context: context,
-                icon: Icons.camera_alt,
+                icon: LucideIcons.camera,
                 title: 'Open camera',
                 onTap: () {
                   Get.back();
@@ -48,7 +49,7 @@ class ProfilePictureModal extends StatelessWidget {
               // Select from device option
               _buildOption(
                 context: context,
-                icon: Icons.photo_library,
+                icon: LucideIcons.image,
                 title: 'Select profile picture from device',
                 onTap: () {
                   Get.back();
@@ -59,7 +60,7 @@ class ProfilePictureModal extends StatelessWidget {
               // Delete option
               _buildOption(
                 context: context,
-                icon: Icons.delete,
+                icon: LucideIcons.delete,
                 title: 'Delete profile picture',
                 onTap: () {
                   Get.back();

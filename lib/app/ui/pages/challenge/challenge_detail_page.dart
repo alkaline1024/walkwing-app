@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/challenge_detail_controller.dart';
 import 'package:walkwing/app/data/models/challenge_models.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
@@ -143,7 +144,7 @@ class ChallengeDetailPage extends GetView<ChallengeDetailController> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const Icon(
-            Icons.sports_martial_arts,
+            LucideIcons.swords,
             color: Colors.white,
             size: 48, // Reduced size
           ),
@@ -190,7 +191,7 @@ class ChallengeDetailPage extends GetView<ChallengeDetailController> {
           Row(
             children: [
               Icon(
-                Icons.person_add_alt_outlined,
+                LucideIcons.userPlus,
                 color: context.theme.colorScheme.primary,
               ),
               const SizedBox(width: 6),
@@ -209,7 +210,7 @@ class ChallengeDetailPage extends GetView<ChallengeDetailController> {
           Row(
             children: [
               Icon(
-                Icons.calendar_month_outlined,
+                LucideIcons.calendarDays,
                 color: context.theme.colorScheme.primary,
               ),
               const SizedBox(width: 6),
@@ -228,7 +229,7 @@ class ChallengeDetailPage extends GetView<ChallengeDetailController> {
           Row(
             children: [
               Icon(
-                Icons.emoji_events_outlined,
+                LucideIcons.trophy,
                 color: context.theme.colorScheme.primary,
               ),
               const SizedBox(width: 6),
@@ -248,7 +249,7 @@ class ChallengeDetailPage extends GetView<ChallengeDetailController> {
           Row(
             children: [
               Icon(
-                Icons.location_on_outlined,
+                LucideIcons.mapPin,
                 color: context.theme.colorScheme.primary,
               ),
               const SizedBox(width: 6),
