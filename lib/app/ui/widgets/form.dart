@@ -15,6 +15,8 @@ class AppTextFormField extends StatelessWidget {
     this.required = false,
     this.obscureText = false,
     this.hintText,
+    this.prefixIcon,
+    this.suffixIcon,
     this.fieldKey,
     this.additionalValidators,
     this.readOnly = false,
@@ -28,6 +30,8 @@ class AppTextFormField extends StatelessWidget {
   final String name;
   final String label;
   final String? hintText;
+  final Widget? prefixIcon;
+  final Widget? suffixIcon;
   final bool required;
   final bool obscureText;
   final Key? fieldKey;
@@ -62,12 +66,14 @@ class AppTextFormField extends StatelessWidget {
           name: name,
           autofocus: true,
           obscureText: obscureText,
-          style: const TextStyle(color: Colors.black),
+          style: const TextStyle(color: Colors.black, height: 2),
           decoration: InputDecoration(
             hintText: hintText,
             fillColor: Colors.white,
             filled: true,
             errorMaxLines: 3,
+            prefixIcon: prefixIcon,
+            suffixIcon: suffixIcon,
           ),
           onChanged: onChanged,
           onSaved: onSaved,
@@ -82,6 +88,65 @@ class AppTextFormField extends StatelessWidget {
           ]),
         ),
       ],
+    );
+  }
+}
+
+class AppPasswordFormField extends StatefulWidget {
+  const AppPasswordFormField({
+    required this.name,
+    required this.label,
+    this.onChanged,
+    this.onSaved,
+    this.required = false,
+    this.hintText,
+    this.additionalValidators,
+    this.autovalidateMode,
+    this.initialValue,
+    super.key,
+  });
+
+  final String name;
+  final String label;
+  final String? hintText;
+  final bool required;
+  final List<FormFieldValidator<String>>? additionalValidators;
+  final ValueChanged<String?>? onChanged;
+  final FormFieldSetter<String>? onSaved;
+  final AutovalidateMode? autovalidateMode;
+  final String? initialValue;
+
+  @override
+  State<AppPasswordFormField> createState() => _AppPasswordFormFieldState();
+}
+
+class _AppPasswordFormFieldState extends State<AppPasswordFormField> {
+  bool _obscureText = true;
+
+  @override
+  Widget build(BuildContext context) {
+    return AppTextFormField(
+      name: widget.name,
+      label: widget.label,
+      required: widget.required,
+      hintText: widget.hintText,
+      obscureText: _obscureText,
+      additionalValidators: widget.additionalValidators,
+      onChanged: widget.onChanged,
+      onSaved: widget.onSaved,
+      autovalidateMode: widget.autovalidateMode,
+      initialValue: widget.initialValue,
+      suffixIcon: GestureDetector(
+        onTap: () {
+          setState(() {
+            _obscureText = !_obscureText;
+          });
+        },
+        child: Icon(
+          color: Colors.black54,
+          _obscureText ? Icons.visibility : Icons.visibility_off,
+        ),
+      ),
     );
   }
 }
