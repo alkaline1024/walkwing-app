@@ -529,7 +529,7 @@ class UserProfilePage extends GetView<UserProfileController> {
                 const SizedBox(width: 16),
                 Text(
                   l10n.settings,
-                  style: theme.textTheme.headlineSmall?.copyWith(
+                  style: theme.textTheme.bodyLarge?.copyWith(
                     color: theme.colorScheme.surface,
                   ),
                 ),
@@ -541,7 +541,7 @@ class UserProfilePage extends GetView<UserProfileController> {
 
         // Logout Button
         GestureDetector(
-          onTap: controller.logout,
+          onTap: _showLogoutModal,
           child: Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -558,7 +558,7 @@ class UserProfilePage extends GetView<UserProfileController> {
                 const SizedBox(width: 16),
                 Text(
                   l10n.logout,
-                  style: theme.textTheme.headlineSmall?.copyWith(
+                  style: theme.textTheme.bodyLarge?.copyWith(
                     color: theme.colorScheme.onError,
                   ),
                 ),
@@ -617,6 +617,49 @@ class UserProfilePage extends GetView<UserProfileController> {
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (context) => const SettingsModal(),
+    );
+  }
+
+  void _showLogoutModal() {
+    showDialog<bool>(
+      context: Get.context!,
+      builder: (context) => AlertDialog(
+        title: Text(context.l10n.logout),
+        content: Text(context.l10n.logoutConfirmation),
+        actions: [
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Theme.of(context).colorScheme.surface,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+              padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
+            ),
+            onPressed: Get.back<void>,
+            child: Text(
+              context.l10n.cancel,
+              style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
+            ),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Theme.of(context).colorScheme.error,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+              padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
+            ),
+            onPressed: () {
+              controller.logout();
+              Get.back<void>();
+            },
+            child: Text(
+              context.l10n.logout,
+              style: TextStyle(color: Theme.of(context).colorScheme.onError),
+            ),
+          ),
+        ],
+      ),
     );
   }
 

@@ -437,6 +437,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get logout => '退出登录';
 
   @override
+  String get logoutConfirmation => '您确定要退出登录吗？';
+
+  @override
   String get shop => '商店';
 
   @override

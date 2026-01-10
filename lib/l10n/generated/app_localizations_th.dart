@@ -440,6 +440,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get logout => 'ออกจากระบบ';
 
   @override
+  String get logoutConfirmation => 'คุณแน่ใจหรือไม่ว่าต้องการออกจากระบบ?';
+
+  @override
   String get shop => 'ร้านค้า';
 
   @override

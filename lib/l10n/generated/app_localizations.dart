@@ -946,6 +946,12 @@ abstract class AppLocalizations {
   /// **'Logout'**
   String get logout;
 
+  /// Logout confirmation message
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to logout?'**
+  String get logoutConfirmation;
+
   /// Shop page title
   ///
   /// In en, this message translates to:

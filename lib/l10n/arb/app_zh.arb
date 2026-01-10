@@ -588,6 +588,10 @@
   "@logout": {
     "description": "Logout button text"
   },
+  "logoutConfirmation": "您确定要退出登录吗？",
+  "@logoutConfirmation": {
+    "description": "Logout confirmation message"
+  },
   "shop": "商店",
   "@shop": {
     "description": "Shop page title"
