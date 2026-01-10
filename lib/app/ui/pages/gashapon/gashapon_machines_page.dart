@@ -5,6 +5,7 @@ import 'package:walkwing/app/controllers/gashapon_machine_controller.dart';
 import 'package:walkwing/app/data/models/gashapon_model.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
+import 'package:walkwing/app/utils/number_utis.dart';
 
 class GashaponMachinesPage extends GetView<GashaponMachineController> {
   const GashaponMachinesPage({super.key});
@@ -55,7 +56,7 @@ class _BalanceDisplay extends GetView<GashaponMachineController> {
               children: [
                 const TextSpan(text: 'Balance '),
                 TextSpan(
-                  text: controller.userBalance.value.toString(),
+                  text: formatWalkWingPoint(controller.userBalance.value),
                   style: context.textTheme.headlineSmall?.copyWith(
                     color: context.theme.colorScheme.primary,
                     fontWeight: FontWeight.w500,

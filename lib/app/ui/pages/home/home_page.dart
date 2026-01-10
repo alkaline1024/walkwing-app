@@ -13,6 +13,7 @@ import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 import 'package:walkwing/app/ui/widgets/button.dart';
 import 'package:walkwing/app/ui/widgets/user_avatar.dart';
 import 'package:walkwing/app/utils/logger.dart';
+import 'package:walkwing/app/utils/number_utis.dart';
 import 'package:walkwing/app/utils/result.dart';
 import 'package:walkwing/l10n/l10n.dart';
 
@@ -54,7 +55,7 @@ class HomePage extends GetView<HomeController> {
                 ),
                 const Text(' '),
                 Text(
-                  '$points ${l10n.wwPoints}',
+                  '${formatWalkWingPoint(points)} ${l10n.wwPoints}',
                   style: TextStyle(
                     color: Theme.of(context).colorScheme.primary,
                     fontSize: 16,
@@ -169,8 +170,8 @@ class HomePage extends GetView<HomeController> {
                                         const SizedBox(height: 4),
                                         Obx(
                                           () => Text(
-                                            controller.totalSteps.value
-                                                .toString(),
+                                            formatInt(
+                                                controller.totalSteps.value),
                                             style: const TextStyle(
                                               fontSize: 35,
                                               fontWeight: FontWeight.w900,
@@ -187,7 +188,7 @@ class HomePage extends GetView<HomeController> {
                                             const Text(' '),
                                             Obx(
                                               () => Text(
-                                                '${controller.claimablePointsToday} '
+                                                '${formatWalkWingPoint(controller.claimablePointsToday.value)} '
                                                 '${l10n.wwPoints}',
                                                 style: const TextStyle(
                                                   fontSize: 14,
@@ -289,8 +290,8 @@ class HomePage extends GetView<HomeController> {
                                   Obx(
                                     () => _StatCard(
                                       title: l10n.wwPoints,
-                                      value:
-                                          controller.wwPoints.value.toString(),
+                                      value: formatWalkWingPoint(
+                                          controller.wwPoints.value),
                                       icon: LucideIcons.coins,
                                       color: const Color(0xFFDEDEDE),
                                       onTap: () {
@@ -304,8 +305,8 @@ class HomePage extends GetView<HomeController> {
                                   Obx(
                                     () => _StatCard(
                                       title: l10n.dailyCarbonReduction,
-                                      value: controller.carbonReduction.value
-                                          .toStringAsFixed(1),
+                                      value: formatCarbonPoint(
+                                          controller.carbonReduction.value),
                                       icon: LucideIcons.leaf,
                                       color: const Color(0xFFA4B9BE),
                                       onTap: () {
@@ -320,8 +321,8 @@ class HomePage extends GetView<HomeController> {
                                   Obx(
                                     () => _StatCard(
                                       title: l10n.carbonPointsWithSymbol,
-                                      value: controller.carbonPoints.value
-                                          .toStringAsFixed(1),
+                                      value: formatCarbonPoint(
+                                          controller.carbonPoints.value),
                                       icon: LucideIcons.coins,
                                       color: const Color(0xFFDEDEDE),
                                       onTap: () {
@@ -335,8 +336,9 @@ class HomePage extends GetView<HomeController> {
                                   Obx(
                                     () => _StatCard(
                                       title: l10n.caloriesBurnedToday,
-                                      value: controller.calories.value
-                                          .toStringAsFixed(1),
+                                      value: formatNumber(
+                                          controller.calories.value,
+                                          maxDecimal: 1),
                                       icon: LucideIcons.flame,
                                       color: const Color(0xFFDCF34D),
                                       onTap: () {

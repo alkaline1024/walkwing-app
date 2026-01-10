@@ -12,6 +12,7 @@ import 'package:walkwing/app/swagger_generated_code/walkwingapi.enums.swagger.da
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
+import 'package:walkwing/app/utils/number_utis.dart';
 import 'package:walkwing/l10n/l10n.dart';
 
 export 'shop_items_page.dart';
@@ -109,7 +110,7 @@ class _BalanceDisplay extends GetView<ShopItemsController> {
         const SizedBox(width: 8),
         Obx(
           () => Text(
-            'Balance ${controller.userBalance.value} ${l10n.wwPoints}',
+            'Balance ${formatWalkWingPoint(controller.userBalance.value)} ${l10n.wwPoints}',
             style: const TextStyle(
               color: Color(0xFFF7F9FB),
               fontSize: 20,

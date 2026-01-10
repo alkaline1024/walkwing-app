@@ -7,6 +7,7 @@ import 'package:walkwing/app/controllers/history_controller.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 import 'package:walkwing/app/ui/widgets/form.dart';
+import 'package:walkwing/app/utils/number_utis.dart';
 import 'package:walkwing/l10n/l10n.dart';
 
 class HistoryPage extends GetView<HistoryController> {
@@ -15,16 +16,17 @@ class HistoryPage extends GetView<HistoryController> {
   String _formatValue(String category, double value) {
     switch (category) {
       case 'Carbon points':
-        return value.toStringAsFixed(1);
+        return formatCarbonPoint(value);
       case 'Steps':
+        return formatInt(value.toInt());
       case 'WW points':
-        return value.toInt().toString();
+        return formatWalkWingPoint(value.toInt());
       case 'Carbon Reduction':
-        return '${value.toStringAsFixed(1)}g';
+        return '${formatCarbonPoint(value)}g';
       case 'Calories Burning':
-        return '${value.toStringAsFixed(1)} cal';
+        return '${formatNumber(value, maxDecimal: 1)} cal';
       default:
-        return value.toStringAsFixed(1);
+        return formatNumber(value, maxDecimal: 1);
     }
   }
 

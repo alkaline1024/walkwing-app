@@ -10,6 +10,7 @@ import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/challenge_gashapon_roll_confirm_modal.dart';
 import 'package:walkwing/app/ui/widgets/challenge_gashapon_roll_success_modal.dart';
 import 'package:walkwing/app/ui/widgets/challenge_nav_bar.dart';
+import 'package:walkwing/app/utils/number_utis.dart';
 
 class ChallengeGashaponPage extends GetView<ChallengeGashaponController> {
   const ChallengeGashaponPage({super.key});
@@ -50,7 +51,7 @@ class ChallengeGashaponPage extends GetView<ChallengeGashaponController> {
                   currentIndex: 3,
                   isClaimRewardsAndViewResultsClicked:
                       controller.isClaimRewardsAndViewResultsClicked.value,
-                  availableRolls: controller.availableRolls.value.toString(),
+                  availableRolls: formatNumber(controller.availableRolls.value),
                 ),
               ],
             ),
@@ -113,7 +114,7 @@ class _GashaponDetails extends GetView<ChallengeGashaponController> {
           if (challenge!.isEnded) ...[
             _buildAvailableRollsText(
               context,
-              text: controller.availableRolls.value.toString(),
+              text: formatNumber(controller.availableRolls.value),
             ),
             _RollButton(
               availableRolls: controller.availableRolls.value,
@@ -334,7 +335,7 @@ class _GashaponRewardTable extends GetView<ChallengeGashaponController> {
               ),
               Expanded(
                 child: Text(
-                  '${reward.chancePercentage.toStringAsFixed(2)}%',
+                  '${formatNumber(reward.chancePercentage, maxDecimal: 2)}%',
                   textAlign: TextAlign.center,
                   style: context.theme.textTheme.bodySmall?.copyWith(
                     color: Colors.white,

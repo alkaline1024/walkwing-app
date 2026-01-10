@@ -12,6 +12,7 @@ import 'package:walkwing/app/ui/widgets/settings_modal.dart';
 import 'package:walkwing/app/ui/widgets/tag_edit_modal.dart';
 import 'package:walkwing/app/ui/widgets/user_avatar.dart';
 import 'package:walkwing/app/utils/logger.dart';
+import 'package:walkwing/app/utils/number_utis.dart';
 import 'package:walkwing/l10n/l10n.dart';
 
 class UserProfilePage extends GetView<UserProfileController> {
@@ -331,7 +332,7 @@ class UserProfilePage extends GetView<UserProfileController> {
                       children: [
                         Obx(
                           () => Text(
-                            controller.totalSteps.value.toString(),
+                            formatInt(controller.totalSteps.value),
                             style: theme.textTheme.headlineSmall?.copyWith(
                               color: theme.colorScheme.onSurface,
                             ),

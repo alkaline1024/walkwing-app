@@ -10,6 +10,7 @@ import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/theme/colors.dart';
 import 'package:walkwing/app/utils/exception_helper.dart';
+import 'package:walkwing/app/utils/number_utis.dart';
 import 'package:walkwing/app/utils/result.dart';
 
 export 'shop_item_detail_page.dart';
@@ -263,8 +264,8 @@ class _BalanceAndCost extends GetView<ShopItemDetailController> {
                 ),
                 TextSpan(
                   text: controller.itemCarbonPrice > 0
-                      ? '${controller.userCarbonBalance.value}'
-                      : '${controller.userPointBalance.value}',
+                      ? '${formatCarbonPoint(controller.userCarbonBalance.value)}'
+                      : '${formatWalkWingPoint(controller.userPointBalance.value)}',
                   style: TextStyle(
                     color: context.theme.colorScheme.primary,
                     fontSize: 14,

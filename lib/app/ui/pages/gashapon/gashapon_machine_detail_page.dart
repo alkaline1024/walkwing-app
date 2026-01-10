@@ -7,6 +7,7 @@ import 'package:walkwing/app/data/models/gashapon_model.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/utils/exception_helper.dart';
+import 'package:walkwing/app/utils/number_utis.dart';
 import 'package:walkwing/app/utils/result.dart';
 
 class GashaponMachineDetailPage
@@ -159,7 +160,7 @@ class _GashaponMachineNameAndPurchaseLimit
             ),
             children: [
               TextSpan(
-                text: controller.gashaponMachinePurchaseLimit.toString(),
+                text: formatNumber(controller.gashaponMachinePurchaseLimit),
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     color: context.theme.colorScheme.primary,
                     fontWeight: FontWeight.w500),
@@ -301,7 +302,7 @@ class _GashaponRewardTable extends GetView<GashaponMachineDetailController> {
               ),
               Expanded(
                 child: Text(
-                  '${reward.chancePercentage.toStringAsFixed(2)}%',
+                  '${formatNumber(reward.chancePercentage, maxDecimal: 2)}%',
                   textAlign: TextAlign.center,
                   style: const TextStyle(color: Colors.white, fontSize: 13),
                 ),
@@ -370,8 +371,8 @@ class _BalanceAndCost extends GetView<GashaponMachineDetailController> {
                 ),
                 TextSpan(
                   text: controller.gashaponMachineCarbonPoint > 0
-                      ? '${controller.userCarbonBalance.value}'
-                      : '${controller.userPointBalance.value}',
+                      ? '${formatCarbonPoint(controller.userCarbonBalance.value)}'
+                      : '${formatWalkWingPoint(controller.userPointBalance.value)}',
                   style: TextStyle(
                     color: context.theme.colorScheme.primary,
                     fontSize: 14,
@@ -415,8 +416,8 @@ class _BalanceAndCost extends GetView<GashaponMachineDetailController> {
                   ),
                   TextSpan(
                     text: controller.gashaponMachinePoint > 0
-                        ? '${controller.gashaponMachinePoint}'
-                        : '${controller.gashaponMachineCarbonPoint}',
+                        ? '${formatWalkWingPoint(controller.gashaponMachinePoint)}'
+                        : '${formatCarbonPoint(controller.gashaponMachineCarbonPoint)}',
                     style: TextStyle(
                       color: context.theme.colorScheme.secondary,
                       fontSize: 14,
@@ -616,7 +617,7 @@ class _RollConfirmationDialog extends StatelessWidget {
                           ),
                         ),
                         TextSpan(
-                          text: '$carbonPrice ',
+                          text: '${formatCarbonPoint(carbonPrice)} ',
                           style: TextStyle(
                             color: context.theme.colorScheme.primary,
                             fontSize: 18,
@@ -641,7 +642,7 @@ class _RollConfirmationDialog extends StatelessWidget {
                           ),
                         ),
                         TextSpan(
-                          text: '$price ',
+                          text: '${formatWalkWingPoint(price)} ',
                           style: TextStyle(
                             color: context.theme.colorScheme.primary,
                             fontSize: 18,

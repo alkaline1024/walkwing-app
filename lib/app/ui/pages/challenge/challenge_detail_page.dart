@@ -7,6 +7,7 @@ import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/challenge_nav_bar.dart';
 import 'package:walkwing/app/utils/date_utils.dart';
+import 'package:walkwing/app/utils/number_utis.dart';
 
 class ChallengeDetailPage extends GetView<ChallengeDetailController> {
   const ChallengeDetailPage({super.key});
@@ -386,7 +387,7 @@ class _ChallengeRewardTable extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        'Top ${reward.rankFromPercent.toStringAsFixed(2)}% - ${reward.rankToPercent.toStringAsFixed(2)}%',
+                        'Top ${formatNumber(reward.rankFromPercent, maxDecimal: 2)}% - ${formatNumber(reward.rankToPercent, maxDecimal: 2)}%',
                         style: context.theme.textTheme.bodySmall?.copyWith(
                           color: Colors.white,
                         ),
