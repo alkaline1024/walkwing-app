@@ -719,5 +719,9 @@
   "close": "关闭",
   "@close": {
     "description": "Close button text"
+  },
+  "noDataAvailable": "暂无数据",
+  "@noDataAvailable": {
+    "description": "No data available message"
   }
 }

@@ -534,4 +534,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get close => '关闭';
+
+  @override
+  String get noDataAvailable => '暂无数据';
 }

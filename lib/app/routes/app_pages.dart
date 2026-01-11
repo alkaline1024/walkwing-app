@@ -11,6 +11,7 @@ import 'package:walkwing/app/bindings/language_settings_binding.dart';
 import 'package:walkwing/app/bindings/notification_settings_binding.dart';
 import 'package:walkwing/app/bindings/otp_binding.dart';
 import 'package:walkwing/app/bindings/shop_binding.dart';
+import 'package:walkwing/app/bindings/terms_and_condition_binding.dart';
 import 'package:walkwing/app/bindings/user_profile_binding.dart';
 import 'package:walkwing/app/controllers/registration_controller.dart';
 import 'package:walkwing/app/middlewares/auth_guard.dart';
@@ -169,6 +170,7 @@ class AppPages {
     GetPage(
       name: AppRoutes.TERMS_CONDITIONS,
       page: () => const TermsConditionsPage(),
+      binding: TermsAndConditionBinding(),
       middlewares: [AuthGuard()],
       transition: _defaultTransition,
     ),

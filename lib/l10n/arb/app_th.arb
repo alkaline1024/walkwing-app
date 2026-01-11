@@ -727,5 +727,9 @@
   "close": "ปิด",
   "@close": {
     "description": "Close button text"
+  },
+  "noDataAvailable": "ไม่มีข้อมูล",
+  "@noDataAvailable": {
+    "description": "No data available message"
   }
 }

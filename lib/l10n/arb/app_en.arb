@@ -707,5 +707,9 @@
   "close": "Close",
   "@close": {
     "description": "Close button text"
+  },
+  "noDataAvailable": "No data available",
+  "@noDataAvailable": {
+    "description": "No data available message"
   }
 }

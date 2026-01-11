@@ -540,4 +540,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get close => 'ปิด';
+
+  @override
+  String get noDataAvailable => 'ไม่มีข้อมูล';
 }
