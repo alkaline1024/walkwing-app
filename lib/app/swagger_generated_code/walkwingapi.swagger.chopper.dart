@@ -705,6 +705,17 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
+  Future<Response<dynamic>> _apiV1BackOfficeGashaponMachinesListGet() {
+    final Uri $url = Uri.parse('/api/v1/back-office/gashapon-machines/list');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<dynamic, dynamic>($request);
+  }
+
+  @override
   Future<Response<GashaponMachine>>
       _apiV1BackOfficeGashaponMachinesGashaponMachineIdGet(
           {required String? gashaponMachineId}) {
@@ -999,6 +1010,466 @@ final class _$Walkwingapi extends Walkwingapi {
       client.baseUrl,
     );
     return client.send<User, User>($request);
+  }
+
+  @override
+  Future<Response<CustomizedPageQrLocation>> _apiV1BackOfficeQrLocationsGet({
+    String? name,
+    String? shop,
+    String? orderBy,
+    int? page,
+    int? size,
+  }) {
+    final Uri $url = Uri.parse('/api/v1/back-office/qr-locations');
+    final Map<String, dynamic> $params = <String, dynamic>{
+      'name': name,
+      'shop': shop,
+      'order_by': orderBy,
+      'page': page,
+      'size': size,
+    };
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      parameters: $params,
+    );
+    return client
+        .send<CustomizedPageQrLocation, CustomizedPageQrLocation>($request);
+  }
+
+  @override
+  Future<Response<QrLocation>> _apiV1BackOfficeQrLocationsPost(
+      {required BodyCreateQrLocationApiV1BackOfficeQrLocationsPost body}) {
+    final Uri $url = Uri.parse('/api/v1/back-office/qr-locations');
+    final List<PartValue> $parts = <PartValue>[
+      PartValue<BodyCreateQrLocationApiV1BackOfficeQrLocationsPost>(
+        'body',
+        body,
+      )
+    ];
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      parts: $parts,
+      multipart: true,
+    );
+    return client.send<QrLocation, QrLocation>($request);
+  }
+
+  @override
+  Future<Response<dynamic>> _apiV1BackOfficeQrLocationsListGet() {
+    final Uri $url = Uri.parse('/api/v1/back-office/qr-locations/list');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<dynamic, dynamic>($request);
+  }
+
+  @override
+  Future<Response<QrLocation>> _apiV1BackOfficeQrLocationsQrLocationIdGet(
+      {required String? qrLocationId}) {
+    final Uri $url =
+        Uri.parse('/api/v1/back-office/qr-locations/${qrLocationId}');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<QrLocation, QrLocation>($request);
+  }
+
+  @override
+  Future<Response<QrLocation>> _apiV1BackOfficeQrLocationsQrLocationIdPut({
+    required String? qrLocationId,
+    bool? deleteLocationImage,
+    required BodyUpdateQrLocationApiV1BackOfficeQrLocationsQrLocationIdPut body,
+  }) {
+    final Uri $url =
+        Uri.parse('/api/v1/back-office/qr-locations/${qrLocationId}');
+    final Map<String, dynamic> $params = <String, dynamic>{
+      'delete_location_image': deleteLocationImage
+    };
+    final List<PartValue> $parts = <PartValue>[
+      PartValue<BodyUpdateQrLocationApiV1BackOfficeQrLocationsQrLocationIdPut>(
+        'body',
+        body,
+      )
+    ];
+    final Request $request = Request(
+      'PUT',
+      $url,
+      client.baseUrl,
+      parts: $parts,
+      multipart: true,
+      parameters: $params,
+    );
+    return client.send<QrLocation, QrLocation>($request);
+  }
+
+  @override
+  Future<Response<QrLocation>> _apiV1BackOfficeQrLocationsQrLocationIdDelete(
+      {required String? qrLocationId}) {
+    final Uri $url =
+        Uri.parse('/api/v1/back-office/qr-locations/${qrLocationId}');
+    final Request $request = Request(
+      'DELETE',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<QrLocation, QrLocation>($request);
+  }
+
+  @override
+  Future<Response<dynamic>>
+      _apiV1BackOfficeQrLocationsQrLocationIdLocationImageGet(
+          {required String? qrLocationId}) {
+    final Uri $url = Uri.parse(
+        '/api/v1/back-office/qr-locations/${qrLocationId}/location-image');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<dynamic, dynamic>($request);
+  }
+
+  @override
+  Future<Response<QrLocation>>
+      _apiV1BackOfficeQrLocationsQrLocationIdLocationImageDelete(
+          {required String? qrLocationId}) {
+    final Uri $url = Uri.parse(
+        '/api/v1/back-office/qr-locations/${qrLocationId}/location-image');
+    final Request $request = Request(
+      'DELETE',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<QrLocation, QrLocation>($request);
+  }
+
+  @override
+  Future<Response<CustomizedPageCampaign>> _apiV1BackOfficeCampaignsGet({
+    String? campaignType,
+    String? name,
+    String? status,
+    String? registrationStatus,
+    String? orderBy,
+    int? page,
+    int? size,
+  }) {
+    final Uri $url = Uri.parse('/api/v1/back-office/campaigns');
+    final Map<String, dynamic> $params = <String, dynamic>{
+      'campaign_type': campaignType,
+      'name': name,
+      'status': status,
+      'registration_status': registrationStatus,
+      'order_by': orderBy,
+      'page': page,
+      'size': size,
+    };
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      parameters: $params,
+    );
+    return client
+        .send<CustomizedPageCampaign, CustomizedPageCampaign>($request);
+  }
+
+  @override
+  Future<Response<Campaign>> _apiV1BackOfficeCampaignsPost(
+      {required BodyCreateCampaignApiV1BackOfficeCampaignsPost body}) {
+    final Uri $url = Uri.parse('/api/v1/back-office/campaigns');
+    final List<PartValue> $parts = <PartValue>[
+      PartValue<BodyCreateCampaignApiV1BackOfficeCampaignsPost>(
+        'body',
+        body,
+      )
+    ];
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      parts: $parts,
+      multipart: true,
+    );
+    return client.send<Campaign, Campaign>($request);
+  }
+
+  @override
+  Future<Response<dynamic>> _apiV1BackOfficeCampaignsListGet() {
+    final Uri $url = Uri.parse('/api/v1/back-office/campaigns/list');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<dynamic, dynamic>($request);
+  }
+
+  @override
+  Future<Response<Campaign>> _apiV1BackOfficeCampaignsCampaignIdGet(
+      {required String? campaignId}) {
+    final Uri $url = Uri.parse('/api/v1/back-office/campaigns/${campaignId}');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<Campaign, Campaign>($request);
+  }
+
+  @override
+  Future<Response<Campaign>> _apiV1BackOfficeCampaignsCampaignIdPut({
+    required String? campaignId,
+    required BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPut body,
+  }) {
+    final Uri $url = Uri.parse('/api/v1/back-office/campaigns/${campaignId}');
+    final List<PartValue> $parts = <PartValue>[
+      PartValue<BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPut>(
+        'body',
+        body,
+      )
+    ];
+    final Request $request = Request(
+      'PUT',
+      $url,
+      client.baseUrl,
+      parts: $parts,
+      multipart: true,
+    );
+    return client.send<Campaign, Campaign>($request);
+  }
+
+  @override
+  Future<Response<Campaign>> _apiV1BackOfficeCampaignsCampaignIdDelete(
+      {required String? campaignId}) {
+    final Uri $url = Uri.parse('/api/v1/back-office/campaigns/${campaignId}');
+    final Request $request = Request(
+      'DELETE',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<Campaign, Campaign>($request);
+  }
+
+  @override
+  Future<Response<dynamic>> _apiV1BackOfficeCampaignsCampaignIdCampaignImageGet(
+      {required String? campaignId}) {
+    final Uri $url =
+        Uri.parse('/api/v1/back-office/campaigns/${campaignId}/campaign-image');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<dynamic, dynamic>($request);
+  }
+
+  @override
+  Future<Response<List<CampaignUserRole>>>
+      _apiV1BackOfficeCampaignsCampaignIdCampaignUserRolesGet(
+          {required String? campaignId}) {
+    final Uri $url = Uri.parse(
+        '/api/v1/back-office/campaigns/${campaignId}/campaign-user-roles');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<List<CampaignUserRole>, CampaignUserRole>($request);
+  }
+
+  @override
+  Future<Response<CampaignUserRole>>
+      _apiV1BackOfficeCampaignsCampaignIdCampaignUserRolesPost({
+    required String? campaignId,
+    required CreateOrUpdateCampaignUserRole? body,
+  }) {
+    final Uri $url = Uri.parse(
+        '/api/v1/back-office/campaigns/${campaignId}/campaign-user-roles');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+    );
+    return client.send<CampaignUserRole, CampaignUserRole>($request);
+  }
+
+  @override
+  Future<Response<CampaignUserRole>>
+      _apiV1BackOfficeCampaignsCampaignIdCampaignUserRolesCampaignUserRoleIdPut({
+    required String? campaignId,
+    required String? campaignUserRoleId,
+    required CreateOrUpdateCampaignUserRole? body,
+  }) {
+    final Uri $url = Uri.parse(
+        '/api/v1/back-office/campaigns/${campaignId}/campaign-user-roles/${campaignUserRoleId}');
+    final $body = body;
+    final Request $request = Request(
+      'PUT',
+      $url,
+      client.baseUrl,
+      body: $body,
+    );
+    return client.send<CampaignUserRole, CampaignUserRole>($request);
+  }
+
+  @override
+  Future<Response<CampaignUserRole>>
+      _apiV1BackOfficeCampaignsCampaignIdCampaignUserRolesCampaignUserRoleIdDelete({
+    required String? campaignId,
+    required String? campaignUserRoleId,
+  }) {
+    final Uri $url = Uri.parse(
+        '/api/v1/back-office/campaigns/${campaignId}/campaign-user-roles/${campaignUserRoleId}');
+    final Request $request = Request(
+      'DELETE',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<CampaignUserRole, CampaignUserRole>($request);
+  }
+
+  @override
+  Future<Response<List<CampaignMission>>>
+      _apiV1BackOfficeCampaignsCampaignIdCampaignMissionsGet(
+          {required String? campaignId}) {
+    final Uri $url = Uri.parse(
+        '/api/v1/back-office/campaigns/${campaignId}/campaign-missions');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<List<CampaignMission>, CampaignMission>($request);
+  }
+
+  @override
+  Future<Response<CampaignMission>>
+      _apiV1BackOfficeCampaignsCampaignIdCampaignMissionsPost({
+    required String? campaignId,
+    required CreateOrUpdateCampaignMission? body,
+  }) {
+    final Uri $url = Uri.parse(
+        '/api/v1/back-office/campaigns/${campaignId}/campaign-missions');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+    );
+    return client.send<CampaignMission, CampaignMission>($request);
+  }
+
+  @override
+  Future<Response<CampaignMission>>
+      _apiV1BackOfficeCampaignsCampaignIdCampaignMissionsCampaignMissionIdPut({
+    required String? campaignId,
+    required String? campaignMissionId,
+    required CreateOrUpdateCampaignMission? body,
+  }) {
+    final Uri $url = Uri.parse(
+        '/api/v1/back-office/campaigns/${campaignId}/campaign-missions/${campaignMissionId}');
+    final $body = body;
+    final Request $request = Request(
+      'PUT',
+      $url,
+      client.baseUrl,
+      body: $body,
+    );
+    return client.send<CampaignMission, CampaignMission>($request);
+  }
+
+  @override
+  Future<Response<CampaignMission>>
+      _apiV1BackOfficeCampaignsCampaignIdCampaignMissionsCampaignMissionIdDelete({
+    required String? campaignId,
+    required String? campaignMissionId,
+  }) {
+    final Uri $url = Uri.parse(
+        '/api/v1/back-office/campaigns/${campaignId}/campaign-missions/${campaignMissionId}');
+    final Request $request = Request(
+      'DELETE',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<CampaignMission, CampaignMission>($request);
+  }
+
+  @override
+  Future<Response<List<CampaignTicket>>>
+      _apiV1BackOfficeCampaignsCampaignIdCampaignTicketsGet(
+          {required String? campaignId}) {
+    final Uri $url = Uri.parse(
+        '/api/v1/back-office/campaigns/${campaignId}/campaign-tickets');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<List<CampaignTicket>, CampaignTicket>($request);
+  }
+
+  @override
+  Future<Response<CampaignTicket>>
+      _apiV1BackOfficeCampaignsCampaignIdCampaignTicketsPost({
+    required String? campaignId,
+    required CreateOrUpdateCampaignTicket? body,
+  }) {
+    final Uri $url = Uri.parse(
+        '/api/v1/back-office/campaigns/${campaignId}/campaign-tickets');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+    );
+    return client.send<CampaignTicket, CampaignTicket>($request);
+  }
+
+  @override
+  Future<Response<CampaignTicket>>
+      _apiV1BackOfficeCampaignsCampaignIdCampaignTicketsCampaignTicketIdPut({
+    required String? campaignId,
+    required String? campaignTicketId,
+    required CreateOrUpdateCampaignTicket? body,
+  }) {
+    final Uri $url = Uri.parse(
+        '/api/v1/back-office/campaigns/${campaignId}/campaign-tickets/${campaignTicketId}');
+    final $body = body;
+    final Request $request = Request(
+      'PUT',
+      $url,
+      client.baseUrl,
+      body: $body,
+    );
+    return client.send<CampaignTicket, CampaignTicket>($request);
+  }
+
+  @override
+  Future<Response<CampaignTicket>>
+      _apiV1BackOfficeCampaignsCampaignIdCampaignTicketsCampaignTicketIdDelete({
+    required String? campaignId,
+    required String? campaignTicketId,
+  }) {
+    final Uri $url = Uri.parse(
+        '/api/v1/back-office/campaigns/${campaignId}/campaign-tickets/${campaignTicketId}');
+    final Request $request = Request(
+      'DELETE',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<CampaignTicket, CampaignTicket>($request);
   }
 
   @override
@@ -1565,6 +2036,17 @@ final class _$Walkwingapi extends Walkwingapi {
       multipart: true,
     );
     return client.send<Shop, Shop>($request);
+  }
+
+  @override
+  Future<Response<dynamic>> _apiV1BackOfficeShopsListGet() {
+    final Uri $url = Uri.parse('/api/v1/back-office/shops/list');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<dynamic, dynamic>($request);
   }
 
   @override
@@ -2966,6 +3448,18 @@ final class _$Walkwingapi extends Walkwingapi {
       client.baseUrl,
     );
     return client.send<RewardTier, RewardTier>($request);
+  }
+
+  @override
+  Future<Response<TermAndConditionPublicView>> _apiV1TermAndConditionsGet() {
+    final Uri $url = Uri.parse('/api/v1/term-and-conditions');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+    );
+    return client
+        .send<TermAndConditionPublicView, TermAndConditionPublicView>($request);
   }
 
   @override

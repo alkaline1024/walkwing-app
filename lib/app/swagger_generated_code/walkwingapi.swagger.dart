@@ -1014,6 +1014,15 @@ abstract class Walkwingapi extends ChopperService {
     required BodyCreateGashaponMachineApiV1BackOfficeGashaponMachinesPost body,
   });
 
+  ///Get Gashapon Machine List
+  Future<chopper.Response> apiV1BackOfficeGashaponMachinesListGet() {
+    return _apiV1BackOfficeGashaponMachinesListGet();
+  }
+
+  ///Get Gashapon Machine List
+  @GET(path: '/api/v1/back-office/gashapon-machines/list')
+  Future<chopper.Response> _apiV1BackOfficeGashaponMachinesListGet();
+
   ///Get Gashapon Machine By Id
   ///@param gashapon_machine_id
   Future<chopper.Response<GashaponMachine>>
@@ -1449,6 +1458,710 @@ abstract class Walkwingapi extends ChopperService {
   @DELETE(path: '/api/v1/back-office/users/{user_id}')
   Future<chopper.Response<User>> _apiV1BackOfficeUsersUserIdDelete({
     @Path('user_id') required String? userId,
+  });
+
+  ///Get Qr Locations
+  ///@param name
+  ///@param shop
+  ///@param order_by
+  ///@param page Page number
+  ///@param size
+  Future<chopper.Response<CustomizedPageQrLocation>>
+  apiV1BackOfficeQrLocationsGet({
+    String? name,
+    String? shop,
+    String? orderBy,
+    int? page,
+    int? size,
+  }) {
+    generatedMapping.putIfAbsent(
+      CustomizedPageQrLocation,
+      () => CustomizedPageQrLocation.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeQrLocationsGet(
+      name: name,
+      shop: shop,
+      orderBy: orderBy,
+      page: page,
+      size: size,
+    );
+  }
+
+  ///Get Qr Locations
+  ///@param name
+  ///@param shop
+  ///@param order_by
+  ///@param page Page number
+  ///@param size
+  @GET(path: '/api/v1/back-office/qr-locations')
+  Future<chopper.Response<CustomizedPageQrLocation>>
+  _apiV1BackOfficeQrLocationsGet({
+    @Query('name') String? name,
+    @Query('shop') String? shop,
+    @Query('order_by') String? orderBy,
+    @Query('page') int? page,
+    @Query('size') int? size,
+  });
+
+  ///Create Qr Location
+  Future<chopper.Response<QrLocation>> apiV1BackOfficeQrLocationsPost({
+    required BodyCreateQrLocationApiV1BackOfficeQrLocationsPost body,
+  }) {
+    generatedMapping.putIfAbsent(QrLocation, () => QrLocation.fromJsonFactory);
+
+    return _apiV1BackOfficeQrLocationsPost(body: body);
+  }
+
+  ///Create Qr Location
+  @POST(path: '/api/v1/back-office/qr-locations', optionalBody: true)
+  @Multipart()
+  Future<chopper.Response<QrLocation>> _apiV1BackOfficeQrLocationsPost({
+    @Part() required BodyCreateQrLocationApiV1BackOfficeQrLocationsPost body,
+  });
+
+  ///Get Qr Location List
+  Future<chopper.Response> apiV1BackOfficeQrLocationsListGet() {
+    return _apiV1BackOfficeQrLocationsListGet();
+  }
+
+  ///Get Qr Location List
+  @GET(path: '/api/v1/back-office/qr-locations/list')
+  Future<chopper.Response> _apiV1BackOfficeQrLocationsListGet();
+
+  ///Get Qr Location By Id
+  ///@param qr_location_id
+  Future<chopper.Response<QrLocation>>
+  apiV1BackOfficeQrLocationsQrLocationIdGet({required String? qrLocationId}) {
+    generatedMapping.putIfAbsent(QrLocation, () => QrLocation.fromJsonFactory);
+
+    return _apiV1BackOfficeQrLocationsQrLocationIdGet(
+      qrLocationId: qrLocationId,
+    );
+  }
+
+  ///Get Qr Location By Id
+  ///@param qr_location_id
+  @GET(path: '/api/v1/back-office/qr-locations/{qr_location_id}')
+  Future<chopper.Response<QrLocation>>
+  _apiV1BackOfficeQrLocationsQrLocationIdGet({
+    @Path('qr_location_id') required String? qrLocationId,
+  });
+
+  ///Update Qr Location
+  ///@param qr_location_id
+  ///@param delete_location_image
+  Future<chopper.Response<QrLocation>>
+  apiV1BackOfficeQrLocationsQrLocationIdPut({
+    required String? qrLocationId,
+    bool? deleteLocationImage,
+    required BodyUpdateQrLocationApiV1BackOfficeQrLocationsQrLocationIdPut body,
+  }) {
+    generatedMapping.putIfAbsent(QrLocation, () => QrLocation.fromJsonFactory);
+
+    return _apiV1BackOfficeQrLocationsQrLocationIdPut(
+      qrLocationId: qrLocationId,
+      deleteLocationImage: deleteLocationImage,
+      body: body,
+    );
+  }
+
+  ///Update Qr Location
+  ///@param qr_location_id
+  ///@param delete_location_image
+  @PUT(
+    path: '/api/v1/back-office/qr-locations/{qr_location_id}',
+    optionalBody: true,
+  )
+  @Multipart()
+  Future<chopper.Response<QrLocation>>
+  _apiV1BackOfficeQrLocationsQrLocationIdPut({
+    @Path('qr_location_id') required String? qrLocationId,
+    @Query('delete_location_image') bool? deleteLocationImage,
+    @Part()
+    required BodyUpdateQrLocationApiV1BackOfficeQrLocationsQrLocationIdPut body,
+  });
+
+  ///Delete Qr Location
+  ///@param qr_location_id
+  Future<chopper.Response<QrLocation>>
+  apiV1BackOfficeQrLocationsQrLocationIdDelete({
+    required String? qrLocationId,
+  }) {
+    generatedMapping.putIfAbsent(QrLocation, () => QrLocation.fromJsonFactory);
+
+    return _apiV1BackOfficeQrLocationsQrLocationIdDelete(
+      qrLocationId: qrLocationId,
+    );
+  }
+
+  ///Delete Qr Location
+  ///@param qr_location_id
+  @DELETE(path: '/api/v1/back-office/qr-locations/{qr_location_id}')
+  Future<chopper.Response<QrLocation>>
+  _apiV1BackOfficeQrLocationsQrLocationIdDelete({
+    @Path('qr_location_id') required String? qrLocationId,
+  });
+
+  ///Get Location Image
+  ///@param qr_location_id
+  Future<chopper.Response>
+  apiV1BackOfficeQrLocationsQrLocationIdLocationImageGet({
+    required String? qrLocationId,
+  }) {
+    return _apiV1BackOfficeQrLocationsQrLocationIdLocationImageGet(
+      qrLocationId: qrLocationId,
+    );
+  }
+
+  ///Get Location Image
+  ///@param qr_location_id
+  @GET(path: '/api/v1/back-office/qr-locations/{qr_location_id}/location-image')
+  Future<chopper.Response>
+  _apiV1BackOfficeQrLocationsQrLocationIdLocationImageGet({
+    @Path('qr_location_id') required String? qrLocationId,
+  });
+
+  ///Delete Location Image
+  ///@param qr_location_id
+  Future<chopper.Response<QrLocation>>
+  apiV1BackOfficeQrLocationsQrLocationIdLocationImageDelete({
+    required String? qrLocationId,
+  }) {
+    generatedMapping.putIfAbsent(QrLocation, () => QrLocation.fromJsonFactory);
+
+    return _apiV1BackOfficeQrLocationsQrLocationIdLocationImageDelete(
+      qrLocationId: qrLocationId,
+    );
+  }
+
+  ///Delete Location Image
+  ///@param qr_location_id
+  @DELETE(
+    path: '/api/v1/back-office/qr-locations/{qr_location_id}/location-image',
+  )
+  Future<chopper.Response<QrLocation>>
+  _apiV1BackOfficeQrLocationsQrLocationIdLocationImageDelete({
+    @Path('qr_location_id') required String? qrLocationId,
+  });
+
+  ///Get Campaigns
+  ///@param campaign_type
+  ///@param name
+  ///@param status
+  ///@param registration_status
+  ///@param order_by
+  ///@param page Page number
+  ///@param size
+  Future<chopper.Response<CustomizedPageCampaign>> apiV1BackOfficeCampaignsGet({
+    String? campaignType,
+    String? name,
+    String? status,
+    String? registrationStatus,
+    String? orderBy,
+    int? page,
+    int? size,
+  }) {
+    generatedMapping.putIfAbsent(
+      CustomizedPageCampaign,
+      () => CustomizedPageCampaign.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeCampaignsGet(
+      campaignType: campaignType,
+      name: name,
+      status: status,
+      registrationStatus: registrationStatus,
+      orderBy: orderBy,
+      page: page,
+      size: size,
+    );
+  }
+
+  ///Get Campaigns
+  ///@param campaign_type
+  ///@param name
+  ///@param status
+  ///@param registration_status
+  ///@param order_by
+  ///@param page Page number
+  ///@param size
+  @GET(path: '/api/v1/back-office/campaigns')
+  Future<chopper.Response<CustomizedPageCampaign>>
+  _apiV1BackOfficeCampaignsGet({
+    @Query('campaign_type') String? campaignType,
+    @Query('name') String? name,
+    @Query('status') String? status,
+    @Query('registration_status') String? registrationStatus,
+    @Query('order_by') String? orderBy,
+    @Query('page') int? page,
+    @Query('size') int? size,
+  });
+
+  ///Create Campaign
+  Future<chopper.Response<Campaign>> apiV1BackOfficeCampaignsPost({
+    required BodyCreateCampaignApiV1BackOfficeCampaignsPost body,
+  }) {
+    generatedMapping.putIfAbsent(Campaign, () => Campaign.fromJsonFactory);
+
+    return _apiV1BackOfficeCampaignsPost(body: body);
+  }
+
+  ///Create Campaign
+  @POST(path: '/api/v1/back-office/campaigns', optionalBody: true)
+  @Multipart()
+  Future<chopper.Response<Campaign>> _apiV1BackOfficeCampaignsPost({
+    @Part() required BodyCreateCampaignApiV1BackOfficeCampaignsPost body,
+  });
+
+  ///Get Campaign List
+  Future<chopper.Response> apiV1BackOfficeCampaignsListGet() {
+    return _apiV1BackOfficeCampaignsListGet();
+  }
+
+  ///Get Campaign List
+  @GET(path: '/api/v1/back-office/campaigns/list')
+  Future<chopper.Response> _apiV1BackOfficeCampaignsListGet();
+
+  ///Get Campaign By Id
+  ///@param campaign_id
+  Future<chopper.Response<Campaign>> apiV1BackOfficeCampaignsCampaignIdGet({
+    required String? campaignId,
+  }) {
+    generatedMapping.putIfAbsent(Campaign, () => Campaign.fromJsonFactory);
+
+    return _apiV1BackOfficeCampaignsCampaignIdGet(campaignId: campaignId);
+  }
+
+  ///Get Campaign By Id
+  ///@param campaign_id
+  @GET(path: '/api/v1/back-office/campaigns/{campaign_id}')
+  Future<chopper.Response<Campaign>> _apiV1BackOfficeCampaignsCampaignIdGet({
+    @Path('campaign_id') required String? campaignId,
+  });
+
+  ///Update Campaign
+  ///@param campaign_id
+  Future<chopper.Response<Campaign>> apiV1BackOfficeCampaignsCampaignIdPut({
+    required String? campaignId,
+    required BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPut body,
+  }) {
+    generatedMapping.putIfAbsent(Campaign, () => Campaign.fromJsonFactory);
+
+    return _apiV1BackOfficeCampaignsCampaignIdPut(
+      campaignId: campaignId,
+      body: body,
+    );
+  }
+
+  ///Update Campaign
+  ///@param campaign_id
+  @PUT(path: '/api/v1/back-office/campaigns/{campaign_id}', optionalBody: true)
+  @Multipart()
+  Future<chopper.Response<Campaign>> _apiV1BackOfficeCampaignsCampaignIdPut({
+    @Path('campaign_id') required String? campaignId,
+    @Part()
+    required BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPut body,
+  });
+
+  ///Delete Campaign
+  ///@param campaign_id
+  Future<chopper.Response<Campaign>> apiV1BackOfficeCampaignsCampaignIdDelete({
+    required String? campaignId,
+  }) {
+    generatedMapping.putIfAbsent(Campaign, () => Campaign.fromJsonFactory);
+
+    return _apiV1BackOfficeCampaignsCampaignIdDelete(campaignId: campaignId);
+  }
+
+  ///Delete Campaign
+  ///@param campaign_id
+  @DELETE(path: '/api/v1/back-office/campaigns/{campaign_id}')
+  Future<chopper.Response<Campaign>> _apiV1BackOfficeCampaignsCampaignIdDelete({
+    @Path('campaign_id') required String? campaignId,
+  });
+
+  ///Get Campaign Image
+  ///@param campaign_id
+  Future<chopper.Response> apiV1BackOfficeCampaignsCampaignIdCampaignImageGet({
+    required String? campaignId,
+  }) {
+    return _apiV1BackOfficeCampaignsCampaignIdCampaignImageGet(
+      campaignId: campaignId,
+    );
+  }
+
+  ///Get Campaign Image
+  ///@param campaign_id
+  @GET(path: '/api/v1/back-office/campaigns/{campaign_id}/campaign-image')
+  Future<chopper.Response> _apiV1BackOfficeCampaignsCampaignIdCampaignImageGet({
+    @Path('campaign_id') required String? campaignId,
+  });
+
+  ///Get Campaign User Roles
+  ///@param campaign_id
+  Future<chopper.Response<List<CampaignUserRole>>>
+  apiV1BackOfficeCampaignsCampaignIdCampaignUserRolesGet({
+    required String? campaignId,
+  }) {
+    generatedMapping.putIfAbsent(
+      CampaignUserRole,
+      () => CampaignUserRole.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeCampaignsCampaignIdCampaignUserRolesGet(
+      campaignId: campaignId,
+    );
+  }
+
+  ///Get Campaign User Roles
+  ///@param campaign_id
+  @GET(path: '/api/v1/back-office/campaigns/{campaign_id}/campaign-user-roles')
+  Future<chopper.Response<List<CampaignUserRole>>>
+  _apiV1BackOfficeCampaignsCampaignIdCampaignUserRolesGet({
+    @Path('campaign_id') required String? campaignId,
+  });
+
+  ///Create Campaign User Role
+  ///@param campaign_id
+  Future<chopper.Response<CampaignUserRole>>
+  apiV1BackOfficeCampaignsCampaignIdCampaignUserRolesPost({
+    required String? campaignId,
+    required CreateOrUpdateCampaignUserRole? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      CampaignUserRole,
+      () => CampaignUserRole.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeCampaignsCampaignIdCampaignUserRolesPost(
+      campaignId: campaignId,
+      body: body,
+    );
+  }
+
+  ///Create Campaign User Role
+  ///@param campaign_id
+  @POST(
+    path: '/api/v1/back-office/campaigns/{campaign_id}/campaign-user-roles',
+    optionalBody: true,
+  )
+  Future<chopper.Response<CampaignUserRole>>
+  _apiV1BackOfficeCampaignsCampaignIdCampaignUserRolesPost({
+    @Path('campaign_id') required String? campaignId,
+    @Body() required CreateOrUpdateCampaignUserRole? body,
+  });
+
+  ///Update Campaign User Role
+  ///@param campaign_id
+  ///@param campaign_user_role_id
+  Future<chopper.Response<CampaignUserRole>>
+  apiV1BackOfficeCampaignsCampaignIdCampaignUserRolesCampaignUserRoleIdPut({
+    required String? campaignId,
+    required String? campaignUserRoleId,
+    required CreateOrUpdateCampaignUserRole? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      CampaignUserRole,
+      () => CampaignUserRole.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeCampaignsCampaignIdCampaignUserRolesCampaignUserRoleIdPut(
+      campaignId: campaignId,
+      campaignUserRoleId: campaignUserRoleId,
+      body: body,
+    );
+  }
+
+  ///Update Campaign User Role
+  ///@param campaign_id
+  ///@param campaign_user_role_id
+  @PUT(
+    path:
+        '/api/v1/back-office/campaigns/{campaign_id}/campaign-user-roles/{campaign_user_role_id}',
+    optionalBody: true,
+  )
+  Future<chopper.Response<CampaignUserRole>>
+  _apiV1BackOfficeCampaignsCampaignIdCampaignUserRolesCampaignUserRoleIdPut({
+    @Path('campaign_id') required String? campaignId,
+    @Path('campaign_user_role_id') required String? campaignUserRoleId,
+    @Body() required CreateOrUpdateCampaignUserRole? body,
+  });
+
+  ///Delete Campaign User Role
+  ///@param campaign_id
+  ///@param campaign_user_role_id
+  Future<chopper.Response<CampaignUserRole>>
+  apiV1BackOfficeCampaignsCampaignIdCampaignUserRolesCampaignUserRoleIdDelete({
+    required String? campaignId,
+    required String? campaignUserRoleId,
+  }) {
+    generatedMapping.putIfAbsent(
+      CampaignUserRole,
+      () => CampaignUserRole.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeCampaignsCampaignIdCampaignUserRolesCampaignUserRoleIdDelete(
+      campaignId: campaignId,
+      campaignUserRoleId: campaignUserRoleId,
+    );
+  }
+
+  ///Delete Campaign User Role
+  ///@param campaign_id
+  ///@param campaign_user_role_id
+  @DELETE(
+    path:
+        '/api/v1/back-office/campaigns/{campaign_id}/campaign-user-roles/{campaign_user_role_id}',
+  )
+  Future<chopper.Response<CampaignUserRole>>
+  _apiV1BackOfficeCampaignsCampaignIdCampaignUserRolesCampaignUserRoleIdDelete({
+    @Path('campaign_id') required String? campaignId,
+    @Path('campaign_user_role_id') required String? campaignUserRoleId,
+  });
+
+  ///Get Campaign Missions
+  ///@param campaign_id
+  Future<chopper.Response<List<CampaignMission>>>
+  apiV1BackOfficeCampaignsCampaignIdCampaignMissionsGet({
+    required String? campaignId,
+  }) {
+    generatedMapping.putIfAbsent(
+      CampaignMission,
+      () => CampaignMission.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeCampaignsCampaignIdCampaignMissionsGet(
+      campaignId: campaignId,
+    );
+  }
+
+  ///Get Campaign Missions
+  ///@param campaign_id
+  @GET(path: '/api/v1/back-office/campaigns/{campaign_id}/campaign-missions')
+  Future<chopper.Response<List<CampaignMission>>>
+  _apiV1BackOfficeCampaignsCampaignIdCampaignMissionsGet({
+    @Path('campaign_id') required String? campaignId,
+  });
+
+  ///Create Campaign Mission
+  ///@param campaign_id
+  Future<chopper.Response<CampaignMission>>
+  apiV1BackOfficeCampaignsCampaignIdCampaignMissionsPost({
+    required String? campaignId,
+    required CreateOrUpdateCampaignMission? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      CampaignMission,
+      () => CampaignMission.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeCampaignsCampaignIdCampaignMissionsPost(
+      campaignId: campaignId,
+      body: body,
+    );
+  }
+
+  ///Create Campaign Mission
+  ///@param campaign_id
+  @POST(
+    path: '/api/v1/back-office/campaigns/{campaign_id}/campaign-missions',
+    optionalBody: true,
+  )
+  Future<chopper.Response<CampaignMission>>
+  _apiV1BackOfficeCampaignsCampaignIdCampaignMissionsPost({
+    @Path('campaign_id') required String? campaignId,
+    @Body() required CreateOrUpdateCampaignMission? body,
+  });
+
+  ///Update Campaign Mission
+  ///@param campaign_id
+  ///@param campaign_mission_id
+  Future<chopper.Response<CampaignMission>>
+  apiV1BackOfficeCampaignsCampaignIdCampaignMissionsCampaignMissionIdPut({
+    required String? campaignId,
+    required String? campaignMissionId,
+    required CreateOrUpdateCampaignMission? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      CampaignMission,
+      () => CampaignMission.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeCampaignsCampaignIdCampaignMissionsCampaignMissionIdPut(
+      campaignId: campaignId,
+      campaignMissionId: campaignMissionId,
+      body: body,
+    );
+  }
+
+  ///Update Campaign Mission
+  ///@param campaign_id
+  ///@param campaign_mission_id
+  @PUT(
+    path:
+        '/api/v1/back-office/campaigns/{campaign_id}/campaign-missions/{campaign_mission_id}',
+    optionalBody: true,
+  )
+  Future<chopper.Response<CampaignMission>>
+  _apiV1BackOfficeCampaignsCampaignIdCampaignMissionsCampaignMissionIdPut({
+    @Path('campaign_id') required String? campaignId,
+    @Path('campaign_mission_id') required String? campaignMissionId,
+    @Body() required CreateOrUpdateCampaignMission? body,
+  });
+
+  ///Delete Campaign Mission
+  ///@param campaign_id
+  ///@param campaign_mission_id
+  Future<chopper.Response<CampaignMission>>
+  apiV1BackOfficeCampaignsCampaignIdCampaignMissionsCampaignMissionIdDelete({
+    required String? campaignId,
+    required String? campaignMissionId,
+  }) {
+    generatedMapping.putIfAbsent(
+      CampaignMission,
+      () => CampaignMission.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeCampaignsCampaignIdCampaignMissionsCampaignMissionIdDelete(
+      campaignId: campaignId,
+      campaignMissionId: campaignMissionId,
+    );
+  }
+
+  ///Delete Campaign Mission
+  ///@param campaign_id
+  ///@param campaign_mission_id
+  @DELETE(
+    path:
+        '/api/v1/back-office/campaigns/{campaign_id}/campaign-missions/{campaign_mission_id}',
+  )
+  Future<chopper.Response<CampaignMission>>
+  _apiV1BackOfficeCampaignsCampaignIdCampaignMissionsCampaignMissionIdDelete({
+    @Path('campaign_id') required String? campaignId,
+    @Path('campaign_mission_id') required String? campaignMissionId,
+  });
+
+  ///Get Campaign Tickets
+  ///@param campaign_id
+  Future<chopper.Response<List<CampaignTicket>>>
+  apiV1BackOfficeCampaignsCampaignIdCampaignTicketsGet({
+    required String? campaignId,
+  }) {
+    generatedMapping.putIfAbsent(
+      CampaignTicket,
+      () => CampaignTicket.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeCampaignsCampaignIdCampaignTicketsGet(
+      campaignId: campaignId,
+    );
+  }
+
+  ///Get Campaign Tickets
+  ///@param campaign_id
+  @GET(path: '/api/v1/back-office/campaigns/{campaign_id}/campaign-tickets')
+  Future<chopper.Response<List<CampaignTicket>>>
+  _apiV1BackOfficeCampaignsCampaignIdCampaignTicketsGet({
+    @Path('campaign_id') required String? campaignId,
+  });
+
+  ///Create Campaign Ticket
+  ///@param campaign_id
+  Future<chopper.Response<CampaignTicket>>
+  apiV1BackOfficeCampaignsCampaignIdCampaignTicketsPost({
+    required String? campaignId,
+    required CreateOrUpdateCampaignTicket? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      CampaignTicket,
+      () => CampaignTicket.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeCampaignsCampaignIdCampaignTicketsPost(
+      campaignId: campaignId,
+      body: body,
+    );
+  }
+
+  ///Create Campaign Ticket
+  ///@param campaign_id
+  @POST(
+    path: '/api/v1/back-office/campaigns/{campaign_id}/campaign-tickets',
+    optionalBody: true,
+  )
+  Future<chopper.Response<CampaignTicket>>
+  _apiV1BackOfficeCampaignsCampaignIdCampaignTicketsPost({
+    @Path('campaign_id') required String? campaignId,
+    @Body() required CreateOrUpdateCampaignTicket? body,
+  });
+
+  ///Update Campaign Ticket
+  ///@param campaign_id
+  ///@param campaign_ticket_id
+  Future<chopper.Response<CampaignTicket>>
+  apiV1BackOfficeCampaignsCampaignIdCampaignTicketsCampaignTicketIdPut({
+    required String? campaignId,
+    required String? campaignTicketId,
+    required CreateOrUpdateCampaignTicket? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      CampaignTicket,
+      () => CampaignTicket.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeCampaignsCampaignIdCampaignTicketsCampaignTicketIdPut(
+      campaignId: campaignId,
+      campaignTicketId: campaignTicketId,
+      body: body,
+    );
+  }
+
+  ///Update Campaign Ticket
+  ///@param campaign_id
+  ///@param campaign_ticket_id
+  @PUT(
+    path:
+        '/api/v1/back-office/campaigns/{campaign_id}/campaign-tickets/{campaign_ticket_id}',
+    optionalBody: true,
+  )
+  Future<chopper.Response<CampaignTicket>>
+  _apiV1BackOfficeCampaignsCampaignIdCampaignTicketsCampaignTicketIdPut({
+    @Path('campaign_id') required String? campaignId,
+    @Path('campaign_ticket_id') required String? campaignTicketId,
+    @Body() required CreateOrUpdateCampaignTicket? body,
+  });
+
+  ///Delete Campaign Ticket
+  ///@param campaign_id
+  ///@param campaign_ticket_id
+  Future<chopper.Response<CampaignTicket>>
+  apiV1BackOfficeCampaignsCampaignIdCampaignTicketsCampaignTicketIdDelete({
+    required String? campaignId,
+    required String? campaignTicketId,
+  }) {
+    generatedMapping.putIfAbsent(
+      CampaignTicket,
+      () => CampaignTicket.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeCampaignsCampaignIdCampaignTicketsCampaignTicketIdDelete(
+      campaignId: campaignId,
+      campaignTicketId: campaignTicketId,
+    );
+  }
+
+  ///Delete Campaign Ticket
+  ///@param campaign_id
+  ///@param campaign_ticket_id
+  @DELETE(
+    path:
+        '/api/v1/back-office/campaigns/{campaign_id}/campaign-tickets/{campaign_ticket_id}',
+  )
+  Future<chopper.Response<CampaignTicket>>
+  _apiV1BackOfficeCampaignsCampaignIdCampaignTicketsCampaignTicketIdDelete({
+    @Path('campaign_id') required String? campaignId,
+    @Path('campaign_ticket_id') required String? campaignTicketId,
   });
 
   ///Get Back Office Users
@@ -2245,6 +2958,15 @@ abstract class Walkwingapi extends ChopperService {
   Future<chopper.Response<Shop>> _apiV1BackOfficeShopsPost({
     @Part() required BodyCreateShopApiV1BackOfficeShopsPost body,
   });
+
+  ///Get Shop List
+  Future<chopper.Response> apiV1BackOfficeShopsListGet() {
+    return _apiV1BackOfficeShopsListGet();
+  }
+
+  ///Get Shop List
+  @GET(path: '/api/v1/back-office/shops/list')
+  Future<chopper.Response> _apiV1BackOfficeShopsListGet();
 
   ///Get Shop By Id
   ///@param shop_id
@@ -4231,6 +4953,22 @@ abstract class Walkwingapi extends ChopperService {
     @Path('challenge_id') required String? challengeId,
   });
 
+  ///Get Term And Condition
+  Future<chopper.Response<TermAndConditionPublicView>>
+  apiV1TermAndConditionsGet() {
+    generatedMapping.putIfAbsent(
+      TermAndConditionPublicView,
+      () => TermAndConditionPublicView.fromJsonFactory,
+    );
+
+    return _apiV1TermAndConditionsGet();
+  }
+
+  ///Get Term And Condition
+  @GET(path: '/api/v1/term-and-conditions')
+  Future<chopper.Response<TermAndConditionPublicView>>
+  _apiV1TermAndConditionsGet();
+
   ///Get User Gashapon Rewards
   ///@param redeem_method
   ///@param shipping_status
@@ -5474,6 +6212,82 @@ extension $BodyCreateBannerApiV1BackOfficeBannersPostExtension
 }
 
 @JsonSerializable(explicitToJson: true)
+class BodyCreateCampaignApiV1BackOfficeCampaignsPost {
+  const BodyCreateCampaignApiV1BackOfficeCampaignsPost({
+    required this.campaignData,
+    required this.campaignImage,
+  });
+
+  factory BodyCreateCampaignApiV1BackOfficeCampaignsPost.fromJson(
+    Map<String, dynamic> json,
+  ) => _$BodyCreateCampaignApiV1BackOfficeCampaignsPostFromJson(json);
+
+  static const toJsonFactory =
+      _$BodyCreateCampaignApiV1BackOfficeCampaignsPostToJson;
+  Map<String, dynamic> toJson() =>
+      _$BodyCreateCampaignApiV1BackOfficeCampaignsPostToJson(this);
+
+  @JsonKey(name: 'campaign_data')
+  final String campaignData;
+  @JsonKey(name: 'campaign_image')
+  final String campaignImage;
+  static const fromJsonFactory =
+      _$BodyCreateCampaignApiV1BackOfficeCampaignsPostFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is BodyCreateCampaignApiV1BackOfficeCampaignsPost &&
+            (identical(other.campaignData, campaignData) ||
+                const DeepCollectionEquality().equals(
+                  other.campaignData,
+                  campaignData,
+                )) &&
+            (identical(other.campaignImage, campaignImage) ||
+                const DeepCollectionEquality().equals(
+                  other.campaignImage,
+                  campaignImage,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(campaignData) ^
+      const DeepCollectionEquality().hash(campaignImage) ^
+      runtimeType.hashCode;
+}
+
+extension $BodyCreateCampaignApiV1BackOfficeCampaignsPostExtension
+    on BodyCreateCampaignApiV1BackOfficeCampaignsPost {
+  BodyCreateCampaignApiV1BackOfficeCampaignsPost copyWith({
+    String? campaignData,
+    String? campaignImage,
+  }) {
+    return BodyCreateCampaignApiV1BackOfficeCampaignsPost(
+      campaignData: campaignData ?? this.campaignData,
+      campaignImage: campaignImage ?? this.campaignImage,
+    );
+  }
+
+  BodyCreateCampaignApiV1BackOfficeCampaignsPost copyWithWrapped({
+    Wrapped<String>? campaignData,
+    Wrapped<String>? campaignImage,
+  }) {
+    return BodyCreateCampaignApiV1BackOfficeCampaignsPost(
+      campaignData: (campaignData != null
+          ? campaignData.value
+          : this.campaignData),
+      campaignImage: (campaignImage != null
+          ? campaignImage.value
+          : this.campaignImage),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class BodyCreateChallengeApiV1BackOfficeChallengesPost {
   const BodyCreateChallengeApiV1BackOfficeChallengesPost({
     required this.challengeData,
@@ -5930,6 +6744,82 @@ extension $BodyCreateProfileImageApiV1UsersProfileImagePostExtension
 }
 
 @JsonSerializable(explicitToJson: true)
+class BodyCreateQrLocationApiV1BackOfficeQrLocationsPost {
+  const BodyCreateQrLocationApiV1BackOfficeQrLocationsPost({
+    required this.qrLocationData,
+    this.locationImage,
+  });
+
+  factory BodyCreateQrLocationApiV1BackOfficeQrLocationsPost.fromJson(
+    Map<String, dynamic> json,
+  ) => _$BodyCreateQrLocationApiV1BackOfficeQrLocationsPostFromJson(json);
+
+  static const toJsonFactory =
+      _$BodyCreateQrLocationApiV1BackOfficeQrLocationsPostToJson;
+  Map<String, dynamic> toJson() =>
+      _$BodyCreateQrLocationApiV1BackOfficeQrLocationsPostToJson(this);
+
+  @JsonKey(name: 'qr_location_data')
+  final String qrLocationData;
+  @JsonKey(name: 'location_image')
+  final String? locationImage;
+  static const fromJsonFactory =
+      _$BodyCreateQrLocationApiV1BackOfficeQrLocationsPostFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is BodyCreateQrLocationApiV1BackOfficeQrLocationsPost &&
+            (identical(other.qrLocationData, qrLocationData) ||
+                const DeepCollectionEquality().equals(
+                  other.qrLocationData,
+                  qrLocationData,
+                )) &&
+            (identical(other.locationImage, locationImage) ||
+                const DeepCollectionEquality().equals(
+                  other.locationImage,
+                  locationImage,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(qrLocationData) ^
+      const DeepCollectionEquality().hash(locationImage) ^
+      runtimeType.hashCode;
+}
+
+extension $BodyCreateQrLocationApiV1BackOfficeQrLocationsPostExtension
+    on BodyCreateQrLocationApiV1BackOfficeQrLocationsPost {
+  BodyCreateQrLocationApiV1BackOfficeQrLocationsPost copyWith({
+    String? qrLocationData,
+    String? locationImage,
+  }) {
+    return BodyCreateQrLocationApiV1BackOfficeQrLocationsPost(
+      qrLocationData: qrLocationData ?? this.qrLocationData,
+      locationImage: locationImage ?? this.locationImage,
+    );
+  }
+
+  BodyCreateQrLocationApiV1BackOfficeQrLocationsPost copyWithWrapped({
+    Wrapped<String>? qrLocationData,
+    Wrapped<String?>? locationImage,
+  }) {
+    return BodyCreateQrLocationApiV1BackOfficeQrLocationsPost(
+      qrLocationData: (qrLocationData != null
+          ? qrLocationData.value
+          : this.qrLocationData),
+      locationImage: (locationImage != null
+          ? locationImage.value
+          : this.locationImage),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class BodyCreateShopApiV1BackOfficeShopsPost {
   const BodyCreateShopApiV1BackOfficeShopsPost({
     required this.shopData,
@@ -6160,6 +7050,82 @@ extension $BodyUpdateBannerApiV1BackOfficeBannersBannerIdPutExtension
     return BodyUpdateBannerApiV1BackOfficeBannersBannerIdPut(
       bannerData: (bannerData != null ? bannerData.value : this.bannerData),
       bannerImage: (bannerImage != null ? bannerImage.value : this.bannerImage),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPut {
+  const BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPut({
+    required this.campaignData,
+    this.campaignImage,
+  });
+
+  factory BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPut.fromJson(
+    Map<String, dynamic> json,
+  ) => _$BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPutFromJson(json);
+
+  static const toJsonFactory =
+      _$BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPutToJson;
+  Map<String, dynamic> toJson() =>
+      _$BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPutToJson(this);
+
+  @JsonKey(name: 'campaign_data')
+  final String campaignData;
+  @JsonKey(name: 'campaign_image')
+  final String? campaignImage;
+  static const fromJsonFactory =
+      _$BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPutFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPut &&
+            (identical(other.campaignData, campaignData) ||
+                const DeepCollectionEquality().equals(
+                  other.campaignData,
+                  campaignData,
+                )) &&
+            (identical(other.campaignImage, campaignImage) ||
+                const DeepCollectionEquality().equals(
+                  other.campaignImage,
+                  campaignImage,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(campaignData) ^
+      const DeepCollectionEquality().hash(campaignImage) ^
+      runtimeType.hashCode;
+}
+
+extension $BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPutExtension
+    on BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPut {
+  BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPut copyWith({
+    String? campaignData,
+    String? campaignImage,
+  }) {
+    return BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPut(
+      campaignData: campaignData ?? this.campaignData,
+      campaignImage: campaignImage ?? this.campaignImage,
+    );
+  }
+
+  BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPut copyWithWrapped({
+    Wrapped<String>? campaignData,
+    Wrapped<String?>? campaignImage,
+  }) {
+    return BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPut(
+      campaignData: (campaignData != null
+          ? campaignData.value
+          : this.campaignData),
+      campaignImage: (campaignImage != null
+          ? campaignImage.value
+          : this.campaignImage),
     );
   }
 }
@@ -6577,6 +7543,88 @@ extension $BodyUpdateIntroductionApiV1BackOfficeIntroductionsIntroductionIdPutEx
 }
 
 @JsonSerializable(explicitToJson: true)
+class BodyUpdateQrLocationApiV1BackOfficeQrLocationsQrLocationIdPut {
+  const BodyUpdateQrLocationApiV1BackOfficeQrLocationsQrLocationIdPut({
+    required this.qrLocationData,
+    this.locationImage,
+  });
+
+  factory BodyUpdateQrLocationApiV1BackOfficeQrLocationsQrLocationIdPut.fromJson(
+    Map<String, dynamic> json,
+  ) => _$BodyUpdateQrLocationApiV1BackOfficeQrLocationsQrLocationIdPutFromJson(
+    json,
+  );
+
+  static const toJsonFactory =
+      _$BodyUpdateQrLocationApiV1BackOfficeQrLocationsQrLocationIdPutToJson;
+  Map<String, dynamic> toJson() =>
+      _$BodyUpdateQrLocationApiV1BackOfficeQrLocationsQrLocationIdPutToJson(
+        this,
+      );
+
+  @JsonKey(name: 'qr_location_data')
+  final String qrLocationData;
+  @JsonKey(name: 'location_image')
+  final String? locationImage;
+  static const fromJsonFactory =
+      _$BodyUpdateQrLocationApiV1BackOfficeQrLocationsQrLocationIdPutFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other
+                is BodyUpdateQrLocationApiV1BackOfficeQrLocationsQrLocationIdPut &&
+            (identical(other.qrLocationData, qrLocationData) ||
+                const DeepCollectionEquality().equals(
+                  other.qrLocationData,
+                  qrLocationData,
+                )) &&
+            (identical(other.locationImage, locationImage) ||
+                const DeepCollectionEquality().equals(
+                  other.locationImage,
+                  locationImage,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(qrLocationData) ^
+      const DeepCollectionEquality().hash(locationImage) ^
+      runtimeType.hashCode;
+}
+
+extension $BodyUpdateQrLocationApiV1BackOfficeQrLocationsQrLocationIdPutExtension
+    on BodyUpdateQrLocationApiV1BackOfficeQrLocationsQrLocationIdPut {
+  BodyUpdateQrLocationApiV1BackOfficeQrLocationsQrLocationIdPut copyWith({
+    String? qrLocationData,
+    String? locationImage,
+  }) {
+    return BodyUpdateQrLocationApiV1BackOfficeQrLocationsQrLocationIdPut(
+      qrLocationData: qrLocationData ?? this.qrLocationData,
+      locationImage: locationImage ?? this.locationImage,
+    );
+  }
+
+  BodyUpdateQrLocationApiV1BackOfficeQrLocationsQrLocationIdPut
+  copyWithWrapped({
+    Wrapped<String>? qrLocationData,
+    Wrapped<String?>? locationImage,
+  }) {
+    return BodyUpdateQrLocationApiV1BackOfficeQrLocationsQrLocationIdPut(
+      qrLocationData: (qrLocationData != null
+          ? qrLocationData.value
+          : this.qrLocationData),
+      locationImage: (locationImage != null
+          ? locationImage.value
+          : this.locationImage),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class BodyUpdateShopApiV1BackOfficeShopsShopIdPut {
   const BodyUpdateShopApiV1BackOfficeShopsShopIdPut({
     required this.shopData,
@@ -6797,6 +7845,952 @@ extension $BodyUploadPopupImageApiV1BackOfficePopupsPopupIdPopupImagePostExtensi
   copyWithWrapped({Wrapped<String>? popupImage}) {
     return BodyUploadPopupImageApiV1BackOfficePopupsPopupIdPopupImagePost(
       popupImage: (popupImage != null ? popupImage.value : this.popupImage),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class Campaign {
+  const Campaign({
+    required this.name,
+    required this.description,
+    required this.campaignType,
+    required this.location,
+    required this.registrationStartedDate,
+    required this.registrationEndedDate,
+    required this.campaignStartedDate,
+    required this.campaignEndedDate,
+    required this.maximumParticipants,
+    required this.completeCondition,
+    this.minimumCompletedMissions,
+    this.campaignRewards,
+    required this.status,
+    required this.id,
+    required this.createdDate,
+    required this.updatedDate,
+    required this.createdBy,
+    required this.updatedBy,
+  });
+
+  factory Campaign.fromJson(Map<String, dynamic> json) =>
+      _$CampaignFromJson(json);
+
+  static const toJsonFactory = _$CampaignToJson;
+  Map<String, dynamic> toJson() => _$CampaignToJson(this);
+
+  @JsonKey(name: 'name')
+  final Object name;
+  @JsonKey(name: 'description')
+  final Object description;
+  @JsonKey(
+    name: 'campaign_type',
+    toJson: campaignCampaignTypeToJson,
+    fromJson: campaignCampaignTypeFromJson,
+  )
+  final enums.CampaignCampaignType campaignType;
+  @JsonKey(name: 'location')
+  final Location location;
+  @JsonKey(name: 'registration_started_date')
+  final DateTime registrationStartedDate;
+  @JsonKey(name: 'registration_ended_date')
+  final DateTime registrationEndedDate;
+  @JsonKey(name: 'campaign_started_date')
+  final DateTime campaignStartedDate;
+  @JsonKey(name: 'campaign_ended_date')
+  final DateTime campaignEndedDate;
+  @JsonKey(name: 'maximum_participants')
+  final int maximumParticipants;
+  @JsonKey(
+    name: 'complete_condition',
+    toJson: campaignCompleteConditionToJson,
+    fromJson: campaignCompleteConditionFromJson,
+  )
+  final enums.CampaignCompleteCondition completeCondition;
+  @JsonKey(name: 'minimum_completed_missions')
+  final dynamic minimumCompletedMissions;
+  @JsonKey(name: 'campaign_rewards', defaultValue: <CampaignReward>[])
+  final List<CampaignReward>? campaignRewards;
+  @JsonKey(
+    name: 'status',
+    toJson: campaignStatusToJson,
+    fromJson: campaignStatusFromJson,
+  )
+  final enums.CampaignStatus status;
+  @JsonKey(name: 'id')
+  final String id;
+  @JsonKey(name: 'created_date')
+  final DateTime createdDate;
+  @JsonKey(name: 'updated_date')
+  final DateTime updatedDate;
+  @JsonKey(name: 'created_by')
+  final BackOfficeUser createdBy;
+  @JsonKey(name: 'updated_by')
+  final BackOfficeUser updatedBy;
+  static const fromJsonFactory = _$CampaignFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is Campaign &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.description, description) ||
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )) &&
+            (identical(other.campaignType, campaignType) ||
+                const DeepCollectionEquality().equals(
+                  other.campaignType,
+                  campaignType,
+                )) &&
+            (identical(other.location, location) ||
+                const DeepCollectionEquality().equals(
+                  other.location,
+                  location,
+                )) &&
+            (identical(
+                  other.registrationStartedDate,
+                  registrationStartedDate,
+                ) ||
+                const DeepCollectionEquality().equals(
+                  other.registrationStartedDate,
+                  registrationStartedDate,
+                )) &&
+            (identical(other.registrationEndedDate, registrationEndedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.registrationEndedDate,
+                  registrationEndedDate,
+                )) &&
+            (identical(other.campaignStartedDate, campaignStartedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.campaignStartedDate,
+                  campaignStartedDate,
+                )) &&
+            (identical(other.campaignEndedDate, campaignEndedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.campaignEndedDate,
+                  campaignEndedDate,
+                )) &&
+            (identical(other.maximumParticipants, maximumParticipants) ||
+                const DeepCollectionEquality().equals(
+                  other.maximumParticipants,
+                  maximumParticipants,
+                )) &&
+            (identical(other.completeCondition, completeCondition) ||
+                const DeepCollectionEquality().equals(
+                  other.completeCondition,
+                  completeCondition,
+                )) &&
+            (identical(
+                  other.minimumCompletedMissions,
+                  minimumCompletedMissions,
+                ) ||
+                const DeepCollectionEquality().equals(
+                  other.minimumCompletedMissions,
+                  minimumCompletedMissions,
+                )) &&
+            (identical(other.campaignRewards, campaignRewards) ||
+                const DeepCollectionEquality().equals(
+                  other.campaignRewards,
+                  campaignRewards,
+                )) &&
+            (identical(other.status, status) ||
+                const DeepCollectionEquality().equals(other.status, status)) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.createdDate, createdDate) ||
+                const DeepCollectionEquality().equals(
+                  other.createdDate,
+                  createdDate,
+                )) &&
+            (identical(other.updatedDate, updatedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.updatedDate,
+                  updatedDate,
+                )) &&
+            (identical(other.createdBy, createdBy) ||
+                const DeepCollectionEquality().equals(
+                  other.createdBy,
+                  createdBy,
+                )) &&
+            (identical(other.updatedBy, updatedBy) ||
+                const DeepCollectionEquality().equals(
+                  other.updatedBy,
+                  updatedBy,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(name) ^
+      const DeepCollectionEquality().hash(description) ^
+      const DeepCollectionEquality().hash(campaignType) ^
+      const DeepCollectionEquality().hash(location) ^
+      const DeepCollectionEquality().hash(registrationStartedDate) ^
+      const DeepCollectionEquality().hash(registrationEndedDate) ^
+      const DeepCollectionEquality().hash(campaignStartedDate) ^
+      const DeepCollectionEquality().hash(campaignEndedDate) ^
+      const DeepCollectionEquality().hash(maximumParticipants) ^
+      const DeepCollectionEquality().hash(completeCondition) ^
+      const DeepCollectionEquality().hash(minimumCompletedMissions) ^
+      const DeepCollectionEquality().hash(campaignRewards) ^
+      const DeepCollectionEquality().hash(status) ^
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(createdDate) ^
+      const DeepCollectionEquality().hash(updatedDate) ^
+      const DeepCollectionEquality().hash(createdBy) ^
+      const DeepCollectionEquality().hash(updatedBy) ^
+      runtimeType.hashCode;
+}
+
+extension $CampaignExtension on Campaign {
+  Campaign copyWith({
+    Object? name,
+    Object? description,
+    enums.CampaignCampaignType? campaignType,
+    Location? location,
+    DateTime? registrationStartedDate,
+    DateTime? registrationEndedDate,
+    DateTime? campaignStartedDate,
+    DateTime? campaignEndedDate,
+    int? maximumParticipants,
+    enums.CampaignCompleteCondition? completeCondition,
+    dynamic minimumCompletedMissions,
+    List<CampaignReward>? campaignRewards,
+    enums.CampaignStatus? status,
+    String? id,
+    DateTime? createdDate,
+    DateTime? updatedDate,
+    BackOfficeUser? createdBy,
+    BackOfficeUser? updatedBy,
+  }) {
+    return Campaign(
+      name: name ?? this.name,
+      description: description ?? this.description,
+      campaignType: campaignType ?? this.campaignType,
+      location: location ?? this.location,
+      registrationStartedDate:
+          registrationStartedDate ?? this.registrationStartedDate,
+      registrationEndedDate:
+          registrationEndedDate ?? this.registrationEndedDate,
+      campaignStartedDate: campaignStartedDate ?? this.campaignStartedDate,
+      campaignEndedDate: campaignEndedDate ?? this.campaignEndedDate,
+      maximumParticipants: maximumParticipants ?? this.maximumParticipants,
+      completeCondition: completeCondition ?? this.completeCondition,
+      minimumCompletedMissions:
+          minimumCompletedMissions ?? this.minimumCompletedMissions,
+      campaignRewards: campaignRewards ?? this.campaignRewards,
+      status: status ?? this.status,
+      id: id ?? this.id,
+      createdDate: createdDate ?? this.createdDate,
+      updatedDate: updatedDate ?? this.updatedDate,
+      createdBy: createdBy ?? this.createdBy,
+      updatedBy: updatedBy ?? this.updatedBy,
+    );
+  }
+
+  Campaign copyWithWrapped({
+    Wrapped<Object>? name,
+    Wrapped<Object>? description,
+    Wrapped<enums.CampaignCampaignType>? campaignType,
+    Wrapped<Location>? location,
+    Wrapped<DateTime>? registrationStartedDate,
+    Wrapped<DateTime>? registrationEndedDate,
+    Wrapped<DateTime>? campaignStartedDate,
+    Wrapped<DateTime>? campaignEndedDate,
+    Wrapped<int>? maximumParticipants,
+    Wrapped<enums.CampaignCompleteCondition>? completeCondition,
+    Wrapped<dynamic>? minimumCompletedMissions,
+    Wrapped<List<CampaignReward>?>? campaignRewards,
+    Wrapped<enums.CampaignStatus>? status,
+    Wrapped<String>? id,
+    Wrapped<DateTime>? createdDate,
+    Wrapped<DateTime>? updatedDate,
+    Wrapped<BackOfficeUser>? createdBy,
+    Wrapped<BackOfficeUser>? updatedBy,
+  }) {
+    return Campaign(
+      name: (name != null ? name.value : this.name),
+      description: (description != null ? description.value : this.description),
+      campaignType: (campaignType != null
+          ? campaignType.value
+          : this.campaignType),
+      location: (location != null ? location.value : this.location),
+      registrationStartedDate: (registrationStartedDate != null
+          ? registrationStartedDate.value
+          : this.registrationStartedDate),
+      registrationEndedDate: (registrationEndedDate != null
+          ? registrationEndedDate.value
+          : this.registrationEndedDate),
+      campaignStartedDate: (campaignStartedDate != null
+          ? campaignStartedDate.value
+          : this.campaignStartedDate),
+      campaignEndedDate: (campaignEndedDate != null
+          ? campaignEndedDate.value
+          : this.campaignEndedDate),
+      maximumParticipants: (maximumParticipants != null
+          ? maximumParticipants.value
+          : this.maximumParticipants),
+      completeCondition: (completeCondition != null
+          ? completeCondition.value
+          : this.completeCondition),
+      minimumCompletedMissions: (minimumCompletedMissions != null
+          ? minimumCompletedMissions.value
+          : this.minimumCompletedMissions),
+      campaignRewards: (campaignRewards != null
+          ? campaignRewards.value
+          : this.campaignRewards),
+      status: (status != null ? status.value : this.status),
+      id: (id != null ? id.value : this.id),
+      createdDate: (createdDate != null ? createdDate.value : this.createdDate),
+      updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
+      createdBy: (createdBy != null ? createdBy.value : this.createdBy),
+      updatedBy: (updatedBy != null ? updatedBy.value : this.updatedBy),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class CampaignMission {
+  const CampaignMission({
+    required this.name,
+    required this.description,
+    required this.missionType,
+    this.isRequired,
+    this.qrLocation,
+    required this.status,
+    required this.id,
+    required this.createdDate,
+    required this.updatedDate,
+    required this.campaign,
+    required this.order,
+  });
+
+  factory CampaignMission.fromJson(Map<String, dynamic> json) =>
+      _$CampaignMissionFromJson(json);
+
+  static const toJsonFactory = _$CampaignMissionToJson;
+  Map<String, dynamic> toJson() => _$CampaignMissionToJson(this);
+
+  @JsonKey(name: 'name')
+  final Object name;
+  @JsonKey(name: 'description')
+  final Object description;
+  @JsonKey(
+    name: 'mission_type',
+    toJson: campaignMissionMissionTypeToJson,
+    fromJson: campaignMissionMissionTypeFromJson,
+  )
+  final enums.CampaignMissionMissionType missionType;
+  @JsonKey(name: 'is_required', defaultValue: false)
+  final bool? isRequired;
+  @JsonKey(name: 'qr_location')
+  final dynamic qrLocation;
+  @JsonKey(
+    name: 'status',
+    toJson: campaignMissionStatusToJson,
+    fromJson: campaignMissionStatusFromJson,
+  )
+  final enums.CampaignMissionStatus status;
+  @JsonKey(name: 'id')
+  final String id;
+  @JsonKey(name: 'created_date')
+  final DateTime createdDate;
+  @JsonKey(name: 'updated_date')
+  final DateTime updatedDate;
+  @JsonKey(name: 'campaign')
+  final Campaign campaign;
+  @JsonKey(name: 'order')
+  final int order;
+  static const fromJsonFactory = _$CampaignMissionFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is CampaignMission &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.description, description) ||
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )) &&
+            (identical(other.missionType, missionType) ||
+                const DeepCollectionEquality().equals(
+                  other.missionType,
+                  missionType,
+                )) &&
+            (identical(other.isRequired, isRequired) ||
+                const DeepCollectionEquality().equals(
+                  other.isRequired,
+                  isRequired,
+                )) &&
+            (identical(other.qrLocation, qrLocation) ||
+                const DeepCollectionEquality().equals(
+                  other.qrLocation,
+                  qrLocation,
+                )) &&
+            (identical(other.status, status) ||
+                const DeepCollectionEquality().equals(other.status, status)) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.createdDate, createdDate) ||
+                const DeepCollectionEquality().equals(
+                  other.createdDate,
+                  createdDate,
+                )) &&
+            (identical(other.updatedDate, updatedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.updatedDate,
+                  updatedDate,
+                )) &&
+            (identical(other.campaign, campaign) ||
+                const DeepCollectionEquality().equals(
+                  other.campaign,
+                  campaign,
+                )) &&
+            (identical(other.order, order) ||
+                const DeepCollectionEquality().equals(other.order, order)));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(name) ^
+      const DeepCollectionEquality().hash(description) ^
+      const DeepCollectionEquality().hash(missionType) ^
+      const DeepCollectionEquality().hash(isRequired) ^
+      const DeepCollectionEquality().hash(qrLocation) ^
+      const DeepCollectionEquality().hash(status) ^
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(createdDate) ^
+      const DeepCollectionEquality().hash(updatedDate) ^
+      const DeepCollectionEquality().hash(campaign) ^
+      const DeepCollectionEquality().hash(order) ^
+      runtimeType.hashCode;
+}
+
+extension $CampaignMissionExtension on CampaignMission {
+  CampaignMission copyWith({
+    Object? name,
+    Object? description,
+    enums.CampaignMissionMissionType? missionType,
+    bool? isRequired,
+    dynamic qrLocation,
+    enums.CampaignMissionStatus? status,
+    String? id,
+    DateTime? createdDate,
+    DateTime? updatedDate,
+    Campaign? campaign,
+    int? order,
+  }) {
+    return CampaignMission(
+      name: name ?? this.name,
+      description: description ?? this.description,
+      missionType: missionType ?? this.missionType,
+      isRequired: isRequired ?? this.isRequired,
+      qrLocation: qrLocation ?? this.qrLocation,
+      status: status ?? this.status,
+      id: id ?? this.id,
+      createdDate: createdDate ?? this.createdDate,
+      updatedDate: updatedDate ?? this.updatedDate,
+      campaign: campaign ?? this.campaign,
+      order: order ?? this.order,
+    );
+  }
+
+  CampaignMission copyWithWrapped({
+    Wrapped<Object>? name,
+    Wrapped<Object>? description,
+    Wrapped<enums.CampaignMissionMissionType>? missionType,
+    Wrapped<bool?>? isRequired,
+    Wrapped<dynamic>? qrLocation,
+    Wrapped<enums.CampaignMissionStatus>? status,
+    Wrapped<String>? id,
+    Wrapped<DateTime>? createdDate,
+    Wrapped<DateTime>? updatedDate,
+    Wrapped<Campaign>? campaign,
+    Wrapped<int>? order,
+  }) {
+    return CampaignMission(
+      name: (name != null ? name.value : this.name),
+      description: (description != null ? description.value : this.description),
+      missionType: (missionType != null ? missionType.value : this.missionType),
+      isRequired: (isRequired != null ? isRequired.value : this.isRequired),
+      qrLocation: (qrLocation != null ? qrLocation.value : this.qrLocation),
+      status: (status != null ? status.value : this.status),
+      id: (id != null ? id.value : this.id),
+      createdDate: (createdDate != null ? createdDate.value : this.createdDate),
+      updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
+      campaign: (campaign != null ? campaign.value : this.campaign),
+      order: (order != null ? order.value : this.order),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class CampaignReward {
+  const CampaignReward({
+    required this.gashaponMachine,
+    required this.gashaponMachineRolls,
+  });
+
+  factory CampaignReward.fromJson(Map<String, dynamic> json) =>
+      _$CampaignRewardFromJson(json);
+
+  static const toJsonFactory = _$CampaignRewardToJson;
+  Map<String, dynamic> toJson() => _$CampaignRewardToJson(this);
+
+  @JsonKey(name: 'gashapon_machine')
+  final GashaponMachine gashaponMachine;
+  @JsonKey(name: 'gashapon_machine_rolls')
+  final int gashaponMachineRolls;
+  static const fromJsonFactory = _$CampaignRewardFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is CampaignReward &&
+            (identical(other.gashaponMachine, gashaponMachine) ||
+                const DeepCollectionEquality().equals(
+                  other.gashaponMachine,
+                  gashaponMachine,
+                )) &&
+            (identical(other.gashaponMachineRolls, gashaponMachineRolls) ||
+                const DeepCollectionEquality().equals(
+                  other.gashaponMachineRolls,
+                  gashaponMachineRolls,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(gashaponMachine) ^
+      const DeepCollectionEquality().hash(gashaponMachineRolls) ^
+      runtimeType.hashCode;
+}
+
+extension $CampaignRewardExtension on CampaignReward {
+  CampaignReward copyWith({
+    GashaponMachine? gashaponMachine,
+    int? gashaponMachineRolls,
+  }) {
+    return CampaignReward(
+      gashaponMachine: gashaponMachine ?? this.gashaponMachine,
+      gashaponMachineRolls: gashaponMachineRolls ?? this.gashaponMachineRolls,
+    );
+  }
+
+  CampaignReward copyWithWrapped({
+    Wrapped<GashaponMachine>? gashaponMachine,
+    Wrapped<int>? gashaponMachineRolls,
+  }) {
+    return CampaignReward(
+      gashaponMachine: (gashaponMachine != null
+          ? gashaponMachine.value
+          : this.gashaponMachine),
+      gashaponMachineRolls: (gashaponMachineRolls != null
+          ? gashaponMachineRolls.value
+          : this.gashaponMachineRolls),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class CampaignTicket {
+  const CampaignTicket({
+    required this.name,
+    required this.description,
+    required this.saleStartedDate,
+    required this.saleEndedDate,
+    required this.salePrice,
+    this.pointDiscount,
+    this.carbonPointDiscount,
+    required this.status,
+    required this.id,
+    required this.createdDate,
+    required this.updatedDate,
+  });
+
+  factory CampaignTicket.fromJson(Map<String, dynamic> json) =>
+      _$CampaignTicketFromJson(json);
+
+  static const toJsonFactory = _$CampaignTicketToJson;
+  Map<String, dynamic> toJson() => _$CampaignTicketToJson(this);
+
+  @JsonKey(name: 'name')
+  final Object name;
+  @JsonKey(name: 'description')
+  final Object description;
+  @JsonKey(name: 'sale_started_date')
+  final DateTime saleStartedDate;
+  @JsonKey(name: 'sale_ended_date')
+  final DateTime saleEndedDate;
+  @JsonKey(name: 'sale_price')
+  final int salePrice;
+  @JsonKey(name: 'point_discount')
+  final CampaignTicketPointDiscount? pointDiscount;
+  @JsonKey(name: 'carbon_point_discount')
+  final CampaignTicketPointDiscount? carbonPointDiscount;
+  @JsonKey(
+    name: 'status',
+    toJson: campaignTicketStatusToJson,
+    fromJson: campaignTicketStatusFromJson,
+  )
+  final enums.CampaignTicketStatus status;
+  @JsonKey(name: 'id')
+  final String id;
+  @JsonKey(name: 'created_date')
+  final DateTime createdDate;
+  @JsonKey(name: 'updated_date')
+  final DateTime updatedDate;
+  static const fromJsonFactory = _$CampaignTicketFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is CampaignTicket &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.description, description) ||
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )) &&
+            (identical(other.saleStartedDate, saleStartedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.saleStartedDate,
+                  saleStartedDate,
+                )) &&
+            (identical(other.saleEndedDate, saleEndedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.saleEndedDate,
+                  saleEndedDate,
+                )) &&
+            (identical(other.salePrice, salePrice) ||
+                const DeepCollectionEquality().equals(
+                  other.salePrice,
+                  salePrice,
+                )) &&
+            (identical(other.pointDiscount, pointDiscount) ||
+                const DeepCollectionEquality().equals(
+                  other.pointDiscount,
+                  pointDiscount,
+                )) &&
+            (identical(other.carbonPointDiscount, carbonPointDiscount) ||
+                const DeepCollectionEquality().equals(
+                  other.carbonPointDiscount,
+                  carbonPointDiscount,
+                )) &&
+            (identical(other.status, status) ||
+                const DeepCollectionEquality().equals(other.status, status)) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.createdDate, createdDate) ||
+                const DeepCollectionEquality().equals(
+                  other.createdDate,
+                  createdDate,
+                )) &&
+            (identical(other.updatedDate, updatedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.updatedDate,
+                  updatedDate,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(name) ^
+      const DeepCollectionEquality().hash(description) ^
+      const DeepCollectionEquality().hash(saleStartedDate) ^
+      const DeepCollectionEquality().hash(saleEndedDate) ^
+      const DeepCollectionEquality().hash(salePrice) ^
+      const DeepCollectionEquality().hash(pointDiscount) ^
+      const DeepCollectionEquality().hash(carbonPointDiscount) ^
+      const DeepCollectionEquality().hash(status) ^
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(createdDate) ^
+      const DeepCollectionEquality().hash(updatedDate) ^
+      runtimeType.hashCode;
+}
+
+extension $CampaignTicketExtension on CampaignTicket {
+  CampaignTicket copyWith({
+    Object? name,
+    Object? description,
+    DateTime? saleStartedDate,
+    DateTime? saleEndedDate,
+    int? salePrice,
+    CampaignTicketPointDiscount? pointDiscount,
+    CampaignTicketPointDiscount? carbonPointDiscount,
+    enums.CampaignTicketStatus? status,
+    String? id,
+    DateTime? createdDate,
+    DateTime? updatedDate,
+  }) {
+    return CampaignTicket(
+      name: name ?? this.name,
+      description: description ?? this.description,
+      saleStartedDate: saleStartedDate ?? this.saleStartedDate,
+      saleEndedDate: saleEndedDate ?? this.saleEndedDate,
+      salePrice: salePrice ?? this.salePrice,
+      pointDiscount: pointDiscount ?? this.pointDiscount,
+      carbonPointDiscount: carbonPointDiscount ?? this.carbonPointDiscount,
+      status: status ?? this.status,
+      id: id ?? this.id,
+      createdDate: createdDate ?? this.createdDate,
+      updatedDate: updatedDate ?? this.updatedDate,
+    );
+  }
+
+  CampaignTicket copyWithWrapped({
+    Wrapped<Object>? name,
+    Wrapped<Object>? description,
+    Wrapped<DateTime>? saleStartedDate,
+    Wrapped<DateTime>? saleEndedDate,
+    Wrapped<int>? salePrice,
+    Wrapped<CampaignTicketPointDiscount?>? pointDiscount,
+    Wrapped<CampaignTicketPointDiscount?>? carbonPointDiscount,
+    Wrapped<enums.CampaignTicketStatus>? status,
+    Wrapped<String>? id,
+    Wrapped<DateTime>? createdDate,
+    Wrapped<DateTime>? updatedDate,
+  }) {
+    return CampaignTicket(
+      name: (name != null ? name.value : this.name),
+      description: (description != null ? description.value : this.description),
+      saleStartedDate: (saleStartedDate != null
+          ? saleStartedDate.value
+          : this.saleStartedDate),
+      saleEndedDate: (saleEndedDate != null
+          ? saleEndedDate.value
+          : this.saleEndedDate),
+      salePrice: (salePrice != null ? salePrice.value : this.salePrice),
+      pointDiscount: (pointDiscount != null
+          ? pointDiscount.value
+          : this.pointDiscount),
+      carbonPointDiscount: (carbonPointDiscount != null
+          ? carbonPointDiscount.value
+          : this.carbonPointDiscount),
+      status: (status != null ? status.value : this.status),
+      id: (id != null ? id.value : this.id),
+      createdDate: (createdDate != null ? createdDate.value : this.createdDate),
+      updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class CampaignTicketPointDiscount {
+  const CampaignTicketPointDiscount({
+    this.enabled,
+    this.requiredPoint,
+    this.discountAmount,
+  });
+
+  factory CampaignTicketPointDiscount.fromJson(Map<String, dynamic> json) =>
+      _$CampaignTicketPointDiscountFromJson(json);
+
+  static const toJsonFactory = _$CampaignTicketPointDiscountToJson;
+  Map<String, dynamic> toJson() => _$CampaignTicketPointDiscountToJson(this);
+
+  @JsonKey(name: 'enabled', defaultValue: false)
+  final bool? enabled;
+  @JsonKey(name: 'required_point')
+  final int? requiredPoint;
+  @JsonKey(name: 'discount_amount')
+  final int? discountAmount;
+  static const fromJsonFactory = _$CampaignTicketPointDiscountFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is CampaignTicketPointDiscount &&
+            (identical(other.enabled, enabled) ||
+                const DeepCollectionEquality().equals(
+                  other.enabled,
+                  enabled,
+                )) &&
+            (identical(other.requiredPoint, requiredPoint) ||
+                const DeepCollectionEquality().equals(
+                  other.requiredPoint,
+                  requiredPoint,
+                )) &&
+            (identical(other.discountAmount, discountAmount) ||
+                const DeepCollectionEquality().equals(
+                  other.discountAmount,
+                  discountAmount,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(enabled) ^
+      const DeepCollectionEquality().hash(requiredPoint) ^
+      const DeepCollectionEquality().hash(discountAmount) ^
+      runtimeType.hashCode;
+}
+
+extension $CampaignTicketPointDiscountExtension on CampaignTicketPointDiscount {
+  CampaignTicketPointDiscount copyWith({
+    bool? enabled,
+    int? requiredPoint,
+    int? discountAmount,
+  }) {
+    return CampaignTicketPointDiscount(
+      enabled: enabled ?? this.enabled,
+      requiredPoint: requiredPoint ?? this.requiredPoint,
+      discountAmount: discountAmount ?? this.discountAmount,
+    );
+  }
+
+  CampaignTicketPointDiscount copyWithWrapped({
+    Wrapped<bool?>? enabled,
+    Wrapped<int?>? requiredPoint,
+    Wrapped<int?>? discountAmount,
+  }) {
+    return CampaignTicketPointDiscount(
+      enabled: (enabled != null ? enabled.value : this.enabled),
+      requiredPoint: (requiredPoint != null
+          ? requiredPoint.value
+          : this.requiredPoint),
+      discountAmount: (discountAmount != null
+          ? discountAmount.value
+          : this.discountAmount),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class CampaignUserRole {
+  const CampaignUserRole({
+    required this.roles,
+    required this.backOfficeUser,
+    required this.id,
+    required this.createdDate,
+    required this.updatedDate,
+    required this.campaign,
+  });
+
+  factory CampaignUserRole.fromJson(Map<String, dynamic> json) =>
+      _$CampaignUserRoleFromJson(json);
+
+  static const toJsonFactory = _$CampaignUserRoleToJson;
+  Map<String, dynamic> toJson() => _$CampaignUserRoleToJson(this);
+
+  @JsonKey(
+    name: 'roles',
+    toJson: campaignUserRoleRolesListToJson,
+    fromJson: campaignUserRoleRolesListFromJson,
+  )
+  final List<enums.CampaignUserRoleRoles> roles;
+  @JsonKey(name: 'back_office_user')
+  final BackOfficeUser backOfficeUser;
+  @JsonKey(name: 'id')
+  final String id;
+  @JsonKey(name: 'created_date')
+  final DateTime createdDate;
+  @JsonKey(name: 'updated_date')
+  final DateTime updatedDate;
+  @JsonKey(name: 'campaign')
+  final Campaign campaign;
+  static const fromJsonFactory = _$CampaignUserRoleFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is CampaignUserRole &&
+            (identical(other.roles, roles) ||
+                const DeepCollectionEquality().equals(other.roles, roles)) &&
+            (identical(other.backOfficeUser, backOfficeUser) ||
+                const DeepCollectionEquality().equals(
+                  other.backOfficeUser,
+                  backOfficeUser,
+                )) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.createdDate, createdDate) ||
+                const DeepCollectionEquality().equals(
+                  other.createdDate,
+                  createdDate,
+                )) &&
+            (identical(other.updatedDate, updatedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.updatedDate,
+                  updatedDate,
+                )) &&
+            (identical(other.campaign, campaign) ||
+                const DeepCollectionEquality().equals(
+                  other.campaign,
+                  campaign,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(roles) ^
+      const DeepCollectionEquality().hash(backOfficeUser) ^
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(createdDate) ^
+      const DeepCollectionEquality().hash(updatedDate) ^
+      const DeepCollectionEquality().hash(campaign) ^
+      runtimeType.hashCode;
+}
+
+extension $CampaignUserRoleExtension on CampaignUserRole {
+  CampaignUserRole copyWith({
+    List<enums.CampaignUserRoleRoles>? roles,
+    BackOfficeUser? backOfficeUser,
+    String? id,
+    DateTime? createdDate,
+    DateTime? updatedDate,
+    Campaign? campaign,
+  }) {
+    return CampaignUserRole(
+      roles: roles ?? this.roles,
+      backOfficeUser: backOfficeUser ?? this.backOfficeUser,
+      id: id ?? this.id,
+      createdDate: createdDate ?? this.createdDate,
+      updatedDate: updatedDate ?? this.updatedDate,
+      campaign: campaign ?? this.campaign,
+    );
+  }
+
+  CampaignUserRole copyWithWrapped({
+    Wrapped<List<enums.CampaignUserRoleRoles>>? roles,
+    Wrapped<BackOfficeUser>? backOfficeUser,
+    Wrapped<String>? id,
+    Wrapped<DateTime>? createdDate,
+    Wrapped<DateTime>? updatedDate,
+    Wrapped<Campaign>? campaign,
+  }) {
+    return CampaignUserRole(
+      roles: (roles != null ? roles.value : this.roles),
+      backOfficeUser: (backOfficeUser != null
+          ? backOfficeUser.value
+          : this.backOfficeUser),
+      id: (id != null ? id.value : this.id),
+      createdDate: (createdDate != null ? createdDate.value : this.createdDate),
+      updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
+      campaign: (campaign != null ? campaign.value : this.campaign),
     );
   }
 }
@@ -8367,6 +10361,351 @@ extension $CreateGashaponRewardExtension on CreateGashaponReward {
 }
 
 @JsonSerializable(explicitToJson: true)
+class CreateOrUpdateCampaignMission {
+  const CreateOrUpdateCampaignMission({
+    required this.name,
+    required this.description,
+    required this.missionType,
+    this.isRequired,
+    this.qrLocation,
+    required this.status,
+  });
+
+  factory CreateOrUpdateCampaignMission.fromJson(Map<String, dynamic> json) =>
+      _$CreateOrUpdateCampaignMissionFromJson(json);
+
+  static const toJsonFactory = _$CreateOrUpdateCampaignMissionToJson;
+  Map<String, dynamic> toJson() => _$CreateOrUpdateCampaignMissionToJson(this);
+
+  @JsonKey(name: 'name')
+  final Object name;
+  @JsonKey(name: 'description')
+  final Object description;
+  @JsonKey(
+    name: 'mission_type',
+    toJson: createOrUpdateCampaignMissionMissionTypeToJson,
+    fromJson: createOrUpdateCampaignMissionMissionTypeFromJson,
+  )
+  final enums.CreateOrUpdateCampaignMissionMissionType missionType;
+  @JsonKey(name: 'is_required', defaultValue: false)
+  final bool? isRequired;
+  @JsonKey(name: 'qr_location')
+  final dynamic qrLocation;
+  @JsonKey(
+    name: 'status',
+    toJson: createOrUpdateCampaignMissionStatusToJson,
+    fromJson: createOrUpdateCampaignMissionStatusFromJson,
+  )
+  final enums.CreateOrUpdateCampaignMissionStatus status;
+  static const fromJsonFactory = _$CreateOrUpdateCampaignMissionFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is CreateOrUpdateCampaignMission &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.description, description) ||
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )) &&
+            (identical(other.missionType, missionType) ||
+                const DeepCollectionEquality().equals(
+                  other.missionType,
+                  missionType,
+                )) &&
+            (identical(other.isRequired, isRequired) ||
+                const DeepCollectionEquality().equals(
+                  other.isRequired,
+                  isRequired,
+                )) &&
+            (identical(other.qrLocation, qrLocation) ||
+                const DeepCollectionEquality().equals(
+                  other.qrLocation,
+                  qrLocation,
+                )) &&
+            (identical(other.status, status) ||
+                const DeepCollectionEquality().equals(other.status, status)));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(name) ^
+      const DeepCollectionEquality().hash(description) ^
+      const DeepCollectionEquality().hash(missionType) ^
+      const DeepCollectionEquality().hash(isRequired) ^
+      const DeepCollectionEquality().hash(qrLocation) ^
+      const DeepCollectionEquality().hash(status) ^
+      runtimeType.hashCode;
+}
+
+extension $CreateOrUpdateCampaignMissionExtension
+    on CreateOrUpdateCampaignMission {
+  CreateOrUpdateCampaignMission copyWith({
+    Object? name,
+    Object? description,
+    enums.CreateOrUpdateCampaignMissionMissionType? missionType,
+    bool? isRequired,
+    dynamic qrLocation,
+    enums.CreateOrUpdateCampaignMissionStatus? status,
+  }) {
+    return CreateOrUpdateCampaignMission(
+      name: name ?? this.name,
+      description: description ?? this.description,
+      missionType: missionType ?? this.missionType,
+      isRequired: isRequired ?? this.isRequired,
+      qrLocation: qrLocation ?? this.qrLocation,
+      status: status ?? this.status,
+    );
+  }
+
+  CreateOrUpdateCampaignMission copyWithWrapped({
+    Wrapped<Object>? name,
+    Wrapped<Object>? description,
+    Wrapped<enums.CreateOrUpdateCampaignMissionMissionType>? missionType,
+    Wrapped<bool?>? isRequired,
+    Wrapped<dynamic>? qrLocation,
+    Wrapped<enums.CreateOrUpdateCampaignMissionStatus>? status,
+  }) {
+    return CreateOrUpdateCampaignMission(
+      name: (name != null ? name.value : this.name),
+      description: (description != null ? description.value : this.description),
+      missionType: (missionType != null ? missionType.value : this.missionType),
+      isRequired: (isRequired != null ? isRequired.value : this.isRequired),
+      qrLocation: (qrLocation != null ? qrLocation.value : this.qrLocation),
+      status: (status != null ? status.value : this.status),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class CreateOrUpdateCampaignTicket {
+  const CreateOrUpdateCampaignTicket({
+    required this.name,
+    required this.description,
+    required this.saleStartedDate,
+    required this.saleEndedDate,
+    required this.salePrice,
+    this.pointDiscount,
+    this.carbonPointDiscount,
+    required this.status,
+  });
+
+  factory CreateOrUpdateCampaignTicket.fromJson(Map<String, dynamic> json) =>
+      _$CreateOrUpdateCampaignTicketFromJson(json);
+
+  static const toJsonFactory = _$CreateOrUpdateCampaignTicketToJson;
+  Map<String, dynamic> toJson() => _$CreateOrUpdateCampaignTicketToJson(this);
+
+  @JsonKey(name: 'name')
+  final Object name;
+  @JsonKey(name: 'description')
+  final Object description;
+  @JsonKey(name: 'sale_started_date')
+  final DateTime saleStartedDate;
+  @JsonKey(name: 'sale_ended_date')
+  final DateTime saleEndedDate;
+  @JsonKey(name: 'sale_price')
+  final int salePrice;
+  @JsonKey(name: 'point_discount')
+  final CampaignTicketPointDiscount? pointDiscount;
+  @JsonKey(name: 'carbon_point_discount')
+  final CampaignTicketPointDiscount? carbonPointDiscount;
+  @JsonKey(
+    name: 'status',
+    toJson: createOrUpdateCampaignTicketStatusToJson,
+    fromJson: createOrUpdateCampaignTicketStatusFromJson,
+  )
+  final enums.CreateOrUpdateCampaignTicketStatus status;
+  static const fromJsonFactory = _$CreateOrUpdateCampaignTicketFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is CreateOrUpdateCampaignTicket &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.description, description) ||
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )) &&
+            (identical(other.saleStartedDate, saleStartedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.saleStartedDate,
+                  saleStartedDate,
+                )) &&
+            (identical(other.saleEndedDate, saleEndedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.saleEndedDate,
+                  saleEndedDate,
+                )) &&
+            (identical(other.salePrice, salePrice) ||
+                const DeepCollectionEquality().equals(
+                  other.salePrice,
+                  salePrice,
+                )) &&
+            (identical(other.pointDiscount, pointDiscount) ||
+                const DeepCollectionEquality().equals(
+                  other.pointDiscount,
+                  pointDiscount,
+                )) &&
+            (identical(other.carbonPointDiscount, carbonPointDiscount) ||
+                const DeepCollectionEquality().equals(
+                  other.carbonPointDiscount,
+                  carbonPointDiscount,
+                )) &&
+            (identical(other.status, status) ||
+                const DeepCollectionEquality().equals(other.status, status)));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(name) ^
+      const DeepCollectionEquality().hash(description) ^
+      const DeepCollectionEquality().hash(saleStartedDate) ^
+      const DeepCollectionEquality().hash(saleEndedDate) ^
+      const DeepCollectionEquality().hash(salePrice) ^
+      const DeepCollectionEquality().hash(pointDiscount) ^
+      const DeepCollectionEquality().hash(carbonPointDiscount) ^
+      const DeepCollectionEquality().hash(status) ^
+      runtimeType.hashCode;
+}
+
+extension $CreateOrUpdateCampaignTicketExtension
+    on CreateOrUpdateCampaignTicket {
+  CreateOrUpdateCampaignTicket copyWith({
+    Object? name,
+    Object? description,
+    DateTime? saleStartedDate,
+    DateTime? saleEndedDate,
+    int? salePrice,
+    CampaignTicketPointDiscount? pointDiscount,
+    CampaignTicketPointDiscount? carbonPointDiscount,
+    enums.CreateOrUpdateCampaignTicketStatus? status,
+  }) {
+    return CreateOrUpdateCampaignTicket(
+      name: name ?? this.name,
+      description: description ?? this.description,
+      saleStartedDate: saleStartedDate ?? this.saleStartedDate,
+      saleEndedDate: saleEndedDate ?? this.saleEndedDate,
+      salePrice: salePrice ?? this.salePrice,
+      pointDiscount: pointDiscount ?? this.pointDiscount,
+      carbonPointDiscount: carbonPointDiscount ?? this.carbonPointDiscount,
+      status: status ?? this.status,
+    );
+  }
+
+  CreateOrUpdateCampaignTicket copyWithWrapped({
+    Wrapped<Object>? name,
+    Wrapped<Object>? description,
+    Wrapped<DateTime>? saleStartedDate,
+    Wrapped<DateTime>? saleEndedDate,
+    Wrapped<int>? salePrice,
+    Wrapped<CampaignTicketPointDiscount?>? pointDiscount,
+    Wrapped<CampaignTicketPointDiscount?>? carbonPointDiscount,
+    Wrapped<enums.CreateOrUpdateCampaignTicketStatus>? status,
+  }) {
+    return CreateOrUpdateCampaignTicket(
+      name: (name != null ? name.value : this.name),
+      description: (description != null ? description.value : this.description),
+      saleStartedDate: (saleStartedDate != null
+          ? saleStartedDate.value
+          : this.saleStartedDate),
+      saleEndedDate: (saleEndedDate != null
+          ? saleEndedDate.value
+          : this.saleEndedDate),
+      salePrice: (salePrice != null ? salePrice.value : this.salePrice),
+      pointDiscount: (pointDiscount != null
+          ? pointDiscount.value
+          : this.pointDiscount),
+      carbonPointDiscount: (carbonPointDiscount != null
+          ? carbonPointDiscount.value
+          : this.carbonPointDiscount),
+      status: (status != null ? status.value : this.status),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class CreateOrUpdateCampaignUserRole {
+  const CreateOrUpdateCampaignUserRole({
+    required this.roles,
+    required this.backOfficeUser,
+  });
+
+  factory CreateOrUpdateCampaignUserRole.fromJson(Map<String, dynamic> json) =>
+      _$CreateOrUpdateCampaignUserRoleFromJson(json);
+
+  static const toJsonFactory = _$CreateOrUpdateCampaignUserRoleToJson;
+  Map<String, dynamic> toJson() => _$CreateOrUpdateCampaignUserRoleToJson(this);
+
+  @JsonKey(
+    name: 'roles',
+    toJson: createOrUpdateCampaignUserRoleRolesListToJson,
+    fromJson: createOrUpdateCampaignUserRoleRolesListFromJson,
+  )
+  final List<enums.CreateOrUpdateCampaignUserRoleRoles> roles;
+  @JsonKey(name: 'back_office_user')
+  final String backOfficeUser;
+  static const fromJsonFactory = _$CreateOrUpdateCampaignUserRoleFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is CreateOrUpdateCampaignUserRole &&
+            (identical(other.roles, roles) ||
+                const DeepCollectionEquality().equals(other.roles, roles)) &&
+            (identical(other.backOfficeUser, backOfficeUser) ||
+                const DeepCollectionEquality().equals(
+                  other.backOfficeUser,
+                  backOfficeUser,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(roles) ^
+      const DeepCollectionEquality().hash(backOfficeUser) ^
+      runtimeType.hashCode;
+}
+
+extension $CreateOrUpdateCampaignUserRoleExtension
+    on CreateOrUpdateCampaignUserRole {
+  CreateOrUpdateCampaignUserRole copyWith({
+    List<enums.CreateOrUpdateCampaignUserRoleRoles>? roles,
+    String? backOfficeUser,
+  }) {
+    return CreateOrUpdateCampaignUserRole(
+      roles: roles ?? this.roles,
+      backOfficeUser: backOfficeUser ?? this.backOfficeUser,
+    );
+  }
+
+  CreateOrUpdateCampaignUserRole copyWithWrapped({
+    Wrapped<List<enums.CreateOrUpdateCampaignUserRoleRoles>>? roles,
+    Wrapped<String>? backOfficeUser,
+  }) {
+    return CreateOrUpdateCampaignUserRole(
+      roles: (roles != null ? roles.value : this.roles),
+      backOfficeUser: (backOfficeUser != null
+          ? backOfficeUser.value
+          : this.backOfficeUser),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class CreateOrUpdateHighlight {
   const CreateOrUpdateHighlight({
     required this.name,
@@ -9175,6 +11514,97 @@ extension $CustomizedPageBannerExtension on CustomizedPageBanner {
 }
 
 @JsonSerializable(explicitToJson: true)
+class CustomizedPageCampaign {
+  const CustomizedPageCampaign({
+    required this.items,
+    required this.total,
+    required this.page,
+    required this.size,
+    this.pages,
+  });
+
+  factory CustomizedPageCampaign.fromJson(Map<String, dynamic> json) =>
+      _$CustomizedPageCampaignFromJson(json);
+
+  static const toJsonFactory = _$CustomizedPageCampaignToJson;
+  Map<String, dynamic> toJson() => _$CustomizedPageCampaignToJson(this);
+
+  @JsonKey(name: 'items', defaultValue: <Campaign>[])
+  final List<Campaign> items;
+  @JsonKey(name: 'total')
+  final dynamic total;
+  @JsonKey(name: 'page')
+  final dynamic page;
+  @JsonKey(name: 'size')
+  final dynamic size;
+  @JsonKey(name: 'pages')
+  final dynamic pages;
+  static const fromJsonFactory = _$CustomizedPageCampaignFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is CustomizedPageCampaign &&
+            (identical(other.items, items) ||
+                const DeepCollectionEquality().equals(other.items, items)) &&
+            (identical(other.total, total) ||
+                const DeepCollectionEquality().equals(other.total, total)) &&
+            (identical(other.page, page) ||
+                const DeepCollectionEquality().equals(other.page, page)) &&
+            (identical(other.size, size) ||
+                const DeepCollectionEquality().equals(other.size, size)) &&
+            (identical(other.pages, pages) ||
+                const DeepCollectionEquality().equals(other.pages, pages)));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(items) ^
+      const DeepCollectionEquality().hash(total) ^
+      const DeepCollectionEquality().hash(page) ^
+      const DeepCollectionEquality().hash(size) ^
+      const DeepCollectionEquality().hash(pages) ^
+      runtimeType.hashCode;
+}
+
+extension $CustomizedPageCampaignExtension on CustomizedPageCampaign {
+  CustomizedPageCampaign copyWith({
+    List<Campaign>? items,
+    dynamic total,
+    dynamic page,
+    dynamic size,
+    dynamic pages,
+  }) {
+    return CustomizedPageCampaign(
+      items: items ?? this.items,
+      total: total ?? this.total,
+      page: page ?? this.page,
+      size: size ?? this.size,
+      pages: pages ?? this.pages,
+    );
+  }
+
+  CustomizedPageCampaign copyWithWrapped({
+    Wrapped<List<Campaign>>? items,
+    Wrapped<dynamic>? total,
+    Wrapped<dynamic>? page,
+    Wrapped<dynamic>? size,
+    Wrapped<dynamic>? pages,
+  }) {
+    return CustomizedPageCampaign(
+      items: (items != null ? items.value : this.items),
+      total: (total != null ? total.value : this.total),
+      page: (page != null ? page.value : this.page),
+      size: (size != null ? size.value : this.size),
+      pages: (pages != null ? pages.value : this.pages),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class CustomizedPageChallengeTeamMember {
   const CustomizedPageChallengeTeamMember({
     required this.items,
@@ -9715,6 +12145,97 @@ extension $CustomizedPageIntroductionExtension on CustomizedPageIntroduction {
     Wrapped<dynamic>? pages,
   }) {
     return CustomizedPageIntroduction(
+      items: (items != null ? items.value : this.items),
+      total: (total != null ? total.value : this.total),
+      page: (page != null ? page.value : this.page),
+      size: (size != null ? size.value : this.size),
+      pages: (pages != null ? pages.value : this.pages),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class CustomizedPageQrLocation {
+  const CustomizedPageQrLocation({
+    required this.items,
+    required this.total,
+    required this.page,
+    required this.size,
+    this.pages,
+  });
+
+  factory CustomizedPageQrLocation.fromJson(Map<String, dynamic> json) =>
+      _$CustomizedPageQrLocationFromJson(json);
+
+  static const toJsonFactory = _$CustomizedPageQrLocationToJson;
+  Map<String, dynamic> toJson() => _$CustomizedPageQrLocationToJson(this);
+
+  @JsonKey(name: 'items', defaultValue: <QrLocation>[])
+  final List<QrLocation> items;
+  @JsonKey(name: 'total')
+  final dynamic total;
+  @JsonKey(name: 'page')
+  final dynamic page;
+  @JsonKey(name: 'size')
+  final dynamic size;
+  @JsonKey(name: 'pages')
+  final dynamic pages;
+  static const fromJsonFactory = _$CustomizedPageQrLocationFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is CustomizedPageQrLocation &&
+            (identical(other.items, items) ||
+                const DeepCollectionEquality().equals(other.items, items)) &&
+            (identical(other.total, total) ||
+                const DeepCollectionEquality().equals(other.total, total)) &&
+            (identical(other.page, page) ||
+                const DeepCollectionEquality().equals(other.page, page)) &&
+            (identical(other.size, size) ||
+                const DeepCollectionEquality().equals(other.size, size)) &&
+            (identical(other.pages, pages) ||
+                const DeepCollectionEquality().equals(other.pages, pages)));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(items) ^
+      const DeepCollectionEquality().hash(total) ^
+      const DeepCollectionEquality().hash(page) ^
+      const DeepCollectionEquality().hash(size) ^
+      const DeepCollectionEquality().hash(pages) ^
+      runtimeType.hashCode;
+}
+
+extension $CustomizedPageQrLocationExtension on CustomizedPageQrLocation {
+  CustomizedPageQrLocation copyWith({
+    List<QrLocation>? items,
+    dynamic total,
+    dynamic page,
+    dynamic size,
+    dynamic pages,
+  }) {
+    return CustomizedPageQrLocation(
+      items: items ?? this.items,
+      total: total ?? this.total,
+      page: page ?? this.page,
+      size: size ?? this.size,
+      pages: pages ?? this.pages,
+    );
+  }
+
+  CustomizedPageQrLocation copyWithWrapped({
+    Wrapped<List<QrLocation>>? items,
+    Wrapped<dynamic>? total,
+    Wrapped<dynamic>? page,
+    Wrapped<dynamic>? size,
+    Wrapped<dynamic>? pages,
+  }) {
+    return CustomizedPageQrLocation(
       items: (items != null ? items.value : this.items),
       total: (total != null ? total.value : this.total),
       page: (page != null ? page.value : this.page),
@@ -12960,6 +15481,129 @@ extension $PopupExtension on Popup {
 }
 
 @JsonSerializable(explicitToJson: true)
+class QrLocation {
+  const QrLocation({
+    required this.name,
+    required this.description,
+    required this.location,
+    required this.shops,
+    required this.id,
+    required this.createdDate,
+    required this.updatedDate,
+  });
+
+  factory QrLocation.fromJson(Map<String, dynamic> json) =>
+      _$QrLocationFromJson(json);
+
+  static const toJsonFactory = _$QrLocationToJson;
+  Map<String, dynamic> toJson() => _$QrLocationToJson(this);
+
+  @JsonKey(name: 'name')
+  final Object name;
+  @JsonKey(name: 'description')
+  final Object description;
+  @JsonKey(name: 'location')
+  final Location location;
+  @JsonKey(name: 'shops', defaultValue: <ShopPublicView>[])
+  final List<ShopPublicView> shops;
+  @JsonKey(name: 'id')
+  final String id;
+  @JsonKey(name: 'created_date')
+  final DateTime createdDate;
+  @JsonKey(name: 'updated_date')
+  final DateTime updatedDate;
+  static const fromJsonFactory = _$QrLocationFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is QrLocation &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.description, description) ||
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )) &&
+            (identical(other.location, location) ||
+                const DeepCollectionEquality().equals(
+                  other.location,
+                  location,
+                )) &&
+            (identical(other.shops, shops) ||
+                const DeepCollectionEquality().equals(other.shops, shops)) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.createdDate, createdDate) ||
+                const DeepCollectionEquality().equals(
+                  other.createdDate,
+                  createdDate,
+                )) &&
+            (identical(other.updatedDate, updatedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.updatedDate,
+                  updatedDate,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(name) ^
+      const DeepCollectionEquality().hash(description) ^
+      const DeepCollectionEquality().hash(location) ^
+      const DeepCollectionEquality().hash(shops) ^
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(createdDate) ^
+      const DeepCollectionEquality().hash(updatedDate) ^
+      runtimeType.hashCode;
+}
+
+extension $QrLocationExtension on QrLocation {
+  QrLocation copyWith({
+    Object? name,
+    Object? description,
+    Location? location,
+    List<ShopPublicView>? shops,
+    String? id,
+    DateTime? createdDate,
+    DateTime? updatedDate,
+  }) {
+    return QrLocation(
+      name: name ?? this.name,
+      description: description ?? this.description,
+      location: location ?? this.location,
+      shops: shops ?? this.shops,
+      id: id ?? this.id,
+      createdDate: createdDate ?? this.createdDate,
+      updatedDate: updatedDate ?? this.updatedDate,
+    );
+  }
+
+  QrLocation copyWithWrapped({
+    Wrapped<Object>? name,
+    Wrapped<Object>? description,
+    Wrapped<Location>? location,
+    Wrapped<List<ShopPublicView>>? shops,
+    Wrapped<String>? id,
+    Wrapped<DateTime>? createdDate,
+    Wrapped<DateTime>? updatedDate,
+  }) {
+    return QrLocation(
+      name: (name != null ? name.value : this.name),
+      description: (description != null ? description.value : this.description),
+      location: (location != null ? location.value : this.location),
+      shops: (shops != null ? shops.value : this.shops),
+      id: (id != null ? id.value : this.id),
+      createdDate: (createdDate != null ? createdDate.value : this.createdDate),
+      updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class RecipientInfo {
   const RecipientInfo({
     required this.name,
@@ -16081,6 +18725,96 @@ extension $TermAndConditionExtension on TermAndCondition {
 }
 
 @JsonSerializable(explicitToJson: true)
+class TermAndConditionPublicView {
+  const TermAndConditionPublicView({
+    required this.content,
+    required this.id,
+    required this.createdDate,
+    required this.updatedDate,
+  });
+
+  factory TermAndConditionPublicView.fromJson(Map<String, dynamic> json) =>
+      _$TermAndConditionPublicViewFromJson(json);
+
+  static const toJsonFactory = _$TermAndConditionPublicViewToJson;
+  Map<String, dynamic> toJson() => _$TermAndConditionPublicViewToJson(this);
+
+  @JsonKey(name: 'content')
+  final String content;
+  @JsonKey(name: 'id')
+  final String id;
+  @JsonKey(name: 'created_date')
+  final DateTime createdDate;
+  @JsonKey(name: 'updated_date')
+  final DateTime updatedDate;
+  static const fromJsonFactory = _$TermAndConditionPublicViewFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is TermAndConditionPublicView &&
+            (identical(other.content, content) ||
+                const DeepCollectionEquality().equals(
+                  other.content,
+                  content,
+                )) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.createdDate, createdDate) ||
+                const DeepCollectionEquality().equals(
+                  other.createdDate,
+                  createdDate,
+                )) &&
+            (identical(other.updatedDate, updatedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.updatedDate,
+                  updatedDate,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(content) ^
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(createdDate) ^
+      const DeepCollectionEquality().hash(updatedDate) ^
+      runtimeType.hashCode;
+}
+
+extension $TermAndConditionPublicViewExtension on TermAndConditionPublicView {
+  TermAndConditionPublicView copyWith({
+    String? content,
+    String? id,
+    DateTime? createdDate,
+    DateTime? updatedDate,
+  }) {
+    return TermAndConditionPublicView(
+      content: content ?? this.content,
+      id: id ?? this.id,
+      createdDate: createdDate ?? this.createdDate,
+      updatedDate: updatedDate ?? this.updatedDate,
+    );
+  }
+
+  TermAndConditionPublicView copyWithWrapped({
+    Wrapped<String>? content,
+    Wrapped<String>? id,
+    Wrapped<DateTime>? createdDate,
+    Wrapped<DateTime>? updatedDate,
+  }) {
+    return TermAndConditionPublicView(
+      content: (content != null ? content.value : this.content),
+      id: (id != null ? id.value : this.id),
+      createdDate: (createdDate != null ? createdDate.value : this.createdDate),
+      updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class UpdateBackOfficeUserInfo {
   const UpdateBackOfficeUserInfo({
     this.firstName,
@@ -18911,6 +21645,550 @@ List<enums.BannerStatus>? bannerStatusNullableListFromJson(
   return bannerStatus.map((e) => bannerStatusFromJson(e.toString())).toList();
 }
 
+String? campaignCampaignTypeNullableToJson(
+  enums.CampaignCampaignType? campaignCampaignType,
+) {
+  return campaignCampaignType?.value;
+}
+
+String? campaignCampaignTypeToJson(
+  enums.CampaignCampaignType campaignCampaignType,
+) {
+  return campaignCampaignType.value;
+}
+
+enums.CampaignCampaignType campaignCampaignTypeFromJson(
+  Object? campaignCampaignType, [
+  enums.CampaignCampaignType? defaultValue,
+]) {
+  return enums.CampaignCampaignType.values.firstWhereOrNull(
+        (e) => e.value == campaignCampaignType,
+      ) ??
+      defaultValue ??
+      enums.CampaignCampaignType.swaggerGeneratedUnknown;
+}
+
+enums.CampaignCampaignType? campaignCampaignTypeNullableFromJson(
+  Object? campaignCampaignType, [
+  enums.CampaignCampaignType? defaultValue,
+]) {
+  if (campaignCampaignType == null) {
+    return null;
+  }
+  return enums.CampaignCampaignType.values.firstWhereOrNull(
+        (e) => e.value == campaignCampaignType,
+      ) ??
+      defaultValue;
+}
+
+String campaignCampaignTypeExplodedListToJson(
+  List<enums.CampaignCampaignType>? campaignCampaignType,
+) {
+  return campaignCampaignType?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> campaignCampaignTypeListToJson(
+  List<enums.CampaignCampaignType>? campaignCampaignType,
+) {
+  if (campaignCampaignType == null) {
+    return [];
+  }
+
+  return campaignCampaignType.map((e) => e.value!).toList();
+}
+
+List<enums.CampaignCampaignType> campaignCampaignTypeListFromJson(
+  List? campaignCampaignType, [
+  List<enums.CampaignCampaignType>? defaultValue,
+]) {
+  if (campaignCampaignType == null) {
+    return defaultValue ?? [];
+  }
+
+  return campaignCampaignType
+      .map((e) => campaignCampaignTypeFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.CampaignCampaignType>? campaignCampaignTypeNullableListFromJson(
+  List? campaignCampaignType, [
+  List<enums.CampaignCampaignType>? defaultValue,
+]) {
+  if (campaignCampaignType == null) {
+    return defaultValue;
+  }
+
+  return campaignCampaignType
+      .map((e) => campaignCampaignTypeFromJson(e.toString()))
+      .toList();
+}
+
+String? campaignCompleteConditionNullableToJson(
+  enums.CampaignCompleteCondition? campaignCompleteCondition,
+) {
+  return campaignCompleteCondition?.value;
+}
+
+String? campaignCompleteConditionToJson(
+  enums.CampaignCompleteCondition campaignCompleteCondition,
+) {
+  return campaignCompleteCondition.value;
+}
+
+enums.CampaignCompleteCondition campaignCompleteConditionFromJson(
+  Object? campaignCompleteCondition, [
+  enums.CampaignCompleteCondition? defaultValue,
+]) {
+  return enums.CampaignCompleteCondition.values.firstWhereOrNull(
+        (e) => e.value == campaignCompleteCondition,
+      ) ??
+      defaultValue ??
+      enums.CampaignCompleteCondition.swaggerGeneratedUnknown;
+}
+
+enums.CampaignCompleteCondition? campaignCompleteConditionNullableFromJson(
+  Object? campaignCompleteCondition, [
+  enums.CampaignCompleteCondition? defaultValue,
+]) {
+  if (campaignCompleteCondition == null) {
+    return null;
+  }
+  return enums.CampaignCompleteCondition.values.firstWhereOrNull(
+        (e) => e.value == campaignCompleteCondition,
+      ) ??
+      defaultValue;
+}
+
+String campaignCompleteConditionExplodedListToJson(
+  List<enums.CampaignCompleteCondition>? campaignCompleteCondition,
+) {
+  return campaignCompleteCondition?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> campaignCompleteConditionListToJson(
+  List<enums.CampaignCompleteCondition>? campaignCompleteCondition,
+) {
+  if (campaignCompleteCondition == null) {
+    return [];
+  }
+
+  return campaignCompleteCondition.map((e) => e.value!).toList();
+}
+
+List<enums.CampaignCompleteCondition> campaignCompleteConditionListFromJson(
+  List? campaignCompleteCondition, [
+  List<enums.CampaignCompleteCondition>? defaultValue,
+]) {
+  if (campaignCompleteCondition == null) {
+    return defaultValue ?? [];
+  }
+
+  return campaignCompleteCondition
+      .map((e) => campaignCompleteConditionFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.CampaignCompleteCondition>?
+campaignCompleteConditionNullableListFromJson(
+  List? campaignCompleteCondition, [
+  List<enums.CampaignCompleteCondition>? defaultValue,
+]) {
+  if (campaignCompleteCondition == null) {
+    return defaultValue;
+  }
+
+  return campaignCompleteCondition
+      .map((e) => campaignCompleteConditionFromJson(e.toString()))
+      .toList();
+}
+
+String? campaignStatusNullableToJson(enums.CampaignStatus? campaignStatus) {
+  return campaignStatus?.value;
+}
+
+String? campaignStatusToJson(enums.CampaignStatus campaignStatus) {
+  return campaignStatus.value;
+}
+
+enums.CampaignStatus campaignStatusFromJson(
+  Object? campaignStatus, [
+  enums.CampaignStatus? defaultValue,
+]) {
+  return enums.CampaignStatus.values.firstWhereOrNull(
+        (e) => e.value == campaignStatus,
+      ) ??
+      defaultValue ??
+      enums.CampaignStatus.swaggerGeneratedUnknown;
+}
+
+enums.CampaignStatus? campaignStatusNullableFromJson(
+  Object? campaignStatus, [
+  enums.CampaignStatus? defaultValue,
+]) {
+  if (campaignStatus == null) {
+    return null;
+  }
+  return enums.CampaignStatus.values.firstWhereOrNull(
+        (e) => e.value == campaignStatus,
+      ) ??
+      defaultValue;
+}
+
+String campaignStatusExplodedListToJson(
+  List<enums.CampaignStatus>? campaignStatus,
+) {
+  return campaignStatus?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> campaignStatusListToJson(
+  List<enums.CampaignStatus>? campaignStatus,
+) {
+  if (campaignStatus == null) {
+    return [];
+  }
+
+  return campaignStatus.map((e) => e.value!).toList();
+}
+
+List<enums.CampaignStatus> campaignStatusListFromJson(
+  List? campaignStatus, [
+  List<enums.CampaignStatus>? defaultValue,
+]) {
+  if (campaignStatus == null) {
+    return defaultValue ?? [];
+  }
+
+  return campaignStatus
+      .map((e) => campaignStatusFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.CampaignStatus>? campaignStatusNullableListFromJson(
+  List? campaignStatus, [
+  List<enums.CampaignStatus>? defaultValue,
+]) {
+  if (campaignStatus == null) {
+    return defaultValue;
+  }
+
+  return campaignStatus
+      .map((e) => campaignStatusFromJson(e.toString()))
+      .toList();
+}
+
+String? campaignMissionMissionTypeNullableToJson(
+  enums.CampaignMissionMissionType? campaignMissionMissionType,
+) {
+  return campaignMissionMissionType?.value;
+}
+
+String? campaignMissionMissionTypeToJson(
+  enums.CampaignMissionMissionType campaignMissionMissionType,
+) {
+  return campaignMissionMissionType.value;
+}
+
+enums.CampaignMissionMissionType campaignMissionMissionTypeFromJson(
+  Object? campaignMissionMissionType, [
+  enums.CampaignMissionMissionType? defaultValue,
+]) {
+  return enums.CampaignMissionMissionType.values.firstWhereOrNull(
+        (e) => e.value == campaignMissionMissionType,
+      ) ??
+      defaultValue ??
+      enums.CampaignMissionMissionType.swaggerGeneratedUnknown;
+}
+
+enums.CampaignMissionMissionType? campaignMissionMissionTypeNullableFromJson(
+  Object? campaignMissionMissionType, [
+  enums.CampaignMissionMissionType? defaultValue,
+]) {
+  if (campaignMissionMissionType == null) {
+    return null;
+  }
+  return enums.CampaignMissionMissionType.values.firstWhereOrNull(
+        (e) => e.value == campaignMissionMissionType,
+      ) ??
+      defaultValue;
+}
+
+String campaignMissionMissionTypeExplodedListToJson(
+  List<enums.CampaignMissionMissionType>? campaignMissionMissionType,
+) {
+  return campaignMissionMissionType?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> campaignMissionMissionTypeListToJson(
+  List<enums.CampaignMissionMissionType>? campaignMissionMissionType,
+) {
+  if (campaignMissionMissionType == null) {
+    return [];
+  }
+
+  return campaignMissionMissionType.map((e) => e.value!).toList();
+}
+
+List<enums.CampaignMissionMissionType> campaignMissionMissionTypeListFromJson(
+  List? campaignMissionMissionType, [
+  List<enums.CampaignMissionMissionType>? defaultValue,
+]) {
+  if (campaignMissionMissionType == null) {
+    return defaultValue ?? [];
+  }
+
+  return campaignMissionMissionType
+      .map((e) => campaignMissionMissionTypeFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.CampaignMissionMissionType>?
+campaignMissionMissionTypeNullableListFromJson(
+  List? campaignMissionMissionType, [
+  List<enums.CampaignMissionMissionType>? defaultValue,
+]) {
+  if (campaignMissionMissionType == null) {
+    return defaultValue;
+  }
+
+  return campaignMissionMissionType
+      .map((e) => campaignMissionMissionTypeFromJson(e.toString()))
+      .toList();
+}
+
+String? campaignMissionStatusNullableToJson(
+  enums.CampaignMissionStatus? campaignMissionStatus,
+) {
+  return campaignMissionStatus?.value;
+}
+
+String? campaignMissionStatusToJson(
+  enums.CampaignMissionStatus campaignMissionStatus,
+) {
+  return campaignMissionStatus.value;
+}
+
+enums.CampaignMissionStatus campaignMissionStatusFromJson(
+  Object? campaignMissionStatus, [
+  enums.CampaignMissionStatus? defaultValue,
+]) {
+  return enums.CampaignMissionStatus.values.firstWhereOrNull(
+        (e) => e.value == campaignMissionStatus,
+      ) ??
+      defaultValue ??
+      enums.CampaignMissionStatus.swaggerGeneratedUnknown;
+}
+
+enums.CampaignMissionStatus? campaignMissionStatusNullableFromJson(
+  Object? campaignMissionStatus, [
+  enums.CampaignMissionStatus? defaultValue,
+]) {
+  if (campaignMissionStatus == null) {
+    return null;
+  }
+  return enums.CampaignMissionStatus.values.firstWhereOrNull(
+        (e) => e.value == campaignMissionStatus,
+      ) ??
+      defaultValue;
+}
+
+String campaignMissionStatusExplodedListToJson(
+  List<enums.CampaignMissionStatus>? campaignMissionStatus,
+) {
+  return campaignMissionStatus?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> campaignMissionStatusListToJson(
+  List<enums.CampaignMissionStatus>? campaignMissionStatus,
+) {
+  if (campaignMissionStatus == null) {
+    return [];
+  }
+
+  return campaignMissionStatus.map((e) => e.value!).toList();
+}
+
+List<enums.CampaignMissionStatus> campaignMissionStatusListFromJson(
+  List? campaignMissionStatus, [
+  List<enums.CampaignMissionStatus>? defaultValue,
+]) {
+  if (campaignMissionStatus == null) {
+    return defaultValue ?? [];
+  }
+
+  return campaignMissionStatus
+      .map((e) => campaignMissionStatusFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.CampaignMissionStatus>? campaignMissionStatusNullableListFromJson(
+  List? campaignMissionStatus, [
+  List<enums.CampaignMissionStatus>? defaultValue,
+]) {
+  if (campaignMissionStatus == null) {
+    return defaultValue;
+  }
+
+  return campaignMissionStatus
+      .map((e) => campaignMissionStatusFromJson(e.toString()))
+      .toList();
+}
+
+String? campaignTicketStatusNullableToJson(
+  enums.CampaignTicketStatus? campaignTicketStatus,
+) {
+  return campaignTicketStatus?.value;
+}
+
+String? campaignTicketStatusToJson(
+  enums.CampaignTicketStatus campaignTicketStatus,
+) {
+  return campaignTicketStatus.value;
+}
+
+enums.CampaignTicketStatus campaignTicketStatusFromJson(
+  Object? campaignTicketStatus, [
+  enums.CampaignTicketStatus? defaultValue,
+]) {
+  return enums.CampaignTicketStatus.values.firstWhereOrNull(
+        (e) => e.value == campaignTicketStatus,
+      ) ??
+      defaultValue ??
+      enums.CampaignTicketStatus.swaggerGeneratedUnknown;
+}
+
+enums.CampaignTicketStatus? campaignTicketStatusNullableFromJson(
+  Object? campaignTicketStatus, [
+  enums.CampaignTicketStatus? defaultValue,
+]) {
+  if (campaignTicketStatus == null) {
+    return null;
+  }
+  return enums.CampaignTicketStatus.values.firstWhereOrNull(
+        (e) => e.value == campaignTicketStatus,
+      ) ??
+      defaultValue;
+}
+
+String campaignTicketStatusExplodedListToJson(
+  List<enums.CampaignTicketStatus>? campaignTicketStatus,
+) {
+  return campaignTicketStatus?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> campaignTicketStatusListToJson(
+  List<enums.CampaignTicketStatus>? campaignTicketStatus,
+) {
+  if (campaignTicketStatus == null) {
+    return [];
+  }
+
+  return campaignTicketStatus.map((e) => e.value!).toList();
+}
+
+List<enums.CampaignTicketStatus> campaignTicketStatusListFromJson(
+  List? campaignTicketStatus, [
+  List<enums.CampaignTicketStatus>? defaultValue,
+]) {
+  if (campaignTicketStatus == null) {
+    return defaultValue ?? [];
+  }
+
+  return campaignTicketStatus
+      .map((e) => campaignTicketStatusFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.CampaignTicketStatus>? campaignTicketStatusNullableListFromJson(
+  List? campaignTicketStatus, [
+  List<enums.CampaignTicketStatus>? defaultValue,
+]) {
+  if (campaignTicketStatus == null) {
+    return defaultValue;
+  }
+
+  return campaignTicketStatus
+      .map((e) => campaignTicketStatusFromJson(e.toString()))
+      .toList();
+}
+
+String? campaignUserRoleRolesNullableToJson(
+  enums.CampaignUserRoleRoles? campaignUserRoleRoles,
+) {
+  return campaignUserRoleRoles?.value;
+}
+
+String? campaignUserRoleRolesToJson(
+  enums.CampaignUserRoleRoles campaignUserRoleRoles,
+) {
+  return campaignUserRoleRoles.value;
+}
+
+enums.CampaignUserRoleRoles campaignUserRoleRolesFromJson(
+  Object? campaignUserRoleRoles, [
+  enums.CampaignUserRoleRoles? defaultValue,
+]) {
+  return enums.CampaignUserRoleRoles.values.firstWhereOrNull(
+        (e) => e.value == campaignUserRoleRoles,
+      ) ??
+      defaultValue ??
+      enums.CampaignUserRoleRoles.swaggerGeneratedUnknown;
+}
+
+enums.CampaignUserRoleRoles? campaignUserRoleRolesNullableFromJson(
+  Object? campaignUserRoleRoles, [
+  enums.CampaignUserRoleRoles? defaultValue,
+]) {
+  if (campaignUserRoleRoles == null) {
+    return null;
+  }
+  return enums.CampaignUserRoleRoles.values.firstWhereOrNull(
+        (e) => e.value == campaignUserRoleRoles,
+      ) ??
+      defaultValue;
+}
+
+String campaignUserRoleRolesExplodedListToJson(
+  List<enums.CampaignUserRoleRoles>? campaignUserRoleRoles,
+) {
+  return campaignUserRoleRoles?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> campaignUserRoleRolesListToJson(
+  List<enums.CampaignUserRoleRoles>? campaignUserRoleRoles,
+) {
+  if (campaignUserRoleRoles == null) {
+    return [];
+  }
+
+  return campaignUserRoleRoles.map((e) => e.value!).toList();
+}
+
+List<enums.CampaignUserRoleRoles> campaignUserRoleRolesListFromJson(
+  List? campaignUserRoleRoles, [
+  List<enums.CampaignUserRoleRoles>? defaultValue,
+]) {
+  if (campaignUserRoleRoles == null) {
+    return defaultValue ?? [];
+  }
+
+  return campaignUserRoleRoles
+      .map((e) => campaignUserRoleRolesFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.CampaignUserRoleRoles>? campaignUserRoleRolesNullableListFromJson(
+  List? campaignUserRoleRoles, [
+  List<enums.CampaignUserRoleRoles>? defaultValue,
+]) {
+  if (campaignUserRoleRoles == null) {
+    return defaultValue;
+  }
+
+  return campaignUserRoleRoles
+      .map((e) => campaignUserRoleRolesFromJson(e.toString()))
+      .toList();
+}
+
 String? challengeStatusNullableToJson(enums.ChallengeStatus? challengeStatus) {
   return challengeStatus?.value;
 }
@@ -19223,6 +22501,356 @@ createBackOfficeUserInfoRolesNullableListFromJson(
 
   return createBackOfficeUserInfoRoles
       .map((e) => createBackOfficeUserInfoRolesFromJson(e.toString()))
+      .toList();
+}
+
+String? createOrUpdateCampaignMissionMissionTypeNullableToJson(
+  enums.CreateOrUpdateCampaignMissionMissionType?
+  createOrUpdateCampaignMissionMissionType,
+) {
+  return createOrUpdateCampaignMissionMissionType?.value;
+}
+
+String? createOrUpdateCampaignMissionMissionTypeToJson(
+  enums.CreateOrUpdateCampaignMissionMissionType
+  createOrUpdateCampaignMissionMissionType,
+) {
+  return createOrUpdateCampaignMissionMissionType.value;
+}
+
+enums.CreateOrUpdateCampaignMissionMissionType
+createOrUpdateCampaignMissionMissionTypeFromJson(
+  Object? createOrUpdateCampaignMissionMissionType, [
+  enums.CreateOrUpdateCampaignMissionMissionType? defaultValue,
+]) {
+  return enums.CreateOrUpdateCampaignMissionMissionType.values.firstWhereOrNull(
+        (e) => e.value == createOrUpdateCampaignMissionMissionType,
+      ) ??
+      defaultValue ??
+      enums.CreateOrUpdateCampaignMissionMissionType.swaggerGeneratedUnknown;
+}
+
+enums.CreateOrUpdateCampaignMissionMissionType?
+createOrUpdateCampaignMissionMissionTypeNullableFromJson(
+  Object? createOrUpdateCampaignMissionMissionType, [
+  enums.CreateOrUpdateCampaignMissionMissionType? defaultValue,
+]) {
+  if (createOrUpdateCampaignMissionMissionType == null) {
+    return null;
+  }
+  return enums.CreateOrUpdateCampaignMissionMissionType.values.firstWhereOrNull(
+        (e) => e.value == createOrUpdateCampaignMissionMissionType,
+      ) ??
+      defaultValue;
+}
+
+String createOrUpdateCampaignMissionMissionTypeExplodedListToJson(
+  List<enums.CreateOrUpdateCampaignMissionMissionType>?
+  createOrUpdateCampaignMissionMissionType,
+) {
+  return createOrUpdateCampaignMissionMissionType
+          ?.map((e) => e.value!)
+          .join(',') ??
+      '';
+}
+
+List<String> createOrUpdateCampaignMissionMissionTypeListToJson(
+  List<enums.CreateOrUpdateCampaignMissionMissionType>?
+  createOrUpdateCampaignMissionMissionType,
+) {
+  if (createOrUpdateCampaignMissionMissionType == null) {
+    return [];
+  }
+
+  return createOrUpdateCampaignMissionMissionType.map((e) => e.value!).toList();
+}
+
+List<enums.CreateOrUpdateCampaignMissionMissionType>
+createOrUpdateCampaignMissionMissionTypeListFromJson(
+  List? createOrUpdateCampaignMissionMissionType, [
+  List<enums.CreateOrUpdateCampaignMissionMissionType>? defaultValue,
+]) {
+  if (createOrUpdateCampaignMissionMissionType == null) {
+    return defaultValue ?? [];
+  }
+
+  return createOrUpdateCampaignMissionMissionType
+      .map(
+        (e) => createOrUpdateCampaignMissionMissionTypeFromJson(e.toString()),
+      )
+      .toList();
+}
+
+List<enums.CreateOrUpdateCampaignMissionMissionType>?
+createOrUpdateCampaignMissionMissionTypeNullableListFromJson(
+  List? createOrUpdateCampaignMissionMissionType, [
+  List<enums.CreateOrUpdateCampaignMissionMissionType>? defaultValue,
+]) {
+  if (createOrUpdateCampaignMissionMissionType == null) {
+    return defaultValue;
+  }
+
+  return createOrUpdateCampaignMissionMissionType
+      .map(
+        (e) => createOrUpdateCampaignMissionMissionTypeFromJson(e.toString()),
+      )
+      .toList();
+}
+
+String? createOrUpdateCampaignMissionStatusNullableToJson(
+  enums.CreateOrUpdateCampaignMissionStatus?
+  createOrUpdateCampaignMissionStatus,
+) {
+  return createOrUpdateCampaignMissionStatus?.value;
+}
+
+String? createOrUpdateCampaignMissionStatusToJson(
+  enums.CreateOrUpdateCampaignMissionStatus createOrUpdateCampaignMissionStatus,
+) {
+  return createOrUpdateCampaignMissionStatus.value;
+}
+
+enums.CreateOrUpdateCampaignMissionStatus
+createOrUpdateCampaignMissionStatusFromJson(
+  Object? createOrUpdateCampaignMissionStatus, [
+  enums.CreateOrUpdateCampaignMissionStatus? defaultValue,
+]) {
+  return enums.CreateOrUpdateCampaignMissionStatus.values.firstWhereOrNull(
+        (e) => e.value == createOrUpdateCampaignMissionStatus,
+      ) ??
+      defaultValue ??
+      enums.CreateOrUpdateCampaignMissionStatus.swaggerGeneratedUnknown;
+}
+
+enums.CreateOrUpdateCampaignMissionStatus?
+createOrUpdateCampaignMissionStatusNullableFromJson(
+  Object? createOrUpdateCampaignMissionStatus, [
+  enums.CreateOrUpdateCampaignMissionStatus? defaultValue,
+]) {
+  if (createOrUpdateCampaignMissionStatus == null) {
+    return null;
+  }
+  return enums.CreateOrUpdateCampaignMissionStatus.values.firstWhereOrNull(
+        (e) => e.value == createOrUpdateCampaignMissionStatus,
+      ) ??
+      defaultValue;
+}
+
+String createOrUpdateCampaignMissionStatusExplodedListToJson(
+  List<enums.CreateOrUpdateCampaignMissionStatus>?
+  createOrUpdateCampaignMissionStatus,
+) {
+  return createOrUpdateCampaignMissionStatus?.map((e) => e.value!).join(',') ??
+      '';
+}
+
+List<String> createOrUpdateCampaignMissionStatusListToJson(
+  List<enums.CreateOrUpdateCampaignMissionStatus>?
+  createOrUpdateCampaignMissionStatus,
+) {
+  if (createOrUpdateCampaignMissionStatus == null) {
+    return [];
+  }
+
+  return createOrUpdateCampaignMissionStatus.map((e) => e.value!).toList();
+}
+
+List<enums.CreateOrUpdateCampaignMissionStatus>
+createOrUpdateCampaignMissionStatusListFromJson(
+  List? createOrUpdateCampaignMissionStatus, [
+  List<enums.CreateOrUpdateCampaignMissionStatus>? defaultValue,
+]) {
+  if (createOrUpdateCampaignMissionStatus == null) {
+    return defaultValue ?? [];
+  }
+
+  return createOrUpdateCampaignMissionStatus
+      .map((e) => createOrUpdateCampaignMissionStatusFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.CreateOrUpdateCampaignMissionStatus>?
+createOrUpdateCampaignMissionStatusNullableListFromJson(
+  List? createOrUpdateCampaignMissionStatus, [
+  List<enums.CreateOrUpdateCampaignMissionStatus>? defaultValue,
+]) {
+  if (createOrUpdateCampaignMissionStatus == null) {
+    return defaultValue;
+  }
+
+  return createOrUpdateCampaignMissionStatus
+      .map((e) => createOrUpdateCampaignMissionStatusFromJson(e.toString()))
+      .toList();
+}
+
+String? createOrUpdateCampaignTicketStatusNullableToJson(
+  enums.CreateOrUpdateCampaignTicketStatus? createOrUpdateCampaignTicketStatus,
+) {
+  return createOrUpdateCampaignTicketStatus?.value;
+}
+
+String? createOrUpdateCampaignTicketStatusToJson(
+  enums.CreateOrUpdateCampaignTicketStatus createOrUpdateCampaignTicketStatus,
+) {
+  return createOrUpdateCampaignTicketStatus.value;
+}
+
+enums.CreateOrUpdateCampaignTicketStatus
+createOrUpdateCampaignTicketStatusFromJson(
+  Object? createOrUpdateCampaignTicketStatus, [
+  enums.CreateOrUpdateCampaignTicketStatus? defaultValue,
+]) {
+  return enums.CreateOrUpdateCampaignTicketStatus.values.firstWhereOrNull(
+        (e) => e.value == createOrUpdateCampaignTicketStatus,
+      ) ??
+      defaultValue ??
+      enums.CreateOrUpdateCampaignTicketStatus.swaggerGeneratedUnknown;
+}
+
+enums.CreateOrUpdateCampaignTicketStatus?
+createOrUpdateCampaignTicketStatusNullableFromJson(
+  Object? createOrUpdateCampaignTicketStatus, [
+  enums.CreateOrUpdateCampaignTicketStatus? defaultValue,
+]) {
+  if (createOrUpdateCampaignTicketStatus == null) {
+    return null;
+  }
+  return enums.CreateOrUpdateCampaignTicketStatus.values.firstWhereOrNull(
+        (e) => e.value == createOrUpdateCampaignTicketStatus,
+      ) ??
+      defaultValue;
+}
+
+String createOrUpdateCampaignTicketStatusExplodedListToJson(
+  List<enums.CreateOrUpdateCampaignTicketStatus>?
+  createOrUpdateCampaignTicketStatus,
+) {
+  return createOrUpdateCampaignTicketStatus?.map((e) => e.value!).join(',') ??
+      '';
+}
+
+List<String> createOrUpdateCampaignTicketStatusListToJson(
+  List<enums.CreateOrUpdateCampaignTicketStatus>?
+  createOrUpdateCampaignTicketStatus,
+) {
+  if (createOrUpdateCampaignTicketStatus == null) {
+    return [];
+  }
+
+  return createOrUpdateCampaignTicketStatus.map((e) => e.value!).toList();
+}
+
+List<enums.CreateOrUpdateCampaignTicketStatus>
+createOrUpdateCampaignTicketStatusListFromJson(
+  List? createOrUpdateCampaignTicketStatus, [
+  List<enums.CreateOrUpdateCampaignTicketStatus>? defaultValue,
+]) {
+  if (createOrUpdateCampaignTicketStatus == null) {
+    return defaultValue ?? [];
+  }
+
+  return createOrUpdateCampaignTicketStatus
+      .map((e) => createOrUpdateCampaignTicketStatusFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.CreateOrUpdateCampaignTicketStatus>?
+createOrUpdateCampaignTicketStatusNullableListFromJson(
+  List? createOrUpdateCampaignTicketStatus, [
+  List<enums.CreateOrUpdateCampaignTicketStatus>? defaultValue,
+]) {
+  if (createOrUpdateCampaignTicketStatus == null) {
+    return defaultValue;
+  }
+
+  return createOrUpdateCampaignTicketStatus
+      .map((e) => createOrUpdateCampaignTicketStatusFromJson(e.toString()))
+      .toList();
+}
+
+String? createOrUpdateCampaignUserRoleRolesNullableToJson(
+  enums.CreateOrUpdateCampaignUserRoleRoles?
+  createOrUpdateCampaignUserRoleRoles,
+) {
+  return createOrUpdateCampaignUserRoleRoles?.value;
+}
+
+String? createOrUpdateCampaignUserRoleRolesToJson(
+  enums.CreateOrUpdateCampaignUserRoleRoles createOrUpdateCampaignUserRoleRoles,
+) {
+  return createOrUpdateCampaignUserRoleRoles.value;
+}
+
+enums.CreateOrUpdateCampaignUserRoleRoles
+createOrUpdateCampaignUserRoleRolesFromJson(
+  Object? createOrUpdateCampaignUserRoleRoles, [
+  enums.CreateOrUpdateCampaignUserRoleRoles? defaultValue,
+]) {
+  return enums.CreateOrUpdateCampaignUserRoleRoles.values.firstWhereOrNull(
+        (e) => e.value == createOrUpdateCampaignUserRoleRoles,
+      ) ??
+      defaultValue ??
+      enums.CreateOrUpdateCampaignUserRoleRoles.swaggerGeneratedUnknown;
+}
+
+enums.CreateOrUpdateCampaignUserRoleRoles?
+createOrUpdateCampaignUserRoleRolesNullableFromJson(
+  Object? createOrUpdateCampaignUserRoleRoles, [
+  enums.CreateOrUpdateCampaignUserRoleRoles? defaultValue,
+]) {
+  if (createOrUpdateCampaignUserRoleRoles == null) {
+    return null;
+  }
+  return enums.CreateOrUpdateCampaignUserRoleRoles.values.firstWhereOrNull(
+        (e) => e.value == createOrUpdateCampaignUserRoleRoles,
+      ) ??
+      defaultValue;
+}
+
+String createOrUpdateCampaignUserRoleRolesExplodedListToJson(
+  List<enums.CreateOrUpdateCampaignUserRoleRoles>?
+  createOrUpdateCampaignUserRoleRoles,
+) {
+  return createOrUpdateCampaignUserRoleRoles?.map((e) => e.value!).join(',') ??
+      '';
+}
+
+List<String> createOrUpdateCampaignUserRoleRolesListToJson(
+  List<enums.CreateOrUpdateCampaignUserRoleRoles>?
+  createOrUpdateCampaignUserRoleRoles,
+) {
+  if (createOrUpdateCampaignUserRoleRoles == null) {
+    return [];
+  }
+
+  return createOrUpdateCampaignUserRoleRoles.map((e) => e.value!).toList();
+}
+
+List<enums.CreateOrUpdateCampaignUserRoleRoles>
+createOrUpdateCampaignUserRoleRolesListFromJson(
+  List? createOrUpdateCampaignUserRoleRoles, [
+  List<enums.CreateOrUpdateCampaignUserRoleRoles>? defaultValue,
+]) {
+  if (createOrUpdateCampaignUserRoleRoles == null) {
+    return defaultValue ?? [];
+  }
+
+  return createOrUpdateCampaignUserRoleRoles
+      .map((e) => createOrUpdateCampaignUserRoleRolesFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.CreateOrUpdateCampaignUserRoleRoles>?
+createOrUpdateCampaignUserRoleRolesNullableListFromJson(
+  List? createOrUpdateCampaignUserRoleRoles, [
+  List<enums.CreateOrUpdateCampaignUserRoleRoles>? defaultValue,
+]) {
+  if (createOrUpdateCampaignUserRoleRoles == null) {
+    return defaultValue;
+  }
+
+  return createOrUpdateCampaignUserRoleRoles
+      .map((e) => createOrUpdateCampaignUserRoleRolesFromJson(e.toString()))
       .toList();
 }
 

@@ -49,6 +49,116 @@ enum BannerStatus {
   const BannerStatus(this.value);
 }
 
+enum CampaignCampaignType {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('mission_walk')
+  missionWalk('mission_walk'),
+  @JsonValue('trip_walk')
+  tripWalk('trip_walk'),
+  @JsonValue('city_walk')
+  cityWalk('city_walk');
+
+  final String? value;
+
+  const CampaignCampaignType(this.value);
+}
+
+enum CampaignCompleteCondition {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('all_missions')
+  allMissions('all_missions'),
+  @JsonValue('all_required_missions')
+  allRequiredMissions('all_required_missions'),
+  @JsonValue('minimum_completed_missions')
+  minimumCompletedMissions('minimum_completed_missions');
+
+  final String? value;
+
+  const CampaignCompleteCondition(this.value);
+}
+
+enum CampaignStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('draft')
+  draft('draft'),
+  @JsonValue('publish')
+  publish('publish'),
+  @JsonValue('disactive')
+  disactive('disactive');
+
+  final String? value;
+
+  const CampaignStatus(this.value);
+}
+
+enum CampaignMissionMissionType {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('scan_qr_code')
+  scanQrCode('scan_qr_code'),
+  @JsonValue('question')
+  question('question');
+
+  final String? value;
+
+  const CampaignMissionMissionType(this.value);
+}
+
+enum CampaignMissionStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('draft')
+  draft('draft'),
+  @JsonValue('publish')
+  publish('publish'),
+  @JsonValue('disactive')
+  disactive('disactive');
+
+  final String? value;
+
+  const CampaignMissionStatus(this.value);
+}
+
+enum CampaignTicketStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('draft')
+  draft('draft'),
+  @JsonValue('publish')
+  publish('publish'),
+  @JsonValue('disactive')
+  disactive('disactive');
+
+  final String? value;
+
+  const CampaignTicketStatus(this.value);
+}
+
+enum CampaignUserRoleRoles {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('owner')
+  owner('owner'),
+  @JsonValue('manager')
+  manager('manager'),
+  @JsonValue('staff')
+  staff('staff');
+
+  final String? value;
+
+  const CampaignUserRoleRoles(this.value);
+}
+
 enum ChallengeStatus {
   @JsonValue(null)
   swaggerGeneratedUnknown(null),
@@ -113,6 +223,68 @@ enum CreateBackOfficeUserInfoRoles {
   final String? value;
 
   const CreateBackOfficeUserInfoRoles(this.value);
+}
+
+enum CreateOrUpdateCampaignMissionMissionType {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('scan_qr_code')
+  scanQrCode('scan_qr_code'),
+  @JsonValue('question')
+  question('question');
+
+  final String? value;
+
+  const CreateOrUpdateCampaignMissionMissionType(this.value);
+}
+
+enum CreateOrUpdateCampaignMissionStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('draft')
+  draft('draft'),
+  @JsonValue('publish')
+  publish('publish'),
+  @JsonValue('disactive')
+  disactive('disactive');
+
+  final String? value;
+
+  const CreateOrUpdateCampaignMissionStatus(this.value);
+}
+
+enum CreateOrUpdateCampaignTicketStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('draft')
+  draft('draft'),
+  @JsonValue('publish')
+  publish('publish'),
+  @JsonValue('disactive')
+  disactive('disactive');
+
+  final String? value;
+
+  const CreateOrUpdateCampaignTicketStatus(this.value);
+}
+
+enum CreateOrUpdateCampaignUserRoleRoles {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('owner')
+  owner('owner'),
+  @JsonValue('manager')
+  manager('manager'),
+  @JsonValue('staff')
+  staff('staff');
+
+  final String? value;
+
+  const CreateOrUpdateCampaignUserRoleRoles(this.value);
 }
 
 enum CreateOrUpdateHighlightStatus {

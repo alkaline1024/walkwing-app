@@ -211,6 +211,21 @@ Map<String, dynamic> _$BodyCreateBannerApiV1BackOfficeBannersPostToJson(
       'banner_image': instance.bannerImage,
     };
 
+BodyCreateCampaignApiV1BackOfficeCampaignsPost
+    _$BodyCreateCampaignApiV1BackOfficeCampaignsPostFromJson(
+            Map<String, dynamic> json) =>
+        BodyCreateCampaignApiV1BackOfficeCampaignsPost(
+          campaignData: json['campaign_data'] as String,
+          campaignImage: json['campaign_image'] as String,
+        );
+
+Map<String, dynamic> _$BodyCreateCampaignApiV1BackOfficeCampaignsPostToJson(
+        BodyCreateCampaignApiV1BackOfficeCampaignsPost instance) =>
+    <String, dynamic>{
+      'campaign_data': instance.campaignData,
+      'campaign_image': instance.campaignImage,
+    };
+
 BodyCreateChallengeApiV1BackOfficeChallengesPost
     _$BodyCreateChallengeApiV1BackOfficeChallengesPostFromJson(
             Map<String, dynamic> json) =>
@@ -307,6 +322,21 @@ Map<String, dynamic> _$BodyCreateProfileImageApiV1UsersProfileImagePostToJson(
       'profile_image': instance.profileImage,
     };
 
+BodyCreateQrLocationApiV1BackOfficeQrLocationsPost
+    _$BodyCreateQrLocationApiV1BackOfficeQrLocationsPostFromJson(
+            Map<String, dynamic> json) =>
+        BodyCreateQrLocationApiV1BackOfficeQrLocationsPost(
+          qrLocationData: json['qr_location_data'] as String,
+          locationImage: json['location_image'] as String?,
+        );
+
+Map<String, dynamic> _$BodyCreateQrLocationApiV1BackOfficeQrLocationsPostToJson(
+        BodyCreateQrLocationApiV1BackOfficeQrLocationsPost instance) =>
+    <String, dynamic>{
+      'qr_location_data': instance.qrLocationData,
+      'location_image': instance.locationImage,
+    };
+
 BodyCreateShopApiV1BackOfficeShopsPost
     _$BodyCreateShopApiV1BackOfficeShopsPostFromJson(
             Map<String, dynamic> json) =>
@@ -354,6 +384,22 @@ Map<String, dynamic> _$BodyUpdateBannerApiV1BackOfficeBannersBannerIdPutToJson(
       'banner_data': instance.bannerData,
       'banner_image': instance.bannerImage,
     };
+
+BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPut
+    _$BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPutFromJson(
+            Map<String, dynamic> json) =>
+        BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPut(
+          campaignData: json['campaign_data'] as String,
+          campaignImage: json['campaign_image'] as String?,
+        );
+
+Map<String, dynamic>
+    _$BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPutToJson(
+            BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPut instance) =>
+        <String, dynamic>{
+          'campaign_data': instance.campaignData,
+          'campaign_image': instance.campaignImage,
+        };
 
 BodyUpdateChallengeApiV1BackOfficeChallengesChallengeIdPut
     _$BodyUpdateChallengeApiV1BackOfficeChallengesChallengeIdPutFromJson(
@@ -441,6 +487,23 @@ Map<String, dynamic>
           'introduction_file': instance.introductionFile,
         };
 
+BodyUpdateQrLocationApiV1BackOfficeQrLocationsQrLocationIdPut
+    _$BodyUpdateQrLocationApiV1BackOfficeQrLocationsQrLocationIdPutFromJson(
+            Map<String, dynamic> json) =>
+        BodyUpdateQrLocationApiV1BackOfficeQrLocationsQrLocationIdPut(
+          qrLocationData: json['qr_location_data'] as String,
+          locationImage: json['location_image'] as String?,
+        );
+
+Map<String, dynamic>
+    _$BodyUpdateQrLocationApiV1BackOfficeQrLocationsQrLocationIdPutToJson(
+            BodyUpdateQrLocationApiV1BackOfficeQrLocationsQrLocationIdPut
+                instance) =>
+        <String, dynamic>{
+          'qr_location_data': instance.qrLocationData,
+          'location_image': instance.locationImage,
+        };
+
 BodyUpdateShopApiV1BackOfficeShopsShopIdPut
     _$BodyUpdateShopApiV1BackOfficeShopsShopIdPutFromJson(
             Map<String, dynamic> json) =>
@@ -488,6 +551,177 @@ Map<String, dynamic>
         <String, dynamic>{
           'popup_image': instance.popupImage,
         };
+
+Campaign _$CampaignFromJson(Map<String, dynamic> json) => Campaign(
+      name: json['name'] as Object,
+      description: json['description'] as Object,
+      campaignType: campaignCampaignTypeFromJson(json['campaign_type']),
+      location: Location.fromJson(json['location'] as Map<String, dynamic>),
+      registrationStartedDate:
+          DateTime.parse(json['registration_started_date'] as String),
+      registrationEndedDate:
+          DateTime.parse(json['registration_ended_date'] as String),
+      campaignStartedDate:
+          DateTime.parse(json['campaign_started_date'] as String),
+      campaignEndedDate: DateTime.parse(json['campaign_ended_date'] as String),
+      maximumParticipants: (json['maximum_participants'] as num).toInt(),
+      completeCondition:
+          campaignCompleteConditionFromJson(json['complete_condition']),
+      minimumCompletedMissions: json['minimum_completed_missions'],
+      campaignRewards: (json['campaign_rewards'] as List<dynamic>?)
+              ?.map((e) => CampaignReward.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          [],
+      status: campaignStatusFromJson(json['status']),
+      id: json['id'] as String,
+      createdDate: DateTime.parse(json['created_date'] as String),
+      updatedDate: DateTime.parse(json['updated_date'] as String),
+      createdBy:
+          BackOfficeUser.fromJson(json['created_by'] as Map<String, dynamic>),
+      updatedBy:
+          BackOfficeUser.fromJson(json['updated_by'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$CampaignToJson(Campaign instance) => <String, dynamic>{
+      'name': instance.name,
+      'description': instance.description,
+      'campaign_type': campaignCampaignTypeToJson(instance.campaignType),
+      'location': instance.location.toJson(),
+      'registration_started_date':
+          instance.registrationStartedDate.toIso8601String(),
+      'registration_ended_date':
+          instance.registrationEndedDate.toIso8601String(),
+      'campaign_started_date': instance.campaignStartedDate.toIso8601String(),
+      'campaign_ended_date': instance.campaignEndedDate.toIso8601String(),
+      'maximum_participants': instance.maximumParticipants,
+      'complete_condition':
+          campaignCompleteConditionToJson(instance.completeCondition),
+      'minimum_completed_missions': instance.minimumCompletedMissions,
+      'campaign_rewards':
+          instance.campaignRewards?.map((e) => e.toJson()).toList(),
+      'status': campaignStatusToJson(instance.status),
+      'id': instance.id,
+      'created_date': instance.createdDate.toIso8601String(),
+      'updated_date': instance.updatedDate.toIso8601String(),
+      'created_by': instance.createdBy.toJson(),
+      'updated_by': instance.updatedBy.toJson(),
+    };
+
+CampaignMission _$CampaignMissionFromJson(Map<String, dynamic> json) =>
+    CampaignMission(
+      name: json['name'] as Object,
+      description: json['description'] as Object,
+      missionType: campaignMissionMissionTypeFromJson(json['mission_type']),
+      isRequired: json['is_required'] as bool? ?? false,
+      qrLocation: json['qr_location'],
+      status: campaignMissionStatusFromJson(json['status']),
+      id: json['id'] as String,
+      createdDate: DateTime.parse(json['created_date'] as String),
+      updatedDate: DateTime.parse(json['updated_date'] as String),
+      campaign: Campaign.fromJson(json['campaign'] as Map<String, dynamic>),
+      order: (json['order'] as num).toInt(),
+    );
+
+Map<String, dynamic> _$CampaignMissionToJson(CampaignMission instance) =>
+    <String, dynamic>{
+      'name': instance.name,
+      'description': instance.description,
+      'mission_type': campaignMissionMissionTypeToJson(instance.missionType),
+      'is_required': instance.isRequired,
+      'qr_location': instance.qrLocation,
+      'status': campaignMissionStatusToJson(instance.status),
+      'id': instance.id,
+      'created_date': instance.createdDate.toIso8601String(),
+      'updated_date': instance.updatedDate.toIso8601String(),
+      'campaign': instance.campaign.toJson(),
+      'order': instance.order,
+    };
+
+CampaignReward _$CampaignRewardFromJson(Map<String, dynamic> json) =>
+    CampaignReward(
+      gashaponMachine: GashaponMachine.fromJson(
+          json['gashapon_machine'] as Map<String, dynamic>),
+      gashaponMachineRolls: (json['gashapon_machine_rolls'] as num).toInt(),
+    );
+
+Map<String, dynamic> _$CampaignRewardToJson(CampaignReward instance) =>
+    <String, dynamic>{
+      'gashapon_machine': instance.gashaponMachine.toJson(),
+      'gashapon_machine_rolls': instance.gashaponMachineRolls,
+    };
+
+CampaignTicket _$CampaignTicketFromJson(Map<String, dynamic> json) =>
+    CampaignTicket(
+      name: json['name'] as Object,
+      description: json['description'] as Object,
+      saleStartedDate: DateTime.parse(json['sale_started_date'] as String),
+      saleEndedDate: DateTime.parse(json['sale_ended_date'] as String),
+      salePrice: (json['sale_price'] as num).toInt(),
+      pointDiscount: json['point_discount'] == null
+          ? null
+          : CampaignTicketPointDiscount.fromJson(
+              json['point_discount'] as Map<String, dynamic>),
+      carbonPointDiscount: json['carbon_point_discount'] == null
+          ? null
+          : CampaignTicketPointDiscount.fromJson(
+              json['carbon_point_discount'] as Map<String, dynamic>),
+      status: campaignTicketStatusFromJson(json['status']),
+      id: json['id'] as String,
+      createdDate: DateTime.parse(json['created_date'] as String),
+      updatedDate: DateTime.parse(json['updated_date'] as String),
+    );
+
+Map<String, dynamic> _$CampaignTicketToJson(CampaignTicket instance) =>
+    <String, dynamic>{
+      'name': instance.name,
+      'description': instance.description,
+      'sale_started_date': instance.saleStartedDate.toIso8601String(),
+      'sale_ended_date': instance.saleEndedDate.toIso8601String(),
+      'sale_price': instance.salePrice,
+      'point_discount': instance.pointDiscount?.toJson(),
+      'carbon_point_discount': instance.carbonPointDiscount?.toJson(),
+      'status': campaignTicketStatusToJson(instance.status),
+      'id': instance.id,
+      'created_date': instance.createdDate.toIso8601String(),
+      'updated_date': instance.updatedDate.toIso8601String(),
+    };
+
+CampaignTicketPointDiscount _$CampaignTicketPointDiscountFromJson(
+        Map<String, dynamic> json) =>
+    CampaignTicketPointDiscount(
+      enabled: json['enabled'] as bool? ?? false,
+      requiredPoint: (json['required_point'] as num?)?.toInt(),
+      discountAmount: (json['discount_amount'] as num?)?.toInt(),
+    );
+
+Map<String, dynamic> _$CampaignTicketPointDiscountToJson(
+        CampaignTicketPointDiscount instance) =>
+    <String, dynamic>{
+      'enabled': instance.enabled,
+      'required_point': instance.requiredPoint,
+      'discount_amount': instance.discountAmount,
+    };
+
+CampaignUserRole _$CampaignUserRoleFromJson(Map<String, dynamic> json) =>
+    CampaignUserRole(
+      roles: campaignUserRoleRolesListFromJson(json['roles'] as List?),
+      backOfficeUser: BackOfficeUser.fromJson(
+          json['back_office_user'] as Map<String, dynamic>),
+      id: json['id'] as String,
+      createdDate: DateTime.parse(json['created_date'] as String),
+      updatedDate: DateTime.parse(json['updated_date'] as String),
+      campaign: Campaign.fromJson(json['campaign'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$CampaignUserRoleToJson(CampaignUserRole instance) =>
+    <String, dynamic>{
+      'roles': campaignUserRoleRolesListToJson(instance.roles),
+      'back_office_user': instance.backOfficeUser.toJson(),
+      'id': instance.id,
+      'created_date': instance.createdDate.toIso8601String(),
+      'updated_date': instance.updatedDate.toIso8601String(),
+      'campaign': instance.campaign.toJson(),
+    };
 
 Challenge _$ChallengeFromJson(Map<String, dynamic> json) => Challenge(
       name: json['name'] as Object,
@@ -794,6 +1028,77 @@ Map<String, dynamic> _$CreateGashaponRewardToJson(
       'stock_amount': instance.stockAmount,
     };
 
+CreateOrUpdateCampaignMission _$CreateOrUpdateCampaignMissionFromJson(
+        Map<String, dynamic> json) =>
+    CreateOrUpdateCampaignMission(
+      name: json['name'] as Object,
+      description: json['description'] as Object,
+      missionType: createOrUpdateCampaignMissionMissionTypeFromJson(
+          json['mission_type']),
+      isRequired: json['is_required'] as bool? ?? false,
+      qrLocation: json['qr_location'],
+      status: createOrUpdateCampaignMissionStatusFromJson(json['status']),
+    );
+
+Map<String, dynamic> _$CreateOrUpdateCampaignMissionToJson(
+        CreateOrUpdateCampaignMission instance) =>
+    <String, dynamic>{
+      'name': instance.name,
+      'description': instance.description,
+      'mission_type':
+          createOrUpdateCampaignMissionMissionTypeToJson(instance.missionType),
+      'is_required': instance.isRequired,
+      'qr_location': instance.qrLocation,
+      'status': createOrUpdateCampaignMissionStatusToJson(instance.status),
+    };
+
+CreateOrUpdateCampaignTicket _$CreateOrUpdateCampaignTicketFromJson(
+        Map<String, dynamic> json) =>
+    CreateOrUpdateCampaignTicket(
+      name: json['name'] as Object,
+      description: json['description'] as Object,
+      saleStartedDate: DateTime.parse(json['sale_started_date'] as String),
+      saleEndedDate: DateTime.parse(json['sale_ended_date'] as String),
+      salePrice: (json['sale_price'] as num).toInt(),
+      pointDiscount: json['point_discount'] == null
+          ? null
+          : CampaignTicketPointDiscount.fromJson(
+              json['point_discount'] as Map<String, dynamic>),
+      carbonPointDiscount: json['carbon_point_discount'] == null
+          ? null
+          : CampaignTicketPointDiscount.fromJson(
+              json['carbon_point_discount'] as Map<String, dynamic>),
+      status: createOrUpdateCampaignTicketStatusFromJson(json['status']),
+    );
+
+Map<String, dynamic> _$CreateOrUpdateCampaignTicketToJson(
+        CreateOrUpdateCampaignTicket instance) =>
+    <String, dynamic>{
+      'name': instance.name,
+      'description': instance.description,
+      'sale_started_date': instance.saleStartedDate.toIso8601String(),
+      'sale_ended_date': instance.saleEndedDate.toIso8601String(),
+      'sale_price': instance.salePrice,
+      'point_discount': instance.pointDiscount?.toJson(),
+      'carbon_point_discount': instance.carbonPointDiscount?.toJson(),
+      'status': createOrUpdateCampaignTicketStatusToJson(instance.status),
+    };
+
+CreateOrUpdateCampaignUserRole _$CreateOrUpdateCampaignUserRoleFromJson(
+        Map<String, dynamic> json) =>
+    CreateOrUpdateCampaignUserRole(
+      roles: createOrUpdateCampaignUserRoleRolesListFromJson(
+          json['roles'] as List?),
+      backOfficeUser: json['back_office_user'] as String,
+    );
+
+Map<String, dynamic> _$CreateOrUpdateCampaignUserRoleToJson(
+        CreateOrUpdateCampaignUserRole instance) =>
+    <String, dynamic>{
+      'roles': createOrUpdateCampaignUserRoleRolesListToJson(instance.roles),
+      'back_office_user': instance.backOfficeUser,
+    };
+
 CreateOrUpdateHighlight _$CreateOrUpdateHighlightFromJson(
         Map<String, dynamic> json) =>
     CreateOrUpdateHighlight(
@@ -957,6 +1262,29 @@ Map<String, dynamic> _$CustomizedPageBannerToJson(
       'pages': instance.pages,
     };
 
+CustomizedPageCampaign _$CustomizedPageCampaignFromJson(
+        Map<String, dynamic> json) =>
+    CustomizedPageCampaign(
+      items: (json['items'] as List<dynamic>?)
+              ?.map((e) => Campaign.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          [],
+      total: json['total'],
+      page: json['page'],
+      size: json['size'],
+      pages: json['pages'],
+    );
+
+Map<String, dynamic> _$CustomizedPageCampaignToJson(
+        CustomizedPageCampaign instance) =>
+    <String, dynamic>{
+      'items': instance.items.map((e) => e.toJson()).toList(),
+      'total': instance.total,
+      'page': instance.page,
+      'size': instance.size,
+      'pages': instance.pages,
+    };
+
 CustomizedPageChallengeTeamMember _$CustomizedPageChallengeTeamMemberFromJson(
         Map<String, dynamic> json) =>
     CustomizedPageChallengeTeamMember(
@@ -1088,6 +1416,29 @@ CustomizedPageIntroduction _$CustomizedPageIntroductionFromJson(
 
 Map<String, dynamic> _$CustomizedPageIntroductionToJson(
         CustomizedPageIntroduction instance) =>
+    <String, dynamic>{
+      'items': instance.items.map((e) => e.toJson()).toList(),
+      'total': instance.total,
+      'page': instance.page,
+      'size': instance.size,
+      'pages': instance.pages,
+    };
+
+CustomizedPageQrLocation _$CustomizedPageQrLocationFromJson(
+        Map<String, dynamic> json) =>
+    CustomizedPageQrLocation(
+      items: (json['items'] as List<dynamic>?)
+              ?.map((e) => QrLocation.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          [],
+      total: json['total'],
+      page: json['page'],
+      size: json['size'],
+      pages: json['pages'],
+    );
+
+Map<String, dynamic> _$CustomizedPageQrLocationToJson(
+        CustomizedPageQrLocation instance) =>
     <String, dynamic>{
       'items': instance.items.map((e) => e.toJson()).toList(),
       'total': instance.total,
@@ -1748,6 +2099,30 @@ Map<String, dynamic> _$PopupToJson(Popup instance) => <String, dynamic>{
       'updated_by': instance.updatedBy.toJson(),
     };
 
+QrLocation _$QrLocationFromJson(Map<String, dynamic> json) => QrLocation(
+      name: json['name'] as Object,
+      description: json['description'] as Object,
+      location: Location.fromJson(json['location'] as Map<String, dynamic>),
+      shops: (json['shops'] as List<dynamic>?)
+              ?.map((e) => ShopPublicView.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          [],
+      id: json['id'] as String,
+      createdDate: DateTime.parse(json['created_date'] as String),
+      updatedDate: DateTime.parse(json['updated_date'] as String),
+    );
+
+Map<String, dynamic> _$QrLocationToJson(QrLocation instance) =>
+    <String, dynamic>{
+      'name': instance.name,
+      'description': instance.description,
+      'location': instance.location.toJson(),
+      'shops': instance.shops.map((e) => e.toJson()).toList(),
+      'id': instance.id,
+      'created_date': instance.createdDate.toIso8601String(),
+      'updated_date': instance.updatedDate.toIso8601String(),
+    };
+
 RecipientInfo _$RecipientInfoFromJson(Map<String, dynamic> json) =>
     RecipientInfo(
       name: json['name'] as String,
@@ -2303,6 +2678,24 @@ Map<String, dynamic> _$TermAndConditionToJson(TermAndCondition instance) =>
       'updated_date': instance.updatedDate.toIso8601String(),
       'created_by': instance.createdBy.toJson(),
       'updated_by': instance.updatedBy.toJson(),
+    };
+
+TermAndConditionPublicView _$TermAndConditionPublicViewFromJson(
+        Map<String, dynamic> json) =>
+    TermAndConditionPublicView(
+      content: json['content'] as String,
+      id: json['id'] as String,
+      createdDate: DateTime.parse(json['created_date'] as String),
+      updatedDate: DateTime.parse(json['updated_date'] as String),
+    );
+
+Map<String, dynamic> _$TermAndConditionPublicViewToJson(
+        TermAndConditionPublicView instance) =>
+    <String, dynamic>{
+      'content': instance.content,
+      'id': instance.id,
+      'created_date': instance.createdDate.toIso8601String(),
+      'updated_date': instance.updatedDate.toIso8601String(),
     };
 
 UpdateBackOfficeUserInfo _$UpdateBackOfficeUserInfoFromJson(
