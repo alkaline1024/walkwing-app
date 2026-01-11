@@ -2,20 +2,17 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/shop_items_controller.dart';
 import 'package:walkwing/app/data/models/shop_models.dart';
-import 'package:walkwing/app/swagger_generated_code/walkwingapi.enums.swagger.dart'
-    as enums;
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 import 'package:walkwing/app/utils/number_utis.dart';
+import 'package:walkwing/app/utils/social_media_utils.dart';
 import 'package:walkwing/l10n/l10n.dart';
-
-export 'shop_items_page.dart';
 
 class ShopItemsPage extends GetView<ShopItemsController> {
   const ShopItemsPage({super.key});
@@ -215,8 +212,8 @@ class _SocialMediaChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: () => _showMediaDialog(context),
+    return GestureDetector(
+      onTap: () => openSocialMediaApp(media),
       child: Container(
         constraints: const BoxConstraints(maxWidth: 220),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
@@ -232,8 +229,8 @@ class _SocialMediaChip extends StatelessWidget {
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
-                  _iconForType(media.type),
+                FaIcon(
+                  faIconForType(media.type),
                   size: 18,
                   color: Colors.white,
                 ),
@@ -263,108 +260,6 @@ class _SocialMediaChip extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  void _showMediaDialog(BuildContext context) {
-    showDialog<void>(
-      context: context,
-      builder: (dialogContext) {
-        final dialogL10n = dialogContext.l10n;
-        return AlertDialog(
-          backgroundColor: const Color(0xFF101518),
-          title: Row(
-            children: [
-              Icon(_iconForType(media.type), color: Colors.white),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  media.name,
-                  style: const TextStyle(color: Colors.white),
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-            ],
-          ),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                dialogL10n.url,
-                style: const TextStyle(
-                  color: Colors.white70,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(height: 6),
-              TextButton(
-                style: TextButton.styleFrom(
-                  foregroundColor: Colors.greenAccent,
-                  padding: EdgeInsets.zero,
-                  alignment: Alignment.centerLeft,
-                ),
-                onPressed: () async {
-                  await Clipboard.setData(ClipboardData(text: media.url));
-                  if (dialogContext.mounted) {
-                    Navigator.of(dialogContext).pop();
-                    Get.snackbar(
-                      dialogL10n.success,
-                      dialogL10n.copySuccess,
-                      snackPosition: SnackPosition.BOTTOM,
-                      backgroundColor: context.theme.colorScheme.primary,
-                      colorText: context.theme.colorScheme.surface,
-                      margin: const EdgeInsets.all(12),
-                    );
-                  }
-                },
-                child: Text(
-                  media.url,
-                  style: const TextStyle(
-                    decoration: TextDecoration.underline,
-                  ),
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-            ],
-          ),
-          actions: [
-            ElevatedButton(
-              onPressed: () => Navigator.of(dialogContext).pop(),
-              child: Text(
-                dialogL10n.close,
-                style: TextStyle(
-                  color: context.theme.colorScheme.onSurface,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w400,
-                ),
-              ),
-            ),
-          ],
-        );
-      },
-    );
-  }
-}
-
-IconData _iconForType(enums.SocialMediaType type) {
-  switch (type) {
-    case enums.SocialMediaType.email:
-      return LucideIcons.mail;
-    case enums.SocialMediaType.phone:
-      return LucideIcons.phone;
-    case enums.SocialMediaType.x:
-      return Icons.alternate_email;
-    case enums.SocialMediaType.tiktok:
-      return Icons.music_note;
-    case enums.SocialMediaType.facebook:
-      return Icons.facebook;
-    case enums.SocialMediaType.line:
-      return Icons.chat;
-    case enums.SocialMediaType.instagram:
-      return Icons.camera_alt;
-    case enums.SocialMediaType.other:
-    case enums.SocialMediaType.swaggerGeneratedUnknown:
-      return Icons.link;
   }
 }
 
