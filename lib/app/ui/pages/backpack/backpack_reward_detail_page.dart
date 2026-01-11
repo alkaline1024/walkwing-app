@@ -9,6 +9,7 @@ import 'package:walkwing/app/data/models/backpack_models.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
+import 'package:walkwing/app/ui/widgets/expire_countdown.dart';
 import 'package:walkwing/app/utils/date_utils.dart';
 import 'package:walkwing/app/utils/result.dart';
 
@@ -576,14 +577,14 @@ class BackpackRewardDetailPage extends GetView<BackpackController> {
             ),
             color: context.theme.colorScheme.surface,
           ),
-          child: Text(
-            reward.redeemCodeExpiredDate != null
-                ? 'Within ${_formatDateWithTime(reward.redeemCodeExpiredDate!)}'
-                : 'No expiration date',
-            style: context.theme.textTheme.titleLarge?.copyWith(
-              color: context.theme.colorScheme.onSurface,
-            ),
-          ),
+          child: reward.redeemCodeExpiredDate != null
+              ? ExpireCountdown(expiredAt: reward.redeemCodeExpiredDate!)
+              : Text(
+                  'No expiration date',
+                  style: context.theme.textTheme.titleLarge?.copyWith(
+                    color: context.theme.colorScheme.onSurface,
+                  ),
+                ),
         ),
       ];
     }

@@ -11,6 +11,7 @@ import 'package:walkwing/app/data/models/shop_models.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.enums.swagger.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
+import 'package:walkwing/app/ui/widgets/expire_countdown.dart';
 import 'package:walkwing/app/utils/date_utils.dart';
 import 'package:walkwing/app/utils/result.dart';
 
@@ -576,14 +577,14 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
             ),
             color: context.theme.colorScheme.surface,
           ),
-          child: Text(
-            item.redeemCodeExpiredDate != null
-                ? 'Within ${_formatDateWithTime(item.redeemCodeExpiredDate!)}'
-                : 'No expiration date',
-            style: context.theme.textTheme.titleLarge?.copyWith(
-              color: context.theme.colorScheme.onSurface,
-            ),
-          ),
+          child: item.redeemCodeExpiredDate != null
+              ? ExpireCountdown(expiredAt: item.redeemCodeExpiredDate!)
+              : Text(
+                  'No expiration date',
+                  style: context.theme.textTheme.titleLarge?.copyWith(
+                    color: context.theme.colorScheme.onSurface,
+                  ),
+                ),
         ),
       ];
     }
