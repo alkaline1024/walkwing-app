@@ -795,14 +795,16 @@ enum SocialMediaType {
   phone('phone'),
   @JsonValue('x')
   x('x'),
+  @JsonValue('line')
+  line('line'),
   @JsonValue('tiktok')
   tiktok('tiktok'),
   @JsonValue('facebook')
   facebook('facebook'),
-  @JsonValue('line')
-  line('line'),
   @JsonValue('instagram')
   instagram('instagram'),
+  @JsonValue('website')
+  website('website'),
   @JsonValue('other')
   other('other');
 

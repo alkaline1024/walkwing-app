@@ -7,9 +7,11 @@ import 'package:get/get.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/shop_items_controller.dart';
 import 'package:walkwing/app/data/models/shop_models.dart';
+import 'package:walkwing/app/data/services/external_link_service.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
+import 'package:walkwing/app/utils/api_url_helper.dart';
 import 'package:walkwing/app/utils/number_utis.dart';
 import 'package:walkwing/app/utils/social_media_utils.dart';
 import 'package:walkwing/l10n/l10n.dart';
@@ -213,7 +215,7 @@ class _SocialMediaChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () => openSocialMediaApp(media),
+      onTap: () => ExternalLinkService().openSocialMediaApp(media),
       child: Container(
         constraints: const BoxConstraints(maxWidth: 220),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
@@ -263,17 +265,20 @@ class _SocialMediaChip extends StatelessWidget {
   }
 }
 
-class _ItemCatalogsButton extends StatelessWidget {
+class _ItemCatalogsButton extends GetView<ShopItemsController> {
   const _ItemCatalogsButton();
 
   @override
   Widget build(BuildContext context) {
+    if (!(controller.shop?.apiModel.hasShopItemCatalog ?? false)) {
+      return const SizedBox.shrink();
+    }
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.symmetric(vertical: 8),
       child: ElevatedButton(
         onPressed: () {
-          // TODO(cotton): Implement item catalogs functionality
+          controller.navigateToItemCatalogsPage();
         },
         style: ElevatedButton.styleFrom(
           backgroundColor: const Color(0xFF01DF71),

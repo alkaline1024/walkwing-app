@@ -2407,6 +2407,7 @@ ShopPublicView _$ShopPublicViewFromJson(Map<String, dynamic> json) =>
       id: json['id'] as String,
       createdDate: DateTime.parse(json['created_date'] as String),
       updatedDate: DateTime.parse(json['updated_date'] as String),
+      hasShopItemCatalog: json['has_shop_item_catalog'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$ShopPublicViewToJson(ShopPublicView instance) =>
@@ -2420,6 +2421,7 @@ Map<String, dynamic> _$ShopPublicViewToJson(ShopPublicView instance) =>
       'id': instance.id,
       'created_date': instance.createdDate.toIso8601String(),
       'updated_date': instance.updatedDate.toIso8601String(),
+      'has_shop_item_catalog': instance.hasShopItemCatalog,
     };
 
 ShopUserRole _$ShopUserRoleFromJson(Map<String, dynamic> json) => ShopUserRole(

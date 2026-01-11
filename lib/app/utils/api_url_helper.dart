@@ -17,6 +17,13 @@ class ApiUrlHelper {
     return '${AppInformation.apiURI}/api/v1/shops/$shopId/shop-image';
   }
 
+  /// Constructs the shop catalog URL using the same pattern as the chopper API
+  ///
+  /// The chopper API uses: '/api/v1/shops/${shopId}/shop-catalog'
+  static String getShopCatalogUrl(String shopId) {
+    return '${AppInformation.apiURI}/api/v1/shops/$shopId/shop-item-catalog';
+  }
+
   /// Constructs the user profile image URL using the same pattern as the chopper API
   ///
   /// The chopper API uses: '/api/v1/users/${userId}/profile-image'

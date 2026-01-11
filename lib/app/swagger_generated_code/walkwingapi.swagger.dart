@@ -17120,6 +17120,7 @@ class ShopPublicView {
     required this.id,
     required this.createdDate,
     required this.updatedDate,
+    this.hasShopItemCatalog,
   });
 
   factory ShopPublicView.fromJson(Map<String, dynamic> json) =>
@@ -17154,6 +17155,8 @@ class ShopPublicView {
   final DateTime createdDate;
   @JsonKey(name: 'updated_date')
   final DateTime updatedDate;
+  @JsonKey(name: 'has_shop_item_catalog', defaultValue: false)
+  final bool? hasShopItemCatalog;
   static const fromJsonFactory = _$ShopPublicViewFromJson;
 
   @override
@@ -17195,6 +17198,11 @@ class ShopPublicView {
                 const DeepCollectionEquality().equals(
                   other.updatedDate,
                   updatedDate,
+                )) &&
+            (identical(other.hasShopItemCatalog, hasShopItemCatalog) ||
+                const DeepCollectionEquality().equals(
+                  other.hasShopItemCatalog,
+                  hasShopItemCatalog,
                 )));
   }
 
@@ -17212,6 +17220,7 @@ class ShopPublicView {
       const DeepCollectionEquality().hash(id) ^
       const DeepCollectionEquality().hash(createdDate) ^
       const DeepCollectionEquality().hash(updatedDate) ^
+      const DeepCollectionEquality().hash(hasShopItemCatalog) ^
       runtimeType.hashCode;
 }
 
@@ -17226,6 +17235,7 @@ extension $ShopPublicViewExtension on ShopPublicView {
     String? id,
     DateTime? createdDate,
     DateTime? updatedDate,
+    bool? hasShopItemCatalog,
   }) {
     return ShopPublicView(
       name: name ?? this.name,
@@ -17237,6 +17247,7 @@ extension $ShopPublicViewExtension on ShopPublicView {
       id: id ?? this.id,
       createdDate: createdDate ?? this.createdDate,
       updatedDate: updatedDate ?? this.updatedDate,
+      hasShopItemCatalog: hasShopItemCatalog ?? this.hasShopItemCatalog,
     );
   }
 
@@ -17250,6 +17261,7 @@ extension $ShopPublicViewExtension on ShopPublicView {
     Wrapped<String>? id,
     Wrapped<DateTime>? createdDate,
     Wrapped<DateTime>? updatedDate,
+    Wrapped<bool?>? hasShopItemCatalog,
   }) {
     return ShopPublicView(
       name: (name != null ? name.value : this.name),
@@ -17263,6 +17275,9 @@ extension $ShopPublicViewExtension on ShopPublicView {
       id: (id != null ? id.value : this.id),
       createdDate: (createdDate != null ? createdDate.value : this.createdDate),
       updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
+      hasShopItemCatalog: (hasShopItemCatalog != null
+          ? hasShopItemCatalog.value
+          : this.hasShopItemCatalog),
     );
   }
 }

@@ -3,6 +3,7 @@ import 'package:walkwing/app/data/models/shop_models.dart';
 import 'package:walkwing/app/data/repositories/shop_repository.dart';
 import 'package:walkwing/app/data/repositories/wallet_repository.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
+import 'package:walkwing/app/utils/api_url_helper.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
@@ -93,6 +94,13 @@ class ShopItemsController extends GetxController {
 
   void navigateToItemDetail(ShopItemModel item) {
     Get.toNamed(AppRoutes.SHOP_ITEM_DETAIL, arguments: item);
+  }
+
+  void navigateToItemCatalogsPage() {
+    Get.toNamed(
+      AppRoutes.PDF_FROM_URL,
+      arguments: ApiUrlHelper.getShopCatalogUrl(shop!.apiModel.id),
+    );
   }
 
   // Getters for UI

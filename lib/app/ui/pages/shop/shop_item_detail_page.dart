@@ -264,8 +264,8 @@ class _BalanceAndCost extends GetView<ShopItemDetailController> {
                 ),
                 TextSpan(
                   text: controller.itemCarbonPrice > 0
-                      ? '${formatCarbonPoint(controller.userCarbonBalance.value)}'
-                      : '${formatWalkWingPoint(controller.userPointBalance.value)}',
+                      ? formatCarbonPoint(controller.userCarbonBalance.value)
+                      : formatWalkWingPoint(controller.userPointBalance.value),
                   style: TextStyle(
                     color: context.theme.colorScheme.primary,
                     fontSize: 14,
