@@ -161,10 +161,10 @@ abstract class BackpackGashaponRewardModel with _$BackpackGashaponRewardModel {
   /// Factory to create from API model and compute image URL
   factory BackpackGashaponRewardModel.fromApiModel(
       UserGashaponRewardPublicView apiModel) {
-    final rewardId = apiModel.gashaponReward.id;
+    final gashaponItemId = apiModel.gashaponReward.gashaponItem.id;
     return BackpackGashaponRewardModel(
       apiModel: apiModel,
-      imageUrl: ApiUrlHelper.getGashaponItemImageUrl(rewardId),
+      imageUrl: ApiUrlHelper.getGashaponItemImageUrl(gashaponItemId),
     );
   }
 }

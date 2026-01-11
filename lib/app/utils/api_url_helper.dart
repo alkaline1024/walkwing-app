@@ -54,9 +54,9 @@ class ApiUrlHelper {
 
   /// Constructs the gashapon item image URL using the same pattern as the chopper API
   ///
-  /// The chopper API uses: '/api/v1/back-office/gashapon-items/${gashaponItemId}/gashapon-item-image'
+  /// The chopper API uses: '/api/v1/gashapon-items/${gashaponItemId}/gashapon-item-image'
   static String getGashaponItemImageUrl(String gashaponItemId) {
-    return '${AppInformation.apiURI}/api/v1/back-office/gashapon-items/$gashaponItemId/gashapon-item-image';
+    return '${AppInformation.apiURI}/api/v1/gashapon-items/$gashaponItemId/gashapon-item-image';
   }
 
   /// Generic method to construct any API URL with path parameters
