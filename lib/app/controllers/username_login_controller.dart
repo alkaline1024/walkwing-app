@@ -39,6 +39,33 @@ class UsernameLoginController extends GetxController {
     return result;
   }
 
+  Future<Result<void>> loginWithApple({
+    required String identityToken,
+    String? authorizationCode,
+    String? appleUserId,
+    String? email,
+    String? fullName,
+  }) async {
+    isLoading.value = true;
+
+    final result = await _authRepository.loginWithApple(
+      identityToken: identityToken,
+      authorizationCode: authorizationCode,
+      appleUserId: appleUserId,
+      email: email,
+      fullName: fullName,
+    );
+
+    isLoading.value = false;
+
+    if (result is Error<void>) {
+      final detail = extractErrorDetail(result.error);
+      logger.e(detail, error: result.error);
+      return Result.error(Exception(detail));
+    }
+    return result;
+  }
+
   Result<void> logout() {
     isLoading.value = true;
     try {

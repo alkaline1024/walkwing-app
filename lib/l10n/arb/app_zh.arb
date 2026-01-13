@@ -38,6 +38,10 @@
   "@continueWithGoogle": {
     "description": "Google 登录按钮文本"
   },
+  "continueWithApple": "使用 Apple 继续",
+  "@continueWithApple": {
+    "description": "Login with Apple button text"
+  },
   "signUp": "注册",
   "@signUp": {
     "description": "注册按钮文本"

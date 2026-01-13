@@ -35,6 +35,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get continueWithGoogle => '使用 Google 继续';
 
   @override
+  String get continueWithApple => '使用 Apple 继续';
+
+  @override
   String get signUp => '注册';
 
   @override

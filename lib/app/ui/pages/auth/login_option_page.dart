@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/config/app_key.dart';
 import 'package:walkwing/app/controllers/username_login_controller.dart';
@@ -138,6 +139,80 @@ class _LoginButtonList extends GetView<UsernameLoginController> {
     }
   }
 
+  Future<void> _authenticateWithApple(BuildContext context) async {
+    try {
+      print('Starting Apple Sign-In process V2');
+
+      final credential = await Future.microtask(() {
+        return SignInWithApple.getAppleIDCredential(
+          scopes: [
+            AppleIDAuthorizationScopes.email,
+            AppleIDAuthorizationScopes.fullName,
+          ],
+        );
+      });
+
+      print('Apple Credential: $credential');
+
+      final identityToken = credential.identityToken;
+      if (identityToken == null) {
+        throw Exception('Apple Sign-In failed: No identity token received');
+      }
+
+      print('Apple Identity Token: $identityToken');
+
+      await _loginWithApple(
+        identityToken: identityToken,
+        authorizationCode: credential.authorizationCode,
+        userIdentifier: credential.userIdentifier,
+        email: credential.email,
+        fullName: credential.givenName != null
+            ? '${credential.givenName} ${credential.familyName ?? ''}'.trim()
+            : null,
+      );
+    } catch (error) {
+      print('Apple Sign-In failed: $error');
+      if (context.mounted) {
+        Get.snackbar(
+          context.l10n.failedToLogin,
+          exceptionToMessage(error),
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Theme.of(context).colorScheme.error,
+        );
+      }
+    }
+  }
+
+  Future<void> _loginWithApple({
+    required String identityToken,
+    String? authorizationCode,
+    String? userIdentifier,
+    String? email,
+    String? fullName,
+  }) async {
+    final result = await controller.loginWithApple(
+      identityToken: identityToken,
+      authorizationCode: authorizationCode,
+      appleUserId: userIdentifier,
+      email: email,
+      fullName: fullName,
+    );
+
+    if (result is Ok) {
+      final storage = Get.find<GetStorageService>();
+      if (storage.getShowIntro()) {
+        storage.setShowIntro(value: false);
+        await Get.offAllNamed<void>(AppRoutes.INTRO);
+      } else {
+        await Get.offAllNamed<void>(AppRoutes.HOME);
+      }
+    } else if (result is Error) {
+      throw Exception(
+        'Failed to login with Apple: ${result.error}',
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -155,11 +230,16 @@ class _LoginButtonList extends GetView<UsernameLoginController> {
         //   icon: CupertinoIcons.padlock_solid,
         //   onPressed: () {},
         // ),
-        // _LoginButton(
-        //   text: l10n.continueWithGoogle,
-        //   icon: CupertinoIcons.padlock_solid,
-        //   onPressed: () async => _authenticateWithGoogle(context),
-        // ),
+        _LoginButton(
+          text: l10n.continueWithGoogle,
+          icon: Icons.mail,
+          onPressed: () async => _authenticateWithGoogle(context),
+        ),
+        _LoginButton(
+          text: l10n.continueWithApple,
+          icon: Icons.apple,
+          onPressed: () async => _authenticateWithApple(context),
+        ),
         _LoginButton(
           text: l10n.signUp,
           icon: LucideIcons.userRoundPlus,
