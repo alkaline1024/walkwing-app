@@ -8,6 +8,7 @@ import 'package:walkwing/app/bindings/edit_address_binding.dart';
 import 'package:walkwing/app/bindings/gashapon_binding.dart';
 import 'package:walkwing/app/bindings/history_binding.dart';
 import 'package:walkwing/app/bindings/home_binding.dart';
+import 'package:walkwing/app/bindings/intro_binding.dart';
 import 'package:walkwing/app/bindings/language_settings_binding.dart';
 import 'package:walkwing/app/bindings/notification_settings_binding.dart';
 import 'package:walkwing/app/bindings/otp_binding.dart';
@@ -87,6 +88,7 @@ class AppPages {
     GetPage(
       name: AppRoutes.INTRO,
       page: () => const IntroPage(),
+      binding: IntroBinding(),
       transition: _defaultTransition,
     ),
     GetPage(

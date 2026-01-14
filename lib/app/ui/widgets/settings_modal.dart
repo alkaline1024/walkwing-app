@@ -65,6 +65,17 @@ class SettingsModal extends StatelessWidget {
               // Terms & Conditions option
               _buildOption(
                 context: context,
+                icon: LucideIcons.clapperboard,
+                title: l10n.intro,
+                onTap: () {
+                  Get.back();
+                  controller.navigateToIntroductions();
+                },
+              ),
+
+              // Terms & Conditions option
+              _buildOption(
+                context: context,
                 icon: LucideIcons.fileText,
                 title: l10n.termsAndConditions,
                 onTap: () {

@@ -2,6 +2,18 @@ import 'package:walkwing/app/config/app_information.dart';
 
 /// Utility class to construct API URLs using the same patterns as the chopper API
 class ApiUrlHelper {
+  /// Constructs the introduction image URL using the same pattern as the chopper API
+  /// The chopper API uses: '/api/v1/introductions/${introductionId}/introduction-image'
+  static String getIntroductionImageUrl(String introductionId) {
+    return '${AppInformation.apiURI}/api/v1/introductions/$introductionId/image-file';
+  }
+
+  /// Constructs the introduction video URL using the same pattern as the chopper API
+  /// The chopper API uses: '/api/v1/introductions/${introductionId}/introduction-video'
+  static String getIntroductionVideoUrl(String introductionId) {
+    return '${AppInformation.apiURI}/api/v1/introductions/$introductionId/video-file';
+  }
+
   /// Constructs the shop item image URL using the same pattern as the chopper API
   ///
   /// The chopper API uses: '/api/v1/shop-items/${shopItemId}/item-image'
