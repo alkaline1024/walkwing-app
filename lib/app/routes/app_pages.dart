@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:walkwing/app/bindings/backpack_binding.dart';
+import 'package:walkwing/app/bindings/campaign_binding.dart';
 import 'package:walkwing/app/bindings/challenge_binding.dart';
 import 'package:walkwing/app/bindings/counter_binding.dart';
 import 'package:walkwing/app/bindings/edit_account_binding.dart';
@@ -25,6 +26,7 @@ import 'package:walkwing/app/ui/pages/auth/username_login_page.dart';
 import 'package:walkwing/app/ui/pages/backpack/backpack_item_detail_page.dart';
 import 'package:walkwing/app/ui/pages/backpack/backpack_page.dart';
 import 'package:walkwing/app/ui/pages/backpack/backpack_reward_detail_page.dart';
+import 'package:walkwing/app/ui/pages/campaign/campaign_page.dart';
 import 'package:walkwing/app/ui/pages/challenge/challenge_detail_page.dart';
 import 'package:walkwing/app/ui/pages/challenge/challenge_gashapon_page.dart';
 import 'package:walkwing/app/ui/pages/challenge/challenge_leaderboard_page.dart';
@@ -243,6 +245,13 @@ class AppPages {
       name: AppRoutes.SELECT_TEAM,
       page: () => const SelectTeamPage(),
       binding: ChallengeBinding(),
+      middlewares: [AuthGuard()],
+      transition: _defaultTransition,
+    ),
+    GetPage(
+      name: AppRoutes.CAMPAIGN,
+      page: () => const CampaignPage(),
+      binding: CampaignBinding(),
       middlewares: [AuthGuard()],
       transition: _defaultTransition,
     ),

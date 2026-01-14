@@ -37,7 +37,7 @@ class BottomNavBar extends StatelessWidget {
             icon: LucideIcons.trophy,
             label: l10n.campaigns,
             active: currentIndex == 1,
-            onTap: () => onTap?.call(1),
+            onTap: () => routeTo(AppRoutes.CAMPAIGN),
           ),
           _NavBarItem(
             icon: LucideIcons.swords,

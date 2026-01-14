@@ -29,4 +29,5 @@ class AppRoutes {
   static const CHALLENGE_GASHAPON = '/challenge/gashapon';
   static const SELECT_TEAM = '/challenge/select-team';
   static const PDF_FROM_URL = '/pdf/from-url';
+  static const CAMPAIGN = '/campaign';
 }
