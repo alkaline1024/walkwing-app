@@ -82,6 +82,47 @@ $ flutter run --flavor development --target lib/main_development.dart
 $ flutter run --flavor production --target lib/main_production.dart
 ```
 
+### Building App Bundle
+
+To build an app bundle for release on Google Play Store:
+
+```sh
+# Production
+$ flutter build appbundle --flavor production --target lib/main_production.dart --build-number N
+```
+
+Replace `N` with the build number for the next release.
+
+**Build Number Guidelines:**
+
+- Each release to Google Play Store requires a **unique, incrementing build number**
+- Build numbers never reset and must always increase (e.g., 1, 2, 3, 4...)
+- Check your current build number in `pubspec.yaml` under the `version` field (format: `X.Y.Z+N` where N is the build number)
+- You can also check your release history on Google Play Console to see the last used build number
+- **Do not reuse** previously used build numbers
+
+**Example:**
+
+- Current version in `pubspec.yaml`: `1.0.2+4`
+- Next build number should be: `5`
+
+**Running App Bundle (.aab)**
+
+After building the app bundle, you can use [Bundletool](https://github.com/google/bundletool/releases) to generate an installable APK from the `.aab` file for testing:
+
+```sh
+$ java -jar bundletool-all-X.XX.X.jar build-apks \
+  --bundle=<path-to-your-app>.aab \
+  --output=app.apks \
+  --mode=universal
+```
+
+To install the generated APK on your device, unzip the `app.apks` file and install the APK inside:
+
+```sh
+$ unzip app.apks
+```
+
 _\*Walkwing works on iOS, Android, Web, and Windows._
 
 ---
@@ -114,43 +155,43 @@ This project relies on [flutter_localizations][flutter_localizations_link] and f
 
 1. To add a new localizable string, open the `app_en.arb` file at `lib/l10n/arb/app_en.arb`.
 
-    ```arb
-    {
-        "@@locale": "en",
-        "counterAppBarTitle": "Counter",
-        "@counterAppBarTitle": {
-            "description": "Text shown in the AppBar of the Counter Page"
-        }
-    }
-    ```
+   ```arb
+   {
+       "@@locale": "en",
+       "counterAppBarTitle": "Counter",
+       "@counterAppBarTitle": {
+           "description": "Text shown in the AppBar of the Counter Page"
+       }
+   }
+   ```
 
 2. Then add a new key/value and description
 
-    ```arb
-    {
-        "@@locale": "en",
-        "counterAppBarTitle": "Counter",
-        "@counterAppBarTitle": {
-            "description": "Text shown in the AppBar of the Counter Page"
-        },
-        "helloWorld": "Hello World",
-        "@helloWorld": {
-            "description": "Hello World Text"
-        }
-    }
-    ```
+   ```arb
+   {
+       "@@locale": "en",
+       "counterAppBarTitle": "Counter",
+       "@counterAppBarTitle": {
+           "description": "Text shown in the AppBar of the Counter Page"
+       },
+       "helloWorld": "Hello World",
+       "@helloWorld": {
+           "description": "Hello World Text"
+       }
+   }
+   ```
 
 3. Use the new string
 
-    ```dart
-    import 'package:walkwing/l10n/l10n.dart';
+   ```dart
+   import 'package:walkwing/l10n/l10n.dart';
 
-    @override
-    Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return Text(l10n.helloWorld);
-    }
-    ```
+   @override
+   Widget build(BuildContext context) {
+   final l10n = context.l10n;
+   return Text(l10n.helloWorld);
+   }
+   ```
 
 ### Adding Supported Locales
 
@@ -174,12 +215,12 @@ update selectable langauge `_languages` in `locale_service.dart`
 
 1. For each supported locale, add a new ARB file in `lib/l10n/arb`.
 
-    ```tree
-    ├── l10n
-    │   ├── arb
-    │   │   ├── app_en.arb
-    │   │   └── app_es.arb
-    ```
+   ```tree
+   ├── l10n
+   │   ├── arb
+   │   │   ├── app_en.arb
+   │   │   └── app_es.arb
+   ```
 
 2. Add the translated strings to each `.arb` file:
 
