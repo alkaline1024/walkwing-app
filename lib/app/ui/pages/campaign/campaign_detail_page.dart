@@ -126,10 +126,7 @@ class CampaignDetailPage extends StatelessWidget {
   const CampaignDetailPage({super.key});
 
   void handleJoinActivity() {
-    if (activity.type == ActivityType.city && activity.price != null) {
-      // Get.toNamed(AppRoutes.TICKET_SELECTION, arguments: activity.id);
-      return;
-    }
+    Get.toNamed(AppRoutes.CAMPAIGN_TICKETS);
 
     if (activity.type == ActivityType.city) {
       // Get.toNamed(AppRoutes.CITY_WALK_DETAIL, arguments: activity.id);

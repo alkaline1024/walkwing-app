@@ -31,4 +31,6 @@ class AppRoutes {
   static const PDF_FROM_URL = '/pdf/from-url';
   static const CAMPAIGN = '/campaign';
   static const CAMPAIGN_DETAIL = '/campaign/detail';
+  static const CAMPAIGN_TICKETS = '/campaign/tickets';
+  static const PAYMENT = '/payment';
 }
