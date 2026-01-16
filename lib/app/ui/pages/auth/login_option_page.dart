@@ -159,8 +159,6 @@ class _LoginButtonList extends GetView<UsernameLoginController> {
         throw Exception('Apple Sign-In failed: No identity token received');
       }
 
-      print('Apple Identity Token: $identityToken');
-
       await _loginWithApple(
         identityToken: identityToken,
         authorizationCode: credential.authorizationCode,
