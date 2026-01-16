@@ -12,6 +12,7 @@ import 'package:walkwing/app/bindings/intro_binding.dart';
 import 'package:walkwing/app/bindings/language_settings_binding.dart';
 import 'package:walkwing/app/bindings/notification_settings_binding.dart';
 import 'package:walkwing/app/bindings/otp_binding.dart';
+import 'package:walkwing/app/bindings/payment_binding.dart';
 import 'package:walkwing/app/bindings/pdf_binding.dart';
 import 'package:walkwing/app/bindings/shop_binding.dart';
 import 'package:walkwing/app/bindings/terms_and_condition_binding.dart';
@@ -41,6 +42,8 @@ import 'package:walkwing/app/ui/pages/gashapon/gashapon_machines_page.dart';
 import 'package:walkwing/app/ui/pages/history/history_page.dart';
 import 'package:walkwing/app/ui/pages/home/home_page.dart';
 import 'package:walkwing/app/ui/pages/intro/intro_page.dart';
+import 'package:walkwing/app/ui/pages/payment/booking_success_page.dart';
+import 'package:walkwing/app/ui/pages/payment/payment_page.dart';
 import 'package:walkwing/app/ui/pages/pdf/pdf_from_url_page.dart';
 import 'package:walkwing/app/ui/pages/profile/edit_account_page.dart';
 import 'package:walkwing/app/ui/pages/profile/edit_address_page.dart';
@@ -270,6 +273,20 @@ class AppPages {
       name: AppRoutes.CAMPAIGN_TICKETS,
       page: () => const CampaignTicketsPage(),
       binding: CampaignBinding(),
+      middlewares: [AuthGuard()],
+      transition: _defaultTransition,
+    ),
+    GetPage(
+      name: AppRoutes.PAYMENT,
+      page: () => const PaymentPage(),
+      binding: PaymentBinding(),
+      middlewares: [AuthGuard()],
+      transition: _defaultTransition,
+    ),
+    GetPage(
+      name: AppRoutes.BOOKING_SUCCESS,
+      page: () => const BookingSuccessPage(),
+      binding: PaymentBinding(),
       middlewares: [AuthGuard()],
       transition: _defaultTransition,
     ),
