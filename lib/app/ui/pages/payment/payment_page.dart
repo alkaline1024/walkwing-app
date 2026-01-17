@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/payment_controller.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:walkwing/app/ui/widgets/app_header.dart';
 
 class PaymentPage extends GetView<PaymentController> {
   const PaymentPage({super.key});
@@ -23,7 +24,8 @@ class PaymentPage extends GetView<PaymentController> {
             padding: const EdgeInsets.only(bottom: 32),
             child: Column(
               children: [
-                PaymentHeader(),
+                AppHeader(
+                    title: 'Payment', description: 'Complete your booking'),
                 Padding(
                   padding: const EdgeInsets.all(16),
                   child: Column(
@@ -152,46 +154,6 @@ class PaymentPage extends GetView<PaymentController> {
           const Text(
             ' Redirecting to confirmation...',
             style: TextStyle(fontSize: 14, color: Colors.grey),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class PaymentHeader extends StatelessWidget {
-  const PaymentHeader({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return Container(
-      padding: const EdgeInsets.fromLTRB(16, 48, 16, 16),
-      decoration: BoxDecoration(
-        color: theme.scaffoldBackgroundColor.withOpacity(0.95),
-        border: Border(
-          bottom: BorderSide(color: theme.dividerColor),
-        ),
-      ),
-      child: Row(
-        children: [
-          IconButton(
-            icon: Icon(Icons.chevron_left, color: theme.colorScheme.primary),
-            onPressed: Get.back,
-          ),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text('Payment',
-                    style:
-                        TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                Text("Complete your booking",
-                    style: TextStyle(
-                        fontSize: 13, color: theme.textTheme.bodySmall!.color)),
-              ],
-            ),
           ),
         ],
       ),

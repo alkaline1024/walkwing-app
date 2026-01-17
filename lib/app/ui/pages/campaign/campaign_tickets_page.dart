@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
+import 'package:walkwing/app/ui/widgets/app_header.dart';
 
 enum ActivityType { mission, trip, city }
 
@@ -190,7 +191,7 @@ class _CampaignTicketsPageState extends State<CampaignTicketsPage> {
             padding: const EdgeInsets.only(bottom: 160),
             child: Column(
               children: [
-                TicketHeader(activity: activity),
+                AppHeader(title: 'Select Tickets', description: activity.name),
                 Padding(
                   padding: const EdgeInsets.all(16),
                   child: Column(
@@ -233,48 +234,6 @@ class _CampaignTicketsPageState extends State<CampaignTicketsPage> {
             total: finalAmount,
             discount: totalDiscount,
             onProceed: proceed,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class TicketHeader extends StatelessWidget {
-  final Activity activity;
-
-  const TicketHeader({super.key, required this.activity});
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return Container(
-      padding: const EdgeInsets.fromLTRB(16, 48, 16, 16),
-      decoration: BoxDecoration(
-        color: theme.scaffoldBackgroundColor.withOpacity(0.95),
-        border: Border(
-          bottom: BorderSide(color: theme.dividerColor),
-        ),
-      ),
-      child: Row(
-        children: [
-          IconButton(
-            icon: Icon(Icons.chevron_left, color: theme.colorScheme.primary),
-            onPressed: Get.back,
-          ),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text('Select Tickets',
-                    style:
-                        TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                Text(activity.name,
-                    style: TextStyle(
-                        fontSize: 13, color: theme.textTheme.bodySmall!.color)),
-              ],
-            ),
           ),
         ],
       ),
