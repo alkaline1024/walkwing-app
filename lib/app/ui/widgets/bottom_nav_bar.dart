@@ -19,45 +19,47 @@ class BottomNavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.surface,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
       ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: [
-          _NavBarItem(
-            icon: LucideIcons.house,
-            label: l10n.home,
-            active: currentIndex == 0,
-            onTap: () => routeTo(AppRoutes.HOME),
-          ),
-          _NavBarItem(
-            icon: LucideIcons.trophy,
-            label: l10n.campaigns,
-            active: currentIndex == 1,
-            onTap: () => routeTo(AppRoutes.CAMPAIGN),
-          ),
-          _NavBarItem(
-            icon: LucideIcons.swords,
-            label: l10n.challenges,
-            active: currentIndex == 2,
-            onTap: () => routeTo(AppRoutes.CHALLENGE),
-          ),
-          _NavBarItem(
-            icon: LucideIcons.ticket,
-            label: l10n.gashapons,
-            active: currentIndex == 3,
-            onTap: () => routeTo(AppRoutes.GASHAPON_MACHINES),
-          ),
-          _NavBarItem(
-            icon: LucideIcons.store,
-            label: l10n.shops,
-            active: currentIndex == 4,
-            onTap: () => routeTo(AppRoutes.SHOP),
-          ),
-        ],
+      child: SafeArea(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            _NavBarItem(
+              icon: LucideIcons.house,
+              label: l10n.home,
+              active: currentIndex == 0,
+              onTap: () => routeTo(AppRoutes.HOME),
+            ),
+            _NavBarItem(
+              icon: LucideIcons.trophy,
+              label: l10n.campaigns,
+              active: currentIndex == 1,
+              onTap: () => routeTo(AppRoutes.CAMPAIGN),
+            ),
+            _NavBarItem(
+              icon: LucideIcons.swords,
+              label: l10n.challenges,
+              active: currentIndex == 2,
+              onTap: () => routeTo(AppRoutes.CHALLENGE),
+            ),
+            _NavBarItem(
+              icon: LucideIcons.ticket,
+              label: l10n.gashapons,
+              active: currentIndex == 3,
+              onTap: () => routeTo(AppRoutes.GASHAPON_MACHINES),
+            ),
+            _NavBarItem(
+              icon: LucideIcons.store,
+              label: l10n.shops,
+              active: currentIndex == 4,
+              onTap: () => routeTo(AppRoutes.SHOP),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -8,12 +8,20 @@ import 'package:walkwing/app/utils/date_utils.dart';
 
 enum MissionType { qr, qa }
 
+class Location {
+  final String name;
+
+  Location({required this.name});
+}
+
 class Mission {
   final String id;
   final String title;
   final String description;
   final bool required;
   final MissionType type;
+  final bool completed;
+  final Location? location;
 
   Mission({
     required this.id,
@@ -21,6 +29,8 @@ class Mission {
     required this.description,
     required this.required,
     required this.type,
+    this.completed = false,
+    this.location,
   });
 }
 
@@ -106,6 +116,55 @@ final ActivityDetail activity = ActivityDetail(
       description: 'Explore the temple grounds and find the hidden artifact.',
       required: true,
       type: MissionType.qr,
+      completed: true,
+    ),
+    Mission(
+      id: 'mission_001',
+      title: 'Find the Hidden Mural',
+      description:
+          'Locate the famous mural in the Old Town area and scan the QR code.',
+      required: true,
+      type: MissionType.qr,
+    ),
+    Mission(
+      id: 'mission_002',
+      title: 'Local Cuisine Quiz',
+      description:
+          'Answer questions about traditional Thai dishes at the food market.',
+      required: false,
+      type: MissionType.qa,
+    ),
+    Mission(
+      id: 'mission_003',
+      title: 'Temple Treasure Hunt',
+      description: 'Explore the temple grounds and find the hidden artifact.',
+      required: true,
+      type: MissionType.qr,
+      completed: true,
+    ),
+    Mission(
+      id: 'mission_001',
+      title: 'Find the Hidden Mural',
+      description:
+          'Locate the famous mural in the Old Town area and scan the QR code.',
+      required: true,
+      type: MissionType.qr,
+    ),
+    Mission(
+      id: 'mission_002',
+      title: 'Local Cuisine Quiz',
+      description:
+          'Answer questions about traditional Thai dishes at the food market.',
+      required: false,
+      type: MissionType.qa,
+    ),
+    Mission(
+      id: 'mission_003',
+      title: 'Temple Treasure Hunt',
+      description: 'Explore the temple grounds and find the hidden artifact.',
+      required: true,
+      type: MissionType.qr,
+      completed: true,
     ),
   ],
   rewards: [
@@ -126,18 +185,11 @@ class CampaignDetailPage extends StatelessWidget {
   const CampaignDetailPage({super.key});
 
   void handleJoinActivity() {
+    Get.toNamed(AppRoutes.CAMPAIGN_MISSIONS, arguments: activity);
+  }
+
+  void handleBuyTicket() {
     Get.toNamed(AppRoutes.CAMPAIGN_TICKETS);
-
-    if (activity.type == ActivityType.city) {
-      // Get.toNamed(AppRoutes.CITY_WALK_DETAIL, arguments: activity.id);
-      return;
-    }
-
-    if (activity.price != null) {
-      // Get.toNamed(AppRoutes.TICKET_SELECTION, arguments: activity.id);
-    } else {
-      // Get.toNamed(AppRoutes.MISSION_GAME, arguments: activity.id);
-    }
   }
 
   @override
@@ -621,8 +673,26 @@ class CampaignDetailPage extends StatelessWidget {
                       ),
                     ),
                     Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: ElevatedButton(
+                          onPressed: handleJoinActivity,
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor:
+                                Theme.of(context).colorScheme.primary,
+                            padding: const EdgeInsets.symmetric(vertical: 16),
+                          ),
+                          child: Text(
+                            'Join Now (Test)',
+                            style: TextStyle(
+                                color: Theme.of(context).colorScheme.onPrimary),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Expanded(
                       child: ElevatedButton(
-                        onPressed: handleJoinActivity,
+                        onPressed: handleBuyTicket,
                         style: ElevatedButton.styleFrom(
                           backgroundColor:
                               Theme.of(context).colorScheme.primary,

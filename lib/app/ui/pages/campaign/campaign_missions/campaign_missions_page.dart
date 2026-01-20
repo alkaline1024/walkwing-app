@@ -1,0 +1,175 @@
+import 'dart:ui';
+
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:walkwing/app/controllers/campaign_missions_controller.dart';
+import 'package:walkwing/app/ui/pages/campaign/campaign_detail_page.dart';
+import 'package:walkwing/app/ui/pages/campaign/campaign_missions/congratulation_popup.dart';
+import 'package:walkwing/app/ui/pages/campaign/campaign_missions/mission_card_stack.dart';
+import 'package:walkwing/app/ui/pages/campaign/campaign_missions/mission_list_view.dart';
+import 'package:walkwing/app/ui/widgets/app_header.dart';
+
+class CampaignMissionsPage extends GetView<CampaignMissionsController> {
+  const CampaignMissionsPage({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() => Scaffold(
+          body: Stack(children: [
+            SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  children: [
+                    AppHeader(
+                      title: controller.activity.name,
+                      description:
+                          '${controller.completedCount} / ${controller.activity.missions.length} missions completed',
+                      rightWidget: IconButton(
+                        icon: Icon(
+                          controller.viewMode.value == MissionViewMode.card
+                              ? LucideIcons.list
+                              : LucideIcons.galleryHorizontal,
+                          color: Theme.of(context).colorScheme.primary,
+                        ),
+                        onPressed: () => controller.toggleView(),
+                      ),
+                      titleCrossAlign: CrossAxisAlignment.center,
+                      decoration: const BoxDecoration(),
+                      padding: EdgeInsets.zero,
+                    ),
+                    const SizedBox(height: 24),
+                    Expanded(
+                        child: controller.viewMode.value == MissionViewMode.card
+                            ? MissionCardStack(controller: controller)
+                            : MissionListView(controller: controller)),
+                  ],
+                ),
+              ),
+            ),
+            Positioned(
+              left: 16,
+              right: 16,
+              bottom: 16,
+              child: SafeArea(
+                child: ClaimRewardButton(
+                  enabled: true,
+                  loading: false,
+                  onTap: () {
+                    controller.claimCampaignReward();
+                  },
+                ),
+              ),
+            ),
+            if (controller.reward.value != null)
+              CongratulationsRewardPopup(
+                  reward: controller.reward.value,
+                  onClose: () {
+                    controller.reward.value = null;
+                  }),
+          ]),
+        ));
+  }
+}
+
+class ClaimRewardButton extends StatelessWidget {
+  final bool enabled;
+  final bool loading;
+  final VoidCallback? onTap;
+
+  const ClaimRewardButton({
+    super.key,
+    this.enabled = true,
+    this.loading = false,
+    this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final canTap = enabled && !loading && onTap != null;
+
+    return Container(
+      width: double.infinity,
+      height: 56,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(28),
+        gradient: const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Color(0xFF00FF9D),
+            Color(0xFF00E08B),
+          ],
+        ),
+        boxShadow: [
+          BoxShadow(
+            blurRadius: 28,
+            offset: const Offset(0, 14),
+            color: const Color(0xFF00FF9D).withOpacity(0.35),
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: canTap ? onTap : null,
+          borderRadius: BorderRadius.circular(18),
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              // label
+              AnimatedOpacity(
+                duration: const Duration(milliseconds: 120),
+                opacity: loading ? 0 : 1,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: const [
+                    Icon(LucideIcons.gift, size: 18, color: Colors.black),
+                    SizedBox(width: 10),
+                    Text(
+                      "Claim Your Reward!",
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontSize: 15.5,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: -0.2,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              // loading spinner
+              AnimatedOpacity(
+                duration: const Duration(milliseconds: 120),
+                opacity: loading ? 1 : 0,
+                child: const SizedBox(
+                  width: 22,
+                  height: 22,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2.4,
+                    valueColor: AlwaysStoppedAnimation<Color>(Colors.black),
+                  ),
+                ),
+              ),
+
+              // disabled overlay
+              if (!canTap)
+                Positioned.fill(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(18),
+                    child: BackdropFilter(
+                      filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+                      child: Container(
+                        color: Colors.black.withOpacity(0.12),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
