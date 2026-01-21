@@ -9,8 +9,8 @@ import 'package:walkwing/app/data/models/backpack_models.dart';
 import 'package:walkwing/app/data/models/challenge_models.dart';
 import 'package:walkwing/app/data/models/gashapon_model.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
-import 'package:walkwing/app/ui/widgets/challenge_gashapon_roll_confirm_modal.dart';
-import 'package:walkwing/app/ui/widgets/challenge_gashapon_roll_success_modal.dart';
+import 'package:walkwing/app/ui/widgets/challenges/challenge_gashapon_roll_confirm_modal.dart';
+import 'package:walkwing/app/ui/widgets/challenges/challenge_gashapon_roll_success_modal.dart';
 
 class ChallengeBottomNavBar extends StatelessWidget {
   const ChallengeBottomNavBar({
