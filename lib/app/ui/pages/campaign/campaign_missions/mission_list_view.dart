@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:walkwing/app/controllers/campaign_detail_controller.dart';
 import 'package:walkwing/app/controllers/campaign_missions_controller.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_detail_page.dart';
 

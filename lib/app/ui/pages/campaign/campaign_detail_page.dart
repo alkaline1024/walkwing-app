@@ -1,196 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:walkwing/app/controllers/campaign_controller.dart';
+import 'package:walkwing/app/controllers/campaign_detail_controller.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_page.dart';
-import 'package:walkwing/app/ui/widgets/campaign_type_label.dart';
+import 'package:walkwing/app/ui/widgets/campaigns/campaign_type_label.dart';
 import 'package:walkwing/app/utils/date_utils.dart';
 
-enum MissionType { qr, qa }
-
-class Location {
-  final String name;
-
-  Location({required this.name});
-}
-
-class Mission {
-  final String id;
-  final String title;
-  final String description;
-  final bool required;
-  final MissionType type;
-  final bool completed;
-  final Location? location;
-
-  Mission({
-    required this.id,
-    required this.title,
-    required this.description,
-    required this.required,
-    required this.type,
-    this.completed = false,
-    this.location,
-  });
-}
-
-class Reward {
-  final String id;
-  final String name;
-  final int rollAmount;
-
-  Reward({
-    required this.id,
-    required this.name,
-    required this.rollAmount,
-  });
-}
-
-class ActivityDetail extends Activity {
-  final String description;
-  final List<Mission> missions;
-  final List<Reward> rewards;
-
-  ActivityDetail({
-    required String id,
-    required String name,
-    required ActivityType type,
-    required String location,
-    required DateTime startDate,
-    required int? currentParticipants,
-    required int maxParticipants,
-    required int price,
-    required String coverImage,
-    required String province,
-    required this.description,
-    required this.missions,
-    required this.rewards,
-  }) : super(
-          id: id,
-          name: name,
-          coverImage: coverImage,
-          type: type,
-          province: province,
-          location: location,
-          startDate: startDate,
-          currentParticipants: currentParticipants,
-          maxParticipants: maxParticipants,
-          price: price,
-        );
-}
-
-final ActivityDetail activity = ActivityDetail(
-  id: 'activity_001',
-  name: 'Explore Bangkok City Walk',
-  type: ActivityType.city,
-  location: 'Bangkok, Thailand',
-  province: 'Bangkok',
-  startDate: DateTime(2024, 7, 15),
-  currentParticipants: 45,
-  maxParticipants: 100,
-  price: 150,
-  coverImage:
-      'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1350&q=80',
-  description:
-      'Join us for an exciting city walk through the vibrant streets of Bangkok. Discover hidden gems, local culture, and complete fun missions along the way to earn rewards!',
-  missions: [
-    Mission(
-      id: 'mission_001',
-      title: 'Find the Hidden Mural',
-      description:
-          'Locate the famous mural in the Old Town area and scan the QR code.',
-      required: true,
-      type: MissionType.qr,
-    ),
-    Mission(
-      id: 'mission_002',
-      title: 'Local Cuisine Quiz',
-      description:
-          'Answer questions about traditional Thai dishes at the food market.',
-      required: false,
-      type: MissionType.qa,
-    ),
-    Mission(
-      id: 'mission_003',
-      title: 'Temple Treasure Hunt',
-      description: 'Explore the temple grounds and find the hidden artifact.',
-      required: true,
-      type: MissionType.qr,
-      completed: true,
-    ),
-    Mission(
-      id: 'mission_001',
-      title: 'Find the Hidden Mural',
-      description:
-          'Locate the famous mural in the Old Town area and scan the QR code.',
-      required: true,
-      type: MissionType.qr,
-    ),
-    Mission(
-      id: 'mission_002',
-      title: 'Local Cuisine Quiz',
-      description:
-          'Answer questions about traditional Thai dishes at the food market.',
-      required: false,
-      type: MissionType.qa,
-    ),
-    Mission(
-      id: 'mission_003',
-      title: 'Temple Treasure Hunt',
-      description: 'Explore the temple grounds and find the hidden artifact.',
-      required: true,
-      type: MissionType.qr,
-      completed: true,
-    ),
-    Mission(
-      id: 'mission_001',
-      title: 'Find the Hidden Mural',
-      description:
-          'Locate the famous mural in the Old Town area and scan the QR code.',
-      required: true,
-      type: MissionType.qr,
-    ),
-    Mission(
-      id: 'mission_002',
-      title: 'Local Cuisine Quiz',
-      description:
-          'Answer questions about traditional Thai dishes at the food market.',
-      required: false,
-      type: MissionType.qa,
-    ),
-    Mission(
-      id: 'mission_003',
-      title: 'Temple Treasure Hunt',
-      description: 'Explore the temple grounds and find the hidden artifact.',
-      required: true,
-      type: MissionType.qr,
-      completed: true,
-    ),
-  ],
-  rewards: [
-    Reward(
-      id: 'reward_001',
-      name: '10 Rolls Voucher',
-      rollAmount: 10,
-    ),
-    Reward(
-      id: 'reward_002',
-      name: 'Exclusive Badge',
-      rollAmount: 5,
-    ),
-  ],
-);
-
-class CampaignDetailPage extends StatelessWidget {
+class CampaignDetailPage extends GetView<CampaignDetailController> {
   const CampaignDetailPage({super.key});
-
-  void handleJoinActivity() {
-    Get.toNamed(AppRoutes.CAMPAIGN_MISSIONS, arguments: activity);
-  }
-
-  void handleBuyTicket() {
-    Get.toNamed(AppRoutes.CAMPAIGN_TICKETS);
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -214,7 +32,7 @@ class CampaignDetailPage extends StatelessWidget {
                       _infoGrid(isDark),
                       const SizedBox(height: 24),
                       _description(isDark),
-                      if (activity.type == ActivityType.city)
+                      if (controller.activity.value.type == ActivityType.city)
                         _walkingRoute(isDark),
                       _missionsPreview(isDark),
                       _rewards(context, isDark),
@@ -235,7 +53,7 @@ class CampaignDetailPage extends StatelessWidget {
     return Stack(
       children: [
         Image.network(
-          activity.coverImage,
+          controller.activity.value.coverImage,
           width: double.infinity,
           height: 260,
           fit: BoxFit.cover,
@@ -272,10 +90,10 @@ class CampaignDetailPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              CampaignTypeLabel(type: activity.type),
+              CampaignTypeLabel(type: controller.activity.value.type),
               const SizedBox(height: 8),
               Text(
-                activity.name,
+                controller.activity.value.name,
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 24,
@@ -321,23 +139,28 @@ class CampaignDetailPage extends StatelessWidget {
           spacing: 8,
           children: [
             Expanded(
-              child: card(Icons.calendar_today, 'Date',
-                  DateFormatter.formatLocalizedDate(activity.startDate)),
+              child: card(
+                  Icons.calendar_today,
+                  'Date',
+                  DateFormatter.formatLocalizedDate(
+                      controller.activity.value.startDate)),
             ),
-            Expanded(child: card(Icons.place, 'Location', activity.location)),
+            Expanded(
+                child: card(Icons.place, 'Location',
+                    controller.activity.value.location)),
           ],
         ),
         Row(
           spacing: 8,
           children: [
-            if (activity.currentParticipants != null)
+            if (controller.activity.value.currentParticipants != null)
               Expanded(
                 child: card(Icons.people, 'Participants',
-                    '${activity.currentParticipants}/${activity.maxParticipants}'),
+                    '${controller.activity.value.currentParticipants}/${controller.activity.value.maxParticipants}'),
               ),
             Expanded(
               child: card(Icons.card_giftcard, 'Rewards',
-                  '${activity.rewards.fold<int>(0, (s, r) => s + r.rollAmount)} Rolls'),
+                  '${controller.activity.value.rewards.fold<int>(0, (s, r) => s + r.rollAmount)} Rolls'),
             ),
           ],
         )
@@ -355,7 +178,7 @@ class CampaignDetailPage extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         Text(
-          activity.description,
+          controller.activity.value.description,
           style: TextStyle(
             fontSize: 14,
             height: 1.6,
@@ -452,7 +275,7 @@ class CampaignDetailPage extends StatelessWidget {
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
-                        '${activity.missions.length} Stops',
+                        '${controller.activity.value.missions.length} Stops',
                         style: const TextStyle(
                           color: Colors.white,
                           fontSize: 12,
@@ -471,14 +294,14 @@ class CampaignDetailPage extends StatelessWidget {
   }
 
   Widget _missionsPreview(bool isDark) {
-    final preview = activity.missions.take(3).toList();
+    final preview = controller.activity.value.missions.take(3).toList();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 24),
         Text(
-          'Missions (${activity.missions.length})',
+          'Missions (${controller.activity.value.missions.length})',
           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 12),
@@ -549,7 +372,7 @@ class CampaignDetailPage extends StatelessWidget {
           style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 12),
-        ...activity.rewards.map((reward) {
+        ...controller.activity.value.rewards.map((reward) {
           return Container(
             margin: EdgeInsets.only(bottom: 8),
             padding: EdgeInsets.all(16),
@@ -653,7 +476,7 @@ class CampaignDetailPage extends StatelessWidget {
         ),
         child: SafeArea(
           top: false,
-          child: activity.price != null
+          child: controller.activity.value.price != null
               ? Row(
                   children: [
                     Expanded(
@@ -662,7 +485,7 @@ class CampaignDetailPage extends StatelessWidget {
                         children: [
                           Text('Starting from', style: TextStyle(fontSize: 12)),
                           Text(
-                            '฿${activity.price}',
+                            '฿${controller.activity.value.price}',
                             style: TextStyle(
                               fontSize: 24,
                               fontWeight: FontWeight.bold,
@@ -676,7 +499,7 @@ class CampaignDetailPage extends StatelessWidget {
                       child: Padding(
                         padding: const EdgeInsets.only(right: 8),
                         child: ElevatedButton(
-                          onPressed: handleJoinActivity,
+                          onPressed: controller.handleJoinActivity,
                           style: ElevatedButton.styleFrom(
                             backgroundColor:
                                 Theme.of(context).colorScheme.primary,
@@ -692,7 +515,7 @@ class CampaignDetailPage extends StatelessWidget {
                     ),
                     Expanded(
                       child: ElevatedButton(
-                        onPressed: handleBuyTicket,
+                        onPressed: controller.handleBuyTicket,
                         style: ElevatedButton.styleFrom(
                           backgroundColor:
                               Theme.of(context).colorScheme.primary,
@@ -708,7 +531,7 @@ class CampaignDetailPage extends StatelessWidget {
                   ],
                 )
               : ElevatedButton(
-                  onPressed: handleJoinActivity,
+                  onPressed: controller.handleJoinActivity,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Theme.of(context).colorScheme.primary,
                     padding: const EdgeInsets.symmetric(vertical: 16),

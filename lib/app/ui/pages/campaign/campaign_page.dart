@@ -2,98 +2,27 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/campaign_controller.dart';
-import 'package:walkwing/app/controllers/counter_controller.dart';
-import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
-import 'package:walkwing/app/ui/widgets/campaign_type_label.dart';
+import 'package:walkwing/app/ui/widgets/campaigns/campaign_type_label.dart';
+import 'package:walkwing/app/ui/widgets/carousel.dart';
 import 'package:walkwing/app/utils/date_utils.dart';
 import 'package:walkwing/l10n/l10n.dart';
-import 'package:walkwing/app/ui/widgets/carousel.dart';
 
 enum ActivityType { mission, trip, city }
-
-class Activity {
-  final String id;
-  final String name;
-  final ActivityType type;
-  final String province;
-  final String location;
-  final String coverImage;
-  final DateTime startDate;
-  final int? price;
-  final int? currentParticipants;
-  final int? maxParticipants;
-
-  Activity({
-    required this.id,
-    required this.name,
-    required this.type,
-    required this.province,
-    required this.location,
-    required this.coverImage,
-    required this.startDate,
-    this.price,
-    this.currentParticipants,
-    this.maxParticipants,
-  });
-}
-
-final activities = <Activity>[
-  Activity(
-    id: 'act_001',
-    name: 'Walk & Run Charity 5K',
-    type: ActivityType.city,
-    province: 'กรุงเทพมหานคร',
-    location: 'สวนลุมพินี',
-    coverImage:
-        'https://img.freepik.com/free-photo/healthy-lifestyle-running-outdoors_23-2151847245.jpg?semt=ais_hybrid&w=740&q=80',
-    startDate: DateTime(2026, 2, 9, 6, 0),
-    price: 399,
-    currentParticipants: 120,
-    maxParticipants: 300,
-  ),
-  Activity(
-    id: 'act_002',
-    name: 'Cycling Sunday Fun Ride',
-    type: ActivityType.mission,
-    province: 'เชียงใหม่',
-    location: 'อ่างเก็บน้ำห้วยตึงเฒ่า',
-    coverImage:
-        'https://img.freepik.com/free-photo/side-view-fit-friends-outdoors_23-2150828918.jpg?semt=ais_hybrid&w=740&q=80',
-    startDate: DateTime(2026, 2, 16, 7, 30),
-    price: null,
-    currentParticipants: 54,
-    maxParticipants: 150,
-  ),
-  Activity(
-    id: 'act_003',
-    name: 'Hiking & Nature Trail',
-    type: ActivityType.trip,
-    province: 'นครราชสีมา',
-    location: 'อุทยานแห่งชาติเขาใหญ่',
-    coverImage:
-        'https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=1200&q=80',
-    startDate: DateTime(2026, 3, 2, 5, 45),
-    price: 1290,
-    currentParticipants: 18,
-    maxParticipants: 30,
-  ),
-];
 
 class CampaignPage extends GetView<CampaignController> {
   const CampaignPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     return MainLayout(
       title: 'Campaigns',
       child: Scaffold(
         body: Column(
           children: [
             Expanded(
-              child: RenderCampaignPage(activities: activities),
+              child: _RenderCampaignPage(),
             ),
             BottomNavBar(currentIndex: 1),
           ],
@@ -103,156 +32,169 @@ class CampaignPage extends GetView<CampaignController> {
   }
 }
 
-class RenderCampaignPage extends StatefulWidget {
-  final List<Activity> activities;
-
-  const RenderCampaignPage({super.key, required this.activities});
-
-  @override
-  State<RenderCampaignPage> createState() => _CampaignPageState();
-}
-
-class _CampaignPageState extends State<RenderCampaignPage> {
-  ActivityType? activeTab;
-  String selectedProvince = '';
-
-  List<Activity> get filtered {
-    return widget.activities.where((a) {
-      if (activeTab != null && a.type != activeTab) return false;
-      if (selectedProvince.isNotEmpty && a.province != selectedProvince)
-        return false;
-      return true;
-    }).toList();
-  }
-
-  void navigateToCampaignDetail(Activity activity) {
-    Get.toNamed(AppRoutes.CAMPAIGN_DETAIL, arguments: activity.id);
-  }
-
-  @override
+class _RenderCampaignPage extends GetView<CampaignController> {
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    final provinces = widget.activities.map((e) => e.province).toSet().toList();
-    final highlights = widget.activities.take(5).toList();
+    final provinces =
+        controller.activities.map((e) => e.province).toSet().toList();
+    final highlights = controller.activities.take(5).toList();
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          /// Highlights
-          Padding(
-            padding: EdgeInsets.all(16),
-            child: Row(
-              spacing: 4,
-              children: [
-                Icon(Icons.star_rounded,
-                    color: theme.colorScheme.primary, size: 32),
-                Text('Highlights',
-                    style:
-                        TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-              ],
-            ),
-          ),
-          AutoCarousel(
-            items: highlights.map(_highlightCard).toList(),
+          /// Campaign Highlights
+          _RenderCampaignHighlights(
+            highlights: highlights,
           ),
 
           /// Tabs
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Wrap(
-              spacing: 8,
-              children: [
-                _tab('All', null),
-                _tab('Mission', ActivityType.mission),
-                _tab('Trip', ActivityType.trip),
-                _tab('City', ActivityType.city),
-              ],
-            ),
+          _RenderCampaignTypeSelector(),
+
+          // Province Selector
+          _RenderProvinceSelector(
+            provinces: provinces,
+            selectedProvince: controller.selectedProvince.value,
+            onSelectProvince: (province) =>
+                controller.onSelectProvince(province),
           ),
 
-          /// Province filter
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: DropdownButtonFormField<String>(
-              value: selectedProvince.isEmpty ? null : selectedProvince,
-              hint: const Text('Select Location'),
-              items: provinces
-                  .map((p) => DropdownMenuItem(value: p, child: Text(p)))
-                  .toList(),
-              onChanged: (v) => setState(() => selectedProvince = v ?? ''),
-              decoration: InputDecoration(
-                prefixIcon: Icon(
-                  LucideIcons.mapPin,
-                  color: theme.colorScheme.primary,
-                ),
-                suffixIcon: selectedProvince.isNotEmpty
-                    ? GestureDetector(
-                        onTap: () => setState(() => selectedProvince = ''),
-                        child: Icon(
-                          LucideIcons.circleX,
-                          color: theme.colorScheme.primary,
-                        ),
-                      )
-                    : null,
-                filled: true,
-                fillColor: theme.colorScheme.surfaceBright,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(100),
-                  borderSide:
-                      BorderSide(color: theme.colorScheme.surfaceBright),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(100),
-                  borderSide:
-                      BorderSide(color: theme.colorScheme.surfaceBright),
+          // Campaign Grid
+          _RenderCampaignGrid(),
+        ],
+      ),
+    );
+  }
+}
+
+class _RenderCampaignHighlights extends GetView<CampaignController> {
+  final List<Activity> highlights;
+  const _RenderCampaignHighlights({required this.highlights});
+
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      children: [
+        Padding(
+          padding: EdgeInsets.all(16),
+          child: Row(
+            spacing: 4,
+            children: [
+              Icon(
+                Icons.star_rounded,
+                color: theme.colorScheme.primary,
+                size: 32,
+              ),
+              Text('Highlights',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  )),
+            ],
+          ),
+        ),
+        AutoCarousel(
+          items: highlights
+              .map((activity) => _HighlightCard(activity: activity))
+              .toList(),
+        )
+      ],
+    );
+  }
+}
+
+
+class _HighlightCard extends StatelessWidget {
+  final Function? onTap;
+  final Activity activity;
+  const _HighlightCard({super.key, this.onTap, required this.activity});
+
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () => onTap?.call(),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(16),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Image.network(activity.coverImage, fit: BoxFit.cover),
+            Container(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.bottomCenter,
+                  end: Alignment.topCenter,
+                  colors: [Colors.black87, Colors.transparent],
                 ),
               ),
             ),
-          ),
-
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('All Activities',
-                    style:
-                        TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                const SizedBox(height: 12),
-
-                /// Activity Grid
-                filtered.isEmpty
-                    ? Center(
-                        child: Text('No activities found',
-                            style: TextStyle(color: Colors.grey)))
-                    : GridView.builder(
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemCount: filtered.length,
-                        gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          mainAxisSpacing: 12,
-                          crossAxisSpacing: 12,
-                          childAspectRatio: 0.62,
-                        ),
-                        itemBuilder: (_, i) =>
-                            _activityCard(filtered[i], isDark),
+            Positioned(
+              left: 12,
+              bottom: 12,
+              right: 12,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CampaignTypeLabel(type: activity.type),
+                  const SizedBox(height: 8),
+                  Text(
+                    activity.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 18,
+                    ),
+                  ),
+                  Row(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(top: 2),
+                        child: Icon(LucideIcons.mapPin,
+                            color: Colors.white, size: 14),
                       ),
-              ],
-            ),
-          ),
+                      const SizedBox(width: 4),
+                      Text(
+                        activity.location,
+                        style: const TextStyle(
+                          color: Color.fromARGB(225, 255, 255, 255),
+                          fontSize: 14,
+                        ),
+                      ),
+                    ],
+                  )
+                ],
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _RenderCampaignTypeSelector extends GetView<CampaignController> {
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Wrap(
+        spacing: 8,
+        children: [
+          _tab(context, 'All', null),
+          _tab(context, 'Mission', ActivityType.mission),
+          _tab(context, 'Trip', ActivityType.trip),
+          _tab(context, 'City', ActivityType.city),
         ],
       ),
     );
   }
 
-  Widget _tab(String label, ActivityType? type) {
-    final selected = activeTab == type;
+  Widget _tab(BuildContext context, String label, ActivityType? type) {
+    final selected = controller.selectedCampaignType.value == type;
     final theme = Theme.of(context);
     return GestureDetector(
-      onTap: () => setState(() => activeTab = type),
+      onTap: () => controller.onSelectCampaignType(type),
       child: Container(
         child: Text(label,
             style: TextStyle(
@@ -271,73 +213,94 @@ class _CampaignPageState extends State<RenderCampaignPage> {
       ),
     );
   }
+}
 
-  Widget _highlightCard(Activity a) {
-    return GestureDetector(
-      onTap: () => navigateToCampaignDetail(a),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(16),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            Image.network(a.coverImage, fit: BoxFit.cover),
-            Container(
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.bottomCenter,
-                  end: Alignment.topCenter,
-                  colors: [Colors.black87, Colors.transparent],
+class _RenderProvinceSelector extends StatelessWidget {
+  final List<String> provinces;
+  final String selectedProvince;
+  final Function(String) onSelectProvince;
+
+  const _RenderProvinceSelector({
+    super.key,
+    required this.provinces,
+    required this.selectedProvince,
+    required this.onSelectProvince,
+  });
+
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return SizedBox(
+      height: 40,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        itemCount: provinces.length + 1,
+        separatorBuilder: (_, __) => const SizedBox(width: 8),
+        itemBuilder: (context, index) {
+          final province = index == 0 ? 'All Provinces' : provinces[index - 1];
+          final isSelected = province == selectedProvince ||
+              (index == 0 && selectedProvince.isEmpty);
+          return GestureDetector(
+            onTap: () =>
+                onSelectProvince(index == 0 ? '' : provinces[index - 1]),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              decoration: BoxDecoration(
+                color: isSelected
+                    ? theme.colorScheme.primary
+                    : theme.colorScheme.surfaceBright,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Text(
+                province,
+                style: TextStyle(
+                  color: isSelected
+                      ? theme.colorScheme.onPrimary
+                      : theme.colorScheme.onSurface,
+                  fontWeight: FontWeight.w500,
+                  fontSize: 14,
                 ),
               ),
             ),
-            Positioned(
-              left: 12,
-              bottom: 12,
-              right: 12,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CampaignTypeLabel(type: a.type),
-                  const SizedBox(height: 8),
-                  Text(
-                    a.name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 18,
-                    ),
-                  ),
-                  Row(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(top: 2),
-                        child: Icon(LucideIcons.mapPin,
-                            color: Colors.white, size: 14),
-                      ),
-                      const SizedBox(width: 4),
-                      Text(
-                        a.location,
-                        style: const TextStyle(
-                          color: Color.fromARGB(225, 255, 255, 255),
-                          fontSize: 14,
-                        ),
-                      ),
-                    ],
-                  )
-                ],
-              ),
-            )
-          ],
-        ),
+          );
+        },
       ),
     );
   }
+}
 
-  Widget _activityCard(Activity a, bool isDark) {
+
+class _RenderCampaignGrid extends GetView<CampaignController> {
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: GridView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+          crossAxisSpacing: 16,
+          mainAxisSpacing: 16,
+          childAspectRatio: 0.7,
+        ),
+        itemCount: controller.activities.length,
+        itemBuilder: (context, index) {
+          final activity = controller.activities[index];
+          return _CampaignCard(activity: activity);
+        },
+      ),
+    );
+  }
+}
+
+class _CampaignCard extends GetView<CampaignController> {
+  const _CampaignCard({super.key, required this.activity});
+  final Activity activity;
+
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return GestureDetector(
-      onTap: () => navigateToCampaignDetail(a),
+      onTap: () => controller.navigateToCampaignDetail(activity),
       child: Stack(
         children: [
           Card(
@@ -347,7 +310,7 @@ class _CampaignPageState extends State<RenderCampaignPage> {
               children: [
                 AspectRatio(
                   aspectRatio: 1.2,
-                  child: Image.network(a.coverImage, fit: BoxFit.cover),
+                  child: Image.network(activity.coverImage, fit: BoxFit.cover),
                 ),
                 Padding(
                   padding: const EdgeInsets.all(8),
@@ -355,7 +318,7 @@ class _CampaignPageState extends State<RenderCampaignPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        a.name,
+                        activity.name,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
@@ -372,7 +335,8 @@ class _CampaignPageState extends State<RenderCampaignPage> {
                           ),
                           Expanded(
                             child: Text(
-                              DateFormatter.formatLocalizedDate(a.startDate),
+                              DateFormatter.formatLocalizedDate(
+                                  activity.startDate),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
@@ -391,7 +355,7 @@ class _CampaignPageState extends State<RenderCampaignPage> {
                           ),
                           Expanded(
                             child: Text(
-                              a.location,
+                              activity.location,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
@@ -402,7 +366,7 @@ class _CampaignPageState extends State<RenderCampaignPage> {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        a.price != null ? '฿${a.price}' : 'FREE',
+                        activity.price != null ? '฿${activity.price}' : 'FREE',
                         style: TextStyle(
                             color: Theme.of(context).colorScheme.primary,
                             fontWeight: FontWeight.bold,
@@ -417,7 +381,7 @@ class _CampaignPageState extends State<RenderCampaignPage> {
           Positioned(
             top: 8,
             right: 8,
-            child: CampaignTypeLabel(type: a.type),
+            child: CampaignTypeLabel(type: activity.type),
           ),
         ],
       ),

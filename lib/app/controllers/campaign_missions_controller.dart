@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:walkwing/app/ui/pages/campaign/campaign_detail_page.dart';
+import 'package:walkwing/app/controllers/campaign_detail_controller.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_missions/congratulation_popup.dart'
     as congrats;
 
