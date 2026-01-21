@@ -27,14 +27,43 @@
 	<string>$(FLUTTER_BUILD_NAME)</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>$(URL_SCHEME)</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>GIDClientID</key>
+	<string>$(GID_CLIENT_ID)</string>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>sms</string>
+		<string>tel</string>
+		<string>fb</string>
+		<string>instagram</string>
+		<string>twitter</string>
+		<string>line</string>
+		<string>snssdk1233</string>
+	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>To capture profile photo please grant camera access</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>This app reads your step count from HealthKit to reward you with points for walking. The more steps you take, the more points you earn.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>This app does not update any data in HealthKit, only reads your step count.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>To get your location for the map please grant location access</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>To get your location for the map please grant location access</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>
@@ -43,12 +72,6 @@
 	<string>Main</string>
 	<key>UIStatusBarStyle</key>
 	<string></string>
-	<key>NSCameraUsageDescription</key>
-	<string>To capture profile photo please grant camera access</string>
-	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>To get your location for the map please grant location access</string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>To get your location for the map please grant location access</string>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
@@ -64,36 +87,5 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
-	<key>CADisableMinimumFrameDurationOnPhone</key>
-	<true/>
-	<key>UIApplicationSupportsIndirectInputEvents</key>
-	<true/>
-	<key>NSHealthShareUsageDescription</key>
-	    <string>This app reads your step count from HealthKit to reward you with points for walking. The more steps you take, the more points you earn.</string>
-	<key>NSHealthUpdateUsageDescription</key>
-	<string>This app does not update any data in HealthKit, only reads your step count.</string>
-	<key>CFBundleURLTypes</key>
-	<array>
-		<dict>
-			<key>CFBundleTypeRole</key>
-			<string>Editor</string>
-			<key>CFBundleURLSchemes</key>
-			<array>
-				<string>$(URL_SCHEME)</string>
-			</array>
-		</dict>
-	</array>
-	<key>GIDClientID</key>
-	<string>$(GID_CLIENT_ID)</string>
-	<key>LSApplicationQueriesSchemes</key>
-	<array>
-		<string>sms</string>
-		<string>tel</string>
-		<string>fb</string>
-		<string>instagram</string>
-		<string>twitter</string>
-		<string>line</string>
-		<string>snssdk1233</string>
-	</array>
 </dict>
 </plist>

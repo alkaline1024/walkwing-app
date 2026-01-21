@@ -96,7 +96,10 @@ Replace `N` with the build number for the next release.
 **Build Number Guidelines:**
 
 - Each release to Google Play Store requires a **unique, incrementing build number**
-- Build numbers never reset and must always increase (e.g., 1, 2, 3, 4...)
+- Build numbers **never reset** and must always increase (e.g., 1, 2, 3, 4...)
+- **Even if you change the app version (X.Y.Z), the build number (+N) must still be higher than the last released build number**
+  - Example ✅: `1.0.1+3` → `1.0.2+4`
+  - Example ❌: `1.0.2+1` (reusing/going lower than a previous build number)
 - Check your current build number in `pubspec.yaml` under the `version` field (format: `X.Y.Z+N` where N is the build number)
 - You can also check your release history on Google Play Console to see the last used build number
 - **Do not reuse** previously used build numbers
