@@ -233,11 +233,12 @@ class _LoginButtonList extends GetView<UsernameLoginController> {
           icon: Icons.mail,
           onPressed: () async => _authenticateWithGoogle(context),
         ),
-        _LoginButton(
-          text: l10n.continueWithApple,
-          icon: Icons.apple,
-          onPressed: () async => _authenticateWithApple(context),
-        ),
+        if (GetPlatform.isIOS)
+          _LoginButton(
+            text: l10n.continueWithApple,
+            icon: Icons.apple,
+            onPressed: () async => _authenticateWithApple(context),
+          ),
         _LoginButton(
           text: l10n.signUp,
           icon: LucideIcons.userRoundPlus,
