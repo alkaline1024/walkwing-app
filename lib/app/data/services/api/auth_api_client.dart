@@ -33,7 +33,25 @@ class AuthApiClient {
     GoogleMobileSignIn request,
   ) async {
     try {
-      final response = await _api.apiV1AuthSignInGoogleMobilePost(body: request);
+      final response =
+          await _api.apiV1AuthSignInGoogleMobilePost(body: request);
+      if (response.isSuccessful && response.body != null) {
+        return Result.ok(response.body!);
+      } else {
+        return Result.error(
+          AppException(response.error!),
+        );
+      }
+    } catch (e) {
+      return Result.error(Exception(e.toString()));
+    }
+  }
+
+  Future<Result<SignInResponse>> loginWithApple(
+    AppleMobileSignIn request,
+  ) async {
+    try {
+      final response = await _api.apiV1AuthSignInAppleMobilePost(body: request);
       if (response.isSuccessful && response.body != null) {
         return Result.ok(response.body!);
       } else {

@@ -103,6 +103,34 @@ class AuthRepository {
     }
   }
 
+  Future<Result<void>> loginWithApple({
+    required String identityToken,
+    String? authorizationCode,
+    String? appleUserId,
+    String? email,
+    String? fullName,
+  }) async {
+    final result = await _authApiClient.loginWithApple(
+      AppleMobileSignIn(
+        identityToken: identityToken,
+        authorizationCode: authorizationCode,
+        appleUserId: appleUserId,
+        email: email,
+        fullName: fullName,
+      ),
+    );
+
+    switch (result) {
+      case Ok():
+        return _setAuthTokensAndPersist(
+          result.value.accessToken,
+          result.value.refreshToken,
+        );
+      case Error():
+        return result;
+    }
+  }
+
   Result<void> logout() {
     // Clear stored auth token
     final result = _getStorageService.saveAccessToken(null);

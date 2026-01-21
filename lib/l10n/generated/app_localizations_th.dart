@@ -35,6 +35,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get continueWithGoogle => 'ดำเนินการต่อด้วย Google';
 
   @override
+  String get continueWithApple => 'ดำเนินการต่อด้วย Apple';
+
+  @override
   String get signUp => 'สมัครสมาชิก';
 
   @override

@@ -43,6 +43,24 @@ Map<String, dynamic> _$AddressToJson(Address instance) => <String, dynamic>{
       'address_2': instance.address2,
     };
 
+AppleMobileSignIn _$AppleMobileSignInFromJson(Map<String, dynamic> json) =>
+    AppleMobileSignIn(
+      identityToken: json['identity_token'] as String,
+      authorizationCode: json['authorization_code'],
+      appleUserId: json['apple_user_id'],
+      email: json['email'],
+      fullName: json['full_name'],
+    );
+
+Map<String, dynamic> _$AppleMobileSignInToJson(AppleMobileSignIn instance) =>
+    <String, dynamic>{
+      'identity_token': instance.identityToken,
+      'authorization_code': instance.authorizationCode,
+      'apple_user_id': instance.appleUserId,
+      'email': instance.email,
+      'full_name': instance.fullName,
+    };
+
 BackOfficeUser _$BackOfficeUserFromJson(Map<String, dynamic> json) =>
     BackOfficeUser(
       firstName: json['first_name'],
@@ -727,7 +745,8 @@ Challenge _$ChallengeFromJson(Map<String, dynamic> json) => Challenge(
       name: json['name'] as Object,
       description: json['description'] as Object,
       slug: json['slug'] as String,
-      additionalRewardInfo: json['additional_reward_info'] as Object,
+      additionalRewardInfo:
+          json['additional_reward_info'] as Map<String, dynamic>,
       registrationStartedDate:
           DateTime.parse(json['registration_started_date'] as String),
       registrationEndedDate:
@@ -777,7 +796,8 @@ ChallengePublicView _$ChallengePublicViewFromJson(Map<String, dynamic> json) =>
       name: json['name'] as Object,
       description: json['description'] as Object,
       slug: json['slug'] as String,
-      additionalRewardInfo: json['additional_reward_info'] as Object,
+      additionalRewardInfo:
+          json['additional_reward_info'] as Map<String, dynamic>,
       registrationStartedDate:
           DateTime.parse(json['registration_started_date'] as String),
       registrationEndedDate:
@@ -913,7 +933,8 @@ ChallengeWithJoinedTeam _$ChallengeWithJoinedTeamFromJson(
       name: json['name'] as Object,
       description: json['description'] as Object,
       slug: json['slug'] as String,
-      additionalRewardInfo: json['additional_reward_info'] as Object,
+      additionalRewardInfo:
+          json['additional_reward_info'] as Map<String, dynamic>,
       registrationStartedDate:
           DateTime.parse(json['registration_started_date'] as String),
       registrationEndedDate:
@@ -1104,7 +1125,7 @@ CreateOrUpdateHighlight _$CreateOrUpdateHighlightFromJson(
     CreateOrUpdateHighlight(
       name: json['name'] as String,
       link: json['link'] as String,
-      highlightType: json['highlight_type'],
+      highlightType: json['highlight_type'] as String,
       status: createOrUpdateHighlightStatusFromJson(json['status']),
       startedDate: DateTime.parse(json['started_date'] as String),
       endedDate: DateTime.parse(json['ended_date'] as String),
@@ -1180,7 +1201,7 @@ Map<String, dynamic> _$CreateShopUserRoleToJson(CreateShopUserRole instance) =>
 
 CreateStepMission _$CreateStepMissionFromJson(Map<String, dynamic> json) =>
     CreateStepMission(
-      type: json['type'],
+      type: json['type'] as String,
       targetSteps: (json['target_steps'] as num).toInt(),
       rewardPoint: (json['reward_point'] as num).toInt(),
       startedDate: json['started_date'],
@@ -1973,7 +1994,7 @@ Map<String, dynamic> _$HTTPValidationErrorToJson(
 Highlight _$HighlightFromJson(Map<String, dynamic> json) => Highlight(
       name: json['name'] as String,
       link: json['link'] as String,
-      highlightType: json['highlight_type'],
+      highlightType: json['highlight_type'] as String,
       status: highlightStatusFromJson(json['status']),
       startedDate: DateTime.parse(json['started_date'] as String),
       endedDate: DateTime.parse(json['ended_date'] as String),
@@ -2000,7 +2021,7 @@ HighlightPublicView _$HighlightPublicViewFromJson(Map<String, dynamic> json) =>
     HighlightPublicView(
       name: json['name'] as String,
       link: json['link'] as String,
-      highlightType: json['highlight_type'],
+      highlightType: json['highlight_type'] as String,
       status: highlightPublicViewStatusFromJson(json['status']),
       startedDate: DateTime.parse(json['started_date'] as String),
       endedDate: DateTime.parse(json['ended_date'] as String),
@@ -2185,6 +2206,18 @@ Map<String, dynamic> _$RefreshTokenToJson(RefreshToken instance) =>
       'refresh_token': instance.refreshToken,
     };
 
+RequestForgotPasswordEmail _$RequestForgotPasswordEmailFromJson(
+        Map<String, dynamic> json) =>
+    RequestForgotPasswordEmail(
+      email: json['email'] as String,
+    );
+
+Map<String, dynamic> _$RequestForgotPasswordEmailToJson(
+        RequestForgotPasswordEmail instance) =>
+    <String, dynamic>{
+      'email': instance.email,
+    };
+
 RequestOTP _$RequestOTPFromJson(Map<String, dynamic> json) => RequestOTP(
       phone: json['phone'] as String,
       countryCode: json['country_code'] as String,
@@ -2217,6 +2250,18 @@ ResetBackOfficeUserPassword _$ResetBackOfficeUserPasswordFromJson(
 Map<String, dynamic> _$ResetBackOfficeUserPasswordToJson(
         ResetBackOfficeUserPassword instance) =>
     <String, dynamic>{
+      'new_password': instance.newPassword,
+    };
+
+ResetPassword _$ResetPasswordFromJson(Map<String, dynamic> json) =>
+    ResetPassword(
+      token: json['token'] as String,
+      newPassword: json['new_password'] as String,
+    );
+
+Map<String, dynamic> _$ResetPasswordToJson(ResetPassword instance) =>
+    <String, dynamic>{
+      'token': instance.token,
       'new_password': instance.newPassword,
     };
 
@@ -2333,7 +2378,7 @@ ShopItemListItem _$ShopItemListItemFromJson(Map<String, dynamic> json) =>
       id: json['id'] as String,
       createdDate: DateTime.parse(json['created_date'] as String),
       updatedDate: DateTime.parse(json['updated_date'] as String),
-      name: json['name'] as Object,
+      name: json['name'] as Map<String, dynamic>,
     );
 
 Map<String, dynamic> _$ShopItemListItemToJson(ShopItemListItem instance) =>
@@ -2378,8 +2423,8 @@ Map<String, dynamic> _$ShopItemPublicViewToJson(ShopItemPublicView instance) =>
 
 ShopItemSnapshot _$ShopItemSnapshotFromJson(Map<String, dynamic> json) =>
     ShopItemSnapshot(
-      name: json['name'] as Object,
-      description: json['description'] as Object,
+      name: json['name'] as Map<String, dynamic>,
+      description: json['description'] as Map<String, dynamic>,
       point: (json['point'] as num).toInt(),
       carbonPoint: (json['carbon_point'] as num).toDouble(),
     );
@@ -2407,7 +2452,7 @@ ShopPublicView _$ShopPublicViewFromJson(Map<String, dynamic> json) =>
       id: json['id'] as String,
       createdDate: DateTime.parse(json['created_date'] as String),
       updatedDate: DateTime.parse(json['updated_date'] as String),
-      hasShopItemCatalog: json['has_shop_item_catalog'] as bool? ?? false,
+      hasShopItemCatalog: json['has_shop_item_catalog'] as bool,
     );
 
 Map<String, dynamic> _$ShopPublicViewToJson(ShopPublicView instance) =>
@@ -2553,7 +2598,7 @@ StepMission _$StepMissionFromJson(Map<String, dynamic> json) => StepMission(
       id: json['id'] as String,
       createdDate: DateTime.parse(json['created_date'] as String),
       updatedDate: DateTime.parse(json['updated_date'] as String),
-      type: json['type'],
+      type: json['type'] as String,
       targetSteps: (json['target_steps'] as num).toInt(),
       rewardPoint: (json['reward_point'] as num).toInt(),
       startedDate: json['started_date'],
@@ -2588,6 +2633,7 @@ StepTransaction _$StepTransactionFromJson(Map<String, dynamic> json) =>
       distanceMeters: (json['distance_meters'] as num).toDouble(),
       startedDate: DateTime.parse(json['started_date'] as String),
       endedDate: DateTime.parse(json['ended_date'] as String),
+      isBackdated: json['is_backdated'],
     );
 
 Map<String, dynamic> _$StepTransactionToJson(StepTransaction instance) =>
@@ -2600,6 +2646,7 @@ Map<String, dynamic> _$StepTransactionToJson(StepTransaction instance) =>
       'distance_meters': instance.distanceMeters,
       'started_date': instance.startedDate.toIso8601String(),
       'ended_date': instance.endedDate.toIso8601String(),
+      'is_backdated': instance.isBackdated,
     };
 
 Tag _$TagFromJson(Map<String, dynamic> json) => Tag(

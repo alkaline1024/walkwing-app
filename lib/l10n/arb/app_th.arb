@@ -38,6 +38,10 @@
   "@continueWithGoogle": {
     "description": "Login with Google button text"
   },
+  "continueWithApple": "ดำเนินการต่อด้วย Apple",
+  "@continueWithApple": {
+    "description": "Login with Apple button text"
+  },
   "signUp": "สมัครสมาชิก",
   "@signUp": {
     "description": "Sign up button text"
