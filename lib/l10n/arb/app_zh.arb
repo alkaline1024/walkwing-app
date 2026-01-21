@@ -727,5 +727,31 @@
   "noDataAvailable": "暂无数据",
   "@noDataAvailable": {
     "description": "No data available message"
+  },
+  "welcome": "欢迎",
+  "@welcome": {
+    "description": "Welcome text"
+  },
+  "to": "到",
+  "@to": {
+    "description": "To text"
+  },
+  "welcomeToWalkwing": "欢迎来到 WalkWing",
+  "@welcomeToWalkwing": {
+    "description": "Fallback intro text"
+  },
+  "next": "下一步",
+  "@next": {
+    "description": "Next button text"
+  },
+  "errorLoadingIntroductions": "加载介绍时出错: {error}",
+  "@errorLoadingIntroductions": {
+    "description": "Error message when introductions fail to load",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Network error"
+      }
+    }
   }
 }

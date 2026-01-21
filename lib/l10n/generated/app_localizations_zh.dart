@@ -540,4 +540,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get noDataAvailable => '暂无数据';
+
+  @override
+  String get welcome => '欢迎';
+
+  @override
+  String get to => '到';
+
+  @override
+  String get welcomeToWalkwing => '欢迎来到 WalkWing';
+
+  @override
+  String errorLoadingIntroductions(String error) {
+    return '加载介绍时出错: $error';
+  }
 }

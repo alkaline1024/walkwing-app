@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:walkwing/app/controllers/username_login_controller.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
+import 'package:walkwing/app/data/services/get_storage_service.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/exception_helper.dart';
@@ -315,6 +316,14 @@ class UserProfileController extends GetxController {
 
   void navigateToNotifications() {
     Get.toNamed(AppRoutes.NOTIFICATION_SETTINGS);
+  }
+
+  void navigateToIntroductions() {
+    final storage = Get.find<GetStorageService>();
+    if (storage.getShowIntro()) {
+      storage.setShowIntro(value: false);
+    }
+    Get.toNamed(AppRoutes.INTRO);
   }
 
   void navigateToTermsAndConditions() {

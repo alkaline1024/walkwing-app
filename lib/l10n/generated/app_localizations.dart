@@ -1155,6 +1155,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No data available'**
   String get noDataAvailable;
+
+  /// Welcome text
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get welcome;
+
+  /// To text
+  ///
+  /// In en, this message translates to:
+  /// **'to'**
+  String get to;
+
+  /// Fallback intro text
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to WalkWing'**
+  String get welcomeToWalkwing;
+
+  /// Error message when introductions fail to load
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading introductions: {error}'**
+  String errorLoadingIntroductions(String error);
 }
 
 class _AppLocalizationsDelegate

@@ -715,5 +715,31 @@
   "noDataAvailable": "No data available",
   "@noDataAvailable": {
     "description": "No data available message"
+  },
+  "welcome": "Welcome",
+  "@welcome": {
+    "description": "Welcome text"
+  },
+  "to": "to",
+  "@to": {
+    "description": "To text"
+  },
+  "welcomeToWalkwing": "Welcome to WalkWing",
+  "@welcomeToWalkwing": {
+    "description": "Fallback intro text"
+  },
+  "next": "Next",
+  "@next": {
+    "description": "Next button text"
+  },
+  "errorLoadingIntroductions": "Error loading introductions: {error}",
+  "@errorLoadingIntroductions": {
+    "description": "Error message when introductions fail to load",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Network error"
+      }
+    }
   }
 }

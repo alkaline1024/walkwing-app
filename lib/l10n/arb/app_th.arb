@@ -735,5 +735,31 @@
   "noDataAvailable": "ไม่มีข้อมูล",
   "@noDataAvailable": {
     "description": "No data available message"
+  },
+  "welcome": "ยินดีต้อนรับ",
+  "@welcome": {
+    "description": "Welcome text"
+  },
+  "to": "สู่",
+  "@to": {
+    "description": "To text"
+  },
+  "welcomeToWalkwing": "ยินดีต้อนรับสู่ WalkWing",
+  "@welcomeToWalkwing": {
+    "description": "Fallback intro text"
+  },
+  "next": "ถัดไป",
+  "@next": {
+    "description": "Next button text"
+  },
+  "errorLoadingIntroductions": "เกิดข้อผิดพลาดในการโหลดบทนำ: {error}",
+  "@errorLoadingIntroductions": {
+    "description": "Error message when introductions fail to load",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Network error"
+      }
+    }
   }
 }

@@ -546,4 +546,18 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get noDataAvailable => 'ไม่มีข้อมูล';
+
+  @override
+  String get welcome => 'ยินดีต้อนรับ';
+
+  @override
+  String get to => 'สู่';
+
+  @override
+  String get welcomeToWalkwing => 'ยินดีต้อนรับสู่ WalkWing';
+
+  @override
+  String errorLoadingIntroductions(String error) {
+    return 'เกิดข้อผิดพลาดในการโหลดบทนำ: $error';
+  }
 }

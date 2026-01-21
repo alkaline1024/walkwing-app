@@ -558,4 +558,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noDataAvailable => 'No data available';
+
+  @override
+  String get welcome => 'Welcome';
+
+  @override
+  String get to => 'to';
+
+  @override
+  String get welcomeToWalkwing => 'Welcome to WalkWing';
+
+  @override
+  String errorLoadingIntroductions(String error) {
+    return 'Error loading introductions: $error';
+  }
 }

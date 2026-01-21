@@ -30,4 +30,9 @@ class AppRoutes {
   static const SELECT_TEAM = '/challenge/select-team';
   static const PDF_FROM_URL = '/pdf/from-url';
   static const CAMPAIGN = '/campaign';
+  static const CAMPAIGN_DETAIL = '/campaign/detail';
+  static const CAMPAIGN_TICKETS = '/campaign/tickets';
+  static const PAYMENT = '/payment';
+  static const BOOKING_SUCCESS = '/booking-success';
+  static const CAMPAIGN_MISSIONS = '/campaign/missions';
 }
