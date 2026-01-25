@@ -13,6 +13,9 @@ class CampaignBinding implements Bindings {
         () => CampaignMissionsController(
           Get.arguments as ActivityDetail,
         ),
+      )
+      ..lazyPut<CampaignDetailController>(
+        () => CampaignDetailController(),
       );
   }
 }

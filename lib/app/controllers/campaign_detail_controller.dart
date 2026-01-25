@@ -178,16 +178,14 @@ final ActivityDetail mockActivityDetail = ActivityDetail(
   ],
 );
 
-
 class CampaignDetailController extends GetxController {
   final Rx<ActivityDetail> activity = mockActivityDetail.obs;
 
-   void handleJoinActivity() {
-    Get.toNamed(AppRoutes.CAMPAIGN_MISSIONS, arguments: activity);
+  void handleJoinActivity() {
+    Get.toNamed(AppRoutes.CAMPAIGN_MISSIONS, arguments: activity.value);
   }
 
   void handleBuyTicket() {
     Get.toNamed(AppRoutes.CAMPAIGN_TICKETS);
   }
-
 }
