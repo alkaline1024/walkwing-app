@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:walkwing/app/data/repositories/health_repository.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
+import 'package:walkwing/app/data/services/get_storage_service.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 import 'package:walkwing/app/utils/walkwing_calculator.dart';
@@ -10,11 +11,14 @@ class MissedPointsController extends GetxController {
   MissedPointsController({
     required UserRepository userRepository,
     required HealthRepository healthRepository,
+    required GetStorageService getStorageService,
   })  : _userRepository = userRepository,
-        _healthRepository = healthRepository;
+        _healthRepository = healthRepository,
+        _getStorageService = getStorageService;
 
   final UserRepository _userRepository;
   final HealthRepository _healthRepository;
+  final GetStorageService _getStorageService;
 
   final RxList<StepTransactions> missedDays = <StepTransactions>[].obs;
   final RxBool isLoading = false.obs;
@@ -48,6 +52,22 @@ class MissedPointsController extends GetxController {
       final end = start
           .add(const Duration(days: 1))
           .subtract(const Duration(milliseconds: 1));
+
+      final claimedTransaction =
+          _getStorageService.hasClaimedTransaction(start, end);
+      if (claimedTransaction == true) {
+        days.add(
+          StepTransactions(
+            date: start,
+            steps: 0,
+            unclaimedSteps: 0,
+            canClaim: false,
+            claimed: true,
+            points: 0,
+          ),
+        );
+        continue;
+      }
 
       final healthStepsResult = await _fetchStepsForDate(start, end);
       final healthSteps = switch (healthStepsResult) {
@@ -90,7 +110,7 @@ class MissedPointsController extends GetxController {
       if (canClaim) {
         points = unclaimedPoints;
       } else {
-        points = WalkwingCalculator.calculateWWPoints(healthSteps);
+        points = WalkwingCalculator.calculateWWPoints(healthSteps) ~/ 2;
       }
       logger.d('Day start: ${DateFormat('yyyy-MM-dd').format(start)} '
           ', end: ${DateFormat('yyyy-MM-dd').format(end)} '
@@ -184,6 +204,15 @@ class MissedPointsController extends GetxController {
         );
         update();
       case Error<int>():
+        if (result.error.toString().contains('Duplicated step transaction')) {
+          _getStorageService.markTransactionAsClaimed(start, end, true);
+          Get.snackbar(
+            'Duplicate Claim',
+            'Points for ${DateFormat('yyyy-MM-dd').format(day.date)} have already been claimed.',
+            snackPosition: SnackPosition.BOTTOM,
+          );
+          return;
+        }
         logger.e(
           'Failed to claim points for day ${DateFormat('yyyy-MM-dd').format(day.date)}',
           error: result.error,
@@ -203,7 +232,7 @@ class StepTransactions {
   });
 
   final DateTime date;
-  final int steps;
+  int steps;
   int unclaimedSteps;
   bool canClaim;
   bool claimed;

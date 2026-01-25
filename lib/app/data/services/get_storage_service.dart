@@ -6,6 +6,7 @@ class GetStorageService {
   static const _accessTokenKey = 'ACCESS_TOKEN';
   static const _refreshTokenKey = 'REFRESH_TOKEN';
   static const _showIntroKey = 'SHOW_INTRO';
+  static const _claimedTransactionsKey = 'CLAIMED_TRANSACTIONS';
   final GetStorage _storage = GetStorage();
 
   Result<String?> _fetchToken(String tokenKey) {
@@ -54,5 +55,25 @@ class GetStorageService {
 
   void setShowIntro({required bool value}) {
     _storage.write(_showIntroKey, value);
+  }
+
+  // Claimed transactions are stored as a list of transaction IDs
+  String toStepTransactionsKey(DateTime start, DateTime end) {
+    return '$_claimedTransactionsKey-${start.toIso8601String()}-${end.toIso8601String()}';
+  }
+
+  bool hasClaimedTransaction(DateTime start, DateTime end) {
+    final key = toStepTransactionsKey(start, end);
+    final data = _storage.read<bool>(key);
+    return data ?? false;
+  }
+
+  void markTransactionAsClaimed(
+    DateTime start,
+    DateTime end,
+    bool hasClaimed,
+  ) {
+    final key = toStepTransactionsKey(start, end);
+    _storage.write(key, hasClaimed);
   }
 }
