@@ -770,10 +770,6 @@
   "@healthPermissionDescription": {
     "description": "Health permission required description"
   },
-  "openSettings": "เปิดการตั้งค่า",
-  "@openSettings": {
-    "description": "Open settings button text"
-  },
   "enableHealthPermission": "เปิดใช้งานสิทธิ์สุขภาพ",
   "@enableHealthPermission": {
     "description": "Enable health permission button text"
@@ -781,5 +777,129 @@
   "enableHealthInstructions": "ไปที่ การตั้งค่า > แอป > WalkWing > เปิดใช้งานสิทธิ์สุขภาพ",
   "@enableHealthInstructions": {
     "description": "Instructions to enable health permission"
+  },
+  "openHealthSettings": "ไปที่การตั้งค่าสุขภาพ",
+  "@openHealthSettings": {
+    "description": "Open health settings button text"
+  },
+  "healthConnect": "Health Connect",
+  "@healthConnect": {
+    "description": "Health Connect page title"
+  },
+  "deviceNotSupported": "อุปกรณ์ไม่รองรับ",
+  "@deviceNotSupported": {
+    "description": "Device not supported message"
+  },
+  "deviceNotSupportedDescription": "อุปกรณ์ของคุณไม่รองรับ Health Connect ซึ่งจำเป็นสำหรับการติดตามก้าวเดินในแอป WalkWing",
+  "@deviceNotSupportedDescription": {
+    "description": "Device not supported description"
+  },
+  "healthConnectInstallRequired": "ต้องติดตั้ง Health Connect",
+  "@healthConnectInstallRequired": {
+    "description": "Health Connect installation required message"
+  },
+  "healthConnectInstallDescription": "แอป WalkWing จำเป็นต้องใช้ Health Connect เป็นตัวกลางในการอ่านข้อมูลก้าวเดิน จากแอปสุขภาพในเครื่อง เช่น Google Fit หรือ Samsung Health",
+  "@healthConnectInstallDescription": {
+    "description": "Health Connect installation description"
+  },
+  "healthConnectInstallStep1": "ตรวจสอบให้แน่ใจว่าคุณมีแอปสุขภาพ เช่น Google Fit หรือ Samsung Health ติดตั้งอยู่ในอุปกรณ์ของคุณ",
+  "@healthConnectInstallStep1": {
+    "description": "Health Connect installation step 1"
+  },
+  "healthConnectInstallStep2": "กดปุ่ม \"ติดตั้ง Health Connect\" ด้านล่าง หรือไปที่ Google Play Store เพื่อดาวน์โหลดและติดตั้งแอป",
+  "@healthConnectInstallStep2": {
+    "description": "Health Connect installation step 2"
+  },
+  "healthConnectInstallStep3": "เปิดแอป Health Connect และอนุญาตให้แอป WalkWing เข้าถึงข้อมูลก้าวเดิน",
+  "@healthConnectInstallStep3": {
+    "description": "Health Connect installation step 3"
+  },
+  "healthConnectInstallStep4": "กลับมาที่แอป WalkWing",
+  "@healthConnectInstallStep4": {
+    "description": "Health Connect installation step 4"
+  },
+  "installHealthConnect": "ติดตั้ง Health Connect",
+  "@installHealthConnect": {
+    "description": "Install Health Connect button text"
+  },
+  "alreadyInstalledTryAgain": "ฉันติดตั้งแล้ว ลองอีกครั้ง",
+  "@alreadyInstalledTryAgain": {
+    "description": "Already installed try again button text"
+  },
+  "androidHealthPermissionRequired": "ต้องเปิดสิทธิ์ข้อมูลก้าวเดิน",
+  "@androidHealthPermissionRequired": {
+    "description": "Android health permission required title"
+  },
+  "androidHealthPermissionDescription": "แม้จะมี Google Fit แล้ว แอปต้องได้รับสิทธิ์ผ่าน Health Connect ก่อนจึงจะอ่านข้อมูลได้",
+  "@androidHealthPermissionDescription": {
+    "description": "Android health permission required description"
+  },
+  "androidHealthPermissionStep1": "เปิดแอป Health Connect",
+  "@androidHealthPermissionStep1": {
+    "description": "Android health permission step 1"
+  },
+  "androidHealthPermissionStep2": "ไปที่ App permissions",
+  "@androidHealthPermissionStep2": {
+    "description": "Android health permission step 2"
+  },
+  "androidHealthPermissionStep3": "เลือก Walkwing",
+  "@androidHealthPermissionStep3": {
+    "description": "Android health permission step 3"
+  },
+  "androidHealthPermissionStep4": "เปิดสิทธิ์ Steps",
+  "@androidHealthPermissionStep4": {
+    "description": "Android health permission step 4"
+  },
+  "iosHealthPermissionRequired": "ต้องเปิดสิทธิ์ใน Health",
+  "@iosHealthPermissionRequired": {
+    "description": "iOS health permission required title"
+  },
+  "iosHealthPermissionDescription": "แอปต้องได้รับอนุญาตจาก Apple Health",
+  "@iosHealthPermissionDescription": {
+    "description": "iOS health permission required description"
+  },
+  "iosHealthPermissionStep1": "เปิดแอป Health",
+  "@iosHealthPermissionStep1": {
+    "description": "iOS health permission step 1"
+  },
+  "iosHealthPermissionStep2": "ไปที่ Profile > Apps",
+  "@iosHealthPermissionStep2": {
+    "description": "iOS health permission step 2"
+  },
+  "iosHealthPermissionStep3": "เลือก Walkwing",
+  "@iosHealthPermissionStep3": {
+    "description": "iOS health permission step 3"
+  },
+  "iosHealthPermissionStep4": "เปิดสิทธิ์ Steps",
+  "@iosHealthPermissionStep4": {
+    "description": "iOS health permission step 4"
+  },
+  "requestPermission": "ขออนุญาต",
+  "@requestPermission": {
+    "description": "Request permission button text"
+  },
+  "openSettings": "ไปที่ตั้งค่า",
+  "@openSettings": {
+    "description": "Open settings button text"
+  },
+  "healthConnectSetupSuccess": "เชื่อมต่อสำเร็จ",
+  "@healthConnectSetupSuccess": {
+    "description": "Health Connect setup success message"
+  },
+  "healthConnectSetupSuccessDescription": "แอป WalkWing สามารถอ่านข้อมูลการก้าวเดินของคุณได้แล้ว คุณสามารถเริ่มต้นรับคะแนนจากการเดินได้ทันที!",
+  "@healthConnectSetupSuccessDescription": {
+    "description": "Health Connect setup success description"
+  },
+  "getStarted": "เริ่มต้นใช้งาน",
+  "@getStarted": {
+    "description": "Get started button text"
+  },
+  "errorOccur": "เกิดข้อผิดพลาด",
+  "@errorOccur": {
+    "description": "Generic error occurred message"
+  },
+  "unknownError": "เกิดข้อผิดพลาดที่ไม่ทราบสาเหตุ กรุณาลองอีกครั้ง",
+  "@unknownError": {
+    "description": "Unknown error message"
   }
 }

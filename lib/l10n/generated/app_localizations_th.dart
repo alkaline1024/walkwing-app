@@ -569,12 +569,110 @@ class AppLocalizationsTh extends AppLocalizations {
       'เพื่อให้แอปสามารถติดตามก้าวเดินและมอบประสบการณ์ที่ดีที่สุด เราต้องการสิทธิ์ในการเข้าถึงข้อมูลสุขภาพของคุณ โปรดอนุญาตสิทธิ์สุขภาพในการตั้งค่า';
 
   @override
-  String get openSettings => 'เปิดการตั้งค่า';
-
-  @override
   String get enableHealthPermission => 'เปิดใช้งานสิทธิ์สุขภาพ';
 
   @override
   String get enableHealthInstructions =>
       'ไปที่ การตั้งค่า > แอป > WalkWing > เปิดใช้งานสิทธิ์สุขภาพ';
+
+  @override
+  String get openHealthSettings => 'ไปที่การตั้งค่าสุขภาพ';
+
+  @override
+  String get healthConnect => 'Health Connect';
+
+  @override
+  String get deviceNotSupported => 'อุปกรณ์ไม่รองรับ';
+
+  @override
+  String get deviceNotSupportedDescription =>
+      'อุปกรณ์ของคุณไม่รองรับ Health Connect ซึ่งจำเป็นสำหรับการติดตามก้าวเดินในแอป WalkWing';
+
+  @override
+  String get healthConnectInstallRequired => 'ต้องติดตั้ง Health Connect';
+
+  @override
+  String get healthConnectInstallDescription =>
+      'แอป WalkWing จำเป็นต้องใช้ Health Connect เป็นตัวกลางในการอ่านข้อมูลก้าวเดิน จากแอปสุขภาพในเครื่อง เช่น Google Fit หรือ Samsung Health';
+
+  @override
+  String get healthConnectInstallStep1 =>
+      'ตรวจสอบให้แน่ใจว่าคุณมีแอปสุขภาพ เช่น Google Fit หรือ Samsung Health ติดตั้งอยู่ในอุปกรณ์ของคุณ';
+
+  @override
+  String get healthConnectInstallStep2 =>
+      'กดปุ่ม \"ติดตั้ง Health Connect\" ด้านล่าง หรือไปที่ Google Play Store เพื่อดาวน์โหลดและติดตั้งแอป';
+
+  @override
+  String get healthConnectInstallStep3 =>
+      'เปิดแอป Health Connect และอนุญาตให้แอป WalkWing เข้าถึงข้อมูลก้าวเดิน';
+
+  @override
+  String get healthConnectInstallStep4 => 'กลับมาที่แอป WalkWing';
+
+  @override
+  String get installHealthConnect => 'ติดตั้ง Health Connect';
+
+  @override
+  String get alreadyInstalledTryAgain => 'ฉันติดตั้งแล้ว ลองอีกครั้ง';
+
+  @override
+  String get androidHealthPermissionRequired => 'ต้องเปิดสิทธิ์ข้อมูลก้าวเดิน';
+
+  @override
+  String get androidHealthPermissionDescription =>
+      'แม้จะมี Google Fit แล้ว แอปต้องได้รับสิทธิ์ผ่าน Health Connect ก่อนจึงจะอ่านข้อมูลได้';
+
+  @override
+  String get androidHealthPermissionStep1 => 'เปิดแอป Health Connect';
+
+  @override
+  String get androidHealthPermissionStep2 => 'ไปที่ App permissions';
+
+  @override
+  String get androidHealthPermissionStep3 => 'เลือก Walkwing';
+
+  @override
+  String get androidHealthPermissionStep4 => 'เปิดสิทธิ์ Steps';
+
+  @override
+  String get iosHealthPermissionRequired => 'ต้องเปิดสิทธิ์ใน Health';
+
+  @override
+  String get iosHealthPermissionDescription =>
+      'แอปต้องได้รับอนุญาตจาก Apple Health';
+
+  @override
+  String get iosHealthPermissionStep1 => 'เปิดแอป Health';
+
+  @override
+  String get iosHealthPermissionStep2 => 'ไปที่ Profile > Apps';
+
+  @override
+  String get iosHealthPermissionStep3 => 'เลือก Walkwing';
+
+  @override
+  String get iosHealthPermissionStep4 => 'เปิดสิทธิ์ Steps';
+
+  @override
+  String get requestPermission => 'ขออนุญาต';
+
+  @override
+  String get openSettings => 'ไปที่ตั้งค่า';
+
+  @override
+  String get healthConnectSetupSuccess => 'เชื่อมต่อสำเร็จ';
+
+  @override
+  String get healthConnectSetupSuccessDescription =>
+      'แอป WalkWing สามารถอ่านข้อมูลการก้าวเดินของคุณได้แล้ว คุณสามารถเริ่มต้นรับคะแนนจากการเดินได้ทันที!';
+
+  @override
+  String get getStarted => 'เริ่มต้นใช้งาน';
+
+  @override
+  String get errorOccur => 'เกิดข้อผิดพลาด';
+
+  @override
+  String get unknownError => 'เกิดข้อผิดพลาดที่ไม่ทราบสาเหตุ กรุณาลองอีกครั้ง';
 }

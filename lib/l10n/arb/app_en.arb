@@ -742,17 +742,13 @@
       }
     }
   },
-   "healthPermissionRequired": "Health permission required",
+  "healthPermissionRequired": "Health permission required",
   "@healthPermissionRequired": {
     "description": "Health permission required title"
   },
   "healthPermissionDescription": "To allow the app to track your steps and provide the best experience, we need permission to access your health data. Please grant health permission in the settings.",
   "@healthPermissionDescription": {
     "description": "Health permission required description"
-  },
-  "openSettings": "Open settings",
-  "@openSettings": {
-    "description": "Open settings button text"
   },
   "enableHealthPermission": "Enable Health Permission",
   "@enableHealthPermission": {
@@ -761,5 +757,129 @@
   "enableHealthInstructions": "Go to Settings > Apps > WalkWing > Enable Health Permission",
   "@enableHealthInstructions": {
     "description": "Instructions to enable health permission"
+  },
+   "openHealthSettings": "Go to Health Settings",
+  "@openHealthSettings": {
+    "description": "Open health settings button text"
+  },
+  "healthConnect": "Health Connect",
+  "@healthConnect": {
+    "description": "Health Connect page title"
+  },
+  "deviceNotSupported": "Device Not Supported",
+  "@deviceNotSupported": {
+    "description": "Device not supported message"
+  },
+  "deviceNotSupportedDescription": "Your device does not support Health Connect, which is required for step tracking in the WalkWing app.",
+  "@deviceNotSupportedDescription": {
+    "description": "Device not supported description"
+  },
+  "healthConnectInstallRequired": "Health Connect installation required",
+  "@healthConnectInstallRequired": {
+    "description": "Health Connect installation required message"
+  },
+  "healthConnectInstallDescription": "The WalkWing app requires Health Connect as an intermediary to read step data from health apps on your device, such as Google Fit or Samsung Health.",
+  "@healthConnectInstallDescription": {
+    "description": "Health Connect installation description"
+  },
+  "healthConnectInstallStep1": "Make sure you have a health app like Google Fit or Samsung Health installed on your device",
+  "@healthConnectInstallStep1": {
+    "description": "Health Connect installation step 1"
+  },
+  "healthConnectInstallStep2": "Press the \"Install Health Connect\" button below or go to the Google Play Store to download and install the app",
+  "@healthConnectInstallStep2": {
+    "description": "Health Connect installation step 2"
+  },
+  "healthConnectInstallStep3": "Open the Health Connect app and grant WalkWing access to step data",
+  "@healthConnectInstallStep3": {
+    "description": "Health Connect installation step 3"
+  },
+  "healthConnectInstallStep4": "Return to the WalkWing app",
+  "@healthConnectInstallStep4": {
+    "description": "Health Connect installation step 4"
+  },
+  "installHealthConnect": "Install Health Connect",
+  "@installHealthConnect": {
+    "description": "Install Health Connect button text"
+  },
+  "alreadyInstalledTryAgain": "I have installed it, try again",
+  "@alreadyInstalledTryAgain": {
+    "description": "Already installed try again button text"
+  },
+  "androidHealthPermissionRequired": "Android health permission required",
+  "@androidHealthPermissionRequired": {
+    "description": "Android health permission required title"
+  },
+  "androidHealthPermissionDescription": "Even if you have Google Fit, the app must be granted permission through Health Connect before it can read data.",
+  "@androidHealthPermissionDescription": {
+    "description": "Android health permission required description"
+  },
+  "androidHealthPermissionStep1": "Open the Health Connect app",
+  "@androidHealthPermissionStep1": {
+    "description": "Android health permission step 1"
+  },
+  "androidHealthPermissionStep2": "Go to App permissions",
+  "@androidHealthPermissionStep2": {
+    "description": "Android health permission step 2"
+  },
+  "androidHealthPermissionStep3": "Select Walkwing",
+  "@androidHealthPermissionStep3": {
+    "description": "Android health permission step 3"
+  },
+  "androidHealthPermissionStep4": "Enable Steps permission",
+  "@androidHealthPermissionStep4": {
+    "description": "Android health permission step 4"
+  },
+  "iosHealthPermissionRequired": "iOS health permission required",
+  "@iosHealthPermissionRequired": {
+    "description": "iOS health permission required title"
+  },
+  "iosHealthPermissionDescription": "The app must be authorized by Apple Health",
+  "@iosHealthPermissionDescription": {
+    "description": "iOS health permission required description"
+  },
+  "iosHealthPermissionStep1": "Open the Health app",
+  "@iosHealthPermissionStep1": {
+    "description": "iOS health permission step 1"
+  },
+  "iosHealthPermissionStep2": "Go to Profile > Apps",
+  "@iosHealthPermissionStep2": {
+    "description": "iOS health permission step 2"
+  },
+  "iosHealthPermissionStep3": "Select Walkwing",
+  "@iosHealthPermissionStep3": {
+    "description": "iOS health permission step 3"
+  },
+  "iosHealthPermissionStep4": "Enable Steps permission",
+  "@iosHealthPermissionStep4": {
+    "description": "iOS health permission step 4"
+  },
+  "requestPermission": "Request permission",
+  "@requestPermission": {
+    "description": "Request permission button text"
+  },
+  "openSettings": "Go to settings",
+  "@openSettings": {
+    "description": "Open settings button text"
+  },
+  "healthConnectSetupSuccess": "Connection successful!",
+  "@healthConnectSetupSuccess": {
+    "description": "Health Connect setup success message"
+  },
+  "healthConnectSetupSuccessDescription": "The WalkWing app can now read your step data. Enjoy walking and earning rewards!",
+  "@healthConnectSetupSuccessDescription": {
+    "description": "Health Connect setup success description"
+  },
+  "getStarted": "Get started",
+  "@getStarted": {
+    "description": "Get started button text"
+  },
+  "errorOccur": "An error occurred",
+  "@errorOccur": {
+    "description": "Generic error occurred message"
+  },
+  "unknownError": "An unknown error occurred, please try again",
+  "@unknownError": {
+    "description": "Unknown error message"
   }
 }

@@ -41,6 +41,7 @@ import 'package:walkwing/app/ui/pages/counter/counter_page.dart';
 import 'package:walkwing/app/ui/pages/gashapon/gashapon_machine_detail_page.dart';
 import 'package:walkwing/app/ui/pages/gashapon/gashapon_machines_page.dart';
 import 'package:walkwing/app/ui/pages/history/history_page.dart';
+import 'package:walkwing/app/ui/pages/home/health_connect_page.dart';
 import 'package:walkwing/app/ui/pages/home/home_page.dart';
 import 'package:walkwing/app/ui/pages/intro/intro_page.dart';
 import 'package:walkwing/app/ui/pages/payment/booking_success_page.dart';
@@ -83,6 +84,11 @@ class AppPages {
       page: () => const HomePage(),
       binding: HomeBinding(),
       middlewares: [AuthGuard()],
+      transition: _defaultTransition,
+    ),
+    GetPage(
+      name: AppRoutes.HEALTH_CONNECT,
+      page: () => const HealthConnectPage(),
       transition: _defaultTransition,
     ),
     GetPage(

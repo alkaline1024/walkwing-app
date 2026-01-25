@@ -18,6 +18,8 @@ enum HealthPermissionState {
   needsSettings, // ต้องไปเปิดเอง (กด "ไปที่ตั้งค่า")
 }
 
+final List<HealthDataType> healthDataTypes = [HealthDataType.STEPS];
+
 class HealthRepository {
   HealthRepository({
     required ApiClient apiClient,
@@ -25,7 +27,7 @@ class HealthRepository {
 
   final Walkwingapi _api;
   final Health _health = Health();
-  final List<HealthDataType> types = [HealthDataType.STEPS];
+
   bool allowManualRecord =
       dotenv.getBool('HEALTH_ALLOW_MANUAL_RECORD', fallback: false);
   final List<RecordingMethod> recordingMethodFilter = [
@@ -35,7 +37,7 @@ class HealthRepository {
 
   /// Initialize health service
   Future<void> initialize() async {
-    await _health.configure();
+    await _health.isHealthConnectAvailable();
   }
 
   Future<HealthPermissionState> fetchHealthPermission() async {
@@ -57,11 +59,11 @@ class HealthRepository {
     }
 
     // 2) เช็คสิทธิ์ใน Health (HealthKit (iOS) / Health Connect (Android))
-    final has = await _health.hasPermissions(types) ?? false;
+    final has = await _health.hasPermissions(healthDataTypes) ?? false;
     if (has) return HealthPermissionState.granted;
 
     // 3) ขอสิทธิ์
-    final ok = await _health.requestAuthorization(types);
+    final ok = await _health.requestAuthorization(healthDataTypes);
     if (ok) return HealthPermissionState.granted;
 
     // ถ้าขอแล้วไม่ให้พาไปหน้า “ไปที่ตั้งค่า”
@@ -70,7 +72,7 @@ class HealthRepository {
 
   Future<bool> requestHealthPermission(HealthPermissionState state) async {
     if (state == HealthPermissionState.canRequest) {
-      final has = await _health.requestAuthorization(types);
+      final has = await _health.requestAuthorization(healthDataTypes);
       return has;
     } else if (state == HealthPermissionState.needsSettings) {
       await openAppSettings();
@@ -84,10 +86,11 @@ class HealthRepository {
     DateTime? startDate,
     DateTime? endDate,
   }) async {
-    var stepsPermission = await _health.hasPermissions(types) ?? false;
+    var stepsPermission =
+        await _health.hasPermissions(healthDataTypes) ?? false;
     if (!stepsPermission) {
       // check if permission is not granted, then request
-      stepsPermission = await _health.requestAuthorization(types);
+      stepsPermission = await _health.requestAuthorization(healthDataTypes);
     }
 
     if (stepsPermission) {
@@ -98,21 +101,12 @@ class HealthRepository {
         final end = endDate ?? now;
 
         var steps = 0;
-        if (Platform.isIOS) {
-          steps = await _health.getTotalStepsInInterval(
-                start,
-                end,
-                // work only on IOS, have issue on android
-                includeManualEntry: allowManualRecord,
-              ) ??
-              0;
-        } else if (Platform.isAndroid) {
-          steps = await _getStepsWithFilterAndroid(
-            start,
-            end,
-            recordingMethodFilter,
-          );
-        }
+        steps = await _health.getTotalStepsInInterval(
+              start,
+              end,
+              includeManualEntry: allowManualRecord,
+            ) ??
+            0;
 
         logger.d('Fetched $steps steps from device, start: $start, end: $end');
         return Result.ok(steps);
@@ -123,37 +117,6 @@ class HealthRepository {
     } else {
       logger.d('Health permission denied');
       return Result.error(Exception('Health permission denied'));
-    }
-  }
-
-  // for Android, manual get by types
-  Future<int> _getStepsWithFilterAndroid(
-    DateTime startTime,
-    DateTime endTime,
-    List<RecordingMethod> filter,
-  ) async {
-    try {
-      print('Fetching steps with filter: ${!allowManualRecord ? filter : []}');
-      var dataPoints = await _health.getHealthDataFromTypes(
-        types: [HealthDataType.STEPS],
-        startTime: startTime,
-        endTime: endTime,
-        recordingMethodsToFilter: !allowManualRecord ? filter : [],
-      );
-      dataPoints = _health.removeDuplicates(dataPoints);
-      var steps = 0;
-      for (final point in dataPoints) {
-        if (point.type == HealthDataType.STEPS) {
-          final valueJson = point.value.toJson();
-          if (valueJson.containsKey('numericValue')) {
-            steps += (valueJson['numericValue'] as double).toInt();
-          }
-        }
-      }
-      return steps;
-    } catch (e) {
-      logger.d('Error fetching steps with filter: $e');
-      return 0;
     }
   }
 

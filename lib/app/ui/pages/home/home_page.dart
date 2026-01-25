@@ -233,6 +233,7 @@ class HomePage extends GetView<HomeController> {
                             ],
                           ),
                         ),
+
                         _RenderHealthPermissionRequest(
                           controller: controller,
                         ),
@@ -644,6 +645,8 @@ class _RenderHealthPermissionRequest extends StatefulWidget {
 
 class _RenderHealthPermissionRequestState
     extends State<_RenderHealthPermissionRequest> with WidgetsBindingObserver {
+  bool _isMinimized = false;
+
   @override
   void initState() {
     super.initState();
@@ -659,7 +662,10 @@ class _RenderHealthPermissionRequestState
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState s) {
-    if (s == AppLifecycleState.resumed) {
+    if (s == AppLifecycleState.hidden) {
+      _isMinimized = true;
+    } else if (s == AppLifecycleState.resumed && _isMinimized) {
+      _isMinimized = false;
       _reload();
     }
   }
@@ -680,53 +686,56 @@ class _RenderHealthPermissionRequestState
               padding:
                   const EdgeInsetsGeometry.only(top: 16, left: 16, right: 16),
               child: Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(16),
-                  decoration: const BoxDecoration(
-                    color: Colors.black,
-                    borderRadius: BorderRadius.all(Radius.circular(16)),
-                  ),
-                  child: Column(
-                    spacing: 8,
-                    children: [
-                      Text(
-                        l10n.healthPermissionRequired,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          color: Colors.red,
-                        ),
+                width: double.infinity,
+                padding: const EdgeInsets.all(16),
+                decoration: const BoxDecoration(
+                  color: Colors.black,
+                  borderRadius: BorderRadius.all(Radius.circular(16)),
+                ),
+                child: Column(
+                  spacing: 8,
+                  children: [
+                    Text(
+                      l10n.healthPermissionRequired,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        color: Colors.red,
                       ),
-                      Text(l10n.healthPermissionDescription,
-                          style: const TextStyle(
-                            fontSize: 14,
-                            color: Colors.white70,
-                          )),
-                      Text(l10n.enableHealthInstructions,
-                          style: const TextStyle(
-                            fontSize: 14,
-                            color: Colors.white,
-                          )),
-                      ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                              minimumSize: const Size(double.infinity, 48)),
-                          onPressed: () => controller.requestHealthPermission(
-                              controller.healthPermissionState.value),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            spacing: 8,
-                            children: [
-                              if (controller.healthPermissionState.value ==
-                                  HealthPermissionState.canRequest) ...[
-                                const Icon(LucideIcons.lockOpen),
-                                Text(l10n.enableHealthPermission),
-                              ] else ...[
-                                const Icon(LucideIcons.settings),
-                                Text(l10n.openSettings),
-                              ]
-                            ],
-                          )),
-                    ],
-                  )),
+                    ),
+                    Text(
+                      l10n.healthPermissionDescription,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        color: Colors.white70,
+                      ),
+                    ),
+                    Text(
+                      l10n.enableHealthInstructions,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        color: Colors.white,
+                      ),
+                    ),
+                    ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                          minimumSize: const Size(double.infinity, 48)),
+                      onPressed: () => controller.requestHealthPermission(
+                          controller.healthPermissionState.value),
+                      child: ElevatedButton(
+                        onPressed: () async {
+                          final changed = await Get.toNamed(
+                            AppRoutes.HEALTH_CONNECT,
+                          );
+                          if (changed == true) {
+                            await controller.fetchAll();
+                          }
+                        },
+                        child: Text(l10n.openHealthSettings),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
     );
   }

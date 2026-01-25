@@ -1192,12 +1192,6 @@ abstract class AppLocalizations {
   /// **'To allow the app to track your steps and provide the best experience, we need permission to access your health data. Please grant health permission in the settings.'**
   String get healthPermissionDescription;
 
-  /// Open settings button text
-  ///
-  /// In en, this message translates to:
-  /// **'Open settings'**
-  String get openSettings;
-
   /// Enable health permission button text
   ///
   /// In en, this message translates to:
@@ -1209,6 +1203,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Go to Settings > Apps > WalkWing > Enable Health Permission'**
   String get enableHealthInstructions;
+
+  /// Open health settings button text
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Health Settings'**
+  String get openHealthSettings;
+
+  /// Health Connect page title
+  ///
+  /// In en, this message translates to:
+  /// **'Health Connect'**
+  String get healthConnect;
+
+  /// Device not supported message
+  ///
+  /// In en, this message translates to:
+  /// **'Device Not Supported'**
+  String get deviceNotSupported;
+
+  /// Device not supported description
+  ///
+  /// In en, this message translates to:
+  /// **'Your device does not support Health Connect, which is required for step tracking in the WalkWing app.'**
+  String get deviceNotSupportedDescription;
+
+  /// Health Connect installation required message
+  ///
+  /// In en, this message translates to:
+  /// **'Health Connect installation required'**
+  String get healthConnectInstallRequired;
+
+  /// Health Connect installation description
+  ///
+  /// In en, this message translates to:
+  /// **'The WalkWing app requires Health Connect as an intermediary to read step data from health apps on your device, such as Google Fit or Samsung Health.'**
+  String get healthConnectInstallDescription;
+
+  /// Health Connect installation step 1
+  ///
+  /// In en, this message translates to:
+  /// **'Make sure you have a health app like Google Fit or Samsung Health installed on your device'**
+  String get healthConnectInstallStep1;
+
+  /// Health Connect installation step 2
+  ///
+  /// In en, this message translates to:
+  /// **'Press the \"Install Health Connect\" button below or go to the Google Play Store to download and install the app'**
+  String get healthConnectInstallStep2;
+
+  /// Health Connect installation step 3
+  ///
+  /// In en, this message translates to:
+  /// **'Open the Health Connect app and grant WalkWing access to step data'**
+  String get healthConnectInstallStep3;
+
+  /// Health Connect installation step 4
+  ///
+  /// In en, this message translates to:
+  /// **'Return to the WalkWing app'**
+  String get healthConnectInstallStep4;
+
+  /// Install Health Connect button text
+  ///
+  /// In en, this message translates to:
+  /// **'Install Health Connect'**
+  String get installHealthConnect;
+
+  /// Already installed try again button text
+  ///
+  /// In en, this message translates to:
+  /// **'I have installed it, try again'**
+  String get alreadyInstalledTryAgain;
+
+  /// Android health permission required title
+  ///
+  /// In en, this message translates to:
+  /// **'Android health permission required'**
+  String get androidHealthPermissionRequired;
+
+  /// Android health permission required description
+  ///
+  /// In en, this message translates to:
+  /// **'Even if you have Google Fit, the app must be granted permission through Health Connect before it can read data.'**
+  String get androidHealthPermissionDescription;
+
+  /// Android health permission step 1
+  ///
+  /// In en, this message translates to:
+  /// **'Open the Health Connect app'**
+  String get androidHealthPermissionStep1;
+
+  /// Android health permission step 2
+  ///
+  /// In en, this message translates to:
+  /// **'Go to App permissions'**
+  String get androidHealthPermissionStep2;
+
+  /// Android health permission step 3
+  ///
+  /// In en, this message translates to:
+  /// **'Select Walkwing'**
+  String get androidHealthPermissionStep3;
+
+  /// Android health permission step 4
+  ///
+  /// In en, this message translates to:
+  /// **'Enable Steps permission'**
+  String get androidHealthPermissionStep4;
+
+  /// iOS health permission required title
+  ///
+  /// In en, this message translates to:
+  /// **'iOS health permission required'**
+  String get iosHealthPermissionRequired;
+
+  /// iOS health permission required description
+  ///
+  /// In en, this message translates to:
+  /// **'The app must be authorized by Apple Health'**
+  String get iosHealthPermissionDescription;
+
+  /// iOS health permission step 1
+  ///
+  /// In en, this message translates to:
+  /// **'Open the Health app'**
+  String get iosHealthPermissionStep1;
+
+  /// iOS health permission step 2
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Profile > Apps'**
+  String get iosHealthPermissionStep2;
+
+  /// iOS health permission step 3
+  ///
+  /// In en, this message translates to:
+  /// **'Select Walkwing'**
+  String get iosHealthPermissionStep3;
+
+  /// iOS health permission step 4
+  ///
+  /// In en, this message translates to:
+  /// **'Enable Steps permission'**
+  String get iosHealthPermissionStep4;
+
+  /// Request permission button text
+  ///
+  /// In en, this message translates to:
+  /// **'Request permission'**
+  String get requestPermission;
+
+  /// Open settings button text
+  ///
+  /// In en, this message translates to:
+  /// **'Go to settings'**
+  String get openSettings;
+
+  /// Health Connect setup success message
+  ///
+  /// In en, this message translates to:
+  /// **'Connection successful!'**
+  String get healthConnectSetupSuccess;
+
+  /// Health Connect setup success description
+  ///
+  /// In en, this message translates to:
+  /// **'The WalkWing app can now read your step data. Enjoy walking and earning rewards!'**
+  String get healthConnectSetupSuccessDescription;
+
+  /// Get started button text
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get getStarted;
+
+  /// Generic error occurred message
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred'**
+  String get errorOccur;
+
+  /// Unknown error message
+  ///
+  /// In en, this message translates to:
+  /// **'An unknown error occurred, please try again'**
+  String get unknownError;
 }
 
 class _AppLocalizationsDelegate

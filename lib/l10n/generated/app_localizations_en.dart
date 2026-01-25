@@ -581,12 +581,112 @@ class AppLocalizationsEn extends AppLocalizations {
       'To allow the app to track your steps and provide the best experience, we need permission to access your health data. Please grant health permission in the settings.';
 
   @override
-  String get openSettings => 'Open settings';
-
-  @override
   String get enableHealthPermission => 'Enable Health Permission';
 
   @override
   String get enableHealthInstructions =>
       'Go to Settings > Apps > WalkWing > Enable Health Permission';
+
+  @override
+  String get openHealthSettings => 'Go to Health Settings';
+
+  @override
+  String get healthConnect => 'Health Connect';
+
+  @override
+  String get deviceNotSupported => 'Device Not Supported';
+
+  @override
+  String get deviceNotSupportedDescription =>
+      'Your device does not support Health Connect, which is required for step tracking in the WalkWing app.';
+
+  @override
+  String get healthConnectInstallRequired =>
+      'Health Connect installation required';
+
+  @override
+  String get healthConnectInstallDescription =>
+      'The WalkWing app requires Health Connect as an intermediary to read step data from health apps on your device, such as Google Fit or Samsung Health.';
+
+  @override
+  String get healthConnectInstallStep1 =>
+      'Make sure you have a health app like Google Fit or Samsung Health installed on your device';
+
+  @override
+  String get healthConnectInstallStep2 =>
+      'Press the \"Install Health Connect\" button below or go to the Google Play Store to download and install the app';
+
+  @override
+  String get healthConnectInstallStep3 =>
+      'Open the Health Connect app and grant WalkWing access to step data';
+
+  @override
+  String get healthConnectInstallStep4 => 'Return to the WalkWing app';
+
+  @override
+  String get installHealthConnect => 'Install Health Connect';
+
+  @override
+  String get alreadyInstalledTryAgain => 'I have installed it, try again';
+
+  @override
+  String get androidHealthPermissionRequired =>
+      'Android health permission required';
+
+  @override
+  String get androidHealthPermissionDescription =>
+      'Even if you have Google Fit, the app must be granted permission through Health Connect before it can read data.';
+
+  @override
+  String get androidHealthPermissionStep1 => 'Open the Health Connect app';
+
+  @override
+  String get androidHealthPermissionStep2 => 'Go to App permissions';
+
+  @override
+  String get androidHealthPermissionStep3 => 'Select Walkwing';
+
+  @override
+  String get androidHealthPermissionStep4 => 'Enable Steps permission';
+
+  @override
+  String get iosHealthPermissionRequired => 'iOS health permission required';
+
+  @override
+  String get iosHealthPermissionDescription =>
+      'The app must be authorized by Apple Health';
+
+  @override
+  String get iosHealthPermissionStep1 => 'Open the Health app';
+
+  @override
+  String get iosHealthPermissionStep2 => 'Go to Profile > Apps';
+
+  @override
+  String get iosHealthPermissionStep3 => 'Select Walkwing';
+
+  @override
+  String get iosHealthPermissionStep4 => 'Enable Steps permission';
+
+  @override
+  String get requestPermission => 'Request permission';
+
+  @override
+  String get openSettings => 'Go to settings';
+
+  @override
+  String get healthConnectSetupSuccess => 'Connection successful!';
+
+  @override
+  String get healthConnectSetupSuccessDescription =>
+      'The WalkWing app can now read your step data. Enjoy walking and earning rewards!';
+
+  @override
+  String get getStarted => 'Get started';
+
+  @override
+  String get errorOccur => 'An error occurred';
+
+  @override
+  String get unknownError => 'An unknown error occurred, please try again';
 }

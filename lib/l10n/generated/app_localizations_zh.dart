@@ -563,11 +563,108 @@ class AppLocalizationsZh extends AppLocalizations {
       '为了让应用能够跟踪您的步数并提供最佳体验，我们需要访问您的健康数据的权限。请在设置中授予健康权限。';
 
   @override
-  String get openSettings => '打开设置';
-
-  @override
   String get enableHealthPermission => '启用健康权限';
 
   @override
   String get enableHealthInstructions => '前往 设置 > 应用 > WalkWing > 启用健康权限';
+
+  @override
+  String get openHealthSettings => '打开健康设置';
+
+  @override
+  String get healthConnect => 'Health Connect';
+
+  @override
+  String get deviceNotSupported => '设备不支持';
+
+  @override
+  String get deviceNotSupportedDescription =>
+      '您的设备不支持 Health Connect，而这是 WalkWing 应用中步数跟踪所必需的。';
+
+  @override
+  String get healthConnectInstallRequired => '需要安装 Health Connect';
+
+  @override
+  String get healthConnectInstallDescription =>
+      'WalkWing 应用需要 Health Connect 作为中介，以便从您设备上的健康应用（如 Google Fit 或 Samsung Health）读取步数数据。';
+
+  @override
+  String get healthConnectInstallStep1 =>
+      '确保您的设备上已安装类似 Google Fit 或 Samsung Health 的健康应用';
+
+  @override
+  String get healthConnectInstallStep2 =>
+      '按下方的“安装 Health Connect”按钮，或前往 Google Play 商店下载并安装该应用';
+
+  @override
+  String get healthConnectInstallStep3 =>
+      '打开 Health Connect 应用并授予 WalkWing 访问步数数据的权限';
+
+  @override
+  String get healthConnectInstallStep4 => '返回 WalkWing 应用';
+
+  @override
+  String get installHealthConnect => '安装 Health Connect';
+
+  @override
+  String get alreadyInstalledTryAgain => '我已安装，重试';
+
+  @override
+  String get androidHealthPermissionRequired => '需要 Android 健康权限';
+
+  @override
+  String get androidHealthPermissionDescription =>
+      '即使您拥有 Google Fit，应用也必须通过 Health Connect 授予权限，才能读取数据。';
+
+  @override
+  String get androidHealthPermissionStep1 => '打开 Health Connect 应用';
+
+  @override
+  String get androidHealthPermissionStep2 => '前往 应用权限';
+
+  @override
+  String get androidHealthPermissionStep3 => '选择 Walkwing';
+
+  @override
+  String get androidHealthPermissionStep4 => '启用步数权限';
+
+  @override
+  String get iosHealthPermissionRequired => '需要 iOS 健康权限';
+
+  @override
+  String get iosHealthPermissionDescription => '应用必须获得 Apple Health 的授权';
+
+  @override
+  String get iosHealthPermissionStep1 => '打开健康应用';
+
+  @override
+  String get iosHealthPermissionStep2 => '前往 个人资料 > 应用';
+
+  @override
+  String get iosHealthPermissionStep3 => '选择 Walkwing';
+
+  @override
+  String get iosHealthPermissionStep4 => '启用步数权限';
+
+  @override
+  String get requestPermission => '请求权限';
+
+  @override
+  String get openSettings => '前往设置';
+
+  @override
+  String get healthConnectSetupSuccess => '连接成功！';
+
+  @override
+  String get healthConnectSetupSuccessDescription =>
+      'WalkWing 应用现在可以读取您的步数数据。享受步行并赚取奖励吧！';
+
+  @override
+  String get getStarted => '开始使用';
+
+  @override
+  String get errorOccur => '发生错误';
+
+  @override
+  String get unknownError => '发生未知错误，请重试';
 }

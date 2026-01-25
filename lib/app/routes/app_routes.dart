@@ -5,6 +5,7 @@ class AppRoutes {
   static const USERNAME_LOGIN = '/auth/sign-in';
   static const INTRO = '/intro';
   static const HOME = '/';
+  static const HEALTH_CONNECT = '/health/connect';
   static const UNKNOWN = '/404';
   static const COUNTER = '/counter';
   static const REGISTRATION = '/auth/registration';
