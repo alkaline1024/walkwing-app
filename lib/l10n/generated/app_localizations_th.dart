@@ -560,4 +560,21 @@ class AppLocalizationsTh extends AppLocalizations {
   String errorLoadingIntroductions(String error) {
     return 'เกิดข้อผิดพลาดในการโหลดบทนำ: $error';
   }
+
+  @override
+  String get healthPermissionRequired => 'ต้องการสิทธิ์สุขภาพ';
+
+  @override
+  String get healthPermissionDescription =>
+      'เพื่อให้แอปสามารถติดตามก้าวเดินและมอบประสบการณ์ที่ดีที่สุด เราต้องการสิทธิ์ในการเข้าถึงข้อมูลสุขภาพของคุณ โปรดอนุญาตสิทธิ์สุขภาพในการตั้งค่า';
+
+  @override
+  String get openSettings => 'เปิดการตั้งค่า';
+
+  @override
+  String get enableHealthPermission => 'เปิดใช้งานสิทธิ์สุขภาพ';
+
+  @override
+  String get enableHealthInstructions =>
+      'ไปที่ การตั้งค่า > แอป > WalkWing > เปิดใช้งานสิทธิ์สุขภาพ';
 }

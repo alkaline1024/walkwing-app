@@ -761,5 +761,25 @@
         "example": "Network error"
       }
     }
+  },
+  "healthPermissionRequired": "ต้องการสิทธิ์สุขภาพ",
+  "@healthPermissionRequired": {
+    "description": "Health permission required title"
+  },
+  "healthPermissionDescription": "เพื่อให้แอปสามารถติดตามก้าวเดินและมอบประสบการณ์ที่ดีที่สุด เราต้องการสิทธิ์ในการเข้าถึงข้อมูลสุขภาพของคุณ โปรดอนุญาตสิทธิ์สุขภาพในการตั้งค่า",
+  "@healthPermissionDescription": {
+    "description": "Health permission required description"
+  },
+  "openSettings": "เปิดการตั้งค่า",
+  "@openSettings": {
+    "description": "Open settings button text"
+  },
+  "enableHealthPermission": "เปิดใช้งานสิทธิ์สุขภาพ",
+  "@enableHealthPermission": {
+    "description": "Enable health permission button text"
+  },
+  "enableHealthInstructions": "ไปที่ การตั้งค่า > แอป > WalkWing > เปิดใช้งานสิทธิ์สุขภาพ",
+  "@enableHealthInstructions": {
+    "description": "Instructions to enable health permission"
   }
 }

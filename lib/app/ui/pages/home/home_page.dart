@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/home_controller.dart';
 import 'package:walkwing/app/controllers/missed_points_controller.dart';
+import 'package:walkwing/app/data/repositories/health_repository.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/banner_carousel.dart';
@@ -231,6 +232,9 @@ class HomePage extends GetView<HomeController> {
                               ),
                             ],
                           ),
+                        ),
+                        _RenderHealthPermissionRequest(
+                          controller: controller,
                         ),
                         // Claim missed points
                         Padding(
@@ -625,6 +629,105 @@ class MissedPointsDialog extends StatelessWidget {
           );
         }),
       ),
+    );
+  }
+}
+
+class _RenderHealthPermissionRequest extends StatefulWidget {
+  const _RenderHealthPermissionRequest({super.key, required this.controller});
+  final HomeController controller;
+
+  @override
+  State<_RenderHealthPermissionRequest> createState() =>
+      _RenderHealthPermissionRequestState();
+}
+
+class _RenderHealthPermissionRequestState
+    extends State<_RenderHealthPermissionRequest> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _reload();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState s) {
+    if (s == AppLifecycleState.resumed) {
+      _reload();
+    }
+  }
+
+  Future<void> _reload() async {
+    await widget.controller.checkHealthPermission();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final controller = widget.controller;
+    return Obx(
+      () => controller.healthPermissionState.value ==
+              HealthPermissionState.granted
+          ? const SizedBox.shrink()
+          : Padding(
+              padding:
+                  const EdgeInsetsGeometry.only(top: 16, left: 16, right: 16),
+              child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(16),
+                  decoration: const BoxDecoration(
+                    color: Colors.black,
+                    borderRadius: BorderRadius.all(Radius.circular(16)),
+                  ),
+                  child: Column(
+                    spacing: 8,
+                    children: [
+                      Text(
+                        l10n.healthPermissionRequired,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          color: Colors.red,
+                        ),
+                      ),
+                      Text(l10n.healthPermissionDescription,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            color: Colors.white70,
+                          )),
+                      Text(l10n.enableHealthInstructions,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            color: Colors.white,
+                          )),
+                      ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                              minimumSize: const Size(double.infinity, 48)),
+                          onPressed: () => controller.requestHealthPermission(
+                              controller.healthPermissionState.value),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            spacing: 8,
+                            children: [
+                              if (controller.healthPermissionState.value ==
+                                  HealthPermissionState.canRequest) ...[
+                                const Icon(LucideIcons.lockOpen),
+                                Text(l10n.enableHealthPermission),
+                              ] else ...[
+                                const Icon(LucideIcons.settings),
+                                Text(l10n.openSettings),
+                              ]
+                            ],
+                          )),
+                    ],
+                  )),
+            ),
     );
   }
 }

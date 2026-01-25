@@ -554,4 +554,20 @@ class AppLocalizationsZh extends AppLocalizations {
   String errorLoadingIntroductions(String error) {
     return '加载介绍时出错: $error';
   }
+
+  @override
+  String get healthPermissionRequired => '需要健康权限';
+
+  @override
+  String get healthPermissionDescription =>
+      '为了让应用能够跟踪您的步数并提供最佳体验，我们需要访问您的健康数据的权限。请在设置中授予健康权限。';
+
+  @override
+  String get openSettings => '打开设置';
+
+  @override
+  String get enableHealthPermission => '启用健康权限';
+
+  @override
+  String get enableHealthInstructions => '前往 设置 > 应用 > WalkWing > 启用健康权限';
 }

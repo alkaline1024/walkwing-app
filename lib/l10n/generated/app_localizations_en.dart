@@ -572,4 +572,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String errorLoadingIntroductions(String error) {
     return 'Error loading introductions: $error';
   }
+
+  @override
+  String get healthPermissionRequired => 'Health permission required';
+
+  @override
+  String get healthPermissionDescription =>
+      'To allow the app to track your steps and provide the best experience, we need permission to access your health data. Please grant health permission in the settings.';
+
+  @override
+  String get openSettings => 'Open settings';
+
+  @override
+  String get enableHealthPermission => 'Enable Health Permission';
+
+  @override
+  String get enableHealthInstructions =>
+      'Go to Settings > Apps > WalkWing > Enable Health Permission';
 }

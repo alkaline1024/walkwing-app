@@ -741,5 +741,25 @@
         "example": "Network error"
       }
     }
+  },
+   "healthPermissionRequired": "Health permission required",
+  "@healthPermissionRequired": {
+    "description": "Health permission required title"
+  },
+  "healthPermissionDescription": "To allow the app to track your steps and provide the best experience, we need permission to access your health data. Please grant health permission in the settings.",
+  "@healthPermissionDescription": {
+    "description": "Health permission required description"
+  },
+  "openSettings": "Open settings",
+  "@openSettings": {
+    "description": "Open settings button text"
+  },
+  "enableHealthPermission": "Enable Health Permission",
+  "@enableHealthPermission": {
+    "description": "Enable health permission button text"
+  },
+  "enableHealthInstructions": "Go to Settings > Apps > WalkWing > Enable Health Permission",
+  "@enableHealthInstructions": {
+    "description": "Instructions to enable health permission"
   }
 }

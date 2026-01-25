@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:health/health.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:walkwing/app/data/services/api/api_client.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/exception_helper.dart';
@@ -10,13 +11,20 @@ import 'package:walkwing/app/utils/pagination_utils.dart';
 import 'package:walkwing/app/utils/result.dart';
 import 'package:walkwing/app/utils/walkwing_calculator.dart';
 
+enum HealthPermissionState {
+  idle, // ยังไม่ได้เช็คสิทธิ์
+  granted, // อ่าน steps ได้แล้ว
+  canRequest, // ยังขอได้ (กด "เปิดสิทธิ์")
+  needsSettings, // ต้องไปเปิดเอง (กด "ไปที่ตั้งค่า")
+}
+
 class HealthRepository {
   HealthRepository({
     required ApiClient apiClient,
   }) : _api = apiClient.api;
 
   final Walkwingapi _api;
-  final _health = Health();
+  final Health _health = Health();
   final List<HealthDataType> types = [HealthDataType.STEPS];
   bool allowManualRecord =
       dotenv.getBool('HEALTH_ALLOW_MANUAL_RECORD', fallback: false);
@@ -28,6 +36,47 @@ class HealthRepository {
   /// Initialize health service
   Future<void> initialize() async {
     await _health.configure();
+  }
+
+  Future<HealthPermissionState> fetchHealthPermission() async {
+    // 1) Android ต้องมี runtime permission บางตัวก่อน (ขึ้นกับเวอร์ชัน/อุปกรณ์)
+    if (Platform.isAndroid) {
+      final ar = await Permission.activityRecognition.status;
+      if (ar.isPermanentlyDenied) {
+        return HealthPermissionState.needsSettings;
+      }
+      if (!ar.isGranted) {
+        final req = await Permission.activityRecognition.request();
+        if (req.isPermanentlyDenied) {
+          return HealthPermissionState.needsSettings;
+        }
+        if (!req.isGranted) {
+          return HealthPermissionState.canRequest;
+        }
+      }
+    }
+
+    // 2) เช็คสิทธิ์ใน Health (HealthKit (iOS) / Health Connect (Android))
+    final has = await _health.hasPermissions(types) ?? false;
+    if (has) return HealthPermissionState.granted;
+
+    // 3) ขอสิทธิ์
+    final ok = await _health.requestAuthorization(types);
+    if (ok) return HealthPermissionState.granted;
+
+    // ถ้าขอแล้วไม่ให้พาไปหน้า “ไปที่ตั้งค่า”
+    return HealthPermissionState.needsSettings;
+  }
+
+  Future<bool> requestHealthPermission(HealthPermissionState state) async {
+    if (state == HealthPermissionState.canRequest) {
+      final has = await _health.requestAuthorization(types);
+      return has;
+    } else if (state == HealthPermissionState.needsSettings) {
+      await openAppSettings();
+      return false;
+    }
+    return false;
   }
 
   /// Fetch total steps from mobile health data for a specific date range
@@ -68,7 +117,7 @@ class HealthRepository {
         logger.d('Fetched $steps steps from device, start: $start, end: $end');
         return Result.ok(steps);
       } catch (e) {
-        logger.d('Error fetching steps from device: $e');
+        logger.e('Error fetching steps from device: $e');
         return Result.error(Exception('Failed to fetch steps from device: $e'));
       }
     } else {
@@ -84,6 +133,7 @@ class HealthRepository {
     List<RecordingMethod> filter,
   ) async {
     try {
+      print('Fetching steps with filter: ${!allowManualRecord ? filter : []}');
       var dataPoints = await _health.getHealthDataFromTypes(
         types: [HealthDataType.STEPS],
         startTime: startTime,

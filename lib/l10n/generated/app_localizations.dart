@@ -1179,6 +1179,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Error loading introductions: {error}'**
   String errorLoadingIntroductions(String error);
+
+  /// Health permission required title
+  ///
+  /// In en, this message translates to:
+  /// **'Health permission required'**
+  String get healthPermissionRequired;
+
+  /// Health permission required description
+  ///
+  /// In en, this message translates to:
+  /// **'To allow the app to track your steps and provide the best experience, we need permission to access your health data. Please grant health permission in the settings.'**
+  String get healthPermissionDescription;
+
+  /// Open settings button text
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get openSettings;
+
+  /// Enable health permission button text
+  ///
+  /// In en, this message translates to:
+  /// **'Enable Health Permission'**
+  String get enableHealthPermission;
+
+  /// Instructions to enable health permission
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Settings > Apps > WalkWing > Enable Health Permission'**
+  String get enableHealthInstructions;
 }
 
 class _AppLocalizationsDelegate

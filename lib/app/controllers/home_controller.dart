@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:health/health.dart';
 import 'package:walkwing/app/controllers/missed_points_controller.dart';
 import 'package:walkwing/app/data/repositories/banner_repository.dart';
 import 'package:walkwing/app/data/repositories/health_repository.dart';
@@ -27,6 +28,8 @@ class HomeController extends GetxController {
   final HealthRepository _healthRepository;
   final BannerRepository _bannerRepository;
   final MissedPointsController _missedPointsController;
+
+  final healthPermissionState = HealthPermissionState.idle.obs;
 
   final username = ''.obs;
   final RxnString currentUserId = RxnString();
@@ -93,6 +96,27 @@ class HomeController extends GetxController {
     }
   }
 
+  Future<void> requestHealthPermission(HealthPermissionState state) async {
+    try {
+      final granted = await _healthRepository
+          .requestHealthPermission(state);
+      logger.d('Health permissions granted: $granted');
+    } catch (e) {
+      logger.e('Error requesting health permissions: $e');
+    }
+  }
+
+  
+  Future<void> checkHealthPermission() async {
+    try {
+      final newState = await _healthRepository.fetchHealthPermission();
+      healthPermissionState.value = newState;
+      logger.d('Health permissions granted: $newState');
+    } catch (e) {
+      logger.e('Error checking/requesting health permissions: $e');
+    }
+  }
+
   @override
   Future<void> onInit() async {
     super.onInit();
@@ -100,16 +124,20 @@ class HomeController extends GetxController {
   }
 
   Future<void> fetchAll() async {
-    await _fetchTotalSteps();
-    await _fetchCalories();
-    await _fetchCarbonReduction();
-    await _fetchUser();
-    await _fetchWalletBalance();
-    await _fetchClaimedPointsToday();
-    await _fetchUnclaimedSteps();
-    await _fetchBanners();
-    await _fetchMissedDays();
+    await checkHealthPermission();
+    await Future.wait([
+      _fetchTotalSteps(),
+      _fetchCalories(),
+      _fetchCarbonReduction(),
+      _fetchUser(),
+      _fetchWalletBalance(),
+      _fetchClaimedPointsToday(),
+      _fetchUnclaimedSteps(),
+      _fetchBanners(),
+      _fetchMissedDays(),
+    ]);
   }
+
 
   Future<void> _fetchMissedDays() async {
     try {
