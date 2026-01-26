@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/campaign_controller.dart';
 import 'package:walkwing/app/controllers/campaign_detail_controller.dart';
+import 'package:walkwing/app/data/models/campaign_models.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
+import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_page.dart';
 import 'package:walkwing/app/ui/widgets/campaigns/campaign_type_label.dart';
 import 'package:walkwing/app/utils/date_utils.dart';
@@ -14,6 +16,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
+    final campaign = controller.campaign;
 
     return Scaffold(
       body: Stack(
@@ -26,34 +29,38 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
                 _header(context),
                 Padding(
                   padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _infoGrid(isDark),
-                      const SizedBox(height: 24),
-                      _description(isDark),
-                      if (controller.activity.value.type == ActivityType.city)
-                        _walkingRoute(isDark),
-                      _missionsPreview(isDark),
-                      _rewards(context, isDark),
-                      _organizer(isDark),
-                    ],
-                  ),
+                  child: Obx(() {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _infoGrid(context),
+                        const SizedBox(height: 24),
+                        _description(context),
+                        if (controller.campaign.campaignType ==
+                            CampaignType.cityWalk)
+                          _walkingRoute(context),
+                        _missionsPreview(context, controller.missions),
+                        _rewards(context),
+                        _organizer(context),
+                      ],
+                    );
+                  }),
                 ),
               ],
             ),
           ),
-          _bottomCTA(context, isDark),
+          _bottomCTA(context),
         ],
       ),
     );
   }
 
   Widget _header(BuildContext context) {
+    final campaign = controller.campaign;
     return Stack(
       children: [
         Image.network(
-          controller.activity.value.coverImage,
+          campaign.imageUrl,
           width: double.infinity,
           height: 260,
           fit: BoxFit.cover,
@@ -90,10 +97,10 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              CampaignTypeLabel(type: controller.activity.value.type),
+              CampaignTypeLabel(type: campaign.campaignType),
               const SizedBox(height: 8),
               Text(
-                controller.activity.value.name,
+                campaign.name.getLocalizedName(),
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 24,
@@ -107,7 +114,10 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
     );
   }
 
-  Widget _infoGrid(bool isDark) {
+  Widget _infoGrid(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final campaign = controller.campaign;
+
     Widget card(IconData icon, String label, String value) {
       return Container(
         padding: const EdgeInsets.all(12),
@@ -140,27 +150,40 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
           children: [
             Expanded(
               child: card(
-                  Icons.calendar_today,
-                  'Date',
-                  DateFormatter.formatLocalizedDate(
-                      controller.activity.value.startDate)),
+                Icons.calendar_today,
+                'Date',
+                DateFormatter.formatLocalizedDate(
+                    campaign.registrationStartedDate),
+              ),
             ),
             Expanded(
-                child: card(Icons.place, 'Location',
-                    controller.activity.value.location)),
+              child: card(
+                Icons.place,
+                'Location',
+                campaign.location.getLocalizedName(),
+              ),
+            ),
           ],
         ),
         Row(
           spacing: 8,
           children: [
-            if (controller.activity.value.currentParticipants != null)
+            if (campaign.apiModel.participantCount != null)
               Expanded(
-                child: card(Icons.people, 'Participants',
-                    '${controller.activity.value.currentParticipants}/${controller.activity.value.maxParticipants}'),
+                child: card(
+                  Icons.people,
+                  'Participants',
+                  (campaign.apiModel.maximumParticipants <= 0)
+                      ? '${campaign.apiModel.participantCount}'
+                      : '${campaign.apiModel.participantCount}/${campaign.apiModel.maximumParticipants}',
+                ),
               ),
             Expanded(
-              child: card(Icons.card_giftcard, 'Rewards',
-                  '${controller.activity.value.rewards.fold<int>(0, (s, r) => s + r.rollAmount)} Rolls'),
+              child: card(
+                Icons.card_giftcard,
+                'Rewards',
+                '${campaign.apiModel.campaignRewards?.fold<int>(0, (s, r) => s + r.gashaponMachineRolls)} Rolls',
+              ),
             ),
           ],
         )
@@ -168,7 +191,9 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
     );
   }
 
-  Widget _description(bool isDark) {
+  Widget _description(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final campaign = controller.campaign;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -178,7 +203,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
         ),
         const SizedBox(height: 12),
         Text(
-          controller.activity.value.description,
+          campaign.description.getLocalizedName(),
           style: TextStyle(
             fontSize: 14,
             height: 1.6,
@@ -189,7 +214,10 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
     );
   }
 
-  Widget _walkingRoute(bool isDark) {
+  Widget _walkingRoute(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final campaign = controller.campaign;
+    final missions = controller.missions;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -275,7 +303,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
-                        '${controller.activity.value.missions.length} Stops',
+                        '${missions.length} Stops',
                         style: const TextStyle(
                           color: Colors.white,
                           fontSize: 12,
@@ -293,20 +321,20 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
     );
   }
 
-  Widget _missionsPreview(bool isDark) {
-    final preview = controller.activity.value.missions.take(3).toList();
-
+  Widget _missionsPreview(
+      BuildContext context, List<CampaignMissionModel> missions) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 24),
         Text(
-          'Missions (${controller.activity.value.missions.length})',
+          'Missions (${missions.length})',
           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 12),
-        ...preview.asMap().entries.map((e) {
-          final m = e.value;
+        ...missions.asMap().entries.map((entry) {
+          final mission = entry.value;
           return Container(
             margin: const EdgeInsets.only(bottom: 8),
             padding: const EdgeInsets.all(12),
@@ -318,7 +346,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
               children: [
                 CircleAvatar(
                   radius: 14,
-                  child: Text('${e.key + 1}'),
+                  child: Text('${entry.key + 1}'),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -326,13 +354,13 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        m.title,
+                        mission.name.getLocalizedName(),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
                       Text(
-                        m.description,
+                        mission.description.getLocalizedName(),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(fontSize: 12),
@@ -344,13 +372,15 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(
-                    color: m.type == MissionType.qr
-                        ? Colors.blue.withOpacity(0.2)
-                        : Colors.purple.withOpacity(0.2),
+                    color: mission.missionType == CampaignMissionType.scanQrCode
+                        ? Colors.blue.withOpacity(0.75)
+                        : Colors.purple.withOpacity(0.75),
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(
-                    m.type == MissionType.qr ? 'QR' : 'Q&A',
+                    mission.missionType == CampaignMissionType.scanQrCode
+                        ? 'QR'
+                        : 'Q&A',
                     style: const TextStyle(fontSize: 12),
                   ),
                 ),
@@ -362,7 +392,10 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
     );
   }
 
-  Widget _rewards(BuildContext context, bool isDark) {
+  Widget _rewards(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final campaign = controller.campaign;
+    final rewards = campaign.apiModel.campaignRewards ?? [];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -372,7 +405,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
           style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 12),
-        ...controller.activity.value.rewards.map((reward) {
+        ...rewards.map((reward) {
           return Container(
             margin: EdgeInsets.only(bottom: 8),
             padding: EdgeInsets.all(16),
@@ -408,11 +441,11 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        reward.name,
+                        reward.gashaponMachine.name.getLocalizedName(),
                         style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
                       Text(
-                        '${reward.rollAmount} ${reward.rollAmount > 1 ? 'Rolls' : 'Roll'}',
+                        '${reward.gashaponMachineRolls} ${reward.gashaponMachineRolls > 1 ? 'Rolls' : 'Roll'}',
                         style: TextStyle(
                           fontSize: 13,
                           color: isDark
@@ -435,7 +468,8 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
     );
   }
 
-  Widget _organizer(bool isDark) {
+  Widget _organizer(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
@@ -463,7 +497,10 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
     );
   }
 
-  Widget _bottomCTA(BuildContext context, bool isDark) {
+  Widget _bottomCTA(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final campaign = controller.campaign;
+    final startingPrice = campaign.apiModel.startingPrice;
     return Positioned(
       bottom: 0,
       left: 0,
@@ -476,7 +513,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
         ),
         child: SafeArea(
           top: false,
-          child: controller.activity.value.price != null
+          child: startingPrice != null
               ? Row(
                   children: [
                     Expanded(
@@ -485,7 +522,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
                         children: [
                           Text('Starting from', style: TextStyle(fontSize: 12)),
                           Text(
-                            '฿${controller.activity.value.price}',
+                            '฿$startingPrice',
                             style: TextStyle(
                               fontSize: 24,
                               fontWeight: FontWeight.bold,
@@ -495,24 +532,24 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
                         ],
                       ),
                     ),
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.only(right: 8),
-                        child: ElevatedButton(
-                          onPressed: controller.handleJoinActivity,
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor:
-                                Theme.of(context).colorScheme.primary,
-                            padding: const EdgeInsets.symmetric(vertical: 16),
-                          ),
-                          child: Text(
-                            'Join Now (Test)',
-                            style: TextStyle(
-                                color: Theme.of(context).colorScheme.onPrimary),
-                          ),
-                        ),
-                      ),
-                    ),
+                    // Expanded(
+                    //   child: Padding(
+                    //     padding: const EdgeInsets.only(right: 8),
+                    //     child: ElevatedButton(
+                    //       onPressed: controller.handleJoinCampaign,
+                    //       style: ElevatedButton.styleFrom(
+                    //         backgroundColor:
+                    //             Theme.of(context).colorScheme.primary,
+                    //         padding: const EdgeInsets.symmetric(vertical: 16),
+                    //       ),
+                    //       child: Text(
+                    //         'Join Now (Test)',
+                    //         style: TextStyle(
+                    //             color: Theme.of(context).colorScheme.onPrimary),
+                    //       ),
+                    //     ),
+                    //   ),
+                    // ),
                     Expanded(
                       child: ElevatedButton(
                         onPressed: controller.handleBuyTicket,
@@ -531,12 +568,17 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
                   ],
                 )
               : ElevatedButton(
-                  onPressed: controller.handleJoinActivity,
+                  onPressed: controller.handleJoinCampaign,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Theme.of(context).colorScheme.primary,
                     padding: const EdgeInsets.symmetric(vertical: 16),
                   ),
-                  child: const Text('Join Now - FREE'),
+                  child: Text(
+                    'Join Now - FREE',
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.onPrimary,
+                    ),
+                  ),
                 ),
         ),
       ),

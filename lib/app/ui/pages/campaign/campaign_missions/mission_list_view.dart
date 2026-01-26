@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/campaign_detail_controller.dart';
 import 'package:walkwing/app/controllers/campaign_missions_controller.dart';
+import 'package:walkwing/app/data/models/campaign_models.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_detail_page.dart';
 
 class MissionListView extends StatelessWidget {
@@ -12,9 +13,9 @@ class MissionListView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
-      itemCount: controller.activity.missions.length,
+      itemCount: controller.missions.length,
       itemBuilder: (_, i) {
-        final m = controller.activity.missions[i];
+        final m = controller.missions[i];
         return Padding(
           padding: const EdgeInsets.only(bottom: 16),
           child: _MissionListItem(
@@ -29,7 +30,7 @@ class MissionListView extends StatelessWidget {
 }
 
 class _MissionListItem extends StatelessWidget {
-  final Mission mission;
+  final CampaignMissionModel mission;
   final int index;
   final bool isDark;
   final VoidCallback? onTapAction;
@@ -52,7 +53,7 @@ class _MissionListItem extends StatelessWidget {
     final Color borderColor;
     final Color shadowColor;
 
-    if (mission.completed) {
+    if (mission.isCompleted) {
       bgColor = const Color(0xFF111827).withGreen(50); // gray-900
       borderColor = primary.withAlpha(200); // primary
       shadowColor = primary; // primary with opacity
@@ -104,7 +105,7 @@ class _MissionListItem extends StatelessWidget {
 }
 
 class _MissionIndexBadge extends StatelessWidget {
-  final Mission mission;
+  final CampaignMissionModel mission;
   final int index;
   final bool isDark;
 
@@ -121,10 +122,10 @@ class _MissionIndexBadge extends StatelessWidget {
     Color bg;
     Color fg;
 
-    if (mission.completed) {
+    if (mission.isCompleted) {
       bg = primary;
       fg = Colors.black;
-    } else if (mission.type == MissionType.qr) {
+    } else if (mission.missionType == CampaignMissionType.scanQrCode) {
       bg = Colors.blue.withOpacity(0.2);
       fg = Colors.blue;
     } else {
@@ -140,7 +141,7 @@ class _MissionIndexBadge extends StatelessWidget {
         shape: BoxShape.circle,
       ),
       alignment: Alignment.center,
-      child: mission.completed
+      child: mission.isCompleted
           ? const Icon(Icons.check, size: 18)
           : Text(
               '${index + 1}',
@@ -155,7 +156,7 @@ class _MissionIndexBadge extends StatelessWidget {
 }
 
 class _MissionContent extends StatelessWidget {
-  final Mission mission;
+  final CampaignMissionModel mission;
   final bool isDark;
   final VoidCallback? onTapAction;
 
@@ -179,19 +180,19 @@ class _MissionContent extends StatelessWidget {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Text(
-              mission.title,
+              mission.name.getLocalizedName(),
               style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            if (mission.completed)
+            if (mission.isCompleted)
               _Badge(
                 text: 'Completed',
                 bg: primary.withOpacity(0.2),
                 fg: primary,
               ),
-            if (!mission.completed && mission.required)
+            if (!mission.isCompleted && mission.isRequired)
               _Badge(
                 text: 'Required',
                 bg: Colors.red.withOpacity(0.2),
@@ -204,48 +205,49 @@ class _MissionContent extends StatelessWidget {
 
         // ===== Description =====
         Text(
-          mission.description,
+          mission.description.getLocalizedName(),
           style: TextStyle(
             fontSize: 14,
             color: isDark ? Colors.grey[400] : Colors.grey[600],
           ),
         ),
 
+        // TODO: mission location
         // ===== Location =====
-        if (mission.location != null) ...[
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Icon(Icons.location_pin, size: 16, color: primary),
-              const SizedBox(width: 4),
-              Expanded(
-                child: Text(
-                  mission.location!.name,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: isDark ? Colors.grey[400] : Colors.grey[600],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
+        // if (mission.location != null) ...[
+        //   const SizedBox(height: 12),
+        //   Row(
+        //     children: [
+        //       Icon(Icons.location_pin, size: 16, color: primary),
+        //       const SizedBox(width: 4),
+        //       Expanded(
+        //         child: Text(
+        //           mission.location!.name,
+        //           style: TextStyle(
+        //             fontSize: 14,
+        //             color: isDark ? Colors.grey[400] : Colors.grey[600],
+        //           ),
+        //         ),
+        //       ),
+        //     ],
+        //   ),
+        // ],
 
-        if (mission.location?.name != null) ...[
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Icon(LucideIcons.mapPin, size: 16, color: primary),
-              Text(
-                mission.location!.name,
-                style: TextStyle(
-                  fontSize: 14,
-                  color: isDark ? Colors.grey[400] : Colors.grey[600],
-                ),
-              ),
-            ],
-          ),
-        ],
+        // if (mission.location?.name != null) ...[
+        //   const SizedBox(height: 12),
+        //   Row(
+        //     children: [
+        //       Icon(LucideIcons.mapPin, size: 16, color: primary),
+        //       Text(
+        //         mission.location!.name,
+        //         style: TextStyle(
+        //           fontSize: 14,
+        //           color: isDark ? Colors.grey[400] : Colors.grey[600],
+        //         ),
+        //       ),
+        //     ],
+        //   ),
+        // ],
 
         const SizedBox(height: 12),
 
@@ -253,29 +255,29 @@ class _MissionContent extends StatelessWidget {
         SizedBox(
           width: double.infinity,
           child: ElevatedButton.icon(
-            onPressed: mission.completed ? null : onTapAction,
+            onPressed: mission.isCompleted ? null : onTapAction,
             icon: Icon(
-              mission.completed
+              mission.isCompleted
                   ? LucideIcons.check
-                  : mission.type == MissionType.qr
+                  : mission.missionType == CampaignMissionType.scanQrCode
                       ? LucideIcons.camera
                       : LucideIcons.messageCircleQuestionMark,
               size: 18,
             ),
             label: Text(
-              mission.completed
+              mission.isCompleted
                   ? 'Mission Completed'
-                  : mission.type == MissionType.qr
+                  : mission.missionType == CampaignMissionType.scanQrCode
                       ? 'Scan QR Code'
                       : 'Answer Question',
             ),
             style: ElevatedButton.styleFrom(
-              backgroundColor: mission.completed
+              backgroundColor: mission.isCompleted
                   ? (isDark ? Colors.grey[700] : Colors.grey[300])
-                  : mission.type == MissionType.qr
+                  : mission.missionType == CampaignMissionType.scanQrCode
                       ? Colors.blue
                       : Colors.purple,
-              foregroundColor: mission.completed ? Colors.grey : Colors.white,
+              foregroundColor: mission.isCompleted ? Colors.grey : Colors.white,
               padding: const EdgeInsets.symmetric(vertical: 12),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),

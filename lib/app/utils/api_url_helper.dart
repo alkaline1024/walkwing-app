@@ -50,6 +50,13 @@ class ApiUrlHelper {
     return '${AppInformation.apiURI}/api/v1/banners/$bannerId/banner-image';
   }
 
+  /// Constructs the campaign image URL using the same pattern as the chopper API
+  /// 
+  /// The chopper API uses: '/api/v1/campaigns/${campaignId}/campaign-image'
+  static String getCampaignImageUrl(String campaignId) {
+    return '${AppInformation.apiURI}/api/v1/campaigns/$campaignId/campaign-image';
+  }
+
   /// Constructs the challenge image URL using the same pattern as the chopper API
   ///
   /// The chopper API uses: '/api/v1/challenges/${challengeId}/challenge-image'
@@ -69,6 +76,13 @@ class ApiUrlHelper {
   /// The chopper API uses: '/api/v1/gashapon-items/${gashaponItemId}/gashapon-item-image'
   static String getGashaponItemImageUrl(String gashaponItemId) {
     return '${AppInformation.apiURI}/api/v1/gashapon-items/$gashaponItemId/gashapon-item-image';
+  }
+
+  /// Constructs the highlight image URL using the same pattern as the chopper API
+  ///
+  /// The chopper API uses: '/api/v1/highlights/${highlightId}/highlight-image'
+  static String getHighlightImageUrl(String highlightId) {
+    return '${AppInformation.apiURI}/api/v1/highlights/$highlightId/highlight-image';
   }
 
   /// Generic method to construct any API URL with path parameters

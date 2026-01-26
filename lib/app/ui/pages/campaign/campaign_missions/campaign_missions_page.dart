@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/campaign_missions_controller.dart';
+import 'package:walkwing/app/data/models/campaign_models.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_missions/congratulation_popup.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_missions/mission_card_stack.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_missions/mission_list_view.dart';
@@ -13,6 +14,7 @@ class CampaignMissionsPage extends GetView<CampaignMissionsController> {
   const CampaignMissionsPage({super.key});
   @override
   Widget build(BuildContext context) {
+    final campaign = controller.campaign;
     return Obx(() => Scaffold(
           body: Stack(children: [
             SafeArea(
@@ -21,9 +23,9 @@ class CampaignMissionsPage extends GetView<CampaignMissionsController> {
                 child: Column(
                   children: [
                     AppHeader(
-                      title: controller.activity.name,
+                      title: campaign.name.getLocalizedName(),
                       description:
-                          '${controller.completedCount} / ${controller.activity.missions.length} missions completed',
+                          '${controller.completedCount} / ${controller.missions.length} missions completed',
                       rightWidget: IconButton(
                         icon: Icon(
                           controller.viewMode.value == MissionViewMode.card
@@ -39,27 +41,29 @@ class CampaignMissionsPage extends GetView<CampaignMissionsController> {
                     ),
                     const SizedBox(height: 24),
                     Expanded(
-                        child: controller.viewMode.value == MissionViewMode.card
-                            ? MissionCardStack(controller: controller)
-                            : MissionListView(controller: controller)),
+                      child: controller.viewMode.value == MissionViewMode.card
+                          ? MissionCardStack(controller: controller)
+                          : MissionListView(controller: controller),
+                    ),
                   ],
                 ),
               ),
             ),
-            Positioned(
-              left: 16,
-              right: 16,
-              bottom: 16,
-              child: SafeArea(
-                child: ClaimRewardButton(
-                  enabled: true,
-                  loading: false,
-                  onTap: () {
-                    controller.claimCampaignReward();
-                  },
+            if (false)
+              Positioned(
+                left: 16,
+                right: 16,
+                bottom: 16,
+                child: SafeArea(
+                  child: ClaimRewardButton(
+                    enabled: true,
+                    loading: false,
+                    onTap: () {
+                      controller.claimCampaignReward();
+                    },
+                  ),
                 ),
               ),
-            ),
             if (controller.reward.value != null)
               CongratulationsRewardPopup(
                   reward: controller.reward.value,

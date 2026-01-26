@@ -1,0 +1,46 @@
+import 'package:walkwing/app/data/services/api/api_client.dart';
+import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
+import 'package:walkwing/app/utils/logger.dart';
+import 'package:walkwing/app/utils/result.dart';
+
+// Repository to handle content-related data fetching (Introductions, Terms and Conditions)
+class CampaignRepository {
+  CampaignRepository({
+    required ApiClient apiClient,
+  }) : _api = apiClient.api;
+
+  final Walkwingapi _api;
+
+  Future<Result<List<CampaignPublicViewWithMeta>>> getCampaigns() async {
+    final response = await _api.apiV1CampaignsGet();
+    if (response.isSuccessful && response.body != null) {
+      return Result.ok(response.body!);
+    } else {
+      if (response.statusCode == 404) {
+        logger.t(
+          'No campaigns (404) - returning empty list',
+        );
+        return const Result.ok([]);
+      }
+      return Result.error(Exception('Failed to fetch campaigns'));
+    }
+  }
+
+  Future<Result<List<CampaignMissionPublicViewWithProgress>>> getCampaignMissions(
+    String campaignId,
+  ) async {
+    final response =
+        await _api.apiV1CampaignsCampaignIdCampaignMissionsGet(campaignId: campaignId);
+    if (response.isSuccessful && response.body != null) {
+      return Result.ok(response.body!);
+    } else {
+      if (response.statusCode == 404) {
+        logger.t(
+          'No missions for campaign $campaignId (404) - returning empty list',
+        );
+        return const Result.ok([]);
+      }
+      return Result.error(Exception('Failed to fetch campaign missions'));
+    }
+  }
+}

@@ -1,25 +1,26 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/campaign_detail_controller.dart';
 import 'package:walkwing/app/controllers/campaign_missions_controller.dart';
+import 'package:walkwing/app/data/models/campaign_models.dart';
+import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_detail_page.dart';
 
 class MissionCardStack extends StatefulWidget {
-  final CampaignMissionsController controller;
-
   const MissionCardStack({super.key, required this.controller});
 
+  final CampaignMissionsController controller;
+
   @override
-  State<MissionCardStack> createState() =>
-      _MissionCardStackState(controller: controller);
+  State<MissionCardStack> createState() => _MissionCardStackState();
 }
 
 class _MissionCardStackState extends State<MissionCardStack>
     with SingleTickerProviderStateMixin {
-  final CampaignMissionsController controller;
-  _MissionCardStackState({required this.controller});
+  _MissionCardStackState();
 
   Offset offset = Offset.zero;
   String dragDirection = "right";
@@ -114,17 +115,7 @@ class _MissionCardStackState extends State<MissionCardStack>
 
   @override
   Widget build(BuildContext context) {
-    final c = widget.controller;
     final theme = Theme.of(context);
-
-    final missions = c.activity.missions;
-    final currentIndex = c.currentIndex.value;
-
-    final prevMission =
-        missions[(currentIndex - 1 + missions.length) % missions.length];
-    final nextMission = missions[(currentIndex + 1) % missions.length];
-
-    final shadowMission = dragDirection == "right" ? prevMission : nextMission;
 
     // ทำ motion ให้ smooth
     final dx = offset.dx;
@@ -137,66 +128,96 @@ class _MissionCardStackState extends State<MissionCardStack>
     final angle = dx / 360; // rotate
 
     return SafeArea(
-      child: Column(
-        spacing: 32,
-        children: [
-          _MissionProgressBar(context),
-          Expanded(
-            child: Stack(
-              children: [
-                // background card
-                Positioned.fill(
-                  child: Opacity(
-                    opacity: bgOpacity,
-                    child: Transform.scale(
-                      scale: bgScale,
-                      child: _MissionCard(
-                        mission: shadowMission,
-                        footerText:
-                            "Mission ${_shadowIndexText(currentIndex, missions.length, dragDirection)} of ${missions.length}",
-                      ),
-                    ),
-                  ),
-                ),
+      child: Obx(
+        () {
+          final missions = widget.controller.missions.value;
+          final currentIndex = widget.controller.currentIndex.value;
 
-                // active card
-                Positioned.fill(
-                  child: GestureDetector(
-                    onPanUpdate: _onPanUpdate,
-                    onPanEnd: _onPanEnd,
-                    child: Transform.translate(
-                      offset: offset,
-                      child: Transform.rotate(
-                        angle: angle,
-                        child: Transform.scale(
-                          scale: activeScale,
-                          child: _MissionCard(
-                            mission: c.currentMission,
-                            footerText:
-                                "Mission ${currentIndex + 1} of ${missions.length}",
+          if (widget.controller.isLoadingMissions.value) {
+            return const Center(
+              child: CircularProgressIndicator(),
+            );
+          }
+
+          if (missions.isEmpty) {
+            return Center(
+              child: Text(
+                'No missions available.',
+                style: theme.textTheme.bodyMedium,
+              ),
+            );
+          }
+
+          final prevMission =
+              missions[(currentIndex - 1 + missions.length) % missions.length];
+          final nextMission = missions[(currentIndex + 1) % missions.length];
+
+          final shadowMission =
+              dragDirection == 'right' ? prevMission : nextMission;
+
+          return Column(
+            spacing: 32,
+            children: [
+              _MissionProgressBar(context),
+              Expanded(
+                child: Stack(
+                  children: [
+                    // background card
+                    if (shadowMission != null)
+                      Positioned.fill(
+                        child: Opacity(
+                          opacity: bgOpacity,
+                          child: Transform.scale(
+                            scale: bgScale,
+                            child: _MissionCard(
+                              mission: shadowMission,
+                              footerText:
+                                  "Mission ${_shadowIndexText(currentIndex, missions.length, dragDirection)} of ${missions.length}",
+                            ),
+                          ),
+                        ),
+                      ),
+
+                    // active card
+                    Positioned.fill(
+                      child: GestureDetector(
+                        onPanUpdate: _onPanUpdate,
+                        onPanEnd: _onPanEnd,
+                        child: Transform.translate(
+                          offset: offset,
+                          child: Transform.rotate(
+                            angle: angle,
+                            child: Transform.scale(
+                              scale: activeScale,
+                              child: _MissionCard(
+                                mission: widget.controller.currentMission,
+                                footerText:
+                                    "Mission ${currentIndex + 1} of ${missions.length}",
+                              ),
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
+                  ],
                 ),
-              ],
-            ),
-          ),
-          Column(
-            spacing: 16,
-            children: [
-              Text(
-                '👆 Swipe to browse missions',
-                style: theme.textTheme.bodyMedium,
               ),
-              SwipeBrowseIndicator(
-                index: currentIndex,
-                total: missions.length,
+              Column(
+                spacing: 16,
+                children: [
+                  Text(
+                    '👆 Swipe to browse missions',
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                  SwipeBrowseIndicator(
+                    index: currentIndex,
+                    total: missions.length,
+                  ),
+                ],
               ),
             ],
-          ),
-        ],
+          );
+        },
       ),
     );
   }
@@ -209,8 +230,10 @@ class _MissionCardStackState extends State<MissionCardStack>
   }
 
   Widget _MissionProgressBar(BuildContext context) {
-    final total = controller.activity.missions.length;
-    final completed = controller.completedCount;
+    // TODO: get missions from controller
+    final List<CampaignMissionModel> missions = [];
+    final total = missions.length;
+    final completed = widget.controller.completedCount;
     final progress = total == 0 ? 0.0 : completed / total;
 
     return Column(
@@ -230,7 +253,7 @@ class _MissionCardStackState extends State<MissionCardStack>
 }
 
 class _MissionCard extends StatelessWidget {
-  final Mission mission;
+  final CampaignMissionModel mission;
 
   /// example: "Mission 1 of 3"
   final String footerText;
@@ -249,8 +272,9 @@ class _MissionCard extends StatelessWidget {
     this.onSubmit,
   });
 
-  bool get _isQr => mission.type == MissionType.qr;
-  bool get _isQuestion => mission.type == MissionType.qa;
+  bool get _isQr => mission.missionType == CampaignMissionType.scanQrCode;
+  bool get _isQuestion => mission.missionType == CampaignMissionType.question;
+  bool get _isCompleted => mission.isCompleted;
 
   @override
   Widget build(BuildContext context) {
@@ -264,7 +288,7 @@ class _MissionCard extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: radius,
         gradient: bg,
-        border: mission.completed
+        border: _isCompleted
             ? Border.all(
                 color: primary,
                 width: 2,
@@ -277,8 +301,7 @@ class _MissionCard extends StatelessWidget {
           BoxShadow(
             blurRadius: 40,
             offset: Offset(0, 24),
-            color:
-                mission.completed ? primary.withAlpha(75) : Color(0xCC000000),
+            color: _isCompleted ? primary.withAlpha(75) : Color(0xCC000000),
           ),
         ],
       ),
@@ -318,7 +341,7 @@ class _MissionCard extends StatelessWidget {
                         tone: _isQr ? _ChipTone.blue : _ChipTone.purple,
                       ),
                       const Spacer(),
-                      if (mission.completed)
+                      if (_isCompleted)
                         _TopChip(
                           icon: Icons.check_rounded,
                           text: "COMPLETED",
@@ -331,7 +354,7 @@ class _MissionCard extends StatelessWidget {
 
                   // title
                   Text(
-                    mission.title,
+                    mission.name.getLocalizedName(),
                     style: const TextStyle(
                       height: 1.07,
                       fontSize: 36,
@@ -345,7 +368,7 @@ class _MissionCard extends StatelessWidget {
 
                   // description
                   Text(
-                    mission.description,
+                    mission.description.getLocalizedName(),
                     style: TextStyle(
                       height: 1.5,
                       fontSize: 15.5,
@@ -356,11 +379,12 @@ class _MissionCard extends StatelessWidget {
 
                   const Spacer(),
 
-                  // bottom panel (location for qr)
-                  if (_isQr && mission.location != null) ...[
-                    _LocationPanel(location: mission.location!),
-                    const SizedBox(height: 14),
-                  ],
+                  // TODO: mission qr location
+                  // // bottom panel (location for qr)
+                  // if (_isQr && mission.location != null) ...[
+                  //   _LocationPanel(location: mission.location!),
+                  //   const SizedBox(height: 14),
+                  // ],
 
                   // input + button (for question)
                   if (_isQuestion) ...[
@@ -370,16 +394,16 @@ class _MissionCard extends StatelessWidget {
 
                   // action button
                   _PrimaryButton(
-                    label: mission.completed
+                    label: _isCompleted
                         ? "Mission Completed"
                         : (_isQr ? "Scan QR Code" : "Submit Answer"),
-                    icon: mission.completed
+                    icon: _isCompleted
                         ? LucideIcons.check
                         : (_isQr
                             ? LucideIcons.qrCode
                             : LucideIcons.messageCircleQuestionMark),
                     enabled: false, // as in screenshot (disabled)
-                    glow: mission.completed,
+                    glow: _isCompleted,
                     onTap: onSubmit,
                   ),
 
@@ -437,8 +461,8 @@ class _MissionCard extends StatelessWidget {
 }
 
 class _LocationPanel extends StatelessWidget {
-  final Location location;
   const _LocationPanel({required this.location});
+  final Location location;
 
   @override
   Widget build(BuildContext context) {
@@ -475,7 +499,7 @@ class _LocationPanel extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  location.name,
+                  location.address.toString(),
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,

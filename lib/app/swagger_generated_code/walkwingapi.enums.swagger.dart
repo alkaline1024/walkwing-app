@@ -127,6 +127,114 @@ enum CampaignMissionStatus {
   const CampaignMissionStatus(this.value);
 }
 
+enum CampaignMissionPublicViewMissionType {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('scan_qr_code')
+  scanQrCode('scan_qr_code'),
+  @JsonValue('question')
+  question('question');
+
+  final String? value;
+
+  const CampaignMissionPublicViewMissionType(this.value);
+}
+
+enum CampaignMissionPublicViewStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('draft')
+  draft('draft'),
+  @JsonValue('publish')
+  publish('publish'),
+  @JsonValue('disactive')
+  disactive('disactive');
+
+  final String? value;
+
+  const CampaignMissionPublicViewStatus(this.value);
+}
+
+enum CampaignMissionPublicViewWithProgressMissionType {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('scan_qr_code')
+  scanQrCode('scan_qr_code'),
+  @JsonValue('question')
+  question('question');
+
+  final String? value;
+
+  const CampaignMissionPublicViewWithProgressMissionType(this.value);
+}
+
+enum CampaignMissionPublicViewWithProgressStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('draft')
+  draft('draft'),
+  @JsonValue('publish')
+  publish('publish'),
+  @JsonValue('disactive')
+  disactive('disactive');
+
+  final String? value;
+
+  const CampaignMissionPublicViewWithProgressStatus(this.value);
+}
+
+enum CampaignPublicViewWithMetaCampaignType {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('mission_walk')
+  missionWalk('mission_walk'),
+  @JsonValue('trip_walk')
+  tripWalk('trip_walk'),
+  @JsonValue('city_walk')
+  cityWalk('city_walk');
+
+  final String? value;
+
+  const CampaignPublicViewWithMetaCampaignType(this.value);
+}
+
+enum CampaignPublicViewWithMetaCompleteCondition {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('all_missions')
+  allMissions('all_missions'),
+  @JsonValue('all_required_missions')
+  allRequiredMissions('all_required_missions'),
+  @JsonValue('minimum_completed_missions')
+  minimumCompletedMissions('minimum_completed_missions');
+
+  final String? value;
+
+  const CampaignPublicViewWithMetaCompleteCondition(this.value);
+}
+
+enum CampaignPublicViewWithMetaStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('draft')
+  draft('draft'),
+  @JsonValue('publish')
+  publish('publish'),
+  @JsonValue('disactive')
+  disactive('disactive');
+
+  final String? value;
+
+  const CampaignPublicViewWithMetaStatus(this.value);
+}
+
 enum CampaignTicketStatus {
   @JsonValue(null)
   swaggerGeneratedUnknown(null),
@@ -141,6 +249,22 @@ enum CampaignTicketStatus {
   final String? value;
 
   const CampaignTicketStatus(this.value);
+}
+
+enum CampaignTicketPublicViewStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('draft')
+  draft('draft'),
+  @JsonValue('publish')
+  publish('publish'),
+  @JsonValue('disactive')
+  disactive('disactive');
+
+  final String? value;
+
+  const CampaignTicketPublicViewStatus(this.value);
 }
 
 enum CampaignUserRoleRoles {
@@ -859,6 +983,20 @@ enum UpdateBackOfficeUserInfoRoles {
   final String? value;
 
   const UpdateBackOfficeUserInfoRoles(this.value);
+}
+
+enum UserCampaignProgressPublicViewJoinedType {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('free')
+  free('free'),
+  @JsonValue('ticket')
+  ticket('ticket');
+
+  final String? value;
+
+  const UserCampaignProgressPublicViewJoinedType(this.value);
 }
 
 enum WalletTransactionTransactionType {
