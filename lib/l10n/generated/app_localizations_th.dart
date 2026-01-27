@@ -678,4 +678,43 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get forgotPassword => 'ลืมรหัสผ่าน?';
+
+  @override
+  String get register => 'ลงทะเบียน';
+
+  @override
+  String get createAccount => 'สร้างบัญชี';
+
+  @override
+  String get orContinueWith => 'หรือดำเนินการต่อด้วย';
+
+  @override
+  String get orRegisterWith => 'หรือลงทะเบียนด้วย';
+
+  @override
+  String get signInWithGoogle => 'เข้าสู่ระบบด้วย Google';
+
+  @override
+  String get signUpWithGoogle => 'ลงทะเบียนด้วย Google';
+
+  @override
+  String get chooseAUsername => 'เลือกชื่อผู้ใช้';
+
+  @override
+  String get createAPassword => 'สร้างรหัสผ่าน';
+
+  @override
+  String get confirmYourPassword => 'ยืนยันรหัสผ่าน';
+
+  @override
+  String get registrationSuccessfulPleaseLogin =>
+      'ลงทะเบียนสำเร็จ กรุณาเข้าสู่ระบบ';
+
+  @override
+  String get youMustAcceptTermsToContinue =>
+      'คุณต้องยอมรับเงื่อนไขเพื่อดำเนินการต่อ';
+
+  @override
+  String get passwordValidationError =>
+      'รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร, มีตัวพิมพ์เล็ก, ตัวพิมพ์ใหญ่ และตัวเลขอย่างน้อย 1 ตัว';
 }

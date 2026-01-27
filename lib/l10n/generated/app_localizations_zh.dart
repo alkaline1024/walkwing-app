@@ -670,4 +670,41 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get forgotPassword => '忘记密码？';
+
+  @override
+  String get register => '注册';
+
+  @override
+  String get createAccount => '创建账户';
+
+  @override
+  String get orContinueWith => '或继续使用';
+
+  @override
+  String get orRegisterWith => '或注册使用';
+
+  @override
+  String get signInWithGoogle => '使用 Google 登录';
+
+  @override
+  String get signUpWithGoogle => '使用 Google 注册';
+
+  @override
+  String get chooseAUsername => '选择用户名';
+
+  @override
+  String get createAPassword => '创建密码';
+
+  @override
+  String get confirmYourPassword => '确认密码';
+
+  @override
+  String get registrationSuccessfulPleaseLogin => '注册成功，请登录。';
+
+  @override
+  String get youMustAcceptTermsToContinue => '您必须同意条款才能继续';
+
+  @override
+  String get passwordValidationError =>
+      '密码长度至少为 8 个字符，且必须包含至少一个小写字母、一个大写字母和一个数字';
 }

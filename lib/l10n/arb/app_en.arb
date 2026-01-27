@@ -885,5 +885,53 @@
   "forgotPassword": "Forgot Password?",
   "@forgotPassword": {
     "description": "Forgot password link text"
+  },
+  "register": "Register",
+  "@register": {
+    "description": "Register text"
+  },
+  "createAccount": "Create Account",
+  "@createAccount": {
+    "description": "Create Account button text"
+  },
+  "orContinueWith": "Or continue with",
+  "@orContinueWith": {
+    "description": "Text between divider for login"
+  },
+  "orRegisterWith": "Or register with",
+  "@orRegisterWith": {
+    "description": "Text between divider for register"
+  },
+  "signInWithGoogle": "Sign in with Google",
+  "@signInWithGoogle": {
+    "description": "Google sign in button"
+  },
+  "signUpWithGoogle": "Sign up with Google",
+  "@signUpWithGoogle": {
+    "description": "Google sign up button"
+  },
+  "chooseAUsername": "Choose a username",
+  "@chooseAUsername": {
+    "description": "Hint for username registration"
+  },
+  "createAPassword": "Create a password",
+  "@createAPassword": {
+    "description": "Hint for password registration"
+  },
+  "confirmYourPassword": "Confirm your password",
+  "@confirmYourPassword": {
+    "description": "Hint for confirm password"
+  },
+  "registrationSuccessfulPleaseLogin": "Registration successful. Please login.",
+  "@registrationSuccessfulPleaseLogin": {
+    "description": "Success message after registration"
+  },
+  "youMustAcceptTermsToContinue": "You must accept terms to continue",
+  "@youMustAcceptTermsToContinue": {
+    "description": "Validation error for terms"
+  },
+  "passwordValidationError": "Password must be at least 8 characters and contain at least one lowercase letter, one uppercase letter, and one number",
+  "@passwordValidationError": {
+    "description": "Password validation error"
   }
 }

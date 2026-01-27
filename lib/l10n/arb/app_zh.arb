@@ -897,5 +897,85 @@
   "forgotPassword": "忘记密码？",
   "@forgotPassword": {
     "description": "Forgot password link text"
+  },
+  "register": "注册",
+  "@register": {
+    "description": "Register text"
+  },
+  "createAccount": "创建账户",
+  "@createAccount": {
+    "description": "Create Account button text"
+  },
+  "orContinueWith": "或继续使用",
+  "@orContinueWith": {
+    "description": "Text between divider for login"
+  },
+  "orRegisterWith": "或注册使用",
+  "@orRegisterWith": {
+    "description": "Text between divider for register"
+  },
+  "signInWithGoogle": "使用 Google 登录",
+  "@signInWithGoogle": {
+    "description": "Google sign in button"
+  },
+  "signUpWithGoogle": "使用 Google 注册",
+  "@signUpWithGoogle": {
+    "description": "Google sign up button"
+  },
+  "chooseAUsername": "选择用户名",
+  "@chooseAUsername": {
+    "description": "Hint for username registration"
+  },
+  "createAPassword": "创建密码",
+  "@createAPassword": {
+    "description": "Hint for password registration"
+  },
+  "confirmYourPassword": "确认密码",
+  "@confirmYourPassword": {
+    "description": "Hint for confirm password"
+  },
+  "username": "用户名",
+  "@username": {
+    "description": "Username field label"
+  },
+  "enterYourUsername": "请输入您的用户名",
+  "@enterYourUsername": {
+    "description": "Username field hint text"
+  },
+  "firstName": "名字",
+  "@firstName": {
+    "description": "First name field label"
+  },
+  "enterYourFirstName": "请输入您的名字",
+  "@enterYourFirstName": {
+    "description": "First name field hint text"
+  },
+  "lastName": "姓氏",
+  "@lastName": {
+    "description": "Last name field label"
+  },
+  "enterYourLastName": "请输入您的姓氏",
+  "@enterYourLastName": {
+    "description": "Last name field hint text"
+  },
+  "phoneNumber": "电话号码",
+  "@phoneNumber": {
+    "description": "Phone number field label"
+  },
+  "enterYourPhoneNumber": "请输入您的电话号码",
+  "@enterYourPhoneNumber": {
+    "description": "Phone number field hint text"
+  },
+  "registrationSuccessfulPleaseLogin": "注册成功，请登录。",
+  "@registrationSuccessfulPleaseLogin": {
+    "description": "Success message after registration"
+  },
+  "youMustAcceptTermsToContinue": "您必须同意条款才能继续",
+  "@youMustAcceptTermsToContinue": {
+    "description": "Validation error for terms"
+  },
+  "passwordValidationError": "密码长度至少为 8 个字符，且必须包含至少一个小写字母、一个大写字母和一个数字",
+  "@passwordValidationError": {
+    "description": "Password validation error"
   }
 }

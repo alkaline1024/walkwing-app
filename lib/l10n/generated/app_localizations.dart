@@ -1395,6 +1395,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Forgot Password?'**
   String get forgotPassword;
+
+  /// Register text
+  ///
+  /// In en, this message translates to:
+  /// **'Register'**
+  String get register;
+
+  /// Create Account button text
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get createAccount;
+
+  /// Text between divider for login
+  ///
+  /// In en, this message translates to:
+  /// **'Or continue with'**
+  String get orContinueWith;
+
+  /// Text between divider for register
+  ///
+  /// In en, this message translates to:
+  /// **'Or register with'**
+  String get orRegisterWith;
+
+  /// Google sign in button
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with Google'**
+  String get signInWithGoogle;
+
+  /// Google sign up button
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up with Google'**
+  String get signUpWithGoogle;
+
+  /// Hint for username registration
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a username'**
+  String get chooseAUsername;
+
+  /// Hint for password registration
+  ///
+  /// In en, this message translates to:
+  /// **'Create a password'**
+  String get createAPassword;
+
+  /// Hint for confirm password
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your password'**
+  String get confirmYourPassword;
+
+  /// Success message after registration
+  ///
+  /// In en, this message translates to:
+  /// **'Registration successful. Please login.'**
+  String get registrationSuccessfulPleaseLogin;
+
+  /// Validation error for terms
+  ///
+  /// In en, this message translates to:
+  /// **'You must accept terms to continue'**
+  String get youMustAcceptTermsToContinue;
+
+  /// Password validation error
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 8 characters and contain at least one lowercase letter, one uppercase letter, and one number'**
+  String get passwordValidationError;
 }
 
 class _AppLocalizationsDelegate

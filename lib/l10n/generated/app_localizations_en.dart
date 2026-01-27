@@ -692,4 +692,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get forgotPassword => 'Forgot Password?';
+
+  @override
+  String get register => 'Register';
+
+  @override
+  String get createAccount => 'Create Account';
+
+  @override
+  String get orContinueWith => 'Or continue with';
+
+  @override
+  String get orRegisterWith => 'Or register with';
+
+  @override
+  String get signInWithGoogle => 'Sign in with Google';
+
+  @override
+  String get signUpWithGoogle => 'Sign up with Google';
+
+  @override
+  String get chooseAUsername => 'Choose a username';
+
+  @override
+  String get createAPassword => 'Create a password';
+
+  @override
+  String get confirmYourPassword => 'Confirm your password';
+
+  @override
+  String get registrationSuccessfulPleaseLogin =>
+      'Registration successful. Please login.';
+
+  @override
+  String get youMustAcceptTermsToContinue =>
+      'You must accept terms to continue';
+
+  @override
+  String get passwordValidationError =>
+      'Password must be at least 8 characters and contain at least one lowercase letter, one uppercase letter, and one number';
 }

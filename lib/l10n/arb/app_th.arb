@@ -905,5 +905,53 @@
   "forgotPassword": "ลืมรหัสผ่าน?",
   "@forgotPassword": {
     "description": "Forgot password link text"
+  },
+  "register": "ลงทะเบียน",
+  "@register": {
+    "description": "Register text"
+  },
+  "createAccount": "สร้างบัญชี",
+  "@createAccount": {
+    "description": "Create Account button text"
+  },
+  "orContinueWith": "หรือดำเนินการต่อด้วย",
+  "@orContinueWith": {
+    "description": "Text between divider for login"
+  },
+  "orRegisterWith": "หรือลงทะเบียนด้วย",
+  "@orRegisterWith": {
+    "description": "Text between divider for register"
+  },
+  "signInWithGoogle": "เข้าสู่ระบบด้วย Google",
+  "@signInWithGoogle": {
+    "description": "Google sign in button"
+  },
+  "signUpWithGoogle": "ลงทะเบียนด้วย Google",
+  "@signUpWithGoogle": {
+    "description": "Google sign up button"
+  },
+  "chooseAUsername": "เลือกชื่อผู้ใช้",
+  "@chooseAUsername": {
+    "description": "Hint for username registration"
+  },
+  "createAPassword": "สร้างรหัสผ่าน",
+  "@createAPassword": {
+    "description": "Hint for password registration"
+  },
+  "confirmYourPassword": "ยืนยันรหัสผ่าน",
+  "@confirmYourPassword": {
+    "description": "Hint for confirm password"
+  },
+  "registrationSuccessfulPleaseLogin": "ลงทะเบียนสำเร็จ กรุณาเข้าสู่ระบบ",
+  "@registrationSuccessfulPleaseLogin": {
+    "description": "Success message after registration"
+  },
+  "youMustAcceptTermsToContinue": "คุณต้องยอมรับเงื่อนไขเพื่อดำเนินการต่อ",
+  "@youMustAcceptTermsToContinue": {
+    "description": "Validation error for terms"
+  },
+  "passwordValidationError": "รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร, มีตัวพิมพ์เล็ก, ตัวพิมพ์ใหญ่ และตัวเลขอย่างน้อย 1 ตัว",
+  "@passwordValidationError": {
+    "description": "Password validation error"
   }
 }
