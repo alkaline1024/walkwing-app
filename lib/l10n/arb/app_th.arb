@@ -901,5 +901,9 @@
   "unknownError": "เกิดข้อผิดพลาดที่ไม่ทราบสาเหตุ กรุณาลองอีกครั้ง",
   "@unknownError": {
     "description": "Unknown error message"
+  },
+  "forgotPassword": "ลืมรหัสผ่าน?",
+  "@forgotPassword": {
+    "description": "Forgot password link text"
   }
 }

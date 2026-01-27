@@ -1389,6 +1389,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'An unknown error occurred, please try again'**
   String get unknownError;
+
+  /// Forgot password link text
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot Password?'**
+  String get forgotPassword;
 }
 
 class _AppLocalizationsDelegate

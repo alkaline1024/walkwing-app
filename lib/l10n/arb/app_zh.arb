@@ -893,5 +893,9 @@
   "unknownError": "发生未知错误，请重试",
   "@unknownError": {
     "description": "Unknown error message"
+  },
+  "forgotPassword": "忘记密码？",
+  "@forgotPassword": {
+    "description": "Forgot password link text"
   }
 }

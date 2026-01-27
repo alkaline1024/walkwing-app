@@ -667,4 +667,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get unknownError => '发生未知错误，请重试';
+
+  @override
+  String get forgotPassword => '忘记密码？';
 }

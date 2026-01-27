@@ -689,4 +689,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unknownError => 'An unknown error occurred, please try again';
+
+  @override
+  String get forgotPassword => 'Forgot Password?';
 }

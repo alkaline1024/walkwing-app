@@ -675,4 +675,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get unknownError => 'เกิดข้อผิดพลาดที่ไม่ทราบสาเหตุ กรุณาลองอีกครั้ง';
+
+  @override
+  String get forgotPassword => 'ลืมรหัสผ่าน?';
 }
