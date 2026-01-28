@@ -149,6 +149,7 @@ class AuthRepository {
     String? email,
     String? firstName,
     String? lastName,
+    String? phoneNumber,
   }) async {
     final signUpParams = {
       'username': username,
@@ -156,6 +157,7 @@ class AuthRepository {
       if (email != null) 'email': email,
       if (firstName != null) 'first_name': firstName,
       if (lastName != null) 'last_name': lastName,
+      if (phoneNumber != null) 'phone': phoneNumber,
     };
     final result = await _authApiClient.register(
       SignUp.fromJson(signUpParams),
