@@ -1,7 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:walkwing/app/data/models/shop_models.dart';
+import 'package:walkwing/app/data/models/location_models.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/api_url_helper.dart';
+import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 
 part 'backpack_models.freezed.dart';
 part 'backpack_models.g.dart';
@@ -115,22 +116,15 @@ extension BackpackItemModelExtension on BackpackItemModel {
     }
   }
 
-  // Redeem location
-  Location? get redeemLocation {
+  LocationModel? get redeemLocation {
     if (isRedeemable) {
       final locationJson = Location.fromJson(
         redeemInfo.location as Map<String, dynamic>,
       );
-      return locationJson;
+      return LocationModel.fromApiModel(locationJson);
     }
     return null;
   }
-
-  double? get redeemLocationLatitude => redeemLocation?.latitude as double?;
-  double? get redeemLocationLongitude => redeemLocation?.longitude as double?;
-  String? get redeemLocationAddress => redeemLocation?.address as String?;
-  double? get redeemLocationRadius => redeemLocation?.radius as double?;
-  String? get redeemLocationUrl => redeemLocation?.locationUrl as String?;
 
   // Tracking Number
   String? get trackingNumber => apiModel.shippingInfo != null

@@ -9,6 +9,7 @@ import 'package:walkwing/app/ui/pages/campaign/campaign_missions/congratulation_
 import 'package:walkwing/app/ui/pages/campaign/campaign_missions/mission_card_stack.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_missions/mission_list_view.dart';
 import 'package:walkwing/app/ui/widgets/app_header.dart';
+import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 
 class CampaignMissionsPage extends GetView<CampaignMissionsController> {
   const CampaignMissionsPage({super.key});

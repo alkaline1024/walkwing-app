@@ -11,6 +11,7 @@ import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/expire_countdown.dart';
 import 'package:walkwing/app/utils/date_utils.dart';
+import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 import 'package:walkwing/app/utils/result.dart';
 
 class BackpackRewardDetailPage extends GetView<BackpackController> {
@@ -116,12 +117,12 @@ class BackpackRewardDetailPage extends GetView<BackpackController> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                reward.itemName,
+                reward.itemName.getLocalizedName(),
                 style: context.theme.textTheme.bodyLarge,
               ),
               const SizedBox(height: 6), // Reduced spacing
               Text(
-                reward.itemDescription,
+                reward.itemDescription.getLocalizedName(),
                 style: context.theme.textTheme.bodyMedium,
               ),
             ],
@@ -155,7 +156,7 @@ class BackpackRewardDetailPage extends GetView<BackpackController> {
               ),
               const SizedBox(width: 6), // Reduced spacing
               Text(
-                reward.gashaponMachineNameDisplay,
+                reward.gashaponMachineNameDisplay.getLocalizedName(),
                 style: context.theme.textTheme.bodyMedium,
               ),
             ],
@@ -731,7 +732,7 @@ class BackpackRewardDetailPage extends GetView<BackpackController> {
       content: Column(
         children: [
           Text(
-            reward.itemName,
+            reward.itemName.getLocalizedName(),
             style: const TextStyle(
               color: Colors.white,
               fontSize: 18,
@@ -919,7 +920,7 @@ class _StaffRedeemConfirmationDialog extends GetView<BackpackController> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              reward.itemName,
+              reward.itemName.getLocalizedName(),
               style: const TextStyle(
                 color: Colors.white,
                 fontSize: 18,

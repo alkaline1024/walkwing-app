@@ -12,6 +12,7 @@ import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 import 'package:walkwing/app/utils/api_url_helper.dart';
+import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 import 'package:walkwing/app/utils/number_utis.dart';
 import 'package:walkwing/app/utils/social_media_utils.dart';
 import 'package:walkwing/l10n/l10n.dart';
@@ -406,7 +407,7 @@ class _ShopItemCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    item.name.getLocalizedName(),
+                    item.name,
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 12,

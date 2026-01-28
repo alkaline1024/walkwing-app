@@ -7,6 +7,7 @@ import 'package:walkwing/app/data/models/gashapon_model.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/utils/exception_helper.dart';
+import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 import 'package:walkwing/app/utils/number_utis.dart';
 import 'package:walkwing/app/utils/result.dart';
 

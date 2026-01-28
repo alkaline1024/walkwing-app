@@ -7,12 +7,14 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:walkwing/app/controllers/backpack_controller.dart';
 import 'package:walkwing/app/data/models/backpack_models.dart';
+import 'package:walkwing/app/data/models/location_models.dart';
 import 'package:walkwing/app/data/models/shop_models.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.enums.swagger.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/expire_countdown.dart';
 import 'package:walkwing/app/utils/date_utils.dart';
+import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 import 'package:walkwing/app/utils/result.dart';
 
 class BackpackItemDetailPage extends GetView<BackpackController> {
@@ -114,12 +116,12 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                item.itemName,
+                item.itemName.getLocalizedName(),
                 style: context.theme.textTheme.bodyLarge,
               ),
               const SizedBox(height: 6), // Reduced spacing
               Text(
-                item.itemDescription,
+                item.itemDescription.getLocalizedName(),
                 style: context.theme.textTheme.bodyMedium,
               ),
             ],
@@ -153,7 +155,7 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
               ),
               const SizedBox(width: 6), // Reduced spacing
               Text(
-                item.shopNameDisplay,
+                item.shopNameDisplay.getLocalizedName(),
                 style: context.theme.textTheme.bodyMedium,
               ),
             ],
@@ -701,7 +703,7 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
     Get.dialog(_GenericDialog(
       title: 'Confirm Reward Shipping',
       content: Text(
-        'You are about to request the shipping of ${item.itemName.getLocalizedName()}',
+        'You are about to request the shipping of ${item.itemName}',
         style: const TextStyle(
             color: Colors.white, fontSize: 18, fontWeight: FontWeight.w400),
         textAlign: TextAlign.center,
@@ -903,6 +905,8 @@ class _StaffRedeemConfirmationDialog extends GetView<BackpackController> {
 
   @override
   Widget build(BuildContext context) {
+    final redeemLocationAddress =
+        item.redeemLocation?.address?.getLocalizedName() ?? 'No location';
     return Dialog(
       backgroundColor: context.theme.colorScheme.surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
@@ -932,9 +936,8 @@ class _StaffRedeemConfirmationDialog extends GetView<BackpackController> {
               textAlign: TextAlign.center,
               overflow: TextOverflow.visible,
             ),
-            if (item.redeemLocationAddress != null &&
-                item.redeemLocationAddress!.isNotEmpty)
-              _buildLocationButton(context)
+            if (redeemLocationAddress.isNotEmpty)
+              _buildLocationButton(context, redeemLocationAddress)
             else
               const SizedBox.shrink(),
             const SizedBox(height: 16),
@@ -948,7 +951,7 @@ class _StaffRedeemConfirmationDialog extends GetView<BackpackController> {
     );
   }
 
-  SizedBox _buildLocationButton(BuildContext context) {
+  SizedBox _buildLocationButton(BuildContext context, String address) {
     return SizedBox(
       child: ElevatedButton.icon(
         onPressed: onLocationTap,
@@ -962,7 +965,7 @@ class _StaffRedeemConfirmationDialog extends GetView<BackpackController> {
         ),
         icon: const Icon(LucideIcons.mapPin),
         label: Text(
-          item.redeemLocationAddress ?? 'Unknown Location',
+          address,
           style: const TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w400,

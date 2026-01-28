@@ -7,6 +7,7 @@ import 'package:walkwing/app/data/models/campaign_models.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/widgets/app_header.dart';
+import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 
 class CampaignTicketsPage extends GetView<CampaignTicketsController> {
   const CampaignTicketsPage({super.key});
@@ -42,7 +43,7 @@ class CampaignTicketsPage extends GetView<CampaignTicketsController> {
                 children: [
                   AppHeader(
                       title: 'Select Tickets',
-                      description: controller.campaign.name.getLocalizedName()),
+                      description: controller.campaign.name),
                   Padding(
                     padding: const EdgeInsets.all(16),
                     child: Column(
@@ -146,12 +147,12 @@ class TicketCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              ticket.name.getLocalizedName(),
+              ticket.name,
               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 4),
             Text(
-              ticket.description.getLocalizedName(),
+              ticket.description,
               style: TextStyle(
                   fontSize: 13, color: theme.textTheme.bodySmall!.color),
             ),
@@ -424,7 +425,7 @@ class OrderSummary extends StatelessWidget {
               style: TextStyle(fontWeight: FontWeight.bold)),
           const SizedBox(height: 12),
           _row(
-            '${selectedTicket.name.getLocalizedName()}',
+            '${selectedTicket.name}',
             '฿${(selectedTicket.salePrice)}',
             labelStyle: const TextStyle(color: Colors.grey),
             valueStyle: const TextStyle(fontWeight: FontWeight.bold),

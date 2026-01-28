@@ -5,6 +5,7 @@ import 'package:walkwing/app/controllers/shop_controller.dart';
 import 'package:walkwing/app/data/models/shop_models.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
+import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 import 'package:walkwing/l10n/l10n.dart';
 
 export 'shop_page.dart';
@@ -251,7 +252,7 @@ class _ShopCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Text(
-                shop.name.getLocalizedName(),
+                shop.name,
                 style: const TextStyle(
                   color: Color(0xFFF7F9FB),
                   fontSize: 15, // Slightly larger font

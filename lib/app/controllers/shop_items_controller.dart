@@ -4,6 +4,7 @@ import 'package:walkwing/app/data/repositories/shop_repository.dart';
 import 'package:walkwing/app/data/repositories/wallet_repository.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/utils/api_url_helper.dart';
+import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
@@ -110,8 +111,8 @@ class ShopItemsController extends GetxController {
     }
 
     return items.where((item) {
-      final name = item.name.getLocalizedName().toLowerCase();
-      final description = item.description.getLocalizedName().toLowerCase();
+      final name = item.name.toLowerCase();
+      final description = item.description.toLowerCase();
       final query = searchQuery.value.toLowerCase();
 
       return name.contains(query) || description.contains(query);
@@ -119,10 +120,10 @@ class ShopItemsController extends GetxController {
   }
 
   String get shopName {
-    return shop?.name.getLocalizedName() ?? 'Shop';
+    return shop?.name ?? 'Shop';
   }
 
   String get shopDescription {
-    return shop?.description.getLocalizedName() ?? '';
+    return shop?.description ?? '';
   }
 }

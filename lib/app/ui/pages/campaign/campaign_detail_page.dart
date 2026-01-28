@@ -8,6 +8,7 @@ import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_page.dart';
 import 'package:walkwing/app/ui/widgets/campaigns/campaign_type_label.dart';
 import 'package:walkwing/app/utils/date_utils.dart';
+import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 
 class CampaignDetailPage extends GetView<CampaignDetailController> {
   const CampaignDetailPage({super.key});

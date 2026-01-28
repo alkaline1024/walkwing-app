@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/api_url_helper.dart';
+import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 
 part 'gashapon_model.freezed.dart';
 part 'gashapon_model.g.dart';
@@ -36,50 +37,6 @@ part 'gashapon_model.g.dart';
 ///      }
 ///    }
 ///    ```
-extension LocalizedNameExtension on Object {
-  String getLocalizedName() {
-    if (this is Map<String, dynamic>) {
-      final map = this as Map<String, dynamic>;
-      final locale = Get.locale?.languageCode ?? 'en';
-
-      // Try to get the localized name based on device locale
-      switch (locale) {
-        case 'th':
-          return map['th']?.toString() ?? map['en']?.toString() ?? '';
-        case 'zh':
-          return map['zh']?.toString() ?? map['en']?.toString() ?? '';
-        case 'ms':
-          return map['ms']?.toString() ?? map['en']?.toString() ?? '';
-        case 'en':
-        default:
-          return map['en']?.toString() ?? '';
-      }
-    }
-
-    // Fallback to string representation
-    return toString();
-  }
-
-  String getLocalizedNameByLocale(String locale) {
-    if (this is Map<String, dynamic>) {
-      final map = this as Map<String, dynamic>;
-
-      switch (locale) {
-        case 'th':
-          return map['th']?.toString() ?? map['en']?.toString() ?? '';
-        case 'zh':
-          return map['zh']?.toString() ?? map['en']?.toString() ?? '';
-        case 'ms':
-          return map['ms']?.toString() ?? map['en']?.toString() ?? '';
-        case 'en':
-        default:
-          return map['en']?.toString() ?? '';
-      }
-    }
-
-    return toString();
-  }
-}
 
 @freezed
 abstract class GashaponMachineModel with _$GashaponMachineModel {
@@ -202,5 +159,8 @@ extension GashaponRolledRewardItemModelExtension
   String get id => api.id;
 
   /// Get the gashapon item name for UI
-  String get gashaponItemName => api.gashaponReward.gashaponItem.name.getLocalizedName();
+  String get gashaponItemName =>
+      api.gashaponReward.gashaponItem.name.getLocalizedName();
+
+  String get itemName => gashaponItemName;
 }

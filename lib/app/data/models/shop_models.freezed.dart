@@ -177,7 +177,7 @@ mixin _$ShopItemModel {
   ShopItemPublicView get apiModel;
   String get imageUrl;
   String get shopId;
-  Object get shopName;
+  String get shopName;
 
   /// Create a copy of ShopItemModel
   /// with the given fields replaced by the non-null parameter values.
@@ -200,13 +200,14 @@ mixin _$ShopItemModel {
             (identical(other.imageUrl, imageUrl) ||
                 other.imageUrl == imageUrl) &&
             (identical(other.shopId, shopId) || other.shopId == shopId) &&
-            const DeepCollectionEquality().equals(other.shopName, shopName));
+            (identical(other.shopName, shopName) ||
+                other.shopName == shopName));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, apiModel, imageUrl, shopId,
-      const DeepCollectionEquality().hash(shopName));
+  int get hashCode =>
+      Object.hash(runtimeType, apiModel, imageUrl, shopId, shopName);
 
   @override
   String toString() {
@@ -224,7 +225,7 @@ abstract mixin class $ShopItemModelCopyWith<$Res> {
       {ShopItemPublicView apiModel,
       String imageUrl,
       String shopId,
-      Object shopName});
+      String shopName});
 }
 
 /// @nodoc
@@ -258,7 +259,10 @@ class _$ShopItemModelCopyWithImpl<$Res>
           ? _self.shopId
           : shopId // ignore: cast_nullable_to_non_nullable
               as String,
-      shopName: null == shopName ? _self.shopName : shopName,
+      shopName: null == shopName
+          ? _self.shopName
+          : shopName // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -281,7 +285,7 @@ class _ShopItemModel implements ShopItemModel {
   @override
   final String shopId;
   @override
-  final Object shopName;
+  final String shopName;
 
   /// Create a copy of ShopItemModel
   /// with the given fields replaced by the non-null parameter values.
@@ -308,13 +312,14 @@ class _ShopItemModel implements ShopItemModel {
             (identical(other.imageUrl, imageUrl) ||
                 other.imageUrl == imageUrl) &&
             (identical(other.shopId, shopId) || other.shopId == shopId) &&
-            const DeepCollectionEquality().equals(other.shopName, shopName));
+            (identical(other.shopName, shopName) ||
+                other.shopName == shopName));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, apiModel, imageUrl, shopId,
-      const DeepCollectionEquality().hash(shopName));
+  int get hashCode =>
+      Object.hash(runtimeType, apiModel, imageUrl, shopId, shopName);
 
   @override
   String toString() {
@@ -334,7 +339,7 @@ abstract mixin class _$ShopItemModelCopyWith<$Res>
       {ShopItemPublicView apiModel,
       String imageUrl,
       String shopId,
-      Object shopName});
+      String shopName});
 }
 
 /// @nodoc
@@ -368,7 +373,10 @@ class __$ShopItemModelCopyWithImpl<$Res>
           ? _self.shopId
           : shopId // ignore: cast_nullable_to_non_nullable
               as String,
-      shopName: null == shopName ? _self.shopName : shopName,
+      shopName: null == shopName
+          ? _self.shopName
+          : shopName // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }

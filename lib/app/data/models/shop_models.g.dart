@@ -24,7 +24,7 @@ _ShopItemModel _$ShopItemModelFromJson(Map<String, dynamic> json) =>
           ShopItemPublicView.fromJson(json['apiModel'] as Map<String, dynamic>),
       imageUrl: json['imageUrl'] as String,
       shopId: json['shopId'] as String,
-      shopName: json['shopName'] as Object,
+      shopName: json['shopName'] as String,
     );
 
 Map<String, dynamic> _$ShopItemModelToJson(_ShopItemModel instance) =>

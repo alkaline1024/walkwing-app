@@ -7,6 +7,7 @@ import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 import 'package:walkwing/app/ui/widgets/how_it_works_dialog.dart';
+import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 
 class BackpackPage extends GetView<BackpackController> {
   const BackpackPage({super.key});
@@ -326,7 +327,7 @@ class BackpackPage extends GetView<BackpackController> {
                 arguments: item,
               ),
               item.imageUrl,
-              item.itemName,
+              item.itemName.getLocalizedName(),
               item.redeemMethod,
             );
           },
@@ -428,7 +429,7 @@ class BackpackPage extends GetView<BackpackController> {
                 arguments: reward,
               ),
               reward.imageUrl,
-              reward.itemName,
+              reward.itemName.getLocalizedName(),
               reward.redeemMethod,
             );
           },

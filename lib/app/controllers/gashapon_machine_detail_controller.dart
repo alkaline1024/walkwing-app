@@ -4,6 +4,7 @@ import 'package:walkwing/app/data/models/gashapon_model.dart';
 import 'package:walkwing/app/data/repositories/gashapon_repository.dart';
 import 'package:walkwing/app/data/repositories/wallet_repository.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
+import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
@@ -133,10 +134,11 @@ class GashaponMachineDetailController extends GetxController {
 
   // Getters for UI
   bool get canRoll =>
-      gashaponMachine != null && (userPointBalance.value >= gashaponMachinePoint && userCarbonBalance.value >= gashaponMachineCarbonPoint);
+      gashaponMachine != null &&
+      (userPointBalance.value >= gashaponMachinePoint &&
+          userCarbonBalance.value >= gashaponMachineCarbonPoint);
   String get gashaponMachineName => gashaponMachine?.name ?? 'Gashapon Name';
   int get gashaponMachinePoint => gashaponMachine?.price ?? 0;
-  double get gashaponMachineCarbonPoint =>
-      gashaponMachine?.carbonPrice ?? 0;
+  double get gashaponMachineCarbonPoint => gashaponMachine?.carbonPrice ?? 0;
   int get gashaponMachinePurchaseLimit => gashaponMachine?.purchaseLimit ?? 0;
 }

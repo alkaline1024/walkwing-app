@@ -4,6 +4,7 @@ import 'package:walkwing/app/controllers/campaign_detail_controller.dart';
 import 'package:walkwing/app/controllers/campaign_missions_controller.dart';
 import 'package:walkwing/app/data/models/campaign_models.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_detail_page.dart';
+import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 
 class MissionListView extends StatelessWidget {
   final CampaignMissionsController controller;

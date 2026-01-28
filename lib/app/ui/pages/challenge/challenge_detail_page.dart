@@ -7,6 +7,7 @@ import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/challenges/challenge_nav_bar.dart';
 import 'package:walkwing/app/utils/date_utils.dart';
+import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 import 'package:walkwing/app/utils/number_utis.dart';
 
 class ChallengeDetailPage extends GetView<ChallengeDetailController> {
@@ -175,12 +176,12 @@ class ChallengeDetailPage extends GetView<ChallengeDetailController> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                challenge.name,
+                challenge.name.getLocalizedName(),
                 style: context.theme.textTheme.bodyLarge,
               ),
               const SizedBox(height: 6),
               Text(
-                challenge.description,
+                challenge.description.getLocalizedName(),
                 style: context.theme.textTheme.bodyMedium,
               ),
             ],
@@ -236,7 +237,7 @@ class ChallengeDetailPage extends GetView<ChallengeDetailController> {
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
-                  challenge.additionalRewardInfo,
+                  challenge.additionalRewardInfo.getLocalizedName(),
                   style: context.theme.textTheme.bodyMedium,
                 ),
               ),

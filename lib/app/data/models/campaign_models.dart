@@ -1,7 +1,9 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:get/get.dart';
+import 'package:walkwing/app/data/models/location_models.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/api_url_helper.dart';
+import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 
 part 'campaign_models.freezed.dart';
 part 'campaign_models.g.dart';
@@ -48,51 +50,6 @@ enum CampaignMissionType {
   question,
 }
 
-extension LocalizedNameExtension on Object {
-  String getLocalizedName() {
-    if (this is Map<String, dynamic>) {
-      final map = this as Map<String, dynamic>;
-      final locale = Get.locale?.languageCode ?? 'en';
-
-      // Try to get the localized name based on device locale
-      switch (locale) {
-        case 'th':
-          return map['th']?.toString() ?? map['en']?.toString() ?? '';
-        case 'zh':
-          return map['zh']?.toString() ?? map['en']?.toString() ?? '';
-        case 'ms':
-          return map['ms']?.toString() ?? map['en']?.toString() ?? '';
-        case 'en':
-        default:
-          return map['en']?.toString() ?? '';
-      }
-    }
-
-    // Fallback to string representation
-    return toString();
-  }
-
-  String getLocalizedNameByLocale(String locale) {
-    if (this is Map<String, dynamic>) {
-      final map = this as Map<String, dynamic>;
-
-      switch (locale) {
-        case 'th':
-          return map['th']?.toString() ?? map['en']?.toString() ?? '';
-        case 'zh':
-          return map['zh']?.toString() ?? map['en']?.toString() ?? '';
-        case 'ms':
-          return map['ms']?.toString() ?? map['en']?.toString() ?? '';
-        case 'en':
-        default:
-          return map['en']?.toString() ?? '';
-      }
-    }
-
-    return toString();
-  }
-}
-
 // ! =================== Campaign Model ====================
 
 @freezed
@@ -129,8 +86,8 @@ extension CampaignModelExtension on CampaignModel {
 
   /// Convenience getters to access CampaignPublicViewWithMeta properties directly
   String get id => apiModel.id;
-  Object get name => apiModel.name;
-  Object get description => apiModel.description;
+  String get name => apiModel.name.getLocalizedName();
+  String get description => apiModel.description.getLocalizedName();
   CampaignType get campaignType {
     switch (apiModel.campaignType) {
       case CampaignPublicViewWithMetaCampaignType.missionWalk:
@@ -146,7 +103,7 @@ extension CampaignModelExtension on CampaignModel {
   }
 
   CampaignPublicViewWithMetaStatus get status => apiModel.status;
-  Location get location => apiModel.location;
+  LocationModel get location => LocationModel.fromApiModel(apiModel.location);
 
   num? get startingPrice => apiModel.startingPrice as num?;
 
@@ -190,8 +147,8 @@ extension CampaignMissionModelExtension on CampaignMissionModel {
 
   /// Convenience getters to access CampaignMissionPublicViewWithProgress properties directly
   String get id => apiModel.id;
-  Object get name => apiModel.name;
-  Object get description => apiModel.description;
+  String get name => apiModel.name.getLocalizedName();
+  String get description => apiModel.description.getLocalizedName();
   bool get isRequired => apiModel.isRequired ?? false;
   bool get isCompleted => apiModel.isCompleted ?? false;
 
@@ -241,8 +198,8 @@ extension CampaignTicketModelExtension on CampaignTicketModel {
 
   /// Convenience getters to access CampaignTicketPublicView properties directly
   String get id => apiModel.id;
-  Object get name => apiModel.name;
-  Object get description => apiModel.description;
+  String get name => apiModel.name.getLocalizedName();
+  String get description => apiModel.description.getLocalizedName();
 
   int get salePrice => apiModel.salePrice;
   DateTime get saleStartedDate => apiModel.saleStartedDate.toLocal();

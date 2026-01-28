@@ -5,6 +5,7 @@ import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.enums.swagger.dart'
     as enums;
 import 'package:walkwing/app/utils/api_url_helper.dart';
+import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
@@ -107,8 +108,8 @@ class ShopController extends GetxController {
 
     final query = searchQuery.toLowerCase();
     return filteredShops.where((shop) {
-      final name = shop.name.getLocalizedName().toLowerCase();
-      final description = shop.description.getLocalizedName().toLowerCase();
+      final name = shop.name.toLowerCase();
+      final description = shop.description.toLowerCase();
       return name.contains(query) || description.contains(query);
     }).toList();
   }

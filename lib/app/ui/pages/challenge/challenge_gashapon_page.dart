@@ -10,6 +10,7 @@ import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/challenges/challenge_gashapon_roll_confirm_modal.dart';
 import 'package:walkwing/app/ui/widgets/challenges/challenge_gashapon_roll_success_modal.dart';
 import 'package:walkwing/app/ui/widgets/challenges/challenge_nav_bar.dart';
+import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 import 'package:walkwing/app/utils/number_utis.dart';
 
 class ChallengeGashaponPage extends GetView<ChallengeGashaponController> {

@@ -54,7 +54,7 @@ class ShopRepository {
           return ShopItemModel.withShopInfo(
             item,
             shopId,
-            {'en': 'Shop'},
+            'Shop Name',
           );
         }).toList();
         logger.d('Fetched ${items.length} shop items for shop $shopId');

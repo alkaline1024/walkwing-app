@@ -5,6 +5,7 @@ import 'package:walkwing/app/controllers/challenge_controller.dart';
 import 'package:walkwing/app/data/models/challenge_models.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
+import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 
 class ChallengePage extends GetView<ChallengeController> {
   const ChallengePage({super.key});

@@ -10,6 +10,7 @@ import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/theme/colors.dart';
 import 'package:walkwing/app/utils/exception_helper.dart';
+import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 import 'package:walkwing/app/utils/number_utis.dart';
 import 'package:walkwing/app/utils/result.dart';
 
@@ -345,7 +346,7 @@ class _RedeemButton extends GetView<ShopItemDetailController> {
 
     Get.dialog(
       _RedeemConfirmationDialog(
-        itemName: item.name.getLocalizedName(),
+        itemName: item.name,
         itemPrice: item.price,
         carbonPrice: item.carbonPrice,
         onConfirm: () {
@@ -383,7 +384,7 @@ class _RedeemButton extends GetView<ShopItemDetailController> {
   void showRedeemSuccessDialog(ShopItemModel? item) {
     Get.dialog(
       _RedeemSuccessDialog(
-        itemName: item?.name.getLocalizedName() ?? 'Item',
+        itemName: item?.name ?? 'Successfully Redeemed Item',
         onGoToBackpack: () => Get.offAllNamed(AppRoutes.BACKPACK),
         onUseNow: () => Get.back<void>(), // TODO(cotton): Implement use now
         onBackToShop: () => Get.offAllNamed(AppRoutes.SHOP),

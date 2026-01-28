@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:walkwing/app/data/models/shop_models.dart';
 import 'package:walkwing/app/data/repositories/shop_repository.dart';
 import 'package:walkwing/app/data/repositories/wallet_repository.dart';
+import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
@@ -42,7 +43,7 @@ class ShopItemDetailController extends GetxController {
         return;
       }
 
-      logger.d('Loaded item: ${item!.id} - ${item!.name.getLocalizedName()}');
+      logger.d('Loaded item: ${item!.id} - ${item!.name}');
 
       // Load user balance
       await _loadUserBalance();
@@ -100,9 +101,8 @@ class ShopItemDetailController extends GetxController {
       item != null &&
       (userPointBalance.value >= item!.price &&
           userCarbonBalance.value >= item!.carbonPrice);
-  String get itemName => item?.name.getLocalizedName() ?? 'Item';
-  String get itemDescription =>
-      item?.description.getLocalizedName() ?? 'No description available';
+  String get itemName => item?.name ?? 'Item';
+  String get itemDescription => item?.description ?? 'No description available';
   int get itemPrice => item?.price ?? 0;
   double get itemCarbonPrice => item?.carbonPrice ?? 0;
   String get shopName => item?.shopName.getLocalizedName() ?? 'Shop name';

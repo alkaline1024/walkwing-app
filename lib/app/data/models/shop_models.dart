@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/api_url_helper.dart';
+import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 
 part 'shop_models.freezed.dart';
 part 'shop_models.g.dart';
@@ -36,50 +37,6 @@ part 'shop_models.g.dart';
 ///      }
 ///    }
 ///    ```
-extension LocalizedNameExtension on Object {
-  String getLocalizedName() {
-    if (this is Map<String, dynamic>) {
-      final map = this as Map<String, dynamic>;
-      final locale = Get.locale?.languageCode ?? 'en';
-
-      // Try to get the localized name based on device locale
-      switch (locale) {
-        case 'th':
-          return map['th']?.toString() ?? map['en']?.toString() ?? '';
-        case 'zh':
-          return map['zh']?.toString() ?? map['en']?.toString() ?? '';
-        case 'ms':
-          return map['ms']?.toString() ?? map['en']?.toString() ?? '';
-        case 'en':
-        default:
-          return map['en']?.toString() ?? '';
-      }
-    }
-
-    // Fallback to string representation
-    return toString();
-  }
-
-  String getLocalizedNameByLocale(String locale) {
-    if (this is Map<String, dynamic>) {
-      final map = this as Map<String, dynamic>;
-
-      switch (locale) {
-        case 'th':
-          return map['th']?.toString() ?? map['en']?.toString() ?? '';
-        case 'zh':
-          return map['zh']?.toString() ?? map['en']?.toString() ?? '';
-        case 'ms':
-          return map['ms']?.toString() ?? map['en']?.toString() ?? '';
-        case 'en':
-        default:
-          return map['en']?.toString() ?? '';
-      }
-    }
-
-    return toString();
-  }
-}
 
 @freezed
 abstract class ShopModel with _$ShopModel {
@@ -114,8 +71,8 @@ extension ShopModelExtension on ShopModel {
 
   /// Convenience getters to access ShopPublicView properties directly
   String get id => apiModel.id;
-  Object get name => apiModel.name;
-  Object get description => apiModel.description;
+  String get name => apiModel.name.getLocalizedName();
+  String get description => apiModel.description.getLocalizedName();
   dynamic get categories => apiModel.categories;
   dynamic get status => apiModel.status;
   List<SocialMedia> get socialMedias => apiModel.socialMedias;
@@ -142,7 +99,7 @@ abstract class ShopItemModel with _$ShopItemModel {
     required ShopItemPublicView apiModel,
     required String imageUrl,
     required String shopId,
-    required Object shopName,
+    required String shopName,
   }) = _ShopItemModel;
 
   factory ShopItemModel.fromJson(Map<String, dynamic> json) =>
@@ -152,7 +109,7 @@ abstract class ShopItemModel with _$ShopItemModel {
   factory ShopItemModel.withShopInfo(
     ShopItemPublicView apiModel,
     String shopId,
-    Object shopName,
+    String shopName,
   ) {
     return ShopItemModel(
       apiModel: apiModel,
@@ -170,8 +127,8 @@ extension ShopItemModelExtension on ShopItemModel {
 
   /// Convenience getters to access ShopItemPublicView properties directly
   String get id => apiModel.id;
-  Object get name => apiModel.name;
-  Object get description => apiModel.description;
+  String get name => apiModel.name.getLocalizedName();
+  String get description => apiModel.description.getLocalizedName();
   int get price => apiModel.point;
   double get carbonPrice => apiModel.carbonPoint;
   int get stockAmount => apiModel.stockAmount;
@@ -183,16 +140,4 @@ extension ShopItemModelExtension on ShopItemModel {
 
   /// Get status as string (convenience method)
   String get statusName => apiModel.status.value?.toString() ?? '';
-
-  /// Get name as string (convenience method)
-  String get nameString =>
-      (apiModel.name as Map<String, dynamic>)['en']?.toString() ?? '';
-
-  /// Get description as string (convenience method)
-  String get descriptionString =>
-      (apiModel.description as Map<String, dynamic>)['en']?.toString() ?? '';
-
-  /// Get shop name as string (convenience method)
-  String get shopNameString =>
-      (shopName as Map<String, dynamic>)['en']?.toString() ?? '';
 }

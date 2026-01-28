@@ -6,8 +6,10 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/campaign_detail_controller.dart';
 import 'package:walkwing/app/controllers/campaign_missions_controller.dart';
 import 'package:walkwing/app/data/models/campaign_models.dart';
+import 'package:walkwing/app/data/models/location_models.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_detail_page.dart';
+import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 
 class MissionCardStack extends StatefulWidget {
   const MissionCardStack({super.key, required this.controller});
@@ -462,10 +464,11 @@ class _MissionCard extends StatelessWidget {
 
 class _LocationPanel extends StatelessWidget {
   const _LocationPanel({required this.location});
-  final Location location;
+  final LocationModel location;
 
   @override
   Widget build(BuildContext context) {
+    final address = location.address?.getLocalizedName();
     return Container(
       height: 84,
       decoration: BoxDecoration(
@@ -498,14 +501,15 @@ class _LocationPanel extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  location.address.toString(),
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                    color: Colors.white,
+                if (address != null && address.isNotEmpty)
+                  Text(
+                    address ?? '',
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white,
+                    ),
                   ),
-                ),
                 // if (location.subtitle != null) ...[
                 //   const SizedBox(height: 3),
                 //   Text(
