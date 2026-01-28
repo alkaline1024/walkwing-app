@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:walkwing/app/bindings/auth_binding.dart';
 import 'package:walkwing/app/bindings/backpack_binding.dart';
 import 'package:walkwing/app/bindings/campaign_binding.dart';
 import 'package:walkwing/app/bindings/challenge_binding.dart';
@@ -18,13 +19,11 @@ import 'package:walkwing/app/bindings/shop_binding.dart';
 import 'package:walkwing/app/bindings/terms_and_condition_binding.dart';
 import 'package:walkwing/app/bindings/user_profile_binding.dart';
 import 'package:walkwing/app/controllers/pdf_from_url_controller.dart';
-import 'package:walkwing/app/controllers/registration_controller.dart';
 import 'package:walkwing/app/middlewares/auth_guard.dart';
 import 'package:walkwing/app/middlewares/check_logged_in.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
-import 'package:walkwing/app/ui/pages/auth/login_option_page.dart';
 import 'package:walkwing/app/ui/pages/auth/otp_page.dart';
-import 'package:walkwing/app/ui/pages/auth/username_login_page.dart';
+import 'package:walkwing/app/ui/pages/auth/auth_page.dart';
 import 'package:walkwing/app/ui/pages/backpack/backpack_item_detail_page.dart';
 import 'package:walkwing/app/ui/pages/backpack/backpack_page.dart';
 import 'package:walkwing/app/ui/pages/backpack/backpack_reward_detail_page.dart';
@@ -50,7 +49,6 @@ import 'package:walkwing/app/ui/pages/pdf/pdf_from_url_page.dart';
 import 'package:walkwing/app/ui/pages/profile/edit_account_page.dart';
 import 'package:walkwing/app/ui/pages/profile/edit_address_page.dart';
 import 'package:walkwing/app/ui/pages/profile/user_profile_page.dart';
-import 'package:walkwing/app/ui/pages/registration/registration_page.dart';
 import 'package:walkwing/app/ui/pages/settings/language_settings_page.dart';
 import 'package:walkwing/app/ui/pages/settings/notification_settings_page.dart';
 import 'package:walkwing/app/ui/pages/settings/terms_conditions_page.dart';
@@ -69,14 +67,16 @@ class AppPages {
   static final List<GetPage<dynamic>> pages = [
     unknownRoutePage,
     GetPage(
-      name: AppRoutes.LOGIN_OPTION,
+      name: AppRoutes.LOGIN,
       middlewares: [CheckLoggedIn()],
-      page: () => const LoginOptionPage(),
+      page: AuthPage.new,
+      binding: AuthBinding(),
       transition: _defaultTransition,
     ),
     GetPage(
-      name: AppRoutes.USERNAME_LOGIN,
-      page: UsernameLoginPage.new,
+      name: AppRoutes.REGISTER,
+      page: AuthPage.new,
+      binding: AuthBinding(),
       transition: _defaultTransition,
     ),
     GetPage(
@@ -101,14 +101,6 @@ class AppPages {
       name: AppRoutes.INTRO,
       page: () => const IntroPage(),
       binding: IntroBinding(),
-      transition: _defaultTransition,
-    ),
-    GetPage(
-      name: AppRoutes.REGISTRATION,
-      page: () => const RegistrationPage(),
-      binding: BindingsBuilder.put(
-        () => RegistrationController(authRepository: Get.find()),
-      ),
       transition: _defaultTransition,
     ),
     GetPage(

@@ -93,7 +93,7 @@ class ApiAuthenticator implements Authenticator {
       } catch (e) {
         logger.e('Unable to refresh token: $e');
         _repo.logout();
-        await getx.Get.offAllNamed(AppRoutes.LOGIN_OPTION);
+        await getx.Get.offAllNamed(AppRoutes.LOGIN);
         return null;
       }
     }

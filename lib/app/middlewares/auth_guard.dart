@@ -8,7 +8,7 @@ class AuthGuard extends GetMiddleware {
   RouteSettings? redirect(String? route) {
     final authRepository = Get.find<AuthRepository>();
     if (!authRepository.isAuthenticated) {
-      return const RouteSettings(name: AppRoutes.LOGIN_OPTION);
+      return const RouteSettings(name: AppRoutes.LOGIN);
     }
 
     return null;

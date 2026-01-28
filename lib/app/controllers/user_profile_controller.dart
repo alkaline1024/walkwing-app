@@ -1,7 +1,7 @@
 import 'package:flutter_exif_rotation/flutter_exif_rotation.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:walkwing/app/controllers/username_login_controller.dart';
+import 'package:walkwing/app/controllers/auth_controller.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
 import 'package:walkwing/app/data/services/get_storage_service.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
@@ -13,12 +13,12 @@ import 'package:walkwing/l10n/l10n.dart';
 
 class UserProfileController extends GetxController {
   UserProfileController({
-    required UsernameLoginController authController,
+    required AuthController authController,
     required UserRepository userRepository,
   })  : _authController = authController,
         _userRepository = userRepository;
 
-  final UsernameLoginController _authController;
+  final AuthController _authController;
   final UserRepository _userRepository;
   final ImagePicker _imagePicker = ImagePicker();
 
@@ -471,7 +471,7 @@ class UserProfileController extends GetxController {
     final result = _authController.logout();
     switch (result) {
       case Ok():
-        Get.offAllNamed<void>(AppRoutes.LOGIN_OPTION);
+        Get.offAllNamed<void>(AppRoutes.LOGIN);
       case Error():
         Get.snackbar(
           'Error',

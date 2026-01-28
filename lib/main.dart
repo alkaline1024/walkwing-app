@@ -24,7 +24,7 @@ class App extends StatelessWidget {
           themeMode: ThemeService.instance.themeMode,
           locale: LocaleService.instance.locale,
           fallbackLocale: const Locale('en'),
-          initialRoute: AppRoutes.LOGIN_OPTION,
+          initialRoute: AppRoutes.LOGIN,
           unknownRoute: AppPages.unknownRoutePage,
           localizationsDelegates: const [
             ...AppLocalizations.localizationsDelegates,
