@@ -2,184 +2,22 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:walkwing/app/controllers/campaign_tickets_controller.dart';
+import 'package:walkwing/app/data/models/campaign_models.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
+import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/widgets/app_header.dart';
 
-enum ActivityType { mission, trip, city }
-
-class Activity {
-  final String id;
-  final String name;
-  final ActivityType type;
-  final String province;
-  final String location;
-  final String coverImage;
-  final DateTime startDate;
-  final int? price;
-  final int? currentParticipants;
-  final int? maxParticipants;
-  final ticketTypes = <TicketType>[
-    TicketType(
-      id: 'ticket_001',
-      name: 'General Admission',
-      description: 'Access to the event and all activities.',
-      price: 500,
-      remaining: 150,
-      status: TicketStatus.open,
-      salesStart: DateTime(2024, 6, 1),
-      salesEnd: DateTime(2024, 12, 31),
-    ),
-    TicketType(
-      id: 'ticket_002',
-      name: 'VIP Pass',
-      description: 'Includes VIP lounge access and complimentary goodies.',
-      price: 1500,
-      remaining: 50,
-      status: TicketStatus.open,
-      salesStart: DateTime(2024, 6, 1),
-      salesEnd: DateTime(2024, 12, 31),
-    ),
-  ];
-  final CoinDiscount? coinDiscount = CoinDiscount(
-    wwCoins: CoinDiscountRule(required: 1000, discount: 100),
-    carbonCoins: CoinDiscountRule(required: 500, discount: 50),
-  );
-
-  Activity({
-    required this.id,
-    required this.name,
-    required this.type,
-    required this.province,
-    required this.location,
-    required this.coverImage,
-    required this.startDate,
-    this.price,
-    this.currentParticipants,
-    this.maxParticipants,
-  });
-}
-
-final activity = Activity(
-  id: 'act_003',
-  name: 'Hiking & Nature Trail',
-  type: ActivityType.trip,
-  province: 'นครราชสีมา',
-  location: 'อุทยานแห่งชาติเขาใหญ่',
-  coverImage:
-      'https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=1200&q=80',
-  startDate: DateTime(2026, 3, 2, 5, 45),
-  price: 1290,
-  currentParticipants: 18,
-  maxParticipants: 30,
-);
-
-enum TicketStatus { open, closed }
-
-class TicketType {
-  final String id;
-  final String name;
-  final String description;
-  final int price;
-  final int remaining;
-  final TicketStatus status;
-  final DateTime salesStart;
-  final DateTime salesEnd;
-
-  TicketType({
-    required this.id,
-    required this.name,
-    required this.description,
-    required this.price,
-    required this.remaining,
-    required this.status,
-    required this.salesStart,
-    required this.salesEnd,
-  });
-}
-
-class CoinDiscountRule {
-  final int required;
-  final int discount;
-
-  CoinDiscountRule({required this.required, required this.discount});
-}
-
-class CoinDiscount {
-  final CoinDiscountRule? wwCoins;
-  final CoinDiscountRule? carbonCoins;
-
-  CoinDiscount({this.wwCoins, this.carbonCoins});
-}
-
-class CampaignTicketsPage extends StatefulWidget {
+class CampaignTicketsPage extends GetView<CampaignTicketsController> {
   const CampaignTicketsPage({super.key});
 
   @override
-  State<CampaignTicketsPage> createState() => _CampaignTicketsPageState();
-}
-
-class _CampaignTicketsPageState extends State<CampaignTicketsPage> {
-  final Map<String, int> selectedTickets = {};
-  bool useWWCoins = false;
-  bool useCarbonCoins = false;
-
-  final userCoins = {
-    'ww': 12450,
-    'carbon': 8320,
-  };
-
-  int get subtotal {
-    return selectedTickets.entries.fold(0, (sum, e) {
-      final ticket = activity.ticketTypes.firstWhere((t) => t.id == e.key);
-      return sum + ticket.price * e.value;
-    });
-  }
-
-  int get wwDiscount => useWWCoins && activity.coinDiscount?.wwCoins != null
-      ? activity.coinDiscount!.wwCoins!.discount
-      : 0;
-
-  int get carbonDiscount =>
-      useCarbonCoins && activity.coinDiscount?.carbonCoins != null
-          ? activity.coinDiscount!.carbonCoins!.discount
-          : 0;
-
-  int get totalDiscount => wwDiscount + carbonDiscount;
-  int get finalAmount => (subtotal - totalDiscount).clamp(0, 999999999);
-  int get totalTickets => selectedTickets.values.fold(0, (a, b) => a + b);
-
-  void changeQty(String ticketId, int delta) {
-    setState(() {
-      final current = selectedTickets[ticketId] ?? 0;
-      final next = (current + delta).clamp(0, 999);
-      if (next == 0) {
-        selectedTickets.remove(ticketId);
-      } else {
-        selectedTickets[ticketId] = next;
-      }
-    });
-  }
-
-  void proceed() {
-    if (totalTickets == 0) {
-      Get.snackbar('Error', 'Please select at least one ticket');
-      return;
-    }
-
-    Get.toNamed(
-      AppRoutes.PAYMENT,
-      arguments: {
-        'activity': activity,
-        'tickets': selectedTickets,
-        'subtotal': subtotal,
-        'discount': totalDiscount,
-        'total': finalAmount,
-      },
-    );
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final userCoins = {
+      'ww': 12450,
+      'carbon': 8320,
+    };
+
     final theme = Theme.of(context);
     final primary = theme.colorScheme.primary;
     final isDark = theme.brightness == Brightness.dark;
@@ -189,51 +27,78 @@ class _CampaignTicketsPageState extends State<CampaignTicketsPage> {
         children: [
           SingleChildScrollView(
             padding: const EdgeInsets.only(bottom: 160),
-            child: Column(
-              children: [
-                AppHeader(title: 'Select Tickets', description: activity.name),
-                Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    children: [
-                      ...activity.ticketTypes.map(
-                        (t) => TicketCard(
-                          ticket: t,
-                          quantity: selectedTickets[t.id] ?? 0,
-                          onAdd: () => changeQty(t.id, 1),
-                          onRemove: () => changeQty(t.id, -1),
-                        ),
-                      ),
-                      if (totalTickets > 0 && activity.coinDiscount != null)
-                        CoinDiscountSection(
-                          activity: activity,
-                          userCoins: userCoins,
-                          useWWCoins: useWWCoins,
-                          useCarbonCoins: useCarbonCoins,
-                          onToggleWW: (v) => setState(() => useWWCoins = v),
-                          onToggleCarbon: (v) =>
-                              setState(() => useCarbonCoins = v),
-                          totalDiscount: totalDiscount,
-                        ),
-                      if (totalTickets > 0)
-                        OrderSummary(
-                          activity: activity,
-                          selectedTickets: selectedTickets,
-                          subtotal: subtotal,
-                          discount: totalDiscount,
-                          total: finalAmount,
-                        ),
-                    ],
+            child: Obx(() {
+              if (controller.isLoadingTickets.value) {
+                return Center(
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 100),
+                    child: CupertinoActivityIndicator(
+                      color: primary,
+                    ),
                   ),
-                ),
-              ],
-            ),
+                );
+              }
+              return Column(
+                children: [
+                  AppHeader(
+                      title: 'Select Tickets',
+                      description: controller.campaign.name.getLocalizedName()),
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      spacing: 16,
+                      children: [
+                        ...controller.tickets.value.map(
+                          (ticket) => TicketCard(
+                            ticket: ticket,
+                            isSelected: controller.selectedTicket.value?.id ==
+                                ticket.id,
+                            onTap: () {
+                              controller.toggleTicket(ticket);
+                            },
+                          ),
+                        ),
+                        if (controller
+                                .selectedTicket.value?.isDiscountAvailable ??
+                            false)
+                          CoinDiscountSection(
+                            campaignTicket: controller.selectedTicket.value!,
+                            userCoins: userCoins,
+                            useWWCoins:
+                                controller.selectedPointDiscount.value != null,
+                            useCarbonCoins:
+                                controller.selectedCarbonPointDiscount.value !=
+                                    null,
+                            onToggleWW: (v) => controller.togglePointDiscount(
+                                controller.selectedTicket.value!.pointDiscount),
+                            onToggleCarbon: (v) =>
+                                controller.toggleCarbonPointDiscount(controller
+                                    .selectedTicket.value!.carbonPointDiscount),
+                            totalDiscount: controller.totalDiscount,
+                          ),
+                        if (controller.selectedTicket.value != null)
+                          OrderSummary(
+                            campaign: controller.campaign,
+                            selectedTicket: controller.selectedTicket.value!,
+                            subtotal:
+                                controller.selectedTicket.value!.salePrice,
+                            discount: controller.totalDiscount,
+                            total: controller.finalAmount,
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              );
+            }),
           ),
-          TicketBottomBar(
-            totalTickets: totalTickets,
-            total: finalAmount,
-            discount: totalDiscount,
-            onProceed: proceed,
+          Obx(
+            () => TicketBottomBar(
+              totalTickets: controller.selectedTicket.value != null ? 1 : 0,
+              total: controller.finalAmount,
+              discount: controller.totalDiscount,
+              onProceed: controller.proceedToPayment,
+            ),
           ),
         ],
       ),
@@ -242,90 +107,76 @@ class _CampaignTicketsPageState extends State<CampaignTicketsPage> {
 }
 
 class TicketCard extends StatelessWidget {
-  final TicketType ticket;
-  final int quantity;
-  final VoidCallback onAdd;
-  final VoidCallback onRemove;
-
   const TicketCard({
-    super.key,
     required this.ticket,
-    required this.quantity,
-    required this.onAdd,
-    required this.onRemove,
+    required this.isSelected,
+    required this.onTap,
+    super.key,
   });
+
+  final CampaignTicketModel ticket;
+  final bool isSelected;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final primary = theme.colorScheme.primary;
-    final isAvailable =
-        ticket.status == TicketStatus.open && ticket.remaining > 0;
 
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: quantity > 0 ? primary : theme.dividerColor,
+    final now = DateTime.now();
+
+    final isAvailable =
+        ticket.status == CampaignTicketPublicViewStatus.publish &&
+            (now.isAfter(ticket.saleStartedDate)) &&
+            (now.isBefore(ticket.saleEndedDate));
+
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: isSelected ? primary : theme.dividerColor,
+          ),
+          color: isSelected ? primary.withOpacity(0.05) : theme.cardColor,
         ),
-        color: quantity > 0 ? primary.withOpacity(0.05) : theme.cardColor,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(ticket.name,
-              style:
-                  const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 4),
-          Text(ticket.description,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              ticket.name.getLocalizedName(),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              ticket.description.getLocalizedName(),
               style: TextStyle(
-                  fontSize: 13, color: theme.textTheme.bodySmall!.color)),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              Text('฿${ticket.price}',
+                  fontSize: 13, color: theme.textTheme.bodySmall!.color),
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Text(
+                  '฿${ticket.salePrice}',
                   style: TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.bold,
-                      color: primary)),
-              const SizedBox(width: 6),
-              const Text('per person', style: TextStyle(fontSize: 12)),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                isAvailable
-                    ? '${ticket.remaining} tickets remaining'
-                    : 'Sold out',
-                style: TextStyle(color: isAvailable ? Colors.grey : Colors.red),
-              ),
-              if (isAvailable)
-                Row(
-                  children: [
-                    _qtyButton(context, Icons.remove, onRemove,
-                        enabled: quantity > 0),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
-                      child: Text('$quantity',
-                          style: const TextStyle(fontWeight: FontWeight.bold)),
-                    ),
-                    _qtyButton(context, Icons.add, onAdd,
-                        filled: true, enabled: quantity < ticket.remaining),
-                  ],
+                      color: primary),
                 ),
-            ],
-          ),
-          Divider(color: theme.dividerColor),
-          Text(
-            'Sales Period: 01/01/2026 - 29/06/2026',
-            style: TextStyle(color: Colors.grey),
-          ),
-        ],
+                const SizedBox(width: 6),
+                const Text('per person', style: TextStyle(fontSize: 12)),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Divider(color: theme.dividerColor),
+            Text(
+              'Sales Period: 01/01/2026 - 29/06/2026',
+              style: TextStyle(color: Colors.grey),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -358,7 +209,18 @@ class TicketCard extends StatelessWidget {
 }
 
 class CoinDiscountSection extends StatelessWidget {
-  final Activity activity;
+  const CoinDiscountSection({
+    required this.campaignTicket,
+    required this.userCoins,
+    required this.useWWCoins,
+    required this.useCarbonCoins,
+    required this.onToggleWW,
+    required this.onToggleCarbon,
+    required this.totalDiscount,
+    super.key,
+  });
+
+  final CampaignTicketModel campaignTicket;
   final Map<String, int> userCoins;
   final bool useWWCoins;
   final bool useCarbonCoins;
@@ -366,27 +228,16 @@ class CoinDiscountSection extends StatelessWidget {
   final ValueChanged<bool> onToggleCarbon;
   final int totalDiscount;
 
-  const CoinDiscountSection({
-    super.key,
-    required this.activity,
-    required this.userCoins,
-    required this.useWWCoins,
-    required this.useCarbonCoins,
-    required this.onToggleWW,
-    required this.onToggleCarbon,
-    required this.totalDiscount,
-  });
-
   bool _canUseWW() {
-    final rule = activity.coinDiscount?.wwCoins;
-    if (rule == null) return false;
-    return userCoins['ww']! >= rule.required;
+    final discount = campaignTicket.pointDiscount;
+    if (discount == null || discount.enabled != true) return false;
+    return userCoins['ww']! >= (discount.requiredPoint ?? 0);
   }
 
   bool _canUseCarbon() {
-    final rule = activity.coinDiscount?.carbonCoins;
-    if (rule == null) return false;
-    return userCoins['carbon']! >= rule.required;
+    final discount = campaignTicket.carbonPointDiscount;
+    if (discount == null || discount.enabled != true) return false;
+    return userCoins['carbon']! >= (discount.requiredCarbonPoint ?? 0);
   }
 
   @override
@@ -396,7 +247,6 @@ class CoinDiscountSection extends StatelessWidget {
     final isDark = theme.brightness == Brightness.dark;
 
     return Container(
-      margin: const EdgeInsets.only(top: 16),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: isDark ? Colors.grey.shade900 : Colors.white,
@@ -413,7 +263,8 @@ class CoinDiscountSection extends StatelessWidget {
           const SizedBox(height: 16),
 
           /// WW Coins
-          if (activity.coinDiscount?.wwCoins != null)
+          if (campaignTicket.pointDiscount != null &&
+              campaignTicket.pointDiscount!.enabled!)
             _coinTile(
               context,
               icon: LucideIcons.coins,
@@ -423,12 +274,13 @@ class CoinDiscountSection extends StatelessWidget {
               checked: useWWCoins,
               onChanged: onToggleWW,
               description:
-                  'ใช้ ${activity.coinDiscount!.wwCoins!.required} Coins → ลด ฿${activity.coinDiscount!.wwCoins!.discount}',
+                  'ใช้ ${campaignTicket.pointDiscount!.requiredPoint} Coins → ลด ฿${campaignTicket.pointDiscount!.discountAmount}',
               balance: 'คุณมี ${userCoins['ww']!} Coins',
             ),
 
           /// Carbon Coins
-          if (activity.coinDiscount?.carbonCoins != null)
+          if (campaignTicket.pointDiscount != null &&
+              campaignTicket.pointDiscount!.enabled!)
             _coinTile(
               context,
               icon: LucideIcons.trendingUp,
@@ -438,7 +290,7 @@ class CoinDiscountSection extends StatelessWidget {
               checked: useCarbonCoins,
               onChanged: onToggleCarbon,
               description:
-                  'ใช้ ${activity.coinDiscount!.carbonCoins!.required} Coins → ลด ฿${activity.coinDiscount!.carbonCoins!.discount}',
+                  'ใช้ ${campaignTicket.carbonPointDiscount!.requiredCarbonPoint} Coins → ลด ฿${campaignTicket.carbonPointDiscount!.discountAmount}',
               balance: 'คุณมี ${userCoins['carbon']!} Coins',
             ),
 
@@ -537,16 +389,16 @@ class CoinDiscountSection extends StatelessWidget {
 }
 
 class OrderSummary extends StatelessWidget {
-  final Activity activity;
-  final Map<String, int> selectedTickets;
+  final CampaignModel campaign;
+  final CampaignTicketModel selectedTicket;
   final int subtotal;
   final int discount;
   final int total;
 
   const OrderSummary({
     super.key,
-    required this.activity,
-    required this.selectedTickets,
+    required this.campaign,
+    required this.selectedTicket,
     required this.subtotal,
     required this.discount,
     required this.total,
@@ -559,7 +411,6 @@ class OrderSummary extends StatelessWidget {
     final isDark = theme.brightness == Brightness.dark;
 
     return Container(
-      margin: const EdgeInsets.only(top: 16),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: isDark ? Colors.grey.shade900 : Colors.white,
@@ -572,16 +423,12 @@ class OrderSummary extends StatelessWidget {
           const Text('Order Summary',
               style: TextStyle(fontWeight: FontWeight.bold)),
           const SizedBox(height: 12),
-          ...selectedTickets.entries.map((e) {
-            final ticket =
-                activity.ticketTypes.firstWhere((t) => t.id == e.key);
-            return _row(
-              '${ticket.name} × ${e.value}',
-              '฿${(ticket.price * e.value)}',
-              labelStyle: const TextStyle(color: Colors.grey),
-              valueStyle: const TextStyle(fontWeight: FontWeight.bold),
-            );
-          }),
+          _row(
+            '${selectedTicket.name.getLocalizedName()}',
+            '฿${(selectedTicket.salePrice)}',
+            labelStyle: const TextStyle(color: Colors.grey),
+            valueStyle: const TextStyle(fontWeight: FontWeight.bold),
+          ),
           Divider(color: theme.dividerColor),
           _row(
             'Subtotal',

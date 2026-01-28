@@ -323,4 +323,151 @@ class __$CampaignMissionModelCopyWithImpl<$Res>
   }
 }
 
+/// @nodoc
+mixin _$CampaignTicketModel {
+  CampaignTicketPublicView get apiModel;
+
+  /// Create a copy of CampaignTicketModel
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $CampaignTicketModelCopyWith<CampaignTicketModel> get copyWith =>
+      _$CampaignTicketModelCopyWithImpl<CampaignTicketModel>(
+          this as CampaignTicketModel, _$identity);
+
+  /// Serializes this CampaignTicketModel to a JSON map.
+  Map<String, dynamic> toJson();
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is CampaignTicketModel &&
+            (identical(other.apiModel, apiModel) ||
+                other.apiModel == apiModel));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, apiModel);
+
+  @override
+  String toString() {
+    return 'CampaignTicketModel(apiModel: $apiModel)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $CampaignTicketModelCopyWith<$Res> {
+  factory $CampaignTicketModelCopyWith(
+          CampaignTicketModel value, $Res Function(CampaignTicketModel) _then) =
+      _$CampaignTicketModelCopyWithImpl;
+  @useResult
+  $Res call({CampaignTicketPublicView apiModel});
+}
+
+/// @nodoc
+class _$CampaignTicketModelCopyWithImpl<$Res>
+    implements $CampaignTicketModelCopyWith<$Res> {
+  _$CampaignTicketModelCopyWithImpl(this._self, this._then);
+
+  final CampaignTicketModel _self;
+  final $Res Function(CampaignTicketModel) _then;
+
+  /// Create a copy of CampaignTicketModel
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? apiModel = null,
+  }) {
+    return _then(_self.copyWith(
+      apiModel: null == apiModel
+          ? _self.apiModel
+          : apiModel // ignore: cast_nullable_to_non_nullable
+              as CampaignTicketPublicView,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _CampaignTicketModel implements CampaignTicketModel {
+  const _CampaignTicketModel({required this.apiModel});
+  factory _CampaignTicketModel.fromJson(Map<String, dynamic> json) =>
+      _$CampaignTicketModelFromJson(json);
+
+  @override
+  final CampaignTicketPublicView apiModel;
+
+  /// Create a copy of CampaignTicketModel
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  _$CampaignTicketModelCopyWith<_CampaignTicketModel> get copyWith =>
+      __$CampaignTicketModelCopyWithImpl<_CampaignTicketModel>(
+          this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$CampaignTicketModelToJson(
+      this,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _CampaignTicketModel &&
+            (identical(other.apiModel, apiModel) ||
+                other.apiModel == apiModel));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, apiModel);
+
+  @override
+  String toString() {
+    return 'CampaignTicketModel(apiModel: $apiModel)';
+  }
+}
+
+/// @nodoc
+abstract mixin class _$CampaignTicketModelCopyWith<$Res>
+    implements $CampaignTicketModelCopyWith<$Res> {
+  factory _$CampaignTicketModelCopyWith(_CampaignTicketModel value,
+          $Res Function(_CampaignTicketModel) _then) =
+      __$CampaignTicketModelCopyWithImpl;
+  @override
+  @useResult
+  $Res call({CampaignTicketPublicView apiModel});
+}
+
+/// @nodoc
+class __$CampaignTicketModelCopyWithImpl<$Res>
+    implements _$CampaignTicketModelCopyWith<$Res> {
+  __$CampaignTicketModelCopyWithImpl(this._self, this._then);
+
+  final _CampaignTicketModel _self;
+  final $Res Function(_CampaignTicketModel) _then;
+
+  /// Create a copy of CampaignTicketModel
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? apiModel = null,
+  }) {
+    return _then(_CampaignTicketModel(
+      apiModel: null == apiModel
+          ? _self.apiModel
+          : apiModel // ignore: cast_nullable_to_non_nullable
+              as CampaignTicketPublicView,
+    ));
+  }
+}
+
 // dart format on

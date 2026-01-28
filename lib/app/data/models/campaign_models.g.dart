@@ -31,3 +31,15 @@ Map<String, dynamic> _$CampaignMissionModelToJson(
     <String, dynamic>{
       'apiModel': instance.apiModel,
     };
+
+_CampaignTicketModel _$CampaignTicketModelFromJson(Map<String, dynamic> json) =>
+    _CampaignTicketModel(
+      apiModel: CampaignTicketPublicView.fromJson(
+          json['apiModel'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$CampaignTicketModelToJson(
+        _CampaignTicketModel instance) =>
+    <String, dynamic>{
+      'apiModel': instance.apiModel,
+    };

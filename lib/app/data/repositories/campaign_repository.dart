@@ -26,11 +26,12 @@ class CampaignRepository {
     }
   }
 
-  Future<Result<List<CampaignMissionPublicViewWithProgress>>> getCampaignMissions(
+  Future<Result<List<CampaignMissionPublicViewWithProgress>>>
+      getCampaignMissions(
     String campaignId,
   ) async {
-    final response =
-        await _api.apiV1CampaignsCampaignIdCampaignMissionsGet(campaignId: campaignId);
+    final response = await _api.apiV1CampaignsCampaignIdCampaignMissionsGet(
+        campaignId: campaignId);
     if (response.isSuccessful && response.body != null) {
       return Result.ok(response.body!);
     } else {
@@ -41,6 +42,24 @@ class CampaignRepository {
         return const Result.ok([]);
       }
       return Result.error(Exception('Failed to fetch campaign missions'));
+    }
+  }
+
+  Future<Result<List<CampaignTicketPublicView>>> getCampaignTickets(
+    String campaignId,
+  ) async {
+    final response = await _api.apiV1CampaignsCampaignIdCampaignTicketsGet(
+        campaignId: campaignId);
+    if (response.isSuccessful && response.body != null) {
+      return Result.ok(response.body!);
+    } else {
+      if (response.statusCode == 404) {
+        logger.t(
+          'No campaign tickets for campaign $campaignId (404) - returning empty list',
+        );
+        return const Result.ok([]);
+      }
+      return Result.error(Exception('Failed to fetch campaign tickets'));
     }
   }
 }

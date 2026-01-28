@@ -831,7 +831,7 @@ CampaignTicket _$CampaignTicketFromJson(Map<String, dynamic> json) =>
               json['point_discount'] as Map<String, dynamic>),
       carbonPointDiscount: json['carbon_point_discount'] == null
           ? null
-          : CampaignTicketPointDiscount.fromJson(
+          : CampaignTicketCarbonPointDiscount.fromJson(
               json['carbon_point_discount'] as Map<String, dynamic>),
       status: campaignTicketStatusFromJson(json['status']),
       id: json['id'] as String,
@@ -852,6 +852,22 @@ Map<String, dynamic> _$CampaignTicketToJson(CampaignTicket instance) =>
       'id': instance.id,
       'created_date': instance.createdDate.toIso8601String(),
       'updated_date': instance.updatedDate.toIso8601String(),
+    };
+
+CampaignTicketCarbonPointDiscount _$CampaignTicketCarbonPointDiscountFromJson(
+        Map<String, dynamic> json) =>
+    CampaignTicketCarbonPointDiscount(
+      enabled: json['enabled'] as bool? ?? false,
+      requiredCarbonPoint: (json['required_carbon_point'] as num?)?.toDouble(),
+      discountAmount: (json['discount_amount'] as num?)?.toInt(),
+    );
+
+Map<String, dynamic> _$CampaignTicketCarbonPointDiscountToJson(
+        CampaignTicketCarbonPointDiscount instance) =>
+    <String, dynamic>{
+      'enabled': instance.enabled,
+      'required_carbon_point': instance.requiredCarbonPoint,
+      'discount_amount': instance.discountAmount,
     };
 
 CampaignTicketPointDiscount _$CampaignTicketPointDiscountFromJson(
@@ -884,7 +900,7 @@ CampaignTicketPublicView _$CampaignTicketPublicViewFromJson(
               json['point_discount'] as Map<String, dynamic>),
       carbonPointDiscount: json['carbon_point_discount'] == null
           ? null
-          : CampaignTicketPointDiscount.fromJson(
+          : CampaignTicketCarbonPointDiscount.fromJson(
               json['carbon_point_discount'] as Map<String, dynamic>),
       status: campaignTicketPublicViewStatusFromJson(json['status']),
       id: json['id'] as String,
@@ -1275,7 +1291,7 @@ CreateOrUpdateCampaignTicket _$CreateOrUpdateCampaignTicketFromJson(
               json['point_discount'] as Map<String, dynamic>),
       carbonPointDiscount: json['carbon_point_discount'] == null
           ? null
-          : CampaignTicketPointDiscount.fromJson(
+          : CampaignTicketCarbonPointDiscount.fromJson(
               json['carbon_point_discount'] as Map<String, dynamic>),
       status: createOrUpdateCampaignTicketStatusFromJson(json['status']),
     );

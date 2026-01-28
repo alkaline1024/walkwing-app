@@ -23,7 +23,7 @@ class CampaignDetailController extends GetxController {
   }
 
   void handleBuyTicket() {
-    Get.toNamed(AppRoutes.CAMPAIGN_TICKETS);
+    Get.toNamed(AppRoutes.CAMPAIGN_TICKETS, arguments: campaign);
   }
 
   @override

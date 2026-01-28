@@ -9574,7 +9574,7 @@ class CampaignTicket {
   @JsonKey(name: 'point_discount')
   final CampaignTicketPointDiscount? pointDiscount;
   @JsonKey(name: 'carbon_point_discount')
-  final CampaignTicketPointDiscount? carbonPointDiscount;
+  final CampaignTicketCarbonPointDiscount? carbonPointDiscount;
   @JsonKey(
     name: 'status',
     toJson: campaignTicketStatusToJson,
@@ -9668,7 +9668,7 @@ extension $CampaignTicketExtension on CampaignTicket {
     DateTime? saleEndedDate,
     int? salePrice,
     CampaignTicketPointDiscount? pointDiscount,
-    CampaignTicketPointDiscount? carbonPointDiscount,
+    CampaignTicketCarbonPointDiscount? carbonPointDiscount,
     enums.CampaignTicketStatus? status,
     String? id,
     DateTime? createdDate,
@@ -9696,7 +9696,7 @@ extension $CampaignTicketExtension on CampaignTicket {
     Wrapped<DateTime>? saleEndedDate,
     Wrapped<int>? salePrice,
     Wrapped<CampaignTicketPointDiscount?>? pointDiscount,
-    Wrapped<CampaignTicketPointDiscount?>? carbonPointDiscount,
+    Wrapped<CampaignTicketCarbonPointDiscount?>? carbonPointDiscount,
     Wrapped<enums.CampaignTicketStatus>? status,
     Wrapped<String>? id,
     Wrapped<DateTime>? createdDate,
@@ -9722,6 +9722,93 @@ extension $CampaignTicketExtension on CampaignTicket {
       id: (id != null ? id.value : this.id),
       createdDate: (createdDate != null ? createdDate.value : this.createdDate),
       updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class CampaignTicketCarbonPointDiscount {
+  const CampaignTicketCarbonPointDiscount({
+    this.enabled,
+    this.requiredCarbonPoint,
+    this.discountAmount,
+  });
+
+  factory CampaignTicketCarbonPointDiscount.fromJson(
+    Map<String, dynamic> json,
+  ) => _$CampaignTicketCarbonPointDiscountFromJson(json);
+
+  static const toJsonFactory = _$CampaignTicketCarbonPointDiscountToJson;
+  Map<String, dynamic> toJson() =>
+      _$CampaignTicketCarbonPointDiscountToJson(this);
+
+  @JsonKey(name: 'enabled', defaultValue: false)
+  final bool? enabled;
+  @JsonKey(name: 'required_carbon_point')
+  final double? requiredCarbonPoint;
+  @JsonKey(name: 'discount_amount')
+  final int? discountAmount;
+  static const fromJsonFactory = _$CampaignTicketCarbonPointDiscountFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is CampaignTicketCarbonPointDiscount &&
+            (identical(other.enabled, enabled) ||
+                const DeepCollectionEquality().equals(
+                  other.enabled,
+                  enabled,
+                )) &&
+            (identical(other.requiredCarbonPoint, requiredCarbonPoint) ||
+                const DeepCollectionEquality().equals(
+                  other.requiredCarbonPoint,
+                  requiredCarbonPoint,
+                )) &&
+            (identical(other.discountAmount, discountAmount) ||
+                const DeepCollectionEquality().equals(
+                  other.discountAmount,
+                  discountAmount,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(enabled) ^
+      const DeepCollectionEquality().hash(requiredCarbonPoint) ^
+      const DeepCollectionEquality().hash(discountAmount) ^
+      runtimeType.hashCode;
+}
+
+extension $CampaignTicketCarbonPointDiscountExtension
+    on CampaignTicketCarbonPointDiscount {
+  CampaignTicketCarbonPointDiscount copyWith({
+    bool? enabled,
+    double? requiredCarbonPoint,
+    int? discountAmount,
+  }) {
+    return CampaignTicketCarbonPointDiscount(
+      enabled: enabled ?? this.enabled,
+      requiredCarbonPoint: requiredCarbonPoint ?? this.requiredCarbonPoint,
+      discountAmount: discountAmount ?? this.discountAmount,
+    );
+  }
+
+  CampaignTicketCarbonPointDiscount copyWithWrapped({
+    Wrapped<bool?>? enabled,
+    Wrapped<double?>? requiredCarbonPoint,
+    Wrapped<int?>? discountAmount,
+  }) {
+    return CampaignTicketCarbonPointDiscount(
+      enabled: (enabled != null ? enabled.value : this.enabled),
+      requiredCarbonPoint: (requiredCarbonPoint != null
+          ? requiredCarbonPoint.value
+          : this.requiredCarbonPoint),
+      discountAmount: (discountAmount != null
+          ? discountAmount.value
+          : this.discountAmount),
     );
   }
 }
@@ -9845,7 +9932,7 @@ class CampaignTicketPublicView {
   @JsonKey(name: 'point_discount')
   final CampaignTicketPointDiscount? pointDiscount;
   @JsonKey(name: 'carbon_point_discount')
-  final CampaignTicketPointDiscount? carbonPointDiscount;
+  final CampaignTicketCarbonPointDiscount? carbonPointDiscount;
   @JsonKey(
     name: 'status',
     toJson: campaignTicketPublicViewStatusToJson,
@@ -9939,7 +10026,7 @@ extension $CampaignTicketPublicViewExtension on CampaignTicketPublicView {
     DateTime? saleEndedDate,
     int? salePrice,
     CampaignTicketPointDiscount? pointDiscount,
-    CampaignTicketPointDiscount? carbonPointDiscount,
+    CampaignTicketCarbonPointDiscount? carbonPointDiscount,
     enums.CampaignTicketPublicViewStatus? status,
     String? id,
     DateTime? createdDate,
@@ -9967,7 +10054,7 @@ extension $CampaignTicketPublicViewExtension on CampaignTicketPublicView {
     Wrapped<DateTime>? saleEndedDate,
     Wrapped<int>? salePrice,
     Wrapped<CampaignTicketPointDiscount?>? pointDiscount,
-    Wrapped<CampaignTicketPointDiscount?>? carbonPointDiscount,
+    Wrapped<CampaignTicketCarbonPointDiscount?>? carbonPointDiscount,
     Wrapped<enums.CampaignTicketPublicViewStatus>? status,
     Wrapped<String>? id,
     Wrapped<DateTime>? createdDate,
@@ -11835,7 +11922,7 @@ class CreateOrUpdateCampaignTicket {
   @JsonKey(name: 'point_discount')
   final CampaignTicketPointDiscount? pointDiscount;
   @JsonKey(name: 'carbon_point_discount')
-  final CampaignTicketPointDiscount? carbonPointDiscount;
+  final CampaignTicketCarbonPointDiscount? carbonPointDiscount;
   @JsonKey(
     name: 'status',
     toJson: createOrUpdateCampaignTicketStatusToJson,
@@ -11909,7 +11996,7 @@ extension $CreateOrUpdateCampaignTicketExtension
     DateTime? saleEndedDate,
     int? salePrice,
     CampaignTicketPointDiscount? pointDiscount,
-    CampaignTicketPointDiscount? carbonPointDiscount,
+    CampaignTicketCarbonPointDiscount? carbonPointDiscount,
     enums.CreateOrUpdateCampaignTicketStatus? status,
   }) {
     return CreateOrUpdateCampaignTicket(
@@ -11931,7 +12018,7 @@ extension $CreateOrUpdateCampaignTicketExtension
     Wrapped<DateTime>? saleEndedDate,
     Wrapped<int>? salePrice,
     Wrapped<CampaignTicketPointDiscount?>? pointDiscount,
-    Wrapped<CampaignTicketPointDiscount?>? carbonPointDiscount,
+    Wrapped<CampaignTicketCarbonPointDiscount?>? carbonPointDiscount,
     Wrapped<enums.CreateOrUpdateCampaignTicketStatus>? status,
   }) {
     return CreateOrUpdateCampaignTicket(

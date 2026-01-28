@@ -93,6 +93,8 @@ extension LocalizedNameExtension on Object {
   }
 }
 
+// ! =================== Campaign Model ====================
+
 @freezed
 abstract class CampaignModel with _$CampaignModel {
   const factory CampaignModel({
@@ -163,6 +165,8 @@ extension CampaignModelExtension on CampaignModel {
   String get statusName => apiModel.status.value?.toString() ?? '';
 }
 
+// ! =================== Campaign Mission Model ====================
+
 @freezed
 abstract class CampaignMissionModel with _$CampaignMissionModel {
   const factory CampaignMissionModel({
@@ -210,4 +214,46 @@ extension CampaignMissionModelExtension on CampaignMissionModel {
 
   /// Get status as string (convenience method)
   String get statusName => apiModel.status.value?.toString() ?? '';
+}
+
+// ! ==================== Campaign Ticket Model ====================
+
+@freezed
+abstract class CampaignTicketModel with _$CampaignTicketModel {
+  const factory CampaignTicketModel({
+    required CampaignTicketPublicView apiModel,
+  }) = _CampaignTicketModel;
+
+  factory CampaignTicketModel.fromJson(Map<String, dynamic> json) =>
+      _$CampaignTicketModelFromJson(json);
+
+  factory CampaignTicketModel.fromApiModel(
+    CampaignTicketPublicView apiModel,
+  ) {
+    return CampaignTicketModel(apiModel: apiModel);
+  }
+}
+
+/// Extension to provide convenient access to CampaignTicketPublicView properties
+extension CampaignTicketModelExtension on CampaignTicketModel {
+  /// Get the underlying CampaignTicketPublicView API model
+  CampaignTicketPublicView get api => apiModel;
+
+  /// Convenience getters to access CampaignTicketPublicView properties directly
+  String get id => apiModel.id;
+  Object get name => apiModel.name;
+  Object get description => apiModel.description;
+
+  int get salePrice => apiModel.salePrice;
+  DateTime get saleStartedDate => apiModel.saleStartedDate.toLocal();
+  DateTime get saleEndedDate => apiModel.saleEndedDate.toLocal();
+
+  CampaignTicketPointDiscount? get pointDiscount => apiModel.pointDiscount;
+  CampaignTicketCarbonPointDiscount? get carbonPointDiscount =>
+      apiModel.carbonPointDiscount;
+  bool get isDiscountAvailable =>
+      (pointDiscount?.enabled != null && pointDiscount!.enabled!) ||
+      (carbonPointDiscount?.enabled != null && carbonPointDiscount!.enabled!);
+
+  CampaignTicketPublicViewStatus get status => apiModel.status;
 }
