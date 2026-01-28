@@ -25,6 +25,7 @@ class AppTextFormField extends StatelessWidget {
     this.controller,
     this.autovalidateMode,
     this.initialValue,
+    this.autofocus = true,
     super.key,
   });
 
@@ -45,9 +46,11 @@ class AppTextFormField extends StatelessWidget {
   final TextEditingController? controller;
   final AutovalidateMode? autovalidateMode;
   final String? initialValue;
+  final bool autofocus;
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -57,25 +60,29 @@ class AppTextFormField extends StatelessWidget {
             Text(label.capitalizeFirst!),
             if (required)
               Text(context.l10n.requiredFieldMarker,
-                  style: const TextStyle(color: Colors.red))
+                  style: TextStyle(color: theme.textTheme.labelMedium?.color ?? Colors.red))
             else
               const SizedBox(),
           ],
         ),
+        const SizedBox(height: 8),
         FormBuilderTextField(
           key: fieldKey,
           name: name,
-          autofocus: true,
+          autofocus: autofocus,
           obscureText: obscureText,
-          style: const TextStyle(color: Colors.black, height: 2),
+          style: TextStyle(
+            color: theme.textTheme.bodyMedium?.color ?? Colors.black,
+            height: theme.textTheme.bodyMedium?.height ?? 2.0,
+          ),
           decoration: InputDecoration(
             hintText: hintText,
-            fillColor: Colors.white,
-            filled: true,
+            fillColor: theme.inputDecorationTheme.fillColor ?? Colors.white,
+            filled: theme.inputDecorationTheme.filled,
             errorMaxLines: 3,
             prefixIcon: prefixIcon,
             suffixIcon: suffixIcon,
-          ),
+          ).applyDefaults(theme.inputDecorationTheme),
           onChanged: onChanged,
           onSaved: onSaved,
           readOnly: readOnly,
@@ -101,21 +108,25 @@ class AppPasswordFormField extends StatefulWidget {
     this.onSaved,
     this.required = false,
     this.hintText,
+    this.prefixIcon,
     this.additionalValidators,
     this.autovalidateMode,
     this.initialValue,
+    this.autofocus = false,
     super.key,
   });
 
   final String name;
   final String label;
   final String? hintText;
+  final Widget? prefixIcon;
   final bool required;
   final List<FormFieldValidator<String>>? additionalValidators;
   final ValueChanged<String?>? onChanged;
   final FormFieldSetter<String>? onSaved;
   final AutovalidateMode? autovalidateMode;
   final String? initialValue;
+  final bool autofocus;
 
   @override
   State<AppPasswordFormField> createState() => _AppPasswordFormFieldState();
@@ -126,11 +137,14 @@ class _AppPasswordFormFieldState extends State<AppPasswordFormField> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return AppTextFormField(
       name: widget.name,
       label: widget.label,
       required: widget.required,
       hintText: widget.hintText,
+      prefixIcon: widget.prefixIcon,
+      autofocus: widget.autofocus,
       obscureText: _obscureText,
       additionalValidators: widget.additionalValidators,
       onChanged: widget.onChanged,
@@ -144,7 +158,7 @@ class _AppPasswordFormFieldState extends State<AppPasswordFormField> {
           });
         },
         child: Icon(
-          color: Colors.black54,
+          color: theme.inputDecorationTheme.suffixIconColor ?? Colors.black54,
           _obscureText ? LucideIcons.eyeClosed : LucideIcons.eye,
         ),
       ),
@@ -199,7 +213,7 @@ class AppDropdownButtonFormField<T> extends StatelessWidget {
             ),
             if (required)
               Text(context.l10n.requiredFieldMarker,
-                  style: const TextStyle(color: Colors.red))
+              style: const TextStyle(color: Colors.red))
             else
               const SizedBox(),
           ],
@@ -299,7 +313,7 @@ class AppDateTimePickerFormField extends StatelessWidget {
             ),
             if (required)
               Text(context.l10n.requiredFieldMarker,
-                  style: const TextStyle(color: Colors.red))
+              style: const TextStyle(color: Colors.red))
             else
               const SizedBox(),
           ],
