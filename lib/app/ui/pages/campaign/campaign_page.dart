@@ -408,8 +408,7 @@ class _CampaignCard extends GetView<CampaignController> {
                           ),
                           Expanded(
                             child: Text(
-                              campaign.location.address ??
-                                  '',
+                              campaign.location.address ?? '',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(

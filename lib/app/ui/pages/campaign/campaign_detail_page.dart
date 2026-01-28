@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/campaign_controller.dart';
 import 'package:walkwing/app/controllers/campaign_detail_controller.dart';
 import 'package:walkwing/app/data/models/campaign_models.dart';
+import 'package:walkwing/app/data/models/location_models.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_page.dart';
@@ -146,25 +147,20 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
     return Column(
       spacing: 8,
       children: [
-        Row(
-          spacing: 8,
-          children: [
-            Expanded(
-              child: card(
-                Icons.calendar_today,
-                'Date',
-                DateFormatter.formatLocalizedDate(
-                    campaign.registrationStartedDate),
-              ),
-            ),
-            Expanded(
-              child: card(
-                Icons.place,
-                'Location',
-                campaign.location.getLocalizedName(),
-              ),
-            ),
-          ],
+        card(
+          Icons.calendar_today,
+          'Registration Date',
+          '${DateFormatter.formatLocalizedDate(campaign.registrationStartedDate)} - ${DateFormatter.formatLocalizedDate(campaign.registrationEndedDate)}',
+        ),
+        card(
+          Icons.calendar_today,
+          'Campaign Date',
+          '${DateFormatter.formatLocalizedDate(campaign.campaignStartedDate)} - ${DateFormatter.formatLocalizedDate(campaign.campaignEndedDate)}',
+        ),
+        card(
+          Icons.place,
+          'Location',
+          campaign.location.address!,
         ),
         Row(
           spacing: 8,
