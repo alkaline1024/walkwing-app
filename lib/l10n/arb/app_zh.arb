@@ -977,5 +977,17 @@
   "passwordValidationError": "密码长度至少为 8 个字符，且必须包含至少一个小写字母、一个大写字母和一个数字",
   "@passwordValidationError": {
     "description": "Password validation error"
+  },
+  "weak": "弱",
+  "@weak": {
+    "description": "Password strength weak"
+  },
+  "fair": "中等",
+  "@fair": {
+    "description": "Password strength fair"
+  },
+  "strong": "强",
+  "@strong": {
+    "description": "Password strength strong"
   }
 }

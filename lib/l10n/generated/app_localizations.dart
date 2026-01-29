@@ -1467,6 +1467,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Password must be at least 8 characters and contain at least one lowercase letter, one uppercase letter, and one number'**
   String get passwordValidationError;
+
+  /// Password strength weak
+  ///
+  /// In en, this message translates to:
+  /// **'Weak'**
+  String get weak;
+
+  /// Password strength fair
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get fair;
+
+  /// Password strength strong
+  ///
+  /// In en, this message translates to:
+  /// **'Strong'**
+  String get strong;
 }
 
 class _AppLocalizationsDelegate

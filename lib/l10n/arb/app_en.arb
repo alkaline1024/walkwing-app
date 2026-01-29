@@ -933,5 +933,17 @@
   "passwordValidationError": "Password must be at least 8 characters and contain at least one lowercase letter, one uppercase letter, and one number",
   "@passwordValidationError": {
     "description": "Password validation error"
+  },
+  "weak": "Weak",
+  "@weak": {
+    "description": "Password strength weak"
+  },
+  "fair": "Fair",
+  "@fair": {
+    "description": "Password strength fair"
+  },
+  "strong": "Strong",
+  "@strong": {
+    "description": "Password strength strong"
   }
 }

@@ -731,4 +731,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get passwordValidationError =>
       'Password must be at least 8 characters and contain at least one lowercase letter, one uppercase letter, and one number';
+
+  @override
+  String get weak => 'Weak';
+
+  @override
+  String get fair => 'Fair';
+
+  @override
+  String get strong => 'Strong';
 }

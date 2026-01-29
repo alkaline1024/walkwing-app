@@ -717,4 +717,13 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get passwordValidationError =>
       'รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร, มีตัวพิมพ์เล็ก, ตัวพิมพ์ใหญ่ และตัวเลขอย่างน้อย 1 ตัว';
+
+  @override
+  String get weak => 'อ่อน';
+
+  @override
+  String get fair => 'ปานกลาง';
+
+  @override
+  String get strong => 'แข็งแรง';
 }

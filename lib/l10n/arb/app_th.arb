@@ -953,5 +953,17 @@
   "passwordValidationError": "รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร, มีตัวพิมพ์เล็ก, ตัวพิมพ์ใหญ่ และตัวเลขอย่างน้อย 1 ตัว",
   "@passwordValidationError": {
     "description": "Password validation error"
+  },
+  "weak": "อ่อน",
+  "@weak": {
+    "description": "Password strength weak"
+  },
+  "fair": "ปานกลาง",
+  "@fair": {
+    "description": "Password strength fair"
+  },
+  "strong": "แข็งแรง",
+  "@strong": {
+    "description": "Password strength strong"
   }
 }

@@ -707,4 +707,13 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get passwordValidationError =>
       '密码长度至少为 8 个字符，且必须包含至少一个小写字母、一个大写字母和一个数字';
+
+  @override
+  String get weak => '弱';
+
+  @override
+  String get fair => '中等';
+
+  @override
+  String get strong => '强';
 }
