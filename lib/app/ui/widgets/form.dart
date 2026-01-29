@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/ui/theme/colors.dart';
+import 'package:walkwing/app/ui/widgets/password_strength_bar.dart';
 import 'package:walkwing/l10n/l10n.dart';
 
 class AppTextFormField extends StatelessWidget {
@@ -113,6 +114,7 @@ class AppPasswordFormField extends StatefulWidget {
     this.autovalidateMode,
     this.initialValue,
     this.autofocus = false,
+    this.showStrengthMeter = false,
     super.key,
   });
 
@@ -127,6 +129,7 @@ class AppPasswordFormField extends StatefulWidget {
   final AutovalidateMode? autovalidateMode;
   final String? initialValue;
   final bool autofocus;
+  final bool showStrengthMeter;
 
   @override
   State<AppPasswordFormField> createState() => _AppPasswordFormFieldState();
@@ -134,34 +137,53 @@ class AppPasswordFormField extends StatefulWidget {
 
 class _AppPasswordFormFieldState extends State<AppPasswordFormField> {
   bool _obscureText = true;
+  String _currentValue = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _currentValue = widget.initialValue ?? '';
+  }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return AppTextFormField(
-      name: widget.name,
-      label: widget.label,
-      required: widget.required,
-      hintText: widget.hintText,
-      prefixIcon: widget.prefixIcon,
-      autofocus: widget.autofocus,
-      obscureText: _obscureText,
-      additionalValidators: widget.additionalValidators,
-      onChanged: widget.onChanged,
-      onSaved: widget.onSaved,
-      autovalidateMode: widget.autovalidateMode,
-      initialValue: widget.initialValue,
-      suffixIcon: GestureDetector(
-        onTap: () {
-          setState(() {
-            _obscureText = !_obscureText;
-          });
-        },
-        child: Icon(
-          color: theme.inputDecorationTheme.suffixIconColor ?? Colors.black54,
-          _obscureText ? LucideIcons.eyeClosed : LucideIcons.eye,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AppTextFormField(
+          name: widget.name,
+          label: widget.label,
+          required: widget.required,
+          hintText: widget.hintText,
+          prefixIcon: widget.prefixIcon,
+          autofocus: widget.autofocus,
+          obscureText: _obscureText,
+          additionalValidators: widget.additionalValidators,
+          onChanged: (value) {
+            setState(() {
+              _currentValue = value ?? '';
+            });
+            widget.onChanged?.call(value);
+          },
+          onSaved: widget.onSaved,
+          autovalidateMode: widget.autovalidateMode,
+          initialValue: widget.initialValue,
+          suffixIcon: GestureDetector(
+            onTap: () {
+              setState(() {
+                _obscureText = !_obscureText;
+              });
+            },
+            child: Icon(
+              color: theme.inputDecorationTheme.suffixIconColor ?? Colors.black54,
+              _obscureText ? LucideIcons.eyeClosed : LucideIcons.eye,
+            ),
+          ),
         ),
-      ),
+        if (widget.showStrengthMeter)
+          PasswordStrengthBar(password: _currentValue),
+      ],
     );
   }
 }

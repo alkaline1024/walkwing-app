@@ -256,6 +256,7 @@ class AuthPage extends GetView<AuthController> {
                           required: true,
                           hintText: l10n.createAPassword,
                           prefixIcon: const Icon(LucideIcons.lock),
+                          showStrengthMeter: true,
                           additionalValidators: [
                             FormBuilderValidators.match(
                               RegExp(r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,}$'),
