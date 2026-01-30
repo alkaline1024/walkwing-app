@@ -994,11 +994,11 @@ class HomePage extends GetView<HomeController> {
         ),
       );
     } else if (result is Error<int>) {
-      Get.snackbar(
-        l10n.claimFailed,
-        result.error.toString(),
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Theme.of(context).colorScheme.error,
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(result.error.toString()),
+          backgroundColor: Theme.of(context).colorScheme.error,
+        ),
       );
     }
   }
