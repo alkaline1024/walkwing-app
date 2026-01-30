@@ -6,6 +6,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/home_controller.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/theme/new_theme.dart';
+import 'package:walkwing/app/ui/widgets/banner_carousel.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 import 'package:walkwing/app/ui/widgets/button.dart';
 import 'package:walkwing/app/ui/widgets/carousel.dart';
@@ -748,32 +749,33 @@ class HomePage extends GetView<HomeController> {
                             const SizedBox(height: 48),
 
                             // Banner Carousel
-                            SizedBox(
-                              height: 140,
-                              child: PageView.builder(
-                                controller: PageController(viewportFraction: 1),
-                                itemCount: 3,
-                                itemBuilder: (_, index) {
-                                  final urls = [
-                                    'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=800&q=80',
-                                    'https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=800&q=80',
-                                    'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80',
-                                  ];
-                                  return Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 6),
-                                    child: ClipRRect(
-                                      borderRadius: BorderRadius.circular(20),
-                                      child: Image.network(
-                                        urls[index],
-                                        fit: BoxFit.cover,
-                                        width: double.infinity,
-                                      ),
+                            Obx(() {
+                              if (controller.bannersLoading.value) {
+                                return const SizedBox(
+                                  height: 140,
+                                  child: Center(
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
                                     ),
-                                  );
-                                },
-                              ),
-                            ),
+                                  ),
+                                );
+                              }
+
+                              if (controller.banners.isEmpty) {
+                                return const SizedBox.shrink();
+                              }
+
+                              return Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 16,
+                                ),
+                                child: BannerCarousel(
+                                  banners: controller.banners,
+                                  height: 140,
+                                  borderRadius: 20,
+                                ),
+                              );
+                            }),
                             const SizedBox(height: 24),
 
                             // Challenges Section
