@@ -129,22 +129,25 @@ class HomePage extends GetView<HomeController> {
                     leadingWidth: 76,
                     title: Obx(() {
                       final name = controller.username.value;
-                      final initial =
-                          name.isNotEmpty ? name[0].toUpperCase() : '?';
+                      final userId = controller.currentUserId.value;
                       return Row(
                         children: [
-                          CircleAvatar(
-                            radius: 22,
-                            backgroundColor: colorScheme.primary,
-                            child: Text(
-                              initial,
-                              style: const TextStyle(
-                                color: Colors.black,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 20,
+                          if (userId != null)
+                            UserAvatar(
+                              userId: userId,
+                              size: 44,
+                              onTap: () => Get.toNamed(AppRoutes.PROFILE),
+                            )
+                          else
+                            CircleAvatar(
+                              radius: 22,
+                              backgroundColor: colorScheme.surfaceContainer,
+                              child: Icon(
+                                LucideIcons.circleUser,
+                                size: 28,
+                                color: colorScheme.primary,
                               ),
                             ),
-                          ),
                           const SizedBox(width: 12),
                           Text(
                             name,
