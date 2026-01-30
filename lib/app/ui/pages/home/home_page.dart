@@ -497,86 +497,42 @@ class HomePage extends GetView<HomeController> {
                                       mainAxisAlignment:
                                           MainAxisAlignment.spaceBetween,
                                       children: [
-                                        Column(
-                                          children: [
-                                            Text(
-                                              l10n.wwCoins,
-                                              style: const TextStyle(
-                                                  color: Colors.white54,
-                                                  fontSize: 12),
-                                            ),
-                                            const SizedBox(height: 4),
-                                            Text(
-                                              formatWalkWingPoint(
-                                                  controller.wwPoints.value),
-                                              style: const TextStyle(
-                                                color: Colors.white,
-                                                fontSize: 20,
-                                                fontWeight: FontWeight.bold,
-                                              ),
-                                            ),
-                                          ],
+                                        _StatItem(
+                                          label: l10n.wwCoins,
+                                          value: formatWalkWingPoint(
+                                              controller.wwPoints.value),
+                                          onTap: () => Get.toNamed(
+                                            AppRoutes.HISTORY,
+                                            arguments: 1, // WW points index
+                                          ),
                                         ),
-                                        Column(
-                                          children: [
-                                            Text(
-                                              l10n.ccCoins,
-                                              style: const TextStyle(
-                                                  color: Colors.white54,
-                                                  fontSize: 12),
-                                            ),
-                                            const SizedBox(height: 4),
-                                            Text(
-                                              formatCarbonPoint(controller
-                                                  .carbonPoints.value),
-                                              style: const TextStyle(
-                                                color: Colors.white,
-                                                fontSize: 20,
-                                                fontWeight: FontWeight.bold,
-                                              ),
-                                            ),
-                                          ],
+                                        _StatItem(
+                                          label: l10n.ccCoins,
+                                          value: formatCarbonPoint(
+                                              controller.carbonPoints.value),
+                                          onTap: () => Get.toNamed(
+                                            AppRoutes.HISTORY,
+                                            arguments: 0, // Carbon points index
+                                          ),
                                         ),
-                                        Column(
-                                          children: [
-                                            Text(
-                                              l10n.caloriesLabel,
-                                              style: const TextStyle(
-                                                  color: Colors.white54,
-                                                  fontSize: 12),
-                                            ),
-                                            const SizedBox(height: 4),
-                                            Text(
-                                              formatNumber(
-                                                  controller.calories.value,
-                                                  maxDecimal: 0),
-                                              style: const TextStyle(
-                                                color: Colors.white,
-                                                fontSize: 20,
-                                                fontWeight: FontWeight.bold,
-                                              ),
-                                            ),
-                                          ],
+                                        _StatItem(
+                                          label: l10n.caloriesLabel,
+                                          value: formatNumber(
+                                              controller.calories.value,
+                                              maxDecimal: 0),
+                                          onTap: () => Get.toNamed(
+                                            AppRoutes.HISTORY,
+                                            arguments: 3, // Calories index
+                                          ),
                                         ),
-                                        Column(
-                                          children: [
-                                            Text(
-                                              l10n.co2eLabel,
-                                              style: const TextStyle(
-                                                  color: Colors.white54,
-                                                  fontSize: 12),
-                                            ),
-                                            const SizedBox(height: 4),
-                                            Text(
-                                              formatCarbonPoint(controller
-                                                  .carbonReduction.value),
-                                              style: const TextStyle(
-                                                color: Colors.white,
-                                                fontSize: 20,
-                                                fontWeight: FontWeight.bold,
-                                              ),
-                                            ),
-                                          ],
+                                        _StatItem(
+                                          label: l10n.co2eLabel,
+                                          value: formatCarbonPoint(
+                                              controller.carbonReduction.value),
+                                          onTap: () => Get.toNamed(
+                                            AppRoutes.HISTORY,
+                                            arguments: 2, // Carbon reduction index
+                                          ),
                                         ),
                                       ],
                                     ),
@@ -1045,5 +1001,46 @@ class HomePage extends GetView<HomeController> {
         backgroundColor: Theme.of(context).colorScheme.error,
       );
     }
+  }
+}
+
+/// Clickable stat item widget for the stats grid
+class _StatItem extends StatelessWidget {
+  const _StatItem({
+    required this.label,
+    required this.value,
+    required this.onTap,
+  });
+
+  final String label;
+  final String value;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: Column(
+        children: [
+          Text(
+            label,
+            style: const TextStyle(
+              color: Colors.white54,
+              fontSize: 12,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            value,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
