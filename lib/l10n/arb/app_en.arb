@@ -608,6 +608,10 @@
   "@claim": {
     "description": "Claim button text"
   },
+  "getCoins": "Get Coins",
+  "@getCoins": {
+    "description": "Get coins button text"
+  },
   "intro": "Intro",
   "@intro": {
     "description": "Intro page title"
@@ -945,5 +949,65 @@
   "strong": "Strong",
   "@strong": {
     "description": "Password strength strong"
+  },
+  "stepsToGoal": "steps to goal",
+  "@stepsToGoal": {
+    "description": "Steps to goal text"
+  },
+  "availableToClaim": "Available to Claim",
+  "@availableToClaim": {
+    "description": "Available to claim label"
+  },
+  "coins": "Coins",
+  "@coins": {
+    "description": "Generic coins label"
+  },
+  "wwCoins": "$WW Coins",
+  "@wwCoins": {
+    "description": "$WW coins label"
+  },
+  "ccCoins": "$CC Coins",
+  "@ccCoins": {
+    "description": "$CC coins label"
+  },
+  "caloriesLabel": "Calories",
+  "@caloriesLabel": {
+    "description": "Calories label"
+  },
+  "co2eLabel": "CO2e",
+  "@co2eLabel": {
+    "description": "CO2e emissions label"
+  },
+  "campaignsHighlights": "Campaign Highlights",
+  "@campaignsHighlights": {
+    "description": "Campaign highlights section title"
+  },
+  "seeAll": "See all",
+  "@seeAll": {
+    "description": "See all link text"
+  },
+  "challengesHighlights": "Challenge Highlights",
+  "@challengesHighlights": {
+    "description": "Challenge highlights section title"
+  },
+  "joinNow": "Join now",
+  "@joinNow": {
+    "description": "Join now button text"
+  },
+  "exploreThailand": "Explore Thailand!",
+  "@exploreThailand": {
+    "description": "Banner title for exploring Thailand"
+  },
+  "discoverAmazingDestinations": "Discover amazing destinations",
+  "@discoverAmazingDestinations": {
+    "description": "Banner subtitle"
+  },
+  "mission": "Mission",
+  "@mission": {
+    "description": "Label for mission activity type"
+  },
+  "trip": "Trip",
+  "@trip": {
+    "description": "Label for trip activity type"
   }
 }

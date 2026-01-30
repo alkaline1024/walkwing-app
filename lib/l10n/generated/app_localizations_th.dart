@@ -464,6 +464,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get claim => 'รับ';
 
   @override
+  String get getCoins => 'รับเหรียญ';
+
+  @override
   String get intro => 'แนะนำ';
 
   @override
@@ -726,4 +729,49 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get strong => 'แข็งแรง';
+
+  @override
+  String get stepsToGoal => 'ก้าวเพื่อเป้าหมาย';
+
+  @override
+  String get availableToClaim => 'พร้อมเรียกร้อง';
+
+  @override
+  String get coins => 'เหรียญ';
+
+  @override
+  String get wwCoins => 'เหรียญ \$WW';
+
+  @override
+  String get ccCoins => 'เหรียญ \$CC';
+
+  @override
+  String get caloriesLabel => 'แคลอรี่';
+
+  @override
+  String get co2eLabel => 'CO2e';
+
+  @override
+  String get campaignsHighlights => 'ไฮไลท์แคมเปญ';
+
+  @override
+  String get seeAll => 'ดูทั้งหมด';
+
+  @override
+  String get challengesHighlights => 'ไฮไลท์ท้าชิง';
+
+  @override
+  String get joinNow => 'เข้าร่วมเดี๋ยวนี้';
+
+  @override
+  String get exploreThailand => 'สำรวจไทย!';
+
+  @override
+  String get discoverAmazingDestinations => 'ค้นพบจุดหมายปลายทางที่น่าสนใจ';
+
+  @override
+  String get mission => 'ภารกิจ';
+
+  @override
+  String get trip => 'ทริป';
 }

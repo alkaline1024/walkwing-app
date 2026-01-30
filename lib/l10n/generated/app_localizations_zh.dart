@@ -461,6 +461,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get claim => '领取';
 
   @override
+  String get getCoins => '领取金币';
+
+  @override
   String get intro => '介绍';
 
   @override
@@ -716,4 +719,49 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get strong => '强';
+
+  @override
+  String get stepsToGoal => '步到达目标';
+
+  @override
+  String get availableToClaim => '可领取';
+
+  @override
+  String get coins => '硬币';
+
+  @override
+  String get wwCoins => 'WW 硬币';
+
+  @override
+  String get ccCoins => 'CC 硬币';
+
+  @override
+  String get caloriesLabel => '卡路里';
+
+  @override
+  String get co2eLabel => 'CO2e';
+
+  @override
+  String get campaignsHighlights => '热门活动';
+
+  @override
+  String get seeAll => '查看全部';
+
+  @override
+  String get challengesHighlights => '热门挑战';
+
+  @override
+  String get joinNow => '立即加入';
+
+  @override
+  String get exploreThailand => '探索泰国！';
+
+  @override
+  String get discoverAmazingDestinations => '发现令人惊叹的目的地';
+
+  @override
+  String get mission => '任务';
+
+  @override
+  String get trip => '旅行';
 }

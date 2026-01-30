@@ -616,6 +616,10 @@
   "@claim": {
     "description": "Claim button text"
   },
+  "getCoins": "领取金币",
+  "@getCoins": {
+    "description": "Get coins button text"
+  },
   "intro": "介绍",
   "@intro": {
     "description": "Intro page title"
@@ -989,5 +993,69 @@
   "strong": "强",
   "@strong": {
     "description": "Password strength strong"
+  },
+  "campaignsHighlights": "热门活动",
+  "@campaignsHighlights": {
+    "description": "Section title for campaigns highlights"
+  },
+  "challengesHighlights": "热门挑战",
+  "@challengesHighlights": {
+    "description": "Section title for challenges highlights"
+  },
+  "mission": "任务",
+  "@mission": {
+    "description": "Label for mission activity type"
+  },
+  "joinNow": "立即加入",
+  "@joinNow": {
+    "description": "Button text to join"
+  },
+  "availableToClaim": "可领取",
+  "@availableToClaim": {
+    "description": "Label for available points to claim"
+  },
+  "coins": "硬币",
+  "@coins": {
+    "description": "Coins label"
+  },
+  "stepsToGoal": "步到达目标",
+  "@stepsToGoal": {
+    "description": "Label for steps remaining to goal"
+  },
+  "seeAll": "查看全部",
+  "@seeAll": {
+    "description": "See all button text"
+  },
+  "exploreThailand": "探索泰国！",
+  "@exploreThailand": {
+    "description": "Banner title for exploring Thailand"
+  },
+  "discoverAmazingDestinations": "发现令人惊叹的目的地",
+  "@discoverAmazingDestinations": {
+    "description": "Banner subtitle"
+  },
+  "wwCoins": "WW 硬币",
+  "@wwCoins": {
+    "description": "WW Coins label"
+  },
+  "ccCoins": "CC 硬币",
+  "@ccCoins": {
+    "description": "CC Coins label"
+  },
+  "caloriesLabel": "卡路里",
+  "@caloriesLabel": {
+    "description": "Calories label"
+  },
+  "co2eLabel": "CO2e",
+  "@co2eLabel": {
+    "description": "CO2e label"
+  },
+  "trip": "旅行",
+  "@trip": {
+    "description": "Label for trip activity type"
+  },
+  "free": "免费",
+  "@free": {
+    "description": "Free label"
   }
 }

@@ -612,6 +612,10 @@
   "@claim": {
     "description": "Claim button text"
   },
+  "getCoins": "รับเหรียญ",
+  "@getCoins": {
+    "description": "Get coins button text"
+  },
   "intro": "แนะนำ",
   "@intro": {
     "description": "Intro page title"
@@ -965,5 +969,65 @@
   "strong": "แข็งแรง",
   "@strong": {
     "description": "Password strength strong"
+  },
+  "stepsToGoal": "ก้าวเพื่อเป้าหมาย",
+  "@stepsToGoal": {
+    "description": "Steps to goal text"
+  },
+  "availableToClaim": "พร้อมเรียกร้อง",
+  "@availableToClaim": {
+    "description": "Available to claim label"
+  },
+  "coins": "เหรียญ",
+  "@coins": {
+    "description": "Generic coins label"
+  },
+  "wwCoins": "เหรียญ $WW",
+  "@wwCoins": {
+    "description": "$WW coins label"
+  },
+  "ccCoins": "เหรียญ $CC",
+  "@ccCoins": {
+    "description": "$CC coins label"
+  },
+  "caloriesLabel": "แคลอรี่",
+  "@caloriesLabel": {
+    "description": "Calories label"
+  },
+  "co2eLabel": "CO2e",
+  "@co2eLabel": {
+    "description": "CO2e emissions label"
+  },
+  "campaignsHighlights": "ไฮไลท์แคมเปญ",
+  "@campaignsHighlights": {
+    "description": "Campaign highlights section title"
+  },
+  "seeAll": "ดูทั้งหมด",
+  "@seeAll": {
+    "description": "See all link text"
+  },
+  "challengesHighlights": "ไฮไลท์ท้าชิง",
+  "@challengesHighlights": {
+    "description": "Challenge highlights section title"
+  },
+  "joinNow": "เข้าร่วมเดี๋ยวนี้",
+  "@joinNow": {
+    "description": "Join now button text"
+  },
+  "exploreThailand": "สำรวจไทย!",
+  "@exploreThailand": {
+    "description": "Banner title for exploring Thailand"
+  },
+  "discoverAmazingDestinations": "ค้นพบจุดหมายปลายทางที่น่าสนใจ",
+  "@discoverAmazingDestinations": {
+    "description": "Banner subtitle"
+  },
+  "mission": "ภารกิจ",
+  "@mission": {
+    "description": "Label for mission activity type"
+  },
+  "trip": "ทริป",
+  "@trip": {
+    "description": "Label for trip activity type"
   }
 }

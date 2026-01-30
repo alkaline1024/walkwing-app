@@ -474,6 +474,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get claim => 'Claim';
 
   @override
+  String get getCoins => 'Get Coins';
+
+  @override
   String get intro => 'Intro';
 
   @override
@@ -740,4 +743,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get strong => 'Strong';
+
+  @override
+  String get stepsToGoal => 'steps to goal';
+
+  @override
+  String get availableToClaim => 'Available to Claim';
+
+  @override
+  String get coins => 'Coins';
+
+  @override
+  String get wwCoins => '\$WW Coins';
+
+  @override
+  String get ccCoins => '\$CC Coins';
+
+  @override
+  String get caloriesLabel => 'Calories';
+
+  @override
+  String get co2eLabel => 'CO2e';
+
+  @override
+  String get campaignsHighlights => 'Campaign Highlights';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String get challengesHighlights => 'Challenge Highlights';
+
+  @override
+  String get joinNow => 'Join now';
+
+  @override
+  String get exploreThailand => 'Explore Thailand!';
+
+  @override
+  String get discoverAmazingDestinations => 'Discover amazing destinations';
+
+  @override
+  String get mission => 'Mission';
+
+  @override
+  String get trip => 'Trip';
 }

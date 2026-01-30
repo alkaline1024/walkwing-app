@@ -994,6 +994,12 @@ abstract class AppLocalizations {
   /// **'Claim'**
   String get claim;
 
+  /// Get coins button text
+  ///
+  /// In en, this message translates to:
+  /// **'Get Coins'**
+  String get getCoins;
+
   /// Intro page title
   ///
   /// In en, this message translates to:
@@ -1485,6 +1491,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Strong'**
   String get strong;
+
+  /// Steps to goal text
+  ///
+  /// In en, this message translates to:
+  /// **'steps to goal'**
+  String get stepsToGoal;
+
+  /// Available to claim label
+  ///
+  /// In en, this message translates to:
+  /// **'Available to Claim'**
+  String get availableToClaim;
+
+  /// Generic coins label
+  ///
+  /// In en, this message translates to:
+  /// **'Coins'**
+  String get coins;
+
+  /// $WW coins label
+  ///
+  /// In en, this message translates to:
+  /// **'\$WW Coins'**
+  String get wwCoins;
+
+  /// $CC coins label
+  ///
+  /// In en, this message translates to:
+  /// **'\$CC Coins'**
+  String get ccCoins;
+
+  /// Calories label
+  ///
+  /// In en, this message translates to:
+  /// **'Calories'**
+  String get caloriesLabel;
+
+  /// CO2e emissions label
+  ///
+  /// In en, this message translates to:
+  /// **'CO2e'**
+  String get co2eLabel;
+
+  /// Campaign highlights section title
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign Highlights'**
+  String get campaignsHighlights;
+
+  /// See all link text
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get seeAll;
+
+  /// Challenge highlights section title
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge Highlights'**
+  String get challengesHighlights;
+
+  /// Join now button text
+  ///
+  /// In en, this message translates to:
+  /// **'Join now'**
+  String get joinNow;
+
+  /// Banner title for exploring Thailand
+  ///
+  /// In en, this message translates to:
+  /// **'Explore Thailand!'**
+  String get exploreThailand;
+
+  /// Banner subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Discover amazing destinations'**
+  String get discoverAmazingDestinations;
+
+  /// Label for mission activity type
+  ///
+  /// In en, this message translates to:
+  /// **'Mission'**
+  String get mission;
+
+  /// Label for trip activity type
+  ///
+  /// In en, this message translates to:
+  /// **'Trip'**
+  String get trip;
 }
 
 class _AppLocalizationsDelegate
