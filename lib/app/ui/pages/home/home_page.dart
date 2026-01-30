@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -93,139 +94,160 @@ class HomePage extends GetView<HomeController> {
         builder: (context) {
           final colorScheme = Theme.of(context).colorScheme;
           return Scaffold(
-            appBar: AppBar(
-              backgroundColor: Colors.black,
-              titleSpacing: 0,
-              elevation: 0,
-              toolbarHeight: 70,
-              leading: Center(
-                child: Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    color: colorScheme.surfaceContainer,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: Colors.white12),
-                  ),
-                  child: IconButton(
-                    icon: Icon(LucideIcons.menu,
-                        size: 24, color: colorScheme.primary),
-                    onPressed: () {},
-                    padding: EdgeInsets.zero,
-                  ),
-                ),
-              ),
-              leadingWidth: 76,
-              title: Obx(() {
-                final name = controller.username.value;
-                final initial = name.isNotEmpty ? name[0].toUpperCase() : '?';
-                return Row(
-                  children: [
-                    CircleAvatar(
-                      radius: 22,
-                      backgroundColor: colorScheme.primary,
-                      child: Text(
-                        initial,
-                        style: const TextStyle(
-                          color: Colors.black,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 20,
+            extendBodyBehindAppBar: true,
+            appBar: PreferredSize(
+              preferredSize: const Size.fromHeight(70),
+              child: ClipRRect(
+                child: BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 40, sigmaY: 40),
+                  child: AppBar(
+                    backgroundColor: Colors.black.withOpacity(0.4),
+                    scrolledUnderElevation: 0,
+                    surfaceTintColor: Colors.transparent,
+                    shadowColor: Colors.transparent,
+                    foregroundColor: Colors.white,
+                    titleSpacing: 0,
+                    elevation: 0,
+                    toolbarHeight: 70,
+                    leading: Center(
+                      child: Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          color: colorScheme.surfaceContainer,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: Colors.white12),
+                        ),
+                        child: IconButton(
+                          icon: Icon(LucideIcons.menu,
+                              size: 24, color: colorScheme.primary),
+                          onPressed: () {},
+                          padding: EdgeInsets.zero,
                         ),
                       ),
                     ),
-                    const SizedBox(width: 12),
-                    Text(
-                      name,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 18,
-                      ),
-                    ),
-                  ],
-                );
-              }),
-              actions: [
-                // Ticket Button
-                GestureDetector(
-                  onTap: () => Get.toNamed(AppRoutes.CAMPAIGN_TICKETS),
-                  child: Container(
-                    width: 44,
-                    height: 44,
-                    margin: const EdgeInsets.only(right: 12),
-                    decoration: BoxDecoration(
-                      color: colorScheme.surfaceContainer,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: Colors.white12),
-                    ),
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Icon(LucideIcons.ticket,
-                            size: 22, color: colorScheme.primary),
-                        Positioned(
-                          top: -4,
-                          right: -4,
-                          child: Container(
-                            padding: const EdgeInsets.all(5),
-                            decoration: BoxDecoration(
-                              color: colorScheme.primary,
-                              shape: BoxShape.circle,
-                            ),
-                            child: const Text(
-                              '3',
-                              style: TextStyle(
+                    leadingWidth: 76,
+                    title: Obx(() {
+                      final name = controller.username.value;
+                      final initial =
+                          name.isNotEmpty ? name[0].toUpperCase() : '?';
+                      return Row(
+                        children: [
+                          CircleAvatar(
+                            radius: 22,
+                            backgroundColor: colorScheme.primary,
+                            child: Text(
+                              initial,
+                              style: const TextStyle(
                                 color: Colors.black,
-                                fontSize: 10,
                                 fontWeight: FontWeight.bold,
+                                fontSize: 20,
                               ),
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                // Notification Button
-                GestureDetector(
-                  onTap: () => Get.toNamed(AppRoutes.NOTIFICATION_SETTINGS),
-                  child: Container(
-                    width: 44,
-                    height: 44,
-                    margin: const EdgeInsets.only(right: 16),
-                    decoration: BoxDecoration(
-                      color: colorScheme.surfaceContainer,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: Colors.white12),
-                    ),
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Icon(LucideIcons.bell,
-                            size: 22, color: colorScheme.primary),
-                        Positioned(
-                          top: 8,
-                          right: 10,
-                          child: Container(
-                            width: 8,
-                            height: 8,
-                            decoration: const BoxDecoration(
-                              color: Colors.red,
-                              shape: BoxShape.circle,
+                          const SizedBox(width: 12),
+                          Text(
+                            name,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 18,
                             ),
                           ),
+                        ],
+                      );
+                    }),
+                    actions: [
+                      // Ticket Button
+                      GestureDetector(
+                        onTap: () => Get.toNamed(AppRoutes.CAMPAIGN_TICKETS),
+                        child: Container(
+                          width: 44,
+                          height: 44,
+                          margin: const EdgeInsets.only(right: 12),
+                          clipBehavior: Clip.none,
+                          decoration: BoxDecoration(
+                            color: colorScheme.surfaceContainer,
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(color: Colors.white12),
+                          ),
+                          child: Stack(
+                            clipBehavior: Clip.none,
+                            alignment: Alignment.center,
+                            children: [
+                              Icon(LucideIcons.ticket,
+                                  size: 22, color: colorScheme.primary),
+                              Positioned(
+                                top: -4,
+                                right: -4,
+                                child: Container(
+                                  width: 20,
+                                  height: 20,
+                                  decoration: BoxDecoration(
+                                    color: colorScheme.primary,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: const Center(
+                                    child: Text(
+                                      '3',
+                                      style: TextStyle(
+                                        color: Colors.black,
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                      ],
-                    ),
+                      ),
+                      // Notification Button
+                      GestureDetector(
+                        onTap: () =>
+                            Get.toNamed(AppRoutes.NOTIFICATION_SETTINGS),
+                        child: Container(
+                          width: 44,
+                          height: 44,
+                          margin: const EdgeInsets.only(right: 16),
+                          decoration: BoxDecoration(
+                            color: colorScheme.surfaceContainer,
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(color: Colors.white12),
+                          ),
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              Icon(LucideIcons.bell,
+                                  size: 22, color: colorScheme.primary),
+                              Positioned(
+                                top: 8,
+                                right: 10,
+                                child: Container(
+                                  width: 8,
+                                  height: 8,
+                                  decoration: const BoxDecoration(
+                                    color: Colors.red,
+                                    shape: BoxShape.circle,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ],
+              ),
             ),
             backgroundColor: Colors.black,
-            body: RefreshIndicator(
-              onRefresh: controller.fetchAll,
-              child: SafeArea(
-                bottom: false,
+            body: SafeArea(
+              top: false,
+              bottom: false,
+              child: RefreshIndicator(
+                onRefresh: controller.fetchAll,
                 child: Column(
                   children: [
                     Expanded(
@@ -233,6 +255,9 @@ class HomePage extends GetView<HomeController> {
                         physics: const ClampingScrollPhysics(),
                         child: Column(
                           children: [
+                            SizedBox(
+                                height:
+                                    MediaQuery.of(context).padding.top + 70),
                             // Today's Steps Card
                             Container(
                               margin: const EdgeInsets.symmetric(
