@@ -310,6 +310,18 @@ class UserProfileController extends GetxController {
     await loadUserProfile();
   }
 
+  void navigateToProfile() {
+    Get.toNamed(AppRoutes.PROFILE);
+  }
+
+  void navigateToHistory() {
+    Get.toNamed(AppRoutes.HISTORY);
+  }
+
+  void navigateToCollectionBag() {
+    Get.toNamed(AppRoutes.BACKPACK);
+  }
+
   void navigateToLanguageSettings() {
     Get.toNamed(AppRoutes.LANGUAGE_SETTINGS);
   }

@@ -769,6 +769,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get coinHistory => '硬币记录';
 
   @override
+  String get collectionBag => '收藏袋';
+
+  @override
   String get statsHistory => '统计记录';
 
   @override

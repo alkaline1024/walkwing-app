@@ -1062,6 +1062,10 @@
   "@coinHistory": {
     "description": "Coin history tab label"
   },
+  "collectionBag": "收藏袋",
+  "@collectionBag": {
+    "description": "Collection bag menu option"
+  },
   "statsHistory": "统计记录",
   "@statsHistory": {
     "description": "Stats history tab label"

@@ -793,6 +793,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get coinHistory => 'Coin History';
 
   @override
+  String get collectionBag => 'Collection Bag';
+
+  @override
   String get statsHistory => 'Stats History';
 
   @override

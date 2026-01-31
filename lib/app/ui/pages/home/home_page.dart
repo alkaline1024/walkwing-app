@@ -13,6 +13,7 @@ import 'package:walkwing/app/ui/widgets/button.dart';
 import 'package:walkwing/app/ui/widgets/carousel.dart';
 import 'package:walkwing/app/ui/widgets/hover_border_card.dart';
 import 'package:walkwing/app/ui/widgets/hover_zoom_card.dart';
+import 'package:walkwing/app/ui/widgets/menu_modal.dart';
 import 'package:walkwing/app/ui/widgets/users/user_avatar.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/number_utis.dart';
@@ -121,7 +122,12 @@ class HomePage extends GetView<HomeController> {
                         child: IconButton(
                           icon: Icon(LucideIcons.menu,
                               size: 24, color: colorScheme.primary),
-                          onPressed: () {},
+                          onPressed: () => showModalBottomSheet(
+                            context: context,
+                            backgroundColor: Colors.transparent,
+                            isScrollControlled: true,
+                            builder: (_) => const MenuModal(),
+                          ),
                           padding: EdgeInsets.zero,
                         ),
                       ),
@@ -249,13 +255,13 @@ class HomePage extends GetView<HomeController> {
             body: SafeArea(
               top: false,
               bottom: false,
-                child: Column(
-                  children: [
-                    Expanded(
-                      child: RefreshIndicator(
-                        onRefresh: controller.fetchAll,
-                        edgeOffset: MediaQuery.of(context).padding.top + 70,
-                        child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  Expanded(
+                    child: RefreshIndicator(
+                      onRefresh: controller.fetchAll,
+                      edgeOffset: MediaQuery.of(context).padding.top + 70,
+                      child: SingleChildScrollView(
                         physics: const AlwaysScrollableScrollPhysics(
                             parent: ClampingScrollPhysics()),
                         child: Column(
@@ -431,8 +437,8 @@ class HomePage extends GetView<HomeController> {
                                                 height: 48,
                                                 child: SubmitButton(
                                                   title: l10n.claim,
-                                                  onPressed: () =>
-                                                      _claimPoints(context, l10n),
+                                                  onPressed: () => _claimPoints(
+                                                      context, l10n),
                                                 ),
                                               ),
                                             ),
@@ -443,8 +449,8 @@ class HomePage extends GetView<HomeController> {
                                                 height: 48,
                                                 child: OutlineButton(
                                                   title: l10n.claimMissedPoints,
-                                                  onPressed: () =>
-                                                      Get.toNamed(AppRoutes.COIN_HISTORY),
+                                                  onPressed: () => Get.toNamed(
+                                                      AppRoutes.COIN_HISTORY),
                                                   icon: const Icon(
                                                       LucideIcons.history,
                                                       size: 18),
@@ -498,7 +504,8 @@ class HomePage extends GetView<HomeController> {
                                               controller.carbonReduction.value),
                                           onTap: () => Get.toNamed(
                                             AppRoutes.HISTORY,
-                                            arguments: 2, // Carbon reduction index
+                                            arguments:
+                                                2, // Carbon reduction index
                                           ),
                                         ),
                                       ],

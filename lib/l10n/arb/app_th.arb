@@ -1034,6 +1034,10 @@
   "@coinHistory": {
     "description": "Coin history tab label"
   },
+  "collectionBag": "กระเป๋าสะสม",
+  "@collectionBag": {
+    "description": "Collection bag menu option"
+  },
   "statsHistory": "ประวัติสถิติ",
   "@statsHistory": {
     "description": "Stats history tab label"

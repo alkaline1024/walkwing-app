@@ -1588,6 +1588,12 @@ abstract class AppLocalizations {
   /// **'Coin History'**
   String get coinHistory;
 
+  /// Collection bag menu option
+  ///
+  /// In en, this message translates to:
+  /// **'Collection Bag'**
+  String get collectionBag;
+
   /// Stats history tab label
   ///
   /// In en, this message translates to:

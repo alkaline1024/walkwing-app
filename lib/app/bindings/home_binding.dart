@@ -1,6 +1,8 @@
 import 'package:get/get.dart';
+import 'package:walkwing/app/controllers/auth_controller.dart';
 import 'package:walkwing/app/controllers/home_controller.dart';
 import 'package:walkwing/app/controllers/missed_points_controller.dart';
+import 'package:walkwing/app/controllers/user_profile_controller.dart';
 import 'package:walkwing/app/data/repositories/banner_repository.dart';
 import 'package:walkwing/app/data/repositories/health_repository.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
@@ -26,6 +28,13 @@ class HomeBinding implements Bindings {
           healthRepository: Get.find<HealthRepository>(),
           bannerRepository: Get.find<BannerRepository>(),
           missedPointsController: Get.find<MissedPointsController>(),
+        ),
+      )
+      // Register UserProfileController for MenuModal
+      ..lazyPut<UserProfileController>(
+        () => UserProfileController(
+          authController: Get.find<AuthController>(),
+          userRepository: Get.find<UserRepository>(),
         ),
       );
   }

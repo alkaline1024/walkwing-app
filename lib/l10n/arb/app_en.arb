@@ -1014,6 +1014,10 @@
   "@coinHistory": {
     "description": "Coin history tab label"
   },
+  "collectionBag": "Collection Bag",
+  "@collectionBag": {
+    "description": "Collection bag menu option"
+  },
   "statsHistory": "Stats History",
   "@statsHistory": {
     "description": "Stats history tab label"

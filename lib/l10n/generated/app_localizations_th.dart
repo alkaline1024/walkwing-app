@@ -779,6 +779,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get coinHistory => 'ประวัติเหรียญ';
 
   @override
+  String get collectionBag => 'กระเป๋าสะสม';
+
+  @override
   String get statsHistory => 'ประวัติสถิติ';
 
   @override
