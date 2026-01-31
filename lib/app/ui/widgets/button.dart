@@ -27,14 +27,59 @@ class SubmitButton extends StatelessWidget {
         backgroundColor: Theme.of(context).colorScheme.primary,
         foregroundColor: Colors.black,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(4),
+          borderRadius: BorderRadius.circular(12),
         ),
       ),
       onPressed: enabled ? onPressed : null,
       icon: icon ?? const SizedBox.shrink(),
       label: Text(
         title,
-        style: TextStyle(fontSize: fontSize),
+        style: TextStyle(
+          fontSize: fontSize,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+    );
+  }
+}
+
+class OutlineButton extends StatelessWidget {
+  const OutlineButton({
+    required this.title,
+    required this.onPressed,
+    this.icon,
+    this.fontSize = 16,
+    this.enabled = true,
+    this.padding,
+    super.key,
+  });
+
+  final String title;
+  final VoidCallback? onPressed;
+  final Icon? icon;
+  final bool enabled;
+  final double fontSize;
+  final EdgeInsets? padding;
+
+  @override
+  Widget build(BuildContext context) {
+    return OutlinedButton.icon(
+      style: OutlinedButton.styleFrom(
+        padding: padding,
+        foregroundColor: Colors.white,
+        side: const BorderSide(color: Colors.white24),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+      ),
+      onPressed: enabled ? onPressed : null,
+      icon: icon ?? const SizedBox.shrink(),
+      label: Text(
+        title,
+        style: TextStyle(
+          fontSize: fontSize,
+          fontWeight: FontWeight.bold,
+        ),
       ),
     );
   }
@@ -61,14 +106,17 @@ class AbortButton extends StatelessWidget {
         backgroundColor: AppColors.grey400,
         foregroundColor: Colors.black,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(4),
+          borderRadius: BorderRadius.circular(12),
         ),
       ),
       onPressed: enabled ? onPressed : null,
       icon: icon ?? const SizedBox.shrink(),
       label: Text(
         title,
-        style: const TextStyle(fontSize: 16),
+        style: const TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.bold,
+        ),
       ),
     );
   }

@@ -429,30 +429,10 @@ class HomePage extends GetView<HomeController> {
                                               flex: 3,
                                               child: SizedBox(
                                                 height: 48,
-                                                child: ElevatedButton(
-                                                  onPressed: () => _claimPoints(
-                                                      context, l10n),
-                                                  style:
-                                                      ElevatedButton.styleFrom(
-                                                    backgroundColor:
-                                                        colorScheme.primary,
-                                                    foregroundColor:
-                                                        Colors.black,
-                                                    shape:
-                                                        RoundedRectangleBorder(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              12),
-                                                    ),
-                                                  ),
-                                                  child: Text(
-                                                    l10n.claim,
-                                                    style: const TextStyle(
-                                                      fontWeight:
-                                                          FontWeight.bold,
-                                                      fontSize: 16,
-                                                    ),
-                                                  ),
+                                                child: SubmitButton(
+                                                  title: l10n.claim,
+                                                  onPressed: () =>
+                                                      _claimPoints(context, l10n),
                                                 ),
                                               ),
                                             ),
@@ -461,27 +441,13 @@ class HomePage extends GetView<HomeController> {
                                               flex: 2,
                                               child: SizedBox(
                                                 height: 48,
-                                                child: OutlinedButton.icon(
+                                                child: OutlineButton(
+                                                  title: l10n.claimMissedPoints,
                                                   onPressed: () =>
                                                       Get.toNamed(AppRoutes.COIN_HISTORY),
                                                   icon: const Icon(
                                                       LucideIcons.history,
                                                       size: 18),
-                                                  label: Text(
-                                                      l10n.claimMissedPoints),
-                                                  style:
-                                                      OutlinedButton.styleFrom(
-                                                    foregroundColor:
-                                                        Colors.white,
-                                                    side: const BorderSide(
-                                                        color: Colors.white24),
-                                                    shape:
-                                                        RoundedRectangleBorder(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              12),
-                                                    ),
-                                                  ),
                                                 ),
                                               ),
                                             ),
