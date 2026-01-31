@@ -1,0 +1,28 @@
+import 'package:walkwing/app/data/services/api/api_client.dart';
+import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
+import 'package:walkwing/app/utils/result.dart';
+
+class CampaignPurchaseRepository {
+  CampaignPurchaseRepository({
+    required ApiClient apiClient,
+  }) : _api = apiClient.api;
+
+  final Walkwingapi _api;
+
+  Future<Result<CreatePurchaseResponse?>> createPurchase({
+    required String campaignId,
+    required String campaignTicketId,
+    required String idempotencyKey,
+  }) async {
+    final res =
+        await _api.apiV1CampaignsCampaignIdTicketsCampaignTicketIdPurchasePost(
+            campaignId: campaignId,
+            campaignTicketId: campaignTicketId,
+            xIdempotencyKey: idempotencyKey);
+    if (res.isSuccessful && res.body != null) {
+      return Result.ok(res.body!);
+    } else {
+      return Result.error(Exception('Failed to create purchase: ${res.error}'));
+    }
+  }
+}

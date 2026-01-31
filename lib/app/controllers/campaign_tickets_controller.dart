@@ -1,19 +1,27 @@
 import 'package:get/get.dart';
+import 'package:uuid/uuid.dart';
 import 'package:walkwing/app/controllers/campaign_detail_controller.dart';
 import 'package:walkwing/app/data/models/campaign_models.dart';
+import 'package:walkwing/app/data/models/campaign_purchase_model.dart';
+import 'package:walkwing/app/data/repositories/campaign_purchase_repository.dart';
 import 'package:walkwing/app/data/repositories/campaign_repository.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.enums.swagger.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_missions/congratulation_popup.dart'
     as congrats;
+import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
 class CampaignTicketsController extends GetxController {
   CampaignTicketsController({
     required CampaignRepository campaignRepository,
-  }) : _campaignRepository = campaignRepository;
+    required CampaignPurchaseRepository purchaseRepository,
+  })  : _campaignRepository = campaignRepository,
+        _purchaseRepository = purchaseRepository;
+
   final CampaignRepository _campaignRepository;
+  final CampaignPurchaseRepository _purchaseRepository;
 
   final CampaignModel campaign = Get.arguments as CampaignModel;
 
@@ -73,23 +81,58 @@ class CampaignTicketsController extends GetxController {
     selectedCarbonPointDiscount.value = carbonPointDiscount;
   }
 
-  void proceedToPayment() {
+  // Payment state
+  final isLoadingProceedToPayment = false.obs;
+  final purchaseState = PurchaseState.idle.obs;
+  final paymentError = RxnString();
+
+  Future<void> proceedToPayment() async {
     if (selectedTicket.value == null) {
       Get.snackbar('Error', 'Please select at least one ticket');
       return;
     }
+    if (isLoadingProceedToPayment.value) {
+      return;
+    }
+    isLoadingProceedToPayment.value = true;
     final ticket = selectedTicket.value!;
-    Get.toNamed(
-      AppRoutes.PAYMENT,
-      arguments: {
-        'campaign': campaign,
-        'ticket': ticket,
-        'subtotal': ticket.salePrice,
-        'point_discount': 0,
-        'carbon_point_discount': 0,
-        'total': ticket.salePrice,
-      },
-    );
+    try {
+      final idemKey = const Uuid().v4();
+      final result = await _purchaseRepository.createPurchase(
+        campaignId: campaign.id,
+        campaignTicketId: ticket.id,
+        idempotencyKey: idemKey,
+      );
+      switch (result) {
+        case Ok():
+          logger.d('Purchase created successfully: ${result.value}');
+        case Error():
+          paymentError.value = result.error.toString();
+          logger.e('Payment error: ${result.error}');
+      }
+    } catch (e) {
+      paymentError.value = e.toString();
+      logger.e('Error processing payment', error: e);
+    } finally {
+      isLoadingProceedToPayment.value = false;
+    }
+
+    if (paymentError.value != null) {
+      Get.snackbar('Payment Error', paymentError.value!);
+      return;
+    }
+    // Get.toNamed(
+    //   AppRoutes.PAYMENT,
+    //   arguments: {
+    //     'campaign': campaign,
+    //     'ticket': ticket,
+    //     'subtotal': ticket.salePrice,
+    //     'point_discount': 0,
+    //     'carbon_point_discount': 0,
+    //     'total': ticket.salePrice,
+    //   },
+    // );
+    isLoadingProceedToPayment.value = false;
   }
 
   @override

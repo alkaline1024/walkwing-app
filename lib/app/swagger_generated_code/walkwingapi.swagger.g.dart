@@ -1391,6 +1391,26 @@ Map<String, dynamic> _$CreatePopupToJson(CreatePopup instance) =>
       'ended_date': instance.endedDate.toIso8601String(),
     };
 
+CreatePurchaseResponse _$CreatePurchaseResponseFromJson(
+        Map<String, dynamic> json) =>
+    CreatePurchaseResponse(
+      userCampaignTicketId: json['user_campaign_ticket_id'] as String,
+      paymentTransactionId: json['payment_transaction_id'] as String,
+      status: createPurchaseResponseStatusFromJson(json['status']),
+      amount: (json['amount'] as num).toInt(),
+      currency: json['currency'] as String,
+    );
+
+Map<String, dynamic> _$CreatePurchaseResponseToJson(
+        CreatePurchaseResponse instance) =>
+    <String, dynamic>{
+      'user_campaign_ticket_id': instance.userCampaignTicketId,
+      'payment_transaction_id': instance.paymentTransactionId,
+      'status': createPurchaseResponseStatusToJson(instance.status),
+      'amount': instance.amount,
+      'currency': instance.currency,
+    };
+
 CreateShopUserRole _$CreateShopUserRoleFromJson(Map<String, dynamic> json) =>
     CreateShopUserRole(
       role: createShopUserRoleRoleFromJson(json['role']),
@@ -1439,6 +1459,26 @@ Map<String, dynamic> _$CreateStepTransactionToJson(
       'source_id': instance.sourceId,
       'started_date': instance.startedDate.toIso8601String(),
       'ended_date': instance.endedDate.toIso8601String(),
+    };
+
+CreateStripePaymentIntentResponse _$CreateStripePaymentIntentResponseFromJson(
+        Map<String, dynamic> json) =>
+    CreateStripePaymentIntentResponse(
+      publishableKey: json['publishable_key'] as String,
+      customerId: json['customer_id'] as String,
+      ephemeralKeySecret: json['ephemeral_key_secret'] as String,
+      paymentIntentId: json['payment_intent_id'] as String,
+      clientSecret: json['client_secret'] as String,
+    );
+
+Map<String, dynamic> _$CreateStripePaymentIntentResponseToJson(
+        CreateStripePaymentIntentResponse instance) =>
+    <String, dynamic>{
+      'publishable_key': instance.publishableKey,
+      'customer_id': instance.customerId,
+      'ephemeral_key_secret': instance.ephemeralKeySecret,
+      'payment_intent_id': instance.paymentIntentId,
+      'client_secret': instance.clientSecret,
     };
 
 CustomizedPageBackOfficeUser _$CustomizedPageBackOfficeUserFromJson(
@@ -2324,6 +2364,24 @@ Map<String, dynamic> _$PopupToJson(Popup instance) => <String, dynamic>{
       'created_date': instance.createdDate.toIso8601String(),
       'created_by': instance.createdBy.toJson(),
       'updated_by': instance.updatedBy.toJson(),
+    };
+
+PurchaseStatusResponse _$PurchaseStatusResponseFromJson(
+        Map<String, dynamic> json) =>
+    PurchaseStatusResponse(
+      ticketStatus:
+          purchaseStatusResponseTicketStatusFromJson(json['ticket_status']),
+      paymentStatus:
+          purchaseStatusResponsePaymentStatusFromJson(json['payment_status']),
+    );
+
+Map<String, dynamic> _$PurchaseStatusResponseToJson(
+        PurchaseStatusResponse instance) =>
+    <String, dynamic>{
+      'ticket_status':
+          purchaseStatusResponseTicketStatusToJson(instance.ticketStatus),
+      'payment_status':
+          purchaseStatusResponsePaymentStatusToJson(instance.paymentStatus),
     };
 
 QrLocation _$QrLocationFromJson(Map<String, dynamic> json) => QrLocation(

@@ -24,84 +24,92 @@ class CampaignTicketsPage extends GetView<CampaignTicketsController> {
     final isDark = theme.brightness == Brightness.dark;
 
     return Scaffold(
-      body: Stack(
-        children: [
-          SingleChildScrollView(
-            padding: const EdgeInsets.only(bottom: 160),
-            child: Obx(() {
-              if (controller.isLoadingTickets.value) {
-                return Center(
-                  child: Padding(
-                    padding: const EdgeInsets.only(top: 100),
-                    child: CupertinoActivityIndicator(
-                      color: primary,
+      body: SizedBox(
+        height: double.infinity,
+        child: Stack(
+          children: [
+            SingleChildScrollView(
+              padding: EdgeInsets.only(bottom: 160),
+              child: Obx(() {
+                if (controller.isLoadingTickets.value) {
+                  return Center(
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 100),
+                      child: CupertinoActivityIndicator(
+                        color: primary,
+                      ),
                     ),
-                  ),
+                  );
+                }
+                return Column(
+                  children: [
+                    AppHeader(
+                        title: 'Select Tickets',
+                        description: controller.campaign.name),
+                    Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        spacing: 16,
+                        children: [
+                          ...controller.tickets.value.map(
+                            (ticket) => TicketCard(
+                              ticket: ticket,
+                              isSelected: controller.selectedTicket.value?.id ==
+                                  ticket.id,
+                              onTap: () {
+                                controller.toggleTicket(ticket);
+                              },
+                            ),
+                          ),
+                          if (controller
+                                  .selectedTicket.value?.isDiscountAvailable ??
+                              false)
+                            CoinDiscountSection(
+                              campaignTicket: controller.selectedTicket.value!,
+                              userCoins: userCoins,
+                              useWWCoins:
+                                  controller.selectedPointDiscount.value !=
+                                      null,
+                              useCarbonCoins: controller
+                                      .selectedCarbonPointDiscount.value !=
+                                  null,
+                              onToggleWW: (v) => controller.togglePointDiscount(
+                                  controller
+                                      .selectedTicket.value!.pointDiscount),
+                              onToggleCarbon: (v) => controller
+                                  .toggleCarbonPointDiscount(controller
+                                      .selectedTicket
+                                      .value!
+                                      .carbonPointDiscount),
+                              totalDiscount: controller.totalDiscount,
+                            ),
+                          if (controller.selectedTicket.value != null)
+                            OrderSummary(
+                              campaign: controller.campaign,
+                              selectedTicket: controller.selectedTicket.value!,
+                              subtotal:
+                                  controller.selectedTicket.value!.salePrice,
+                              discount: controller.totalDiscount,
+                              total: controller.finalAmount,
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
                 );
-              }
-              return Column(
-                children: [
-                  AppHeader(
-                      title: 'Select Tickets',
-                      description: controller.campaign.name),
-                  Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      spacing: 16,
-                      children: [
-                        ...controller.tickets.value.map(
-                          (ticket) => TicketCard(
-                            ticket: ticket,
-                            isSelected: controller.selectedTicket.value?.id ==
-                                ticket.id,
-                            onTap: () {
-                              controller.toggleTicket(ticket);
-                            },
-                          ),
-                        ),
-                        if (controller
-                                .selectedTicket.value?.isDiscountAvailable ??
-                            false)
-                          CoinDiscountSection(
-                            campaignTicket: controller.selectedTicket.value!,
-                            userCoins: userCoins,
-                            useWWCoins:
-                                controller.selectedPointDiscount.value != null,
-                            useCarbonCoins:
-                                controller.selectedCarbonPointDiscount.value !=
-                                    null,
-                            onToggleWW: (v) => controller.togglePointDiscount(
-                                controller.selectedTicket.value!.pointDiscount),
-                            onToggleCarbon: (v) =>
-                                controller.toggleCarbonPointDiscount(controller
-                                    .selectedTicket.value!.carbonPointDiscount),
-                            totalDiscount: controller.totalDiscount,
-                          ),
-                        if (controller.selectedTicket.value != null)
-                          OrderSummary(
-                            campaign: controller.campaign,
-                            selectedTicket: controller.selectedTicket.value!,
-                            subtotal:
-                                controller.selectedTicket.value!.salePrice,
-                            discount: controller.totalDiscount,
-                            total: controller.finalAmount,
-                          ),
-                      ],
-                    ),
-                  ),
-                ],
-              );
-            }),
-          ),
-          Obx(
-            () => TicketBottomBar(
-              totalTickets: controller.selectedTicket.value != null ? 1 : 0,
-              total: controller.finalAmount,
-              discount: controller.totalDiscount,
-              onProceed: controller.proceedToPayment,
+              }),
             ),
-          ),
-        ],
+            Obx(
+              () => TicketBottomBar(
+                totalTickets: controller.selectedTicket.value != null ? 1 : 0,
+                total: controller.finalAmount,
+                discount: controller.totalDiscount,
+                onProceed: controller.proceedToPayment,
+                isLoading: controller.isLoadingProceedToPayment.value,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -481,18 +489,21 @@ class OrderSummary extends StatelessWidget {
 }
 
 class TicketBottomBar extends StatelessWidget {
-  final int totalTickets;
-  final int total;
-  final int discount;
-  final VoidCallback onProceed;
-
-  const TicketBottomBar({
-    super.key,
+  // ignore: prefer_const_constructors_in_immutables
+  TicketBottomBar({
     required this.totalTickets,
     required this.total,
     required this.discount,
     required this.onProceed,
+    this.isLoading = false,
+    super.key,
   });
+
+  final int totalTickets;
+  final int total;
+  final int discount;
+  final VoidCallback onProceed;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
@@ -544,7 +555,7 @@ class TicketBottomBar extends StatelessWidget {
                     ),
                     Expanded(
                       child: ElevatedButton(
-                        onPressed: onProceed,
+                        onPressed: () => isLoading ? null : onProceed(),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: primary,
                           padding: const EdgeInsets.symmetric(vertical: 16),
@@ -552,11 +563,22 @@ class TicketBottomBar extends StatelessWidget {
                             borderRadius: BorderRadius.circular(999),
                           ),
                         ),
-                        child: const Text(
-                          'Proceed to Payment',
-                          style: TextStyle(
-                              fontWeight: FontWeight.bold, color: Colors.black),
-                        ),
+                        child: isLoading
+                            ? Container(
+                                width: 20,
+                                height: 20,
+                                child: const CircularProgressIndicator(
+                                  valueColor: AlwaysStoppedAnimation<Color>(
+                                    Colors.black,
+                                  ),
+                                ),
+                              )
+                            : Text(
+                                'Proceed to Payment',
+                                style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.black),
+                              ),
                       ),
                     ),
                   ],

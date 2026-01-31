@@ -282,6 +282,118 @@ abstract class Walkwingapi extends ChopperService {
     @Path('gashapon_machine_id') required String? gashaponMachineId,
   });
 
+  ///Api Create Purchase
+  ///@param campaign_id
+  ///@param campaign_ticket_id
+  ///@param X-Idempotency-Key
+  Future<chopper.Response<CreatePurchaseResponse>>
+  apiV1CampaignsCampaignIdTicketsCampaignTicketIdPurchasePost({
+    required String? campaignId,
+    required String? campaignTicketId,
+    String? xIdempotencyKey,
+  }) {
+    generatedMapping.putIfAbsent(
+      CreatePurchaseResponse,
+      () => CreatePurchaseResponse.fromJsonFactory,
+    );
+
+    return _apiV1CampaignsCampaignIdTicketsCampaignTicketIdPurchasePost(
+      campaignId: campaignId,
+      campaignTicketId: campaignTicketId,
+      xIdempotencyKey: xIdempotencyKey?.toString(),
+    );
+  }
+
+  ///Api Create Purchase
+  ///@param campaign_id
+  ///@param campaign_ticket_id
+  ///@param X-Idempotency-Key
+  @POST(
+    path:
+        '/api/v1/campaigns/{campaign_id}/tickets/{campaign_ticket_id}/purchase',
+    optionalBody: true,
+  )
+  Future<chopper.Response<CreatePurchaseResponse>>
+  _apiV1CampaignsCampaignIdTicketsCampaignTicketIdPurchasePost({
+    @Path('campaign_id') required String? campaignId,
+    @Path('campaign_ticket_id') required String? campaignTicketId,
+    @Header('X-Idempotency-Key') String? xIdempotencyKey,
+  });
+
+  ///Api Create Stripe Payment Intent
+  ///@param tx_id
+  Future<chopper.Response<CreateStripePaymentIntentResponse>>
+  apiV1CampaignsPaymentTransactionsTxIdStripePaymentIntentPost({
+    required String? txId,
+  }) {
+    generatedMapping.putIfAbsent(
+      CreateStripePaymentIntentResponse,
+      () => CreateStripePaymentIntentResponse.fromJsonFactory,
+    );
+
+    return _apiV1CampaignsPaymentTransactionsTxIdStripePaymentIntentPost(
+      txId: txId,
+    );
+  }
+
+  ///Api Create Stripe Payment Intent
+  ///@param tx_id
+  @POST(
+    path:
+        '/api/v1/campaigns/payment-transactions/{tx_id}/stripe/payment-intent',
+    optionalBody: true,
+  )
+  Future<chopper.Response<CreateStripePaymentIntentResponse>>
+  _apiV1CampaignsPaymentTransactionsTxIdStripePaymentIntentPost({
+    @Path('tx_id') required String? txId,
+  });
+
+  ///Api Get Purchase Status
+  ///@param user_campaign_ticket_id
+  Future<chopper.Response<PurchaseStatusResponse>>
+  apiV1CampaignsPurchasesUserCampaignTicketIdGet({
+    required String? userCampaignTicketId,
+  }) {
+    generatedMapping.putIfAbsent(
+      PurchaseStatusResponse,
+      () => PurchaseStatusResponse.fromJsonFactory,
+    );
+
+    return _apiV1CampaignsPurchasesUserCampaignTicketIdGet(
+      userCampaignTicketId: userCampaignTicketId,
+    );
+  }
+
+  ///Api Get Purchase Status
+  ///@param user_campaign_ticket_id
+  @GET(path: '/api/v1/campaigns/purchases/{user_campaign_ticket_id}')
+  Future<chopper.Response<PurchaseStatusResponse>>
+  _apiV1CampaignsPurchasesUserCampaignTicketIdGet({
+    @Path('user_campaign_ticket_id') required String? userCampaignTicketId,
+  });
+
+  ///Api Cancel Purchase
+  ///@param user_campaign_ticket_id
+  Future<chopper.Response>
+  apiV1CampaignsPurchasesUserCampaignTicketIdCancelPost({
+    required String? userCampaignTicketId,
+  }) {
+    return _apiV1CampaignsPurchasesUserCampaignTicketIdCancelPost(
+      userCampaignTicketId: userCampaignTicketId,
+    );
+  }
+
+  ///Api Cancel Purchase
+  ///@param user_campaign_ticket_id
+  @POST(
+    path: '/api/v1/campaigns/purchases/{user_campaign_ticket_id}/cancel',
+    optionalBody: true,
+  )
+  Future<chopper.Response>
+  _apiV1CampaignsPurchasesUserCampaignTicketIdCancelPost({
+    @Path('user_campaign_ticket_id') required String? userCampaignTicketId,
+  });
+
   ///Get Current User Wallet
   Future<chopper.Response<Wallet>> apiV1WalletsGet() {
     generatedMapping.putIfAbsent(Wallet, () => Wallet.fromJsonFactory);
@@ -766,6 +878,21 @@ abstract class Walkwingapi extends ChopperService {
   Future<chopper.Response<UserCampaignProgressPublicView>>
   _apiV1CampaignsCampaignIdUserCampaignProgressGet({
     @Path('campaign_id') required String? campaignId,
+  });
+
+  ///Stripe Webhook
+  ///@param stripe-signature
+  Future<chopper.Response> apiV1StripeWebhookPost({String? stripeSignature}) {
+    return _apiV1StripeWebhookPost(
+      stripeSignature: stripeSignature?.toString(),
+    );
+  }
+
+  ///Stripe Webhook
+  ///@param stripe-signature
+  @POST(path: '/api/v1/stripe/webhook', optionalBody: true)
+  Future<chopper.Response> _apiV1StripeWebhookPost({
+    @Header('stripe-signature') String? stripeSignature,
   });
 
   ///Get Introductions
@@ -12469,6 +12596,114 @@ extension $CreatePopupExtension on CreatePopup {
 }
 
 @JsonSerializable(explicitToJson: true)
+class CreatePurchaseResponse {
+  const CreatePurchaseResponse({
+    required this.userCampaignTicketId,
+    required this.paymentTransactionId,
+    required this.status,
+    required this.amount,
+    required this.currency,
+  });
+
+  factory CreatePurchaseResponse.fromJson(Map<String, dynamic> json) =>
+      _$CreatePurchaseResponseFromJson(json);
+
+  static const toJsonFactory = _$CreatePurchaseResponseToJson;
+  Map<String, dynamic> toJson() => _$CreatePurchaseResponseToJson(this);
+
+  @JsonKey(name: 'user_campaign_ticket_id')
+  final String userCampaignTicketId;
+  @JsonKey(name: 'payment_transaction_id')
+  final String paymentTransactionId;
+  @JsonKey(
+    name: 'status',
+    toJson: createPurchaseResponseStatusToJson,
+    fromJson: createPurchaseResponseStatusFromJson,
+  )
+  final enums.CreatePurchaseResponseStatus status;
+  @JsonKey(name: 'amount')
+  final int amount;
+  @JsonKey(name: 'currency')
+  final String currency;
+  static const fromJsonFactory = _$CreatePurchaseResponseFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is CreatePurchaseResponse &&
+            (identical(other.userCampaignTicketId, userCampaignTicketId) ||
+                const DeepCollectionEquality().equals(
+                  other.userCampaignTicketId,
+                  userCampaignTicketId,
+                )) &&
+            (identical(other.paymentTransactionId, paymentTransactionId) ||
+                const DeepCollectionEquality().equals(
+                  other.paymentTransactionId,
+                  paymentTransactionId,
+                )) &&
+            (identical(other.status, status) ||
+                const DeepCollectionEquality().equals(other.status, status)) &&
+            (identical(other.amount, amount) ||
+                const DeepCollectionEquality().equals(other.amount, amount)) &&
+            (identical(other.currency, currency) ||
+                const DeepCollectionEquality().equals(
+                  other.currency,
+                  currency,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(userCampaignTicketId) ^
+      const DeepCollectionEquality().hash(paymentTransactionId) ^
+      const DeepCollectionEquality().hash(status) ^
+      const DeepCollectionEquality().hash(amount) ^
+      const DeepCollectionEquality().hash(currency) ^
+      runtimeType.hashCode;
+}
+
+extension $CreatePurchaseResponseExtension on CreatePurchaseResponse {
+  CreatePurchaseResponse copyWith({
+    String? userCampaignTicketId,
+    String? paymentTransactionId,
+    enums.CreatePurchaseResponseStatus? status,
+    int? amount,
+    String? currency,
+  }) {
+    return CreatePurchaseResponse(
+      userCampaignTicketId: userCampaignTicketId ?? this.userCampaignTicketId,
+      paymentTransactionId: paymentTransactionId ?? this.paymentTransactionId,
+      status: status ?? this.status,
+      amount: amount ?? this.amount,
+      currency: currency ?? this.currency,
+    );
+  }
+
+  CreatePurchaseResponse copyWithWrapped({
+    Wrapped<String>? userCampaignTicketId,
+    Wrapped<String>? paymentTransactionId,
+    Wrapped<enums.CreatePurchaseResponseStatus>? status,
+    Wrapped<int>? amount,
+    Wrapped<String>? currency,
+  }) {
+    return CreatePurchaseResponse(
+      userCampaignTicketId: (userCampaignTicketId != null
+          ? userCampaignTicketId.value
+          : this.userCampaignTicketId),
+      paymentTransactionId: (paymentTransactionId != null
+          ? paymentTransactionId.value
+          : this.paymentTransactionId),
+      status: (status != null ? status.value : this.status),
+      amount: (amount != null ? amount.value : this.amount),
+      currency: (currency != null ? currency.value : this.currency),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class CreateShopUserRole {
   const CreateShopUserRole({required this.role, required this.backOfficeUser});
 
@@ -12734,6 +12969,123 @@ extension $CreateStepTransactionExtension on CreateStepTransaction {
       sourceId: (sourceId != null ? sourceId.value : this.sourceId),
       startedDate: (startedDate != null ? startedDate.value : this.startedDate),
       endedDate: (endedDate != null ? endedDate.value : this.endedDate),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class CreateStripePaymentIntentResponse {
+  const CreateStripePaymentIntentResponse({
+    required this.publishableKey,
+    required this.customerId,
+    required this.ephemeralKeySecret,
+    required this.paymentIntentId,
+    required this.clientSecret,
+  });
+
+  factory CreateStripePaymentIntentResponse.fromJson(
+    Map<String, dynamic> json,
+  ) => _$CreateStripePaymentIntentResponseFromJson(json);
+
+  static const toJsonFactory = _$CreateStripePaymentIntentResponseToJson;
+  Map<String, dynamic> toJson() =>
+      _$CreateStripePaymentIntentResponseToJson(this);
+
+  @JsonKey(name: 'publishable_key')
+  final String publishableKey;
+  @JsonKey(name: 'customer_id')
+  final String customerId;
+  @JsonKey(name: 'ephemeral_key_secret')
+  final String ephemeralKeySecret;
+  @JsonKey(name: 'payment_intent_id')
+  final String paymentIntentId;
+  @JsonKey(name: 'client_secret')
+  final String clientSecret;
+  static const fromJsonFactory = _$CreateStripePaymentIntentResponseFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is CreateStripePaymentIntentResponse &&
+            (identical(other.publishableKey, publishableKey) ||
+                const DeepCollectionEquality().equals(
+                  other.publishableKey,
+                  publishableKey,
+                )) &&
+            (identical(other.customerId, customerId) ||
+                const DeepCollectionEquality().equals(
+                  other.customerId,
+                  customerId,
+                )) &&
+            (identical(other.ephemeralKeySecret, ephemeralKeySecret) ||
+                const DeepCollectionEquality().equals(
+                  other.ephemeralKeySecret,
+                  ephemeralKeySecret,
+                )) &&
+            (identical(other.paymentIntentId, paymentIntentId) ||
+                const DeepCollectionEquality().equals(
+                  other.paymentIntentId,
+                  paymentIntentId,
+                )) &&
+            (identical(other.clientSecret, clientSecret) ||
+                const DeepCollectionEquality().equals(
+                  other.clientSecret,
+                  clientSecret,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(publishableKey) ^
+      const DeepCollectionEquality().hash(customerId) ^
+      const DeepCollectionEquality().hash(ephemeralKeySecret) ^
+      const DeepCollectionEquality().hash(paymentIntentId) ^
+      const DeepCollectionEquality().hash(clientSecret) ^
+      runtimeType.hashCode;
+}
+
+extension $CreateStripePaymentIntentResponseExtension
+    on CreateStripePaymentIntentResponse {
+  CreateStripePaymentIntentResponse copyWith({
+    String? publishableKey,
+    String? customerId,
+    String? ephemeralKeySecret,
+    String? paymentIntentId,
+    String? clientSecret,
+  }) {
+    return CreateStripePaymentIntentResponse(
+      publishableKey: publishableKey ?? this.publishableKey,
+      customerId: customerId ?? this.customerId,
+      ephemeralKeySecret: ephemeralKeySecret ?? this.ephemeralKeySecret,
+      paymentIntentId: paymentIntentId ?? this.paymentIntentId,
+      clientSecret: clientSecret ?? this.clientSecret,
+    );
+  }
+
+  CreateStripePaymentIntentResponse copyWithWrapped({
+    Wrapped<String>? publishableKey,
+    Wrapped<String>? customerId,
+    Wrapped<String>? ephemeralKeySecret,
+    Wrapped<String>? paymentIntentId,
+    Wrapped<String>? clientSecret,
+  }) {
+    return CreateStripePaymentIntentResponse(
+      publishableKey: (publishableKey != null
+          ? publishableKey.value
+          : this.publishableKey),
+      customerId: (customerId != null ? customerId.value : this.customerId),
+      ephemeralKeySecret: (ephemeralKeySecret != null
+          ? ephemeralKeySecret.value
+          : this.ephemeralKeySecret),
+      paymentIntentId: (paymentIntentId != null
+          ? paymentIntentId.value
+          : this.paymentIntentId),
+      clientSecret: (clientSecret != null
+          ? clientSecret.value
+          : this.clientSecret),
     );
   }
 }
@@ -16897,6 +17249,85 @@ extension $PopupExtension on Popup {
       createdDate: (createdDate != null ? createdDate.value : this.createdDate),
       createdBy: (createdBy != null ? createdBy.value : this.createdBy),
       updatedBy: (updatedBy != null ? updatedBy.value : this.updatedBy),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class PurchaseStatusResponse {
+  const PurchaseStatusResponse({
+    required this.ticketStatus,
+    required this.paymentStatus,
+  });
+
+  factory PurchaseStatusResponse.fromJson(Map<String, dynamic> json) =>
+      _$PurchaseStatusResponseFromJson(json);
+
+  static const toJsonFactory = _$PurchaseStatusResponseToJson;
+  Map<String, dynamic> toJson() => _$PurchaseStatusResponseToJson(this);
+
+  @JsonKey(
+    name: 'ticket_status',
+    toJson: purchaseStatusResponseTicketStatusToJson,
+    fromJson: purchaseStatusResponseTicketStatusFromJson,
+  )
+  final enums.PurchaseStatusResponseTicketStatus ticketStatus;
+  @JsonKey(
+    name: 'payment_status',
+    toJson: purchaseStatusResponsePaymentStatusToJson,
+    fromJson: purchaseStatusResponsePaymentStatusFromJson,
+  )
+  final enums.PurchaseStatusResponsePaymentStatus paymentStatus;
+  static const fromJsonFactory = _$PurchaseStatusResponseFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is PurchaseStatusResponse &&
+            (identical(other.ticketStatus, ticketStatus) ||
+                const DeepCollectionEquality().equals(
+                  other.ticketStatus,
+                  ticketStatus,
+                )) &&
+            (identical(other.paymentStatus, paymentStatus) ||
+                const DeepCollectionEquality().equals(
+                  other.paymentStatus,
+                  paymentStatus,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(ticketStatus) ^
+      const DeepCollectionEquality().hash(paymentStatus) ^
+      runtimeType.hashCode;
+}
+
+extension $PurchaseStatusResponseExtension on PurchaseStatusResponse {
+  PurchaseStatusResponse copyWith({
+    enums.PurchaseStatusResponseTicketStatus? ticketStatus,
+    enums.PurchaseStatusResponsePaymentStatus? paymentStatus,
+  }) {
+    return PurchaseStatusResponse(
+      ticketStatus: ticketStatus ?? this.ticketStatus,
+      paymentStatus: paymentStatus ?? this.paymentStatus,
+    );
+  }
+
+  PurchaseStatusResponse copyWithWrapped({
+    Wrapped<enums.PurchaseStatusResponseTicketStatus>? ticketStatus,
+    Wrapped<enums.PurchaseStatusResponsePaymentStatus>? paymentStatus,
+  }) {
+    return PurchaseStatusResponse(
+      ticketStatus: (ticketStatus != null
+          ? ticketStatus.value
+          : this.ticketStatus),
+      paymentStatus: (paymentStatus != null
+          ? paymentStatus.value
+          : this.paymentStatus),
     );
   }
 }
@@ -25786,6 +26217,87 @@ List<enums.CreatePopupStatus>? createPopupStatusNullableListFromJson(
       .toList();
 }
 
+String? createPurchaseResponseStatusNullableToJson(
+  enums.CreatePurchaseResponseStatus? createPurchaseResponseStatus,
+) {
+  return createPurchaseResponseStatus?.value;
+}
+
+String? createPurchaseResponseStatusToJson(
+  enums.CreatePurchaseResponseStatus createPurchaseResponseStatus,
+) {
+  return createPurchaseResponseStatus.value;
+}
+
+enums.CreatePurchaseResponseStatus createPurchaseResponseStatusFromJson(
+  Object? createPurchaseResponseStatus, [
+  enums.CreatePurchaseResponseStatus? defaultValue,
+]) {
+  return enums.CreatePurchaseResponseStatus.values.firstWhereOrNull(
+        (e) => e.value == createPurchaseResponseStatus,
+      ) ??
+      defaultValue ??
+      enums.CreatePurchaseResponseStatus.swaggerGeneratedUnknown;
+}
+
+enums.CreatePurchaseResponseStatus?
+createPurchaseResponseStatusNullableFromJson(
+  Object? createPurchaseResponseStatus, [
+  enums.CreatePurchaseResponseStatus? defaultValue,
+]) {
+  if (createPurchaseResponseStatus == null) {
+    return null;
+  }
+  return enums.CreatePurchaseResponseStatus.values.firstWhereOrNull(
+        (e) => e.value == createPurchaseResponseStatus,
+      ) ??
+      defaultValue;
+}
+
+String createPurchaseResponseStatusExplodedListToJson(
+  List<enums.CreatePurchaseResponseStatus>? createPurchaseResponseStatus,
+) {
+  return createPurchaseResponseStatus?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> createPurchaseResponseStatusListToJson(
+  List<enums.CreatePurchaseResponseStatus>? createPurchaseResponseStatus,
+) {
+  if (createPurchaseResponseStatus == null) {
+    return [];
+  }
+
+  return createPurchaseResponseStatus.map((e) => e.value!).toList();
+}
+
+List<enums.CreatePurchaseResponseStatus>
+createPurchaseResponseStatusListFromJson(
+  List? createPurchaseResponseStatus, [
+  List<enums.CreatePurchaseResponseStatus>? defaultValue,
+]) {
+  if (createPurchaseResponseStatus == null) {
+    return defaultValue ?? [];
+  }
+
+  return createPurchaseResponseStatus
+      .map((e) => createPurchaseResponseStatusFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.CreatePurchaseResponseStatus>?
+createPurchaseResponseStatusNullableListFromJson(
+  List? createPurchaseResponseStatus, [
+  List<enums.CreatePurchaseResponseStatus>? defaultValue,
+]) {
+  if (createPurchaseResponseStatus == null) {
+    return defaultValue;
+  }
+
+  return createPurchaseResponseStatus
+      .map((e) => createPurchaseResponseStatusFromJson(e.toString()))
+      .toList();
+}
+
 String? createShopUserRoleRoleNullableToJson(
   enums.CreateShopUserRoleRole? createShopUserRoleRole,
 ) {
@@ -26958,6 +27470,177 @@ List<enums.PopupStatus>? popupStatusNullableListFromJson(
   }
 
   return popupStatus.map((e) => popupStatusFromJson(e.toString())).toList();
+}
+
+String? purchaseStatusResponseTicketStatusNullableToJson(
+  enums.PurchaseStatusResponseTicketStatus? purchaseStatusResponseTicketStatus,
+) {
+  return purchaseStatusResponseTicketStatus?.value;
+}
+
+String? purchaseStatusResponseTicketStatusToJson(
+  enums.PurchaseStatusResponseTicketStatus purchaseStatusResponseTicketStatus,
+) {
+  return purchaseStatusResponseTicketStatus.value;
+}
+
+enums.PurchaseStatusResponseTicketStatus
+purchaseStatusResponseTicketStatusFromJson(
+  Object? purchaseStatusResponseTicketStatus, [
+  enums.PurchaseStatusResponseTicketStatus? defaultValue,
+]) {
+  return enums.PurchaseStatusResponseTicketStatus.values.firstWhereOrNull(
+        (e) => e.value == purchaseStatusResponseTicketStatus,
+      ) ??
+      defaultValue ??
+      enums.PurchaseStatusResponseTicketStatus.swaggerGeneratedUnknown;
+}
+
+enums.PurchaseStatusResponseTicketStatus?
+purchaseStatusResponseTicketStatusNullableFromJson(
+  Object? purchaseStatusResponseTicketStatus, [
+  enums.PurchaseStatusResponseTicketStatus? defaultValue,
+]) {
+  if (purchaseStatusResponseTicketStatus == null) {
+    return null;
+  }
+  return enums.PurchaseStatusResponseTicketStatus.values.firstWhereOrNull(
+        (e) => e.value == purchaseStatusResponseTicketStatus,
+      ) ??
+      defaultValue;
+}
+
+String purchaseStatusResponseTicketStatusExplodedListToJson(
+  List<enums.PurchaseStatusResponseTicketStatus>?
+  purchaseStatusResponseTicketStatus,
+) {
+  return purchaseStatusResponseTicketStatus?.map((e) => e.value!).join(',') ??
+      '';
+}
+
+List<String> purchaseStatusResponseTicketStatusListToJson(
+  List<enums.PurchaseStatusResponseTicketStatus>?
+  purchaseStatusResponseTicketStatus,
+) {
+  if (purchaseStatusResponseTicketStatus == null) {
+    return [];
+  }
+
+  return purchaseStatusResponseTicketStatus.map((e) => e.value!).toList();
+}
+
+List<enums.PurchaseStatusResponseTicketStatus>
+purchaseStatusResponseTicketStatusListFromJson(
+  List? purchaseStatusResponseTicketStatus, [
+  List<enums.PurchaseStatusResponseTicketStatus>? defaultValue,
+]) {
+  if (purchaseStatusResponseTicketStatus == null) {
+    return defaultValue ?? [];
+  }
+
+  return purchaseStatusResponseTicketStatus
+      .map((e) => purchaseStatusResponseTicketStatusFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.PurchaseStatusResponseTicketStatus>?
+purchaseStatusResponseTicketStatusNullableListFromJson(
+  List? purchaseStatusResponseTicketStatus, [
+  List<enums.PurchaseStatusResponseTicketStatus>? defaultValue,
+]) {
+  if (purchaseStatusResponseTicketStatus == null) {
+    return defaultValue;
+  }
+
+  return purchaseStatusResponseTicketStatus
+      .map((e) => purchaseStatusResponseTicketStatusFromJson(e.toString()))
+      .toList();
+}
+
+String? purchaseStatusResponsePaymentStatusNullableToJson(
+  enums.PurchaseStatusResponsePaymentStatus?
+  purchaseStatusResponsePaymentStatus,
+) {
+  return purchaseStatusResponsePaymentStatus?.value;
+}
+
+String? purchaseStatusResponsePaymentStatusToJson(
+  enums.PurchaseStatusResponsePaymentStatus purchaseStatusResponsePaymentStatus,
+) {
+  return purchaseStatusResponsePaymentStatus.value;
+}
+
+enums.PurchaseStatusResponsePaymentStatus
+purchaseStatusResponsePaymentStatusFromJson(
+  Object? purchaseStatusResponsePaymentStatus, [
+  enums.PurchaseStatusResponsePaymentStatus? defaultValue,
+]) {
+  return enums.PurchaseStatusResponsePaymentStatus.values.firstWhereOrNull(
+        (e) => e.value == purchaseStatusResponsePaymentStatus,
+      ) ??
+      defaultValue ??
+      enums.PurchaseStatusResponsePaymentStatus.swaggerGeneratedUnknown;
+}
+
+enums.PurchaseStatusResponsePaymentStatus?
+purchaseStatusResponsePaymentStatusNullableFromJson(
+  Object? purchaseStatusResponsePaymentStatus, [
+  enums.PurchaseStatusResponsePaymentStatus? defaultValue,
+]) {
+  if (purchaseStatusResponsePaymentStatus == null) {
+    return null;
+  }
+  return enums.PurchaseStatusResponsePaymentStatus.values.firstWhereOrNull(
+        (e) => e.value == purchaseStatusResponsePaymentStatus,
+      ) ??
+      defaultValue;
+}
+
+String purchaseStatusResponsePaymentStatusExplodedListToJson(
+  List<enums.PurchaseStatusResponsePaymentStatus>?
+  purchaseStatusResponsePaymentStatus,
+) {
+  return purchaseStatusResponsePaymentStatus?.map((e) => e.value!).join(',') ??
+      '';
+}
+
+List<String> purchaseStatusResponsePaymentStatusListToJson(
+  List<enums.PurchaseStatusResponsePaymentStatus>?
+  purchaseStatusResponsePaymentStatus,
+) {
+  if (purchaseStatusResponsePaymentStatus == null) {
+    return [];
+  }
+
+  return purchaseStatusResponsePaymentStatus.map((e) => e.value!).toList();
+}
+
+List<enums.PurchaseStatusResponsePaymentStatus>
+purchaseStatusResponsePaymentStatusListFromJson(
+  List? purchaseStatusResponsePaymentStatus, [
+  List<enums.PurchaseStatusResponsePaymentStatus>? defaultValue,
+]) {
+  if (purchaseStatusResponsePaymentStatus == null) {
+    return defaultValue ?? [];
+  }
+
+  return purchaseStatusResponsePaymentStatus
+      .map((e) => purchaseStatusResponsePaymentStatusFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.PurchaseStatusResponsePaymentStatus>?
+purchaseStatusResponsePaymentStatusNullableListFromJson(
+  List? purchaseStatusResponsePaymentStatus, [
+  List<enums.PurchaseStatusResponsePaymentStatus>? defaultValue,
+]) {
+  if (purchaseStatusResponsePaymentStatus == null) {
+    return defaultValue;
+  }
+
+  return purchaseStatusResponsePaymentStatus
+      .map((e) => purchaseStatusResponsePaymentStatusFromJson(e.toString()))
+      .toList();
 }
 
 String? redeemInfoMethodNullableToJson(

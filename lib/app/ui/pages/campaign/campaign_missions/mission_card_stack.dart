@@ -468,7 +468,7 @@ class _LocationPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final address = location.address?.getLocalizedName();
+    final address = location.address;
     return Container(
       height: 84,
       decoration: BoxDecoration(
@@ -503,7 +503,7 @@ class _LocationPanel extends StatelessWidget {
               children: [
                 if (address != null && address.isNotEmpty)
                   Text(
-                    address ?? '',
+                    address,
                     style: const TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,

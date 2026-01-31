@@ -171,6 +171,72 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
+  Future<Response<CreatePurchaseResponse>>
+      _apiV1CampaignsCampaignIdTicketsCampaignTicketIdPurchasePost({
+    required String? campaignId,
+    required String? campaignTicketId,
+    String? xIdempotencyKey,
+  }) {
+    final Uri $url = Uri.parse(
+        '/api/v1/campaigns/${campaignId}/tickets/${campaignTicketId}/purchase');
+    final Map<String, String> $headers = {
+      if (xIdempotencyKey != null) 'X-Idempotency-Key': xIdempotencyKey,
+    };
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      headers: $headers,
+    );
+    return client
+        .send<CreatePurchaseResponse, CreatePurchaseResponse>($request);
+  }
+
+  @override
+  Future<Response<CreateStripePaymentIntentResponse>>
+      _apiV1CampaignsPaymentTransactionsTxIdStripePaymentIntentPost(
+          {required String? txId}) {
+    final Uri $url = Uri.parse(
+        '/api/v1/campaigns/payment-transactions/${txId}/stripe/payment-intent');
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<CreateStripePaymentIntentResponse,
+        CreateStripePaymentIntentResponse>($request);
+  }
+
+  @override
+  Future<Response<PurchaseStatusResponse>>
+      _apiV1CampaignsPurchasesUserCampaignTicketIdGet(
+          {required String? userCampaignTicketId}) {
+    final Uri $url =
+        Uri.parse('/api/v1/campaigns/purchases/${userCampaignTicketId}');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+    );
+    return client
+        .send<PurchaseStatusResponse, PurchaseStatusResponse>($request);
+  }
+
+  @override
+  Future<Response<dynamic>>
+      _apiV1CampaignsPurchasesUserCampaignTicketIdCancelPost(
+          {required String? userCampaignTicketId}) {
+    final Uri $url =
+        Uri.parse('/api/v1/campaigns/purchases/${userCampaignTicketId}/cancel');
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<dynamic, dynamic>($request);
+  }
+
+  @override
   Future<Response<Wallet>> _apiV1WalletsGet() {
     final Uri $url = Uri.parse('/api/v1/wallets');
     final Request $request = Request(
@@ -524,6 +590,21 @@ final class _$Walkwingapi extends Walkwingapi {
     );
     return client.send<UserCampaignProgressPublicView,
         UserCampaignProgressPublicView>($request);
+  }
+
+  @override
+  Future<Response<dynamic>> _apiV1StripeWebhookPost({String? stripeSignature}) {
+    final Uri $url = Uri.parse('/api/v1/stripe/webhook');
+    final Map<String, String> $headers = {
+      if (stripeSignature != null) 'stripe-signature': stripeSignature,
+    };
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      headers: $headers,
+    );
+    return client.send<dynamic, dynamic>($request);
   }
 
   @override

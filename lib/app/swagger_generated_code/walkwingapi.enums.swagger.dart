@@ -473,6 +473,22 @@ enum CreatePopupStatus {
   const CreatePopupStatus(this.value);
 }
 
+enum CreatePurchaseResponseStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('pending')
+  pending('pending'),
+  @JsonValue('active')
+  active('active'),
+  @JsonValue('cancelled')
+  cancelled('cancelled');
+
+  final String? value;
+
+  const CreatePurchaseResponseStatus(this.value);
+}
+
 enum CreateShopUserRoleRole {
   @JsonValue(null)
   swaggerGeneratedUnknown(null),
@@ -695,6 +711,40 @@ enum PopupStatus {
   final String? value;
 
   const PopupStatus(this.value);
+}
+
+enum PurchaseStatusResponseTicketStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('pending')
+  pending('pending'),
+  @JsonValue('active')
+  active('active'),
+  @JsonValue('cancelled')
+  cancelled('cancelled');
+
+  final String? value;
+
+  const PurchaseStatusResponseTicketStatus(this.value);
+}
+
+enum PurchaseStatusResponsePaymentStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('pending')
+  pending('pending'),
+  @JsonValue('success')
+  success('success'),
+  @JsonValue('failed')
+  failed('failed'),
+  @JsonValue('refunded')
+  refunded('refunded');
+
+  final String? value;
+
+  const PurchaseStatusResponsePaymentStatus(this.value);
 }
 
 enum RedeemInfoMethod {
