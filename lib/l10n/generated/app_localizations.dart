@@ -1677,6 +1677,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No transaction history found'**
   String get noTransactionHistory;
+
+  /// Message when all past points have been claimed
+  ///
+  /// In en, this message translates to:
+  /// **'All points claimed! No past items to claim.'**
+  String get allPointsClaimed;
 }
 
 class _AppLocalizationsDelegate

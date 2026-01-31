@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/coin_history_controller.dart';
-
+import 'package:walkwing/app/controllers/missed_points_controller.dart';
+import 'package:walkwing/app/ui/theme/new_theme.dart';
 import 'package:walkwing/app/ui/widgets/button.dart';
 import 'package:walkwing/app/ui/widgets/wallet_transaction_item.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:intl/intl.dart';
-
 import 'package:walkwing/l10n/generated/app_localizations.dart';
-import 'package:walkwing/app/ui/theme/new_theme.dart';
 
 class CoinHistoryPage extends GetView<CoinHistoryController> {
   const CoinHistoryPage({super.key});
@@ -28,8 +27,9 @@ class CoinHistoryPage extends GetView<CoinHistoryController> {
         toolbarHeight: 64,
         leadingWidth: 64,
         leading: Center(
-          child: GestureDetector(
+          child: InkWell(
             onTap: () => Get.back(),
+            borderRadius: BorderRadius.circular(12),
             child: Container(
               height: 40,
               width: 40,
@@ -102,92 +102,136 @@ class CoinHistoryPage extends GetView<CoinHistoryController> {
                       padding: const EdgeInsets.only(bottom: 24),
                       children: [
                         // Missed Claims Section
-                        if (controller.missedClaimItems.isNotEmpty)
-                          Container(
-                            decoration: BoxDecoration(
-                              color: WalkWingTheme.warningSurface,
-                              borderRadius: BorderRadius.circular(16),
-                              border: Border.all(
-                                color: WalkWingTheme.warningBorder,
-                                width: 1,
+                        Builder(
+                          builder: (context) {
+                            final claimableDays =
+                                controller.claimableMissedDays;
+                            final daysCount = claimableDays.length;
+
+                            // Show message if no claimable days
+                            if (daysCount == 0) {
+                              return Container(
+                                width: double.infinity,
+                                padding: const EdgeInsets.all(16),
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFF1F1F1F),
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                                child: Row(
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.all(8),
+                                      decoration: BoxDecoration(
+                                        color: Colors.green.withOpacity(0.2),
+                                        borderRadius: BorderRadius.circular(50),
+                                      ),
+                                      child: const Icon(
+                                        Icons.check_circle_rounded,
+                                        color: Colors.green,
+                                        size: 20,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: Text(
+                                        l10n.allPointsClaimed,
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              );
+                            }
+
+                            // Show claimable days list
+                            return Container(
+                              decoration: BoxDecoration(
+                                color: WalkWingTheme.warningSurface,
+                                borderRadius: BorderRadius.circular(16),
+                                border: Border.all(
+                                  color: WalkWingTheme.warningBorder,
+                                  width: 1,
+                                ),
                               ),
-                            ),
-                            child: Column(
-                              children: [
-                                // Header
-                                Padding(
-                                  padding: const EdgeInsets.all(16),
-                                  child: Row(
-                                    children: [
-                                      Container(
-                                        padding: const EdgeInsets.all(8),
-                                        decoration: BoxDecoration(
-                                          color: WalkWingTheme.warningContainer,
-                                          borderRadius:
-                                              BorderRadius.circular(50),
+                              child: Column(
+                                children: [
+                                  // Header
+                                  Padding(
+                                    padding: const EdgeInsets.all(16),
+                                    child: Row(
+                                      children: [
+                                        Container(
+                                          padding: const EdgeInsets.all(8),
+                                          decoration: BoxDecoration(
+                                            color:
+                                                WalkWingTheme.warningContainer,
+                                            borderRadius:
+                                                BorderRadius.circular(50),
+                                          ),
+                                          child: const Icon(
+                                            Icons.warning_rounded,
+                                            color: WalkWingTheme.warning,
+                                            size: 20,
+                                          ),
                                         ),
-                                        child: const Icon(
-                                          Icons.warning_rounded,
-                                          color: WalkWingTheme.warning,
-                                          size: 20,
-                                        ),
-                                      ),
-                                      const SizedBox(width: 12),
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              '${l10n.unclaimedItems} (3 ${l10n.daysAgo})',
-                                              style: const TextStyle(
-                                                color: Colors.white,
-                                                fontSize: 15,
-                                                fontWeight: FontWeight.w700,
+                                        const SizedBox(width: 12),
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                '${l10n.unclaimedItems} ($daysCount ${l10n.daysAgo})',
+                                                style: const TextStyle(
+                                                  color: Colors.white,
+                                                  fontSize: 15,
+                                                  fontWeight: FontWeight.w700,
+                                                ),
                                               ),
-                                            ),
-                                            const SizedBox(height: 4),
-                                            Text(
-                                              l10n.claimBackRate,
-                                              style: TextStyle(
-                                                color: Colors.grey[500],
-                                                fontSize: 12,
+                                              const SizedBox(height: 4),
+                                              Text(
+                                                l10n.claimBackRate,
+                                                style: TextStyle(
+                                                  color: Colors.grey[500],
+                                                  fontSize: 12,
+                                                ),
                                               ),
-                                            ),
-                                          ],
+                                            ],
+                                          ),
                                         ),
-                                      ),
-                                    ],
+                                      ],
+                                    ),
                                   ),
-                                ),
 
-                                ListView.separated(
-                                  shrinkWrap: true,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  itemCount: controller.missedClaimItems.length,
-                                  separatorBuilder: (context, index) =>
-                                      const SizedBox(height: 4),
-                                  padding:
-                                      const EdgeInsets.fromLTRB(12, 0, 12, 12),
-                                  itemBuilder: (context, index) {
-                                    final item =
-                                        controller.missedClaimItems[index];
-                                    return _MissedClaimItemWidget(
-                                      item: item,
-                                      onClaim: () {
-                                        // Mock claim action
-                                        item['isClaimed'] = true;
-                                        controller.missedClaimItems.refresh();
-                                      },
-                                    );
-                                  },
-                                ),
-                              ],
-                            ),
-                          ),
+                                  ListView.separated(
+                                    shrinkWrap: true,
+                                    physics:
+                                        const NeverScrollableScrollPhysics(),
+                                    itemCount: claimableDays.length,
+                                    separatorBuilder: (context, index) =>
+                                        const SizedBox(height: 4),
+                                    padding: const EdgeInsets.fromLTRB(
+                                        12, 0, 12, 12),
+                                    itemBuilder: (context, index) {
+                                      final item = claimableDays[index];
+                                      return _MissedClaimItemWidget(
+                                        item: item,
+                                        onClaim: () =>
+                                            controller.claimMissedDay(item),
+                                      );
+                                    },
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                        ),
 
-                        if (controller.missedClaimItems.isNotEmpty)
-                          const SizedBox(height: 24),
+                        const SizedBox(height: 24),
 
                         // Coin Type Toggle (WW Coins / Carbon Coins)
                         Container(
@@ -272,25 +316,27 @@ class _MissedClaimItemWidget extends StatelessWidget {
     required this.onClaim,
   });
 
-  final Map<String, dynamic> item;
+  final StepTransactions item;
   final VoidCallback onClaim;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     // Extract values
-    final date = item['date'] as DateTime;
+    final date = item.date;
     final formattedDate = DateFormat('d MMM yyyy').format(date);
 
-    final steps = item['steps'] as int;
+    final steps = item.steps;
     final stepsText = '${NumberFormat('#,###').format(steps)} ${l10n.steps}';
 
-    final daysAgo = item['daysAgo'] as int;
+    final now = DateTime.now();
+    final daysAgo = now.difference(date).inDays;
     final daysAgoText = '$daysAgo ${l10n.daysAgo}';
 
-    final wwCoins = item['wwCoins'] as int;
-    final carbonCoins = item['carbonCoins'] as int;
-    final isClaimed = item['isClaimed'] as bool;
+    final wwCoins = item.points;
+    final carbonCoins = 0; // TODO: calculate carbon coins
+    final isClaimed = item.claimed;
+    final canClaim = item.canClaim;
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -365,7 +411,7 @@ class _MissedClaimItemWidget extends StatelessWidget {
               ],
             ),
           ),
-          if (!isClaimed)
+          if (!isClaimed && canClaim)
             SizedBox(
               height: 36,
               child: ElevatedButton(
@@ -390,7 +436,7 @@ class _MissedClaimItemWidget extends StatelessWidget {
                 ),
               ),
             )
-          else
+          else if (isClaimed)
             Container(
               padding: const EdgeInsets.symmetric(
                 horizontal: 16,
@@ -408,7 +454,9 @@ class _MissedClaimItemWidget extends StatelessWidget {
                   fontWeight: FontWeight.bold,
                 ),
               ),
-            ),
+            )
+          else
+            const SizedBox.shrink(),
         ],
       ),
     );

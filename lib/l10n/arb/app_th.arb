@@ -1093,5 +1093,9 @@
   "noTransactionHistory": "ไม่พบประวัติรายการ",
   "@noTransactionHistory": {
     "description": "Empty state for transaction history"
+  },
+  "allPointsClaimed": "คุณได้รับคะแนนครบแล้ว! ไม่มีรายการย้อนหลังที่ต้องเคลม",
+  "@allPointsClaimed": {
+    "description": "Message when all past points have been claimed"
   }
 }

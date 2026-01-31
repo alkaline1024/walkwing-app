@@ -822,4 +822,8 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get noTransactionHistory => 'ไม่พบประวัติรายการ';
+
+  @override
+  String get allPointsClaimed =>
+      'คุณได้รับคะแนนครบแล้ว! ไม่มีรายการย้อนหลังที่ต้องเคลม';
 }

@@ -1073,5 +1073,9 @@
   "noTransactionHistory": "No transaction history found",
   "@noTransactionHistory": {
     "description": "Empty state for transaction history"
+  },
+  "allPointsClaimed": "All points claimed! No past items to claim.",
+  "@allPointsClaimed": {
+    "description": "Message when all past points have been claimed"
   }
 }

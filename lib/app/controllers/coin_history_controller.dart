@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:walkwing/app/controllers/missed_points_controller.dart';
 
 
 import 'package:walkwing/app/data/repositories/user_repository.dart';
@@ -11,10 +12,12 @@ class CoinHistoryController extends GetxController {
   CoinHistoryController({
     required this.walletRepository,
     required this.userRepository,
+    required this.missedPointsController,
   });
 
   final WalletRepository walletRepository;
   final UserRepository userRepository;
+  final MissedPointsController missedPointsController;
 
   // Tab indices
   final RxInt selectedMainTab = 0.obs; // 0 = ประวัติเหรียญ, 1 = ประวัติสถิติ
@@ -26,33 +29,10 @@ class CoinHistoryController extends GetxController {
   // Transactions
   final RxList<WalletTransaction> transactions = <WalletTransaction>[].obs;
 
-  final RxList<Map<String, dynamic>> missedClaimItems = <Map<String, dynamic>>[
-    {
-      'date': DateTime(2026, 1, 29),
-      'steps': 6126,
-      'daysAgo': 1,
-      'wwCoins': 306,
-      'carbonCoins': 153,
-      'isClaimed': false,
-    },
-    {
-      'date': DateTime(2026, 1, 28),
-      'steps': 6664,
-      'daysAgo': 2,
-      'wwCoins': 333,
-      'carbonCoins': 166,
-      'isClaimed': false,
-    },
-    {
-      'date': DateTime(2026, 1, 27),
-      'steps': 8581,
-      'daysAgo': 3,
-      'wwCoins': 429,
-      'carbonCoins': 214,
-      'isClaimed': false,
-    },
-  ].obs;
-  
+  /// Returns only missed days that can still be claimed
+  List<StepTransactions> get claimableMissedDays =>
+      missedPointsController.missedDays.where((day) => day.canClaim).toList();
+
   @override
   void onInit() {
     super.onInit();
@@ -62,6 +42,17 @@ class CoinHistoryController extends GetxController {
 
     // Load transactions
     _fetchWalletTransactions();
+    _fetchMissedDays();
+  }
+
+  Future<void> _fetchMissedDays() async {
+    await missedPointsController.fetchMissedDays();
+  }
+
+  Future<void> claimMissedDay(StepTransactions day) async {
+    await missedPointsController.claimDay(day);
+    // Refresh wallet balance after claiming
+    await _fetchWalletTransactions();
   }
 
   Future<void> _fetchWalletTransactions() async {

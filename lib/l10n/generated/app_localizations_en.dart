@@ -836,4 +836,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noTransactionHistory => 'No transaction history found';
+
+  @override
+  String get allPointsClaimed => 'All points claimed! No past items to claim.';
 }

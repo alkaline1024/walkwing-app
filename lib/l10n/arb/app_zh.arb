@@ -1121,5 +1121,9 @@
   "noTransactionHistory": "暂无交易记录",
   "@noTransactionHistory": {
     "description": "Empty state for transaction history"
+  },
+  "allPointsClaimed": "积分已全部领取！没有需要补领的项目。",
+  "@allPointsClaimed": {
+    "description": "Message when all past points have been claimed"
   }
 }

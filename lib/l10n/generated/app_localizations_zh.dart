@@ -812,4 +812,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get noTransactionHistory => '暂无交易记录';
+
+  @override
+  String get allPointsClaimed => '积分已全部领取！没有需要补领的项目。';
 }
