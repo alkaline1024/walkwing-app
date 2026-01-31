@@ -175,7 +175,7 @@ class TabButton extends StatelessWidget {
             if (icon != null) ...[
               Icon(
                 icon,
-                size: 20,
+                size: 24,
                 color: contentColor,
               ),
               SizedBox(
