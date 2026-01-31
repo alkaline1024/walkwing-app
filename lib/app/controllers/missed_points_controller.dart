@@ -64,6 +64,7 @@ class MissedPointsController extends GetxController {
             canClaim: false,
             claimed: true,
             points: 0,
+            carbonPoints: 0.0,
           ),
         );
         continue;
@@ -85,6 +86,7 @@ class MissedPointsController extends GetxController {
             canClaim: false,
             claimed: false,
             points: 0,
+            carbonPoints: 0.0,
           ),
         );
         continue;
@@ -101,21 +103,29 @@ class MissedPointsController extends GetxController {
       };
 
       final unclaimedSteps = healthSteps - claimedSteps;
-      // divide by 2 for missed days
+      // divide by 2 for missed days (50% reduction)
       final unclaimedPoints =
           WalkwingCalculator.calculateWWPoints(unclaimedSteps) ~/ 2;
+      // Calculate carbon points with 50% reduction for backdated claims
+      final unclaimedCarbonPoints =
+          WalkwingCalculator.calculateCarbonPointsFromSteps(unclaimedSteps) / 2;
       final canClaim = unclaimedPoints > 0;
       final claimed = unclaimedPoints <= 0;
       var points = 0;
+      var carbonPoints = 0.0;
       if (canClaim) {
         points = unclaimedPoints;
+        carbonPoints = unclaimedCarbonPoints;
       } else {
         points = WalkwingCalculator.calculateWWPoints(healthSteps) ~/ 2;
+        carbonPoints =
+            WalkwingCalculator.calculateCarbonPointsFromSteps(healthSteps) / 2;
       }
       logger.d('Day start: ${DateFormat('yyyy-MM-dd').format(start)} '
           ', end: ${DateFormat('yyyy-MM-dd').format(end)} '
           'health=$healthSteps, claimedSteps=$claimedSteps, '
           'unclaimedPoints=$unclaimedPoints, '
+          'unclaimedCarbonPoints=$unclaimedCarbonPoints, '
           'unclaimedSteps=$unclaimedSteps, '
           'canClaim=$canClaim, claimed=$claimed');
 
@@ -127,6 +137,7 @@ class MissedPointsController extends GetxController {
           canClaim: canClaim,
           claimed: claimed,
           points: points,
+          carbonPoints: carbonPoints,
         ),
       );
     }
@@ -229,6 +240,7 @@ class StepTransactions {
     required this.canClaim,
     required this.claimed,
     required this.points,
+    required this.carbonPoints,
   });
 
   final DateTime date;
@@ -237,4 +249,5 @@ class StepTransactions {
   bool canClaim;
   bool claimed;
   final int points;
+  final double carbonPoints;
 }

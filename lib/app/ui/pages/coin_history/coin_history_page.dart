@@ -7,6 +7,7 @@ import 'package:walkwing/app/controllers/missed_points_controller.dart';
 import 'package:walkwing/app/ui/theme/new_theme.dart';
 import 'package:walkwing/app/ui/widgets/button.dart';
 import 'package:walkwing/app/ui/widgets/wallet_transaction_item.dart';
+import 'package:walkwing/app/utils/number_utis.dart';
 import 'package:walkwing/l10n/generated/app_localizations.dart';
 
 class CoinHistoryPage extends GetView<CoinHistoryController> {
@@ -334,7 +335,7 @@ class _MissedClaimItemWidget extends StatelessWidget {
     final daysAgoText = '$daysAgo ${l10n.daysAgo}';
 
     final wwCoins = item.points;
-    final carbonCoins = 0; // TODO: calculate carbon coins
+    final carbonCoins = formatCarbonPoint(item.carbonPoints);
     final isClaimed = item.claimed;
     final canClaim = item.canClaim;
 
