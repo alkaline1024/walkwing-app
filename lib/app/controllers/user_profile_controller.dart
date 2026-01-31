@@ -315,7 +315,7 @@ class UserProfileController extends GetxController {
   }
 
   void navigateToHistory() {
-    Get.toNamed(AppRoutes.HISTORY);
+    Get.toNamed(AppRoutes.COIN_HISTORY);
   }
 
   void navigateToCollectionBag() {
