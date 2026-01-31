@@ -1097,5 +1097,22 @@
   "allPointsClaimed": "คุณได้รับคะแนนครบแล้ว! ไม่มีรายการย้อนหลังที่ต้องเคลม",
   "@allPointsClaimed": {
     "description": "Message when all past points have been claimed"
+  },
+
+  "reduceCarbon": "ลดคาร์บอน",
+  "@reduceCarbon": {
+    "description": "Reduce Carbon stat type"
+  },
+  "burnCalories": "เผาผลาญแคลอรี่",
+  "@burnCalories": {
+    "description": "Burn Calories stat type"
+  },
+  "week": "สัปดาห์",
+  "@week": {
+    "description": "Week time period"
+  },
+  "month": "เดือน",
+  "@month": {
+    "description": "Month time period"
   }
 }

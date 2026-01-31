@@ -17,6 +17,7 @@ import 'package:walkwing/app/bindings/otp_binding.dart';
 import 'package:walkwing/app/bindings/payment_binding.dart';
 import 'package:walkwing/app/bindings/pdf_binding.dart';
 import 'package:walkwing/app/bindings/shop_binding.dart';
+import 'package:walkwing/app/bindings/stats_history_binding.dart';
 import 'package:walkwing/app/bindings/terms_and_condition_binding.dart';
 import 'package:walkwing/app/bindings/user_profile_binding.dart';
 import 'package:walkwing/app/controllers/pdf_from_url_controller.dart';
@@ -38,6 +39,7 @@ import 'package:walkwing/app/ui/pages/challenge/challenge_leaderboard_page.dart'
 import 'package:walkwing/app/ui/pages/challenge/challenge_page.dart';
 import 'package:walkwing/app/ui/pages/challenge/select_team_page.dart';
 import 'package:walkwing/app/ui/pages/coin_history/coin_history_page.dart';
+import 'package:walkwing/app/ui/pages/stats_history/stats_history_page.dart';
 import 'package:walkwing/app/ui/pages/counter/counter_page.dart';
 import 'package:walkwing/app/ui/pages/gashapon/gashapon_machine_detail_page.dart';
 import 'package:walkwing/app/ui/pages/gashapon/gashapon_machines_page.dart';
@@ -302,6 +304,13 @@ class AppPages {
       name: AppRoutes.COIN_HISTORY,
       page: () => const CoinHistoryPage(),
       binding: CoinHistoryBinding(),
+      middlewares: [AuthGuard()],
+      transition: _defaultTransition,
+    ),
+    GetPage(
+      name: AppRoutes.STATS_HISTORY,
+      page: () => const StatsHistoryPage(),
+      binding: StatsHistoryBinding(),
       middlewares: [AuthGuard()],
       transition: _defaultTransition,
     ),

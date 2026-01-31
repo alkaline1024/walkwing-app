@@ -775,7 +775,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get statsHistory => '统计记录';
 
   @override
-  String get coinAndStatsHistory => '硬币与统计记录';
+  String get coinAndStatsHistory => '金币历史与统计';
 
   @override
   String get transactionMintStep => '步行积累';
@@ -815,4 +815,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get allPointsClaimed => '积分已全部领取！没有需要补领的项目。';
+
+  @override
+  String get reduceCarbon => '减少碳排放';
+
+  @override
+  String get burnCalories => '燃烧卡路里';
+
+  @override
+  String get week => '周';
+
+  @override
+  String get month => '月';
 }

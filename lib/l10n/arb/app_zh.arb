@@ -1070,7 +1070,7 @@
   "@statsHistory": {
     "description": "Stats history tab label"
   },
-  "coinAndStatsHistory": "硬币与统计记录",
+  "coinAndStatsHistory": "金币历史与统计",
   "@coinAndStatsHistory": {
     "description": "Page title for coin and stats history"
   },
@@ -1125,5 +1125,22 @@
   "allPointsClaimed": "积分已全部领取！没有需要补领的项目。",
   "@allPointsClaimed": {
     "description": "Message when all past points have been claimed"
+  },
+
+  "reduceCarbon": "减少碳排放",
+  "@reduceCarbon": {
+    "description": "Reduce Carbon stat type"
+  },
+  "burnCalories": "燃烧卡路里",
+  "@burnCalories": {
+    "description": "Burn Calories stat type"
+  },
+  "week": "周",
+  "@week": {
+    "description": "Week time period"
+  },
+  "month": "月",
+  "@month": {
+    "description": "Month time period"
   }
 }

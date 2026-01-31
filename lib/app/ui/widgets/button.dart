@@ -130,6 +130,7 @@ class TabButton extends StatelessWidget {
     required this.isSelected,
     required this.onTap,
     this.isOutlined = false,
+    this.direction = Axis.vertical,
   });
 
   final IconData? icon;
@@ -137,6 +138,7 @@ class TabButton extends StatelessWidget {
   final bool isSelected;
   final VoidCallback onTap;
   final bool isOutlined;
+  final Axis direction;
 
   @override
   Widget build(BuildContext context) {
@@ -157,7 +159,7 @@ class TabButton extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        height: icon == null ? 40 : 60,
+        height: direction == Axis.vertical ? (icon == null ? 40 : 60) : 48,
         decoration: BoxDecoration(
           color: backgroundColor,
           borderRadius: BorderRadius.circular(12),
@@ -166,7 +168,8 @@ class TabButton extends StatelessWidget {
               width: isSelected ? 1.5 : 1.0,
           ) : null,
         ),
-        child: Column(
+        child: Flex(
+          direction: direction,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             if (icon != null) ...[
@@ -175,7 +178,10 @@ class TabButton extends StatelessWidget {
                 size: 20,
                 color: contentColor,
               ),
-              const SizedBox(width: 8),
+              SizedBox(
+                width: direction == Axis.horizontal ? 8 : 0,
+                height: direction == Axis.vertical ? 8 : 0,
+              ),
             ],
             Text(
               label,

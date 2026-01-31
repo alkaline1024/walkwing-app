@@ -183,6 +183,38 @@ class HealthRepository {
     }
   }
 
+  /// Fetch all step transactions for a given date range
+  Future<Result<List<StepTransaction>>> fetchStepTransactions({
+    required String healthTrackerId,
+    required DateTime start,
+    required DateTime end,
+  }) async {
+    logger.t(
+      'Fetching step transactions for health tracker: $healthTrackerId from ${start.toIso8601String().split('T').first} to ${end.toIso8601String().split('T').first}',
+    );
+
+    final allTransactionsResult =
+        await PaginationUtils.fetchAllPages<StepTransaction>(
+      fetchPage: (page, size) =>
+          _api.apiV1HealthsHealthTrackerIdTransactionsGet(
+        healthTrackerId: healthTrackerId,
+        startedDate: start.toIso8601String().split('T').first,
+        endedDate: end.toIso8601String().split('T').first,
+        page: page,
+        size: size,
+      ),
+      extractItems: (response) {
+        final body = response.body;
+        if (body is CustomizedPageStepTransaction) {
+          return body.items;
+        }
+        return <StepTransaction>[];
+      },
+    );
+
+    return allTransactionsResult;
+  }
+
   /// Calculate unclaimed steps available for claiming today
   Future<Result<int>> calculateUnclaimedSteps({
     required String healthTrackerId,

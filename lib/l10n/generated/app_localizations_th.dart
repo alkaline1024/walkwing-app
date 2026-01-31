@@ -826,4 +826,16 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get allPointsClaimed =>
       'คุณได้รับคะแนนครบแล้ว! ไม่มีรายการย้อนหลังที่ต้องเคลม';
+
+  @override
+  String get reduceCarbon => 'ลดคาร์บอน';
+
+  @override
+  String get burnCalories => 'เผาผลาญแคลอรี่';
+
+  @override
+  String get week => 'สัปดาห์';
+
+  @override
+  String get month => 'เดือน';
 }

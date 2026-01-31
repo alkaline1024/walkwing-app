@@ -9,6 +9,7 @@ import 'package:walkwing/app/ui/widgets/button.dart';
 import 'package:walkwing/app/ui/widgets/wallet_transaction_item.dart';
 import 'package:walkwing/app/utils/number_utis.dart';
 import 'package:walkwing/l10n/generated/app_localizations.dart';
+import 'package:walkwing/app/routes/app_routes.dart';
 
 class CoinHistoryPage extends GetView<CoinHistoryController> {
   const CoinHistoryPage({super.key});
@@ -63,244 +64,228 @@ class CoinHistoryPage extends GetView<CoinHistoryController> {
           child: Column(
             children: [
               // Main Tab Toggle (History / Stats)
-              Obx(() {
-                return Row(
-                  children: [
-                    Expanded(
-                      child: TabButton(
-                        icon: LucideIcons.coins,
-                        label: l10n.coinHistory,
-                        isSelected: controller.selectedMainTab.value == 0,
-                        onTap: () => controller.switchMainTab(0),
-                      ),
+              Row(
+                children: [
+                  Expanded(
+                    child: TabButton(
+                      icon: LucideIcons.coins,
+                      label: l10n.coinHistory,
+                      isSelected: true,
+                      onTap: () {},
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: TabButton(
-                        icon: LucideIcons.chartLine,
-                        label: l10n.statsHistory,
-                        isSelected: controller.selectedMainTab.value == 1,
-                        onTap: () => controller.switchMainTab(1),
-                      ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: TabButton(
+                      icon: LucideIcons.chartLine,
+                      label: l10n.statsHistory,
+                      isSelected: false,
+                      onTap: () => Get.offNamed(AppRoutes.STATS_HISTORY),
                     ),
-                  ],
-                );
-              }),
+                  ),
+                ],
+              ),
               const SizedBox(height: 24),
 
               // Content based on selected main tab
               Expanded(
                 child: Obx(() {
-                  if (controller.selectedMainTab.value == 0) {
-                    if (controller.transactions.isEmpty &&
-                        controller.isLoading.value) {
-                      return Center(
-                          child: CircularProgressIndicator(
-                              color: colorScheme.primary));
-                    }
+                  // Coin History Content
+                  if (controller.transactions.isEmpty &&
+                      controller.isLoading.value) {
+                    return Center(
+                        child: CircularProgressIndicator(
+                            color: colorScheme.primary));
+                  }
 
-                    return ListView(
-                      padding: const EdgeInsets.only(bottom: 24),
-                      children: [
-                        // Missed Claims Section
-                        Builder(
-                          builder: (context) {
-                            final claimableDays =
-                                controller.claimableMissedDays;
-                            final daysCount = claimableDays.length;
+                  return ListView(
+                    padding: const EdgeInsets.only(bottom: 24),
+                    children: [
+                      // Missed Claims Section
+                      Builder(
+                        builder: (context) {
+                          final claimableDays = controller.claimableMissedDays;
+                          final daysCount = claimableDays.length;
 
-                            // Show message if no claimable days
-                            if (daysCount == 0) {
-                              return Container(
-                                width: double.infinity,
-                                padding: const EdgeInsets.all(16),
-                                decoration: BoxDecoration(
-                                  color: const Color(0xFF1F1F1F),
-                                  borderRadius: BorderRadius.circular(16),
-                                ),
-                                child: Row(
-                                  children: [
-                                    Container(
-                                      padding: const EdgeInsets.all(8),
-                                      decoration: BoxDecoration(
-                                        color: Colors.green.withOpacity(0.2),
-                                        borderRadius: BorderRadius.circular(50),
-                                      ),
-                                      child: const Icon(
-                                        Icons.check_circle_rounded,
-                                        color: Colors.green,
-                                        size: 20,
-                                      ),
-                                    ),
-                                    const SizedBox(width: 12),
-                                    Expanded(
-                                      child: Text(
-                                        l10n.allPointsClaimed,
-                                        style: const TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w500,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              );
-                            }
-
-                            // Show claimable days list
+                          // Show message if no claimable days
+                          if (daysCount == 0) {
                             return Container(
+                              width: double.infinity,
+                              padding: const EdgeInsets.all(16),
                               decoration: BoxDecoration(
-                                color: WalkWingTheme.warningSurface,
+                                color: const Color(0xFF1F1F1F),
                                 borderRadius: BorderRadius.circular(16),
-                                border: Border.all(
-                                  color: WalkWingTheme.warningBorder,
-                                  width: 1,
-                                ),
                               ),
-                              child: Column(
+                              child: Row(
                                 children: [
-                                  // Header
-                                  Padding(
-                                    padding: const EdgeInsets.all(16),
-                                    child: Row(
-                                      children: [
-                                        Container(
-                                          padding: const EdgeInsets.all(8),
-                                          decoration: BoxDecoration(
-                                            color:
-                                                WalkWingTheme.warningContainer,
-                                            borderRadius:
-                                                BorderRadius.circular(50),
-                                          ),
-                                          child: const Icon(
-                                            Icons.warning_rounded,
-                                            color: WalkWingTheme.warning,
-                                            size: 20,
-                                          ),
-                                        ),
-                                        const SizedBox(width: 12),
-                                        Expanded(
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Text(
-                                                '${l10n.unclaimedItems} ($daysCount ${l10n.daysAgo})',
-                                                style: const TextStyle(
-                                                  color: Colors.white,
-                                                  fontSize: 15,
-                                                  fontWeight: FontWeight.w700,
-                                                ),
-                                              ),
-                                              const SizedBox(height: 4),
-                                              Text(
-                                                l10n.claimBackRate,
-                                                style: TextStyle(
-                                                  color: Colors.grey[500],
-                                                  fontSize: 12,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ],
+                                  Container(
+                                    padding: const EdgeInsets.all(8),
+                                    decoration: BoxDecoration(
+                                      color: Colors.green.withOpacity(0.2),
+                                      borderRadius: BorderRadius.circular(50),
+                                    ),
+                                    child: const Icon(
+                                      Icons.check_circle_rounded,
+                                      color: Colors.green,
+                                      size: 20,
                                     ),
                                   ),
-
-                                  ListView.separated(
-                                    shrinkWrap: true,
-                                    physics:
-                                        const NeverScrollableScrollPhysics(),
-                                    itemCount: claimableDays.length,
-                                    separatorBuilder: (context, index) =>
-                                        const SizedBox(height: 4),
-                                    padding: const EdgeInsets.fromLTRB(
-                                        12, 0, 12, 12),
-                                    itemBuilder: (context, index) {
-                                      final item = claimableDays[index];
-                                      return _MissedClaimItemWidget(
-                                        item: item,
-                                        onClaim: () =>
-                                            controller.claimMissedDay(item),
-                                      );
-                                    },
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: Text(
+                                      l10n.allPointsClaimed,
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
                                   ),
                                 ],
                               ),
                             );
-                          },
-                        ),
+                          }
 
-                        const SizedBox(height: 24),
-
-                        // Coin Type Toggle (WW Coins / Carbon Coins)
-                        Container(
-                          color: Colors.transparent,
-                          child: Row(
-                            children: [
-                              Expanded(
-                                child: Padding(
-                                  padding: const EdgeInsets.only(right: 6),
-                                  child: TabButton(
-                                    label: l10n.wwCoins,
-                                    isSelected:
-                                        controller.selectedCoinTab.value == 0,
-                                    onTap: () => controller.switchCoinTab(0),
-                                    isOutlined: true,
-                                  ),
-                                ),
-                              ),
-                              Expanded(
-                                child: Padding(
-                                  padding: const EdgeInsets.only(left: 6),
-                                  child: TabButton(
-                                    label: l10n.ccCoins,
-                                    isSelected:
-                                        controller.selectedCoinTab.value == 1,
-                                    onTap: () => controller.switchCoinTab(1),
-                                    isOutlined: true,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-
-                        const SizedBox(height: 16),
-
-                        // Transaction List
-                        if (controller.transactions.isEmpty &&
-                            !controller.isLoading.value)
-                          Center(
-                            child: Padding(
-                              padding: const EdgeInsets.all(24.0),
-                              child: Text(
-                                l10n.noTransactionHistory,
-                                style: TextStyle(color: Colors.grey[600]),
+                          // Show claimable days list
+                          return Container(
+                            decoration: BoxDecoration(
+                              color: WalkWingTheme.warningSurface,
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(
+                                color: WalkWingTheme.warningBorder,
+                                width: 1,
                               ),
                             ),
-                          )
-                        else
-                          ...controller.transactions.map((tx) {
-                            return WalletTransactionItem(
-                              transaction: tx,
-                              isCarbon: controller.selectedCoinTab.value == 1,
-                            );
-                          }),
-                      ],
-                    );
-                  } else {
-                    return Center(
-                      child: Text(
-                        '${l10n.statsHistory} - ${l10n.comingSoon}',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 18,
+                            child: Column(
+                              children: [
+                                // Header
+                                Padding(
+                                  padding: const EdgeInsets.all(16),
+                                  child: Row(
+                                    children: [
+                                      Container(
+                                        padding: const EdgeInsets.all(8),
+                                        decoration: BoxDecoration(
+                                          color: WalkWingTheme.warningContainer,
+                                          borderRadius:
+                                              BorderRadius.circular(50),
+                                        ),
+                                        child: const Icon(
+                                          Icons.warning_rounded,
+                                          color: WalkWingTheme.warning,
+                                          size: 20,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 12),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              '${l10n.unclaimedItems} ($daysCount ${l10n.daysAgo})',
+                                              style: const TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 15,
+                                                fontWeight: FontWeight.w700,
+                                              ),
+                                            ),
+                                            const SizedBox(height: 4),
+                                            Text(
+                                              l10n.claimBackRate,
+                                              style: TextStyle(
+                                                color: Colors.grey[500],
+                                                fontSize: 12,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+
+                                ListView.separated(
+                                  shrinkWrap: true,
+                                  physics: const NeverScrollableScrollPhysics(),
+                                  itemCount: claimableDays.length,
+                                  separatorBuilder: (context, index) =>
+                                      const SizedBox(height: 4),
+                                  padding:
+                                      const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                                  itemBuilder: (context, index) {
+                                    final item = claimableDays[index];
+                                    return _MissedClaimItemWidget(
+                                      item: item,
+                                      onClaim: () =>
+                                          controller.claimMissedDay(item),
+                                    );
+                                  },
+                                ),
+                              ],
+                            ),
+                          );
+                        },
+                      ),
+
+                      const SizedBox(height: 24),
+
+                      // Coin Type Toggle (WW Coins / Carbon Coins)
+                      Container(
+                        color: Colors.transparent,
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Padding(
+                                padding: const EdgeInsets.only(right: 6),
+                                child: TabButton(
+                                  label: l10n.wwCoins,
+                                  isSelected:
+                                      controller.selectedCoinTab.value == 0,
+                                  onTap: () => controller.switchCoinTab(0),
+                                  isOutlined: true,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              child: Padding(
+                                padding: const EdgeInsets.only(left: 6),
+                                child: TabButton(
+                                  label: l10n.ccCoins,
+                                  isSelected:
+                                      controller.selectedCoinTab.value == 1,
+                                  onTap: () => controller.switchCoinTab(1),
+                                  isOutlined: true,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                    );
-                  }
+
+                      const SizedBox(height: 16),
+
+                      // Transaction List
+                      if (controller.transactions.isEmpty &&
+                          !controller.isLoading.value)
+                        Center(
+                          child: Padding(
+                            padding: const EdgeInsets.all(24.0),
+                            child: Text(
+                              l10n.noTransactionHistory,
+                              style: TextStyle(color: Colors.grey[600]),
+                            ),
+                          ),
+                        )
+                      else
+                        ...controller.transactions.map((tx) {
+                          return WalletTransactionItem(
+                            transaction: tx,
+                            isCarbon: controller.selectedCoinTab.value == 1,
+                          );
+                        }),
+                    ],
+                  );
                 }),
               ),
             ],

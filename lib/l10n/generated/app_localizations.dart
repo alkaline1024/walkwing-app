@@ -1603,7 +1603,7 @@ abstract class AppLocalizations {
   /// Page title for coin and stats history
   ///
   /// In en, this message translates to:
-  /// **'Coin & Stats History'**
+  /// **'Coin History & Stats'**
   String get coinAndStatsHistory;
 
   /// Transaction title for mint step
@@ -1683,6 +1683,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All points claimed! No past items to claim.'**
   String get allPointsClaimed;
+
+  /// Reduce Carbon stat type
+  ///
+  /// In en, this message translates to:
+  /// **'Reduce Carbon'**
+  String get reduceCarbon;
+
+  /// Burn Calories stat type
+  ///
+  /// In en, this message translates to:
+  /// **'Burn Calories'**
+  String get burnCalories;
+
+  /// Week time period
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get week;
+
+  /// Month time period
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get month;
 }
 
 class _AppLocalizationsDelegate

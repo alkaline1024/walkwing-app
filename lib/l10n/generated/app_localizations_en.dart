@@ -799,7 +799,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statsHistory => 'Stats History';
 
   @override
-  String get coinAndStatsHistory => 'Coin & Stats History';
+  String get coinAndStatsHistory => 'Coin History & Stats';
 
   @override
   String get transactionMintStep => 'Walking';
@@ -839,4 +839,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get allPointsClaimed => 'All points claimed! No past items to claim.';
+
+  @override
+  String get reduceCarbon => 'Reduce Carbon';
+
+  @override
+  String get burnCalories => 'Burn Calories';
+
+  @override
+  String get week => 'Week';
+
+  @override
+  String get month => 'Month';
 }
