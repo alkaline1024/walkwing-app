@@ -754,10 +754,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get coins => 'Coins';
 
   @override
-  String get wwCoins => '\$WW Coins';
+  String get wwCoins => 'WW Coins';
 
   @override
-  String get ccCoins => '\$CC Coins';
+  String get ccCoins => 'CC Coins';
 
   @override
   String get caloriesLabel => 'Calories';
@@ -788,4 +788,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trip => 'Trip';
+
+  @override
+  String get coinHistory => 'Coin History';
+
+  @override
+  String get statsHistory => 'Stats History';
+
+  @override
+  String get coinAndStatsHistory => 'Coin & Stats History';
+
+  @override
+  String get transactionMintStep => 'Walking';
+
+  @override
+  String get transactionGashapon => 'Gashapon';
+
+  @override
+  String get transactionShop => 'Shop Purchase';
+
+  @override
+  String get transactionCampaign => 'Campaign';
+
+  @override
+  String get transactionMission => 'Mission';
+
+  @override
+  String get transactionCoinList => 'Coin Transaction';
+
+  @override
+  String get transactionSubtitleStep => 'From walking';
+
+  @override
+  String get transactionSubtitleSuccess => 'Transaction successful';
+
+  @override
+  String get unclaimedItems => 'Unclaimed Items';
+
+  @override
+  String get daysAgo => 'days ago';
+
+  @override
+  String get claimBackRate => 'Claim back at 50% rate';
+
+  @override
+  String get noTransactionHistory => 'No transaction history found';
 }

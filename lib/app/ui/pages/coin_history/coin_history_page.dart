@@ -1,0 +1,416 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:walkwing/app/controllers/coin_history_controller.dart';
+
+import 'package:walkwing/app/ui/widgets/button.dart';
+import 'package:walkwing/app/ui/widgets/wallet_transaction_item.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:intl/intl.dart';
+
+import 'package:walkwing/l10n/generated/app_localizations.dart';
+import 'package:walkwing/app/ui/theme/new_theme.dart';
+
+class CoinHistoryPage extends GetView<CoinHistoryController> {
+  const CoinHistoryPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
+    return Scaffold(
+      backgroundColor: Colors.black,
+      appBar: AppBar(
+        backgroundColor: Colors.black,
+        elevation: 0,
+        centerTitle: true,
+        toolbarHeight: 64,
+        leadingWidth: 64,
+        leading: Center(
+          child: GestureDetector(
+            onTap: () => Get.back(),
+            child: Container(
+              height: 40,
+              width: 40,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: const Color(0xFF1E2024),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: const Icon(
+                LucideIcons.chevronLeft,
+                color: Colors.white,
+                size: 24,
+              ),
+            ),
+          ),
+        ),
+        title: Text(
+          l10n.coinAndStatsHistory,
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
+      body: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
+            children: [
+              // Main Tab Toggle (History / Stats)
+              Obx(() {
+                return Row(
+                  children: [
+                    Expanded(
+                      child: TabButton(
+                        icon: LucideIcons.coins,
+                        label: l10n.coinHistory,
+                        isSelected: controller.selectedMainTab.value == 0,
+                        onTap: () => controller.switchMainTab(0),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: TabButton(
+                        icon: LucideIcons.chartLine,
+                        label: l10n.statsHistory,
+                        isSelected: controller.selectedMainTab.value == 1,
+                        onTap: () => controller.switchMainTab(1),
+                      ),
+                    ),
+                  ],
+                );
+              }),
+              const SizedBox(height: 24),
+
+              // Content based on selected main tab
+              Expanded(
+                child: Obx(() {
+                  if (controller.selectedMainTab.value == 0) {
+                    if (controller.transactions.isEmpty &&
+                        controller.isLoading.value) {
+                      return Center(
+                          child: CircularProgressIndicator(
+                              color: colorScheme.primary));
+                    }
+
+                    return ListView(
+                      padding: const EdgeInsets.only(bottom: 24),
+                      children: [
+                        // Missed Claims Section
+                        if (controller.missedClaimItems.isNotEmpty)
+                          Container(
+                            decoration: BoxDecoration(
+                              color: WalkWingTheme.warningSurface,
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(
+                                color: WalkWingTheme.warningBorder,
+                                width: 1,
+                              ),
+                            ),
+                            child: Column(
+                              children: [
+                                // Header
+                                Padding(
+                                  padding: const EdgeInsets.all(16),
+                                  child: Row(
+                                    children: [
+                                      Container(
+                                        padding: const EdgeInsets.all(8),
+                                        decoration: BoxDecoration(
+                                          color: WalkWingTheme.warningContainer,
+                                          borderRadius:
+                                              BorderRadius.circular(50),
+                                        ),
+                                        child: const Icon(
+                                          Icons.warning_rounded,
+                                          color: WalkWingTheme.warning,
+                                          size: 20,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 12),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              '${l10n.unclaimedItems} (3 ${l10n.daysAgo})',
+                                              style: const TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 15,
+                                                fontWeight: FontWeight.w700,
+                                              ),
+                                            ),
+                                            const SizedBox(height: 4),
+                                            Text(
+                                              l10n.claimBackRate,
+                                              style: TextStyle(
+                                                color: Colors.grey[500],
+                                                fontSize: 12,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+
+                                ListView.separated(
+                                  shrinkWrap: true,
+                                  physics: const NeverScrollableScrollPhysics(),
+                                  itemCount: controller.missedClaimItems.length,
+                                  separatorBuilder: (context, index) =>
+                                      const SizedBox(height: 4),
+                                  padding:
+                                      const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                                  itemBuilder: (context, index) {
+                                    final item =
+                                        controller.missedClaimItems[index];
+                                    return _MissedClaimItemWidget(
+                                      item: item,
+                                      onClaim: () {
+                                        // Mock claim action
+                                        item['isClaimed'] = true;
+                                        controller.missedClaimItems.refresh();
+                                      },
+                                    );
+                                  },
+                                ),
+                              ],
+                            ),
+                          ),
+
+                        if (controller.missedClaimItems.isNotEmpty)
+                          const SizedBox(height: 24),
+
+                        // Coin Type Toggle (WW Coins / Carbon Coins)
+                        Container(
+                          color: Colors.transparent,
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Padding(
+                                  padding: const EdgeInsets.only(right: 6),
+                                  child: TabButton(
+                                    label: l10n.wwCoins,
+                                    isSelected:
+                                        controller.selectedCoinTab.value == 0,
+                                    onTap: () => controller.switchCoinTab(0),
+                                    isOutlined: true,
+                                  ),
+                                ),
+                              ),
+                              Expanded(
+                                child: Padding(
+                                  padding: const EdgeInsets.only(left: 6),
+                                  child: TabButton(
+                                    label: l10n.ccCoins,
+                                    isSelected:
+                                        controller.selectedCoinTab.value == 1,
+                                    onTap: () => controller.switchCoinTab(1),
+                                    isOutlined: true,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        const SizedBox(height: 16),
+
+                        // Transaction List
+                        if (controller.transactions.isEmpty &&
+                            !controller.isLoading.value)
+                          Center(
+                            child: Padding(
+                              padding: const EdgeInsets.all(24.0),
+                              child: Text(
+                                l10n.noTransactionHistory,
+                                style: TextStyle(color: Colors.grey[600]),
+                              ),
+                            ),
+                          )
+                        else
+                          ...controller.transactions.map((tx) {
+                            return WalletTransactionItem(
+                              transaction: tx,
+                              isCarbon: controller.selectedCoinTab.value == 1,
+                            );
+                          }),
+                      ],
+                    );
+                  } else {
+                    return Center(
+                      child: Text(
+                        '${l10n.statsHistory} - ${l10n.comingSoon}',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 18,
+                        ),
+                      ),
+                    );
+                  }
+                }),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _MissedClaimItemWidget extends StatelessWidget {
+  const _MissedClaimItemWidget({
+    required this.item,
+    required this.onClaim,
+  });
+
+  final Map<String, dynamic> item;
+  final VoidCallback onClaim;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    // Extract values
+    final date = item['date'] as DateTime;
+    final formattedDate = DateFormat('d MMM yyyy').format(date);
+
+    final steps = item['steps'] as int;
+    final stepsText = '${NumberFormat('#,###').format(steps)} ${l10n.steps}';
+
+    final daysAgo = item['daysAgo'] as int;
+    final daysAgoText = '$daysAgo ${l10n.daysAgo}';
+
+    final wwCoins = item['wwCoins'] as int;
+    final carbonCoins = item['carbonCoins'] as int;
+    final isClaimed = item['isClaimed'] as bool;
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: const Color(0xFF1F1F1F),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  formattedDate,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  '$stepsText • $daysAgoText',
+                  style: TextStyle(
+                    color: Colors.grey[400],
+                    fontSize: 13,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Row(
+                      children: [
+                        const Icon(
+                          LucideIcons.coins,
+                          size: 14,
+                          color: Color(0xFFFFD700),
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          '+$wwCoins WW',
+                          style: const TextStyle(
+                            color: Color(0xFFFFD700),
+                            fontSize: 13,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(width: 12),
+                    Row(
+                      children: [
+                        const Icon(
+                          LucideIcons.leaf,
+                          size: 14,
+                          color: Color(0xFF00FF94),
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          '+$carbonCoins Carbon',
+                          style: const TextStyle(
+                            color: Color(0xFF00FF94),
+                            fontSize: 13,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          if (!isClaimed)
+            SizedBox(
+              height: 36,
+              child: ElevatedButton(
+                onPressed: onClaim,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF00E689),
+                  foregroundColor: Colors.black,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                  ),
+                  elevation: 0,
+                ),
+                child: Text(
+                  l10n.claim,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            )
+          else
+            Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 8,
+              ),
+              decoration: BoxDecoration(
+                color: Colors.grey[800],
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text(
+                l10n.claimed,
+                style: const TextStyle(
+                  color: Colors.grey,
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}

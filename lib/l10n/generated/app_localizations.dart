@@ -1510,16 +1510,16 @@ abstract class AppLocalizations {
   /// **'Coins'**
   String get coins;
 
-  /// $WW coins label
+  /// WW coins label
   ///
   /// In en, this message translates to:
-  /// **'\$WW Coins'**
+  /// **'WW Coins'**
   String get wwCoins;
 
-  /// $CC coins label
+  /// CC coins label
   ///
   /// In en, this message translates to:
-  /// **'\$CC Coins'**
+  /// **'CC Coins'**
   String get ccCoins;
 
   /// Calories label
@@ -1581,6 +1581,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Trip'**
   String get trip;
+
+  /// Coin history tab label
+  ///
+  /// In en, this message translates to:
+  /// **'Coin History'**
+  String get coinHistory;
+
+  /// Stats history tab label
+  ///
+  /// In en, this message translates to:
+  /// **'Stats History'**
+  String get statsHistory;
+
+  /// Page title for coin and stats history
+  ///
+  /// In en, this message translates to:
+  /// **'Coin & Stats History'**
+  String get coinAndStatsHistory;
+
+  /// Transaction title for mint step
+  ///
+  /// In en, this message translates to:
+  /// **'Walking'**
+  String get transactionMintStep;
+
+  /// Transaction title for gashapon purchase
+  ///
+  /// In en, this message translates to:
+  /// **'Gashapon'**
+  String get transactionGashapon;
+
+  /// Transaction title for shop purchase
+  ///
+  /// In en, this message translates to:
+  /// **'Shop Purchase'**
+  String get transactionShop;
+
+  /// Transaction title for campaign reward
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign'**
+  String get transactionCampaign;
+
+  /// Transaction title for mission reward
+  ///
+  /// In en, this message translates to:
+  /// **'Mission'**
+  String get transactionMission;
+
+  /// Default transaction title
+  ///
+  /// In en, this message translates to:
+  /// **'Coin Transaction'**
+  String get transactionCoinList;
+
+  /// Subtitle for walking transactions
+  ///
+  /// In en, this message translates to:
+  /// **'From walking'**
+  String get transactionSubtitleStep;
+
+  /// Generic success subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction successful'**
+  String get transactionSubtitleSuccess;
+
+  /// Header for unclaimed items section
+  ///
+  /// In en, this message translates to:
+  /// **'Unclaimed Items'**
+  String get unclaimedItems;
+
+  /// Suffix for days ago
+  ///
+  /// In en, this message translates to:
+  /// **'days ago'**
+  String get daysAgo;
+
+  /// Explanation for claiming past items
+  ///
+  /// In en, this message translates to:
+  /// **'Claim back at 50% rate'**
+  String get claimBackRate;
+
+  /// Empty state for transaction history
+  ///
+  /// In en, this message translates to:
+  /// **'No transaction history found'**
+  String get noTransactionHistory;
 }
 
 class _AppLocalizationsDelegate

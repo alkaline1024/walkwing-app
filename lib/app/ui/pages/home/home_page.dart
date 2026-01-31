@@ -3,10 +3,8 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/home_controller.dart';
-import 'package:walkwing/app/controllers/missed_points_controller.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/theme/new_theme.dart';
 import 'package:walkwing/app/ui/widgets/banner_carousel.dart';
@@ -251,13 +249,15 @@ class HomePage extends GetView<HomeController> {
             body: SafeArea(
               top: false,
               bottom: false,
-              child: RefreshIndicator(
-                onRefresh: controller.fetchAll,
                 child: Column(
                   children: [
                     Expanded(
-                      child: SingleChildScrollView(
-                        physics: const ClampingScrollPhysics(),
+                      child: RefreshIndicator(
+                        onRefresh: controller.fetchAll,
+                        edgeOffset: MediaQuery.of(context).padding.top + 70,
+                        child: SingleChildScrollView(
+                        physics: const AlwaysScrollableScrollPhysics(
+                            parent: ClampingScrollPhysics()),
                         child: Column(
                           children: [
                             SizedBox(
@@ -463,11 +463,7 @@ class HomePage extends GetView<HomeController> {
                                                 height: 48,
                                                 child: OutlinedButton.icon(
                                                   onPressed: () =>
-                                                      _showMissedPointsDialog(
-                                                    context,
-                                                    controller
-                                                        .missedPointsController,
-                                                  ),
+                                                      Get.toNamed(AppRoutes.COIN_HISTORY),
                                                   icon: const Icon(
                                                       LucideIcons.history,
                                                       size: 18),
@@ -735,7 +731,7 @@ class HomePage extends GetView<HomeController> {
                                 ),
                               ],
                             ),
-                            const SizedBox(height: 48),
+                            const SizedBox(height: 24),
 
                             // Banner Carousel
                             Obx(() {
@@ -941,9 +937,9 @@ class HomePage extends GetView<HomeController> {
                         ),
                       ),
                     ),
-                    const BottomNavBar(),
-                  ],
-                ),
+                  ),
+                  const BottomNavBar(),
+                ],
               ),
             ),
           );
@@ -983,7 +979,7 @@ class HomePage extends GetView<HomeController> {
                 Text(l10n.youveReceived, style: const TextStyle(fontSize: 16)),
                 const Text(' '),
                 Text(
-                  '${formatWalkWingPoint(result.value)} ${l10n.wwPoints}',
+                  '${formatWalkWingPoint(result.value)} ${l10n.wwCoins}',
                   style: TextStyle(
                     color: Theme.of(context).colorScheme.primary,
                     fontSize: 16,
@@ -1047,168 +1043,5 @@ class _StatItem extends StatelessWidget {
         ],
       ),
     );
-  }
-}
-
-void _showMissedPointsDialog(
-  BuildContext context,
-  MissedPointsController controller,
-) {
-  controller.fetchMissedDays();
-  showDialog(
-    context: context,
-    builder: (context) => MissedPointsDialog(controller: controller),
-  );
-}
-
-class MissedPointsDialog extends StatelessWidget {
-  const MissedPointsDialog({required this.controller, super.key});
-  final MissedPointsController controller;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return Dialog(
-      backgroundColor: Theme.of(context).colorScheme.surface,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Obx(() {
-          if (controller.isLoading.value) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          return ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 400),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: Center(
-                    child: Text(
-                      l10n.dontMissOutClaimYourPoints,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w400,
-                      ),
-                    ),
-                  ),
-                ),
-                ...controller.missedDays.map((day) {
-                  return Card(
-                    margin: const EdgeInsets.symmetric(vertical: 8),
-                    child: Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(12),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: _MissedDayStatus(day: day, l10n: l10n),
-                          ),
-                          if (day.claimed)
-                            Center(
-                              child: Icon(
-                                LucideIcons.circleCheck,
-                                color: Theme.of(context).colorScheme.primary,
-                                size: 32,
-                              ),
-                            )
-                          else
-                            SubmitButton(
-                              title: l10n.claim,
-                              enabled: day.canClaim,
-                              onPressed: () async {
-                                await controller.claimDay(day);
-                                await controller.fetchMissedDays();
-                              },
-                            ),
-                        ],
-                      ),
-                    ),
-                  );
-                }),
-                const SizedBox(height: 16),
-                SubmitButton(
-                  title: l10n.backToHomepage,
-                  onPressed: () => Navigator.of(context).pop(),
-                ),
-              ],
-            ),
-          );
-        }),
-      ),
-    );
-  }
-}
-
-class _MissedDayStatus extends StatelessWidget {
-  const _MissedDayStatus({required this.day, required this.l10n});
-  final StepTransactions day;
-  final AppLocalizations l10n;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          DateFormat('EEEE, MMM d').format(day.date),
-          style: const TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 16,
-          ),
-        ),
-        Text(
-          '${l10n.stepWalked}: ${day.steps}',
-          style: const TextStyle(fontSize: 12),
-        ),
-        _buildStatusText(context),
-      ],
-    );
-  }
-
-  Widget _buildStatusText(BuildContext context) {
-    if (day.claimed) {
-      return RichText(
-        text: TextSpan(
-          style: TextStyle(
-            color: Theme.of(context).colorScheme.primary,
-            fontSize: 12,
-            fontWeight: FontWeight.w400,
-          ),
-          children: <TextSpan>[
-            TextSpan(text: '${l10n.claimed} '),
-            TextSpan(
-              text: '+${day.points}',
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
-            TextSpan(text: ' ${l10n.wwPoints} '),
-          ],
-        ),
-      );
-    } else if (day.canClaim) {
-      return RichText(
-        text: TextSpan(
-          style: TextStyle(
-            color: Theme.of(context).colorScheme.primary,
-            fontSize: 12,
-            fontWeight: FontWeight.w400,
-          ),
-          children: <TextSpan>[
-            TextSpan(text: '${l10n.willReceived} '),
-            TextSpan(
-              text: '+${day.points}',
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
-            TextSpan(text: ' ${l10n.wwPoint}'),
-          ],
-        ),
-      );
-    } else {
-      return Text(
-        l10n.cannotConvertToWwPoint,
-        style: const TextStyle(color: Colors.red, fontSize: 12),
-      );
-    }
   }
 }

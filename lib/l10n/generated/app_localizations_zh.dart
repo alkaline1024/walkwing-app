@@ -764,4 +764,49 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get trip => '旅行';
+
+  @override
+  String get coinHistory => '硬币记录';
+
+  @override
+  String get statsHistory => '统计记录';
+
+  @override
+  String get coinAndStatsHistory => '硬币与统计记录';
+
+  @override
+  String get transactionMintStep => '步行积累';
+
+  @override
+  String get transactionGashapon => '扭蛋机';
+
+  @override
+  String get transactionShop => '商店购买';
+
+  @override
+  String get transactionCampaign => '活动';
+
+  @override
+  String get transactionMission => '任务';
+
+  @override
+  String get transactionCoinList => '硬币列表';
+
+  @override
+  String get transactionSubtitleStep => '来自步行';
+
+  @override
+  String get transactionSubtitleSuccess => '交易成功';
+
+  @override
+  String get unclaimedItems => '未领取项目';
+
+  @override
+  String get daysAgo => '天前';
+
+  @override
+  String get claimBackRate => '可按 50% 比例补领';
+
+  @override
+  String get noTransactionHistory => '暂无交易记录';
 }

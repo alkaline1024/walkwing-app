@@ -46,6 +46,8 @@ class WalletRepository {
     String? endedDate,
     int page = 1,
     int size = 100,
+    bool? hasPoint,
+    bool? hasCarbonPoint,
   }) async {
     try {
       logger.t('Fetching wallet transactions for wallet: $walletId');
@@ -55,6 +57,8 @@ class WalletRepository {
         endedDate: endedDate,
         page: page,
         size: size,
+        hasPoint: hasPoint,
+        hasCarbonPoint: hasCarbonPoint,
       );
 
       if (response.isSuccessful && response.body != null) {

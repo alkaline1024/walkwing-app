@@ -982,13 +982,13 @@
   "@coins": {
     "description": "Generic coins label"
   },
-  "wwCoins": "เหรียญ $WW",
+  "wwCoins": "เหรียญ WW",
   "@wwCoins": {
-    "description": "$WW coins label"
+    "description": "WW coins label"
   },
-  "ccCoins": "เหรียญ $CC",
+  "ccCoins": "เหรียญ CC",
   "@ccCoins": {
-    "description": "$CC coins label"
+    "description": "CC coins label"
   },
   "caloriesLabel": "แคลอรี่",
   "@caloriesLabel": {
@@ -1029,5 +1029,65 @@
   "trip": "ทริป",
   "@trip": {
     "description": "Label for trip activity type"
+  },
+  "coinHistory": "ประวัติเหรียญ",
+  "@coinHistory": {
+    "description": "Coin history tab label"
+  },
+  "statsHistory": "ประวัติสถิติ",
+  "@statsHistory": {
+    "description": "Stats history tab label"
+  },
+  "coinAndStatsHistory": "ประวัติเหรียญ และ สถิติ",
+  "@coinAndStatsHistory": {
+    "description": "Page title for coin and stats history"
+  },
+  "transactionMintStep": "เดินสะสม",
+  "@transactionMintStep": {
+    "description": "Transaction title for mint step"
+  },
+  "transactionGashapon": "ตู้กาชาปอง",
+  "@transactionGashapon": {
+    "description": "Transaction title for gashapon purchase"
+  },
+  "transactionShop": "ซื้อของใน Shop",
+  "@transactionShop": {
+    "description": "Transaction title for shop purchase"
+  },
+  "transactionCampaign": "แคมเปญ",
+  "@transactionCampaign": {
+    "description": "Transaction title for campaign reward"
+  },
+  "transactionMission": "ภารกิจ",
+  "@transactionMission": {
+    "description": "Transaction title for mission reward"
+  },
+  "transactionCoinList": "รายการเหรียญ",
+  "@transactionCoinList": {
+    "description": "Default transaction title"
+  },
+  "transactionSubtitleStep": "จากการเดิน",
+  "@transactionSubtitleStep": {
+    "description": "Subtitle for walking transactions"
+  },
+  "transactionSubtitleSuccess": "ทำรายการสำเร็จ",
+  "@transactionSubtitleSuccess": {
+    "description": "Generic success subtitle"
+  },
+  "unclaimedItems": "รายการที่ยังไม่ได้เคลม",
+  "@unclaimedItems": {
+    "description": "Header for unclaimed items section"
+  },
+  "daysAgo": "วันที่แล้ว",
+  "@daysAgo": {
+    "description": "Suffix for days ago"
+  },
+  "claimBackRate": "สามารถเคลมย้อนหลังได้ที่อัตรา 50%",
+  "@claimBackRate": {
+    "description": "Explanation for claiming past items"
+  },
+  "noTransactionHistory": "ไม่พบประวัติรายการ",
+  "@noTransactionHistory": {
+    "description": "Empty state for transaction history"
   }
 }

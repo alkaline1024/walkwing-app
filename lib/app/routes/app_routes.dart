@@ -35,4 +35,5 @@ class AppRoutes {
   static const PAYMENT = '/payment';
   static const BOOKING_SUCCESS = '/booking-success';
   static const CAMPAIGN_MISSIONS = '/campaign/missions';
+  static const COIN_HISTORY = '/coin-history';
 }

@@ -6,11 +6,17 @@ class WalkWingTheme {
   static const Color _darkerBg = Color(0xFF1C212D);
   static const Color _textSecondary = Color(0xFF94A3B8);
 
+  static const Color warning = Color(0xFFFFCC00);
+  static const Color warningContainer = Color(0xFF3A3125);
+  static const Color warningBorder = Color(0xFF4A3B28);
+  static const Color warningSurface = Color(0xFF161616);
+
   static ThemeData get darkTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
       scaffoldBackgroundColor: Colors.black,
+      disabledColor: const Color(0xFF9E9E9E), // Inactive Text
 
       appBarTheme: const AppBarTheme(
         backgroundColor: Colors.black,
@@ -33,6 +39,7 @@ class WalkWingTheme {
         onSurface: Colors.white,
         surfaceContainer: _deepBlueBg,
         onSurfaceVariant: _textSecondary,
+        outline: Color(0xFF2A2E35), // Inactive Border
       ),
 
       textTheme: const TextTheme(

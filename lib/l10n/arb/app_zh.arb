@@ -1057,5 +1057,65 @@
   "free": "免费",
   "@free": {
     "description": "Free label"
+  },
+  "coinHistory": "硬币记录",
+  "@coinHistory": {
+    "description": "Coin history tab label"
+  },
+  "statsHistory": "统计记录",
+  "@statsHistory": {
+    "description": "Stats history tab label"
+  },
+  "coinAndStatsHistory": "硬币与统计记录",
+  "@coinAndStatsHistory": {
+    "description": "Page title for coin and stats history"
+  },
+  "transactionMintStep": "步行积累",
+  "@transactionMintStep": {
+    "description": "Transaction title for mint step"
+  },
+  "transactionGashapon": "扭蛋机",
+  "@transactionGashapon": {
+    "description": "Transaction title for gashapon purchase"
+  },
+  "transactionShop": "商店购买",
+  "@transactionShop": {
+    "description": "Transaction title for shop purchase"
+  },
+  "transactionCampaign": "活动",
+  "@transactionCampaign": {
+    "description": "Transaction title for campaign reward"
+  },
+  "transactionMission": "任务",
+  "@transactionMission": {
+    "description": "Transaction title for mission reward"
+  },
+  "transactionCoinList": "硬币列表",
+  "@transactionCoinList": {
+    "description": "Default transaction title"
+  },
+  "transactionSubtitleStep": "来自步行",
+  "@transactionSubtitleStep": {
+    "description": "Subtitle for walking transactions"
+  },
+  "transactionSubtitleSuccess": "交易成功",
+  "@transactionSubtitleSuccess": {
+    "description": "Generic success subtitle"
+  },
+  "unclaimedItems": "未领取项目",
+  "@unclaimedItems": {
+    "description": "Header for unclaimed items section"
+  },
+  "daysAgo": "天前",
+  "@daysAgo": {
+    "description": "Suffix for days ago"
+  },
+  "claimBackRate": "可按 50% 比例补领",
+  "@claimBackRate": {
+    "description": "Explanation for claiming past items"
+  },
+  "noTransactionHistory": "暂无交易记录",
+  "@noTransactionHistory": {
+    "description": "Empty state for transaction history"
   }
 }

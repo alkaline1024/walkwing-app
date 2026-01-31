@@ -962,13 +962,13 @@
   "@coins": {
     "description": "Generic coins label"
   },
-  "wwCoins": "$WW Coins",
+  "wwCoins": "WW Coins",
   "@wwCoins": {
-    "description": "$WW coins label"
+    "description": "WW coins label"
   },
-  "ccCoins": "$CC Coins",
+  "ccCoins": "CC Coins",
   "@ccCoins": {
-    "description": "$CC coins label"
+    "description": "CC coins label"
   },
   "caloriesLabel": "Calories",
   "@caloriesLabel": {
@@ -1009,5 +1009,65 @@
   "trip": "Trip",
   "@trip": {
     "description": "Label for trip activity type"
+  },
+  "coinHistory": "Coin History",
+  "@coinHistory": {
+    "description": "Coin history tab label"
+  },
+  "statsHistory": "Stats History",
+  "@statsHistory": {
+    "description": "Stats history tab label"
+  },
+  "coinAndStatsHistory": "Coin & Stats History",
+  "@coinAndStatsHistory": {
+    "description": "Page title for coin and stats history"
+  },
+  "transactionMintStep": "Walking",
+  "@transactionMintStep": {
+    "description": "Transaction title for mint step"
+  },
+  "transactionGashapon": "Gashapon",
+  "@transactionGashapon": {
+    "description": "Transaction title for gashapon purchase"
+  },
+  "transactionShop": "Shop Purchase",
+  "@transactionShop": {
+    "description": "Transaction title for shop purchase"
+  },
+  "transactionCampaign": "Campaign",
+  "@transactionCampaign": {
+    "description": "Transaction title for campaign reward"
+  },
+  "transactionMission": "Mission",
+  "@transactionMission": {
+    "description": "Transaction title for mission reward"
+  },
+  "transactionCoinList": "Coin Transaction",
+  "@transactionCoinList": {
+    "description": "Default transaction title"
+  },
+  "transactionSubtitleStep": "From walking",
+  "@transactionSubtitleStep": {
+    "description": "Subtitle for walking transactions"
+  },
+  "transactionSubtitleSuccess": "Transaction successful",
+  "@transactionSubtitleSuccess": {
+    "description": "Generic success subtitle"
+  },
+  "unclaimedItems": "Unclaimed Items",
+  "@unclaimedItems": {
+    "description": "Header for unclaimed items section"
+  },
+  "daysAgo": "days ago",
+  "@daysAgo": {
+    "description": "Suffix for days ago"
+  },
+  "claimBackRate": "Claim back at 50% rate",
+  "@claimBackRate": {
+    "description": "Explanation for claiming past items"
+  },
+  "noTransactionHistory": "No transaction history found",
+  "@noTransactionHistory": {
+    "description": "Empty state for transaction history"
   }
 }

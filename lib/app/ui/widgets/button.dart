@@ -73,3 +73,73 @@ class AbortButton extends StatelessWidget {
     );
   }
 }
+
+class TabButton extends StatelessWidget {
+  const TabButton({
+    super.key,
+    this.icon,
+    required this.label,
+    required this.isSelected,
+    required this.onTap,
+    this.isOutlined = false,
+  });
+
+  final IconData? icon;
+  final String label;
+  final bool isSelected;
+  final VoidCallback onTap;
+  final bool isOutlined;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    
+    final backgroundColor = isOutlined 
+        ? Colors.transparent 
+        : (isSelected ? theme.colorScheme.primary : theme.colorScheme.surfaceContainer);
+        
+    final borderColor = isOutlined
+        ? (isSelected ? theme.colorScheme.primary : theme.colorScheme.outline)
+        : Colors.transparent;
+        
+    final contentColor = isOutlined
+        ? (isSelected ? theme.colorScheme.primary : theme.disabledColor)
+        : (isSelected ? theme.colorScheme.onPrimary : theme.disabledColor);
+
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        height: icon == null ? 40 : 60,
+        decoration: BoxDecoration(
+          color: backgroundColor,
+          borderRadius: BorderRadius.circular(12),
+          border: isOutlined ? Border.all(
+              color: borderColor,
+              width: isSelected ? 1.5 : 1.0,
+          ) : null,
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (icon != null) ...[
+              Icon(
+                icon,
+                size: 20,
+                color: contentColor,
+              ),
+              const SizedBox(width: 8),
+            ],
+            Text(
+              label,
+              style: TextStyle(
+                color: contentColor,
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -740,10 +740,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get coins => 'เหรียญ';
 
   @override
-  String get wwCoins => 'เหรียญ \$WW';
+  String get wwCoins => 'เหรียญ WW';
 
   @override
-  String get ccCoins => 'เหรียญ \$CC';
+  String get ccCoins => 'เหรียญ CC';
 
   @override
   String get caloriesLabel => 'แคลอรี่';
@@ -774,4 +774,49 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get trip => 'ทริป';
+
+  @override
+  String get coinHistory => 'ประวัติเหรียญ';
+
+  @override
+  String get statsHistory => 'ประวัติสถิติ';
+
+  @override
+  String get coinAndStatsHistory => 'ประวัติเหรียญ และ สถิติ';
+
+  @override
+  String get transactionMintStep => 'เดินสะสม';
+
+  @override
+  String get transactionGashapon => 'ตู้กาชาปอง';
+
+  @override
+  String get transactionShop => 'ซื้อของใน Shop';
+
+  @override
+  String get transactionCampaign => 'แคมเปญ';
+
+  @override
+  String get transactionMission => 'ภารกิจ';
+
+  @override
+  String get transactionCoinList => 'รายการเหรียญ';
+
+  @override
+  String get transactionSubtitleStep => 'จากการเดิน';
+
+  @override
+  String get transactionSubtitleSuccess => 'ทำรายการสำเร็จ';
+
+  @override
+  String get unclaimedItems => 'รายการที่ยังไม่ได้เคลม';
+
+  @override
+  String get daysAgo => 'วันที่แล้ว';
+
+  @override
+  String get claimBackRate => 'สามารถเคลมย้อนหลังได้ที่อัตรา 50%';
+
+  @override
+  String get noTransactionHistory => 'ไม่พบประวัติรายการ';
 }

@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:walkwing/app/bindings/auth_binding.dart';
 import 'package:walkwing/app/bindings/backpack_binding.dart';
 import 'package:walkwing/app/bindings/campaign_binding.dart';
+import 'package:walkwing/app/bindings/coin_history_binding.dart';
 import 'package:walkwing/app/bindings/challenge_binding.dart';
 import 'package:walkwing/app/bindings/counter_binding.dart';
 import 'package:walkwing/app/bindings/edit_account_binding.dart';
@@ -36,6 +37,7 @@ import 'package:walkwing/app/ui/pages/challenge/challenge_gashapon_page.dart';
 import 'package:walkwing/app/ui/pages/challenge/challenge_leaderboard_page.dart';
 import 'package:walkwing/app/ui/pages/challenge/challenge_page.dart';
 import 'package:walkwing/app/ui/pages/challenge/select_team_page.dart';
+import 'package:walkwing/app/ui/pages/coin_history/coin_history_page.dart';
 import 'package:walkwing/app/ui/pages/counter/counter_page.dart';
 import 'package:walkwing/app/ui/pages/gashapon/gashapon_machine_detail_page.dart';
 import 'package:walkwing/app/ui/pages/gashapon/gashapon_machines_page.dart';
@@ -293,6 +295,13 @@ class AppPages {
       name: AppRoutes.BOOKING_SUCCESS,
       page: () => const BookingSuccessPage(),
       binding: PaymentBinding(),
+      middlewares: [AuthGuard()],
+      transition: _defaultTransition,
+    ),
+    GetPage(
+      name: AppRoutes.COIN_HISTORY,
+      page: () => const CoinHistoryPage(),
+      binding: CoinHistoryBinding(),
       middlewares: [AuthGuard()],
       transition: _defaultTransition,
     ),
