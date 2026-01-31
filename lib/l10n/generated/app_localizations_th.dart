@@ -370,7 +370,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get missedADayClaimPastPoints => 'ลิมรับเหรียญ? รับคะแนนที่ผ่านมา';
 
   @override
-  String get claimMissedPoints => 'รับคะแนนที่พลาด';
+  String get claimMissed => 'รับย้อนหลัง';
 
   @override
   String get dailyCarbonReduction => 'การลดคาร์บอนรายวัน (g)';
@@ -734,16 +734,16 @@ class AppLocalizationsTh extends AppLocalizations {
   String get stepsToGoal => 'ก้าวเพื่อเป้าหมาย';
 
   @override
-  String get availableToClaim => 'พร้อมเรียกร้อง';
+  String get availableToClaim => 'กดรับได้';
 
   @override
   String get coins => 'เหรียญ';
 
   @override
-  String get wwCoins => 'เหรียญ WW';
+  String get wwCoins => 'WW Coins';
 
   @override
-  String get ccCoins => 'เหรียญ CC';
+  String get ccCoins => 'CC Coins';
 
   @override
   String get caloriesLabel => 'แคลอรี่';
@@ -761,10 +761,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get challengesHighlights => 'ไฮไลท์ท้าชิง';
 
   @override
-  String get joinNow => 'เข้าร่วมเดี๋ยวนี้';
+  String get joinNow => 'เข้าร่วมตอนนี้';
 
   @override
-  String get exploreThailand => 'สำรวจไทย!';
+  String get exploreThailand => 'สำรวจประเทศไทย!';
 
   @override
   String get discoverAmazingDestinations => 'ค้นพบจุดหมายปลายทางที่น่าสนใจ';

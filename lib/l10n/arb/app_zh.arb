@@ -496,9 +496,9 @@
   "@missedADayClaimPastPoints": {
     "description": "Missed points message"
   },
-  "claimMissedPoints": "领取错过的积分",
-  "@claimMissedPoints": {
-    "description": "Claim missed points button"
+  "claimMissed": "补领",
+  "@claimMissed": {
+    "description": "Claim missed button"
   },
   "dailyCarbonReduction": "每日碳减排 (g)",
   "@dailyCarbonReduction": {

@@ -429,32 +429,29 @@ class HomePage extends GetView<HomeController> {
                                           ],
                                         ),
                                         const SizedBox(height: 16),
-                                        Row(
+                                        Column(
                                           children: [
-                                            Expanded(
-                                              flex: 3,
-                                              child: SizedBox(
-                                                height: 48,
-                                                child: SubmitButton(
-                                                  title: l10n.claim,
-                                                  onPressed: () => _claimPoints(
-                                                      context, l10n),
-                                                ),
+                                            SizedBox(
+                                              height: 45,
+                                              width: double.infinity,
+                                              child: SubmitButton(
+                                                title: l10n.claim,
+                                                onPressed: () =>
+                                                    _claimPoints(context, l10n),
                                               ),
                                             ),
-                                            const SizedBox(width: 12),
-                                            Expanded(
-                                              flex: 2,
-                                              child: SizedBox(
-                                                height: 48,
-                                                child: OutlineButton(
-                                                  title: l10n.claimMissedPoints,
-                                                  onPressed: () => Get.toNamed(
-                                                      AppRoutes.COIN_HISTORY),
-                                                  icon: const Icon(
-                                                      LucideIcons.history,
-                                                      size: 18),
-                                                ),
+                                            const SizedBox(height: 12),
+                                            SizedBox(
+                                              height: 40,
+                                              width: double.infinity,
+                                              child: OutlineButton(
+                                                title: l10n.claimMissed,
+                                                fontSize: 12,
+                                                onPressed: () =>
+                                                    Get.toNamed(AppRoutes.COIN_HISTORY),
+                                                icon: const Icon(
+                                                    LucideIcons.history,
+                                                    size: 18),
                                               ),
                                             ),
                                           ],

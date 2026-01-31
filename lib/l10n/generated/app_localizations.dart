@@ -808,11 +808,11 @@ abstract class AppLocalizations {
   /// **'Missed a day? Claim past points'**
   String get missedADayClaimPastPoints;
 
-  /// Claim missed points button
+  /// Claim missed button
   ///
   /// In en, this message translates to:
-  /// **'Claim Missed Points'**
-  String get claimMissedPoints;
+  /// **'Claim Missed'**
+  String get claimMissed;
 
   /// Carbon reduction label
   ///

@@ -380,7 +380,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get missedADayClaimPastPoints => 'Missed a day? Claim past points';
 
   @override
-  String get claimMissedPoints => 'Claim Missed Points';
+  String get claimMissed => 'Claim Missed';
 
   @override
   String get dailyCarbonReduction => 'Daily Carbon Reduction (g)';

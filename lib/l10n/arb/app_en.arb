@@ -484,9 +484,9 @@
   "@missedADayClaimPastPoints": {
     "description": "Missed points message"
   },
-  "claimMissedPoints": "Claim Missed Points",
-  "@claimMissedPoints": {
-    "description": "Claim missed points button"
+  "claimMissed": "Claim Missed",
+  "@claimMissed": {
+    "description": "Claim missed button"
   },
   "dailyCarbonReduction": "Daily Carbon Reduction (g)",
   "@dailyCarbonReduction": {

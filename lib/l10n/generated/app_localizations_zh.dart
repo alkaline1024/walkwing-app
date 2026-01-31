@@ -368,7 +368,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get missedADayClaimPastPoints => '错过了一天? 领取过去的积分';
 
   @override
-  String get claimMissedPoints => '领取错过的积分';
+  String get claimMissed => '补领';
 
   @override
   String get dailyCarbonReduction => '每日碳减排 (g)';

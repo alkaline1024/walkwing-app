@@ -492,9 +492,9 @@
   "@missedADayClaimPastPoints": {
     "description": "Missed points message"
   },
-  "claimMissedPoints": "รับคะแนนที่พลาด",
-  "@claimMissedPoints": {
-    "description": "Claim missed points button"
+  "claimMissed": "รับย้อนหลัง",
+  "@claimMissed": {
+    "description": "Claim missed button"
   },
   "dailyCarbonReduction": "การลดคาร์บอนรายวัน (g)",
   "@dailyCarbonReduction": {
@@ -974,7 +974,7 @@
   "@stepsToGoal": {
     "description": "Steps to goal text"
   },
-  "availableToClaim": "พร้อมเรียกร้อง",
+  "availableToClaim": "กดรับได้",
   "@availableToClaim": {
     "description": "Available to claim label"
   },
@@ -982,11 +982,11 @@
   "@coins": {
     "description": "Generic coins label"
   },
-  "wwCoins": "เหรียญ WW",
+  "wwCoins": "WW Coins",
   "@wwCoins": {
     "description": "WW coins label"
   },
-  "ccCoins": "เหรียญ CC",
+  "ccCoins": "CC Coins",
   "@ccCoins": {
     "description": "CC coins label"
   },
@@ -1010,11 +1010,11 @@
   "@challengesHighlights": {
     "description": "Challenge highlights section title"
   },
-  "joinNow": "เข้าร่วมเดี๋ยวนี้",
+  "joinNow": "เข้าร่วมตอนนี้",
   "@joinNow": {
     "description": "Join now button text"
   },
-  "exploreThailand": "สำรวจไทย!",
+  "exploreThailand": "สำรวจประเทศไทย!",
   "@exploreThailand": {
     "description": "Banner title for exploring Thailand"
   },
