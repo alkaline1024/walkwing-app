@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/payment_controller.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:walkwing/app/data/models/campaign_models.dart';
 import 'package:walkwing/app/ui/widgets/app_header.dart';
 
 class PaymentPage extends GetView<PaymentController> {
@@ -25,7 +26,9 @@ class PaymentPage extends GetView<PaymentController> {
             child: Column(
               children: [
                 AppHeader(
-                    title: 'Payment', description: 'Complete your booking'),
+                  title: 'Payment',
+                  description: 'Complete your booking',
+                ),
                 Padding(
                   padding: const EdgeInsets.all(16),
                   child: Column(
@@ -100,7 +103,6 @@ class PaymentPage extends GetView<PaymentController> {
   }
 
   Widget _orderSummary(BuildContext context) {
-    final data = controller.paymentData;
     final theme = Theme.of(context);
     final primary = theme.colorScheme.primary;
     return Container(
@@ -117,14 +119,14 @@ class PaymentPage extends GetView<PaymentController> {
           const Text('Order Summary',
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
           const SizedBox(height: 12),
-          Text("Item Name Here"),
+          Text(controller.ticket.name),
           const Divider(),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               const Text('Total Amount'),
               Text(
-                '฿${data['totalAmount']}',
+                '฿${controller.total}',
                 style: TextStyle(
                     fontSize: 20, fontWeight: FontWeight.bold, color: primary),
               ),
@@ -162,9 +164,8 @@ class PaymentPage extends GetView<PaymentController> {
 }
 
 class PaymentTimer extends StatelessWidget {
+  const PaymentTimer({required this.time, super.key});
   final String time;
-
-  const PaymentTimer({super.key, required this.time});
 
   @override
   Widget build(BuildContext context) {
@@ -181,9 +182,10 @@ class PaymentTimer extends StatelessWidget {
           Text(
             time,
             style: const TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: Colors.redAccent),
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: Colors.redAccent,
+            ),
           ),
         ],
       ),

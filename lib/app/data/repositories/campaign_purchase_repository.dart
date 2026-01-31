@@ -25,4 +25,18 @@ class CampaignPurchaseRepository {
       return Result.error(Exception('Failed to create purchase: ${res.error}'));
     }
   }
+
+  Future<Result<CreateStripePaymentIntentResponse>> createStripeIntent({
+    required String txId,
+  }) async {
+    final res =
+        await _api.apiV1CampaignsPaymentTransactionsTxIdStripePaymentIntentPost(
+      txId: txId,
+    );
+    if (res.isSuccessful && res.body != null) {
+      return Result.ok(res.body!);
+    } else {
+      return Result.error(Exception('Failed to create stripe intent: ${res.error}'));
+    }
+  }
 }

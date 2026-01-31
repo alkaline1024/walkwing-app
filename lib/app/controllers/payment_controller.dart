@@ -1,14 +1,41 @@
 import 'dart:async';
 import 'package:get/get.dart';
+import 'package:walkwing/app/data/models/campaign_models.dart';
+import 'package:walkwing/app/data/repositories/campaign_purchase_repository.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
+import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
+import 'package:walkwing/app/utils/result.dart';
+// import 'package:flutter_stripe/flutter_stripe.dart';
 
 enum PaymentStatus { pending, checking, completed }
 
 enum PaymentMethod { card, qr }
 
 class PaymentController extends GetxController {
+  PaymentController({
+    required CampaignPurchaseRepository campaignPurchaseRepository,
+  }) : _campaignPurchaseRepository = campaignPurchaseRepository;
+  final CampaignPurchaseRepository _campaignPurchaseRepository;
+
   /// ==== INPUT FROM PREVIOUS PAGE ====
+  /// {
+  //   'campaign': campaign,
+  //   'ticket': ticket,
+  //   'purchase': purchaseResponse,
+  //   'subtotal': purchaseResponse.amount,
+  //   'point_discount': 0, // TODO: point discount
+  //   'carbon_point_discount': 0, // TODO: carbon point discount
+  //   'total': purchaseResponse.amount,
+  // }
   late final Map<String, dynamic> paymentData;
+  late final campaign = paymentData['campaign'] as CampaignModel;
+  late final ticket = paymentData['ticket'] as CampaignTicketModel;
+  late final purchase = paymentData['purchase'] as CreatePurchaseResponse;
+
+  late final subtotal = paymentData['subtotal'] as num;
+  late final pointDiscount = paymentData['point_discount'] as num;
+  late final carbonPointDiscount = paymentData['carbon_point_discount'] as num;
+  late final total = paymentData['total'] as num;
 
   /// ==== STATE ====
   final timeLeft = 900.obs; // 15 min
@@ -61,6 +88,44 @@ class PaymentController extends GetxController {
       cvv.isNotEmpty;
 
   /// ==== PAYMENT FLOW ====
+
+  Future<void> initPayment() async {
+    final stripeResponse = await createStripeIntent();
+    if (stripeResponse == null) {
+      Get.snackbar('Error', 'Failed to create Stripe Payment Intent');
+      return;
+    }
+    final publishableKey = stripeResponse.publishableKey;
+    final customerId = stripeResponse.customerId;
+    final ephKey = stripeResponse.ephemeralKeySecret;
+    final clientSecret = stripeResponse.clientSecret;
+    // await Stripe.instance.initPaymentSheet(
+    //   paymentSheetParameters: SetupPaymentSheetParameters(
+    //     merchantDisplayName: 'WalkWing',
+    //     paymentIntentClientSecret: clientSecret,
+    //     customerId: customerId,
+    //     customerEphemeralKeySecret: ephKey,
+    //     returnURL: 'flutterstripe://redirect',
+    //   ),
+    // );
+  }
+
+  Future<CreateStripePaymentIntentResponse?> createStripeIntent() async {
+    // isLoadingMissions.value = true;
+    try {
+      final result = await _campaignPurchaseRepository.createStripeIntent(
+          txId: purchase.paymentTransactionId);
+      switch (result) {
+        case Ok():
+          return result.value;
+        case Error():
+          // Handle error if needed
+          break;
+      }
+    } finally {
+      // isLoadingMissions.value = false;
+    }
+  }
 
   Future<void> submitPayment() async {
     status.value = PaymentStatus.checking;

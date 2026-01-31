@@ -96,6 +96,7 @@ class CampaignTicketsController extends GetxController {
     }
     isLoadingProceedToPayment.value = true;
     final ticket = selectedTicket.value!;
+    CreatePurchaseResponse? purchaseResponse;
     try {
       final idemKey = const Uuid().v4();
       final result = await _purchaseRepository.createPurchase(
@@ -105,6 +106,7 @@ class CampaignTicketsController extends GetxController {
       );
       switch (result) {
         case Ok():
+          purchaseResponse = result.value;
           logger.d('Purchase created successfully: ${result.value}');
         case Error():
           paymentError.value = result.error.toString();
@@ -121,18 +123,27 @@ class CampaignTicketsController extends GetxController {
       Get.snackbar('Payment Error', paymentError.value!);
       return;
     }
-    // Get.toNamed(
-    //   AppRoutes.PAYMENT,
-    //   arguments: {
-    //     'campaign': campaign,
-    //     'ticket': ticket,
-    //     'subtotal': ticket.salePrice,
-    //     'point_discount': 0,
-    //     'carbon_point_discount': 0,
-    //     'total': ticket.salePrice,
-    //   },
-    // );
+
+    if (purchaseResponse == null) {
+      logger.e('Purchase response is null');
+      Get.snackbar('Payment Error', 'Failed to create purchase.');
+      return;
+    }
+
     isLoadingProceedToPayment.value = false;
+
+    await Get.toNamed(
+      AppRoutes.PAYMENT,
+      arguments: {
+        'campaign': campaign,
+        'ticket': ticket,
+        'purchase': purchaseResponse,
+        'subtotal': purchaseResponse.amount,
+        'point_discount': 0, // TODO: point discount
+        'carbon_point_discount': 0, // TODO: carbon point discount
+        'total': purchaseResponse.amount,
+      },
+    );
   }
 
   @override

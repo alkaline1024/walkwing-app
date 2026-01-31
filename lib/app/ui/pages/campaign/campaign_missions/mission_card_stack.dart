@@ -382,9 +382,10 @@ class _MissionCard extends StatelessWidget {
                   const Spacer(),
 
                   // TODO: mission qr location
-                  // // bottom panel (location for qr)
-                  // if (_isQr && mission.location != null) ...[
-                  //   _LocationPanel(location: mission.location!),
+                  // // // bottom panel (location for qr)
+                  // if (_isQr &&
+                  //     mission.apiModel.qrLocation?.location != null) ...[
+                  //   _LocationPanel(location: location),
                   //   const SizedBox(height: 14),
                   // ],
 
