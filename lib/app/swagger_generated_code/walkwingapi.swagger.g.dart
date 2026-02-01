@@ -1597,6 +1597,30 @@ Map<String, dynamic> _$CustomizedPageChallengeToJson(
       'pages': instance.pages,
     };
 
+CustomizedPageDailyStepAggregate _$CustomizedPageDailyStepAggregateFromJson(
+        Map<String, dynamic> json) =>
+    CustomizedPageDailyStepAggregate(
+      items: (json['items'] as List<dynamic>?)
+              ?.map(
+                  (e) => DailyStepAggregate.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          [],
+      total: json['total'],
+      page: json['page'],
+      size: json['size'],
+      pages: json['pages'],
+    );
+
+Map<String, dynamic> _$CustomizedPageDailyStepAggregateToJson(
+        CustomizedPageDailyStepAggregate instance) =>
+    <String, dynamic>{
+      'items': instance.items.map((e) => e.toJson()).toList(),
+      'total': instance.total,
+      'page': instance.page,
+      'size': instance.size,
+      'pages': instance.pages,
+    };
+
 CustomizedPageGashaponItem _$CustomizedPageGashaponItemFromJson(
         Map<String, dynamic> json) =>
     CustomizedPageGashaponItem(
@@ -1939,6 +1963,26 @@ Map<String, dynamic> _$CustomizedPageWalletTransactionToJson(
       'page': instance.page,
       'size': instance.size,
       'pages': instance.pages,
+    };
+
+DailyStepAggregate _$DailyStepAggregateFromJson(Map<String, dynamic> json) =>
+    DailyStepAggregate(
+      date: DateTime.parse(json['date'] as String),
+      steps: (json['steps'] as num).toInt(),
+      caloriesBurned: (json['calories_burned'] as num).toDouble(),
+      carbonFootprint: (json['carbon_footprint'] as num).toDouble(),
+      distanceMeters: (json['distance_meters'] as num).toDouble(),
+      transactionCount: (json['transaction_count'] as num).toInt(),
+    );
+
+Map<String, dynamic> _$DailyStepAggregateToJson(DailyStepAggregate instance) =>
+    <String, dynamic>{
+      'date': _dateToJson(instance.date),
+      'steps': instance.steps,
+      'calories_burned': instance.caloriesBurned,
+      'carbon_footprint': instance.carbonFootprint,
+      'distance_meters': instance.distanceMeters,
+      'transaction_count': instance.transactionCount,
     };
 
 DeleteAccount _$DeleteAccountFromJson(Map<String, dynamic> json) =>
@@ -2895,6 +2939,7 @@ StepTransaction _$StepTransactionFromJson(Map<String, dynamic> json) =>
       sourceId: json['source_id'] as String,
       caloriesBurned: (json['calories_burned'] as num).toDouble(),
       distanceMeters: (json['distance_meters'] as num).toDouble(),
+      carbonFootprint: (json['carbon_footprint'] as num).toDouble(),
       startedDate: DateTime.parse(json['started_date'] as String),
       endedDate: DateTime.parse(json['ended_date'] as String),
       isBackdated: json['is_backdated'],
@@ -2908,6 +2953,7 @@ Map<String, dynamic> _$StepTransactionToJson(StepTransaction instance) =>
       'source_id': instance.sourceId,
       'calories_burned': instance.caloriesBurned,
       'distance_meters': instance.distanceMeters,
+      'carbon_footprint': instance.carbonFootprint,
       'started_date': instance.startedDate.toIso8601String(),
       'ended_date': instance.endedDate.toIso8601String(),
       'is_backdated': instance.isBackdated,
