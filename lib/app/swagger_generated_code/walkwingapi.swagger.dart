@@ -282,6 +282,33 @@ abstract class Walkwingapi extends ChopperService {
     @Path('gashapon_machine_id') required String? gashaponMachineId,
   });
 
+  ///Roll Gashapon Machine
+  ///@param gashapon_machine_id
+  Future<chopper.Response<UserGashaponRewardPublicView>>
+  apiV1GashaponMachinesGashaponMachineIdRollPost({
+    required String? gashaponMachineId,
+  }) {
+    generatedMapping.putIfAbsent(
+      UserGashaponRewardPublicView,
+      () => UserGashaponRewardPublicView.fromJsonFactory,
+    );
+
+    return _apiV1GashaponMachinesGashaponMachineIdRollPost(
+      gashaponMachineId: gashaponMachineId,
+    );
+  }
+
+  ///Roll Gashapon Machine
+  ///@param gashapon_machine_id
+  @POST(
+    path: '/api/v1/gashapon-machines/{gashapon_machine_id}/roll',
+    optionalBody: true,
+  )
+  Future<chopper.Response<UserGashaponRewardPublicView>>
+  _apiV1GashaponMachinesGashaponMachineIdRollPost({
+    @Path('gashapon_machine_id') required String? gashaponMachineId,
+  });
+
   ///Api Create Purchase
   ///@param campaign_id
   ///@param campaign_ticket_id
@@ -784,6 +811,26 @@ abstract class Walkwingapi extends ChopperService {
     @Path('campaign_id') required String? campaignId,
   });
 
+  ///Join Free Campaign
+  ///@param campaign_id
+  Future<chopper.Response<UserCampaignProgressPublicView>>
+  apiV1CampaignsCampaignIdJoinFreePost({required String? campaignId}) {
+    generatedMapping.putIfAbsent(
+      UserCampaignProgressPublicView,
+      () => UserCampaignProgressPublicView.fromJsonFactory,
+    );
+
+    return _apiV1CampaignsCampaignIdJoinFreePost(campaignId: campaignId);
+  }
+
+  ///Join Free Campaign
+  ///@param campaign_id
+  @POST(path: '/api/v1/campaigns/{campaign_id}/join-free', optionalBody: true)
+  Future<chopper.Response<UserCampaignProgressPublicView>>
+  _apiV1CampaignsCampaignIdJoinFreePost({
+    @Path('campaign_id') required String? campaignId,
+  });
+
   ///Get Campaign Tickets
   ///@param campaign_id
   Future<chopper.Response<List<CampaignTicketPublicView>>>
@@ -856,6 +903,78 @@ abstract class Walkwingapi extends ChopperService {
     @Path('campaign_mission_id') required String? campaignMissionId,
   });
 
+  ///Scan Campaign Mission Qr Code
+  ///@param campaign_id
+  ///@param campaign_mission_id
+  Future<chopper.Response<UserCampaignMissionProgressPublicView>>
+  apiV1CampaignsCampaignIdCampaignMissionsCampaignMissionIdScanPost({
+    required String? campaignId,
+    required String? campaignMissionId,
+    required ScanQrCampaignMissionBody? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      UserCampaignMissionProgressPublicView,
+      () => UserCampaignMissionProgressPublicView.fromJsonFactory,
+    );
+
+    return _apiV1CampaignsCampaignIdCampaignMissionsCampaignMissionIdScanPost(
+      campaignId: campaignId,
+      campaignMissionId: campaignMissionId,
+      body: body,
+    );
+  }
+
+  ///Scan Campaign Mission Qr Code
+  ///@param campaign_id
+  ///@param campaign_mission_id
+  @POST(
+    path:
+        '/api/v1/campaigns/{campaign_id}/campaign-missions/{campaign_mission_id}/scan',
+    optionalBody: true,
+  )
+  Future<chopper.Response<UserCampaignMissionProgressPublicView>>
+  _apiV1CampaignsCampaignIdCampaignMissionsCampaignMissionIdScanPost({
+    @Path('campaign_id') required String? campaignId,
+    @Path('campaign_mission_id') required String? campaignMissionId,
+    @Body() required ScanQrCampaignMissionBody? body,
+  });
+
+  ///Submit Campaign Mission Answer
+  ///@param campaign_id
+  ///@param campaign_mission_id
+  Future<chopper.Response<UserCampaignMissionProgressPublicView>>
+  apiV1CampaignsCampaignIdCampaignMissionsCampaignMissionIdSubmitAnswerPost({
+    required String? campaignId,
+    required String? campaignMissionId,
+    required SubmitAnswerCampaignMissionBody? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      UserCampaignMissionProgressPublicView,
+      () => UserCampaignMissionProgressPublicView.fromJsonFactory,
+    );
+
+    return _apiV1CampaignsCampaignIdCampaignMissionsCampaignMissionIdSubmitAnswerPost(
+      campaignId: campaignId,
+      campaignMissionId: campaignMissionId,
+      body: body,
+    );
+  }
+
+  ///Submit Campaign Mission Answer
+  ///@param campaign_id
+  ///@param campaign_mission_id
+  @POST(
+    path:
+        '/api/v1/campaigns/{campaign_id}/campaign-missions/{campaign_mission_id}/submit-answer',
+    optionalBody: true,
+  )
+  Future<chopper.Response<UserCampaignMissionProgressPublicView>>
+  _apiV1CampaignsCampaignIdCampaignMissionsCampaignMissionIdSubmitAnswerPost({
+    @Path('campaign_id') required String? campaignId,
+    @Path('campaign_mission_id') required String? campaignMissionId,
+    @Body() required SubmitAnswerCampaignMissionBody? body,
+  });
+
   ///Get User Campaign Progress
   ///@param campaign_id
   Future<chopper.Response<UserCampaignProgressPublicView>>
@@ -877,6 +996,29 @@ abstract class Walkwingapi extends ChopperService {
   @GET(path: '/api/v1/campaigns/{campaign_id}/user-campaign-progress')
   Future<chopper.Response<UserCampaignProgressPublicView>>
   _apiV1CampaignsCampaignIdUserCampaignProgressGet({
+    @Path('campaign_id') required String? campaignId,
+  });
+
+  ///Claim Campaign Rewards
+  ///@param campaign_id
+  Future<chopper.Response<List<ClaimedCampaignReward>>>
+  apiV1CampaignsCampaignIdClaimRewardsPost({required String? campaignId}) {
+    generatedMapping.putIfAbsent(
+      ClaimedCampaignReward,
+      () => ClaimedCampaignReward.fromJsonFactory,
+    );
+
+    return _apiV1CampaignsCampaignIdClaimRewardsPost(campaignId: campaignId);
+  }
+
+  ///Claim Campaign Rewards
+  ///@param campaign_id
+  @POST(
+    path: '/api/v1/campaigns/{campaign_id}/claim-rewards',
+    optionalBody: true,
+  )
+  Future<chopper.Response<List<ClaimedCampaignReward>>>
+  _apiV1CampaignsCampaignIdClaimRewardsPost({
     @Path('campaign_id') required String? campaignId,
   });
 
@@ -9220,7 +9362,7 @@ class CampaignPublicViewWithMeta {
     required this.updatedDate,
     this.campaignStatus,
     this.startingPrice,
-    this.participantCount,
+    this.participantsCount,
   });
 
   factory CampaignPublicViewWithMeta.fromJson(Map<String, dynamic> json) =>
@@ -9277,8 +9419,8 @@ class CampaignPublicViewWithMeta {
   final dynamic campaignStatus;
   @JsonKey(name: 'starting_price')
   final dynamic startingPrice;
-  @JsonKey(name: 'participant_count')
-  final dynamic participantCount;
+  @JsonKey(name: 'participants_count')
+  final dynamic participantsCount;
   static const fromJsonFactory = _$CampaignPublicViewWithMetaFromJson;
 
   @override
@@ -9372,10 +9514,10 @@ class CampaignPublicViewWithMeta {
                   other.startingPrice,
                   startingPrice,
                 )) &&
-            (identical(other.participantCount, participantCount) ||
+            (identical(other.participantsCount, participantsCount) ||
                 const DeepCollectionEquality().equals(
-                  other.participantCount,
-                  participantCount,
+                  other.participantsCount,
+                  participantsCount,
                 )));
   }
 
@@ -9402,7 +9544,7 @@ class CampaignPublicViewWithMeta {
       const DeepCollectionEquality().hash(updatedDate) ^
       const DeepCollectionEquality().hash(campaignStatus) ^
       const DeepCollectionEquality().hash(startingPrice) ^
-      const DeepCollectionEquality().hash(participantCount) ^
+      const DeepCollectionEquality().hash(participantsCount) ^
       runtimeType.hashCode;
 }
 
@@ -9426,7 +9568,7 @@ extension $CampaignPublicViewWithMetaExtension on CampaignPublicViewWithMeta {
     DateTime? updatedDate,
     dynamic campaignStatus,
     dynamic startingPrice,
-    dynamic participantCount,
+    dynamic participantsCount,
   }) {
     return CampaignPublicViewWithMeta(
       name: name ?? this.name,
@@ -9450,7 +9592,7 @@ extension $CampaignPublicViewWithMetaExtension on CampaignPublicViewWithMeta {
       updatedDate: updatedDate ?? this.updatedDate,
       campaignStatus: campaignStatus ?? this.campaignStatus,
       startingPrice: startingPrice ?? this.startingPrice,
-      participantCount: participantCount ?? this.participantCount,
+      participantsCount: participantsCount ?? this.participantsCount,
     );
   }
 
@@ -9474,7 +9616,7 @@ extension $CampaignPublicViewWithMetaExtension on CampaignPublicViewWithMeta {
     Wrapped<DateTime>? updatedDate,
     Wrapped<dynamic>? campaignStatus,
     Wrapped<dynamic>? startingPrice,
-    Wrapped<dynamic>? participantCount,
+    Wrapped<dynamic>? participantsCount,
   }) {
     return CampaignPublicViewWithMeta(
       name: (name != null ? name.value : this.name),
@@ -9517,9 +9659,9 @@ extension $CampaignPublicViewWithMetaExtension on CampaignPublicViewWithMeta {
       startingPrice: (startingPrice != null
           ? startingPrice.value
           : this.startingPrice),
-      participantCount: (participantCount != null
-          ? participantCount.value
-          : this.participantCount),
+      participantsCount: (participantsCount != null
+          ? participantsCount.value
+          : this.participantsCount),
     );
   }
 }
@@ -11685,6 +11827,103 @@ extension $ChangeUserPasswordExtension on ChangeUserPassword {
       confirmNewPassword: (confirmNewPassword != null
           ? confirmNewPassword.value
           : this.confirmNewPassword),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class ClaimedCampaignReward {
+  const ClaimedCampaignReward({
+    required this.gashaponMachine,
+    required this.totalRolls,
+    required this.remainingRolls,
+    required this.claimedDate,
+  });
+
+  factory ClaimedCampaignReward.fromJson(Map<String, dynamic> json) =>
+      _$ClaimedCampaignRewardFromJson(json);
+
+  static const toJsonFactory = _$ClaimedCampaignRewardToJson;
+  Map<String, dynamic> toJson() => _$ClaimedCampaignRewardToJson(this);
+
+  @JsonKey(name: 'gashapon_machine')
+  final GashaponMachinePublicView gashaponMachine;
+  @JsonKey(name: 'total_rolls')
+  final int totalRolls;
+  @JsonKey(name: 'remaining_rolls')
+  final int remainingRolls;
+  @JsonKey(name: 'claimed_date')
+  final DateTime claimedDate;
+  static const fromJsonFactory = _$ClaimedCampaignRewardFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is ClaimedCampaignReward &&
+            (identical(other.gashaponMachine, gashaponMachine) ||
+                const DeepCollectionEquality().equals(
+                  other.gashaponMachine,
+                  gashaponMachine,
+                )) &&
+            (identical(other.totalRolls, totalRolls) ||
+                const DeepCollectionEquality().equals(
+                  other.totalRolls,
+                  totalRolls,
+                )) &&
+            (identical(other.remainingRolls, remainingRolls) ||
+                const DeepCollectionEquality().equals(
+                  other.remainingRolls,
+                  remainingRolls,
+                )) &&
+            (identical(other.claimedDate, claimedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.claimedDate,
+                  claimedDate,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(gashaponMachine) ^
+      const DeepCollectionEquality().hash(totalRolls) ^
+      const DeepCollectionEquality().hash(remainingRolls) ^
+      const DeepCollectionEquality().hash(claimedDate) ^
+      runtimeType.hashCode;
+}
+
+extension $ClaimedCampaignRewardExtension on ClaimedCampaignReward {
+  ClaimedCampaignReward copyWith({
+    GashaponMachinePublicView? gashaponMachine,
+    int? totalRolls,
+    int? remainingRolls,
+    DateTime? claimedDate,
+  }) {
+    return ClaimedCampaignReward(
+      gashaponMachine: gashaponMachine ?? this.gashaponMachine,
+      totalRolls: totalRolls ?? this.totalRolls,
+      remainingRolls: remainingRolls ?? this.remainingRolls,
+      claimedDate: claimedDate ?? this.claimedDate,
+    );
+  }
+
+  ClaimedCampaignReward copyWithWrapped({
+    Wrapped<GashaponMachinePublicView>? gashaponMachine,
+    Wrapped<int>? totalRolls,
+    Wrapped<int>? remainingRolls,
+    Wrapped<DateTime>? claimedDate,
+  }) {
+    return ClaimedCampaignReward(
+      gashaponMachine: (gashaponMachine != null
+          ? gashaponMachine.value
+          : this.gashaponMachine),
+      totalRolls: (totalRolls != null ? totalRolls.value : this.totalRolls),
+      remainingRolls: (remainingRolls != null
+          ? remainingRolls.value
+          : this.remainingRolls),
+      claimedDate: (claimedDate != null ? claimedDate.value : this.claimedDate),
     );
   }
 }
@@ -15676,6 +15915,7 @@ class GashaponMachinePublicView {
     required this.id,
     required this.createdDate,
     required this.updatedDate,
+    this.remainingRolls,
   });
 
   factory GashaponMachinePublicView.fromJson(Map<String, dynamic> json) =>
@@ -15714,6 +15954,8 @@ class GashaponMachinePublicView {
   final DateTime createdDate;
   @JsonKey(name: 'updated_date')
   final DateTime updatedDate;
+  @JsonKey(name: 'remaining_rolls')
+  final dynamic remainingRolls;
   static const fromJsonFactory = _$GashaponMachinePublicViewFromJson;
 
   @override
@@ -15772,6 +16014,11 @@ class GashaponMachinePublicView {
                 const DeepCollectionEquality().equals(
                   other.updatedDate,
                   updatedDate,
+                )) &&
+            (identical(other.remainingRolls, remainingRolls) ||
+                const DeepCollectionEquality().equals(
+                  other.remainingRolls,
+                  remainingRolls,
                 )));
   }
 
@@ -15793,6 +16040,7 @@ class GashaponMachinePublicView {
       const DeepCollectionEquality().hash(id) ^
       const DeepCollectionEquality().hash(createdDate) ^
       const DeepCollectionEquality().hash(updatedDate) ^
+      const DeepCollectionEquality().hash(remainingRolls) ^
       runtimeType.hashCode;
 }
 
@@ -15811,6 +16059,7 @@ extension $GashaponMachinePublicViewExtension on GashaponMachinePublicView {
     String? id,
     DateTime? createdDate,
     DateTime? updatedDate,
+    dynamic remainingRolls,
   }) {
     return GashaponMachinePublicView(
       name: name ?? this.name,
@@ -15826,6 +16075,7 @@ extension $GashaponMachinePublicViewExtension on GashaponMachinePublicView {
       id: id ?? this.id,
       createdDate: createdDate ?? this.createdDate,
       updatedDate: updatedDate ?? this.updatedDate,
+      remainingRolls: remainingRolls ?? this.remainingRolls,
     );
   }
 
@@ -15843,6 +16093,7 @@ extension $GashaponMachinePublicViewExtension on GashaponMachinePublicView {
     Wrapped<String>? id,
     Wrapped<DateTime>? createdDate,
     Wrapped<DateTime>? updatedDate,
+    Wrapped<dynamic>? remainingRolls,
   }) {
     return GashaponMachinePublicView(
       name: (name != null ? name.value : this.name),
@@ -15862,6 +16113,9 @@ extension $GashaponMachinePublicViewExtension on GashaponMachinePublicView {
       id: (id != null ? id.value : this.id),
       createdDate: (createdDate != null ? createdDate.value : this.createdDate),
       updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
+      remainingRolls: (remainingRolls != null
+          ? remainingRolls.value
+          : this.remainingRolls),
     );
   }
 }
@@ -18131,6 +18385,88 @@ extension $RewardTierExtension on RewardTier {
 }
 
 @JsonSerializable(explicitToJson: true)
+class ScanQrCampaignMissionBody {
+  const ScanQrCampaignMissionBody({
+    required this.qrLocationId,
+    required this.latitude,
+    required this.longitude,
+  });
+
+  factory ScanQrCampaignMissionBody.fromJson(Map<String, dynamic> json) =>
+      _$ScanQrCampaignMissionBodyFromJson(json);
+
+  static const toJsonFactory = _$ScanQrCampaignMissionBodyToJson;
+  Map<String, dynamic> toJson() => _$ScanQrCampaignMissionBodyToJson(this);
+
+  @JsonKey(name: 'qr_location_id')
+  final String qrLocationId;
+  @JsonKey(name: 'latitude')
+  final double latitude;
+  @JsonKey(name: 'longitude')
+  final double longitude;
+  static const fromJsonFactory = _$ScanQrCampaignMissionBodyFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is ScanQrCampaignMissionBody &&
+            (identical(other.qrLocationId, qrLocationId) ||
+                const DeepCollectionEquality().equals(
+                  other.qrLocationId,
+                  qrLocationId,
+                )) &&
+            (identical(other.latitude, latitude) ||
+                const DeepCollectionEquality().equals(
+                  other.latitude,
+                  latitude,
+                )) &&
+            (identical(other.longitude, longitude) ||
+                const DeepCollectionEquality().equals(
+                  other.longitude,
+                  longitude,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(qrLocationId) ^
+      const DeepCollectionEquality().hash(latitude) ^
+      const DeepCollectionEquality().hash(longitude) ^
+      runtimeType.hashCode;
+}
+
+extension $ScanQrCampaignMissionBodyExtension on ScanQrCampaignMissionBody {
+  ScanQrCampaignMissionBody copyWith({
+    String? qrLocationId,
+    double? latitude,
+    double? longitude,
+  }) {
+    return ScanQrCampaignMissionBody(
+      qrLocationId: qrLocationId ?? this.qrLocationId,
+      latitude: latitude ?? this.latitude,
+      longitude: longitude ?? this.longitude,
+    );
+  }
+
+  ScanQrCampaignMissionBody copyWithWrapped({
+    Wrapped<String>? qrLocationId,
+    Wrapped<double>? latitude,
+    Wrapped<double>? longitude,
+  }) {
+    return ScanQrCampaignMissionBody(
+      qrLocationId: (qrLocationId != null
+          ? qrLocationId.value
+          : this.qrLocationId),
+      latitude: (latitude != null ? latitude.value : this.latitude),
+      longitude: (longitude != null ? longitude.value : this.longitude),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class ShippingInfo {
   const ShippingInfo({
     required this.orderId,
@@ -20263,6 +20599,50 @@ extension $StepTransactionExtension on StepTransaction {
 }
 
 @JsonSerializable(explicitToJson: true)
+class SubmitAnswerCampaignMissionBody {
+  const SubmitAnswerCampaignMissionBody({required this.answer});
+
+  factory SubmitAnswerCampaignMissionBody.fromJson(Map<String, dynamic> json) =>
+      _$SubmitAnswerCampaignMissionBodyFromJson(json);
+
+  static const toJsonFactory = _$SubmitAnswerCampaignMissionBodyToJson;
+  Map<String, dynamic> toJson() =>
+      _$SubmitAnswerCampaignMissionBodyToJson(this);
+
+  @JsonKey(name: 'answer')
+  final String answer;
+  static const fromJsonFactory = _$SubmitAnswerCampaignMissionBodyFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is SubmitAnswerCampaignMissionBody &&
+            (identical(other.answer, answer) ||
+                const DeepCollectionEquality().equals(other.answer, answer)));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(answer) ^ runtimeType.hashCode;
+}
+
+extension $SubmitAnswerCampaignMissionBodyExtension
+    on SubmitAnswerCampaignMissionBody {
+  SubmitAnswerCampaignMissionBody copyWith({String? answer}) {
+    return SubmitAnswerCampaignMissionBody(answer: answer ?? this.answer);
+  }
+
+  SubmitAnswerCampaignMissionBody copyWithWrapped({Wrapped<String>? answer}) {
+    return SubmitAnswerCampaignMissionBody(
+      answer: (answer != null ? answer.value : this.answer),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class Tag {
   const Tag({
     required this.name,
@@ -21465,6 +21845,123 @@ extension $UserExtension on User {
 }
 
 @JsonSerializable(explicitToJson: true)
+class UserCampaignMissionProgressPublicView {
+  const UserCampaignMissionProgressPublicView({
+    required this.id,
+    required this.createdDate,
+    required this.updatedDate,
+    this.latitude,
+    this.longitude,
+    this.answer,
+  });
+
+  factory UserCampaignMissionProgressPublicView.fromJson(
+    Map<String, dynamic> json,
+  ) => _$UserCampaignMissionProgressPublicViewFromJson(json);
+
+  static const toJsonFactory = _$UserCampaignMissionProgressPublicViewToJson;
+  Map<String, dynamic> toJson() =>
+      _$UserCampaignMissionProgressPublicViewToJson(this);
+
+  @JsonKey(name: 'id')
+  final String id;
+  @JsonKey(name: 'created_date')
+  final DateTime createdDate;
+  @JsonKey(name: 'updated_date')
+  final DateTime updatedDate;
+  @JsonKey(name: 'latitude')
+  final dynamic latitude;
+  @JsonKey(name: 'longitude')
+  final dynamic longitude;
+  @JsonKey(name: 'answer')
+  final dynamic answer;
+  static const fromJsonFactory =
+      _$UserCampaignMissionProgressPublicViewFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is UserCampaignMissionProgressPublicView &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.createdDate, createdDate) ||
+                const DeepCollectionEquality().equals(
+                  other.createdDate,
+                  createdDate,
+                )) &&
+            (identical(other.updatedDate, updatedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.updatedDate,
+                  updatedDate,
+                )) &&
+            (identical(other.latitude, latitude) ||
+                const DeepCollectionEquality().equals(
+                  other.latitude,
+                  latitude,
+                )) &&
+            (identical(other.longitude, longitude) ||
+                const DeepCollectionEquality().equals(
+                  other.longitude,
+                  longitude,
+                )) &&
+            (identical(other.answer, answer) ||
+                const DeepCollectionEquality().equals(other.answer, answer)));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(createdDate) ^
+      const DeepCollectionEquality().hash(updatedDate) ^
+      const DeepCollectionEquality().hash(latitude) ^
+      const DeepCollectionEquality().hash(longitude) ^
+      const DeepCollectionEquality().hash(answer) ^
+      runtimeType.hashCode;
+}
+
+extension $UserCampaignMissionProgressPublicViewExtension
+    on UserCampaignMissionProgressPublicView {
+  UserCampaignMissionProgressPublicView copyWith({
+    String? id,
+    DateTime? createdDate,
+    DateTime? updatedDate,
+    dynamic latitude,
+    dynamic longitude,
+    dynamic answer,
+  }) {
+    return UserCampaignMissionProgressPublicView(
+      id: id ?? this.id,
+      createdDate: createdDate ?? this.createdDate,
+      updatedDate: updatedDate ?? this.updatedDate,
+      latitude: latitude ?? this.latitude,
+      longitude: longitude ?? this.longitude,
+      answer: answer ?? this.answer,
+    );
+  }
+
+  UserCampaignMissionProgressPublicView copyWithWrapped({
+    Wrapped<String>? id,
+    Wrapped<DateTime>? createdDate,
+    Wrapped<DateTime>? updatedDate,
+    Wrapped<dynamic>? latitude,
+    Wrapped<dynamic>? longitude,
+    Wrapped<dynamic>? answer,
+  }) {
+    return UserCampaignMissionProgressPublicView(
+      id: (id != null ? id.value : this.id),
+      createdDate: (createdDate != null ? createdDate.value : this.createdDate),
+      updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
+      latitude: (latitude != null ? latitude.value : this.latitude),
+      longitude: (longitude != null ? longitude.value : this.longitude),
+      answer: (answer != null ? answer.value : this.answer),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class UserCampaignProgressPublicView {
   const UserCampaignProgressPublicView({
     required this.id,
@@ -21472,11 +21969,9 @@ class UserCampaignProgressPublicView {
     required this.updatedDate,
     required this.joinedDate,
     required this.joinedType,
-    required this.userCampaignTicket,
-    this.campaignCompletedDate,
+    this.userCampaignTicket,
     this.claimedReward,
     this.claimedDate,
-    this.remainingRolls,
     this.hasCompleted,
   });
 
@@ -21501,15 +21996,11 @@ class UserCampaignProgressPublicView {
   )
   final enums.UserCampaignProgressPublicViewJoinedType joinedType;
   @JsonKey(name: 'user_campaign_ticket')
-  final UserCampaignTicket userCampaignTicket;
-  @JsonKey(name: 'campaign_completed_date')
-  final dynamic campaignCompletedDate;
-  @JsonKey(name: 'claimed_reward', defaultValue: <CampaignRewardPublicView>[])
-  final List<CampaignRewardPublicView>? claimedReward;
+  final dynamic userCampaignTicket;
+  @JsonKey(name: 'claimed_reward', defaultValue: <ClaimedCampaignReward>[])
+  final List<ClaimedCampaignReward>? claimedReward;
   @JsonKey(name: 'claimed_date')
   final dynamic claimedDate;
-  @JsonKey(name: 'remaining_rolls')
-  final dynamic remainingRolls;
   @JsonKey(name: 'has_completed', defaultValue: false)
   final bool? hasCompleted;
   static const fromJsonFactory = _$UserCampaignProgressPublicViewFromJson;
@@ -21545,11 +22036,6 @@ class UserCampaignProgressPublicView {
                   other.userCampaignTicket,
                   userCampaignTicket,
                 )) &&
-            (identical(other.campaignCompletedDate, campaignCompletedDate) ||
-                const DeepCollectionEquality().equals(
-                  other.campaignCompletedDate,
-                  campaignCompletedDate,
-                )) &&
             (identical(other.claimedReward, claimedReward) ||
                 const DeepCollectionEquality().equals(
                   other.claimedReward,
@@ -21559,11 +22045,6 @@ class UserCampaignProgressPublicView {
                 const DeepCollectionEquality().equals(
                   other.claimedDate,
                   claimedDate,
-                )) &&
-            (identical(other.remainingRolls, remainingRolls) ||
-                const DeepCollectionEquality().equals(
-                  other.remainingRolls,
-                  remainingRolls,
                 )) &&
             (identical(other.hasCompleted, hasCompleted) ||
                 const DeepCollectionEquality().equals(
@@ -21583,10 +22064,8 @@ class UserCampaignProgressPublicView {
       const DeepCollectionEquality().hash(joinedDate) ^
       const DeepCollectionEquality().hash(joinedType) ^
       const DeepCollectionEquality().hash(userCampaignTicket) ^
-      const DeepCollectionEquality().hash(campaignCompletedDate) ^
       const DeepCollectionEquality().hash(claimedReward) ^
       const DeepCollectionEquality().hash(claimedDate) ^
-      const DeepCollectionEquality().hash(remainingRolls) ^
       const DeepCollectionEquality().hash(hasCompleted) ^
       runtimeType.hashCode;
 }
@@ -21599,11 +22078,9 @@ extension $UserCampaignProgressPublicViewExtension
     DateTime? updatedDate,
     DateTime? joinedDate,
     enums.UserCampaignProgressPublicViewJoinedType? joinedType,
-    UserCampaignTicket? userCampaignTicket,
-    dynamic campaignCompletedDate,
-    List<CampaignRewardPublicView>? claimedReward,
+    dynamic userCampaignTicket,
+    List<ClaimedCampaignReward>? claimedReward,
     dynamic claimedDate,
-    dynamic remainingRolls,
     bool? hasCompleted,
   }) {
     return UserCampaignProgressPublicView(
@@ -21613,11 +22090,8 @@ extension $UserCampaignProgressPublicViewExtension
       joinedDate: joinedDate ?? this.joinedDate,
       joinedType: joinedType ?? this.joinedType,
       userCampaignTicket: userCampaignTicket ?? this.userCampaignTicket,
-      campaignCompletedDate:
-          campaignCompletedDate ?? this.campaignCompletedDate,
       claimedReward: claimedReward ?? this.claimedReward,
       claimedDate: claimedDate ?? this.claimedDate,
-      remainingRolls: remainingRolls ?? this.remainingRolls,
       hasCompleted: hasCompleted ?? this.hasCompleted,
     );
   }
@@ -21628,11 +22102,9 @@ extension $UserCampaignProgressPublicViewExtension
     Wrapped<DateTime>? updatedDate,
     Wrapped<DateTime>? joinedDate,
     Wrapped<enums.UserCampaignProgressPublicViewJoinedType>? joinedType,
-    Wrapped<UserCampaignTicket>? userCampaignTicket,
-    Wrapped<dynamic>? campaignCompletedDate,
-    Wrapped<List<CampaignRewardPublicView>?>? claimedReward,
+    Wrapped<dynamic>? userCampaignTicket,
+    Wrapped<List<ClaimedCampaignReward>?>? claimedReward,
     Wrapped<dynamic>? claimedDate,
-    Wrapped<dynamic>? remainingRolls,
     Wrapped<bool?>? hasCompleted,
   }) {
     return UserCampaignProgressPublicView(
@@ -21644,16 +22116,10 @@ extension $UserCampaignProgressPublicViewExtension
       userCampaignTicket: (userCampaignTicket != null
           ? userCampaignTicket.value
           : this.userCampaignTicket),
-      campaignCompletedDate: (campaignCompletedDate != null
-          ? campaignCompletedDate.value
-          : this.campaignCompletedDate),
       claimedReward: (claimedReward != null
           ? claimedReward.value
           : this.claimedReward),
       claimedDate: (claimedDate != null ? claimedDate.value : this.claimedDate),
-      remainingRolls: (remainingRolls != null
-          ? remainingRolls.value
-          : this.remainingRolls),
       hasCompleted: (hasCompleted != null
           ? hasCompleted.value
           : this.hasCompleted),

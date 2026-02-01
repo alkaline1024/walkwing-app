@@ -27,7 +27,12 @@ class CampaignPage extends GetView<CampaignController> {
         body: Column(
           children: [
             Expanded(
-              child: _RenderCampaignPage(),
+              child: RefreshIndicator(
+                onRefresh: () async {
+                  await controller.fetchCampaigns();
+                },
+                child: _RenderCampaignPage(),
+              ),
             ),
             BottomNavBar(currentIndex: 1),
           ],
@@ -395,6 +400,7 @@ class _CampaignCard extends GetView<CampaignController> {
                           ),
                         ],
                       ),
+                      const SizedBox(height: 2),
                       Row(
                         spacing: 4,
                         children: [
@@ -417,6 +423,30 @@ class _CampaignCard extends GetView<CampaignController> {
                           ),
                         ],
                       ),
+                      if (campaign.maximumParticipants! > 0) ...[
+                        const SizedBox(height: 2),
+                        Row(
+                          spacing: 4,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(top: 2),
+                              child: Icon(LucideIcons.users,
+                                  color: Colors.grey, size: 14),
+                            ),
+                            Expanded(
+                              child: Text(
+                                (campaign.maximumParticipants! <= 0)
+                                    ? '${campaign.participantsCount}'
+                                    : '${campaign.participantsCount}/${campaign.maximumParticipants}',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                    color: Colors.grey, fontSize: 12),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
                       const SizedBox(height: 8),
                       Text(
                         campaign.startingPrice != null

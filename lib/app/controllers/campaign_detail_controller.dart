@@ -13,30 +13,103 @@ class CampaignDetailController extends GetxController {
   }) : _campaignRepository = campaignRepository;
   final CampaignRepository _campaignRepository;
 
-  final CampaignModel campaign = Get.arguments as CampaignModel;
+  final campaign = Rx<CampaignModel>(Get.arguments as CampaignModel);
+  String get campaignId => campaign.value.apiModel.id;
 
-  final RxBool isLoadingMissions = false.obs;
-  final RxList<CampaignMissionModel> missions = <CampaignMissionModel>[].obs;
+  final isLoadingCampaignDetail = false.obs;
+  final isLoadingMissions = false.obs;
+  final missions = <CampaignMissionModel>[].obs;
 
-  void handleJoinCampaign() {
-    Get.toNamed(AppRoutes.CAMPAIGN_MISSIONS, arguments: campaign);
+  final isJoiningFreeCampaign = false.obs;
+  final campaignProgress = Rx<UserCampaignProgressModel?>(null);
+
+  void gotoCampaignMissions() async {
+    Get.toNamed(AppRoutes.CAMPAIGN_MISSIONS, arguments: campaign.value);
+  }
+
+  Future<void> handleJoinFreeCampaign() async {
+    isJoiningFreeCampaign.value = true;
+    try {
+      final result = await _campaignRepository.joinFreeCampaign(campaignId);
+      switch (result) {
+        case Ok():
+          gotoCampaignMissions();
+        case Error():
+          // Handle error if needed
+          if (result.error
+              .toString()
+              .contains('User has already joined this campaign')) {
+            // User already joined, navigate to missions
+            return gotoCampaignMissions();
+          }
+          Get.snackbar(
+            'Error',
+            'Failed to join campaign: ${result.error}',
+          );
+          return;
+      }
+    } catch (e) {
+      Get.snackbar(
+        'Error',
+        'Failed to join campaign: ${e.toString()}',
+      );
+    } finally {
+      isJoiningFreeCampaign.value = false;
+    }
   }
 
   void handleBuyTicket() {
-    Get.toNamed(AppRoutes.CAMPAIGN_TICKETS, arguments: campaign);
+    Get.toNamed(AppRoutes.CAMPAIGN_TICKETS, arguments: campaign.value);
   }
 
   @override
   Future<void> onInit() async {
     super.onInit();
+    await _fetchCampaign();
     await _fetchCampaignMissions();
+  }
+
+  Future<void> _fetchCampaign() async {
+    isLoadingCampaignDetail.value = true;
+    try {
+      final result = await _campaignRepository.getCampaignById(
+        campaignId,
+      );
+      switch (result) {
+        case Ok():
+          campaign.value = CampaignModel.fromApiModel(result.value);
+        case Error():
+          // Handle error if needed
+          break;
+      }
+    } finally {
+      isLoadingCampaignDetail.value = false;
+    }
+  }
+
+  Future<void> _fetchUserCampaignProgress() async {
+    try {
+      final result = await _campaignRepository.getUserCampaignProgress(
+        campaignId,
+      );
+      switch (result) {
+        case Ok():
+          campaignProgress.value =
+              UserCampaignProgressModel.fromApiModel(result.value);
+        case Error():
+          // Handle error if needed
+          break;
+      }
+    } catch (e) {
+      print('Error fetching user campaign progress: $e');
+    } finally {}
   }
 
   Future<void> _fetchCampaignMissions() async {
     isLoadingMissions.value = true;
     try {
       final result = await _campaignRepository.getCampaignMissions(
-        campaign.id,
+        campaignId,
       );
       switch (result) {
         case Ok():

@@ -41,10 +41,10 @@ class CampaignController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    _fetchCampaigns();
+    fetchCampaigns();
   }
 
-  Future<void> _fetchCampaigns() async {
+  Future<void> fetchCampaigns() async {
     isLoadingCampaigns.value = true;
     try {
       final result = await _campaignRepository.getCampaigns();

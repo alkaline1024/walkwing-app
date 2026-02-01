@@ -26,6 +26,18 @@ class CampaignRepository {
     }
   }
 
+  Future<Result<CampaignPublicViewWithMeta>> getCampaignById(
+    String campaignId,
+  ) async {
+    final response =
+        await _api.apiV1CampaignsCampaignIdGet(campaignId: campaignId);
+    if (response.isSuccessful && response.body != null) {
+      return Result.ok(response.body!);
+    } else {
+      return Result.error(Exception('Failed to fetch campaign details'));
+    }
+  }
+
   Future<Result<List<CampaignMissionPublicViewWithProgress>>>
       getCampaignMissions(
     String campaignId,
@@ -60,6 +72,32 @@ class CampaignRepository {
         return const Result.ok([]);
       }
       return Result.error(Exception('Failed to fetch campaign tickets'));
+    }
+  }
+
+  Future<Result<UserCampaignProgressPublicView>> joinFreeCampaign(
+    String campaignId,
+  ) async {
+    final response =
+        await _api.apiV1CampaignsCampaignIdJoinFreePost(campaignId: campaignId);
+    if (response.isSuccessful && response.body != null) {
+      return Result.ok(response.body!);
+    } else {
+      return Result.error(
+          Exception(response.error ?? 'Failed to join free campaign'));
+    }
+  }
+
+  // Get user campaign progress
+  Future<Result<UserCampaignProgressPublicView>> getUserCampaignProgress(
+    String campaignId,
+  ) async {
+    final response = await _api.apiV1CampaignsCampaignIdUserCampaignProgressGet(
+        campaignId: campaignId);
+    if (response.isSuccessful && response.body != null) {
+      return Result.ok(response.body!);
+    } else {
+      return Result.error(Exception('Failed to fetch user campaign progress'));
     }
   }
 }

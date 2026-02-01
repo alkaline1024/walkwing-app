@@ -18,8 +18,12 @@ class CampaignMissionsController extends GetxController {
   final viewMode = MissionViewMode.card.obs;
   final Rx<congrats.Reward?> reward = Rx<congrats.Reward?>(null);
 
-  final RxBool isLoadingMissions = false.obs;
-  final RxList<CampaignMissionModel> missions = <CampaignMissionModel>[].obs;
+  final isLoadingMissions = false.obs;
+  final missions = <CampaignMissionModel>[].obs;
+
+  final isLoadingCampaignProgress = false.obs;
+  final campaignProgress = Rx<UserCampaignProgressModel?>(null);
+  final campaignProgressError = Rx<String?>(null);
 
   CampaignMissionModel get currentMission => missions[currentIndex.value];
 
@@ -54,7 +58,28 @@ class CampaignMissionsController extends GetxController {
   @override
   Future<void> onInit() async {
     super.onInit();
+    await _fetchUserCampaignProgress();
     await _fetchCampaignMissions();
+  }
+
+  Future<void> _fetchUserCampaignProgress() async {
+    isLoadingCampaignProgress.value = true;
+    try {
+      final result = await _campaignRepository.getUserCampaignProgress(
+        campaign.apiModel.id,
+      );
+      switch (result) {
+        case Ok():
+          this.campaignProgress.value =
+              UserCampaignProgressModel.fromApiModel(result.value);
+        case Error():
+          campaignProgressError.value = result.error.toString();
+      }
+    } catch (e) {
+      print('Error fetching user campaign progress: $e');
+    } finally {
+      isLoadingCampaignProgress.value = false;
+    }
   }
 
   Future<void> _fetchCampaignMissions() async {

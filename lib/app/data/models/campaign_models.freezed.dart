@@ -470,4 +470,152 @@ class __$CampaignTicketModelCopyWithImpl<$Res>
   }
 }
 
+/// @nodoc
+mixin _$UserCampaignProgressModel {
+  UserCampaignProgressPublicView get apiModel;
+
+  /// Create a copy of UserCampaignProgressModel
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $UserCampaignProgressModelCopyWith<UserCampaignProgressModel> get copyWith =>
+      _$UserCampaignProgressModelCopyWithImpl<UserCampaignProgressModel>(
+          this as UserCampaignProgressModel, _$identity);
+
+  /// Serializes this UserCampaignProgressModel to a JSON map.
+  Map<String, dynamic> toJson();
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is UserCampaignProgressModel &&
+            (identical(other.apiModel, apiModel) ||
+                other.apiModel == apiModel));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, apiModel);
+
+  @override
+  String toString() {
+    return 'UserCampaignProgressModel(apiModel: $apiModel)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $UserCampaignProgressModelCopyWith<$Res> {
+  factory $UserCampaignProgressModelCopyWith(UserCampaignProgressModel value,
+          $Res Function(UserCampaignProgressModel) _then) =
+      _$UserCampaignProgressModelCopyWithImpl;
+  @useResult
+  $Res call({UserCampaignProgressPublicView apiModel});
+}
+
+/// @nodoc
+class _$UserCampaignProgressModelCopyWithImpl<$Res>
+    implements $UserCampaignProgressModelCopyWith<$Res> {
+  _$UserCampaignProgressModelCopyWithImpl(this._self, this._then);
+
+  final UserCampaignProgressModel _self;
+  final $Res Function(UserCampaignProgressModel) _then;
+
+  /// Create a copy of UserCampaignProgressModel
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? apiModel = null,
+  }) {
+    return _then(_self.copyWith(
+      apiModel: null == apiModel
+          ? _self.apiModel
+          : apiModel // ignore: cast_nullable_to_non_nullable
+              as UserCampaignProgressPublicView,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _UserCampaignProgressModel implements UserCampaignProgressModel {
+  const _UserCampaignProgressModel({required this.apiModel});
+  factory _UserCampaignProgressModel.fromJson(Map<String, dynamic> json) =>
+      _$UserCampaignProgressModelFromJson(json);
+
+  @override
+  final UserCampaignProgressPublicView apiModel;
+
+  /// Create a copy of UserCampaignProgressModel
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  _$UserCampaignProgressModelCopyWith<_UserCampaignProgressModel>
+      get copyWith =>
+          __$UserCampaignProgressModelCopyWithImpl<_UserCampaignProgressModel>(
+              this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$UserCampaignProgressModelToJson(
+      this,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _UserCampaignProgressModel &&
+            (identical(other.apiModel, apiModel) ||
+                other.apiModel == apiModel));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, apiModel);
+
+  @override
+  String toString() {
+    return 'UserCampaignProgressModel(apiModel: $apiModel)';
+  }
+}
+
+/// @nodoc
+abstract mixin class _$UserCampaignProgressModelCopyWith<$Res>
+    implements $UserCampaignProgressModelCopyWith<$Res> {
+  factory _$UserCampaignProgressModelCopyWith(_UserCampaignProgressModel value,
+          $Res Function(_UserCampaignProgressModel) _then) =
+      __$UserCampaignProgressModelCopyWithImpl;
+  @override
+  @useResult
+  $Res call({UserCampaignProgressPublicView apiModel});
+}
+
+/// @nodoc
+class __$UserCampaignProgressModelCopyWithImpl<$Res>
+    implements _$UserCampaignProgressModelCopyWith<$Res> {
+  __$UserCampaignProgressModelCopyWithImpl(this._self, this._then);
+
+  final _UserCampaignProgressModel _self;
+  final $Res Function(_UserCampaignProgressModel) _then;
+
+  /// Create a copy of UserCampaignProgressModel
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? apiModel = null,
+  }) {
+    return _then(_UserCampaignProgressModel(
+      apiModel: null == apiModel
+          ? _self.apiModel
+          : apiModel // ignore: cast_nullable_to_non_nullable
+              as UserCampaignProgressPublicView,
+    ));
+  }
+}
+
 // dart format on

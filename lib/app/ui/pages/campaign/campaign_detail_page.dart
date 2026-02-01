@@ -38,7 +38,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
                         _infoGrid(context),
                         const SizedBox(height: 24),
                         _description(context),
-                        if (controller.campaign.campaignType ==
+                        if (controller.campaign.value.campaignType ==
                             CampaignType.cityWalk)
                           _walkingRoute(context),
                         _missionsPreview(context, controller.missions),
@@ -62,7 +62,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
     return Stack(
       children: [
         Image.network(
-          campaign.imageUrl,
+          campaign.value.imageUrl,
           width: double.infinity,
           height: 260,
           fit: BoxFit.cover,
@@ -99,10 +99,10 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              CampaignTypeLabel(type: campaign.campaignType),
+              CampaignTypeLabel(type: campaign.value.campaignType),
               const SizedBox(height: 8),
               Text(
-                campaign.name.getLocalizedName(),
+                campaign.value.name.getLocalizedName(),
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 24,
@@ -150,36 +150,36 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
         card(
           Icons.calendar_today,
           'Registration Date',
-          '${DateFormatter.formatLocalizedDate(campaign.registrationStartedDate)} - ${DateFormatter.formatLocalizedDate(campaign.registrationEndedDate)}',
+          '${DateFormatter.formatLocalizedDate(campaign.value.registrationStartedDate)} - ${DateFormatter.formatLocalizedDate(campaign.value.registrationEndedDate)}',
         ),
         card(
           Icons.calendar_today,
           'Campaign Date',
-          '${DateFormatter.formatLocalizedDate(campaign.campaignStartedDate)} - ${DateFormatter.formatLocalizedDate(campaign.campaignEndedDate)}',
+          '${DateFormatter.formatLocalizedDate(campaign.value.campaignStartedDate)} - ${DateFormatter.formatLocalizedDate(campaign.value.campaignEndedDate)}',
         ),
         card(
           Icons.place,
           'Location',
-          campaign.location.address!,
+          campaign.value.location.address!,
         ),
         Row(
           spacing: 8,
           children: [
-            if (campaign.apiModel.participantCount != null)
+            if (campaign.value.apiModel.participantsCount != null)
               Expanded(
                 child: card(
                   Icons.people,
                   'Participants',
-                  (campaign.apiModel.maximumParticipants <= 0)
-                      ? '${campaign.apiModel.participantCount}'
-                      : '${campaign.apiModel.participantCount}/${campaign.apiModel.maximumParticipants}',
+                  (campaign.value.apiModel.maximumParticipants <= 0)
+                      ? '${campaign.value.apiModel.participantsCount}'
+                      : '${campaign.value.apiModel.participantsCount}/${campaign.value.apiModel.maximumParticipants}',
                 ),
               ),
             Expanded(
               child: card(
                 Icons.card_giftcard,
                 'Rewards',
-                '${campaign.apiModel.campaignRewards?.fold<int>(0, (s, r) => s + r.gashaponMachineRolls)} Rolls',
+                '${campaign.value.apiModel.campaignRewards?.fold<int>(0, (s, r) => s + r.gashaponMachineRolls)} Rolls',
               ),
             ),
           ],
@@ -200,7 +200,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
         ),
         const SizedBox(height: 12),
         Text(
-          campaign.description.getLocalizedName(),
+          campaign.value.description.getLocalizedName(),
           style: TextStyle(
             fontSize: 14,
             height: 1.6,
@@ -392,7 +392,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
   Widget _rewards(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final campaign = controller.campaign;
-    final rewards = campaign.apiModel.campaignRewards ?? [];
+    final rewards = campaign.value.apiModel.campaignRewards ?? [];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -497,7 +497,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
   Widget _bottomCTA(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final campaign = controller.campaign;
-    final startingPrice = campaign.apiModel.startingPrice;
+    final startingPrice = campaign.value.startingPrice;
     return Positioned(
       bottom: 0,
       left: 0,
@@ -564,17 +564,35 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
                     ),
                   ],
                 )
-              : ElevatedButton(
-                  onPressed: controller.handleJoinCampaign,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Theme.of(context).colorScheme.primary,
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                  ),
-                  child: Text(
-                    'Join Now - FREE',
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.onPrimary,
+              : Obx(
+                  () => ElevatedButton(
+                    onPressed: () {
+                      if (controller.isJoiningFreeCampaign.value) return;
+                      if (controller.campaignProgress.value != null) {
+                        // User already joined, navigate to missions
+                        return controller.gotoCampaignMissions();
+                      }
+                      controller.handleJoinFreeCampaign();
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Theme.of(context).colorScheme.primary,
+                      padding: const EdgeInsets.symmetric(vertical: 16),
                     ),
+                    child: controller.isJoiningFreeCampaign.value
+                        ? SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 3,
+                              color: Theme.of(context).colorScheme.onPrimary,
+                            ),
+                          )
+                        : Text(
+                            'Join Now - FREE',
+                            style: TextStyle(
+                              color: Theme.of(context).colorScheme.onPrimary,
+                            ),
+                          ),
                   ),
                 ),
         ),

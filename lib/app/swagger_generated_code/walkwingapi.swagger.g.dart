@@ -758,7 +758,7 @@ CampaignPublicViewWithMeta _$CampaignPublicViewWithMetaFromJson(
       updatedDate: DateTime.parse(json['updated_date'] as String),
       campaignStatus: json['campaign_status'],
       startingPrice: json['starting_price'],
-      participantCount: json['participant_count'],
+      participantsCount: json['participants_count'],
     );
 
 Map<String, dynamic> _$CampaignPublicViewWithMetaToJson(
@@ -787,7 +787,7 @@ Map<String, dynamic> _$CampaignPublicViewWithMetaToJson(
       'updated_date': instance.updatedDate.toIso8601String(),
       'campaign_status': instance.campaignStatus,
       'starting_price': instance.startingPrice,
-      'participant_count': instance.participantCount,
+      'participants_count': instance.participantsCount,
     };
 
 CampaignReward _$CampaignRewardFromJson(Map<String, dynamic> json) =>
@@ -1211,6 +1211,25 @@ Map<String, dynamic> _$ChangeUserPasswordToJson(ChangeUserPassword instance) =>
       'current_password': instance.currentPassword,
       'new_password': instance.newPassword,
       'confirm_new_password': instance.confirmNewPassword,
+    };
+
+ClaimedCampaignReward _$ClaimedCampaignRewardFromJson(
+        Map<String, dynamic> json) =>
+    ClaimedCampaignReward(
+      gashaponMachine: GashaponMachinePublicView.fromJson(
+          json['gashapon_machine'] as Map<String, dynamic>),
+      totalRolls: (json['total_rolls'] as num).toInt(),
+      remainingRolls: (json['remaining_rolls'] as num).toInt(),
+      claimedDate: DateTime.parse(json['claimed_date'] as String),
+    );
+
+Map<String, dynamic> _$ClaimedCampaignRewardToJson(
+        ClaimedCampaignReward instance) =>
+    <String, dynamic>{
+      'gashapon_machine': instance.gashaponMachine.toJson(),
+      'total_rolls': instance.totalRolls,
+      'remaining_rolls': instance.remainingRolls,
+      'claimed_date': instance.claimedDate.toIso8601String(),
     };
 
 CreateBackOfficeUserInfo _$CreateBackOfficeUserInfoFromJson(
@@ -2087,6 +2106,7 @@ GashaponMachinePublicView _$GashaponMachinePublicViewFromJson(
       id: json['id'] as String,
       createdDate: DateTime.parse(json['created_date'] as String),
       updatedDate: DateTime.parse(json['updated_date'] as String),
+      remainingRolls: json['remaining_rolls'],
     );
 
 Map<String, dynamic> _$GashaponMachinePublicViewToJson(
@@ -2105,6 +2125,7 @@ Map<String, dynamic> _$GashaponMachinePublicViewToJson(
       'id': instance.id,
       'created_date': instance.createdDate.toIso8601String(),
       'updated_date': instance.updatedDate.toIso8601String(),
+      'remaining_rolls': instance.remainingRolls,
     };
 
 GashaponReward _$GashaponRewardFromJson(Map<String, dynamic> json) =>
@@ -2542,6 +2563,22 @@ Map<String, dynamic> _$RewardTierToJson(RewardTier instance) =>
       'roll_amount': instance.rollAmount,
     };
 
+ScanQrCampaignMissionBody _$ScanQrCampaignMissionBodyFromJson(
+        Map<String, dynamic> json) =>
+    ScanQrCampaignMissionBody(
+      qrLocationId: json['qr_location_id'] as String,
+      latitude: (json['latitude'] as num).toDouble(),
+      longitude: (json['longitude'] as num).toDouble(),
+    );
+
+Map<String, dynamic> _$ScanQrCampaignMissionBodyToJson(
+        ScanQrCampaignMissionBody instance) =>
+    <String, dynamic>{
+      'qr_location_id': instance.qrLocationId,
+      'latitude': instance.latitude,
+      'longitude': instance.longitude,
+    };
+
 ShippingInfo _$ShippingInfoFromJson(Map<String, dynamic> json) => ShippingInfo(
       orderId: json['order_id'] as String,
       recipientInfo: RecipientInfo.fromJson(
@@ -2913,6 +2950,18 @@ Map<String, dynamic> _$StepTransactionToJson(StepTransaction instance) =>
       'is_backdated': instance.isBackdated,
     };
 
+SubmitAnswerCampaignMissionBody _$SubmitAnswerCampaignMissionBodyFromJson(
+        Map<String, dynamic> json) =>
+    SubmitAnswerCampaignMissionBody(
+      answer: json['answer'] as String,
+    );
+
+Map<String, dynamic> _$SubmitAnswerCampaignMissionBodyToJson(
+        SubmitAnswerCampaignMissionBody instance) =>
+    <String, dynamic>{
+      'answer': instance.answer,
+    };
+
 Tag _$TagFromJson(Map<String, dynamic> json) => Tag(
       name: json['name'] as String,
       tagType: tagTagTypeFromJson(json['tag_type']),
@@ -3142,6 +3191,29 @@ Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
       'last_login_date': instance.lastLoginDate.toIso8601String(),
     };
 
+UserCampaignMissionProgressPublicView
+    _$UserCampaignMissionProgressPublicViewFromJson(
+            Map<String, dynamic> json) =>
+        UserCampaignMissionProgressPublicView(
+          id: json['id'] as String,
+          createdDate: DateTime.parse(json['created_date'] as String),
+          updatedDate: DateTime.parse(json['updated_date'] as String),
+          latitude: json['latitude'],
+          longitude: json['longitude'],
+          answer: json['answer'],
+        );
+
+Map<String, dynamic> _$UserCampaignMissionProgressPublicViewToJson(
+        UserCampaignMissionProgressPublicView instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'created_date': instance.createdDate.toIso8601String(),
+      'updated_date': instance.updatedDate.toIso8601String(),
+      'latitude': instance.latitude,
+      'longitude': instance.longitude,
+      'answer': instance.answer,
+    };
+
 UserCampaignProgressPublicView _$UserCampaignProgressPublicViewFromJson(
         Map<String, dynamic> json) =>
     UserCampaignProgressPublicView(
@@ -3151,16 +3223,13 @@ UserCampaignProgressPublicView _$UserCampaignProgressPublicViewFromJson(
       joinedDate: DateTime.parse(json['joined_date'] as String),
       joinedType:
           userCampaignProgressPublicViewJoinedTypeFromJson(json['joined_type']),
-      userCampaignTicket: UserCampaignTicket.fromJson(
-          json['user_campaign_ticket'] as Map<String, dynamic>),
-      campaignCompletedDate: json['campaign_completed_date'],
+      userCampaignTicket: json['user_campaign_ticket'],
       claimedReward: (json['claimed_reward'] as List<dynamic>?)
               ?.map((e) =>
-                  CampaignRewardPublicView.fromJson(e as Map<String, dynamic>))
+                  ClaimedCampaignReward.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
       claimedDate: json['claimed_date'],
-      remainingRolls: json['remaining_rolls'],
       hasCompleted: json['has_completed'] as bool? ?? false,
     );
 
@@ -3173,11 +3242,9 @@ Map<String, dynamic> _$UserCampaignProgressPublicViewToJson(
       'joined_date': instance.joinedDate.toIso8601String(),
       'joined_type':
           userCampaignProgressPublicViewJoinedTypeToJson(instance.joinedType),
-      'user_campaign_ticket': instance.userCampaignTicket.toJson(),
-      'campaign_completed_date': instance.campaignCompletedDate,
+      'user_campaign_ticket': instance.userCampaignTicket,
       'claimed_reward': instance.claimedReward?.map((e) => e.toJson()).toList(),
       'claimed_date': instance.claimedDate,
-      'remaining_rolls': instance.remainingRolls,
       'has_completed': instance.hasCompleted,
     };
 

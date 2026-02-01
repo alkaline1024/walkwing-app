@@ -115,6 +115,9 @@ extension CampaignModelExtension on CampaignModel {
   DateTime get registrationEndedDate =>
       apiModel.registrationEndedDate.toLocal();
 
+  int get maximumParticipants => apiModel.maximumParticipants ?? 0;
+  int get participantsCount => (apiModel.participantsCount as int) ?? 0;
+
   DateTime get createdDate => apiModel.createdDate.toLocal();
   DateTime get updatedDate => apiModel.updatedDate.toLocal();
 
@@ -213,4 +216,22 @@ extension CampaignTicketModelExtension on CampaignTicketModel {
       (carbonPointDiscount?.enabled != null && carbonPointDiscount!.enabled!);
 
   CampaignTicketPublicViewStatus get status => apiModel.status;
+}
+
+// ! ==================== User Campaign Progress Model ====================
+
+@freezed
+abstract class UserCampaignProgressModel with _$UserCampaignProgressModel {
+  const factory UserCampaignProgressModel({
+    required UserCampaignProgressPublicView apiModel,
+  }) = _UserCampaignProgressModel;
+
+  factory UserCampaignProgressModel.fromJson(Map<String, dynamic> json) =>
+      _$UserCampaignProgressModelFromJson(json);
+
+  factory UserCampaignProgressModel.fromApiModel(
+    UserCampaignProgressPublicView apiModel,
+  ) {
+    return UserCampaignProgressModel(apiModel: apiModel);
+  }
 }

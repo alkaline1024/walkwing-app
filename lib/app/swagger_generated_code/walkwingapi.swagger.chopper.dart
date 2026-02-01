@@ -171,6 +171,21 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
+  Future<Response<UserGashaponRewardPublicView>>
+      _apiV1GashaponMachinesGashaponMachineIdRollPost(
+          {required String? gashaponMachineId}) {
+    final Uri $url =
+        Uri.parse('/api/v1/gashapon-machines/${gashaponMachineId}/roll');
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<UserGashaponRewardPublicView,
+        UserGashaponRewardPublicView>($request);
+  }
+
+  @override
   Future<Response<CreatePurchaseResponse>>
       _apiV1CampaignsCampaignIdTicketsCampaignTicketIdPurchasePost({
     required String? campaignId,
@@ -531,6 +546,19 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
+  Future<Response<UserCampaignProgressPublicView>>
+      _apiV1CampaignsCampaignIdJoinFreePost({required String? campaignId}) {
+    final Uri $url = Uri.parse('/api/v1/campaigns/${campaignId}/join-free');
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<UserCampaignProgressPublicView,
+        UserCampaignProgressPublicView>($request);
+  }
+
+  @override
   Future<Response<List<CampaignTicketPublicView>>>
       _apiV1CampaignsCampaignIdCampaignTicketsGet(
           {required String? campaignId}) {
@@ -578,6 +606,46 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
+  Future<Response<UserCampaignMissionProgressPublicView>>
+      _apiV1CampaignsCampaignIdCampaignMissionsCampaignMissionIdScanPost({
+    required String? campaignId,
+    required String? campaignMissionId,
+    required ScanQrCampaignMissionBody? body,
+  }) {
+    final Uri $url = Uri.parse(
+        '/api/v1/campaigns/${campaignId}/campaign-missions/${campaignMissionId}/scan');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+    );
+    return client.send<UserCampaignMissionProgressPublicView,
+        UserCampaignMissionProgressPublicView>($request);
+  }
+
+  @override
+  Future<Response<UserCampaignMissionProgressPublicView>>
+      _apiV1CampaignsCampaignIdCampaignMissionsCampaignMissionIdSubmitAnswerPost({
+    required String? campaignId,
+    required String? campaignMissionId,
+    required SubmitAnswerCampaignMissionBody? body,
+  }) {
+    final Uri $url = Uri.parse(
+        '/api/v1/campaigns/${campaignId}/campaign-missions/${campaignMissionId}/submit-answer');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+    );
+    return client.send<UserCampaignMissionProgressPublicView,
+        UserCampaignMissionProgressPublicView>($request);
+  }
+
+  @override
   Future<Response<UserCampaignProgressPublicView>>
       _apiV1CampaignsCampaignIdUserCampaignProgressGet(
           {required String? campaignId}) {
@@ -590,6 +658,19 @@ final class _$Walkwingapi extends Walkwingapi {
     );
     return client.send<UserCampaignProgressPublicView,
         UserCampaignProgressPublicView>($request);
+  }
+
+  @override
+  Future<Response<List<ClaimedCampaignReward>>>
+      _apiV1CampaignsCampaignIdClaimRewardsPost({required String? campaignId}) {
+    final Uri $url = Uri.parse('/api/v1/campaigns/${campaignId}/claim-rewards');
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+    );
+    return client
+        .send<List<ClaimedCampaignReward>, ClaimedCampaignReward>($request);
   }
 
   @override
