@@ -1098,5 +1098,66 @@
   "noData": "No Data",
   "@noData": {
     "description": "Empty state text when no data is available"
+  },
+
+  "accountSettings": "Account Settings",
+  "@accountSettings": {
+    "description": "Account settings section header"
+  },
+  "language": "Language",
+  "@language": {
+    "description": "Language setting label"
+  },
+  "selectLanguageYouPrefer": "Select the language you prefer",
+  "@selectLanguageYouPrefer": {
+    "description": "Language setting description"
+  },
+  "pushNotifications": "Push Notifications",
+  "@pushNotifications": {
+    "description": "Push notifications setting label"
+  },
+  "receiveNotificationsAboutActivities": "Receive notifications about activities",
+  "@receiveNotificationsAboutActivities": {
+    "description": "Push notifications description"
+  },
+  "privacyAndSecurity": "Privacy and Security",
+  "@privacyAndSecurity": {
+    "description": "Privacy and security section header"
+  },
+  "locationTracking": "Location Tracking",
+  "@locationTracking": {
+    "description": "Location tracking setting label"
+  },
+  "allowAccessToYourLocationForActivities": "Allow access to your location for activities",
+  "@allowAccessToYourLocationForActivities": {
+    "description": "Location tracking description"
+  },
+  "termsAndConditionsPolicy": "Terms and Conditions",
+  "@termsAndConditionsPolicy": {
+    "description": "Terms and conditions setting label"
+  },
+  "privacyPolicyAndTermsOfUse": "Privacy policy and terms of use",
+  "@privacyPolicyAndTermsOfUse": {
+    "description": "Terms and conditions description"
+  },
+  "helpAndSupport": "Help and Support",
+  "@helpAndSupport": {
+    "description": "Help and support section header"
+  },
+  "contactSupport": "Contact Support",
+  "@contactSupport": {
+    "description": "Contact support setting label"
+  },
+  "recommendApp": "Recommend App",
+  "@recommendApp": {
+    "description": "Recommend app setting label"
+  },
+  "dangerZone": "Danger Zone",
+  "@dangerZone": {
+    "description": "Danger zone section header"
+  },
+  "deleteAccountAndAllDataPermanently": "Delete account and all data permanently",
+  "@deleteAccountAndAllDataPermanently": {
+    "description": "Delete account description"
   }
 }

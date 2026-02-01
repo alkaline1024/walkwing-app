@@ -841,4 +841,53 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get noData => 'ยังไม่มีข้อมูล';
+
+  @override
+  String get accountSettings => 'ตั้งค่าบัญชี';
+
+  @override
+  String get language => 'ภาษา';
+
+  @override
+  String get selectLanguageYouPrefer => 'เลือกภาษาที่คุณต้องการ';
+
+  @override
+  String get pushNotifications => 'แจ้งเตือนแบบ Push';
+
+  @override
+  String get receiveNotificationsAboutActivities =>
+      'รับการแจ้งเตือนเกี่ยวกับกิจกรรม';
+
+  @override
+  String get privacyAndSecurity => 'ความเป็นส่วนตัวและความปลอดภัย';
+
+  @override
+  String get locationTracking => 'ติดตามตำแหน่ง';
+
+  @override
+  String get allowAccessToYourLocationForActivities =>
+      'อนุญาตให้เข้าถึงตำแหน่งสำหรับกิจกรรม';
+
+  @override
+  String get termsAndConditionsPolicy => 'ข้อกำหนดและเงื่อนไข';
+
+  @override
+  String get privacyPolicyAndTermsOfUse =>
+      'นโยบายความเป็นส่วนตัวและข้อกำหนดการใช้งาน';
+
+  @override
+  String get helpAndSupport => 'ความช่วยเหลือและการสนับสนุน';
+
+  @override
+  String get contactSupport => 'ติดต่อฝ่ายสนับสนุน';
+
+  @override
+  String get recommendApp => 'แนะนำแอป';
+
+  @override
+  String get dangerZone => 'โซนอันตราย';
+
+  @override
+  String get deleteAccountAndAllDataPermanently =>
+      'ลบบัญชีและข้อมูลทั้งหมดอย่างถาวร';
 }

@@ -1713,6 +1713,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No Data'**
   String get noData;
+
+  /// Account settings section header
+  ///
+  /// In en, this message translates to:
+  /// **'Account Settings'**
+  String get accountSettings;
+
+  /// Language setting label
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// Language setting description
+  ///
+  /// In en, this message translates to:
+  /// **'Select the language you prefer'**
+  String get selectLanguageYouPrefer;
+
+  /// Push notifications setting label
+  ///
+  /// In en, this message translates to:
+  /// **'Push Notifications'**
+  String get pushNotifications;
+
+  /// Push notifications description
+  ///
+  /// In en, this message translates to:
+  /// **'Receive notifications about activities'**
+  String get receiveNotificationsAboutActivities;
+
+  /// Privacy and security section header
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy and Security'**
+  String get privacyAndSecurity;
+
+  /// Location tracking setting label
+  ///
+  /// In en, this message translates to:
+  /// **'Location Tracking'**
+  String get locationTracking;
+
+  /// Location tracking description
+  ///
+  /// In en, this message translates to:
+  /// **'Allow access to your location for activities'**
+  String get allowAccessToYourLocationForActivities;
+
+  /// Terms and conditions setting label
+  ///
+  /// In en, this message translates to:
+  /// **'Terms and Conditions'**
+  String get termsAndConditionsPolicy;
+
+  /// Terms and conditions description
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy and terms of use'**
+  String get privacyPolicyAndTermsOfUse;
+
+  /// Help and support section header
+  ///
+  /// In en, this message translates to:
+  /// **'Help and Support'**
+  String get helpAndSupport;
+
+  /// Contact support setting label
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Support'**
+  String get contactSupport;
+
+  /// Recommend app setting label
+  ///
+  /// In en, this message translates to:
+  /// **'Recommend App'**
+  String get recommendApp;
+
+  /// Danger zone section header
+  ///
+  /// In en, this message translates to:
+  /// **'Danger Zone'**
+  String get dangerZone;
+
+  /// Delete account description
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account and all data permanently'**
+  String get deleteAccountAndAllDataPermanently;
 }
 
 class _AppLocalizationsDelegate

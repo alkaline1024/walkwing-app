@@ -1118,5 +1118,66 @@
   "noData": "ยังไม่มีข้อมูล",
   "@noData": {
     "description": "Empty state text when no data is available"
+  },
+
+  "accountSettings": "ตั้งค่าบัญชี",
+  "@accountSettings": {
+    "description": "Account settings section header"
+  },
+  "language": "ภาษา",
+  "@language": {
+    "description": "Language setting label"
+  },
+  "selectLanguageYouPrefer": "เลือกภาษาที่คุณต้องการ",
+  "@selectLanguageYouPrefer": {
+    "description": "Language setting description"
+  },
+  "pushNotifications": "แจ้งเตือนแบบ Push",
+  "@pushNotifications": {
+    "description": "Push notifications setting label"
+  },
+  "receiveNotificationsAboutActivities": "รับการแจ้งเตือนเกี่ยวกับกิจกรรม",
+  "@receiveNotificationsAboutActivities": {
+    "description": "Push notifications description"
+  },
+  "privacyAndSecurity": "ความเป็นส่วนตัวและความปลอดภัย",
+  "@privacyAndSecurity": {
+    "description": "Privacy and security section header"
+  },
+  "locationTracking": "ติดตามตำแหน่ง",
+  "@locationTracking": {
+    "description": "Location tracking setting label"
+  },
+  "allowAccessToYourLocationForActivities": "อนุญาตให้เข้าถึงตำแหน่งสำหรับกิจกรรม",
+  "@allowAccessToYourLocationForActivities": {
+    "description": "Location tracking description"
+  },
+  "termsAndConditionsPolicy": "ข้อกำหนดและเงื่อนไข",
+  "@termsAndConditionsPolicy": {
+    "description": "Terms and conditions setting label"
+  },
+  "privacyPolicyAndTermsOfUse": "นโยบายความเป็นส่วนตัวและข้อกำหนดการใช้งาน",
+  "@privacyPolicyAndTermsOfUse": {
+    "description": "Terms and conditions description"
+  },
+  "helpAndSupport": "ความช่วยเหลือและการสนับสนุน",
+  "@helpAndSupport": {
+    "description": "Help and support section header"
+  },
+  "contactSupport": "ติดต่อฝ่ายสนับสนุน",
+  "@contactSupport": {
+    "description": "Contact support setting label"
+  },
+  "recommendApp": "แนะนำแอป",
+  "@recommendApp": {
+    "description": "Recommend app setting label"
+  },
+  "dangerZone": "โซนอันตราย",
+  "@dangerZone": {
+    "description": "Danger zone section header"
+  },
+  "deleteAccountAndAllDataPermanently": "ลบบัญชีและข้อมูลทั้งหมดอย่างถาวร",
+  "@deleteAccountAndAllDataPermanently": {
+    "description": "Delete account description"
   }
 }

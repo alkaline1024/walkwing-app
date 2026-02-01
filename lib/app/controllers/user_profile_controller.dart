@@ -326,6 +326,10 @@ class UserProfileController extends GetxController {
     Get.toNamed(AppRoutes.LANGUAGE_SETTINGS);
   }
 
+  void navigateToSettings() {
+    Get.toNamed(AppRoutes.SETTINGS);
+  }
+
   void navigateToNotifications() {
     Get.toNamed(AppRoutes.NOTIFICATION_SETTINGS);
   }

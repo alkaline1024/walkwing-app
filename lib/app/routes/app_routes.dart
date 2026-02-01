@@ -37,4 +37,5 @@ class AppRoutes {
   static const CAMPAIGN_MISSIONS = '/campaign/missions';
   static const COIN_HISTORY = '/coin-history';
   static const STATS_HISTORY = '/stats-history';
+  static const SETTINGS = '/settings';
 }

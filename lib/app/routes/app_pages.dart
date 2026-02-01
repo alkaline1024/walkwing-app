@@ -16,6 +16,7 @@ import 'package:walkwing/app/bindings/notification_settings_binding.dart';
 import 'package:walkwing/app/bindings/otp_binding.dart';
 import 'package:walkwing/app/bindings/payment_binding.dart';
 import 'package:walkwing/app/bindings/pdf_binding.dart';
+import 'package:walkwing/app/bindings/settings_binding.dart';
 import 'package:walkwing/app/bindings/shop_binding.dart';
 import 'package:walkwing/app/bindings/stats_history_binding.dart';
 import 'package:walkwing/app/bindings/terms_and_condition_binding.dart';
@@ -60,6 +61,7 @@ import 'package:walkwing/app/ui/pages/shop/shop_item_detail_page.dart';
 import 'package:walkwing/app/ui/pages/shop/shop_items_page.dart';
 import 'package:walkwing/app/ui/pages/shop/shop_page.dart';
 import 'package:walkwing/app/ui/pages/unknown_route/unknown_route_page.dart';
+import 'package:walkwing/app/ui/pages/settings/settings_page.dart';
 
 class AppPages {
   static final unknownRoutePage = GetPage<dynamic>(
@@ -311,6 +313,13 @@ class AppPages {
       name: AppRoutes.STATS_HISTORY,
       page: () => const StatsHistoryPage(),
       binding: StatsHistoryBinding(),
+      middlewares: [AuthGuard()],
+      transition: _defaultTransition,
+    ),
+    GetPage(
+      name: AppRoutes.SETTINGS,
+      page: () => const SettingsPage(),
+      binding: SettingsBinding(),
       middlewares: [AuthGuard()],
       transition: _defaultTransition,
     ),

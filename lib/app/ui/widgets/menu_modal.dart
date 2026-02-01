@@ -92,7 +92,7 @@ class MenuModal extends StatelessWidget {
                   title: l10n.settings,
                   onTap: () {
                     Get.back();
-                    controller.navigateToLanguageSettings();
+                    controller.navigateToSettings();
                   },
                 ),
               ],

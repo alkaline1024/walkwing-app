@@ -830,4 +830,52 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get noData => '暂无数据';
+
+  @override
+  String get accountSettings => 'Account Settings';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get selectLanguageYouPrefer => 'Select the language you prefer';
+
+  @override
+  String get pushNotifications => 'Push Notifications';
+
+  @override
+  String get receiveNotificationsAboutActivities =>
+      'Receive notifications about activities';
+
+  @override
+  String get privacyAndSecurity => 'Privacy and Security';
+
+  @override
+  String get locationTracking => 'Location Tracking';
+
+  @override
+  String get allowAccessToYourLocationForActivities =>
+      'Allow access to your location for activities';
+
+  @override
+  String get termsAndConditionsPolicy => 'Terms and Conditions';
+
+  @override
+  String get privacyPolicyAndTermsOfUse => 'Privacy policy and terms of use';
+
+  @override
+  String get helpAndSupport => 'Help and Support';
+
+  @override
+  String get contactSupport => 'Contact Support';
+
+  @override
+  String get recommendApp => 'Recommend App';
+
+  @override
+  String get dangerZone => 'Danger Zone';
+
+  @override
+  String get deleteAccountAndAllDataPermanently =>
+      'Delete account and all data permanently';
 }
