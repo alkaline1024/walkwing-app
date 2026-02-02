@@ -28,6 +28,11 @@ class CoinHistoryController extends GetxController {
 
   // Transactions
   final RxList<WalletTransaction> transactions = <WalletTransaction>[].obs;
+  
+  // Pagination
+  final RxInt currentPage = 1.obs;
+  final RxInt totalPages = 1.obs;
+  final int pageSize = 20;
 
   /// Returns only missed days that can still be claimed
   List<StepTransactions> get claimableMissedDays =>
@@ -71,7 +76,8 @@ class CoinHistoryController extends GetxController {
       // 0 = WW Coins, 1 = Carbon Coins
       final result = await walletRepository.fetchWalletTransactions(
         walletId: walletId,
-        page: 1,
+        page: currentPage.value,
+        size: pageSize,
         hasPoint: selectedCoinTab.value == 0,
         hasCarbonPoint: selectedCoinTab.value == 1,
       );
@@ -79,6 +85,8 @@ class CoinHistoryController extends GetxController {
       switch (result) {
         case Ok<CustomizedPageWalletTransaction>():
           transactions.value = result.value.items;
+          final total = result.value.total as int? ?? 0;
+          totalPages.value = (total / pageSize).ceil();
         case Error():
           debugPrint('Error fetching transactions: ${result.error}');
           // Optionally show error snackbar here
@@ -88,6 +96,11 @@ class CoinHistoryController extends GetxController {
     }
     isLoading.value = false;
   }
+  
+  void loadPage(int page) {
+    currentPage.value = page;
+    _fetchWalletTransactions();
+  }
 
   void switchMainTab(int index) {
     selectedMainTab.value = index;
@@ -95,5 +108,6 @@ class CoinHistoryController extends GetxController {
 
   void switchCoinTab(int index) {
     selectedCoinTab.value = index;
+    currentPage.value = 1;
   }
 }

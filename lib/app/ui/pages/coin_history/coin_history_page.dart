@@ -6,6 +6,7 @@ import 'package:walkwing/app/controllers/coin_history_controller.dart';
 import 'package:walkwing/app/controllers/missed_points_controller.dart';
 import 'package:walkwing/app/ui/theme/new_theme.dart';
 import 'package:walkwing/app/ui/widgets/button.dart';
+import 'package:walkwing/app/ui/widgets/page_selector.dart';
 import 'package:walkwing/app/ui/widgets/wallet_transaction_item.dart';
 import 'package:walkwing/app/utils/number_utis.dart';
 import 'package:walkwing/l10n/generated/app_localizations.dart';
@@ -284,6 +285,14 @@ class CoinHistoryPage extends GetView<CoinHistoryController> {
                             isCarbon: controller.selectedCoinTab.value == 1,
                           );
                         }),
+                      
+                      // Page Selector
+                      const SizedBox(height: 16),
+                      Obx(() => PageSelector(
+                        currentPage: controller.currentPage.value,
+                        totalPages: controller.totalPages.value,
+                        onPageChanged: controller.loadPage,
+                      )),
                     ],
                   );
                 }),
