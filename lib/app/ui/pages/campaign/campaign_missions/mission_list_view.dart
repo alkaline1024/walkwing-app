@@ -23,6 +23,15 @@ class MissionListView extends StatelessWidget {
             mission: m,
             index: i,
             isDark: Theme.of(context).brightness == Brightness.dark,
+            onTapAction: m.isCompleted
+                ? null
+                : () {
+                    if (m.missionType == CampaignMissionType.scanQrCode) {
+                      controller.handleScanQrCode();
+                    } else if (m.missionType == CampaignMissionType.question) {
+                      controller.handleSubmitAnswerQuestion();
+                    }
+                  },
           ),
         );
       },

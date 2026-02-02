@@ -535,7 +535,7 @@ class _AnswerInput extends StatelessWidget {
       height: 54,
       child: TextField(
         controller: controller,
-        enabled: false, // screenshot shows disabled
+        enabled: true, // screenshot shows disabled
         style: const TextStyle(
           fontSize: 15,
           color: Colors.white,
