@@ -65,8 +65,13 @@ class CampaignDetailController extends GetxController {
   @override
   Future<void> onInit() async {
     super.onInit();
-    await _fetchCampaign();
-    await _fetchCampaignMissions();
+    await loadData();
+  }
+
+  Future<void> loadData() async {
+    _fetchCampaign();
+    _fetchCampaignMissions();
+    _fetchUserCampaignProgress();
   }
 
   Future<void> _fetchCampaign() async {

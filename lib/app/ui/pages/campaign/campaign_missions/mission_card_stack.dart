@@ -7,6 +7,7 @@ import 'package:walkwing/app/controllers/campaign_detail_controller.dart';
 import 'package:walkwing/app/controllers/campaign_missions_controller.dart';
 import 'package:walkwing/app/data/models/campaign_models.dart';
 import 'package:walkwing/app/data/models/location_models.dart';
+import 'package:walkwing/app/data/models/qr_location_model.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_detail_page.dart';
 import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
@@ -164,7 +165,7 @@ class _MissionCardStackState extends State<MissionCardStack>
               Expanded(
                 child: Stack(
                   children: [
-                    // background card
+                    // Shadow background card
                     if (shadowMission != null)
                       Positioned.fill(
                         child: Opacity(
@@ -180,7 +181,7 @@ class _MissionCardStackState extends State<MissionCardStack>
                         ),
                       ),
 
-                    // active card
+                    // Active card
                     Positioned.fill(
                       child: GestureDetector(
                         onPanUpdate: _onPanUpdate,
@@ -195,6 +196,18 @@ class _MissionCardStackState extends State<MissionCardStack>
                                 mission: widget.controller.currentMission,
                                 footerText:
                                     "Mission ${currentIndex + 1} of ${missions.length}",
+                                onSubmit: () {
+                                  if (widget.controller.currentMission
+                                          .missionType ==
+                                      CampaignMissionType.scanQrCode) {
+                                    widget.controller.handleScanQrCode();
+                                  } else if (widget.controller.currentMission
+                                          .missionType ==
+                                      CampaignMissionType.question) {
+                                    widget.controller
+                                        .handleSubmitAnswerQuestion();
+                                  }
+                                },
                               ),
                             ),
                           ),
@@ -285,8 +298,6 @@ class _MissionCard extends StatelessWidget {
     final primary = Theme.of(context).colorScheme.primary;
 
     return Container(
-      width: 390,
-      height: 710,
       decoration: BoxDecoration(
         borderRadius: radius,
         gradient: bg,
@@ -380,14 +391,11 @@ class _MissionCard extends StatelessWidget {
                   ),
 
                   const Spacer(),
-
-                  // TODO: mission qr location
-                  // // // bottom panel (location for qr)
-                  // if (_isQr &&
-                  //     mission.apiModel.qrLocation?.location != null) ...[
-                  //   _LocationPanel(location: location),
-                  //   const SizedBox(height: 14),
-                  // ],
+                  // // bottom panel (location for qr)
+                  if (_isQr && mission.qrLocation != null) ...[
+                    _LocationPanel(location: mission.qrLocation!.location),
+                    const SizedBox(height: 14),
+                  ],
 
                   // input + button (for question)
                   if (_isQuestion) ...[
@@ -405,9 +413,8 @@ class _MissionCard extends StatelessWidget {
                         : (_isQr
                             ? LucideIcons.qrCode
                             : LucideIcons.messageCircleQuestionMark),
-                    enabled: false, // as in screenshot (disabled)
-                    glow: _isCompleted,
                     onTap: onSubmit,
+                    disabled: _isCompleted,
                   ),
 
                   const SizedBox(height: 12),
@@ -471,7 +478,6 @@ class _LocationPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final address = location.address;
     return Container(
-      height: 84,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(18),
         color: const Color(0xFF0A0F1C).withOpacity(0.32),
@@ -480,12 +486,10 @@ class _LocationPanel extends StatelessWidget {
           width: 1,
         ),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 18),
+      padding: const EdgeInsets.all(16),
       child: Row(
         children: [
           Container(
-            width: 34,
-            height: 34,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: Theme.of(context).colorScheme.primary.withOpacity(0.10),
@@ -506,22 +510,11 @@ class _LocationPanel extends StatelessWidget {
                   Text(
                     address,
                     style: const TextStyle(
-                      fontSize: 15,
+                      fontSize: 16,
                       fontWeight: FontWeight.w700,
                       color: Colors.white,
                     ),
                   ),
-                // if (location.subtitle != null) ...[
-                //   const SizedBox(height: 3),
-                //   Text(
-                //     location.subtitle!,
-                //     style: TextStyle(
-                //       fontSize: 12.5,
-                //       fontWeight: FontWeight.w500,
-                //       color: Colors.white.withOpacity(0.38),
-                //     ),
-                //   ),
-                // ],
               ],
             ),
           )
@@ -586,26 +579,30 @@ class _AnswerInput extends StatelessWidget {
 class _PrimaryButton extends StatelessWidget {
   final String label;
   final IconData? icon;
-  final bool enabled;
-  final bool glow;
   final VoidCallback? onTap;
+  final bool disabled;
 
   const _PrimaryButton({
     required this.label,
     this.icon,
-    required this.enabled,
-    required this.glow,
     this.onTap,
+    this.disabled = false,
   });
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final textColor =
+        disabled ? Colors.white.withOpacity(0.24) : theme.colorScheme.onPrimary;
+    final buttonColor = disabled
+        ? Color(0xFFB6BDC9).withOpacity(0.22)
+        : theme.colorScheme.primary;
     return Container(
       height: 58,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(18),
-        color: const Color(0xFFB6BDC9).withOpacity(0.22),
-        boxShadow: glow
+        color: buttonColor,
+        boxShadow: !disabled
             ? [
                 BoxShadow(
                   blurRadius: 34,
@@ -620,7 +617,7 @@ class _PrimaryButton extends StatelessWidget {
         ),
       ),
       child: InkWell(
-        onTap: enabled ? onTap : null,
+        onTap: disabled ? null : onTap,
         borderRadius: BorderRadius.circular(18),
         child: Center(
           child: Row(
@@ -630,7 +627,7 @@ class _PrimaryButton extends StatelessWidget {
                 Icon(
                   icon,
                   size: 18,
-                  color: Colors.white.withOpacity(0.26),
+                  color: textColor,
                 ),
                 const SizedBox(width: 10),
               ],
@@ -639,7 +636,7 @@ class _PrimaryButton extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
-                  color: Colors.white.withOpacity(0.24),
+                  color: textColor,
                 ),
               ),
             ],

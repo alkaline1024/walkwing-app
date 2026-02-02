@@ -55,9 +55,24 @@ class CampaignMissionsController extends GetxController {
         badgeSubtitle: 'Completed all missions');
   }
 
+  void handleScanQrCode() {
+    // Go to QR code scanning page
+    print('Navigate to QR code scanning page');
+  }
+
+  void handleSubmitAnswerQuestion() {
+    // Go to question answering page
+    print('Navigate to question answering page');
+  }
+
   @override
   Future<void> onInit() async {
     super.onInit();
+    await _fetchUserCampaignProgress();
+    await _fetchCampaignMissions();
+  }
+
+  Future<void> loadData() async {
     await _fetchUserCampaignProgress();
     await _fetchCampaignMissions();
   }

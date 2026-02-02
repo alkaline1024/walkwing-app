@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/data/models/location_models.dart';
+import 'package:walkwing/app/data/models/qr_location_model.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/api_url_helper.dart';
 import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
@@ -168,6 +169,15 @@ extension CampaignMissionModelExtension on CampaignMissionModel {
   }
 
   CampaignMissionPublicViewWithProgressStatus get status => apiModel.status;
+
+  QrLocationModel? get qrLocation {
+    if (apiModel.qrLocation == null) {
+      return null;
+    }
+    return QrLocationModel.fromApiModel(
+      QrLocation.fromJson(apiModel.qrLocation as Map<String, dynamic>),
+    );
+  }
 
   DateTime get createdDate => apiModel.createdDate.toLocal();
   DateTime get updatedDate => apiModel.updatedDate.toLocal();

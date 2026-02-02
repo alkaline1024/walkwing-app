@@ -23,32 +23,37 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
     return Scaffold(
       body: Stack(
         children: [
-          SingleChildScrollView(
-            padding: const EdgeInsets.only(bottom: 140),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _header(context),
-                Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Obx(() {
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _infoGrid(context),
-                        const SizedBox(height: 24),
-                        _description(context),
-                        if (controller.campaign.value.campaignType ==
-                            CampaignType.cityWalk)
-                          _walkingRoute(context),
-                        _missionsPreview(context, controller.missions),
-                        _rewards(context),
-                        _organizer(context),
-                      ],
-                    );
-                  }),
-                ),
-              ],
+          RefreshIndicator(
+            onRefresh: () async {
+              await controller.loadData();
+            },
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.only(bottom: 140),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _header(context),
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Obx(() {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _infoGrid(context),
+                          const SizedBox(height: 24),
+                          _description(context),
+                          if (controller.campaign.value.campaignType ==
+                              CampaignType.cityWalk)
+                            _walkingRoute(context),
+                          _missionsPreview(context, controller.missions),
+                          _rewards(context),
+                          _organizer(context),
+                        ],
+                      );
+                    }),
+                  ),
+                ],
+              ),
             ),
           ),
           _bottomCTA(context),

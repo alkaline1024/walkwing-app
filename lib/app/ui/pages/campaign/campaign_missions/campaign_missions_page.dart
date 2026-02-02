@@ -18,38 +18,42 @@ class CampaignMissionsPage extends GetView<CampaignMissionsController> {
     final campaign = controller.campaign;
     return Obx(() => Scaffold(
           body: Stack(children: [
-            SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  children: [
-                    AppHeader(
-                      title: campaign.name.getLocalizedName(),
-                      description:
-                          '${controller.completedCount} / ${controller.missions.length} missions completed',
-                      rightWidget: IconButton(
-                        icon: Icon(
-                          controller.viewMode.value == MissionViewMode.card
-                              ? LucideIcons.list
-                              : LucideIcons.galleryHorizontal,
-                          color: Theme.of(context).colorScheme.primary,
+            RefreshIndicator(
+              onRefresh: () => controller.loadData(),
+              child: SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    children: [
+                      AppHeader(
+                        title: campaign.name.getLocalizedName(),
+                        description:
+                            '${controller.completedCount} / ${controller.missions.length} missions completed',
+                        rightWidget: IconButton(
+                          icon: Icon(
+                            controller.viewMode.value == MissionViewMode.card
+                                ? LucideIcons.list
+                                : LucideIcons.galleryHorizontal,
+                            color: Theme.of(context).colorScheme.primary,
+                          ),
+                          onPressed: () => controller.toggleView(),
                         ),
-                        onPressed: () => controller.toggleView(),
+                        titleCrossAlign: CrossAxisAlignment.center,
+                        decoration: const BoxDecoration(),
+                        padding: EdgeInsets.zero,
                       ),
-                      titleCrossAlign: CrossAxisAlignment.center,
-                      decoration: const BoxDecoration(),
-                      padding: EdgeInsets.zero,
-                    ),
-                    const SizedBox(height: 24),
-                    Expanded(
-                      child: controller.viewMode.value == MissionViewMode.card
-                          ? MissionCardStack(controller: controller)
-                          : MissionListView(controller: controller),
-                    ),
-                  ],
+                      const SizedBox(height: 24),
+                      Expanded(
+                        child: controller.viewMode.value == MissionViewMode.card
+                            ? MissionCardStack(controller: controller)
+                            : MissionListView(controller: controller),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
+            // TODO: enable claim reward button if mission completed
             if (false)
               Positioned(
                 left: 16,
