@@ -179,6 +179,8 @@ extension CampaignMissionModelExtension on CampaignMissionModel {
     );
   }
 
+  String? get locationAddress => qrLocation?.location.address;
+
   DateTime get createdDate => apiModel.createdDate.toLocal();
   DateTime get updatedDate => apiModel.updatedDate.toLocal();
 

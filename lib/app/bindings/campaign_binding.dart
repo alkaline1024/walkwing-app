@@ -8,6 +8,7 @@ import 'package:walkwing/app/data/models/campaign_models.dart';
 import 'package:walkwing/app/data/repositories/campaign_purchase_repository.dart';
 import 'package:walkwing/app/data/repositories/campaign_repository.dart';
 import 'package:walkwing/app/data/services/api/api_client.dart';
+import 'package:walkwing/app/data/services/location_service.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 
 class CampaignBinding implements Bindings {
@@ -31,8 +32,10 @@ class CampaignBinding implements Bindings {
           campaignRepository: Get.find<CampaignRepository>(),
         ),
       )
+      ..lazyPut<LocationService>(LocationService.new)
       ..lazyPut<ScanQrMissionController>(
         () => ScanQrMissionController(
+          locationService: Get.find<LocationService>(),
           campaignRepository: Get.find<CampaignRepository>(),
         ),
       )

@@ -11,7 +11,7 @@ import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/banner_carousel.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
-import 'package:walkwing/app/ui/widgets/button.dart';
+import 'package:walkwing/app/ui/widgets/buttons/button.dart';
 import 'package:walkwing/app/ui/widgets/users/user_avatar.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/number_utis.dart';

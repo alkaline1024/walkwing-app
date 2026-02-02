@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import 'package:walkwing/app/config/app_information.dart';
 import 'package:walkwing/app/controllers/registration_controller.dart';
 import 'package:walkwing/app/ui/layouts/noauth/noauth_layout.dart';
-import 'package:walkwing/app/ui/widgets/button.dart'
+import 'package:walkwing/app/ui/widgets/buttons/button.dart'
     show AbortButton, SubmitButton;
 import 'package:walkwing/app/ui/widgets/form.dart';
 import 'package:walkwing/l10n/l10n.dart';

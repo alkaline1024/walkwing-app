@@ -10,6 +10,7 @@ import 'package:walkwing/app/data/models/location_models.dart';
 import 'package:walkwing/app/data/models/qr_location_model.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_detail_page.dart';
+import 'package:walkwing/app/ui/widgets/buttons/primary_button.dart';
 import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 
 class MissionCardStack extends StatefulWidget {
@@ -404,7 +405,7 @@ class _MissionCard extends StatelessWidget {
                   ],
 
                   // action button
-                  _PrimaryButton(
+                  PrimaryButton(
                     label: _isCompleted
                         ? "Mission Completed"
                         : (_isQr ? "Scan QR Code" : "Submit Answer"),
@@ -569,77 +570,6 @@ class _AnswerInput extends StatelessWidget {
               color: const Color(0xFF8B5CF6).withOpacity(0.45),
               width: 1.2,
             ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _PrimaryButton extends StatelessWidget {
-  final String label;
-  final IconData? icon;
-  final VoidCallback? onTap;
-  final bool disabled;
-
-  const _PrimaryButton({
-    required this.label,
-    this.icon,
-    this.onTap,
-    this.disabled = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final textColor =
-        disabled ? Colors.white.withOpacity(0.24) : theme.colorScheme.onPrimary;
-    final buttonColor = disabled
-        ? Color(0xFFB6BDC9).withOpacity(0.22)
-        : theme.colorScheme.primary;
-    return Container(
-      height: 58,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(18),
-        color: buttonColor,
-        boxShadow: !disabled
-            ? [
-                BoxShadow(
-                  blurRadius: 34,
-                  offset: const Offset(0, 12),
-                  color: const Color(0xFF00FF9D).withOpacity(0.08),
-                )
-              ]
-            : null,
-        border: Border.all(
-          width: 1,
-          color: Colors.white.withOpacity(0.06),
-        ),
-      ),
-      child: InkWell(
-        onTap: disabled ? null : onTap,
-        borderRadius: BorderRadius.circular(18),
-        child: Center(
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (icon != null) ...[
-                Icon(
-                  icon,
-                  size: 18,
-                  color: textColor,
-                ),
-                const SizedBox(width: 10),
-              ],
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
-                  color: textColor,
-                ),
-              ),
-            ],
           ),
         ),
       ),

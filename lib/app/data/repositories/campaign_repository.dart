@@ -117,4 +117,28 @@ class CampaignRepository {
       return Result.error(Exception('Failed to fetch user campaign progress'));
     }
   }
+
+  Future<Result<void>> submitScanQrMission({
+    required String campaignId,
+    required String missionId,
+    required String qrCode,
+    required double latitude,
+    required double longitude,
+  }) async {
+    final response =
+        await _api.apiV1CampaignsCampaignIdCampaignMissionsCampaignMissionIdScanPost(
+      campaignId: campaignId,
+      campaignMissionId: missionId,
+      body: ScanQrCampaignMissionBody(
+        latitude: latitude,
+        longitude: longitude,
+        qrLocationId: qrCode,
+      ),
+    );
+    if (response.isSuccessful) {
+      return const Result.ok(null);
+    } else {
+      return Result.error(Exception('Failed to submit scanned QR code'));
+    }
+  }
 }
