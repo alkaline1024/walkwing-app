@@ -3,7 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:walkwing/app/controllers/campaign_missions_controller.dart';
+import 'package:walkwing/app/controllers/campaigns/campaign_missions_controller.dart';
 import 'package:walkwing/app/data/models/campaign_models.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_missions/congratulation_popup.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_missions/mission_card_stack.dart';

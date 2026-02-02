@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:walkwing/app/controllers/challenge_controller.dart';
+import 'package:walkwing/app/controllers/challenges/challenge_controller.dart';
 import 'package:walkwing/app/data/models/backpack_models.dart';
 import 'package:walkwing/app/data/models/challenge_models.dart';
 import 'package:walkwing/app/data/models/gashapon_model.dart';

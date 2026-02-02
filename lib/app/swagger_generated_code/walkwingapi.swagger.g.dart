@@ -655,38 +655,6 @@ Map<String, dynamic> _$CampaignMissionToJson(CampaignMission instance) =>
       'order': instance.order,
     };
 
-CampaignMissionPublicView _$CampaignMissionPublicViewFromJson(
-        Map<String, dynamic> json) =>
-    CampaignMissionPublicView(
-      name: json['name'] as Object,
-      description: json['description'] as Object,
-      missionType:
-          campaignMissionPublicViewMissionTypeFromJson(json['mission_type']),
-      isRequired: json['is_required'] as bool? ?? false,
-      qrLocation: json['qr_location'],
-      status: campaignMissionPublicViewStatusFromJson(json['status']),
-      id: json['id'] as String,
-      createdDate: DateTime.parse(json['created_date'] as String),
-      updatedDate: DateTime.parse(json['updated_date'] as String),
-      order: (json['order'] as num).toInt(),
-    );
-
-Map<String, dynamic> _$CampaignMissionPublicViewToJson(
-        CampaignMissionPublicView instance) =>
-    <String, dynamic>{
-      'name': instance.name,
-      'description': instance.description,
-      'mission_type':
-          campaignMissionPublicViewMissionTypeToJson(instance.missionType),
-      'is_required': instance.isRequired,
-      'qr_location': instance.qrLocation,
-      'status': campaignMissionPublicViewStatusToJson(instance.status),
-      'id': instance.id,
-      'created_date': instance.createdDate.toIso8601String(),
-      'updated_date': instance.updatedDate.toIso8601String(),
-      'order': instance.order,
-    };
-
 CampaignMissionPublicViewWithProgress
     _$CampaignMissionPublicViewWithProgressFromJson(
             Map<String, dynamic> json) =>

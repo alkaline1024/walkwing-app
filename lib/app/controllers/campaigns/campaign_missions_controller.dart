@@ -1,7 +1,8 @@
 import 'package:get/get.dart';
-import 'package:walkwing/app/controllers/campaign_detail_controller.dart';
+import 'package:walkwing/app/controllers/campaigns/campaign_detail_controller.dart';
 import 'package:walkwing/app/data/models/campaign_models.dart';
 import 'package:walkwing/app/data/repositories/campaign_repository.dart';
+import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_missions/congratulation_popup.dart'
     as congrats;
 import 'package:walkwing/app/utils/result.dart';
@@ -57,7 +58,7 @@ class CampaignMissionsController extends GetxController {
 
   void handleScanQrCode() {
     // Go to QR code scanning page
-    print('Navigate to QR code scanning page');
+    Get.toNamed(AppRoutes.SCAN_QR_MISSION, arguments: currentMission);
   }
 
   void handleSubmitAnswerQuestion() {

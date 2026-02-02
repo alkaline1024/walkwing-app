@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:walkwing/app/controllers/challenge_controller.dart';
-import 'package:walkwing/app/controllers/challenge_detail_controller.dart';
-import 'package:walkwing/app/controllers/challenge_gashapon_controller.dart';
-import 'package:walkwing/app/controllers/challenge_leaderboard_controller.dart';
+import 'package:walkwing/app/controllers/challenges/challenge_controller.dart';
+import 'package:walkwing/app/controllers/challenges/challenge_detail_controller.dart';
+import 'package:walkwing/app/controllers/challenges/challenge_gashapon_controller.dart';
+import 'package:walkwing/app/controllers/challenges/challenge_leaderboard_controller.dart';
 import 'package:walkwing/app/data/models/backpack_models.dart';
 import 'package:walkwing/app/data/models/challenge_models.dart';
 import 'package:walkwing/app/data/models/gashapon_model.dart';

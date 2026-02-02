@@ -127,36 +127,6 @@ enum CampaignMissionStatus {
   const CampaignMissionStatus(this.value);
 }
 
-enum CampaignMissionPublicViewMissionType {
-  @JsonValue(null)
-  swaggerGeneratedUnknown(null),
-
-  @JsonValue('scan_qr_code')
-  scanQrCode('scan_qr_code'),
-  @JsonValue('question')
-  question('question');
-
-  final String? value;
-
-  const CampaignMissionPublicViewMissionType(this.value);
-}
-
-enum CampaignMissionPublicViewStatus {
-  @JsonValue(null)
-  swaggerGeneratedUnknown(null),
-
-  @JsonValue('draft')
-  draft('draft'),
-  @JsonValue('publish')
-  publish('publish'),
-  @JsonValue('disactive')
-  disactive('disactive');
-
-  final String? value;
-
-  const CampaignMissionPublicViewStatus(this.value);
-}
-
 enum CampaignMissionPublicViewWithProgressMissionType {
   @JsonValue(null)
   swaggerGeneratedUnknown(null),

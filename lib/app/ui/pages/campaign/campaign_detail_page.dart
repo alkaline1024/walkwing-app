@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:walkwing/app/controllers/campaign_controller.dart';
-import 'package:walkwing/app/controllers/campaign_detail_controller.dart';
+import 'package:walkwing/app/controllers/campaigns/campaign_controller.dart';
+import 'package:walkwing/app/controllers/campaigns/campaign_detail_controller.dart';
 import 'package:walkwing/app/data/models/campaign_models.dart';
 import 'package:walkwing/app/data/models/location_models.dart';
 import 'package:walkwing/app/routes/app_routes.dart';

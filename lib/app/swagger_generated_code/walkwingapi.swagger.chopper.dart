@@ -589,7 +589,7 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
-  Future<Response<CampaignMissionPublicView>>
+  Future<Response<CampaignMissionPublicViewWithProgress>>
       _apiV1CampaignsCampaignIdCampaignMissionsCampaignMissionIdGet({
     required String? campaignId,
     required String? campaignMissionId,
@@ -601,8 +601,8 @@ final class _$Walkwingapi extends Walkwingapi {
       $url,
       client.baseUrl,
     );
-    return client
-        .send<CampaignMissionPublicView, CampaignMissionPublicView>($request);
+    return client.send<CampaignMissionPublicViewWithProgress,
+        CampaignMissionPublicViewWithProgress>($request);
   }
 
   @override

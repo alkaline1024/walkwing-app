@@ -57,6 +57,23 @@ class CampaignRepository {
     }
   }
 
+  Future<Result<CampaignMissionPublicViewWithProgress>> getCampaignMissionById(
+    String campaignId,
+    String missionId,
+  ) async {
+    final response =
+        await _api.apiV1CampaignsCampaignIdCampaignMissionsCampaignMissionIdGet(
+      campaignId: campaignId,
+      campaignMissionId: missionId,
+    );
+    if (response.isSuccessful && response.body != null) {
+      return Result.ok(response.body!);
+    } else {
+      return Result.error(
+          Exception('Failed to fetch campaign mission details'));
+    }
+  }
+
   Future<Result<List<CampaignTicketPublicView>>> getCampaignTickets(
     String campaignId,
   ) async {
