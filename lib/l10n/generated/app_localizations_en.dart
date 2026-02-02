@@ -851,4 +851,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get month => 'Month';
+
+  @override
+  String get noData => 'No Data';
 }

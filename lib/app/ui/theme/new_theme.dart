@@ -35,6 +35,8 @@ class WalkWingTheme {
         onPrimary: Colors.black,
         secondary: _darkerBg,
         onSecondary: Colors.white,
+        tertiary: Color(0xFFFF6B35),
+        tertiaryContainer: _darkerBg,
         surface: Colors.black,
         onSurface: Colors.white,
         surfaceContainer: _deepBlueBg,

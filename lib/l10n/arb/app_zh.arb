@@ -1142,5 +1142,9 @@
   "month": "月",
   "@month": {
     "description": "Month time period"
+  },
+  "noData": "暂无数据",
+  "@noData": {
+    "description": "Empty state text when no data is available"
   }
 }

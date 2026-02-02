@@ -215,6 +215,41 @@ class HealthRepository {
     return allTransactionsResult;
   }
 
+  /// Fetch daily step aggregates with pagination
+  Future<Result<CustomizedPageDailyStepAggregate>> fetchDailyStepAggregates({
+    required String healthTrackerId,
+    DateTime? startDate,
+    DateTime? endDate,
+    int page = 1,
+  }) async {
+    logger.t(
+      'Fetching daily step aggregates for health tracker: $healthTrackerId, page: $page',
+    );
+
+    try {
+      final response =
+          await _api.apiV1HealthsHealthTrackerIdTransactionsDailyGet(
+        healthTrackerId: healthTrackerId,
+        page: page,
+        startedDate: startDate?.toIso8601String().split('T').first,
+        endedDate: endDate?.toIso8601String().split('T').first,
+      );
+
+      if (response.isSuccessful && response.body != null) {
+        logger.d(
+          'Fetched ${response.body!.items.length} daily aggregates, total: ${response.body!.total}, pages: ${response.body!.pages}',
+        );
+        return Result.ok(response.body!);
+      } else {
+        logger.e('API error: ${response.error}');
+        return Result.error(AppException(response.error!));
+      }
+    } catch (e) {
+      logger.e('Error fetching daily step aggregates', error: e);
+      return Result.error(Exception('Failed to fetch daily step aggregates: $e'));
+    }
+  }
+
   /// Calculate unclaimed steps available for claiming today
   Future<Result<int>> calculateUnclaimedSteps({
     required String healthTrackerId,

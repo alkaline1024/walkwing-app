@@ -838,4 +838,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get month => 'เดือน';
+
+  @override
+  String get noData => 'ยังไม่มีข้อมูล';
 }

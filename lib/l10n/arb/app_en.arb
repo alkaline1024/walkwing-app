@@ -1094,5 +1094,9 @@
   "month": "Month",
   "@month": {
     "description": "Month time period"
+  },
+  "noData": "No Data",
+  "@noData": {
+    "description": "Empty state text when no data is available"
   }
 }

@@ -6,6 +6,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/stats_history_controller.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/widgets/button.dart';
+import 'package:walkwing/app/ui/widgets/page_selector.dart';
 import 'package:walkwing/app/utils/number_utis.dart';
 import 'package:walkwing/l10n/generated/app_localizations.dart';
 
@@ -15,6 +16,7 @@ class StatsHistoryPage extends GetView<StatsHistoryController> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
     
     return Scaffold(
       backgroundColor: Colors.black,
@@ -156,12 +158,12 @@ class StatsHistoryPage extends GetView<StatsHistoryController> {
                             Container(
                               padding: const EdgeInsets.all(12),
                               decoration: BoxDecoration(
-                                color: isCarbon ? const Color(0xFF1E3A2F) : const Color(0xFF3A1E1E),
+                                color: (isCarbon ? theme.colorScheme.primary : theme.colorScheme.tertiaryContainer).withOpacity(0.4),
                                 borderRadius: BorderRadius.circular(50),
                               ),
                               child: Icon(
                                 isCarbon ? LucideIcons.leaf : LucideIcons.flame,
-                                color: isCarbon ? const Color(0xFF00FF94) : const Color(0xFFFF4D4D),
+                                color: isCarbon ? theme.colorScheme.primary : theme.colorScheme.tertiary,
                                 size: 24,
                               ),
                             ),
@@ -177,13 +179,28 @@ class StatsHistoryPage extends GetView<StatsHistoryController> {
                                   ),
                                 ),
                                 const SizedBox(height: 4),
-                                Text(
-                                  '${NumberFormat('#,###').format(controller.totalValue)} ${controller.totalUnit}',
-                                  style: TextStyle(
-                                    color: isCarbon ? const Color(0xFF00FF94) : const Color(0xFFFF4D4D),
-                                    fontSize: 24,
-                                    fontWeight: FontWeight.bold,
-                                  ),
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                                  textBaseline: TextBaseline.alphabetic,
+                                  children: [
+                                    Text(
+                                      NumberFormat('#,###').format(controller.totalValue),
+                                      style: TextStyle(
+                                        color: theme.colorScheme.primary,
+                                        fontSize: 32,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 6),
+                                    Text(
+                                      controller.totalUnit,
+                                      style: TextStyle(
+                                        color: theme.colorScheme.primary,
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ],
                             ),
@@ -207,99 +224,202 @@ class StatsHistoryPage extends GetView<StatsHistoryController> {
                       child: Obx(() {
                         if (controller.chartStats.isEmpty) return const SizedBox();
                         
-                        // Prepare spots
-                        final spots = controller.chartStats.asMap().entries.map((e) {
-                          return FlSpot(e.key.toDouble(), e.value.value);
-                        }).toList();
-
                         final maxY = controller.chartStats.map((e) => e.value).reduce((a, b) => a > b ? a : b);
                         final isCarbon = controller.selectedStatType.value == 0;
-                        final color = isCarbon ? const Color(0xFF00FF94) : const Color(0xFFFF4D4D);
+                        final color = isCarbon ? theme.colorScheme.primary : theme.colorScheme.tertiary;
 
-                        return LineChart(
-                          LineChartData(
-                            gridData: FlGridData(
-                              show: true,
-                              drawVerticalLine: true,
-                              getDrawingHorizontalLine: (value) => FlLine(
-                                color: Colors.white.withOpacity(0.1),
-                                strokeWidth: 1,
-                                dashArray: [5, 5],
+                        // Use Bar Chart for Burn Calories, Line Chart for Reduce Carbon
+                        if (isCarbon) {
+                          // Line Chart for Reduce Carbon
+                          final spots = controller.chartStats.asMap().entries.map((e) {
+                            return FlSpot(e.key.toDouble(), e.value.value);
+                          }).toList();
+
+                          return LineChart(
+                            LineChartData(
+                              gridData: FlGridData(
+                                show: true,
+                                drawVerticalLine: true,
+                                getDrawingHorizontalLine: (value) => FlLine(
+                                  color: Colors.white.withOpacity(0.1),
+                                  strokeWidth: 1,
+                                  dashArray: [5, 5],
+                                ),
+                                getDrawingVerticalLine: (value) => FlLine(
+                                  color: Colors.white.withOpacity(0.1),
+                                  strokeWidth: 1,
+                                  dashArray: [5, 5],
+                                ),
                               ),
-                              getDrawingVerticalLine: (value) => FlLine(
-                                color: Colors.white.withOpacity(0.1),
-                                strokeWidth: 1,
-                                dashArray: [5, 5],
-                              ),
-                            ),
-                            titlesData: FlTitlesData(
-                              show: true,
-                              rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                              topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                              bottomTitles: AxisTitles(
-                                sideTitles: SideTitles(
-                                  showTitles: true,
-                                  reservedSize: 22,
-                                  interval: (spots.length / 5).ceilToDouble(), 
-                                  getTitlesWidget: (value, meta) {
-                                    final index = value.toInt();
-                                    if (index >= 0 && index < controller.chartStats.length) {
-                                      return Padding(
-                                        padding: const EdgeInsets.only(top: 8.0),
-                                        child: Text(
-                                          DateFormat('MMM d').format(controller.chartStats[index].date),
-                                          style: TextStyle(
-                                            color: Colors.grey[500],
-                                            fontSize: 10,
+                              titlesData: FlTitlesData(
+                                show: true,
+                                rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                                topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                                bottomTitles: AxisTitles(
+                                  sideTitles: SideTitles(
+                                    showTitles: true,
+                                    reservedSize: 22,
+                                    interval: (spots.length / 5).ceilToDouble(), 
+                                    getTitlesWidget: (value, meta) {
+                                      final index = value.toInt();
+                                      if (index >= 0 && index < controller.chartStats.length) {
+                                        return Padding(
+                                          padding: const EdgeInsets.only(top: 8.0),
+                                          child: Text(
+                                            DateFormat('MMM d').format(controller.chartStats[index].date),
+                                            style: TextStyle(
+                                              color: Colors.grey[500],
+                                              fontSize: 10,
+                                            ),
                                           ),
+                                        );
+                                      }
+                                      return const Text('');
+                                    },
+                                  ),
+                                ),
+                                leftTitles: AxisTitles(
+                                  sideTitles: SideTitles(
+                                    showTitles: true,
+                                    reservedSize: 40,
+                                    interval: maxY / 4,
+                                    getTitlesWidget: (value, meta) {
+                                      return Text(
+                                        formatInt(value),
+                                        style: TextStyle(
+                                          color: Colors.grey[500],
+                                          fontSize: 10,
                                         ),
                                       );
-                                    }
-                                    return const Text('');
-                                  },
+                                    },
+                                  ),
                                 ),
                               ),
-                                leftTitles: AxisTitles(
-                                sideTitles: SideTitles(
-                                  showTitles: true,
-                                  reservedSize: 40,
-                                  interval: maxY / 4,
-                                  getTitlesWidget: (value, meta) {
-                                    return Text(
-                                      formatInt(value),
-                                      style: TextStyle(
-                                        color: Colors.grey[500],
-                                        fontSize: 10,
-                                      ),
-                                    );
-                                  },
+                              borderData: FlBorderData(show: false),
+                              minX: 0,
+                              maxX: (controller.chartStats.length - 1).toDouble(),
+                              minY: 0,
+                              maxY: maxY * 1.2,
+                              lineBarsData: [
+                                LineChartBarData(
+                                  spots: spots,
+                                  isCurved: true,
+                                  color: color,
+                                  barWidth: 2,
+                                  isStrokeCapRound: true,
+                                  dotData: FlDotData(show: true),
+                                  belowBarData: BarAreaData(show: false),
                                 ),
-                              ),
+                              ],
                             ),
-                            borderData: FlBorderData(show: false),
-                            minX: 0,
-                            maxX: (controller.chartStats.length - 1).toDouble(),
-                            minY: 0,
-                            maxY: maxY * 1.2,
-                            lineBarsData: [
-                              LineChartBarData(
-                                spots: spots,
-                                isCurved: true,
-                                color: color,
-                                barWidth: 2,
-                                isStrokeCapRound: true,
-                                dotData: FlDotData(show: true),
-                                belowBarData: BarAreaData(show: false),
+                          );
+                        } else {
+                          // Bar Chart for Burn Calories
+                          final isMonth = controller.selectedPeriod.value == 1;
+                          final barWidth = isMonth ? 8.0 : 16.0;
+                          
+                          final barGroups = controller.chartStats.asMap().entries.map((e) {
+                            return BarChartGroupData(
+                              x: e.key,
+                              barRods: [
+                                BarChartRodData(
+                                  toY: e.value.value,
+                                  color: color,
+                                  width: barWidth,
+                                  borderRadius: const BorderRadius.vertical(top: Radius.circular(4)),
+                                ),
+                              ],
+                            );
+                          }).toList();
+
+                          return BarChart(
+                            BarChartData(
+                              gridData: FlGridData(
+                                show: true,
+                                drawVerticalLine: false,
+                                getDrawingHorizontalLine: (value) => FlLine(
+                                  color: Colors.white.withOpacity(0.1),
+                                  strokeWidth: 1,
+                                  dashArray: [5, 5],
+                                ),
                               ),
-                            ],
-                          ),
-                        );
+                              titlesData: FlTitlesData(
+                                show: true,
+                                rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                                topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                                bottomTitles: AxisTitles(
+                                  sideTitles: SideTitles(
+                                    showTitles: true,
+                                    reservedSize: 22,
+                                    getTitlesWidget: (value, meta) {
+                                      final index = value.toInt();
+                                      if (index >= 0 && index < controller.chartStats.length) {
+                                        // For Month view, show labels every few days to avoid crowding
+                                        final interval = isMonth ? 6 : 1;
+                                        
+                                        if (index % interval != 0 && index != controller.chartStats.length - 1) {
+                                          return const Text('');
+                                        }
+                                        
+                                        return Padding(
+                                          padding: const EdgeInsets.only(top: 8.0),
+                                          child: Text(
+                                            DateFormat('MMM d').format(controller.chartStats[index].date),
+                                            style: TextStyle(
+                                              color: Colors.grey[500],
+                                              fontSize: 10,
+                                            ),
+                                          ),
+                                        );
+                                      }
+                                      return const Text('');
+                                    },
+                                  ),
+                                ),
+                                leftTitles: AxisTitles(
+                                  sideTitles: SideTitles(
+                                    showTitles: true,
+                                    reservedSize: 40,
+                                    interval: maxY / 4,
+                                    getTitlesWidget: (value, meta) {
+                                      return Text(
+                                        formatInt(value),
+                                        style: TextStyle(
+                                          color: Colors.grey[500],
+                                          fontSize: 10,
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ),
+                              ),
+                              borderData: FlBorderData(show: false),
+                              minY: 0,
+                              maxY: maxY * 1.2,
+                              barGroups: barGroups,
+                            ),
+                          );
+                        }
                       }),
                     ),
                     const SizedBox(height: 24),
 
                     // Stats List
                     Obx(() {
+                      if (controller.stats.isEmpty) {
+                        return Container(
+                          padding: const EdgeInsets.symmetric(vertical: 48),
+                          alignment: Alignment.center,
+                          child: Text(
+                            l10n.noData,
+                            style: TextStyle(
+                              color: Colors.grey[500],
+                              fontSize: 14,
+                            ),
+                          ),
+                        );
+                      }
+                      
                       return ListView.separated(
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
@@ -308,7 +428,7 @@ class StatsHistoryPage extends GetView<StatsHistoryController> {
                         itemBuilder: (context, index) {
                           final stat = controller.stats[index];
                           final isCarbon = controller.selectedStatType.value == 0;
-                          final color = isCarbon ? const Color(0xFF00FF94) : const Color(0xFFFF4D4D);
+                          final color = isCarbon ? theme.colorScheme.primary : theme.colorScheme.tertiary;
                           
                           return Container(
                             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
@@ -347,6 +467,14 @@ class StatsHistoryPage extends GetView<StatsHistoryController> {
                         },
                       );
                     }),
+                    
+                    // Page Selector
+                    const SizedBox(height: 16),
+                    Obx(() => PageSelector(
+                      currentPage: controller.currentPage.value,
+                      totalPages: controller.totalPages.value,
+                      onPageChanged: controller.loadPagedStats,
+                    )),
                   ],
                 ),
               ),
@@ -357,5 +485,3 @@ class StatsHistoryPage extends GetView<StatsHistoryController> {
     );
   }
 }
-
-

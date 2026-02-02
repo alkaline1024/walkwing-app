@@ -3,7 +3,6 @@ import 'package:walkwing/app/data/repositories/health_repository.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/result.dart';
-import 'package:walkwing/app/utils/walkwing_calculator.dart';
 
 class StatsHistoryController extends GetxController {
   StatsHistoryController({
@@ -21,6 +20,14 @@ class StatsHistoryController extends GetxController {
   // 0 = Week, 1 = Month
   final RxInt selectedPeriod = 0.obs;
 
+  // Pagination for stats list
+  final RxInt currentPage = 1.obs;
+  final RxInt totalPages = 1.obs;
+
+  // Cached data from first API call for chart use
+  final RxList<DailyStepAggregate> cachedDailyData = <DailyStepAggregate>[].obs;
+
+  // Display data
   final RxList<DailyStat> chartStats = <DailyStat>[].obs;
   final RxList<DailyStat> stats = <DailyStat>[].obs;
   final RxBool isLoading = false.obs;
@@ -28,107 +35,155 @@ class StatsHistoryController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    ever(selectedStatType, (_) => loadStats());
-    ever(selectedPeriod, (_) => loadStats());
-
-    loadStats();
+    loadInitialData();
   }
 
   void switchStatType(int index) {
+    if (selectedStatType.value == index) return;
     selectedStatType.value = index;
+    updateChartFromCache();
+    _updateStatsListFromCache();
   }
 
   void switchPeriod(int index) {
+    if (selectedPeriod.value == index) return;
     selectedPeriod.value = index;
+    updateChartFromCache();
   }
 
-  Future<void> loadStats() async {
+  /// Load initial data from API (page 1) and cache for chart
+  Future<void> loadInitialData() async {
     final user = _userRepository.user;
     if (user == null) return;
 
     isLoading.value = true;
 
     try {
-      final now = DateTime.now();
-      final today = DateTime(now.year, now.month, now.day);
-
-      DateTime startDate;
-      int daysCount;
-      if (selectedPeriod.value == 0) {
-        // Week (last 7 days including today)
-        daysCount = 7;
-        startDate = today.subtract(const Duration(days: 6));
-      } else {
-        // Month (last 30 days including today)
-        daysCount = 30;
-        startDate = today.subtract(const Duration(days: 29));
-      }
-      // End date is end of today
-      final endDate = today.add(const Duration(days: 1));
-
-      final result = await _healthRepository.fetchStepTransactions(
+      final result = await _healthRepository.fetchDailyStepAggregates(
         healthTrackerId: user.healthTracker,
-        start: startDate,
-        end: endDate,
+        page: 1,
       );
 
-      final Map<String, double> dailyAggregates = {};
-
-      if (result is Ok<List<StepTransaction>>) {
-        final transactions = result.value;
-
-        for (final tx in transactions) {
-          final dateKey = tx.startedDate.toIso8601String().split('T').first;
-
-          if (selectedStatType.value == 0) {
-            // Carbon (g) - Calculate from steps since API field missing in client
-            final carbon = WalkwingCalculator.calculateCO2Reduction(tx.steps);
-            dailyAggregates[dateKey] = (dailyAggregates[dateKey] ?? 0) + carbon;
-          } else {
-            // Calories (kcal) - Field exists in client
-            dailyAggregates[dateKey] =
-                (dailyAggregates[dateKey] ?? 0) + tx.caloriesBurned;
-          }
-        }
-      }
-
-      // 1. Populate List (stats) - Only days with data, descending
-      final List<DailyStat> newListStats = [];
-      final sortedKeys = dailyAggregates.keys.toList()
-        ..sort((a, b) => b.compareTo(a));
-      for (final key in sortedKeys) {
-        newListStats.add(DailyStat(
-          date: DateTime.parse(key),
-          value: dailyAggregates[key]!,
-          unit: selectedStatType.value == 0 ? 'g CO₂' : 'kcal',
-        ));
-      }
-      stats.value = newListStats;
-
-      // 2. Populate Chart (chartStats) - Full range, ascending
-      final List<DailyStat> newChartStats = [];
-      for (int i = 0; i < daysCount; i++) {
-        final date = startDate.add(Duration(days: i));
-        final key = date.toIso8601String().split('T').first;
-        final value = dailyAggregates[key] ?? 0.0;
+      if (result is Ok<CustomizedPageDailyStepAggregate>) {
+        final response = result.value;
         
-        newChartStats.add(DailyStat(
-          date: date,
-          value: value,
-          unit: selectedStatType.value == 0 ? 'g CO₂' : 'kcal',
-        ));
+        // Cache for chart use
+        cachedDailyData.value = response.items;
+        
+        // Set pagination info
+        totalPages.value = (response.pages as int?) ?? 1;
+        currentPage.value = 1;
+        
+        // Update chart with cached data
+        updateChartFromCache();
+        
+        // Update stats list
+        _mapDailyAggregateToStats(response.items);
       }
-      chartStats.value = newChartStats;
-
     } catch (e) {
-      print('Error loading stats: $e');
+      print('Error loading initial data: $e');
     } finally {
       isLoading.value = false;
     }
   }
 
-  double get totalValue => stats.fold(0, (sum, item) => sum + item.value);
-  String get totalUnit => stats.isNotEmpty ? stats.first.unit : '';
+  /// Load specific page for stats list (does not affect chart)
+  Future<void> loadPagedStats(int page) async {
+    final user = _userRepository.user;
+    if (user == null) return;
+    if (page < 1 || page > totalPages.value) return;
+
+    isLoading.value = true;
+
+    try {
+      final result = await _healthRepository.fetchDailyStepAggregates(
+        healthTrackerId: user.healthTracker,
+        page: page,
+      );
+
+      if (result is Ok<CustomizedPageDailyStepAggregate>) {
+        final response = result.value;
+        
+        currentPage.value = page;
+        totalPages.value = (response.pages as int?) ?? 1;
+        
+        // Update stats list only
+        _mapDailyAggregateToStats(response.items);
+      }
+    } catch (e) {
+      print('Error loading paged stats: $e');
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  /// Update chart from cached data with date filling
+  void updateChartFromCache() {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    
+    final int daysCount = selectedPeriod.value == 0 ? 7 : 30;
+    final startDate = today.subtract(Duration(days: daysCount - 1));
+    
+    // Create a map for quick lookup by date string
+    final Map<String, DailyStepAggregate> dataMap = {};
+    for (final item in cachedDailyData) {
+      final dateKey = _dateToKey(item.date);
+      dataMap[dateKey] = item;
+    }
+    
+    // Fill all dates in range
+    final List<DailyStat> newChartStats = [];
+    for (int i = 0; i < daysCount; i++) {
+      final date = startDate.add(Duration(days: i));
+      final dateKey = _dateToKey(date);
+      
+      final aggregate = dataMap[dateKey];
+      final value = aggregate != null
+          ? (selectedStatType.value == 0
+              ? aggregate.carbonFootprint
+              : aggregate.caloriesBurned)
+          : 0.0;
+      
+      newChartStats.add(DailyStat(
+        date: date,
+        value: value,
+        unit: selectedStatType.value == 0 ? 'g CO₂' : 'kcal',
+      ));
+    }
+    
+    chartStats.value = newChartStats;
+  }
+
+  /// Update stats list from cached data (used when switching stat type)
+  void _updateStatsListFromCache() {
+    _mapDailyAggregateToStats(cachedDailyData);
+  }
+
+  /// Map DailyStepAggregate list to DailyStat list for display
+  void _mapDailyAggregateToStats(List<DailyStepAggregate> aggregates) {
+    final List<DailyStat> newStats = [];
+    for (final item in aggregates) {
+      final value = selectedStatType.value == 0
+          ? item.carbonFootprint
+          : item.caloriesBurned;
+      
+      newStats.add(DailyStat(
+        date: item.date,
+        value: value,
+        unit: selectedStatType.value == 0 ? 'g CO₂' : 'kcal',
+      ));
+    }
+    stats.value = newStats;
+  }
+
+  String _dateToKey(DateTime date) {
+    return '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
+  }
+
+  // Total value from chart stats (most recent 7/30 days)
+  double get totalValue => chartStats.fold(0, (sum, item) => sum + item.value);
+  String get totalUnit => selectedStatType.value == 0 ? 'g CO₂' : 'kcal';
 
   String get statTitle =>
       selectedStatType.value == 0 ? 'ลดคาร์บอนรวม' : 'เผาผลาญแคลอรี่รวม';

@@ -827,4 +827,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get month => '月';
+
+  @override
+  String get noData => '暂无数据';
 }

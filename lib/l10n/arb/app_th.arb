@@ -1114,5 +1114,9 @@
   "month": "เดือน",
   "@month": {
     "description": "Month time period"
+  },
+  "noData": "ยังไม่มีข้อมูล",
+  "@noData": {
+    "description": "Empty state text when no data is available"
   }
 }
