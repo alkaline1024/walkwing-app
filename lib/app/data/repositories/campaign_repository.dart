@@ -125,8 +125,8 @@ class CampaignRepository {
     required double latitude,
     required double longitude,
   }) async {
-    final response =
-        await _api.apiV1CampaignsCampaignIdCampaignMissionsCampaignMissionIdScanPost(
+    final response = await _api
+        .apiV1CampaignsCampaignIdCampaignMissionsCampaignMissionIdScanPost(
       campaignId: campaignId,
       campaignMissionId: missionId,
       body: ScanQrCampaignMissionBody(
@@ -139,6 +139,26 @@ class CampaignRepository {
       return const Result.ok(null);
     } else {
       return Result.error(Exception('Failed to submit scanned QR code'));
+    }
+  }
+
+  Future<Result<void>> submitAnswerMission({
+    required String campaignId,
+    required String missionId,
+    required String answer,
+  }) async {
+    final response = await _api
+        .apiV1CampaignsCampaignIdCampaignMissionsCampaignMissionIdSubmitAnswerPost(
+      campaignId: campaignId,
+      campaignMissionId: missionId,
+      body: SubmitAnswerCampaignMissionBody(
+        answer: answer,
+      ),
+    );
+    if (response.isSuccessful) {
+      return const Result.ok(null);
+    } else {
+      return Result.error(Exception('Failed to submit question answer'));
     }
   }
 }
