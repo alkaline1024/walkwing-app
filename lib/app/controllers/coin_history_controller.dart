@@ -10,14 +10,16 @@ import 'package:walkwing/app/utils/result.dart';
 
 class CoinHistoryController extends GetxController {
   CoinHistoryController({
-    required this.walletRepository,
-    required this.userRepository,
-    required this.missedPointsController,
-  });
+    required WalletRepository walletRepository,
+    required UserRepository userRepository,
+    required MissedPointsController missedPointsController,
+  })  : _walletRepository = walletRepository,
+        _userRepository = userRepository,
+        _missedPointsController = missedPointsController;
 
-  final WalletRepository walletRepository;
-  final UserRepository userRepository;
-  final MissedPointsController missedPointsController;
+  final WalletRepository _walletRepository;
+  final UserRepository _userRepository;
+  final MissedPointsController _missedPointsController;
 
   // Tab indices
   final RxInt selectedMainTab = 0.obs; // 0 = ประวัติเหรียญ, 1 = ประวัติสถิติ
@@ -36,7 +38,7 @@ class CoinHistoryController extends GetxController {
 
   /// Returns only missed days that can still be claimed
   List<StepTransactions> get claimableMissedDays =>
-      missedPointsController.missedDays.where((day) => day.canClaim).toList();
+      _missedPointsController.missedDays.where((day) => day.canClaim).toList();
 
   @override
   void onInit() {
@@ -51,11 +53,11 @@ class CoinHistoryController extends GetxController {
   }
 
   Future<void> _fetchMissedDays() async {
-    await missedPointsController.fetchMissedDays();
+    await _missedPointsController.fetchMissedDays();
   }
 
   Future<void> claimMissedDay(StepTransactions day) async {
-    await missedPointsController.claimDay(day);
+    await _missedPointsController.claimDay(day);
     // Refresh wallet balance after claiming
     await _fetchWalletTransactions();
   }
@@ -63,7 +65,7 @@ class CoinHistoryController extends GetxController {
   Future<void> _fetchWalletTransactions() async {
     isLoading.value = true;
     try {
-      final walletResult = await walletRepository.fetchWalletBalance();
+      final walletResult = await _walletRepository.fetchWalletBalance();
       
       String? walletId;
       if (walletResult is Ok<Wallet>) {
@@ -74,7 +76,7 @@ class CoinHistoryController extends GetxController {
       }
 
       // 0 = WW Coins, 1 = Carbon Coins
-      final result = await walletRepository.fetchWalletTransactions(
+      final result = await _walletRepository.fetchWalletTransactions(
         walletId: walletId,
         page: currentPage.value,
         size: pageSize,
