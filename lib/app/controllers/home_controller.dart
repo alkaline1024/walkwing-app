@@ -100,6 +100,9 @@ class HomeController extends GetxController {
           await _fetchWalletBalance();
           await _fetchClaimedPointsToday();
           await _fetchUnclaimedSteps();
+          await _fetchTotalSteps();
+          await _fetchCalories();
+          await _fetchCarbonReduction();
         }
         return result;
       case Error<int>():
@@ -138,9 +141,11 @@ class HomeController extends GetxController {
     await checkHealthPermission();
     await Future.wait([
       _fetchTotalSteps(),
+      _fetchUser(),
+    ]);
+    await Future.wait([
       _fetchCalories(),
       _fetchCarbonReduction(),
-      _fetchUser(),
       _fetchWalletBalance(),
       _fetchClaimedPointsToday(),
       _fetchUnclaimedSteps(),
