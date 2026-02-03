@@ -7,6 +7,7 @@ import 'package:walkwing/app/data/repositories/auth_repository.dart';
 import 'package:walkwing/app/data/repositories/backpack_repository.dart';
 import 'package:walkwing/app/data/repositories/banner_repository.dart';
 import 'package:walkwing/app/data/repositories/health_repository.dart';
+import 'package:walkwing/app/data/repositories/highlight_repository.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
 import 'package:walkwing/app/data/repositories/wallet_repository.dart';
 import 'package:walkwing/app/data/services/api/api_client.dart';
@@ -36,6 +37,7 @@ class DependecyInjection {
       ..put<WalletRepository>(WalletRepository(apiClient: Get.find()))
       ..put<BackpackRepository>(BackpackRepository(apiClient: Get.find()))
       ..put<BannerRepository>(BannerRepository(apiClient: Get.find()))
+      ..put<HighlightRepository>(HighlightRepository(apiClient: Get.find()))
       ..put<HealthRepository>(HealthRepository(apiClient: Get.find()))
       ..put<NavigationController>(NavigationController())
       ..put<MainController>(MainController())

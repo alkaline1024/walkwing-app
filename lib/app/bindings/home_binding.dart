@@ -5,6 +5,7 @@ import 'package:walkwing/app/controllers/missed_points_controller.dart';
 import 'package:walkwing/app/controllers/user_profile_controller.dart';
 import 'package:walkwing/app/data/repositories/banner_repository.dart';
 import 'package:walkwing/app/data/repositories/health_repository.dart';
+import 'package:walkwing/app/data/repositories/highlight_repository.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
 import 'package:walkwing/app/data/repositories/wallet_repository.dart';
 import 'package:walkwing/app/data/services/get_storage_service.dart';
@@ -27,6 +28,7 @@ class HomeBinding implements Bindings {
           walletRepository: Get.find<WalletRepository>(),
           healthRepository: Get.find<HealthRepository>(),
           bannerRepository: Get.find<BannerRepository>(),
+          highlightRepository: Get.find<HighlightRepository>(),
           missedPointsController: Get.find<MissedPointsController>(),
         ),
       )

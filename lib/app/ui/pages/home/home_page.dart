@@ -3,9 +3,11 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/home_controller.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
+import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/theme/new_theme.dart';
 import 'package:walkwing/app/ui/widgets/banner_carousel.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
@@ -15,71 +17,12 @@ import 'package:walkwing/app/ui/widgets/hover_border_card.dart';
 import 'package:walkwing/app/ui/widgets/hover_zoom_card.dart';
 import 'package:walkwing/app/ui/widgets/menu_modal.dart';
 import 'package:walkwing/app/ui/widgets/users/user_avatar.dart';
+import 'package:walkwing/app/utils/api_url_helper.dart';
+import 'package:walkwing/app/utils/date_utils.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/number_utis.dart';
 import 'package:walkwing/app/utils/result.dart';
 import 'package:walkwing/l10n/l10n.dart';
-
-const _dummyCampaigns = [
-  (
-    id: '1',
-    title: 'Bangkok Temple Explorer',
-    location: 'Bangkok Metropolitan',
-    imageUrl:
-        'https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=1000&q=80',
-    type: 'Mission',
-    price: 0,
-  ),
-  (
-    id: '2',
-    title: 'Chiang Mai Night Adventure',
-    location: 'Chiang Mai Old City',
-    imageUrl:
-        'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1000&q=80',
-    type: 'Trip',
-    price: 599,
-  ),
-  (
-    id: '3',
-    title: 'Phuket Coastal Walk',
-    location: 'Phuket Beach Areas',
-    imageUrl:
-        'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=80',
-    type: 'City',
-    price: 299,
-  ),
-];
-
-const _dummyChallenges = [
-  (
-    id: '1',
-    title: 'Bangkok Night Walk Challenge',
-    dateRange: '10/01 - 24/01',
-    imageUrl:
-        'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1000&q=80',
-  ),
-  (
-    id: '2',
-    title: 'Chiang Mai Mountain Trek',
-    dateRange: '01/02 - 14/02',
-    imageUrl:
-        'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=80',
-  ),
-  (
-    id: '3',
-    title: 'Phuket Beach Walk Marathon',
-    dateRange: '01/03 - 10/03',
-    imageUrl:
-        'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80',
-  ),
-  (
-    id: '4',
-    title: 'Ayutthaya Heritage Challenge',
-    dateRange: '15/01 - 29/01',
-    imageUrl:
-        'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1000&q=80',
-  ),
-];
 
 class HomePage extends GetView<HomeController> {
   const HomePage({super.key});
@@ -514,193 +457,132 @@ class HomePage extends GetView<HomeController> {
                             const SizedBox(height: 24),
 
                             // Campaigns Section
-                            Column(
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 16),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Row(
-                                        children: [
-                                          Icon(LucideIcons.compass,
-                                              color: colorScheme.primary,
-                                              size: 24),
-                                          const SizedBox(width: 8),
-                                          Text(
-                                            l10n.campaignsHighlights,
-                                            style: const TextStyle(
-                                              fontSize: 18,
-                                              fontWeight: FontWeight.bold,
-                                              color: Colors.white,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                      GestureDetector(
-                                        onTap: () =>
-                                            Get.toNamed(AppRoutes.CAMPAIGN),
-                                        child: Row(
+                            Obx(() {
+                              if (controller.highlightsLoading.value) {
+                                return const SizedBox(
+                                  height: 200,
+                                  child: Center(
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                    ),
+                                  ),
+                                );
+                              }
+
+                              if (controller.campaignHighlights.isEmpty) {
+                                return const SizedBox.shrink();
+                              }
+
+                              return Column(
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 16),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Row(
                                           children: [
-                                            Text(
-                                              l10n.seeAll,
-                                              style: TextStyle(
+                                            Icon(LucideIcons.compass,
                                                 color: colorScheme.primary,
-                                                fontSize: 14,
+                                                size: 24),
+                                            const SizedBox(width: 8),
+                                            Text(
+                                              l10n.campaignsHighlights,
+                                              style: const TextStyle(
+                                                fontSize: 18,
                                                 fontWeight: FontWeight.bold,
+                                                color: Colors.white,
                                               ),
                                             ),
-                                            Icon(LucideIcons.chevronRight,
-                                                size: 16,
-                                                color: colorScheme.primary),
                                           ],
                                         ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                const SizedBox(height: 16),
-                                AutoCarousel(
-                                  height: 160,
-                                  items: _dummyCampaigns.map((c) {
-                                    final badgeColor = switch (c.type) {
-                                      'Mission' => colorScheme.primary,
-                                      'Trip' => const Color(0xFFA855F7),
-                                      'City' => const Color(0xFF3B82F6),
-                                      _ => colorScheme.primary,
-                                    };
-                                    return HoverZoomCard(
-                                      onTap: () {},
-                                      imageUrl: c.imageUrl,
-                                      child: Stack(
-                                        fit: StackFit.expand,
-                                        children: [
-                                          Container(
-                                            decoration: const BoxDecoration(
-                                              gradient: LinearGradient(
-                                                begin: Alignment.bottomCenter,
-                                                end: Alignment.topCenter,
-                                                colors: [
-                                                  Colors.black87,
-                                                  Colors.transparent,
-                                                ],
-                                                stops: [0.0, 0.6],
-                                              ),
-                                            ),
-                                          ),
-                                          Positioned(
-                                            top: 12,
-                                            right: 12,
-                                            child: Container(
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                horizontal: 12,
-                                                vertical: 6,
-                                              ),
-                                              decoration: BoxDecoration(
-                                                color: badgeColor,
-                                                borderRadius:
-                                                    BorderRadius.circular(20),
-                                              ),
-                                              child: Text(
-                                                c.type,
-                                                style: const TextStyle(
-                                                  color: Colors.black,
-                                                  fontSize: 10,
+                                        GestureDetector(
+                                          onTap: () =>
+                                              Get.toNamed(AppRoutes.CAMPAIGN),
+                                          child: Row(
+                                            children: [
+                                              Text(
+                                                l10n.seeAll,
+                                                style: TextStyle(
+                                                  color: colorScheme.primary,
+                                                  fontSize: 14,
                                                   fontWeight: FontWeight.bold,
                                                 ),
                                               ),
-                                            ),
+                                              Icon(LucideIcons.chevronRight,
+                                                  size: 16,
+                                                  color: colorScheme.primary),
+                                            ],
                                           ),
-                                          Positioned(
-                                            left: 12,
-                                            bottom: 12,
-                                            right: 12,
-                                            child: Row(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.end,
-                                              children: [
-                                                Expanded(
-                                                  child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    children: [
-                                                      Text(
-                                                        c.title,
-                                                        maxLines: 1,
-                                                        overflow: TextOverflow
-                                                            .ellipsis,
-                                                        style: const TextStyle(
-                                                          color: Colors.white,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          fontSize: 10,
-                                                        ),
-                                                      ),
-                                                      const SizedBox(height: 4),
-                                                      Row(
-                                                        children: [
-                                                          const Icon(
-                                                            LucideIcons.mapPin,
-                                                            color:
-                                                                Colors.white70,
-                                                            size: 14,
-                                                          ),
-                                                          const SizedBox(
-                                                              width: 4),
-                                                          Text(
-                                                            c.location,
-                                                            style:
-                                                                const TextStyle(
-                                                              color: Colors
-                                                                  .white70,
-                                                              fontSize: 10,
-                                                            ),
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    ],
-                                                  ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  const SizedBox(height: 16),
+                                  AutoCarousel(
+                                    height: 160,
+                                    items: controller.campaignHighlights.map((h) {
+                                      return HoverZoomCard(
+                                        onTap: () => _navigateToHighlight(h),
+                                        imageUrl: ApiUrlHelper.getHighlightImageUrl(h.id),
+                                        child: Stack(
+                                          fit: StackFit.expand,
+                                          children: [
+                                            Container(
+                                              decoration: const BoxDecoration(
+                                                gradient: LinearGradient(
+                                                  begin: Alignment.bottomCenter,
+                                                  end: Alignment.topCenter,
+                                                  colors: [
+                                                    Colors.black87,
+                                                    Colors.transparent,
+                                                  ],
+                                                  stops: [0.0, 0.6],
                                                 ),
-                                                Container(
-                                                  padding: const EdgeInsets
-                                                      .symmetric(
-                                                    horizontal: 12,
-                                                    vertical: 6,
-                                                  ),
-                                                  decoration: BoxDecoration(
-                                                    color: colorScheme.primary,
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            20),
-                                                  ),
-                                                  child: Text(
-                                                    c.price == 0
-                                                        ? 'FREE'
-                                                        : '฿${c.price}',
+                                              ),
+                                            ),
+                                            Positioned(
+                                              left: 12,
+                                              bottom: 12,
+                                              right: 12,
+                                              child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Text(
+                                                    h.name,
+                                                    maxLines: 2,
+                                                    overflow: TextOverflow.ellipsis,
                                                     style: const TextStyle(
-                                                      color: Colors.black,
-                                                      fontSize: 10,
-                                                      fontWeight:
-                                                          FontWeight.bold,
+                                                      color: Colors.white,
+                                                      fontWeight: FontWeight.bold,
+                                                      fontSize: 14,
                                                     ),
                                                   ),
-                                                ),
-                                              ],
+                                                  const SizedBox(height: 4),
+                                                  Text(
+                                                    DateFormatter.formatDateRange(
+                                                        h.startedDate, h.endedDate),
+                                                    style: const TextStyle(
+                                                      color: Colors.white70,
+                                                      fontSize: 10,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
                                             ),
-                                          ),
-                                        ],
-                                      ),
-                                    );
-                                  }).toList(),
-                                  showIndicator: true,
-                                  infiniteScroll: true,
-                                ),
-                              ],
-                            ),
+                                          ],
+                                        ),
+                                      );
+                                    }).toList(),
+                                    showIndicator: true,
+                                    infiniteScroll: true,
+                                  ),
+                                ],
+                              );
+                            }),
                             const SizedBox(height: 24),
 
                             // Banner Carousel
@@ -734,174 +616,201 @@ class HomePage extends GetView<HomeController> {
                             const SizedBox(height: 24),
 
                             // Challenges Section
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 16),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Row(
-                                        children: [
-                                          Icon(LucideIcons.trophy,
-                                              color: colorScheme.primary,
-                                              size: 24),
-                                          const SizedBox(width: 8),
-                                          Text(
-                                            l10n.challengesHighlights,
-                                            style: const TextStyle(
-                                              fontSize: 18,
-                                              fontWeight: FontWeight.bold,
-                                              color: Colors.white,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                      GestureDetector(
-                                        onTap: () =>
-                                            Get.toNamed(AppRoutes.CHALLENGE),
-                                        child: Row(
+                            Obx(() {
+                              if (controller.highlightsLoading.value) {
+                                return const SizedBox(
+                                  height: 200,
+                                  child: Center(
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                    ),
+                                  ),
+                                );
+                              }
+
+                              if (controller.challengeHighlights.isEmpty) {
+                                return const SizedBox.shrink();
+                              }
+
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 16),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Row(
                                           children: [
-                                            Text(
-                                              l10n.seeAll,
-                                              style: TextStyle(
+                                            Icon(LucideIcons.trophy,
                                                 color: colorScheme.primary,
-                                                fontSize: 14,
+                                                size: 24),
+                                            const SizedBox(width: 8),
+                                            Text(
+                                              l10n.challengesHighlights,
+                                              style: const TextStyle(
+                                                fontSize: 18,
                                                 fontWeight: FontWeight.bold,
+                                                color: Colors.white,
                                               ),
                                             ),
-                                            Icon(LucideIcons.chevronRight,
-                                                size: 16,
-                                                color: colorScheme.primary),
                                           ],
                                         ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                const SizedBox(height: 16),
-                                GridView.builder(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 16),
-                                  shrinkWrap: true,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  gridDelegate:
-                                      const SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: 2,
-                                    childAspectRatio: 0.75,
-                                    crossAxisSpacing: 12,
-                                    mainAxisSpacing: 12,
-                                  ),
-                                  itemCount: _dummyChallenges.length,
-                                  itemBuilder: (context, index) {
-                                    final c = _dummyChallenges[index];
-                                    return HoverBorderCard(
-                                      onTap: () {
-                                        // Get.toNamed(AppRoutes.CHALLENGE_DETAIL, arguments: c.id);
-                                      },
-                                      borderColor: colorScheme.primary,
-                                      child: Container(
-                                        decoration: BoxDecoration(
-                                          color: colorScheme.surfaceContainer,
-                                          borderRadius:
-                                              BorderRadius.circular(16),
-                                        ),
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Expanded(
-                                              flex: 3,
-                                              child: ClipRRect(
-                                                borderRadius: const BorderRadius
-                                                    .vertical(
-                                                    top: Radius.circular(16)),
-                                                child: Image.network(
-                                                  c.imageUrl,
-                                                  width: double.infinity,
-                                                  fit: BoxFit.cover,
+                                        GestureDetector(
+                                          onTap: () =>
+                                              Get.toNamed(AppRoutes.CHALLENGE),
+                                          child: Row(
+                                            children: [
+                                              Text(
+                                                l10n.seeAll,
+                                                style: TextStyle(
+                                                  color: colorScheme.primary,
+                                                  fontSize: 14,
+                                                  fontWeight: FontWeight.bold,
                                                 ),
                                               ),
-                                            ),
-                                            Expanded(
-                                              flex: 2,
-                                              child: Padding(
-                                                padding:
-                                                    const EdgeInsets.all(10),
-                                                child: Column(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
-                                                  children: [
-                                                    Expanded(
-                                                      child: Text(
-                                                        c.title,
-                                                        style: const TextStyle(
-                                                          color: Colors.white,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          fontSize: 14,
+                                              Icon(LucideIcons.chevronRight,
+                                                  size: 16,
+                                                  color: colorScheme.primary),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  const SizedBox(height: 16),
+                                  GridView.builder(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 16),
+                                    shrinkWrap: true,
+                                    physics: const NeverScrollableScrollPhysics(),
+                                    gridDelegate:
+                                        const SliverGridDelegateWithFixedCrossAxisCount(
+                                      crossAxisCount: 2,
+                                      childAspectRatio: 0.75,
+                                      crossAxisSpacing: 12,
+                                      mainAxisSpacing: 12,
+                                    ),
+                                    itemCount: controller.challengeHighlights.length,
+                                    itemBuilder: (context, index) {
+                                      final h = controller.challengeHighlights[index];
+                                      return HoverBorderCard(
+                                        onTap: () => _navigateToHighlight(h),
+                                        borderColor: colorScheme.primary,
+                                        child: Container(
+                                          decoration: BoxDecoration(
+                                            color: colorScheme.surfaceContainer,
+                                            borderRadius:
+                                                BorderRadius.circular(16),
+                                          ),
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Expanded(
+                                                flex: 3,
+                                                child: ClipRRect(
+                                                  borderRadius: const BorderRadius
+                                                      .vertical(
+                                                      top: Radius.circular(16)),
+                                                  child: Image.network(
+                                                    ApiUrlHelper.getHighlightImageUrl(h.id),
+                                                    width: double.infinity,
+                                                    fit: BoxFit.cover,
+                                                    errorBuilder: (context, error, stackTrace) {
+                                                      return Container(
+                                                        color: colorScheme.surface,
+                                                        child: Icon(
+                                                          LucideIcons.image,
+                                                          color: Colors.white24,
+                                                          size: 48,
                                                         ),
-                                                        maxLines: 2,
-                                                        overflow: TextOverflow
-                                                            .ellipsis,
+                                                      );
+                                                    },
+                                                  ),
+                                                ),
+                                              ),
+                                              Expanded(
+                                                flex: 2,
+                                                child: Padding(
+                                                  padding:
+                                                      const EdgeInsets.all(10),
+                                                  child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment.start,
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .spaceBetween,
+                                                    children: [
+                                                      Expanded(
+                                                        child: Text(
+                                                          h.name,
+                                                          style: const TextStyle(
+                                                            color: Colors.white,
+                                                            fontWeight:
+                                                                FontWeight.bold,
+                                                            fontSize: 14,
+                                                          ),
+                                                          maxLines: 2,
+                                                          overflow: TextOverflow
+                                                              .ellipsis,
+                                                        ),
                                                       ),
-                                                    ),
-                                                    Row(
-                                                      children: [
-                                                        const Icon(
-                                                            LucideIcons
-                                                                .calendar,
-                                                            size: 12,
-                                                            color: Colors.grey),
-                                                        const SizedBox(
-                                                            width: 4),
-                                                        Text(
-                                                          c.dateRange,
-                                                          style:
-                                                              const TextStyle(
-                                                                  color: Colors
-                                                                      .grey,
-                                                                  fontSize: 10),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                    Row(
-                                                      children: [
-                                                        const Icon(
-                                                            LucideIcons
-                                                                .userPlus,
-                                                            size: 12,
-                                                            color: Colors.grey),
-                                                        const SizedBox(
-                                                            width: 4),
-                                                        Text(
-                                                          l10n.joinNow,
-                                                          style:
-                                                              const TextStyle(
-                                                                  color: Colors
-                                                                      .grey,
-                                                                  fontSize: 10),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ],
+                                                      Row(
+                                                        children: [
+                                                          const Icon(
+                                                              LucideIcons
+                                                                  .calendar,
+                                                              size: 12,
+                                                              color: Colors.grey),
+                                                          const SizedBox(
+                                                              width: 4),
+                                                          Text(
+                                                            DateFormatter.formatDateRange(
+                                                                h.startedDate,
+                                                                h.endedDate),
+                                                            style:
+                                                                const TextStyle(
+                                                                    color: Colors
+                                                                        .grey,
+                                                                    fontSize: 10),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                      Row(
+                                                        children: [
+                                                          const Icon(
+                                                              LucideIcons
+                                                                  .userPlus,
+                                                              size: 12,
+                                                              color: Colors.grey),
+                                                          const SizedBox(
+                                                              width: 4),
+                                                          Text(
+                                                            l10n.joinNow,
+                                                            style:
+                                                                const TextStyle(
+                                                                    color: Colors
+                                                                        .grey,
+                                                                    fontSize: 10),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ],
+                                                  ),
                                                 ),
                                               ),
-                                            ),
-                                          ],
+                                            ],
+                                          ),
                                         ),
-                                      ),
-                                    );
-                                  },
-                                ),
-                              ],
-                            ),
+                                      );
+                                    },
+                                  ),
+                                ],
+                              );
+                            }),
                             const SizedBox(height: 32),
                           ],
                         ),
@@ -971,6 +880,20 @@ class HomePage extends GetView<HomeController> {
           backgroundColor: Theme.of(context).colorScheme.error,
         ),
       );
+    }
+  }
+
+  void _navigateToHighlight(HighlightPublicView highlight) {
+    // Navigate based on highlight type and link
+    if (highlight.link.isNotEmpty) {
+      // Use the link from highlight
+      Get.toNamed(highlight.link);
+    } else if (highlight.highlightType == 'challenge' && highlight.challenge != null) {
+      // Navigate to challenge detail
+      Get.toNamed(AppRoutes.CHALLENGE);
+    } else if (highlight.highlightType == 'campaign') {
+      // Navigate to campaign
+      Get.toNamed(AppRoutes.CAMPAIGN);
     }
   }
 }
