@@ -4129,7 +4129,7 @@ abstract class Walkwingapi extends ChopperService {
   ///@param size
   ///@param started_date
   ///@param ended_date
-  Future<chopper.Response<CustomizedPageDailyStepAggregate>>
+  Future<chopper.Response<CustomizedPageDailyStepTransaction>>
   apiV1HealthsHealthTrackerIdTransactionsDailyGet({
     required String? healthTrackerId,
     int? page,
@@ -4138,8 +4138,8 @@ abstract class Walkwingapi extends ChopperService {
     String? endedDate,
   }) {
     generatedMapping.putIfAbsent(
-      CustomizedPageDailyStepAggregate,
-      () => CustomizedPageDailyStepAggregate.fromJsonFactory,
+      CustomizedPageDailyStepTransaction,
+      () => CustomizedPageDailyStepTransaction.fromJsonFactory,
     );
 
     return _apiV1HealthsHealthTrackerIdTransactionsDailyGet(
@@ -4158,7 +4158,7 @@ abstract class Walkwingapi extends ChopperService {
   ///@param started_date
   ///@param ended_date
   @GET(path: '/api/v1/healths/{health_tracker_id}/transactions/daily')
-  Future<chopper.Response<CustomizedPageDailyStepAggregate>>
+  Future<chopper.Response<CustomizedPageDailyStepTransaction>>
   _apiV1HealthsHealthTrackerIdTransactionsDailyGet({
     @Path('health_tracker_id') required String? healthTrackerId,
     @Query('page') int? page,
@@ -13594,8 +13594,8 @@ extension $CustomizedPageChallengeExtension on CustomizedPageChallenge {
 }
 
 @JsonSerializable(explicitToJson: true)
-class CustomizedPageDailyStepAggregate {
-  const CustomizedPageDailyStepAggregate({
+class CustomizedPageDailyStepTransaction {
+  const CustomizedPageDailyStepTransaction({
     required this.items,
     required this.total,
     required this.page,
@@ -13603,16 +13603,16 @@ class CustomizedPageDailyStepAggregate {
     this.pages,
   });
 
-  factory CustomizedPageDailyStepAggregate.fromJson(
+  factory CustomizedPageDailyStepTransaction.fromJson(
     Map<String, dynamic> json,
-  ) => _$CustomizedPageDailyStepAggregateFromJson(json);
+  ) => _$CustomizedPageDailyStepTransactionFromJson(json);
 
-  static const toJsonFactory = _$CustomizedPageDailyStepAggregateToJson;
+  static const toJsonFactory = _$CustomizedPageDailyStepTransactionToJson;
   Map<String, dynamic> toJson() =>
-      _$CustomizedPageDailyStepAggregateToJson(this);
+      _$CustomizedPageDailyStepTransactionToJson(this);
 
-  @JsonKey(name: 'items', defaultValue: <DailyStepAggregate>[])
-  final List<DailyStepAggregate> items;
+  @JsonKey(name: 'items', defaultValue: <DailyStepTransaction>[])
+  final List<DailyStepTransaction> items;
   @JsonKey(name: 'total')
   final dynamic total;
   @JsonKey(name: 'page')
@@ -13621,12 +13621,12 @@ class CustomizedPageDailyStepAggregate {
   final dynamic size;
   @JsonKey(name: 'pages')
   final dynamic pages;
-  static const fromJsonFactory = _$CustomizedPageDailyStepAggregateFromJson;
+  static const fromJsonFactory = _$CustomizedPageDailyStepTransactionFromJson;
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other is CustomizedPageDailyStepAggregate &&
+        (other is CustomizedPageDailyStepTransaction &&
             (identical(other.items, items) ||
                 const DeepCollectionEquality().equals(other.items, items)) &&
             (identical(other.total, total) ||
@@ -13652,16 +13652,16 @@ class CustomizedPageDailyStepAggregate {
       runtimeType.hashCode;
 }
 
-extension $CustomizedPageDailyStepAggregateExtension
-    on CustomizedPageDailyStepAggregate {
-  CustomizedPageDailyStepAggregate copyWith({
-    List<DailyStepAggregate>? items,
+extension $CustomizedPageDailyStepTransactionExtension
+    on CustomizedPageDailyStepTransaction {
+  CustomizedPageDailyStepTransaction copyWith({
+    List<DailyStepTransaction>? items,
     dynamic total,
     dynamic page,
     dynamic size,
     dynamic pages,
   }) {
-    return CustomizedPageDailyStepAggregate(
+    return CustomizedPageDailyStepTransaction(
       items: items ?? this.items,
       total: total ?? this.total,
       page: page ?? this.page,
@@ -13670,14 +13670,14 @@ extension $CustomizedPageDailyStepAggregateExtension
     );
   }
 
-  CustomizedPageDailyStepAggregate copyWithWrapped({
-    Wrapped<List<DailyStepAggregate>>? items,
+  CustomizedPageDailyStepTransaction copyWithWrapped({
+    Wrapped<List<DailyStepTransaction>>? items,
     Wrapped<dynamic>? total,
     Wrapped<dynamic>? page,
     Wrapped<dynamic>? size,
     Wrapped<dynamic>? pages,
   }) {
-    return CustomizedPageDailyStepAggregate(
+    return CustomizedPageDailyStepTransaction(
       items: (items != null ? items.value : this.items),
       total: (total != null ? total.value : this.total),
       page: (page != null ? page.value : this.page),
@@ -15068,8 +15068,8 @@ extension $CustomizedPageWalletTransactionExtension
 }
 
 @JsonSerializable(explicitToJson: true)
-class DailyStepAggregate {
-  const DailyStepAggregate({
+class DailyStepTransaction {
+  const DailyStepTransaction({
     required this.date,
     required this.steps,
     required this.caloriesBurned,
@@ -15078,11 +15078,11 @@ class DailyStepAggregate {
     required this.transactionCount,
   });
 
-  factory DailyStepAggregate.fromJson(Map<String, dynamic> json) =>
-      _$DailyStepAggregateFromJson(json);
+  factory DailyStepTransaction.fromJson(Map<String, dynamic> json) =>
+      _$DailyStepTransactionFromJson(json);
 
-  static const toJsonFactory = _$DailyStepAggregateToJson;
-  Map<String, dynamic> toJson() => _$DailyStepAggregateToJson(this);
+  static const toJsonFactory = _$DailyStepTransactionToJson;
+  Map<String, dynamic> toJson() => _$DailyStepTransactionToJson(this);
 
   @JsonKey(name: 'date', toJson: _dateToJson)
   final DateTime date;
@@ -15096,12 +15096,12 @@ class DailyStepAggregate {
   final double distanceMeters;
   @JsonKey(name: 'transaction_count')
   final int transactionCount;
-  static const fromJsonFactory = _$DailyStepAggregateFromJson;
+  static const fromJsonFactory = _$DailyStepTransactionFromJson;
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other is DailyStepAggregate &&
+        (other is DailyStepTransaction &&
             (identical(other.date, date) ||
                 const DeepCollectionEquality().equals(other.date, date)) &&
             (identical(other.steps, steps) ||
@@ -15142,8 +15142,8 @@ class DailyStepAggregate {
       runtimeType.hashCode;
 }
 
-extension $DailyStepAggregateExtension on DailyStepAggregate {
-  DailyStepAggregate copyWith({
+extension $DailyStepTransactionExtension on DailyStepTransaction {
+  DailyStepTransaction copyWith({
     DateTime? date,
     int? steps,
     double? caloriesBurned,
@@ -15151,7 +15151,7 @@ extension $DailyStepAggregateExtension on DailyStepAggregate {
     double? distanceMeters,
     int? transactionCount,
   }) {
-    return DailyStepAggregate(
+    return DailyStepTransaction(
       date: date ?? this.date,
       steps: steps ?? this.steps,
       caloriesBurned: caloriesBurned ?? this.caloriesBurned,
@@ -15161,7 +15161,7 @@ extension $DailyStepAggregateExtension on DailyStepAggregate {
     );
   }
 
-  DailyStepAggregate copyWithWrapped({
+  DailyStepTransaction copyWithWrapped({
     Wrapped<DateTime>? date,
     Wrapped<int>? steps,
     Wrapped<double>? caloriesBurned,
@@ -15169,7 +15169,7 @@ extension $DailyStepAggregateExtension on DailyStepAggregate {
     Wrapped<double>? distanceMeters,
     Wrapped<int>? transactionCount,
   }) {
-    return DailyStepAggregate(
+    return DailyStepTransaction(
       date: (date != null ? date.value : this.date),
       steps: (steps != null ? steps.value : this.steps),
       caloriesBurned: (caloriesBurned != null

@@ -1597,12 +1597,12 @@ Map<String, dynamic> _$CustomizedPageChallengeToJson(
       'pages': instance.pages,
     };
 
-CustomizedPageDailyStepAggregate _$CustomizedPageDailyStepAggregateFromJson(
+CustomizedPageDailyStepTransaction _$CustomizedPageDailyStepTransactionFromJson(
         Map<String, dynamic> json) =>
-    CustomizedPageDailyStepAggregate(
+    CustomizedPageDailyStepTransaction(
       items: (json['items'] as List<dynamic>?)
-              ?.map(
-                  (e) => DailyStepAggregate.fromJson(e as Map<String, dynamic>))
+              ?.map((e) =>
+                  DailyStepTransaction.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
       total: json['total'],
@@ -1611,8 +1611,8 @@ CustomizedPageDailyStepAggregate _$CustomizedPageDailyStepAggregateFromJson(
       pages: json['pages'],
     );
 
-Map<String, dynamic> _$CustomizedPageDailyStepAggregateToJson(
-        CustomizedPageDailyStepAggregate instance) =>
+Map<String, dynamic> _$CustomizedPageDailyStepTransactionToJson(
+        CustomizedPageDailyStepTransaction instance) =>
     <String, dynamic>{
       'items': instance.items.map((e) => e.toJson()).toList(),
       'total': instance.total,
@@ -1965,8 +1965,9 @@ Map<String, dynamic> _$CustomizedPageWalletTransactionToJson(
       'pages': instance.pages,
     };
 
-DailyStepAggregate _$DailyStepAggregateFromJson(Map<String, dynamic> json) =>
-    DailyStepAggregate(
+DailyStepTransaction _$DailyStepTransactionFromJson(
+        Map<String, dynamic> json) =>
+    DailyStepTransaction(
       date: DateTime.parse(json['date'] as String),
       steps: (json['steps'] as num).toInt(),
       caloriesBurned: (json['calories_burned'] as num).toDouble(),
@@ -1975,7 +1976,8 @@ DailyStepAggregate _$DailyStepAggregateFromJson(Map<String, dynamic> json) =>
       transactionCount: (json['transaction_count'] as num).toInt(),
     );
 
-Map<String, dynamic> _$DailyStepAggregateToJson(DailyStepAggregate instance) =>
+Map<String, dynamic> _$DailyStepTransactionToJson(
+        DailyStepTransaction instance) =>
     <String, dynamic>{
       'date': _dateToJson(instance.date),
       'steps': instance.steps,

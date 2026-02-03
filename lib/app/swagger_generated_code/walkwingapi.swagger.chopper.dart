@@ -2882,7 +2882,7 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
-  Future<Response<CustomizedPageDailyStepAggregate>>
+  Future<Response<CustomizedPageDailyStepTransaction>>
       _apiV1HealthsHealthTrackerIdTransactionsDailyGet({
     required String? healthTrackerId,
     int? page,
@@ -2904,8 +2904,8 @@ final class _$Walkwingapi extends Walkwingapi {
       client.baseUrl,
       parameters: $params,
     );
-    return client.send<CustomizedPageDailyStepAggregate,
-        CustomizedPageDailyStepAggregate>($request);
+    return client.send<CustomizedPageDailyStepTransaction,
+        CustomizedPageDailyStepTransaction>($request);
   }
 
   @override
