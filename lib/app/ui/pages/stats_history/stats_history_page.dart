@@ -259,7 +259,7 @@ class StatsHistoryPage extends GetView<StatsHistoryController> {
                                   sideTitles: SideTitles(
                                     showTitles: true,
                                     reservedSize: 22,
-                                    interval: (spots.length / 5).ceilToDouble(), 
+                                    interval: spots.length > 5 ? (spots.length / 5).ceilToDouble() : 1.0, 
                                     getTitlesWidget: (value, meta) {
                                       final index = value.toInt();
                                       if (index >= 0 && index < controller.chartStats.length) {
@@ -282,7 +282,7 @@ class StatsHistoryPage extends GetView<StatsHistoryController> {
                                   sideTitles: SideTitles(
                                     showTitles: true,
                                     reservedSize: 40,
-                                    interval: maxY / 4,
+                                    interval: maxY > 0 ? maxY / 4 : 1.0,
                                     getTitlesWidget: (value, meta) {
                                       return Text(
                                         formatInt(value),
@@ -380,7 +380,7 @@ class StatsHistoryPage extends GetView<StatsHistoryController> {
                                   sideTitles: SideTitles(
                                     showTitles: true,
                                     reservedSize: 40,
-                                    interval: maxY / 4,
+                                    interval: maxY > 0 ? maxY / 4 : 1.0,
                                     getTitlesWidget: (value, meta) {
                                       return Text(
                                         formatInt(value),
