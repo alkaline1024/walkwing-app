@@ -25,7 +25,7 @@ class StatsHistoryController extends GetxController {
   final RxInt totalPages = 1.obs;
 
   // Cached data from first API call for chart use
-  final RxList<DailyStepAggregate> cachedDailyData = <DailyStepAggregate>[].obs;
+  final RxList<DailyStepTransaction> cachedDailyData = <DailyStepTransaction>[].obs;
 
   // Display data
   final RxList<DailyStat> chartStats = <DailyStat>[].obs;
@@ -59,12 +59,12 @@ class StatsHistoryController extends GetxController {
     isLoading.value = true;
 
     try {
-      final result = await _healthRepository.fetchDailyStepAggregates(
+      final result = await _healthRepository.fetchDailyStepTransactions(
         healthTrackerId: user.healthTracker,
         page: 1,
       );
 
-      if (result is Ok<CustomizedPageDailyStepAggregate>) {
+      if (result is Ok<CustomizedPageDailyStepTransaction>) {
         final response = result.value;
         
         // Cache for chart use
@@ -96,12 +96,12 @@ class StatsHistoryController extends GetxController {
     isLoading.value = true;
 
     try {
-      final result = await _healthRepository.fetchDailyStepAggregates(
+      final result = await _healthRepository.fetchDailyStepTransactions(
         healthTrackerId: user.healthTracker,
         page: page,
       );
 
-      if (result is Ok<CustomizedPageDailyStepAggregate>) {
+      if (result is Ok<CustomizedPageDailyStepTransaction>) {
         final response = result.value;
         
         currentPage.value = page;
@@ -126,7 +126,7 @@ class StatsHistoryController extends GetxController {
     final startDate = today.subtract(Duration(days: daysCount - 1));
     
     // Create a map for quick lookup by date string
-    final Map<String, DailyStepAggregate> dataMap = {};
+    final Map<String, DailyStepTransaction> dataMap = {};
     for (final item in cachedDailyData) {
       final dateKey = _dateToKey(item.date);
       dataMap[dateKey] = item;
@@ -160,8 +160,8 @@ class StatsHistoryController extends GetxController {
     _mapDailyAggregateToStats(cachedDailyData);
   }
 
-  /// Map DailyStepAggregate list to DailyStat list for display
-  void _mapDailyAggregateToStats(List<DailyStepAggregate> aggregates) {
+  /// Map DailyStepTransaction list to DailyStat list for display
+  void _mapDailyAggregateToStats(List<DailyStepTransaction> aggregates) {
     final List<DailyStat> newStats = [];
     for (final item in aggregates) {
       final value = selectedStatType.value == 0

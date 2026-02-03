@@ -215,15 +215,15 @@ class HealthRepository {
     return allTransactionsResult;
   }
 
-  /// Fetch daily step aggregates with pagination
-  Future<Result<CustomizedPageDailyStepAggregate>> fetchDailyStepAggregates({
+  /// Fetch daily step transactions with pagination
+  Future<Result<CustomizedPageDailyStepTransaction>> fetchDailyStepTransactions({
     required String healthTrackerId,
     DateTime? startDate,
     DateTime? endDate,
     int page = 1,
   }) async {
     logger.t(
-      'Fetching daily step aggregates for health tracker: $healthTrackerId, page: $page',
+      'Fetching daily step transactions for health tracker: $healthTrackerId, page: $page',
     );
 
     try {
@@ -237,7 +237,7 @@ class HealthRepository {
 
       if (response.isSuccessful && response.body != null) {
         logger.d(
-          'Fetched ${response.body!.items.length} daily aggregates, total: ${response.body!.total}, pages: ${response.body!.pages}',
+          'Fetched ${response.body!.items.length} daily transactions, total: ${response.body!.total}, pages: ${response.body!.pages}',
         );
         return Result.ok(response.body!);
       } else {
@@ -245,8 +245,8 @@ class HealthRepository {
         return Result.error(AppException(response.error!));
       }
     } catch (e) {
-      logger.e('Error fetching daily step aggregates', error: e);
-      return Result.error(Exception('Failed to fetch daily step aggregates: $e'));
+      logger.e('Error fetching daily step transactions', error: e);
+      return Result.error(Exception('Failed to fetch daily step transactions: $e'));
     }
   }
 
