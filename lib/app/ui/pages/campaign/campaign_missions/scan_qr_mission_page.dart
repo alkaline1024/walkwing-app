@@ -49,32 +49,91 @@ class ScanQrMissionPage extends GetView<ScanQrMissionController> {
                           ),
                         ],
                       ),
-                      child: QRView(
-                        key: controller.qrKey,
-                        cameraFacing: CameraFacing.back,
-                        overlay: QrScannerOverlayShape(
-                          borderColor: Theme.of(context).colorScheme.primary,
-                          borderRadius: 10,
-                          borderLength: 30,
-                          borderWidth: 10,
-                          cutOutSize: MediaQuery.of(context).size.width * 0.85,
-                        ),
-                        onPermissionSet: (ctrl, p) {
-                          if (!p) {
-                            Get.snackbar(
-                              'Camera Permission',
-                              'Camera permission is required to scan QR codes.',
-                              snackPosition: SnackPosition.BOTTOM,
+                      child: Stack(
+                        children: [
+                          QRView(
+                            key: controller.qrKey,
+                            cameraFacing: CameraFacing.back,
+                            overlay: QrScannerOverlayShape(
+                              borderColor:
+                                  Theme.of(context).colorScheme.primary,
+                              borderRadius: 10,
+                              borderLength: 30,
+                              borderWidth: 10,
+                              cutOutSize:
+                                  MediaQuery.of(context).size.width * 0.85,
+                            ),
+                            onPermissionSet: (ctrl, p) {
+                              if (!p) {
+                                Get.snackbar(
+                                  'Camera Permission',
+                                  'Camera permission is required to scan QR codes.',
+                                  snackPosition: SnackPosition.BOTTOM,
+                                );
+                              }
+                            },
+                            onQRViewCreated: (qrController) {
+                              controller.onQRViewCreated(qrController);
+                            },
+                          ),
+                          // Camera placeholder
+                          Obx(() {
+                            if (controller.isScanning.value) {
+                              return SizedBox.shrink();
+                            }
+                            return Container(
+                              height: double.infinity,
+                              width: double.infinity,
+                              color: Colors.grey[900],
+                              child: Icon(LucideIcons.camera, size: 64),
                             );
-                          }
-                        },
-                        onQRViewCreated: (qrController) {
-                          controller.onQRViewCreated(qrController);
-                        },
+                          }),
+                          // Loading overlay
+                          Obx(() {
+                            if (controller.isSubmitting.value == false) {
+                              return SizedBox.shrink();
+                            }
+                            return Container(
+                              height: double.infinity,
+                              width: double.infinity,
+                              color: Colors.black.withOpacity(0.5),
+                              child: Center(
+                                child: CircularProgressIndicator(
+                                  valueColor: AlwaysStoppedAnimation<Color>(
+                                    Theme.of(context).colorScheme.primary,
+                                  ),
+                                ),
+                              ),
+                            );
+                          }),
+                        ],
                       ),
                     ),
                   ),
                   SizedBox(height: 24),
+                  Obx(() {
+                    if (controller.submissionError.value == null) {
+                      return SizedBox.shrink();
+                    }
+                    return Container(
+                      padding: const EdgeInsets.all(12),
+                      margin: const EdgeInsets.only(bottom: 16),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context)
+                            .colorScheme
+                            .error
+                            .withOpacity(0.15),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Text(
+                        controller.submissionError.value!,
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.error,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    );
+                  }),
                   Text(
                     'Position QR Code in Frame',
                     style: TextStyle(

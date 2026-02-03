@@ -38,39 +38,35 @@ class ScanQrMissionController extends GetxController {
   bool _isQrProcessing = false;
 
   final isSubmitting = false.obs;
+  final submissionError = RxnString();
 
   void onQRViewCreated(QRViewController controller) {
     qrController = controller;
+    _scanSub = controller.scannedDataStream.listen((barcode) async {
+      if (!isScanning.value) return;
+      _onQrScanned(barcode);
+    });
     // Init "Stop/Pause" state
     controller.pauseCamera();
   }
 
   Future<void> startScan() async {
-    final ctrl = qrController;
-    if (ctrl == null) return;
+    if (qrController == null) return;
     if (isScanning.value) return;
 
     isScanning.value = true;
     _isQrProcessing = false;
 
-    await ctrl.resumeCamera();
-
-    _scanSub?.cancel();
-    _scanSub = ctrl.scannedDataStream.listen((barcode) async {
-      _onQrScanned(barcode);
-    });
+    await qrController!.resumeCamera();
   }
 
   Future<void> stopScan() async {
-    final ctrl = qrController;
-    if (ctrl == null) return;
+    if (qrController == null) return;
     if (!isScanning.value) return;
 
     isScanning.value = false;
 
-    await ctrl.pauseCamera();
-    await _scanSub?.cancel();
-    _scanSub = null;
+    await qrController!.pauseCamera();
   }
 
   Future<void> toggleFlash() async {
@@ -114,9 +110,8 @@ class ScanQrMissionController extends GetxController {
 
   @override
   void onClose() {
-    stopScan();
+    _scanSub?.cancel();
     qrController?.dispose();
-    qrController = null;
     super.onClose();
   }
 
@@ -128,12 +123,14 @@ class ScanQrMissionController extends GetxController {
     isLoadingMission.value = true;
     try {
       final result = await _campaignRepository.getCampaignMissionById(
-          campaignId, missionId);
+        campaignId,
+        missionId,
+      );
       switch (result) {
         case Ok():
           this.mission.value = CampaignMissionModel.fromApiModel(result.value);
         case Error():
-          missionError.value = result.error.toString();
+          missionError.value = 'Failed to load mission: ${result.error}';
       }
     } catch (e) {
       print('Error fetching mission: $e');
@@ -151,6 +148,7 @@ class ScanQrMissionController extends GetxController {
     _isQrProcessing = true;
 
     isSubmitting.value = true;
+    submissionError.value = null;
     try {
       print('Scanned QR Code: $code');
       // ขอ location ปัจจุบัน
@@ -181,11 +179,38 @@ class ScanQrMissionController extends GetxController {
           // ออกจากหน้าสแกนหลังสแกนสำเร็จ
           Get.back(result: true);
         case Error():
+          final errorString = result.error.toString();
+          String errorMessage = '$errorString';
+
+          if (errorString.contains('Campaign not found or not available')) {
+            errorMessage = 'Mission not found.';
+          } else if (errorString
+              .contains('Campaign mission not found or not available')) {
+            errorMessage = 'Mission not found.';
+          } else if (errorString
+              .contains('Campaign closed or not yet started')) {
+            errorMessage = 'Campaign is not active.';
+          } else if (errorString.contains('User has not joined the campaign')) {
+            errorMessage = 'You have not joined this campaign.';
+          } else if (errorString
+              .contains('Campaign mission already completed')) {
+            errorMessage = 'This mission has already been completed.';
+          } else if (errorString.contains('Invalid or inactive QR location')) {
+            errorMessage = 'The QR code location is invalid or inactive.';
+          } else if (errorString
+              .contains('QR code does not match the campaign mission')) {
+            errorMessage = 'The scanned QR code does not match this mission.';
+          } else if (errorString
+              .contains('User is not within the QR location radius')) {
+            errorMessage =
+                'You are not within the required location radius to scan this QR code.';
+          }
           Get.snackbar(
             'Scan Error',
-            result.error.toString(),
+            errorMessage,
             snackPosition: SnackPosition.BOTTOM,
           );
+          submissionError.value = errorMessage;
       }
     } catch (e) {
       print('Scan handler error: $e');
@@ -194,11 +219,12 @@ class ScanQrMissionController extends GetxController {
         'An unexpected error occurred while processing the scanned QR code.',
         snackPosition: SnackPosition.BOTTOM,
       );
+      submissionError.value = 'An unexpected error occurred.';
     } finally {
       // ปล่อยให้สแกนต่อได้ หลังจากรอการประมวลผลเสร็จสิ้น
-      await startScan();
       _isQrProcessing = false;
       isSubmitting.value = false;
+      startScan();
     }
   }
 }

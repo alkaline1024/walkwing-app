@@ -138,7 +138,7 @@ class CampaignRepository {
     if (response.isSuccessful) {
       return const Result.ok(null);
     } else {
-      return Result.error(Exception('Failed to submit scanned QR code'));
+      return Result.error(Exception(response.error ?? 'Failed to submit QR scan'));
     }
   }
 

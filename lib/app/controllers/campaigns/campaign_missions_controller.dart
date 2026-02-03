@@ -63,7 +63,12 @@ class CampaignMissionsController extends GetxController {
 
   void handleScanQrCode() {
     // Go to QR code scanning page
-    Get.toNamed(AppRoutes.SCAN_QR_MISSION, arguments: currentMission);
+    Get.toNamed(AppRoutes.SCAN_QR_MISSION,
+        arguments: currentMission,
+        parameters: {
+          'campaignId': campaign.id,
+          'missionId': currentMission.id,
+        });
   }
 
   Future<void> handleSubmitAnswerQuestion() async {

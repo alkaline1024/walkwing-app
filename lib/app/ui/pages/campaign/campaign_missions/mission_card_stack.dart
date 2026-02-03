@@ -412,8 +412,10 @@ class _MissionCard extends StatelessWidget {
                   // input + button (for question)
                   if (_isQuestion) ...[
                     _AnswerInput(
-                        controller: answerController,
-                        onChanged: onAnswerChanged),
+                      controller: answerController,
+                      onChanged: onAnswerChanged,
+                      answer: mission.apiModel.answer as String?,
+                    ),
                     const SizedBox(height: 14),
                   ],
 
@@ -541,27 +543,30 @@ class _LocationPanel extends StatelessWidget {
 class _AnswerInput extends StatelessWidget {
   final TextEditingController? controller;
   final ValueChanged<String>? onChanged;
-  const _AnswerInput({this.controller, this.onChanged});
+  final String? answer;
+  const _AnswerInput({this.controller, this.onChanged, this.answer});
 
   @override
   Widget build(BuildContext context) {
+    final enabled = answer == null;
     return SizedBox(
       height: 54,
       child: TextField(
+        readOnly: !enabled,
+        enabled: enabled,
         controller: controller,
         onChanged: (value) {
           if (onChanged != null) {
             onChanged!(value);
           }
         },
-        enabled: true, // screenshot shows disabled
         style: const TextStyle(
           fontSize: 15,
           color: Colors.white,
           fontWeight: FontWeight.w600,
         ),
         decoration: InputDecoration(
-          hintText: "Type your answer...",
+          hintText: answer == null ? "Type your answer..." : answer,
           hintStyle: TextStyle(
             color: Colors.white.withOpacity(0.24),
             fontWeight: FontWeight.w600,
@@ -586,8 +591,8 @@ class _AnswerInput extends StatelessWidget {
           disabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(18),
             borderSide: BorderSide(
-              color: const Color(0xFF8B5CF6).withOpacity(0.45),
-              width: 1.2,
+              color: const Color(0xFF8B5CF6).withOpacity(0.25),
+              width: 1,
             ),
           ),
         ),
