@@ -51,7 +51,10 @@ class MenuModal extends StatelessWidget {
             decoration: BoxDecoration(
               color: theme.colorScheme.onSurface.withValues(alpha: 0.1),
             ),
-            child: _buildStatsSection(context: context, controller: controller),
+            child: Obx(
+              () =>
+                  _buildStatsSection(context: context, controller: controller),
+            ),
           ),
           const SizedBox(height: 16),
           // Menu options

@@ -390,8 +390,8 @@ class HomePage extends GetView<HomeController> {
                                               child: OutlineButton(
                                                 title: l10n.claimMissed,
                                                 fontSize: 12,
-                                                onPressed: () =>
-                                                    Get.toNamed(AppRoutes.COIN_HISTORY),
+                                                onPressed: () => Get.toNamed(
+                                                    AppRoutes.COIN_HISTORY),
                                                 icon: const Icon(
                                                     LucideIcons.history,
                                                     size: 18),
@@ -523,10 +523,13 @@ class HomePage extends GetView<HomeController> {
                                   const SizedBox(height: 16),
                                   AutoCarousel(
                                     height: 160,
-                                    items: controller.campaignHighlights.map((h) {
+                                    items:
+                                        controller.campaignHighlights.map((h) {
                                       return HoverZoomCard(
                                         onTap: () => _navigateToHighlight(h),
-                                        imageUrl: ApiUrlHelper.getHighlightImageUrl(h.id),
+                                        imageUrl:
+                                            ApiUrlHelper.getHighlightImageUrl(
+                                                h.id),
                                         child: Stack(
                                           fit: StackFit.expand,
                                           children: [
@@ -554,17 +557,21 @@ class HomePage extends GetView<HomeController> {
                                                   Text(
                                                     h.name,
                                                     maxLines: 2,
-                                                    overflow: TextOverflow.ellipsis,
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
                                                     style: const TextStyle(
                                                       color: Colors.white,
-                                                      fontWeight: FontWeight.bold,
+                                                      fontWeight:
+                                                          FontWeight.bold,
                                                       fontSize: 14,
                                                     ),
                                                   ),
                                                   const SizedBox(height: 4),
                                                   Text(
-                                                    DateFormatter.formatDateRange(
-                                                        h.startedDate, h.endedDate),
+                                                    DateFormatter
+                                                        .formatDateRange(
+                                                            h.startedDate,
+                                                            h.endedDate),
                                                     style: const TextStyle(
                                                       color: Colors.white70,
                                                       fontSize: 10,
@@ -685,7 +692,8 @@ class HomePage extends GetView<HomeController> {
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 16),
                                     shrinkWrap: true,
-                                    physics: const NeverScrollableScrollPhysics(),
+                                    physics:
+                                        const NeverScrollableScrollPhysics(),
                                     gridDelegate:
                                         const SliverGridDelegateWithFixedCrossAxisCount(
                                       crossAxisCount: 2,
@@ -693,9 +701,11 @@ class HomePage extends GetView<HomeController> {
                                       crossAxisSpacing: 12,
                                       mainAxisSpacing: 12,
                                     ),
-                                    itemCount: controller.challengeHighlights.length,
+                                    itemCount:
+                                        controller.challengeHighlights.length,
                                     itemBuilder: (context, index) {
-                                      final h = controller.challengeHighlights[index];
+                                      final h =
+                                          controller.challengeHighlights[index];
                                       return HoverBorderCard(
                                         onTap: () => _navigateToHighlight(h),
                                         borderColor: colorScheme.primary,
@@ -712,16 +722,22 @@ class HomePage extends GetView<HomeController> {
                                               Expanded(
                                                 flex: 3,
                                                 child: ClipRRect(
-                                                  borderRadius: const BorderRadius
-                                                      .vertical(
-                                                      top: Radius.circular(16)),
+                                                  borderRadius:
+                                                      const BorderRadius
+                                                          .vertical(
+                                                          top: Radius.circular(
+                                                              16)),
                                                   child: Image.network(
-                                                    ApiUrlHelper.getHighlightImageUrl(h.id),
+                                                    ApiUrlHelper
+                                                        .getHighlightImageUrl(
+                                                            h.id),
                                                     width: double.infinity,
                                                     fit: BoxFit.cover,
-                                                    errorBuilder: (context, error, stackTrace) {
+                                                    errorBuilder: (context,
+                                                        error, stackTrace) {
                                                       return Container(
-                                                        color: colorScheme.surface,
+                                                        color:
+                                                            colorScheme.surface,
                                                         child: Icon(
                                                           LucideIcons.image,
                                                           color: Colors.white24,
@@ -739,7 +755,8 @@ class HomePage extends GetView<HomeController> {
                                                       const EdgeInsets.all(10),
                                                   child: Column(
                                                     crossAxisAlignment:
-                                                        CrossAxisAlignment.start,
+                                                        CrossAxisAlignment
+                                                            .start,
                                                     mainAxisAlignment:
                                                         MainAxisAlignment
                                                             .spaceBetween,
@@ -747,7 +764,8 @@ class HomePage extends GetView<HomeController> {
                                                       Expanded(
                                                         child: Text(
                                                           h.name,
-                                                          style: const TextStyle(
+                                                          style:
+                                                              const TextStyle(
                                                             color: Colors.white,
                                                             fontWeight:
                                                                 FontWeight.bold,
@@ -764,18 +782,21 @@ class HomePage extends GetView<HomeController> {
                                                               LucideIcons
                                                                   .calendar,
                                                               size: 12,
-                                                              color: Colors.grey),
+                                                              color:
+                                                                  Colors.grey),
                                                           const SizedBox(
                                                               width: 4),
                                                           Text(
-                                                            DateFormatter.formatDateRange(
-                                                                h.startedDate,
-                                                                h.endedDate),
+                                                            DateFormatter
+                                                                .formatDateRange(
+                                                                    h.startedDate,
+                                                                    h.endedDate),
                                                             style:
                                                                 const TextStyle(
                                                                     color: Colors
                                                                         .grey,
-                                                                    fontSize: 10),
+                                                                    fontSize:
+                                                                        10),
                                                           ),
                                                         ],
                                                       ),
@@ -785,7 +806,8 @@ class HomePage extends GetView<HomeController> {
                                                               LucideIcons
                                                                   .userPlus,
                                                               size: 12,
-                                                              color: Colors.grey),
+                                                              color:
+                                                                  Colors.grey),
                                                           const SizedBox(
                                                               width: 4),
                                                           Text(
@@ -794,7 +816,8 @@ class HomePage extends GetView<HomeController> {
                                                                 const TextStyle(
                                                                     color: Colors
                                                                         .grey,
-                                                                    fontSize: 10),
+                                                                    fontSize:
+                                                                        10),
                                                           ),
                                                         ],
                                                       ),
@@ -888,7 +911,8 @@ class HomePage extends GetView<HomeController> {
     if (highlight.link.isNotEmpty) {
       // Use the link from highlight
       Get.toNamed(highlight.link);
-    } else if (highlight.highlightType == 'challenge' && highlight.challenge != null) {
+    } else if (highlight.highlightType == 'challenge' &&
+        highlight.challenge != null) {
       // Navigate to challenge detail
       Get.toNamed(AppRoutes.CHALLENGE);
     } else if (highlight.highlightType == 'campaign') {
