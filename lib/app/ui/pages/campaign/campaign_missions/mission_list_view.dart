@@ -5,6 +5,8 @@ import 'package:walkwing/app/controllers/campaigns/campaign_missions_controller.
 import 'package:walkwing/app/data/models/campaign_models.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_detail_page.dart';
 import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
+import 'package:walkwing/app/routes/app_routes.dart';
+import 'package:get/get.dart';
 
 class MissionListView extends StatelessWidget {
   final CampaignMissionsController controller;
@@ -29,7 +31,18 @@ class MissionListView extends StatelessWidget {
                     if (m.missionType == CampaignMissionType.scanQrCode) {
                       controller.handleScanQrCode();
                     } else if (m.missionType == CampaignMissionType.question) {
-                      controller.handleSubmitAnswerQuestion();
+                      Get.toNamed(
+                        AppRoutes.QUESTION_MISSION,
+                        arguments: m,
+                        parameters: {
+                          'campaignId': controller.campaign.id,
+                          'missionId': m.id,
+                        },
+                      )?.then((_) {
+                        // Reload missions after returning
+                        controller.loadData();
+                      });
+                      // controller.handleSubmitAnswerQuestion();
                     }
                   },
           ),

@@ -35,10 +35,13 @@ class QuestionMissionController extends GetxController {
   }
 
   Future<void> _fetchMission() async {
+    print(Get.parameters);
     isLoadingMission.value = true;
     try {
       final result = await _campaignRepository.getCampaignMissionById(
-          campaignId, missionId);
+        campaignId,
+        missionId,
+      );
       switch (result) {
         case Ok():
           this.mission.value = CampaignMissionModel.fromApiModel(result.value);

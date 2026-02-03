@@ -37,4 +37,5 @@ class AppRoutes {
   static const BOOKING_SUCCESS = '/booking-success';
   static const CAMPAIGN_MISSIONS = '/campaign/missions';
   static const SCAN_QR_MISSION = '/campaign/missions/scan-qr';
+  static const QUESTION_MISSION = '/campaign/missions/question';
 }
