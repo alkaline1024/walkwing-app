@@ -51,7 +51,7 @@ class MenuModal extends StatelessWidget {
             decoration: BoxDecoration(
               color: theme.colorScheme.onSurface.withValues(alpha: 0.1),
             ),
-            child: _buildStatsSection(context: context),
+            child: _buildStatsSection(context: context, controller: controller),
           ),
           const SizedBox(height: 16),
           // Menu options
@@ -196,7 +196,10 @@ class MenuModal extends StatelessWidget {
     );
   }
 
-  Widget _buildStatsSection({required BuildContext context}) {
+  Widget _buildStatsSection({
+    required BuildContext context,
+    required UserProfileController controller,
+  }) {
     final theme = Theme.of(context);
     return Row(
       children: [
@@ -233,7 +236,7 @@ class MenuModal extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      '12,450',
+                      controller.wwPoints.value.toString(),
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                         color: theme.colorScheme.onSurface,
@@ -279,7 +282,7 @@ class MenuModal extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      '8,320',
+                      controller.carbonPoints.value.toStringAsFixed(0),
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                         color: theme.colorScheme.onSurface,

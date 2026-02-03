@@ -37,6 +37,7 @@ class HomeBinding implements Bindings {
         () => UserProfileController(
           authController: Get.find<AuthController>(),
           userRepository: Get.find<UserRepository>(),
+          walletRepository: Get.find<WalletRepository>(),
         ),
       );
   }
