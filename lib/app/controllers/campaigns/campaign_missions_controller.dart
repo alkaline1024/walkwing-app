@@ -26,6 +26,9 @@ class CampaignMissionsController extends GetxController {
   final campaignProgress = Rx<UserCampaignProgressModel?>(null);
   final campaignProgressError = Rx<String?>(null);
 
+  final isSubmittingAnswer = false.obs;
+  final answer = ''.obs;
+
   CampaignMissionModel get currentMission => missions[currentIndex.value];
 
   int get completedCount => missions.where((m) => m.isCompleted).length;
@@ -33,10 +36,12 @@ class CampaignMissionsController extends GetxController {
   double get progress => completedCount / missions.length;
 
   void next() {
+    answer.value = '';
     currentIndex.value = (currentIndex.value + 1) % missions.length;
   }
 
   void prev() {
+    answer.value = '';
     currentIndex.value =
         (currentIndex.value - 1 + missions.length) % missions.length;
   }
@@ -61,9 +66,40 @@ class CampaignMissionsController extends GetxController {
     Get.toNamed(AppRoutes.SCAN_QR_MISSION, arguments: currentMission);
   }
 
-  void handleSubmitAnswerQuestion() {
-    // Go to question answering page
-    print('Navigate to question answering page');
+  Future<void> handleSubmitAnswerQuestion() async {
+    isSubmittingAnswer.value = true;
+    try {
+      final result = await _campaignRepository.submitAnswerMission(
+        campaignId: campaign.id,
+        missionId: currentMission.id,
+        answer: answer.value,
+      );
+      switch (result) {
+        case Ok():
+          Get.snackbar(
+            'Success',
+            'Answer submitted successfully!',
+            snackPosition: SnackPosition.BOTTOM,
+          );
+          // Move to next mission
+          next();
+        case Error():
+          Get.snackbar(
+            'Error',
+            'Failed to submit answer: ${result.error}',
+            snackPosition: SnackPosition.BOTTOM,
+          );
+      }
+    } catch (e) {
+      Get.snackbar(
+        'Error',
+        'An unexpected error occurred: $e',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+      print('Error submitting answer: $e');
+    } finally {
+      isSubmittingAnswer.value = false;
+    }
   }
 
   @override

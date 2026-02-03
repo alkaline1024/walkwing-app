@@ -197,18 +197,26 @@ class _MissionCardStackState extends State<MissionCardStack>
                                 mission: widget.controller.currentMission,
                                 footerText:
                                     "Mission ${currentIndex + 1} of ${missions.length}",
-                                onSubmit: () {
-                                  if (widget.controller.currentMission
-                                          .missionType ==
-                                      CampaignMissionType.scanQrCode) {
-                                    widget.controller.handleScanQrCode();
-                                  } else if (widget.controller.currentMission
-                                          .missionType ==
-                                      CampaignMissionType.question) {
-                                    widget.controller
-                                        .handleSubmitAnswerQuestion();
-                                  }
+                                onAnswerChanged: (value) {
+                                  widget.controller.answer.value = value;
                                 },
+                                onSubmit: widget
+                                        .controller.isSubmittingAnswer.value
+                                    ? null
+                                    : () {
+                                        if (widget.controller.currentMission
+                                                .missionType ==
+                                            CampaignMissionType.scanQrCode) {
+                                          widget.controller.handleScanQrCode();
+                                        } else if (widget.controller
+                                                .currentMission.missionType ==
+                                            CampaignMissionType.question) {
+                                          if (widget.controller.answer.isEmpty)
+                                            return;
+                                          widget.controller
+                                              .handleSubmitAnswerQuestion();
+                                        }
+                                      },
                               ),
                             ),
                           ),
@@ -280,12 +288,15 @@ class _MissionCard extends StatelessWidget {
   /// optional callback
   final VoidCallback? onSubmit;
 
+  final ValueChanged<String>? onAnswerChanged;
+
   const _MissionCard({
     super.key,
     required this.mission,
     required this.footerText,
-    this.answerController,
     this.onSubmit,
+    this.onAnswerChanged,
+    this.answerController,
   });
 
   bool get _isQr => mission.missionType == CampaignMissionType.scanQrCode;
@@ -400,7 +411,9 @@ class _MissionCard extends StatelessWidget {
 
                   // input + button (for question)
                   if (_isQuestion) ...[
-                    _AnswerInput(controller: answerController),
+                    _AnswerInput(
+                        controller: answerController,
+                        onChanged: onAnswerChanged),
                     const SizedBox(height: 14),
                   ],
 
@@ -527,7 +540,8 @@ class _LocationPanel extends StatelessWidget {
 
 class _AnswerInput extends StatelessWidget {
   final TextEditingController? controller;
-  const _AnswerInput({this.controller});
+  final ValueChanged<String>? onChanged;
+  const _AnswerInput({this.controller, this.onChanged});
 
   @override
   Widget build(BuildContext context) {
@@ -535,6 +549,11 @@ class _AnswerInput extends StatelessWidget {
       height: 54,
       child: TextField(
         controller: controller,
+        onChanged: (value) {
+          if (onChanged != null) {
+            onChanged!(value);
+          }
+        },
         enabled: true, // screenshot shows disabled
         style: const TextStyle(
           fontSize: 15,

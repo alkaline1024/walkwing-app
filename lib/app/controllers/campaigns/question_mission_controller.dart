@@ -10,9 +10,8 @@ import 'package:walkwing/app/data/services/location_service.dart';
 import 'package:walkwing/app/utils/result.dart';
 
 class QuestionMissionController extends GetxController {
-  QuestionMissionController(
-      {required CampaignRepository campaignRepository})
-      : _campaignRepository = campaignRepository
+  QuestionMissionController({required CampaignRepository campaignRepository})
+      : _campaignRepository = campaignRepository;
 
   final CampaignRepository _campaignRepository;
 
@@ -20,11 +19,10 @@ class QuestionMissionController extends GetxController {
   final String campaignId = Get.parameters['campaignId'] ?? '';
   final String missionId = Get.parameters['missionId'] ?? '';
 
+  final answer = ''.obs;
   final isSubmitting = false.obs;
   final isLoadingMission = false.obs;
   final missionError = RxnString();
-
-
 
   @override
   void onInit() {
@@ -53,8 +51,10 @@ class QuestionMissionController extends GetxController {
       isLoadingMission.value = false;
     }
   }
+
   Future<void> onSubmitAnswer(String answer) async {
     try {
+      isSubmitting.value = true;
       final result = await _campaignRepository.submitAnswerMission(
         campaignId: campaignId,
         missionId: missionId,

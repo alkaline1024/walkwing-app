@@ -6,6 +6,7 @@ class PrimaryButton extends StatelessWidget {
   final IconData? icon;
   final VoidCallback? onTap;
   final bool disabled;
+  final bool loading;
   final BoxDecoration decoration;
 
   const PrimaryButton({
@@ -13,6 +14,7 @@ class PrimaryButton extends StatelessWidget {
     this.icon,
     this.onTap,
     this.disabled = false,
+    this.loading = false,
     this.decoration = const BoxDecoration(),
   });
 
@@ -54,28 +56,30 @@ class PrimaryButton extends StatelessWidget {
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(18),
-        onTap: disabled ? null : onTap,
+        onTap: disabled || loading ? null : onTap,
         child: Center(
           child: Row(
             mainAxisSize: MainAxisSize.min,
-            children: [
-              if (icon != null) ...[
-                Icon(
-                  icon,
-                  size: 18,
-                  color: textColor,
-                ),
-                const SizedBox(width: 10),
-              ],
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
-                  color: textColor,
-                ),
-              ),
-            ],
+            children: loading
+                ? [CircularProgressIndicator()]
+                : [
+                    if (icon != null) ...[
+                      Icon(
+                        icon,
+                        size: 18,
+                        color: textColor,
+                      ),
+                      const SizedBox(width: 10),
+                    ],
+                    Text(
+                      label,
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                        color: textColor,
+                      ),
+                    ),
+                  ],
           ),
         ),
       ),
