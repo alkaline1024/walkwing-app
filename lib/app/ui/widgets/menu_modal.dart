@@ -4,14 +4,27 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/user_profile_controller.dart';
 import 'package:walkwing/l10n/l10n.dart';
 
-class MenuModal extends StatelessWidget {
+class MenuModal extends StatefulWidget {
   const MenuModal({super.key});
+
+  @override
+  State<MenuModal> createState() => _MenuModalState();
+}
+
+class _MenuModalState extends State<MenuModal> {
+  late final UserProfileController controller;
+
+  @override
+  void initState() {
+    super.initState();
+    controller = Get.find<UserProfileController>();
+    controller.refreshWalletBalance();
+  }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = context.l10n;
-    final controller = Get.find<UserProfileController>();
 
     return Container(
       decoration: BoxDecoration(
