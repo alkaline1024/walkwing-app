@@ -217,9 +217,7 @@ class SettingsPage extends GetView<SettingsController> {
         end: Alignment.bottomRight,
       ),
       title: l10n.recommendApp,
-      onTap: () {
-        // TODO(walkwing): Implement share app functionality
-      },
+      onTap: () => controller.navigateToIntro(),
     );
   }
 
