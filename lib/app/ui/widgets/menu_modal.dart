@@ -298,7 +298,7 @@ class _MenuModalState extends State<MenuModal> {
                       ),
                     ),
                     Text(
-                      controller.carbonPoints.value.toStringAsFixed(0),
+                      controller.carbonPoints.value.toStringAsFixed(1),
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                         color: theme.colorScheme.onSurface,
