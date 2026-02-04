@@ -890,4 +890,71 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get deleteAccountAndAllDataPermanently =>
       'ลบบัญชีและข้อมูลทั้งหมดอย่างถาวร';
+
+  @override
+  String get searchByShopName => 'ค้นหาตามชื่อร้าน...';
+
+  @override
+  String get selectLocation => 'เลือกสถานที่';
+
+  @override
+  String get shopWithUs => 'ช้อปกับเรา!';
+
+  @override
+  String get specialDiscountsForMembers => 'ส่วนลดพิเศษสำหรับสมาชิก';
+
+  @override
+  String get noItemsAvailable => 'ไม่มีสินค้า';
+
+  @override
+  String stockCount(int count) {
+    return 'คงเหลือ: $count';
+  }
+
+  @override
+  String get buy => 'ซื้อ';
+
+  @override
+  String get confirmPurchase => 'ยืนยันการซื้อ';
+
+  @override
+  String get wwPrice => 'ราคา WW';
+
+  @override
+  String get ccPrice => 'ราคา CC';
+
+  @override
+  String get currentBalance => 'ยอดคงเหลือ';
+
+  @override
+  String get balanceAfterPurchase => 'ยอดคงเหลือ\nหลังซื้อ';
+
+  @override
+  String get balanceCarbonAfterPurchase => 'ยอด Carbon คงเหลือ\nหลังซื้อ';
+
+  @override
+  String get confirm => 'ยืนยัน';
+
+  @override
+  String get insufficientBalance => 'ยอดเงินไม่เพียงพอ';
+
+  @override
+  String get purchaseSuccessful => 'ซื้อสำเร็จ';
+
+  @override
+  String get purchaseComplete => 'การซื้อเสร็จสิ้น!';
+
+  @override
+  String get itemAddedSuccessfully => 'เพิ่มสินค้าของคุณเรียบร้อยแล้ว';
+
+  @override
+  String get done => 'เสร็จ';
+
+  @override
+  String get free => 'ฟรี';
+
+  @override
+  String failedToPurchaseItem(String error) {
+    return 'ไม่สามารถซื้อสินค้าได้: $error';
+  }
 }

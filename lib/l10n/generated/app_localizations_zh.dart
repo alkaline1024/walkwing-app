@@ -832,50 +832,114 @@ class AppLocalizationsZh extends AppLocalizations {
   String get noData => '暂无数据';
 
   @override
-  String get accountSettings => 'Account Settings';
+  String get accountSettings => '账户设置';
 
   @override
-  String get language => 'Language';
+  String get language => '语言';
 
   @override
-  String get selectLanguageYouPrefer => 'Select the language you prefer';
+  String get selectLanguageYouPrefer => '选择您偏好的语言';
 
   @override
-  String get pushNotifications => 'Push Notifications';
+  String get pushNotifications => '推送通知';
 
   @override
-  String get receiveNotificationsAboutActivities =>
-      'Receive notifications about activities';
+  String get receiveNotificationsAboutActivities => '接收活动通知';
 
   @override
-  String get privacyAndSecurity => 'Privacy and Security';
+  String get privacyAndSecurity => '隐私与安全';
 
   @override
-  String get locationTracking => 'Location Tracking';
+  String get locationTracking => '位置追踪';
 
   @override
-  String get allowAccessToYourLocationForActivities =>
-      'Allow access to your location for activities';
+  String get allowAccessToYourLocationForActivities => '允许访问您的位置以进行活动';
 
   @override
-  String get termsAndConditionsPolicy => 'Terms and Conditions';
+  String get termsAndConditionsPolicy => '条款和条件';
 
   @override
-  String get privacyPolicyAndTermsOfUse => 'Privacy policy and terms of use';
+  String get privacyPolicyAndTermsOfUse => '隐私政策和使用条款';
 
   @override
-  String get helpAndSupport => 'Help and Support';
+  String get helpAndSupport => '帮助与支持';
 
   @override
-  String get contactSupport => 'Contact Support';
+  String get contactSupport => '联系支持';
 
   @override
-  String get recommendApp => 'Recommend App';
+  String get recommendApp => '推荐应用';
 
   @override
-  String get dangerZone => 'Danger Zone';
+  String get dangerZone => '危险区域';
 
   @override
-  String get deleteAccountAndAllDataPermanently =>
-      'Delete account and all data permanently';
+  String get deleteAccountAndAllDataPermanently => '永久删除账户和所有数据';
+
+  @override
+  String get searchByShopName => '按店铺名搜索...';
+
+  @override
+  String get selectLocation => '选择位置';
+
+  @override
+  String get shopWithUs => '和我们一起购物！';
+
+  @override
+  String get specialDiscountsForMembers => '会员专属折扣';
+
+  @override
+  String get noItemsAvailable => '暂无商品';
+
+  @override
+  String stockCount(int count) {
+    return '库存: $count';
+  }
+
+  @override
+  String get buy => '购买';
+
+  @override
+  String get confirmPurchase => '确认购买';
+
+  @override
+  String get wwPrice => 'WW 价格';
+
+  @override
+  String get ccPrice => 'CC 价格';
+
+  @override
+  String get currentBalance => '当前余额';
+
+  @override
+  String get balanceAfterPurchase => '购买后\n余额';
+
+  @override
+  String get balanceCarbonAfterPurchase => '购买后\n碳积分余额';
+
+  @override
+  String get confirm => '确认';
+
+  @override
+  String get insufficientBalance => '余额不足';
+
+  @override
+  String get purchaseSuccessful => '购买成功';
+
+  @override
+  String get purchaseComplete => '购买完成！';
+
+  @override
+  String get itemAddedSuccessfully => '您的商品已成功添加';
+
+  @override
+  String get done => '完成';
+
+  @override
+  String get free => '免费';
+
+  @override
+  String failedToPurchaseItem(String error) {
+    return '购买商品失败: $error';
+  }
 }

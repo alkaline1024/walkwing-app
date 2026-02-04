@@ -1146,5 +1146,163 @@
   "noData": "暂无数据",
   "@noData": {
     "description": "Empty state text when no data is available"
+  },
+
+  "accountSettings": "账户设置",
+  "@accountSettings": {
+    "description": "Account settings section header"
+  },
+  "language": "语言",
+  "@language": {
+    "description": "Language setting label"
+  },
+  "selectLanguageYouPrefer": "选择您偏好的语言",
+  "@selectLanguageYouPrefer": {
+    "description": "Language setting description"
+  },
+  "pushNotifications": "推送通知",
+  "@pushNotifications": {
+    "description": "Push notifications setting label"
+  },
+  "receiveNotificationsAboutActivities": "接收活动通知",
+  "@receiveNotificationsAboutActivities": {
+    "description": "Push notifications description"
+  },
+  "privacyAndSecurity": "隐私与安全",
+  "@privacyAndSecurity": {
+    "description": "Privacy and security section header"
+  },
+  "locationTracking": "位置追踪",
+  "@locationTracking": {
+    "description": "Location tracking setting label"
+  },
+  "allowAccessToYourLocationForActivities": "允许访问您的位置以进行活动",
+  "@allowAccessToYourLocationForActivities": {
+    "description": "Location tracking description"
+  },
+  "termsAndConditionsPolicy": "条款和条件",
+  "@termsAndConditionsPolicy": {
+    "description": "Terms and conditions setting label"
+  },
+  "privacyPolicyAndTermsOfUse": "隐私政策和使用条款",
+  "@privacyPolicyAndTermsOfUse": {
+    "description": "Terms and conditions description"
+  },
+  "helpAndSupport": "帮助与支持",
+  "@helpAndSupport": {
+    "description": "Help and support section header"
+  },
+  "contactSupport": "联系支持",
+  "@contactSupport": {
+    "description": "Contact support setting label"
+  },
+  "recommendApp": "推荐应用",
+  "@recommendApp": {
+    "description": "Recommend app setting label"
+  },
+  "dangerZone": "危险区域",
+  "@dangerZone": {
+    "description": "Danger zone section header"
+  },
+  "deleteAccountAndAllDataPermanently": "永久删除账户和所有数据",
+  "@deleteAccountAndAllDataPermanently": {
+    "description": "Delete account description"
+  },
+
+  "searchByShopName": "按店铺名搜索...",
+  "@searchByShopName": {
+    "description": "Shop search placeholder"
+  },
+  "selectLocation": "选择位置",
+  "@selectLocation": {
+    "description": "Location selector placeholder"
+  },
+  "shopWithUs": "和我们一起购物！",
+  "@shopWithUs": {
+    "description": "Shop promo banner title"
+  },
+  "specialDiscountsForMembers": "会员专属折扣",
+  "@specialDiscountsForMembers": {
+    "description": "Shop promo banner subtitle"
+  },
+  "noItemsAvailable": "暂无商品",
+  "@noItemsAvailable": {
+    "description": "Empty state for shop items"
+  },
+  "stockCount": "库存: {count}",
+  "@stockCount": {
+    "description": "Stock count label",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "buy": "购买",
+  "@buy": {
+    "description": "Buy button text"
+  },
+  "confirmPurchase": "确认购买",
+  "@confirmPurchase": {
+    "description": "Purchase confirmation dialog title"
+  },
+  "wwPrice": "WW 价格",
+  "@wwPrice": {
+    "description": "WW price label"
+  },
+  "ccPrice": "CC 价格",
+  "@ccPrice": {
+    "description": "CC price label"
+  },
+  "currentBalance": "当前余额",
+  "@currentBalance": {
+    "description": "Current balance label"
+  },
+  "balanceAfterPurchase": "购买后\n余额",
+  "@balanceAfterPurchase": {
+    "description": "Balance after purchase label"
+  },
+  "balanceCarbonAfterPurchase": "购买后\n碳积分余额",
+  "@balanceCarbonAfterPurchase": {
+    "description": "Carbon balance after purchase label"
+  },
+  "confirm": "确认",
+  "@confirm": {
+    "description": "Confirm button text"
+  },
+  "insufficientBalance": "余额不足",
+  "@insufficientBalance": {
+    "description": "Insufficient balance error message"
+  },
+  "purchaseSuccessful": "购买成功",
+  "@purchaseSuccessful": {
+    "description": "Purchase success dialog title"
+  },
+  "purchaseComplete": "购买完成！",
+  "@purchaseComplete": {
+    "description": "Purchase complete message"
+  },
+  "itemAddedSuccessfully": "您的商品已成功添加",
+  "@itemAddedSuccessfully": {
+    "description": "Item added success message"
+  },
+  "done": "完成",
+  "@done": {
+    "description": "Done button text"
+  },
+  "free": "免费",
+  "@free": {
+    "description": "Free price label"
+  },
+  "failedToPurchaseItem": "购买商品失败: {error}",
+  "@failedToPurchaseItem": {
+    "description": "Purchase error message",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Network error"
+      }
+    }
   }
 }

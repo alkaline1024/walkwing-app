@@ -1179,5 +1179,102 @@
   "deleteAccountAndAllDataPermanently": "ลบบัญชีและข้อมูลทั้งหมดอย่างถาวร",
   "@deleteAccountAndAllDataPermanently": {
     "description": "Delete account description"
+  },
+
+  "searchByShopName": "ค้นหาตามชื่อร้าน...",
+  "@searchByShopName": {
+    "description": "Shop search placeholder"
+  },
+  "selectLocation": "เลือกสถานที่",
+  "@selectLocation": {
+    "description": "Location selector placeholder"
+  },
+  "shopWithUs": "ช้อปกับเรา!",
+  "@shopWithUs": {
+    "description": "Shop promo banner title"
+  },
+  "specialDiscountsForMembers": "ส่วนลดพิเศษสำหรับสมาชิก",
+  "@specialDiscountsForMembers": {
+    "description": "Shop promo banner subtitle"
+  },
+  "noItemsAvailable": "ไม่มีสินค้า",
+  "@noItemsAvailable": {
+    "description": "Empty state for shop items"
+  },
+  "stockCount": "คงเหลือ: {count}",
+  "@stockCount": {
+    "description": "Stock count label",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "buy": "ซื้อ",
+  "@buy": {
+    "description": "Buy button text"
+  },
+  "confirmPurchase": "ยืนยันการซื้อ",
+  "@confirmPurchase": {
+    "description": "Purchase confirmation dialog title"
+  },
+  "wwPrice": "ราคา WW",
+  "@wwPrice": {
+    "description": "WW price label"
+  },
+  "ccPrice": "ราคา CC",
+  "@ccPrice": {
+    "description": "CC price label"
+  },
+  "currentBalance": "ยอดคงเหลือ",
+  "@currentBalance": {
+    "description": "Current balance label"
+  },
+  "balanceAfterPurchase": "ยอดคงเหลือ\nหลังซื้อ",
+  "@balanceAfterPurchase": {
+    "description": "Balance after purchase label"
+  },
+  "balanceCarbonAfterPurchase": "ยอด Carbon คงเหลือ\nหลังซื้อ",
+  "@balanceCarbonAfterPurchase": {
+    "description": "Carbon balance after purchase label"
+  },
+  "confirm": "ยืนยัน",
+  "@confirm": {
+    "description": "Confirm button text"
+  },
+  "insufficientBalance": "ยอดเงินไม่เพียงพอ",
+  "@insufficientBalance": {
+    "description": "Insufficient balance error message"
+  },
+  "purchaseSuccessful": "ซื้อสำเร็จ",
+  "@purchaseSuccessful": {
+    "description": "Purchase success dialog title"
+  },
+  "purchaseComplete": "การซื้อเสร็จสิ้น!",
+  "@purchaseComplete": {
+    "description": "Purchase complete message"
+  },
+  "itemAddedSuccessfully": "เพิ่มสินค้าของคุณเรียบร้อยแล้ว",
+  "@itemAddedSuccessfully": {
+    "description": "Item added success message"
+  },
+  "done": "เสร็จ",
+  "@done": {
+    "description": "Done button text"
+  },
+  "free": "ฟรี",
+  "@free": {
+    "description": "Free price label"
+  },
+  "failedToPurchaseItem": "ไม่สามารถซื้อสินค้าได้: {error}",
+  "@failedToPurchaseItem": {
+    "description": "Purchase error message",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Network error"
+      }
+    }
   }
 }
