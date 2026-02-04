@@ -80,6 +80,7 @@ flutter_launcher_icons:
 flutter:
   assets:
     # - assets/icons/
+    - assets/fonts/
     - assets/images/
     # - assets/animation/
     - assets/thailand/geography.json
@@ -87,3 +88,16 @@ flutter:
   uses-material-design: true
   generate: true
   default-flavor: production
+
+  fonts:
+    - family: RobotoCondensed
+      fonts:
+        - asset: assets/fonts/RobotoCondensed-VariableFont_wght.ttf
+
+    - family: NotoSansThai
+      fonts:
+        - asset: assets/fonts/NotoSansThai-VariableFont_wdth,wght.ttf
+
+    - family: Staatliches
+      fonts:
+        - asset: assets/fonts/Staatliches-Regular.ttf
