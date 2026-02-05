@@ -23,7 +23,9 @@ class ShopItemsController extends GetxController {
   final RxBool isLoading = false.obs;
   final RxString error = ''.obs;
   final RxInt userBalance = 0.obs;
+  final RxDouble userCarbonBalance = 0.0.obs;
   final RxString searchQuery = ''.obs;
+  final RxBool isPurchasing = false.obs;
 
   ShopModel? shop;
 
@@ -49,13 +51,16 @@ class ShopItemsController extends GetxController {
       switch (result) {
         case Ok():
           userBalance.value = result.value.point;
+          userCarbonBalance.value = result.value.carbonPoint;
         case Error():
           logger.e('Failed to load user balance: ${result.error}');
           userBalance.value = 0;
+          userCarbonBalance.value = 0.0;
       }
     } catch (e) {
       logger.e('Error loading user balance', error: e);
       userBalance.value = 0;
+      userCarbonBalance.value = 0.0;
     }
   }
 
@@ -93,8 +98,32 @@ class ShopItemsController extends GetxController {
     searchQuery.value = query;
   }
 
-  void navigateToItemDetail(ShopItemModel item) {
-    Get.toNamed(AppRoutes.SHOP_ITEM_DETAIL, arguments: item);
+  Future<Result<bool>> purchaseItem(ShopItemModel item) async {
+    isPurchasing.value = true;
+
+    final result = await _shopRepository.redeemItem(itemId: item.id);
+
+    isPurchasing.value = false;
+    logger.t('Purchasing item: ${item.id} for ${item.price} points');
+
+    switch (result) {
+      case Ok():
+        logger.d('Successfully purchased item');
+        userBalance.value -= item.price;
+        userCarbonBalance.value = double.parse(
+          (userCarbonBalance.value - item.carbonPrice).toStringAsFixed(2),
+        );
+        return const Result.ok(true);
+      case Error():
+        error.value = result.error.toString();
+        logger.e('Failed to purchase item: ${result.error}');
+        return result;
+    }
+  }
+
+  bool canPurchase(ShopItemModel item) {
+    return userBalance.value >= item.price &&
+        userCarbonBalance.value >= item.carbonPrice;
   }
 
   void navigateToItemCatalogsPage() {

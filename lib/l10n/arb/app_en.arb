@@ -1159,5 +1159,102 @@
   "deleteAccountAndAllDataPermanently": "Delete account and all data permanently",
   "@deleteAccountAndAllDataPermanently": {
     "description": "Delete account description"
+  },
+
+  "searchByShopName": "Search by shop name...",
+  "@searchByShopName": {
+    "description": "Shop search placeholder"
+  },
+  "selectLocation": "Select location",
+  "@selectLocation": {
+    "description": "Location selector placeholder"
+  },
+  "shopWithUs": "Shop with Us!",
+  "@shopWithUs": {
+    "description": "Shop promo banner title"
+  },
+  "specialDiscountsForMembers": "Special discounts for members",
+  "@specialDiscountsForMembers": {
+    "description": "Shop promo banner subtitle"
+  },
+  "noItemsAvailable": "No items available",
+  "@noItemsAvailable": {
+    "description": "Empty state for shop items"
+  },
+  "stockCount": "Stock: {count}",
+  "@stockCount": {
+    "description": "Stock count label",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "buy": "Buy",
+  "@buy": {
+    "description": "Buy button text"
+  },
+  "confirmPurchase": "Confirm Purchase",
+  "@confirmPurchase": {
+    "description": "Purchase confirmation dialog title"
+  },
+  "wwPrice": "WW Price",
+  "@wwPrice": {
+    "description": "WW price label"
+  },
+  "ccPrice": "CC Price",
+  "@ccPrice": {
+    "description": "CC price label"
+  },
+  "currentBalance": "Current Balance",
+  "@currentBalance": {
+    "description": "Current balance label"
+  },
+  "balanceAfterPurchase": "Balance After\nPurchase",
+  "@balanceAfterPurchase": {
+    "description": "Balance after purchase label"
+  },
+  "balanceCarbonAfterPurchase": "Balance Carbon After\nPurchase",
+  "@balanceCarbonAfterPurchase": {
+    "description": "Carbon balance after purchase label"
+  },
+  "confirm": "Confirm",
+  "@confirm": {
+    "description": "Confirm button text"
+  },
+  "insufficientBalance": "Insufficient balance",
+  "@insufficientBalance": {
+    "description": "Insufficient balance error message"
+  },
+  "purchaseSuccessful": "Purchase Successful",
+  "@purchaseSuccessful": {
+    "description": "Purchase success dialog title"
+  },
+  "purchaseComplete": "Purchase Complete!",
+  "@purchaseComplete": {
+    "description": "Purchase complete message"
+  },
+  "itemAddedSuccessfully": "Your item has been added successfully",
+  "@itemAddedSuccessfully": {
+    "description": "Item added success message"
+  },
+  "done": "Done",
+  "@done": {
+    "description": "Done button text"
+  },
+  "free": "FREE",
+  "@free": {
+    "description": "Free price label"
+  },
+  "failedToPurchaseItem": "Failed to purchase item: {error}",
+  "@failedToPurchaseItem": {
+    "description": "Purchase error message",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Network error"
+      }
+    }
   }
 }

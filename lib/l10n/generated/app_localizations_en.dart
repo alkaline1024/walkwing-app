@@ -902,4 +902,71 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get deleteAccountAndAllDataPermanently =>
       'Delete account and all data permanently';
+
+  @override
+  String get searchByShopName => 'Search by shop name...';
+
+  @override
+  String get selectLocation => 'Select location';
+
+  @override
+  String get shopWithUs => 'Shop with Us!';
+
+  @override
+  String get specialDiscountsForMembers => 'Special discounts for members';
+
+  @override
+  String get noItemsAvailable => 'No items available';
+
+  @override
+  String stockCount(int count) {
+    return 'Stock: $count';
+  }
+
+  @override
+  String get buy => 'Buy';
+
+  @override
+  String get confirmPurchase => 'Confirm Purchase';
+
+  @override
+  String get wwPrice => 'WW Price';
+
+  @override
+  String get ccPrice => 'CC Price';
+
+  @override
+  String get currentBalance => 'Current Balance';
+
+  @override
+  String get balanceAfterPurchase => 'Balance After\nPurchase';
+
+  @override
+  String get balanceCarbonAfterPurchase => 'Balance Carbon After\nPurchase';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get insufficientBalance => 'Insufficient balance';
+
+  @override
+  String get purchaseSuccessful => 'Purchase Successful';
+
+  @override
+  String get purchaseComplete => 'Purchase Complete!';
+
+  @override
+  String get itemAddedSuccessfully => 'Your item has been added successfully';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get free => 'FREE';
+
+  @override
+  String failedToPurchaseItem(String error) {
+    return 'Failed to purchase item: $error';
+  }
 }

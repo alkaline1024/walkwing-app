@@ -33,6 +33,10 @@ class SettingsController extends GetxController {
     Get.toNamed(AppRoutes.TERMS_CONDITIONS);
   }
 
+  void navigateToIntro() {
+    Get.toNamed(AppRoutes.INTRO);
+  }
+
   Future<void> toggleNotifications() async {
     try {
       isLoading.value = true;

@@ -69,10 +69,10 @@ class UserProfileController extends GetxController {
   void onInit() {
     super.onInit();
     loadUserProfile();
-    _fetchWalletBalance();
+    refreshWalletBalance();
   }
 
-  Future<void> _fetchWalletBalance() async {
+  Future<void> refreshWalletBalance() async {
     final result = await _walletRepository.fetchWalletBalance();
     switch (result) {
       case Ok():

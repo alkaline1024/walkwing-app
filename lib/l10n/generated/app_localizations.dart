@@ -1803,6 +1803,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete account and all data permanently'**
   String get deleteAccountAndAllDataPermanently;
+
+  /// Shop search placeholder
+  ///
+  /// In en, this message translates to:
+  /// **'Search by shop name...'**
+  String get searchByShopName;
+
+  /// Location selector placeholder
+  ///
+  /// In en, this message translates to:
+  /// **'Select location'**
+  String get selectLocation;
+
+  /// Shop promo banner title
+  ///
+  /// In en, this message translates to:
+  /// **'Shop with Us!'**
+  String get shopWithUs;
+
+  /// Shop promo banner subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Special discounts for members'**
+  String get specialDiscountsForMembers;
+
+  /// Empty state for shop items
+  ///
+  /// In en, this message translates to:
+  /// **'No items available'**
+  String get noItemsAvailable;
+
+  /// Stock count label
+  ///
+  /// In en, this message translates to:
+  /// **'Stock: {count}'**
+  String stockCount(int count);
+
+  /// Buy button text
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get buy;
+
+  /// Purchase confirmation dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Purchase'**
+  String get confirmPurchase;
+
+  /// WW price label
+  ///
+  /// In en, this message translates to:
+  /// **'WW Price'**
+  String get wwPrice;
+
+  /// CC price label
+  ///
+  /// In en, this message translates to:
+  /// **'CC Price'**
+  String get ccPrice;
+
+  /// Current balance label
+  ///
+  /// In en, this message translates to:
+  /// **'Current Balance'**
+  String get currentBalance;
+
+  /// Balance after purchase label
+  ///
+  /// In en, this message translates to:
+  /// **'Balance After\nPurchase'**
+  String get balanceAfterPurchase;
+
+  /// Carbon balance after purchase label
+  ///
+  /// In en, this message translates to:
+  /// **'Balance Carbon After\nPurchase'**
+  String get balanceCarbonAfterPurchase;
+
+  /// Confirm button text
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// Insufficient balance error message
+  ///
+  /// In en, this message translates to:
+  /// **'Insufficient balance'**
+  String get insufficientBalance;
+
+  /// Purchase success dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Successful'**
+  String get purchaseSuccessful;
+
+  /// Purchase complete message
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Complete!'**
+  String get purchaseComplete;
+
+  /// Item added success message
+  ///
+  /// In en, this message translates to:
+  /// **'Your item has been added successfully'**
+  String get itemAddedSuccessfully;
+
+  /// Done button text
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// Free price label
+  ///
+  /// In en, this message translates to:
+  /// **'FREE'**
+  String get free;
+
+  /// Purchase error message
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to purchase item: {error}'**
+  String failedToPurchaseItem(String error);
 }
 
 class _AppLocalizationsDelegate
