@@ -266,24 +266,39 @@ class HomeController extends GetxController {
 
   Future<void> _fetchHighlights() async {
     highlightsLoading.value = true;
-    final result = await _highlightRepository.getHighlights();
-    switch (result) {
+
+    // Fetch campaign and challenge highlights in parallel
+    final results = await Future.wait([
+      _highlightRepository.getCampaignHighlights(),
+      _highlightRepository.getChallengeHighlights(),
+    ]);
+
+    final campaignResult = results[0];
+    final challengeResult = results[1];
+
+    // Handle campaign highlights
+    switch (campaignResult) {
       case Ok<List<HighlightPublicView>>():
-        // แยก highlights ตาม type
-        campaignHighlights.value = result.value
-            .where((h) => h.highlightType == 'campaign')
-            .toList();
-        challengeHighlights.value = result.value
-            .where((h) => h.highlightType == 'challenge')
-            .toList();
-        logger.d(
-          'Loaded ${campaignHighlights.length} campaign highlights, ${challengeHighlights.length} challenge highlights',
-        );
+        campaignHighlights.value = campaignResult.value;
       case Error<List<HighlightPublicView>>():
-        logger.e('Failed to fetch highlights', error: result.error);
+        logger.e('Failed to fetch campaign highlights',
+            error: campaignResult.error);
         campaignHighlights.clear();
+    }
+
+    // Handle challenge highlights
+    switch (challengeResult) {
+      case Ok<List<HighlightPublicView>>():
+        challengeHighlights.value = challengeResult.value;
+      case Error<List<HighlightPublicView>>():
+        logger.e('Failed to fetch challenge highlights',
+            error: challengeResult.error);
         challengeHighlights.clear();
     }
+
+    logger.d(
+      'Loaded ${campaignHighlights.length} campaign highlights, ${challengeHighlights.length} challenge highlights',
+    );
     highlightsLoading.value = false;
   }
 }
