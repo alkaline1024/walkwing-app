@@ -6,10 +6,14 @@ import 'package:walkwing/app/data/models/campaign_models.dart';
 import 'package:walkwing/app/data/models/location_models.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
+import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_page.dart';
+import 'package:walkwing/app/ui/theme/colors.dart';
+import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 import 'package:walkwing/app/ui/widgets/campaigns/campaign_type_label.dart';
 import 'package:walkwing/app/utils/date_utils.dart';
 import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
+import 'package:walkwing/app/ui/widgets/campaigns/mission_badge.dart';
 
 class CampaignDetailPage extends GetView<CampaignDetailController> {
   const CampaignDetailPage({super.key});
@@ -21,42 +25,49 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
     final campaign = controller.campaign;
 
     return Scaffold(
-      body: Stack(
+      body: Column(
         children: [
-          RefreshIndicator(
-            onRefresh: () async {
-              await controller.loadData();
-            },
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.only(bottom: 140),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _header(context),
-                  Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Obx(() {
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          _infoGrid(context),
-                          const SizedBox(height: 24),
-                          _description(context),
-                          if (controller.campaign.value.campaignType ==
-                              CampaignType.cityWalk)
-                            _walkingRoute(context),
-                          _missionsPreview(context, controller.missions),
-                          _rewards(context),
-                          _organizer(context),
-                        ],
-                      );
-                    }),
+          Expanded(
+            child: Stack(
+              children: [
+                RefreshIndicator(
+                  onRefresh: () async {
+                    await controller.loadData();
+                  },
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.only(bottom: 140),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _header(context),
+                        Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Obx(() {
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                _infoGrid(context),
+                                const SizedBox(height: 24),
+                                _description(context),
+                                if (controller.campaign.value.campaignType ==
+                                    CampaignType.cityWalk)
+                                  _walkingRoute(context),
+                                _missionsPreview(context, controller.missions),
+                                _rewards(context),
+                                _organizer(context),
+                              ],
+                            );
+                          }),
+                        ),
+                      ],
+                    ),
                   ),
-                ],
-              ),
+                ),
+                _bottomCTA(context),
+              ],
             ),
           ),
-          _bottomCTA(context),
+          BottomNavBar(currentIndex: 1)
         ],
       ),
     );
@@ -345,21 +356,39 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
               borderRadius: BorderRadius.circular(12),
             ),
             child: Row(
+              spacing: 12,
               children: [
                 CircleAvatar(
                   radius: 14,
                   child: Text('${entry.key + 1}'),
                 ),
-                const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        mission.name.getLocalizedName(),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      Row(
+                        spacing: 8,
+                        children: [
+                          Flexible(
+                            child: Text(
+                              mission.name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                          ),
+                          if (mission.isRequired ||
+                              controller.campaign.value.apiModel
+                                      .completeCondition ==
+                                  CampaignPublicViewWithMetaCompleteCondition
+                                      .allMissions)
+                            MissionBadge(
+                              text: 'Required',
+                              bg: AppColors.missionRequired.withOpacity(0.2),
+                              fg: AppColors.missionRequired,
+                            ),
+                        ],
                       ),
                       Text(
                         mission.description.getLocalizedName(),
@@ -375,15 +404,22 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(
                     color: mission.missionType == CampaignMissionType.scanQrCode
-                        ? Colors.blue.withOpacity(0.75)
-                        : Colors.purple.withOpacity(0.75),
+                        ? AppColors.missionScan.withOpacity(0.2)
+                        : AppColors.missionQuestion.withOpacity(0.2),
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(
                     mission.missionType == CampaignMissionType.scanQrCode
                         ? 'QR'
                         : 'Q&A',
-                    style: const TextStyle(fontSize: 12),
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontFamily: 'Inter',
+                      color:
+                          mission.missionType == CampaignMissionType.scanQrCode
+                              ? AppColors.missionScanLight
+                              : AppColors.missionQuestionLight,
+                    ),
                   ),
                 ),
               ],

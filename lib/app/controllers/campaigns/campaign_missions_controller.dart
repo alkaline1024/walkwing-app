@@ -35,6 +35,9 @@ class CampaignMissionsController extends GetxController {
 
   double get progress => completedCount / missions.length;
 
+  bool get canClaimReward =>
+      campaignProgress.value?.apiModel.hasCompleted ?? false;
+
   void next() {
     answer.value = '';
     currentIndex.value = (currentIndex.value + 1) % missions.length;
@@ -63,15 +66,29 @@ class CampaignMissionsController extends GetxController {
 
   void handleScanQrCode() {
     // Go to QR code scanning page
-    Get.toNamed(AppRoutes.SCAN_QR_MISSION,
-        arguments: currentMission,
-        parameters: {
-          'campaignId': campaign.id,
-          'missionId': currentMission.id,
-        });
+    Get.toNamed(
+      AppRoutes.SCAN_QR_MISSION,
+      arguments: currentMission,
+      parameters: {
+        'campaignId': campaign.id,
+        'missionId': currentMission.id,
+      },
+    )?.then((result) {
+      // Reload missions after returning
+      if (result == true) loadData();
+    });
   }
 
   Future<void> handleSubmitAnswerQuestion() async {
+    if (answer.value.isEmpty) {
+      print('Answer is empty');
+      Get.snackbar(
+        'Answer Required',
+        'Please enter an answer before submitting.',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+      return;
+    }
     isSubmittingAnswer.value = true;
     try {
       final result = await _campaignRepository.submitAnswerMission(
@@ -81,13 +98,13 @@ class CampaignMissionsController extends GetxController {
       );
       switch (result) {
         case Ok():
+          await loadData();
           Get.snackbar(
             'Success',
             'Answer submitted successfully!',
             snackPosition: SnackPosition.BOTTOM,
           );
-          // Move to next mission
-          next();
+        // Move to next mission
         case Error():
           Get.snackbar(
             'Error',

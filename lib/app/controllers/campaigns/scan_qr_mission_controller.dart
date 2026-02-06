@@ -171,13 +171,13 @@ class ScanQrMissionController extends GetxController {
       );
       switch (result) {
         case Ok():
+          // ออกจากหน้าสแกนหลังสแกนสำเร็จ
+          Get.back(result: true);
           Get.snackbar(
             'Success',
             'QR code scanned successfully!',
             snackPosition: SnackPosition.BOTTOM,
           );
-          // ออกจากหน้าสแกนหลังสแกนสำเร็จ
-          Get.back(result: true);
         case Error():
           final errorString = result.error.toString();
           String errorMessage = '$errorString';

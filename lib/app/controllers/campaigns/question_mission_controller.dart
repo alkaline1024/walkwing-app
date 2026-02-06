@@ -63,27 +63,28 @@ class QuestionMissionController extends GetxController {
         missionId: missionId,
         answer: answer,
       );
+      print('Submit answer result: $result');
       switch (result) {
         case Ok():
-          Get.snackbar(
-            'Success',
-            'QR code scanned successfully!',
-            snackPosition: SnackPosition.BOTTOM,
-          );
           // ออกจากหน้าสแกนหลังสแกนสำเร็จ
           Get.back(result: true);
+          Get.snackbar(
+            'Success',
+            'Successfully submitted your answer!',
+            snackPosition: SnackPosition.BOTTOM,
+          );
         case Error():
           Get.snackbar(
-            'Scan Error',
+            'Submit Error',
             result.error.toString(),
             snackPosition: SnackPosition.BOTTOM,
           );
       }
     } catch (e) {
-      print('Scan handler error: $e');
+      print('Submit handler error: $e');
       Get.snackbar(
-        'Scan Error',
-        'An unexpected error occurred while processing the scanned QR code.',
+        'Submit Error',
+        'An unexpected error occurred while submitting your answer.',
         snackPosition: SnackPosition.BOTTOM,
       );
     } finally {

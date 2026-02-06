@@ -9,6 +9,7 @@ import 'package:walkwing/app/ui/pages/campaign/campaign_missions/congratulation_
 import 'package:walkwing/app/ui/pages/campaign/campaign_missions/mission_card_stack.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_missions/mission_list_view.dart';
 import 'package:walkwing/app/ui/widgets/app_header.dart';
+import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 
 class CampaignMissionsPage extends GetView<CampaignMissionsController> {
@@ -16,67 +17,79 @@ class CampaignMissionsPage extends GetView<CampaignMissionsController> {
   @override
   Widget build(BuildContext context) {
     final campaign = controller.campaign;
-    return Obx(() => Scaffold(
-          body: Stack(children: [
-            RefreshIndicator(
-              onRefresh: () => controller.loadData(),
-              child: SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    children: [
-                      AppHeader(
-                        title: campaign.name.getLocalizedName(),
-                        description:
-                            '${controller.completedCount} / ${controller.missions.length} missions completed',
-                        rightWidget: IconButton(
-                          icon: Icon(
-                            controller.viewMode.value == MissionViewMode.card
-                                ? LucideIcons.list
-                                : LucideIcons.galleryHorizontal,
-                            color: Theme.of(context).colorScheme.primary,
+    return Scaffold(
+      body: Column(
+        children: [
+          Expanded(
+            child: Obx(
+              () => Stack(children: [
+                RefreshIndicator(
+                  onRefresh: () => controller.loadData(),
+                  child: SafeArea(
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        children: [
+                          AppHeader(
+                            title: campaign.name.getLocalizedName(),
+                            description:
+                                '${controller.completedCount} / ${controller.missions.length} missions completed',
+                            rightWidget: IconButton(
+                              icon: Icon(
+                                controller.viewMode.value ==
+                                        MissionViewMode.card
+                                    ? LucideIcons.list
+                                    : LucideIcons.galleryHorizontal,
+                                color: Theme.of(context).colorScheme.primary,
+                              ),
+                              onPressed: () => controller.toggleView(),
+                            ),
+                            titleCrossAlign: CrossAxisAlignment.center,
+                            decoration: const BoxDecoration(),
+                            padding: EdgeInsets.zero,
                           ),
-                          onPressed: () => controller.toggleView(),
-                        ),
-                        titleCrossAlign: CrossAxisAlignment.center,
-                        decoration: const BoxDecoration(),
-                        padding: EdgeInsets.zero,
+                          const SizedBox(height: 24),
+                          Expanded(
+                            child: controller.viewMode.value ==
+                                    MissionViewMode.card
+                                ? MissionCardStack(controller: controller)
+                                : MissionListView(controller: controller),
+                          ),
+                        ],
                       ),
-                      const SizedBox(height: 24),
-                      Expanded(
-                        child: controller.viewMode.value == MissionViewMode.card
-                            ? MissionCardStack(controller: controller)
-                            : MissionListView(controller: controller),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
-              ),
-            ),
-            // TODO: enable claim reward button if mission completed
-            if (false)
-              Positioned(
-                left: 16,
-                right: 16,
-                bottom: 16,
-                child: SafeArea(
-                  child: ClaimRewardButton(
-                    enabled: true,
-                    loading: false,
-                    onTap: () {
-                      controller.claimCampaignReward();
+                // TODO: enable claim reward button if mission completed
+                if (controller.canClaimReward)
+                  Positioned(
+                    left: 16,
+                    right: 16,
+                    bottom: 16,
+                    child: SafeArea(
+                      child: ClaimRewardButton(
+                        enabled: true,
+                        loading: false,
+                        onTap: () {
+                          controller.claimCampaignReward();
+                        },
+                      ),
+                    ),
+                  ),
+                if (controller.reward.value != null)
+                  CongratulationsRewardPopup(
+                    reward: controller.reward.value,
+                    onClose: () {
+                      controller.reward.value = null;
                     },
                   ),
-                ),
-              ),
-            if (controller.reward.value != null)
-              CongratulationsRewardPopup(
-                  reward: controller.reward.value,
-                  onClose: () {
-                    controller.reward.value = null;
-                  }),
-          ]),
-        ));
+              ]),
+            ),
+          ),
+          BottomNavBar(currentIndex: 1)
+        ],
+      ),
+    );
   }
 }
 

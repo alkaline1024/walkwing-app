@@ -119,6 +119,9 @@ extension CampaignModelExtension on CampaignModel {
   int get maximumParticipants => apiModel.maximumParticipants ?? 0;
   int get participantsCount => (apiModel.participantsCount as int) ?? 0;
 
+  CampaignPublicViewWithMetaCompleteCondition get completeCondition =>
+      apiModel.completeCondition;
+
   DateTime get createdDate => apiModel.createdDate.toLocal();
   DateTime get updatedDate => apiModel.updatedDate.toLocal();
 

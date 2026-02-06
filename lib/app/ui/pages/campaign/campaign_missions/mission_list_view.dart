@@ -3,7 +3,13 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/campaigns/campaign_detail_controller.dart';
 import 'package:walkwing/app/controllers/campaigns/campaign_missions_controller.dart';
 import 'package:walkwing/app/data/models/campaign_models.dart';
+import 'package:walkwing/app/data/models/location_models.dart';
+import 'package:walkwing/app/data/models/qr_location_model.dart';
+import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_detail_page.dart';
+import 'package:walkwing/app/ui/theme/colors.dart';
+import 'package:walkwing/app/ui/widgets/buttons/mission_button.dart';
+import 'package:walkwing/app/ui/widgets/campaigns/mission_badge.dart';
 import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:get/get.dart';
@@ -22,6 +28,8 @@ class MissionListView extends StatelessWidget {
         return Padding(
           padding: const EdgeInsets.only(bottom: 16),
           child: _MissionListItem(
+            key: ValueKey(m.id),
+            campaign: controller.campaign,
             mission: m,
             index: i,
             isDark: Theme.of(context).brightness == Brightness.dark,
@@ -53,18 +61,20 @@ class MissionListView extends StatelessWidget {
 }
 
 class _MissionListItem extends StatelessWidget {
-  final CampaignMissionModel mission;
-  final int index;
-  final bool isDark;
-  final VoidCallback? onTapAction;
-
   const _MissionListItem({
-    super.key,
+    required this.campaign,
     required this.mission,
     required this.index,
     required this.isDark,
     this.onTapAction,
+    super.key,
   });
+
+  final CampaignModel campaign;
+  final CampaignMissionModel mission;
+  final int index;
+  final bool isDark;
+  final VoidCallback? onTapAction;
 
   @override
   Widget build(BuildContext context) {
@@ -94,7 +104,7 @@ class _MissionListItem extends StatelessWidget {
       decoration: BoxDecoration(
           color: bgColor,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: borderColor, width: 2),
+          border: Border.all(color: borderColor, width: 1),
           boxShadow: [
             BoxShadow(
               color: shadowColor.withValues(alpha: 0.5),
@@ -115,6 +125,7 @@ class _MissionListItem extends StatelessWidget {
             const SizedBox(width: 16),
             Expanded(
               child: _MissionContent(
+                campaign: campaign,
                 mission: mission,
                 isDark: isDark,
                 onTapAction: onTapAction,
@@ -149,11 +160,11 @@ class _MissionIndexBadge extends StatelessWidget {
       bg = primary;
       fg = Colors.black;
     } else if (mission.missionType == CampaignMissionType.scanQrCode) {
-      bg = Colors.blue.withOpacity(0.2);
-      fg = Colors.blue;
+      bg = AppColors.missionScan.withOpacity(0.2);
+      fg = AppColors.missionScanLight;
     } else {
-      bg = Colors.purple.withOpacity(0.2);
-      fg = Colors.purple;
+      bg = AppColors.missionQuestion.withOpacity(0.2);
+      fg = AppColors.missionQuestionLight;
     }
 
     return Container(
@@ -170,7 +181,8 @@ class _MissionIndexBadge extends StatelessWidget {
               '${index + 1}',
               style: TextStyle(
                 fontWeight: FontWeight.bold,
-                fontSize: 14,
+                fontSize: 16,
+                fontFamily: 'Inter',
                 color: fg,
               ),
             ),
@@ -179,15 +191,17 @@ class _MissionIndexBadge extends StatelessWidget {
 }
 
 class _MissionContent extends StatelessWidget {
-  final CampaignMissionModel mission;
-  final bool isDark;
-  final VoidCallback? onTapAction;
-
   const _MissionContent({
+    required this.campaign,
     required this.mission,
     required this.isDark,
     this.onTapAction,
   });
+
+  final CampaignModel campaign;
+  final CampaignMissionModel mission;
+  final bool isDark;
+  final VoidCallback? onTapAction;
 
   @override
   Widget build(BuildContext context) {
@@ -203,23 +217,27 @@ class _MissionContent extends StatelessWidget {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Text(
-              mission.name.getLocalizedName(),
+              mission.name,
               style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
               ),
             ),
             if (mission.isCompleted)
-              _Badge(
+              MissionBadge(
                 text: 'Completed',
                 bg: primary.withOpacity(0.2),
                 fg: primary,
               ),
-            if (!mission.isCompleted && mission.isRequired)
-              _Badge(
+            if (!mission.isCompleted &&
+                (mission.isRequired ||
+                    campaign.completeCondition ==
+                        CampaignPublicViewWithMetaCompleteCondition
+                            .allMissions))
+              MissionBadge(
                 text: 'Required',
-                bg: Colors.red.withOpacity(0.2),
-                fg: Colors.red,
+                bg: AppColors.missionRequired.withOpacity(0.2),
+                fg: AppColors.missionRequired,
               ),
           ],
         ),
@@ -256,91 +274,36 @@ class _MissionContent extends StatelessWidget {
         //   ),
         // ],
 
-        // if (mission.location?.name != null) ...[
-        //   const SizedBox(height: 12),
-        //   Row(
-        //     children: [
-        //       Icon(LucideIcons.mapPin, size: 16, color: primary),
-        //       Text(
-        //         mission.location!.name,
-        //         style: TextStyle(
-        //           fontSize: 14,
-        //           color: isDark ? Colors.grey[400] : Colors.grey[600],
-        //         ),
-        //       ),
-        //     ],
-        //   ),
-        // ],
+        if (mission.qrLocation?.location != null) ...[
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Icon(LucideIcons.mapPin, size: 16, color: primary),
+              const SizedBox(width: 8),
+              Text(
+                mission.qrLocation!.location.address ?? 'Unknown Location',
+                style: TextStyle(
+                  fontSize: 14,
+                  color: isDark ? Colors.grey[400] : Colors.grey[600],
+                ),
+              ),
+            ],
+          ),
+        ],
 
         const SizedBox(height: 12),
 
         // ===== Action Button =====
         SizedBox(
           width: double.infinity,
-          child: ElevatedButton.icon(
-            onPressed: mission.isCompleted ? null : onTapAction,
-            icon: Icon(
-              mission.isCompleted
-                  ? LucideIcons.check
-                  : mission.missionType == CampaignMissionType.scanQrCode
-                      ? LucideIcons.camera
-                      : LucideIcons.messageCircleQuestionMark,
-              size: 18,
-            ),
-            label: Text(
-              mission.isCompleted
-                  ? 'Mission Completed'
-                  : mission.missionType == CampaignMissionType.scanQrCode
-                      ? 'Scan QR Code'
-                      : 'Answer Question',
-            ),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: mission.isCompleted
-                  ? (isDark ? Colors.grey[700] : Colors.grey[300])
-                  : mission.missionType == CampaignMissionType.scanQrCode
-                      ? Colors.blue
-                      : Colors.purple,
-              foregroundColor: mission.isCompleted ? Colors.grey : Colors.white,
-              padding: const EdgeInsets.symmetric(vertical: 12),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-              elevation: 0,
-            ),
+          child: MissionButton(
+            type: mission.missionType,
+            onPressed: onTapAction,
+            completed: mission.isCompleted,
+            height: 48,
           ),
         ),
       ],
-    );
-  }
-}
-
-class _Badge extends StatelessWidget {
-  final String text;
-  final Color bg;
-  final Color fg;
-
-  const _Badge({
-    required this.text,
-    required this.bg,
-    required this.fg,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(999),
-      ),
-      child: Text(
-        text,
-        style: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.bold,
-          color: fg,
-        ),
-      ),
     );
   }
 }

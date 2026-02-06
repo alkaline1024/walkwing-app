@@ -56,14 +56,26 @@ class QuestionMissionPage extends GetView<QuestionMissionController> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          controller.mission.value.description
-                              .getLocalizedName(),
-                          style: const TextStyle(fontSize: 16),
+                          controller.mission.value.name,
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          controller.mission.value.description,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            color: Colors.white70,
+                          ),
                         ),
                         const SizedBox(height: 24),
                         TextField(
                           decoration: const InputDecoration(
-                            border: OutlineInputBorder(),
+                            border: OutlineInputBorder(
+                                borderRadius:
+                                    BorderRadius.all(Radius.circular(18))),
                             labelText: 'Your Answer',
                           ),
                           onChanged: (value) {
@@ -73,6 +85,7 @@ class QuestionMissionPage extends GetView<QuestionMissionController> {
                         const SizedBox(height: 24),
                         PrimaryButton(
                           label: 'Submit Answer',
+                          loading: controller.isSubmitting.value,
                           onTap: () async {
                             if (controller.isSubmitting.value) return;
                             await controller

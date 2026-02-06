@@ -14,6 +14,15 @@ abstract final class AppColors {
   static const blackTransparent = Color(0x4D000000);
   static const card = Color(0xFF191919);
 
+  static const missionScan = Color(0xFF2B7FFF);
+  static const missionQuestion = Color(0xFFAD46FF);
+
+  static const missionScanLight = Color(0xFF51A2FF);
+  static const missionQuestionLight = Color(0xFFC27AFF);
+
+  static const missionRequired = Color(0xFFFF6467);
+
+
   static const lightColorScheme = ColorScheme.light(
     primary: AppColors.black1,
     onPrimary: AppColors.white1,
