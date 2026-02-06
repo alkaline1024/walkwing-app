@@ -100,6 +100,7 @@ class _BannerCarouselState extends State<BannerCarousel> {
   }
 
   Widget _buildSingleBanner(api.Banner banner) {
+    final theme = Theme.of(context);
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 4),
       child: ClipRRect(
@@ -109,7 +110,7 @@ class _BannerCarouselState extends State<BannerCarousel> {
           child: Container(
             width: double.infinity,
             decoration: BoxDecoration(
-              color: Colors.grey[200],
+              color: theme.colorScheme.surfaceContainer,
               borderRadius: BorderRadius.circular(widget.borderRadius),
             ),
             child: Stack(
@@ -125,7 +126,7 @@ class _BannerCarouselState extends State<BannerCarousel> {
                     return Container(
                       width: double.infinity,
                       height: widget.height,
-                      color: Colors.grey[200],
+                      color: theme.colorScheme.surfaceContainer,
                       child: const Center(
                         child: CircularProgressIndicator(strokeWidth: 2),
                       ),
@@ -135,20 +136,20 @@ class _BannerCarouselState extends State<BannerCarousel> {
                     return Container(
                       width: double.infinity,
                       height: widget.height,
-                      color: Colors.grey[200],
+                      color: theme.colorScheme.surfaceContainer,
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Icon(
                             LucideIcons.imageOff,
-                            color: Colors.grey[400],
+                            color: theme.colorScheme.onSurfaceVariant,
                             size: 24,
                           ),
                           const SizedBox(height: 4),
                           Text(
                             banner.name,
                             style: TextStyle(
-                              color: Colors.grey[600],
+                              color: theme.colorScheme.onSurfaceVariant,
                               fontSize: 12,
                             ),
                             textAlign: TextAlign.center,
@@ -211,7 +212,7 @@ class _BannerCarouselState extends State<BannerCarousel> {
             shape: BoxShape.circle,
             color: index == _currentIndex
                 ? Theme.of(context).colorScheme.primary
-                : Colors.grey[300],
+                : Theme.of(context).colorScheme.onSurfaceVariant,
           ),
         ),
       ),
@@ -219,11 +220,12 @@ class _BannerCarouselState extends State<BannerCarousel> {
   }
 
   Widget _buildPlaceholder() {
+    final theme = Theme.of(context);
     return Container(
       width: double.infinity,
       height: widget.height,
       decoration: BoxDecoration(
-        color: Colors.grey[200],
+        color: theme.colorScheme.surfaceContainer,
         borderRadius: BorderRadius.circular(widget.borderRadius),
       ),
       child: Center(
@@ -231,7 +233,7 @@ class _BannerCarouselState extends State<BannerCarousel> {
           'No advertisements available',
           style: TextStyle(
             fontSize: 14,
-            color: Colors.grey[600],
+            color: theme.colorScheme.onSurfaceVariant,
           ),
         ),
       ),

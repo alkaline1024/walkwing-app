@@ -19,10 +19,11 @@ class WalletTransactionItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
     final amount = isCarbon ? transaction.carbonPoint : transaction.point;
-    
+
     final isNegative = amount < 0;
-    final amountColor = isNegative ? const Color(0xFFFF4B4B) : const Color(0xFF00FF94);
+    final amountColor = isNegative ? theme.colorScheme.error : theme.colorScheme.primary;
     final amountPrefix = isNegative ? '' : '+';
 
     // icon
@@ -46,12 +47,12 @@ class WalletTransactionItem extends StatelessWidget {
       WalletTransactionTransactionType.mintStepTransactionPoint => l10n.transactionSubtitleStep,
       _ => l10n.transactionSubtitleSuccess,
     };
-    
+
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFF16181C),
+        color: theme.colorScheme.surfaceContainer,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
@@ -60,12 +61,12 @@ class WalletTransactionItem extends StatelessWidget {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: const Color(0xFF2A2E35),
+              color: theme.colorScheme.outline,
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(
               icon,
-              color: Colors.white,
+              color: theme.colorScheme.onSurface,
               size: 20,
             ),
           ),
@@ -77,8 +78,8 @@ class WalletTransactionItem extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(
-                    color: Colors.white,
+                  style: TextStyle(
+                    color: theme.colorScheme.onSurface,
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
                   ),
@@ -87,18 +88,18 @@ class WalletTransactionItem extends StatelessWidget {
                 Text(
                   subtitle,
                   style: TextStyle(
-                    color: Colors.grey[500],
+                    color: theme.colorScheme.onSurfaceVariant,
                     fontSize: 12,
                   ),
                 ),
                 const SizedBox(height: 2),
-                 Text(
-                   DateFormat('dd MMM yyyy, HH:mm').format(transaction.createdDate.toLocal()),
-                   style: TextStyle(
-                     color: Colors.grey[600],
-                     fontSize: 11,
-                   ),
-                 ),
+                Text(
+                  DateFormat('dd MMM yyyy, HH:mm').format(transaction.createdDate.toLocal()),
+                  style: TextStyle(
+                    color: theme.colorScheme.onSurfaceVariant,
+                    fontSize: 11,
+                  ),
+                ),
               ],
             ),
           ),

@@ -127,7 +127,7 @@ class _DefaultAvatar extends StatelessWidget {
           : Icon(
               LucideIcons.circleUser,
               size: size * 0.8,
-              color: Colors.grey[600],
+              color: colorScheme.onSurfaceVariant,
             ),
     );
   }

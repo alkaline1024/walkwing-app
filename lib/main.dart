@@ -6,7 +6,7 @@ import 'package:walkwing/app/data/services/theme_service.dart';
 import 'package:walkwing/app/routes/app_pages.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
-import 'package:walkwing/app/ui/theme/themes.dart';
+import 'package:walkwing/app/ui/theme/new_theme.dart';
 import 'package:walkwing/l10n/l10n.dart';
 
 class App extends StatelessWidget {
@@ -19,8 +19,8 @@ class App extends StatelessWidget {
         return GetMaterialApp(
           title: 'Walkwing',
           debugShowCheckedModeBanner: false,
-          theme: Themes().lightTheme,
-          darkTheme: Themes().darkTheme,
+          theme: WalkWingTheme.darkTheme,
+          darkTheme: WalkWingTheme.darkTheme,
           themeMode: ThemeService.instance.themeMode,
           locale: LocaleService.instance.locale,
           fallbackLocale: const Locale('en'),

@@ -18,6 +18,7 @@ class BottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final theme = Theme.of(context);
     return Container(
       padding: EdgeInsets.only(
         left: 8,
@@ -25,10 +26,10 @@ class BottomNavBar extends StatelessWidget {
         top: 8,
         bottom: MediaQuery.of(context).padding.bottom,
       ),
-      decoration: const BoxDecoration(
-        color: Colors.black,
+      decoration: BoxDecoration(
+        color: theme.scaffoldBackgroundColor,
         border: Border(
-          top: BorderSide(color: Colors.white12, width: 1),
+          top: BorderSide(color: theme.colorScheme.outline, width: 1),
         ),
       ),
       child: Row(
@@ -85,7 +86,7 @@ class _NavBarItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final activeColor = Theme.of(context).colorScheme.primary;
-    final inactiveColor = Colors.white70;
+    final inactiveColor = Theme.of(context).colorScheme.onSurfaceVariant;
 
     return GestureDetector(
       onTap: onTap,

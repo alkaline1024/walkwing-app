@@ -41,7 +41,7 @@ class PasswordStrengthBar extends StatelessWidget {
           Expanded(
             child: LinearProgressIndicator(
               value: progress,
-              backgroundColor: Colors.grey[300],
+              backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
               color: color,
               minHeight: 4,
               borderRadius: BorderRadius.circular(2),

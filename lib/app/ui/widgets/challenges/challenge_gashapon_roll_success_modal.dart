@@ -42,7 +42,7 @@ class ChallengeGashaponRollSuccessModal extends StatelessWidget {
               style: context.theme.textTheme.bodyLarge,
             ),
             const SizedBox(height: 8),
-            _buildImageWidget(imgUrl, 120, 120),
+            _buildImageWidget(context, imgUrl, 120, 120),
             const SizedBox(height: 8),
             Text(
               itemName,
@@ -81,7 +81,13 @@ class ChallengeGashaponRollSuccessModal extends StatelessWidget {
     );
   }
 
-  Widget _buildImageWidget(String imageUrl, double width, double height) {
+  Widget _buildImageWidget(
+    BuildContext context,
+    String imageUrl,
+    double width,
+    double height,
+  ) {
+    final theme = Theme.of(context);
     return Image.network(
       imageUrl,
       width: width,
@@ -92,14 +98,15 @@ class ChallengeGashaponRollSuccessModal extends StatelessWidget {
         return Container(
           width: width,
           height: height,
-          color: Colors.white,
+          color: theme.colorScheme.surfaceContainer,
           child: Center(
             child: CircularProgressIndicator(
               value: loadingProgress.expectedTotalBytes != null
                   ? loadingProgress.cumulativeBytesLoaded /
                       loadingProgress.expectedTotalBytes!
                   : null,
-              valueColor: const AlwaysStoppedAnimation<Color>(Colors.white),
+              valueColor:
+                  AlwaysStoppedAnimation<Color>(theme.colorScheme.primary),
             ),
           ),
         );
@@ -108,10 +115,10 @@ class ChallengeGashaponRollSuccessModal extends StatelessWidget {
         return Container(
           width: width,
           height: height,
-          color: Colors.white,
-          child: const Icon(
+          color: theme.colorScheme.surfaceContainer,
+          child: Icon(
             LucideIcons.archive,
-            color: Colors.grey,
+            color: theme.colorScheme.onSurfaceVariant,
             size: 20,
           ),
         );
@@ -150,8 +157,8 @@ class ChallengeGashaponRollSuccessModal extends StatelessWidget {
           : OutlinedButton(
               onPressed: onPressed,
               style: OutlinedButton.styleFrom(
-                foregroundColor: const Color(0xFFF7F9FB),
-                side: const BorderSide(color: Color(0xFFD1D5DC)),
+                foregroundColor: context.theme.colorScheme.onSurface,
+                side: BorderSide(color: context.theme.colorScheme.outline),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(4),
                 ),

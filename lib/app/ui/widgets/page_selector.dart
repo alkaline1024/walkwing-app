@@ -28,8 +28,8 @@ class PageSelector extends StatelessWidget {
         const SizedBox(width: 16),
         Text(
           '$currentPage / $totalPages',
-          style: const TextStyle(
-            color: Colors.white,
+          style: TextStyle(
+            color: Theme.of(context).colorScheme.onSurface,
             fontSize: 14,
             fontWeight: FontWeight.w500,
           ),
@@ -58,6 +58,7 @@ class _PageButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return InkWell(
       onTap: isEnabled ? onTap : null,
       borderRadius: BorderRadius.circular(8),
@@ -65,18 +66,16 @@ class _PageButton extends StatelessWidget {
         width: 32,
         height: 32,
         decoration: BoxDecoration(
-          color: isEnabled ? const Color(0xFF1E2024) : const Color(0xFF16181D),
+          color: isEnabled ? theme.colorScheme.surfaceContainer : theme.colorScheme.surface,
           borderRadius: BorderRadius.circular(8),
           border: Border.all(
-            color: isEnabled
-                ? Colors.white.withOpacity(0.1)
-                : Colors.white.withOpacity(0.05),
+            color: isEnabled ? theme.colorScheme.outline : theme.colorScheme.outline.withOpacity(0.5),
           ),
         ),
         child: Icon(
           icon,
           size: 16,
-          color: isEnabled ? Colors.white : Colors.grey[700],
+          color: isEnabled ? theme.colorScheme.onSurface : theme.disabledColor,
         ),
       ),
     );

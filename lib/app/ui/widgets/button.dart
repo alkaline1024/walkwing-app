@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:walkwing/app/ui/theme/colors.dart';
 
 class SubmitButton extends StatelessWidget {
   const SubmitButton({
@@ -25,7 +24,7 @@ class SubmitButton extends StatelessWidget {
       style: ElevatedButton.styleFrom(
         padding: padding,
         backgroundColor: Theme.of(context).colorScheme.primary,
-        foregroundColor: Colors.black,
+        foregroundColor: Theme.of(context).colorScheme.onPrimary,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
         ),
@@ -66,8 +65,8 @@ class OutlineButton extends StatelessWidget {
     return OutlinedButton.icon(
       style: OutlinedButton.styleFrom(
         padding: padding,
-        foregroundColor: Colors.white,
-        side: const BorderSide(color: Colors.white24),
+        foregroundColor: Theme.of(context).colorScheme.onSurface,
+        side: BorderSide(color: Theme.of(context).colorScheme.outline),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
         ),
@@ -103,8 +102,8 @@ class AbortButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return ElevatedButton.icon(
       style: ElevatedButton.styleFrom(
-        backgroundColor: AppColors.grey400,
-        foregroundColor: Colors.black,
+        backgroundColor: Theme.of(context).disabledColor,
+        foregroundColor: Theme.of(context).colorScheme.onPrimary,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
         ),
@@ -143,15 +142,15 @@ class TabButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    
+
     final backgroundColor = isOutlined 
         ? Colors.transparent 
         : (isSelected ? theme.colorScheme.primary : theme.colorScheme.surfaceContainer);
-        
+
     final borderColor = isOutlined
         ? (isSelected ? theme.colorScheme.primary : theme.colorScheme.outline)
         : Colors.transparent;
-        
+
     final contentColor = isOutlined
         ? (isSelected ? theme.colorScheme.primary : theme.disabledColor)
         : (isSelected ? theme.colorScheme.onPrimary : theme.disabledColor);
@@ -164,8 +163,8 @@ class TabButton extends StatelessWidget {
           color: backgroundColor,
           borderRadius: BorderRadius.circular(12),
           border: isOutlined ? Border.all(
-              color: borderColor,
-              width: isSelected ? 1.5 : 1.0,
+                  color: borderColor,
+                  width: isSelected ? 1.5 : 1.0,
           ) : null,
         ),
         child: Flex(

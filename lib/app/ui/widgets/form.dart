@@ -4,7 +4,6 @@ import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:walkwing/app/ui/theme/colors.dart';
 import 'package:walkwing/app/ui/widgets/password_strength_bar.dart';
 import 'package:walkwing/l10n/l10n.dart';
 
@@ -223,6 +222,7 @@ class AppDropdownButtonFormField<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -231,11 +231,10 @@ class AppDropdownButtonFormField<T> extends StatelessWidget {
           children: [
             Text(
               label.capitalizeFirst!,
-              style: const TextStyle(color: Colors.white),
+              style: TextStyle(color: theme.colorScheme.onSurface),
             ),
             if (required)
-              Text(context.l10n.requiredFieldMarker,
-              style: const TextStyle(color: Colors.red))
+              Text(context.l10n.requiredFieldMarker, style: TextStyle(color: theme.colorScheme.error))
             else
               const SizedBox(),
           ],
@@ -252,7 +251,7 @@ class AppDropdownButtonFormField<T> extends StatelessWidget {
                     alignment: Alignment.centerLeft,
                     child: DefaultTextStyle(
                       style: TextStyle(
-                        color: Colors.black,
+                        color: theme.colorScheme.onSurface,
                         fontSize: maxFontSize,
                       ),
                       child: item.child,
@@ -265,7 +264,7 @@ class AppDropdownButtonFormField<T> extends StatelessWidget {
           value: value,
           hint: hint != null
               ? DefaultTextStyle(
-                  style: const TextStyle(color: AppColors.grey400),
+                  style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
                   child: hint!,
                 )
               : null,
@@ -277,12 +276,12 @@ class AppDropdownButtonFormField<T> extends StatelessWidget {
           ]),
           autovalidateMode: autovalidateMode,
           onTap: onTap,
-          style: const TextStyle(color: Colors.black),
-          dropdownColor: Colors.white,
+          style: TextStyle(color: theme.colorScheme.onSurface),
+          dropdownColor: theme.colorScheme.surface,
           decoration: decoration ??
-              const InputDecoration(
+              InputDecoration(
                 filled: true,
-                fillColor: Colors.white,
+                fillColor: theme.inputDecorationTheme.fillColor,
               ),
         ),
       ],
@@ -323,6 +322,7 @@ class AppDateTimePickerFormField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -331,11 +331,10 @@ class AppDateTimePickerFormField extends StatelessWidget {
           children: [
             Text(
               label.capitalizeFirst!,
-              style: const TextStyle(color: Colors.white),
+              style: TextStyle(color: theme.colorScheme.onSurface),
             ),
             if (required)
-              Text(context.l10n.requiredFieldMarker,
-              style: const TextStyle(color: Colors.red))
+              Text(context.l10n.requiredFieldMarker, style: TextStyle(color: theme.colorScheme.error))
             else
               const SizedBox(),
           ],
@@ -347,7 +346,7 @@ class AppDateTimePickerFormField extends StatelessWidget {
           style: style,
           decoration: decoration ??
               InputDecoration(
-                fillColor: Colors.white,
+                fillColor: theme.inputDecorationTheme.fillColor,
                 filled: true,
                 hintText: hintText,
               ),

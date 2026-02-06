@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class WalkWingTheme {
   static const Color _neonGreen = Color(0xFF00FF9D);
@@ -21,7 +22,7 @@ class WalkWingTheme {
       appBarTheme: const AppBarTheme(
         backgroundColor: Colors.black,
         elevation: 0,
-        centerTitle: true,
+        centerTitle: false,
         iconTheme: IconThemeData(color: Colors.white),
         titleTextStyle: TextStyle(
           color: Colors.white,
@@ -42,13 +43,17 @@ class WalkWingTheme {
         surfaceContainer: _deepBlueBg,
         onSurfaceVariant: _textSecondary,
         outline: Color(0xFF2A2E35), // Inactive Border
+        error: Colors.red,
+        onError: Colors.white,
       ),
 
-      textTheme: const TextTheme(
-        displayLarge: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
-        bodyMedium: TextStyle(color: Colors.white, fontSize: 16),
-        labelLarge: TextStyle(color: _neonGreen, fontWeight: FontWeight.w600),
-        labelMedium: TextStyle(color: _textSecondary),
+      textTheme: GoogleFonts.robotoCondensedTextTheme(
+        ThemeData.dark().textTheme,
+      ).copyWith(
+        displayLarge: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        bodyMedium: const TextStyle(color: Colors.white, fontSize: 16),
+        labelLarge: const TextStyle(color: _neonGreen, fontWeight: FontWeight.w600),
+        labelMedium: const TextStyle(color: _textSecondary),
       ),
 
       inputDecorationTheme: InputDecorationTheme(
