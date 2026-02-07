@@ -942,4 +942,171 @@ class AppLocalizationsZh extends AppLocalizations {
   String failedToPurchaseItem(String error) {
     return '购买商品失败: $error';
   }
+
+  @override
+  String get backpack => '背包';
+
+  @override
+  String get backpackShopItems => '商店兑换物品';
+
+  @override
+  String get backpackGashaponRewards => '扭蛋奖品';
+
+  @override
+  String get backpackSearchHint => '你在找什么？';
+
+  @override
+  String get backpackHowItWorks => '如何使用？';
+
+  @override
+  String get backpackRedeemMethod => '兑换方式';
+
+  @override
+  String get backpackShippingStatus => '物流状态';
+
+  @override
+  String get backpackFilterAll => '全部';
+
+  @override
+  String get backpackShopTab => '商店物品';
+
+  @override
+  String get backpackGashaponTab => '扭蛋';
+
+  @override
+  String get backpackErrorLoadingItems => '加载物品失败';
+
+  @override
+  String get backpackErrorLoadingRewards => '加载奖品失败';
+
+  @override
+  String get backpackRetry => '重试';
+
+  @override
+  String get backpackNoItemsFound => '未找到物品';
+
+  @override
+  String get backpackNoRewardsFound => '未找到奖品';
+
+  @override
+  String get backpackStatusRedeemed => '已领取';
+
+  @override
+  String get backpackStatusReadyToRedeem => '可领取';
+
+  @override
+  String get backpackDeliveryShipping => '快递配送';
+
+  @override
+  String get backpackDeliveryPickup => '到店自取';
+
+  @override
+  String backpackPurchasedAt(String date) {
+    return '兑换于: $date';
+  }
+
+  @override
+  String backpackPickupLocation(String location) {
+    return '领取地点: $location';
+  }
+
+  @override
+  String backpackRedeemedAt(String date) {
+    return '领取于 $date';
+  }
+
+  @override
+  String get backpackRedeemedLabel => '已领取';
+
+  @override
+  String backpackTrackingNo(String trackingNumber) {
+    return '快递单号 $trackingNumber';
+  }
+
+  @override
+  String get backpackEnterAddress => '填写收货地址';
+
+  @override
+  String get backpackRequestToShip => '申请配送奖品';
+
+  @override
+  String get backpackSelfRedeem => '自行领取';
+
+  @override
+  String get backpackShowQrCode => '显示 QR Code 领取';
+
+  @override
+  String get backpackRedeemCode => '领取码';
+
+  @override
+  String get backpackEnterAddressTitle => '请填写地址';
+
+  @override
+  String get backpackEnterAddressContent => '请先填写收货地址再申请配送奖品';
+
+  @override
+  String get backpackEnterAddressButton => '填写地址';
+
+  @override
+  String get backpackCancel => '取消';
+
+  @override
+  String get backpackConfirmShipping => '确认配送';
+
+  @override
+  String get backpackConfirmShippingContent => '您确定要申请配送此奖品吗？';
+
+  @override
+  String get backpackConfirm => '确认';
+
+  @override
+  String get backpackShippingSuccess => '配送申请成功';
+
+  @override
+  String get backpackConfirmRedeem => '确认领取';
+
+  @override
+  String get backpackRedeemConditionWarning => '请在继续之前阅读领取条件。';
+
+  @override
+  String get backpackBackToList => '返回列表';
+
+  @override
+  String get backpackUnknownLocation => '未知地点';
+
+  @override
+  String get backpackShowQrCodeInstruction => '向工作人员出示此 QR Code 以领取奖品';
+
+  @override
+  String get backpackClose => '关闭';
+
+  @override
+  String get backpackFailedToGenerateQr => '无法生成 QR Code';
+
+  @override
+  String get backpackNotAvailable => 'N/A';
+
+  @override
+  String get shippingStatusWaiting => '等待申请配送';
+
+  @override
+  String get shippingStatusInProgress => '配送中';
+
+  @override
+  String get shippingStatusCompleted => '配送完成';
+
+  @override
+  String get shippingStatusRequested => '已申请配送';
+
+  @override
+  String get redeemMethodSelf => '自行领取';
+
+  @override
+  String get redeemMethodStaff => '工作人员领取';
+
+  @override
+  String get redeemMethodShippable => '可配送物品';
+
+  @override
+  String get redeemMethodUnredeemable => '不可领取';
 }
