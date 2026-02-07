@@ -24,6 +24,7 @@ class WalletTransactionItem extends StatelessWidget {
 
     final isNegative = amount < 0;
     final amountColor = isNegative ? theme.colorScheme.error : theme.colorScheme.primary;
+    final iconBgColor = isNegative ? theme.colorScheme.error.withValues(alpha: 0.15) : theme.colorScheme.primary.withValues(alpha: 0.15);
     final amountPrefix = isNegative ? '' : '+';
 
     // icon
@@ -61,7 +62,7 @@ class WalletTransactionItem extends StatelessWidget {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: theme.colorScheme.outline,
+              color: iconBgColor,
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(
