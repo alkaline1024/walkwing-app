@@ -1,72 +1,56 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:walkwing/app/ui/widgets/popup/animate_popup.dart';
 
 class Reward {
-  final int wwCoins;
-  final int carbonCoins;
-  final String badgeTitle;
-  final String badgeSubtitle;
-
   const Reward({
-    required this.wwCoins,
-    required this.carbonCoins,
-    required this.badgeTitle,
-    required this.badgeSubtitle,
+    this.gashapons,
+  });
+
+  final List<GashaponRollReward>? gashapons;
+}
+
+class GashaponRollReward {
+  final String machineName;
+  final int numberOfRolls;
+  final int? remainingRolls;
+
+  const GashaponRollReward({
+    required this.machineName,
+    required this.numberOfRolls,
+    this.remainingRolls,
   });
 }
 
 class CongratulationsRewardPopup extends StatelessWidget {
   final Reward? reward;
 
-  /// close popup (set reward = null)
+  final bool isOpen;
   final VoidCallback onClose;
 
   /// CTA: Go to gashapons
   final VoidCallback? onGoToGashapons;
 
   const CongratulationsRewardPopup({
-    super.key,
     required this.reward,
+    required this.isOpen,
     required this.onClose,
     this.onGoToGashapons,
+    super.key,
   });
-
-  bool get visible => reward != null;
 
   @override
   Widget build(BuildContext context) {
-    if (!visible) return const SizedBox.shrink();
     final r = reward!;
-
-    return Positioned.fill(
-      child: Stack(
-        children: [
-          // dim + blur background
-          Positioned.fill(
-            child: GestureDetector(
-              onTap: onClose,
-              child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-                child: Container(
-                  color: Colors.black.withOpacity(0.45),
-                ),
-              ),
-            ),
-          ),
-
-          // dialog card
-          Center(
-            child: Padding(
-              padding: const EdgeInsets.all(18),
-              child: _PopupCard(
-                reward: r,
-                onClose: onClose,
-                onGoToGashapons: onGoToGashapons,
-              ),
-            ),
-          ),
-        ],
+    return AnimatedPopup(
+      isOpen: isOpen,
+      onClosed: onClose,
+      child: _PopupCard(
+        reward: r,
+        onClose: onClose,
+        onGoToGashapons: onGoToGashapons,
       ),
     );
   }
@@ -88,7 +72,8 @@ class _PopupCard extends StatelessWidget {
     final radius = BorderRadius.circular(26);
 
     return Container(
-      width: 390,
+      margin: const EdgeInsets.symmetric(vertical: 24),
+      width: MediaQuery.of(context).size.width * 0.92,
       constraints: const BoxConstraints(maxWidth: 420),
       decoration: BoxDecoration(
         borderRadius: radius,
@@ -125,6 +110,135 @@ class _PopupCard extends StatelessWidget {
               ),
             ),
 
+            SingleChildScrollView(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(22, 22, 22, 18),
+                child: Column(
+                  spacing: 12,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    // top row: icon + close
+                    Row(
+                      children: [
+                        const Spacer(),
+                        Container(
+                          width: 74,
+                          height: 74,
+                          decoration: const BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Color(0xFF00FF9D),
+                          ),
+                          child: const Icon(
+                            LucideIcons.gift,
+                            size: 34,
+                            color: Colors.black,
+                          ),
+                        ),
+                        const Spacer(),
+                      ],
+                    ),
+
+                    const Text(
+                      "Congratulations!",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 30,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: -0.4,
+                      ),
+                    ),
+
+                    Text(
+                      "You've completed all missions!",
+                      style: TextStyle(
+                        color: Colors.white.withOpacity(0.55),
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+
+                    const SizedBox(height: 8),
+
+                    if (reward.gashapons != null &&
+                        reward.gashapons!.isNotEmpty)
+                      for (final (index, reward) in reward.gashapons!.indexed)
+                        _RewardTile(
+                          tone: _RewardTone.purple,
+                          title:
+                              "+${reward.numberOfRolls} Rolls ${reward.machineName}",
+                          subtitle: reward.remainingRolls != null
+                              ? "${reward.remainingRolls} Remaining Rolls"
+                              : "Gashapon Machine Tickets",
+                          iconBg: const Color(0xFF9B5CFF),
+                          icon: LucideIcons.ticket,
+                        ).animate().fadeIn(
+                              duration: 400.ms,
+                              delay: (index * 200).ms,
+                            ),
+
+                    // // reward cards
+                    // if (reward.wwCoins != null)
+                    //   _RewardTile(
+                    //     tone: _RewardTone.gold,
+                    //     title: "+${reward.wwCoins} WW Coins",
+                    //     subtitle: "WalkWing Loyalty Points",
+                    //     trailing:
+                    //         const Text("🌕", style: TextStyle(fontSize: 18)),
+                    //     iconBg: const Color(0xFFB88700),
+                    //     icon: LucideIcons.coins,
+                    //   ),
+                    // if (reward.carbonCoins != null)
+                    //   _RewardTile(
+                    //     tone: _RewardTone.green,
+                    //     title: "+${reward.carbonCoins} Carbon Coins",
+                    //     subtitle: "Environmental Impact Points",
+                    //     trailing:
+                    //         const Text("🌱", style: TextStyle(fontSize: 18)),
+                    //     iconBg: const Color(0xFF00FF9D),
+                    //     icon: LucideIcons.leaf,
+                    //   ),
+                    // if (reward.badge != null)
+                    //   _RewardTile(
+                    //     tone: _RewardTone.purple,
+                    //     title: reward.badge!.title,
+                    //     subtitle: reward.badge!.subtitle,
+                    //     trailing:
+                    //         const Text("🏆", style: TextStyle(fontSize: 18)),
+                    //     iconBg: const Color(0xFF9B5CFF),
+                    //     icon: LucideIcons.award,
+                    //   ),
+
+                    const SizedBox(height: 8),
+
+                    // primary CTA
+                    Column(
+                      children: [
+                        _PopupPrimaryButton(
+                          label: "Go to Gashapons",
+                          onTap: onGoToGashapons,
+                        ),
+                        const SizedBox(height: 12),
+                        // close
+                        TextButton(
+                          onPressed: onClose,
+                          child: Text(
+                            "Close",
+                            style: TextStyle(
+                              color: Colors.white.withOpacity(0.78),
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        )
+                      ],
+                    ).animate().fadeIn(
+                          duration: 500.ms,
+                          delay: ((reward.gashapons?.length ?? 0) * 200).ms,
+                        ),
+                  ],
+                ),
+              ),
+            ),
+
             Positioned(
               top: 12,
               right: 12,
@@ -132,110 +246,6 @@ class _PopupCard extends StatelessWidget {
                 onPressed: onClose,
                 icon: const Icon(LucideIcons.x),
                 color: Colors.white.withOpacity(0.70),
-              ),
-            ),
-
-            Padding(
-              padding: const EdgeInsets.fromLTRB(22, 22, 22, 18),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  // top row: icon + close
-                  Row(
-                    children: [
-                      const Spacer(),
-                      Container(
-                        width: 74,
-                        height: 74,
-                        decoration: const BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Color(0xFF00FF9D),
-                        ),
-                        child: const Icon(
-                          LucideIcons.gift,
-                          size: 34,
-                          color: Colors.black,
-                        ),
-                      ),
-                      const Spacer(),
-                    ],
-                  ),
-
-                  const SizedBox(height: 8),
-
-                  const Text(
-                    "Congratulations!",
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 30,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: -0.4,
-                    ),
-                  ),
-
-                  const SizedBox(height: 8),
-
-                  Text(
-                    "You've completed all missions!",
-                    style: TextStyle(
-                      color: Colors.white.withOpacity(0.55),
-                      fontSize: 14.5,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-
-                  const SizedBox(height: 20),
-
-                  // reward cards
-                  _RewardTile(
-                    tone: _RewardTone.gold,
-                    title: "+${reward.wwCoins} WW Coins",
-                    subtitle: "WalkWing Loyalty Points",
-                    trailing: const Text("🌕", style: TextStyle(fontSize: 18)),
-                    iconBg: const Color(0xFFB88700),
-                    icon: LucideIcons.coins,
-                  ),
-                  const SizedBox(height: 12),
-                  _RewardTile(
-                    tone: _RewardTone.green,
-                    title: "+${reward.carbonCoins} Carbon Coins",
-                    subtitle: "Environmental Impact Points",
-                    trailing: const Text("🌱", style: TextStyle(fontSize: 18)),
-                    iconBg: const Color(0xFF00FF9D),
-                    icon: LucideIcons.leaf,
-                  ),
-                  const SizedBox(height: 12),
-                  _RewardTile(
-                    tone: _RewardTone.purple,
-                    title: reward.badgeTitle,
-                    subtitle: reward.badgeSubtitle,
-                    trailing: const Text("🏆", style: TextStyle(fontSize: 18)),
-                    iconBg: const Color(0xFF9B5CFF),
-                    icon: LucideIcons.award,
-                  ),
-
-                  const SizedBox(height: 18),
-
-                  // primary CTA
-                  _PopupPrimaryButton(
-                    label: "Go to Gashapons 🏯",
-                    onTap: onGoToGashapons,
-                  ),
-
-                  const SizedBox(height: 12),
-
-                  // close
-                  TextButton(
-                    onPressed: onClose,
-                    child: Text(
-                      "Close",
-                      style: TextStyle(
-                        color: Colors.white.withOpacity(0.78),
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                ],
               ),
             ),
           ],
@@ -251,17 +261,17 @@ class _RewardTile extends StatelessWidget {
   final _RewardTone tone;
   final String title;
   final String subtitle;
-  final Widget trailing;
   final Color iconBg;
   final IconData icon;
+  final Widget? trailing;
 
   const _RewardTile({
     required this.tone,
     required this.title,
     required this.subtitle,
-    required this.trailing,
     required this.iconBg,
     required this.icon,
+    this.trailing,
   });
 
   @override
@@ -273,7 +283,6 @@ class _RewardTile extends StatelessWidget {
     };
 
     return Container(
-      height: 78,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(18),
         color: bg.withOpacity(0.72),
@@ -282,7 +291,7 @@ class _RewardTile extends StatelessWidget {
           color: Colors.white.withOpacity(0.06),
         ),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.all(16),
       child: Row(
         children: [
           Container(
@@ -320,7 +329,7 @@ class _RewardTile extends StatelessWidget {
               ],
             ),
           ),
-          trailing,
+          if (trailing != null) trailing!,
         ],
       ),
     );

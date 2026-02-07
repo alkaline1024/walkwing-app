@@ -492,18 +492,24 @@ abstract class Walkwingapi extends ChopperService {
   });
 
   ///Get Highlight
-  Future<chopper.Response<List<HighlightPublicView>>> apiV1HighlightsGet() {
+  ///@param highlight_type
+  Future<chopper.Response<List<HighlightPublicView>>> apiV1HighlightsGet({
+    enums.ApiV1HighlightsGetHighlightType? highlightType,
+  }) {
     generatedMapping.putIfAbsent(
       HighlightPublicView,
       () => HighlightPublicView.fromJsonFactory,
     );
 
-    return _apiV1HighlightsGet();
+    return _apiV1HighlightsGet(highlightType: highlightType?.value?.toString());
   }
 
   ///Get Highlight
+  ///@param highlight_type
   @GET(path: '/api/v1/highlights')
-  Future<chopper.Response<List<HighlightPublicView>>> _apiV1HighlightsGet();
+  Future<chopper.Response<List<HighlightPublicView>>> _apiV1HighlightsGet({
+    @Query('highlight_type') String? highlightType,
+  });
 
   ///Get Highlight By Id
   ///@param highlight_id
@@ -808,6 +814,21 @@ abstract class Walkwingapi extends ChopperService {
   ///@param campaign_id
   @GET(path: '/api/v1/campaigns/{campaign_id}/campaign-image')
   Future<chopper.Response> _apiV1CampaignsCampaignIdCampaignImageGet({
+    @Path('campaign_id') required String? campaignId,
+  });
+
+  ///Get Campaign Banner Image
+  ///@param campaign_id
+  Future<chopper.Response> apiV1CampaignsCampaignIdBannerImageGet({
+    required String? campaignId,
+  }) {
+    return _apiV1CampaignsCampaignIdBannerImageGet(campaignId: campaignId);
+  }
+
+  ///Get Campaign Banner Image
+  ///@param campaign_id
+  @GET(path: '/api/v1/campaigns/{campaign_id}/banner-image')
+  Future<chopper.Response> _apiV1CampaignsCampaignIdBannerImageGet({
     @Path('campaign_id') required String? campaignId,
   });
 
@@ -2176,24 +2197,29 @@ abstract class Walkwingapi extends ChopperService {
 
   ///Update Campaign
   ///@param campaign_id
+  ///@param delete_banner_image
   Future<chopper.Response<Campaign>> apiV1BackOfficeCampaignsCampaignIdPut({
     required String? campaignId,
+    bool? deleteBannerImage,
     required BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPut body,
   }) {
     generatedMapping.putIfAbsent(Campaign, () => Campaign.fromJsonFactory);
 
     return _apiV1BackOfficeCampaignsCampaignIdPut(
       campaignId: campaignId,
+      deleteBannerImage: deleteBannerImage,
       body: body,
     );
   }
 
   ///Update Campaign
   ///@param campaign_id
+  ///@param delete_banner_image
   @PUT(path: '/api/v1/back-office/campaigns/{campaign_id}', optionalBody: true)
   @Multipart()
   Future<chopper.Response<Campaign>> _apiV1BackOfficeCampaignsCampaignIdPut({
     @Path('campaign_id') required String? campaignId,
+    @Query('delete_banner_image') bool? deleteBannerImage,
     @Part()
     required BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPut body,
   });
@@ -2229,6 +2255,23 @@ abstract class Walkwingapi extends ChopperService {
   ///@param campaign_id
   @GET(path: '/api/v1/back-office/campaigns/{campaign_id}/campaign-image')
   Future<chopper.Response> _apiV1BackOfficeCampaignsCampaignIdCampaignImageGet({
+    @Path('campaign_id') required String? campaignId,
+  });
+
+  ///Get Campaign Banner Image
+  ///@param campaign_id
+  Future<chopper.Response> apiV1BackOfficeCampaignsCampaignIdBannerImageGet({
+    required String? campaignId,
+  }) {
+    return _apiV1BackOfficeCampaignsCampaignIdBannerImageGet(
+      campaignId: campaignId,
+    );
+  }
+
+  ///Get Campaign Banner Image
+  ///@param campaign_id
+  @GET(path: '/api/v1/back-office/campaigns/{campaign_id}/banner-image')
+  Future<chopper.Response> _apiV1BackOfficeCampaignsCampaignIdBannerImageGet({
     @Path('campaign_id') required String? campaignId,
   });
 
@@ -2406,6 +2449,38 @@ abstract class Walkwingapi extends ChopperService {
   _apiV1BackOfficeCampaignsCampaignIdCampaignMissionsPost({
     @Path('campaign_id') required String? campaignId,
     @Body() required CreateOrUpdateCampaignMission? body,
+  });
+
+  ///Get Campaign Mission
+  ///@param campaign_id
+  ///@param campaign_mission_id
+  Future<chopper.Response<CampaignMission>>
+  apiV1BackOfficeCampaignsCampaignIdCampaignMissionsCampaignMissionIdGet({
+    required String? campaignId,
+    required String? campaignMissionId,
+  }) {
+    generatedMapping.putIfAbsent(
+      CampaignMission,
+      () => CampaignMission.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeCampaignsCampaignIdCampaignMissionsCampaignMissionIdGet(
+      campaignId: campaignId,
+      campaignMissionId: campaignMissionId,
+    );
+  }
+
+  ///Get Campaign Mission
+  ///@param campaign_id
+  ///@param campaign_mission_id
+  @GET(
+    path:
+        '/api/v1/back-office/campaigns/{campaign_id}/campaign-missions/{campaign_mission_id}',
+  )
+  Future<chopper.Response<CampaignMission>>
+  _apiV1BackOfficeCampaignsCampaignIdCampaignMissionsCampaignMissionIdGet({
+    @Path('campaign_id') required String? campaignId,
+    @Path('campaign_mission_id') required String? campaignMissionId,
   });
 
   ///Update Campaign Mission
@@ -2596,6 +2671,23 @@ abstract class Walkwingapi extends ChopperService {
   _apiV1BackOfficeCampaignsCampaignIdCampaignTicketsCampaignTicketIdDelete({
     @Path('campaign_id') required String? campaignId,
     @Path('campaign_ticket_id') required String? campaignTicketId,
+  });
+
+  ///Get Campaign Dashboard
+  ///@param campaign_id
+  Future<chopper.Response> apiV1BackOfficeCampaignsCampaignIdDashboardGet({
+    required String? campaignId,
+  }) {
+    return _apiV1BackOfficeCampaignsCampaignIdDashboardGet(
+      campaignId: campaignId,
+    );
+  }
+
+  ///Get Campaign Dashboard
+  ///@param campaign_id
+  @GET(path: '/api/v1/back-office/campaigns/{campaign_id}/dashboard')
+  Future<chopper.Response> _apiV1BackOfficeCampaignsCampaignIdDashboardGet({
+    @Path('campaign_id') required String? campaignId,
   });
 
   ///Get Back Office Users
@@ -6846,6 +6938,7 @@ class BodyCreateCampaignApiV1BackOfficeCampaignsPost {
   const BodyCreateCampaignApiV1BackOfficeCampaignsPost({
     required this.campaignData,
     required this.campaignImage,
+    this.bannerImage,
   });
 
   factory BodyCreateCampaignApiV1BackOfficeCampaignsPost.fromJson(
@@ -6861,6 +6954,8 @@ class BodyCreateCampaignApiV1BackOfficeCampaignsPost {
   final String campaignData;
   @JsonKey(name: 'campaign_image')
   final String campaignImage;
+  @JsonKey(name: 'banner_image')
+  final String? bannerImage;
   static const fromJsonFactory =
       _$BodyCreateCampaignApiV1BackOfficeCampaignsPostFromJson;
 
@@ -6877,6 +6972,11 @@ class BodyCreateCampaignApiV1BackOfficeCampaignsPost {
                 const DeepCollectionEquality().equals(
                   other.campaignImage,
                   campaignImage,
+                )) &&
+            (identical(other.bannerImage, bannerImage) ||
+                const DeepCollectionEquality().equals(
+                  other.bannerImage,
+                  bannerImage,
                 )));
   }
 
@@ -6887,6 +6987,7 @@ class BodyCreateCampaignApiV1BackOfficeCampaignsPost {
   int get hashCode =>
       const DeepCollectionEquality().hash(campaignData) ^
       const DeepCollectionEquality().hash(campaignImage) ^
+      const DeepCollectionEquality().hash(bannerImage) ^
       runtimeType.hashCode;
 }
 
@@ -6895,16 +6996,19 @@ extension $BodyCreateCampaignApiV1BackOfficeCampaignsPostExtension
   BodyCreateCampaignApiV1BackOfficeCampaignsPost copyWith({
     String? campaignData,
     String? campaignImage,
+    String? bannerImage,
   }) {
     return BodyCreateCampaignApiV1BackOfficeCampaignsPost(
       campaignData: campaignData ?? this.campaignData,
       campaignImage: campaignImage ?? this.campaignImage,
+      bannerImage: bannerImage ?? this.bannerImage,
     );
   }
 
   BodyCreateCampaignApiV1BackOfficeCampaignsPost copyWithWrapped({
     Wrapped<String>? campaignData,
     Wrapped<String>? campaignImage,
+    Wrapped<String?>? bannerImage,
   }) {
     return BodyCreateCampaignApiV1BackOfficeCampaignsPost(
       campaignData: (campaignData != null
@@ -6913,6 +7017,7 @@ extension $BodyCreateCampaignApiV1BackOfficeCampaignsPostExtension
       campaignImage: (campaignImage != null
           ? campaignImage.value
           : this.campaignImage),
+      bannerImage: (bannerImage != null ? bannerImage.value : this.bannerImage),
     );
   }
 }
@@ -7689,6 +7794,7 @@ class BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPut {
   const BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPut({
     required this.campaignData,
     this.campaignImage,
+    this.bannerImage,
   });
 
   factory BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPut.fromJson(
@@ -7704,6 +7810,8 @@ class BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPut {
   final String campaignData;
   @JsonKey(name: 'campaign_image')
   final String? campaignImage;
+  @JsonKey(name: 'banner_image')
+  final String? bannerImage;
   static const fromJsonFactory =
       _$BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPutFromJson;
 
@@ -7720,6 +7828,11 @@ class BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPut {
                 const DeepCollectionEquality().equals(
                   other.campaignImage,
                   campaignImage,
+                )) &&
+            (identical(other.bannerImage, bannerImage) ||
+                const DeepCollectionEquality().equals(
+                  other.bannerImage,
+                  bannerImage,
                 )));
   }
 
@@ -7730,6 +7843,7 @@ class BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPut {
   int get hashCode =>
       const DeepCollectionEquality().hash(campaignData) ^
       const DeepCollectionEquality().hash(campaignImage) ^
+      const DeepCollectionEquality().hash(bannerImage) ^
       runtimeType.hashCode;
 }
 
@@ -7738,16 +7852,19 @@ extension $BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPutExtension
   BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPut copyWith({
     String? campaignData,
     String? campaignImage,
+    String? bannerImage,
   }) {
     return BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPut(
       campaignData: campaignData ?? this.campaignData,
       campaignImage: campaignImage ?? this.campaignImage,
+      bannerImage: bannerImage ?? this.bannerImage,
     );
   }
 
   BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPut copyWithWrapped({
     Wrapped<String>? campaignData,
     Wrapped<String?>? campaignImage,
+    Wrapped<String?>? bannerImage,
   }) {
     return BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPut(
       campaignData: (campaignData != null
@@ -7756,6 +7873,7 @@ extension $BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPutExtension
       campaignImage: (campaignImage != null
           ? campaignImage.value
           : this.campaignImage),
+      bannerImage: (bannerImage != null ? bannerImage.value : this.bannerImage),
     );
   }
 }
@@ -9170,6 +9288,300 @@ extension $CampaignMissionPublicViewWithProgressExtension
           ? completedDate.value
           : this.completedDate),
       answer: (answer != null ? answer.value : this.answer),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class CampaignPublicView {
+  const CampaignPublicView({
+    required this.name,
+    required this.description,
+    required this.campaignType,
+    required this.location,
+    required this.registrationStartedDate,
+    required this.registrationEndedDate,
+    required this.campaignStartedDate,
+    required this.campaignEndedDate,
+    required this.maximumParticipants,
+    required this.completeCondition,
+    this.minimumCompletedMissions,
+    this.campaignRewards,
+    required this.status,
+    required this.id,
+    required this.createdDate,
+    required this.updatedDate,
+    this.campaignStatus,
+  });
+
+  factory CampaignPublicView.fromJson(Map<String, dynamic> json) =>
+      _$CampaignPublicViewFromJson(json);
+
+  static const toJsonFactory = _$CampaignPublicViewToJson;
+  Map<String, dynamic> toJson() => _$CampaignPublicViewToJson(this);
+
+  @JsonKey(name: 'name')
+  final Object name;
+  @JsonKey(name: 'description')
+  final Object description;
+  @JsonKey(
+    name: 'campaign_type',
+    toJson: campaignPublicViewCampaignTypeToJson,
+    fromJson: campaignPublicViewCampaignTypeFromJson,
+  )
+  final enums.CampaignPublicViewCampaignType campaignType;
+  @JsonKey(name: 'location')
+  final Location location;
+  @JsonKey(name: 'registration_started_date')
+  final DateTime registrationStartedDate;
+  @JsonKey(name: 'registration_ended_date')
+  final DateTime registrationEndedDate;
+  @JsonKey(name: 'campaign_started_date')
+  final DateTime campaignStartedDate;
+  @JsonKey(name: 'campaign_ended_date')
+  final DateTime campaignEndedDate;
+  @JsonKey(name: 'maximum_participants')
+  final int maximumParticipants;
+  @JsonKey(
+    name: 'complete_condition',
+    toJson: campaignPublicViewCompleteConditionToJson,
+    fromJson: campaignPublicViewCompleteConditionFromJson,
+  )
+  final enums.CampaignPublicViewCompleteCondition completeCondition;
+  @JsonKey(name: 'minimum_completed_missions')
+  final dynamic minimumCompletedMissions;
+  @JsonKey(name: 'campaign_rewards', defaultValue: <CampaignRewardPublicView>[])
+  final List<CampaignRewardPublicView>? campaignRewards;
+  @JsonKey(
+    name: 'status',
+    toJson: campaignPublicViewStatusToJson,
+    fromJson: campaignPublicViewStatusFromJson,
+  )
+  final enums.CampaignPublicViewStatus status;
+  @JsonKey(name: 'id')
+  final String id;
+  @JsonKey(name: 'created_date')
+  final DateTime createdDate;
+  @JsonKey(name: 'updated_date')
+  final DateTime updatedDate;
+  @JsonKey(name: 'campaign_status')
+  final dynamic campaignStatus;
+  static const fromJsonFactory = _$CampaignPublicViewFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is CampaignPublicView &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.description, description) ||
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )) &&
+            (identical(other.campaignType, campaignType) ||
+                const DeepCollectionEquality().equals(
+                  other.campaignType,
+                  campaignType,
+                )) &&
+            (identical(other.location, location) ||
+                const DeepCollectionEquality().equals(
+                  other.location,
+                  location,
+                )) &&
+            (identical(
+                  other.registrationStartedDate,
+                  registrationStartedDate,
+                ) ||
+                const DeepCollectionEquality().equals(
+                  other.registrationStartedDate,
+                  registrationStartedDate,
+                )) &&
+            (identical(other.registrationEndedDate, registrationEndedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.registrationEndedDate,
+                  registrationEndedDate,
+                )) &&
+            (identical(other.campaignStartedDate, campaignStartedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.campaignStartedDate,
+                  campaignStartedDate,
+                )) &&
+            (identical(other.campaignEndedDate, campaignEndedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.campaignEndedDate,
+                  campaignEndedDate,
+                )) &&
+            (identical(other.maximumParticipants, maximumParticipants) ||
+                const DeepCollectionEquality().equals(
+                  other.maximumParticipants,
+                  maximumParticipants,
+                )) &&
+            (identical(other.completeCondition, completeCondition) ||
+                const DeepCollectionEquality().equals(
+                  other.completeCondition,
+                  completeCondition,
+                )) &&
+            (identical(
+                  other.minimumCompletedMissions,
+                  minimumCompletedMissions,
+                ) ||
+                const DeepCollectionEquality().equals(
+                  other.minimumCompletedMissions,
+                  minimumCompletedMissions,
+                )) &&
+            (identical(other.campaignRewards, campaignRewards) ||
+                const DeepCollectionEquality().equals(
+                  other.campaignRewards,
+                  campaignRewards,
+                )) &&
+            (identical(other.status, status) ||
+                const DeepCollectionEquality().equals(other.status, status)) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.createdDate, createdDate) ||
+                const DeepCollectionEquality().equals(
+                  other.createdDate,
+                  createdDate,
+                )) &&
+            (identical(other.updatedDate, updatedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.updatedDate,
+                  updatedDate,
+                )) &&
+            (identical(other.campaignStatus, campaignStatus) ||
+                const DeepCollectionEquality().equals(
+                  other.campaignStatus,
+                  campaignStatus,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(name) ^
+      const DeepCollectionEquality().hash(description) ^
+      const DeepCollectionEquality().hash(campaignType) ^
+      const DeepCollectionEquality().hash(location) ^
+      const DeepCollectionEquality().hash(registrationStartedDate) ^
+      const DeepCollectionEquality().hash(registrationEndedDate) ^
+      const DeepCollectionEquality().hash(campaignStartedDate) ^
+      const DeepCollectionEquality().hash(campaignEndedDate) ^
+      const DeepCollectionEquality().hash(maximumParticipants) ^
+      const DeepCollectionEquality().hash(completeCondition) ^
+      const DeepCollectionEquality().hash(minimumCompletedMissions) ^
+      const DeepCollectionEquality().hash(campaignRewards) ^
+      const DeepCollectionEquality().hash(status) ^
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(createdDate) ^
+      const DeepCollectionEquality().hash(updatedDate) ^
+      const DeepCollectionEquality().hash(campaignStatus) ^
+      runtimeType.hashCode;
+}
+
+extension $CampaignPublicViewExtension on CampaignPublicView {
+  CampaignPublicView copyWith({
+    Object? name,
+    Object? description,
+    enums.CampaignPublicViewCampaignType? campaignType,
+    Location? location,
+    DateTime? registrationStartedDate,
+    DateTime? registrationEndedDate,
+    DateTime? campaignStartedDate,
+    DateTime? campaignEndedDate,
+    int? maximumParticipants,
+    enums.CampaignPublicViewCompleteCondition? completeCondition,
+    dynamic minimumCompletedMissions,
+    List<CampaignRewardPublicView>? campaignRewards,
+    enums.CampaignPublicViewStatus? status,
+    String? id,
+    DateTime? createdDate,
+    DateTime? updatedDate,
+    dynamic campaignStatus,
+  }) {
+    return CampaignPublicView(
+      name: name ?? this.name,
+      description: description ?? this.description,
+      campaignType: campaignType ?? this.campaignType,
+      location: location ?? this.location,
+      registrationStartedDate:
+          registrationStartedDate ?? this.registrationStartedDate,
+      registrationEndedDate:
+          registrationEndedDate ?? this.registrationEndedDate,
+      campaignStartedDate: campaignStartedDate ?? this.campaignStartedDate,
+      campaignEndedDate: campaignEndedDate ?? this.campaignEndedDate,
+      maximumParticipants: maximumParticipants ?? this.maximumParticipants,
+      completeCondition: completeCondition ?? this.completeCondition,
+      minimumCompletedMissions:
+          minimumCompletedMissions ?? this.minimumCompletedMissions,
+      campaignRewards: campaignRewards ?? this.campaignRewards,
+      status: status ?? this.status,
+      id: id ?? this.id,
+      createdDate: createdDate ?? this.createdDate,
+      updatedDate: updatedDate ?? this.updatedDate,
+      campaignStatus: campaignStatus ?? this.campaignStatus,
+    );
+  }
+
+  CampaignPublicView copyWithWrapped({
+    Wrapped<Object>? name,
+    Wrapped<Object>? description,
+    Wrapped<enums.CampaignPublicViewCampaignType>? campaignType,
+    Wrapped<Location>? location,
+    Wrapped<DateTime>? registrationStartedDate,
+    Wrapped<DateTime>? registrationEndedDate,
+    Wrapped<DateTime>? campaignStartedDate,
+    Wrapped<DateTime>? campaignEndedDate,
+    Wrapped<int>? maximumParticipants,
+    Wrapped<enums.CampaignPublicViewCompleteCondition>? completeCondition,
+    Wrapped<dynamic>? minimumCompletedMissions,
+    Wrapped<List<CampaignRewardPublicView>?>? campaignRewards,
+    Wrapped<enums.CampaignPublicViewStatus>? status,
+    Wrapped<String>? id,
+    Wrapped<DateTime>? createdDate,
+    Wrapped<DateTime>? updatedDate,
+    Wrapped<dynamic>? campaignStatus,
+  }) {
+    return CampaignPublicView(
+      name: (name != null ? name.value : this.name),
+      description: (description != null ? description.value : this.description),
+      campaignType: (campaignType != null
+          ? campaignType.value
+          : this.campaignType),
+      location: (location != null ? location.value : this.location),
+      registrationStartedDate: (registrationStartedDate != null
+          ? registrationStartedDate.value
+          : this.registrationStartedDate),
+      registrationEndedDate: (registrationEndedDate != null
+          ? registrationEndedDate.value
+          : this.registrationEndedDate),
+      campaignStartedDate: (campaignStartedDate != null
+          ? campaignStartedDate.value
+          : this.campaignStartedDate),
+      campaignEndedDate: (campaignEndedDate != null
+          ? campaignEndedDate.value
+          : this.campaignEndedDate),
+      maximumParticipants: (maximumParticipants != null
+          ? maximumParticipants.value
+          : this.maximumParticipants),
+      completeCondition: (completeCondition != null
+          ? completeCondition.value
+          : this.completeCondition),
+      minimumCompletedMissions: (minimumCompletedMissions != null
+          ? minimumCompletedMissions.value
+          : this.minimumCompletedMissions),
+      campaignRewards: (campaignRewards != null
+          ? campaignRewards.value
+          : this.campaignRewards),
+      status: (status != null ? status.value : this.status),
+      id: (id != null ? id.value : this.id),
+      createdDate: (createdDate != null ? createdDate.value : this.createdDate),
+      updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
+      campaignStatus: (campaignStatus != null
+          ? campaignStatus.value
+          : this.campaignStatus),
     );
   }
 }
@@ -12321,7 +12733,8 @@ class CreateOrUpdateHighlight {
     required this.status,
     required this.startedDate,
     required this.endedDate,
-    required this.challenge,
+    this.challenge,
+    this.campaign,
   });
 
   factory CreateOrUpdateHighlight.fromJson(Map<String, dynamic> json) =>
@@ -12334,8 +12747,12 @@ class CreateOrUpdateHighlight {
   final String name;
   @JsonKey(name: 'link')
   final String link;
-  @JsonKey(name: 'highlight_type')
-  final String highlightType;
+  @JsonKey(
+    name: 'highlight_type',
+    toJson: createOrUpdateHighlightHighlightTypeToJson,
+    fromJson: createOrUpdateHighlightHighlightTypeFromJson,
+  )
+  final enums.CreateOrUpdateHighlightHighlightType highlightType;
   @JsonKey(
     name: 'status',
     toJson: createOrUpdateHighlightStatusToJson,
@@ -12347,7 +12764,9 @@ class CreateOrUpdateHighlight {
   @JsonKey(name: 'ended_date')
   final DateTime endedDate;
   @JsonKey(name: 'challenge')
-  final String challenge;
+  final dynamic challenge;
+  @JsonKey(name: 'campaign')
+  final dynamic campaign;
   static const fromJsonFactory = _$CreateOrUpdateHighlightFromJson;
 
   @override
@@ -12379,6 +12798,11 @@ class CreateOrUpdateHighlight {
                 const DeepCollectionEquality().equals(
                   other.challenge,
                   challenge,
+                )) &&
+            (identical(other.campaign, campaign) ||
+                const DeepCollectionEquality().equals(
+                  other.campaign,
+                  campaign,
                 )));
   }
 
@@ -12394,6 +12818,7 @@ class CreateOrUpdateHighlight {
       const DeepCollectionEquality().hash(startedDate) ^
       const DeepCollectionEquality().hash(endedDate) ^
       const DeepCollectionEquality().hash(challenge) ^
+      const DeepCollectionEquality().hash(campaign) ^
       runtimeType.hashCode;
 }
 
@@ -12401,11 +12826,12 @@ extension $CreateOrUpdateHighlightExtension on CreateOrUpdateHighlight {
   CreateOrUpdateHighlight copyWith({
     String? name,
     String? link,
-    String? highlightType,
+    enums.CreateOrUpdateHighlightHighlightType? highlightType,
     enums.CreateOrUpdateHighlightStatus? status,
     DateTime? startedDate,
     DateTime? endedDate,
-    String? challenge,
+    dynamic challenge,
+    dynamic campaign,
   }) {
     return CreateOrUpdateHighlight(
       name: name ?? this.name,
@@ -12415,17 +12841,19 @@ extension $CreateOrUpdateHighlightExtension on CreateOrUpdateHighlight {
       startedDate: startedDate ?? this.startedDate,
       endedDate: endedDate ?? this.endedDate,
       challenge: challenge ?? this.challenge,
+      campaign: campaign ?? this.campaign,
     );
   }
 
   CreateOrUpdateHighlight copyWithWrapped({
     Wrapped<String>? name,
     Wrapped<String>? link,
-    Wrapped<String>? highlightType,
+    Wrapped<enums.CreateOrUpdateHighlightHighlightType>? highlightType,
     Wrapped<enums.CreateOrUpdateHighlightStatus>? status,
     Wrapped<DateTime>? startedDate,
     Wrapped<DateTime>? endedDate,
-    Wrapped<String>? challenge,
+    Wrapped<dynamic>? challenge,
+    Wrapped<dynamic>? campaign,
   }) {
     return CreateOrUpdateHighlight(
       name: (name != null ? name.value : this.name),
@@ -12437,6 +12865,7 @@ extension $CreateOrUpdateHighlightExtension on CreateOrUpdateHighlight {
       startedDate: (startedDate != null ? startedDate.value : this.startedDate),
       endedDate: (endedDate != null ? endedDate.value : this.endedDate),
       challenge: (challenge != null ? challenge.value : this.challenge),
+      campaign: (campaign != null ? campaign.value : this.campaign),
     );
   }
 }
@@ -16571,6 +17000,7 @@ class Highlight {
     required this.startedDate,
     required this.endedDate,
     this.challenge,
+    this.campaign,
     required this.id,
     required this.createdDate,
     required this.updatedDate,
@@ -16586,8 +17016,12 @@ class Highlight {
   final String name;
   @JsonKey(name: 'link')
   final String link;
-  @JsonKey(name: 'highlight_type')
-  final String highlightType;
+  @JsonKey(
+    name: 'highlight_type',
+    toJson: highlightHighlightTypeToJson,
+    fromJson: highlightHighlightTypeFromJson,
+  )
+  final enums.HighlightHighlightType highlightType;
   @JsonKey(
     name: 'status',
     toJson: highlightStatusToJson,
@@ -16600,6 +17034,8 @@ class Highlight {
   final DateTime endedDate;
   @JsonKey(name: 'challenge')
   final dynamic challenge;
+  @JsonKey(name: 'campaign')
+  final dynamic campaign;
   @JsonKey(name: 'id')
   final String id;
   @JsonKey(name: 'created_date')
@@ -16638,6 +17074,11 @@ class Highlight {
                   other.challenge,
                   challenge,
                 )) &&
+            (identical(other.campaign, campaign) ||
+                const DeepCollectionEquality().equals(
+                  other.campaign,
+                  campaign,
+                )) &&
             (identical(other.id, id) ||
                 const DeepCollectionEquality().equals(other.id, id)) &&
             (identical(other.createdDate, createdDate) ||
@@ -16664,6 +17105,7 @@ class Highlight {
       const DeepCollectionEquality().hash(startedDate) ^
       const DeepCollectionEquality().hash(endedDate) ^
       const DeepCollectionEquality().hash(challenge) ^
+      const DeepCollectionEquality().hash(campaign) ^
       const DeepCollectionEquality().hash(id) ^
       const DeepCollectionEquality().hash(createdDate) ^
       const DeepCollectionEquality().hash(updatedDate) ^
@@ -16674,11 +17116,12 @@ extension $HighlightExtension on Highlight {
   Highlight copyWith({
     String? name,
     String? link,
-    String? highlightType,
+    enums.HighlightHighlightType? highlightType,
     enums.HighlightStatus? status,
     DateTime? startedDate,
     DateTime? endedDate,
     dynamic challenge,
+    dynamic campaign,
     String? id,
     DateTime? createdDate,
     DateTime? updatedDate,
@@ -16691,6 +17134,7 @@ extension $HighlightExtension on Highlight {
       startedDate: startedDate ?? this.startedDate,
       endedDate: endedDate ?? this.endedDate,
       challenge: challenge ?? this.challenge,
+      campaign: campaign ?? this.campaign,
       id: id ?? this.id,
       createdDate: createdDate ?? this.createdDate,
       updatedDate: updatedDate ?? this.updatedDate,
@@ -16700,11 +17144,12 @@ extension $HighlightExtension on Highlight {
   Highlight copyWithWrapped({
     Wrapped<String>? name,
     Wrapped<String>? link,
-    Wrapped<String>? highlightType,
+    Wrapped<enums.HighlightHighlightType>? highlightType,
     Wrapped<enums.HighlightStatus>? status,
     Wrapped<DateTime>? startedDate,
     Wrapped<DateTime>? endedDate,
     Wrapped<dynamic>? challenge,
+    Wrapped<dynamic>? campaign,
     Wrapped<String>? id,
     Wrapped<DateTime>? createdDate,
     Wrapped<DateTime>? updatedDate,
@@ -16719,6 +17164,7 @@ extension $HighlightExtension on Highlight {
       startedDate: (startedDate != null ? startedDate.value : this.startedDate),
       endedDate: (endedDate != null ? endedDate.value : this.endedDate),
       challenge: (challenge != null ? challenge.value : this.challenge),
+      campaign: (campaign != null ? campaign.value : this.campaign),
       id: (id != null ? id.value : this.id),
       createdDate: (createdDate != null ? createdDate.value : this.createdDate),
       updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
@@ -16736,6 +17182,7 @@ class HighlightPublicView {
     required this.startedDate,
     required this.endedDate,
     this.challenge,
+    this.campaign,
     required this.id,
     required this.createdDate,
     required this.updatedDate,
@@ -16751,8 +17198,12 @@ class HighlightPublicView {
   final String name;
   @JsonKey(name: 'link')
   final String link;
-  @JsonKey(name: 'highlight_type')
-  final String highlightType;
+  @JsonKey(
+    name: 'highlight_type',
+    toJson: highlightPublicViewHighlightTypeToJson,
+    fromJson: highlightPublicViewHighlightTypeFromJson,
+  )
+  final enums.HighlightPublicViewHighlightType highlightType;
   @JsonKey(
     name: 'status',
     toJson: highlightPublicViewStatusToJson,
@@ -16765,6 +17216,8 @@ class HighlightPublicView {
   final DateTime endedDate;
   @JsonKey(name: 'challenge')
   final dynamic challenge;
+  @JsonKey(name: 'campaign')
+  final dynamic campaign;
   @JsonKey(name: 'id')
   final String id;
   @JsonKey(name: 'created_date')
@@ -16803,6 +17256,11 @@ class HighlightPublicView {
                   other.challenge,
                   challenge,
                 )) &&
+            (identical(other.campaign, campaign) ||
+                const DeepCollectionEquality().equals(
+                  other.campaign,
+                  campaign,
+                )) &&
             (identical(other.id, id) ||
                 const DeepCollectionEquality().equals(other.id, id)) &&
             (identical(other.createdDate, createdDate) ||
@@ -16829,6 +17287,7 @@ class HighlightPublicView {
       const DeepCollectionEquality().hash(startedDate) ^
       const DeepCollectionEquality().hash(endedDate) ^
       const DeepCollectionEquality().hash(challenge) ^
+      const DeepCollectionEquality().hash(campaign) ^
       const DeepCollectionEquality().hash(id) ^
       const DeepCollectionEquality().hash(createdDate) ^
       const DeepCollectionEquality().hash(updatedDate) ^
@@ -16839,11 +17298,12 @@ extension $HighlightPublicViewExtension on HighlightPublicView {
   HighlightPublicView copyWith({
     String? name,
     String? link,
-    String? highlightType,
+    enums.HighlightPublicViewHighlightType? highlightType,
     enums.HighlightPublicViewStatus? status,
     DateTime? startedDate,
     DateTime? endedDate,
     dynamic challenge,
+    dynamic campaign,
     String? id,
     DateTime? createdDate,
     DateTime? updatedDate,
@@ -16856,6 +17316,7 @@ extension $HighlightPublicViewExtension on HighlightPublicView {
       startedDate: startedDate ?? this.startedDate,
       endedDate: endedDate ?? this.endedDate,
       challenge: challenge ?? this.challenge,
+      campaign: campaign ?? this.campaign,
       id: id ?? this.id,
       createdDate: createdDate ?? this.createdDate,
       updatedDate: updatedDate ?? this.updatedDate,
@@ -16865,11 +17326,12 @@ extension $HighlightPublicViewExtension on HighlightPublicView {
   HighlightPublicView copyWithWrapped({
     Wrapped<String>? name,
     Wrapped<String>? link,
-    Wrapped<String>? highlightType,
+    Wrapped<enums.HighlightPublicViewHighlightType>? highlightType,
     Wrapped<enums.HighlightPublicViewStatus>? status,
     Wrapped<DateTime>? startedDate,
     Wrapped<DateTime>? endedDate,
     Wrapped<dynamic>? challenge,
+    Wrapped<dynamic>? campaign,
     Wrapped<String>? id,
     Wrapped<DateTime>? createdDate,
     Wrapped<DateTime>? updatedDate,
@@ -16884,6 +17346,7 @@ extension $HighlightPublicViewExtension on HighlightPublicView {
       startedDate: (startedDate != null ? startedDate.value : this.startedDate),
       endedDate: (endedDate != null ? endedDate.value : this.endedDate),
       challenge: (challenge != null ? challenge.value : this.challenge),
+      campaign: (campaign != null ? campaign.value : this.campaign),
       id: (id != null ? id.value : this.id),
       createdDate: (createdDate != null ? createdDate.value : this.createdDate),
       updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
@@ -20287,6 +20750,7 @@ class StepTransaction {
     required this.sourceId,
     required this.caloriesBurned,
     required this.distanceMeters,
+    required this.carbonFootprint,
     required this.startedDate,
     required this.endedDate,
     this.isBackdated,
@@ -20310,6 +20774,8 @@ class StepTransaction {
   final double caloriesBurned;
   @JsonKey(name: 'distance_meters')
   final double distanceMeters;
+  @JsonKey(name: 'carbon_footprint')
+  final double carbonFootprint;
   @JsonKey(name: 'started_date')
   final DateTime startedDate;
   @JsonKey(name: 'ended_date')
@@ -20343,6 +20809,11 @@ class StepTransaction {
                   other.distanceMeters,
                   distanceMeters,
                 )) &&
+            (identical(other.carbonFootprint, carbonFootprint) ||
+                const DeepCollectionEquality().equals(
+                  other.carbonFootprint,
+                  carbonFootprint,
+                )) &&
             (identical(other.startedDate, startedDate) ||
                 const DeepCollectionEquality().equals(
                   other.startedDate,
@@ -20371,6 +20842,7 @@ class StepTransaction {
       const DeepCollectionEquality().hash(sourceId) ^
       const DeepCollectionEquality().hash(caloriesBurned) ^
       const DeepCollectionEquality().hash(distanceMeters) ^
+      const DeepCollectionEquality().hash(carbonFootprint) ^
       const DeepCollectionEquality().hash(startedDate) ^
       const DeepCollectionEquality().hash(endedDate) ^
       const DeepCollectionEquality().hash(isBackdated) ^
@@ -20385,6 +20857,7 @@ extension $StepTransactionExtension on StepTransaction {
     String? sourceId,
     double? caloriesBurned,
     double? distanceMeters,
+    double? carbonFootprint,
     DateTime? startedDate,
     DateTime? endedDate,
     dynamic isBackdated,
@@ -20396,6 +20869,7 @@ extension $StepTransactionExtension on StepTransaction {
       sourceId: sourceId ?? this.sourceId,
       caloriesBurned: caloriesBurned ?? this.caloriesBurned,
       distanceMeters: distanceMeters ?? this.distanceMeters,
+      carbonFootprint: carbonFootprint ?? this.carbonFootprint,
       startedDate: startedDate ?? this.startedDate,
       endedDate: endedDate ?? this.endedDate,
       isBackdated: isBackdated ?? this.isBackdated,
@@ -20409,6 +20883,7 @@ extension $StepTransactionExtension on StepTransaction {
     Wrapped<String>? sourceId,
     Wrapped<double>? caloriesBurned,
     Wrapped<double>? distanceMeters,
+    Wrapped<double>? carbonFootprint,
     Wrapped<DateTime>? startedDate,
     Wrapped<DateTime>? endedDate,
     Wrapped<dynamic>? isBackdated,
@@ -20424,6 +20899,9 @@ extension $StepTransactionExtension on StepTransaction {
       distanceMeters: (distanceMeters != null
           ? distanceMeters.value
           : this.distanceMeters),
+      carbonFootprint: (carbonFootprint != null
+          ? carbonFootprint.value
+          : this.carbonFootprint),
       startedDate: (startedDate != null ? startedDate.value : this.startedDate),
       endedDate: (endedDate != null ? endedDate.value : this.endedDate),
       isBackdated: (isBackdated != null ? isBackdated.value : this.isBackdated),
@@ -21803,7 +22281,7 @@ class UserCampaignProgressPublicView {
     required this.joinedDate,
     required this.joinedType,
     this.userCampaignTicket,
-    this.claimedReward,
+    this.claimedRewards,
     this.claimedDate,
     this.hasCompleted,
   });
@@ -21830,8 +22308,8 @@ class UserCampaignProgressPublicView {
   final enums.UserCampaignProgressPublicViewJoinedType joinedType;
   @JsonKey(name: 'user_campaign_ticket')
   final dynamic userCampaignTicket;
-  @JsonKey(name: 'claimed_reward', defaultValue: <ClaimedCampaignReward>[])
-  final List<ClaimedCampaignReward>? claimedReward;
+  @JsonKey(name: 'claimed_rewards', defaultValue: <ClaimedCampaignReward>[])
+  final List<ClaimedCampaignReward>? claimedRewards;
   @JsonKey(name: 'claimed_date')
   final dynamic claimedDate;
   @JsonKey(name: 'has_completed', defaultValue: false)
@@ -21869,10 +22347,10 @@ class UserCampaignProgressPublicView {
                   other.userCampaignTicket,
                   userCampaignTicket,
                 )) &&
-            (identical(other.claimedReward, claimedReward) ||
+            (identical(other.claimedRewards, claimedRewards) ||
                 const DeepCollectionEquality().equals(
-                  other.claimedReward,
-                  claimedReward,
+                  other.claimedRewards,
+                  claimedRewards,
                 )) &&
             (identical(other.claimedDate, claimedDate) ||
                 const DeepCollectionEquality().equals(
@@ -21897,7 +22375,7 @@ class UserCampaignProgressPublicView {
       const DeepCollectionEquality().hash(joinedDate) ^
       const DeepCollectionEquality().hash(joinedType) ^
       const DeepCollectionEquality().hash(userCampaignTicket) ^
-      const DeepCollectionEquality().hash(claimedReward) ^
+      const DeepCollectionEquality().hash(claimedRewards) ^
       const DeepCollectionEquality().hash(claimedDate) ^
       const DeepCollectionEquality().hash(hasCompleted) ^
       runtimeType.hashCode;
@@ -21912,7 +22390,7 @@ extension $UserCampaignProgressPublicViewExtension
     DateTime? joinedDate,
     enums.UserCampaignProgressPublicViewJoinedType? joinedType,
     dynamic userCampaignTicket,
-    List<ClaimedCampaignReward>? claimedReward,
+    List<ClaimedCampaignReward>? claimedRewards,
     dynamic claimedDate,
     bool? hasCompleted,
   }) {
@@ -21923,7 +22401,7 @@ extension $UserCampaignProgressPublicViewExtension
       joinedDate: joinedDate ?? this.joinedDate,
       joinedType: joinedType ?? this.joinedType,
       userCampaignTicket: userCampaignTicket ?? this.userCampaignTicket,
-      claimedReward: claimedReward ?? this.claimedReward,
+      claimedRewards: claimedRewards ?? this.claimedRewards,
       claimedDate: claimedDate ?? this.claimedDate,
       hasCompleted: hasCompleted ?? this.hasCompleted,
     );
@@ -21936,7 +22414,7 @@ extension $UserCampaignProgressPublicViewExtension
     Wrapped<DateTime>? joinedDate,
     Wrapped<enums.UserCampaignProgressPublicViewJoinedType>? joinedType,
     Wrapped<dynamic>? userCampaignTicket,
-    Wrapped<List<ClaimedCampaignReward>?>? claimedReward,
+    Wrapped<List<ClaimedCampaignReward>?>? claimedRewards,
     Wrapped<dynamic>? claimedDate,
     Wrapped<bool?>? hasCompleted,
   }) {
@@ -21949,9 +22427,9 @@ extension $UserCampaignProgressPublicViewExtension
       userCampaignTicket: (userCampaignTicket != null
           ? userCampaignTicket.value
           : this.userCampaignTicket),
-      claimedReward: (claimedReward != null
-          ? claimedReward.value
-          : this.claimedReward),
+      claimedRewards: (claimedRewards != null
+          ? claimedRewards.value
+          : this.claimedRewards),
       claimedDate: (claimedDate != null ? claimedDate.value : this.claimedDate),
       hasCompleted: (hasCompleted != null
           ? hasCompleted.value
@@ -24860,6 +25338,252 @@ campaignMissionPublicViewWithProgressStatusNullableListFromJson(
       .toList();
 }
 
+String? campaignPublicViewCampaignTypeNullableToJson(
+  enums.CampaignPublicViewCampaignType? campaignPublicViewCampaignType,
+) {
+  return campaignPublicViewCampaignType?.value;
+}
+
+String? campaignPublicViewCampaignTypeToJson(
+  enums.CampaignPublicViewCampaignType campaignPublicViewCampaignType,
+) {
+  return campaignPublicViewCampaignType.value;
+}
+
+enums.CampaignPublicViewCampaignType campaignPublicViewCampaignTypeFromJson(
+  Object? campaignPublicViewCampaignType, [
+  enums.CampaignPublicViewCampaignType? defaultValue,
+]) {
+  return enums.CampaignPublicViewCampaignType.values.firstWhereOrNull(
+        (e) => e.value == campaignPublicViewCampaignType,
+      ) ??
+      defaultValue ??
+      enums.CampaignPublicViewCampaignType.swaggerGeneratedUnknown;
+}
+
+enums.CampaignPublicViewCampaignType?
+campaignPublicViewCampaignTypeNullableFromJson(
+  Object? campaignPublicViewCampaignType, [
+  enums.CampaignPublicViewCampaignType? defaultValue,
+]) {
+  if (campaignPublicViewCampaignType == null) {
+    return null;
+  }
+  return enums.CampaignPublicViewCampaignType.values.firstWhereOrNull(
+        (e) => e.value == campaignPublicViewCampaignType,
+      ) ??
+      defaultValue;
+}
+
+String campaignPublicViewCampaignTypeExplodedListToJson(
+  List<enums.CampaignPublicViewCampaignType>? campaignPublicViewCampaignType,
+) {
+  return campaignPublicViewCampaignType?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> campaignPublicViewCampaignTypeListToJson(
+  List<enums.CampaignPublicViewCampaignType>? campaignPublicViewCampaignType,
+) {
+  if (campaignPublicViewCampaignType == null) {
+    return [];
+  }
+
+  return campaignPublicViewCampaignType.map((e) => e.value!).toList();
+}
+
+List<enums.CampaignPublicViewCampaignType>
+campaignPublicViewCampaignTypeListFromJson(
+  List? campaignPublicViewCampaignType, [
+  List<enums.CampaignPublicViewCampaignType>? defaultValue,
+]) {
+  if (campaignPublicViewCampaignType == null) {
+    return defaultValue ?? [];
+  }
+
+  return campaignPublicViewCampaignType
+      .map((e) => campaignPublicViewCampaignTypeFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.CampaignPublicViewCampaignType>?
+campaignPublicViewCampaignTypeNullableListFromJson(
+  List? campaignPublicViewCampaignType, [
+  List<enums.CampaignPublicViewCampaignType>? defaultValue,
+]) {
+  if (campaignPublicViewCampaignType == null) {
+    return defaultValue;
+  }
+
+  return campaignPublicViewCampaignType
+      .map((e) => campaignPublicViewCampaignTypeFromJson(e.toString()))
+      .toList();
+}
+
+String? campaignPublicViewCompleteConditionNullableToJson(
+  enums.CampaignPublicViewCompleteCondition?
+  campaignPublicViewCompleteCondition,
+) {
+  return campaignPublicViewCompleteCondition?.value;
+}
+
+String? campaignPublicViewCompleteConditionToJson(
+  enums.CampaignPublicViewCompleteCondition campaignPublicViewCompleteCondition,
+) {
+  return campaignPublicViewCompleteCondition.value;
+}
+
+enums.CampaignPublicViewCompleteCondition
+campaignPublicViewCompleteConditionFromJson(
+  Object? campaignPublicViewCompleteCondition, [
+  enums.CampaignPublicViewCompleteCondition? defaultValue,
+]) {
+  return enums.CampaignPublicViewCompleteCondition.values.firstWhereOrNull(
+        (e) => e.value == campaignPublicViewCompleteCondition,
+      ) ??
+      defaultValue ??
+      enums.CampaignPublicViewCompleteCondition.swaggerGeneratedUnknown;
+}
+
+enums.CampaignPublicViewCompleteCondition?
+campaignPublicViewCompleteConditionNullableFromJson(
+  Object? campaignPublicViewCompleteCondition, [
+  enums.CampaignPublicViewCompleteCondition? defaultValue,
+]) {
+  if (campaignPublicViewCompleteCondition == null) {
+    return null;
+  }
+  return enums.CampaignPublicViewCompleteCondition.values.firstWhereOrNull(
+        (e) => e.value == campaignPublicViewCompleteCondition,
+      ) ??
+      defaultValue;
+}
+
+String campaignPublicViewCompleteConditionExplodedListToJson(
+  List<enums.CampaignPublicViewCompleteCondition>?
+  campaignPublicViewCompleteCondition,
+) {
+  return campaignPublicViewCompleteCondition?.map((e) => e.value!).join(',') ??
+      '';
+}
+
+List<String> campaignPublicViewCompleteConditionListToJson(
+  List<enums.CampaignPublicViewCompleteCondition>?
+  campaignPublicViewCompleteCondition,
+) {
+  if (campaignPublicViewCompleteCondition == null) {
+    return [];
+  }
+
+  return campaignPublicViewCompleteCondition.map((e) => e.value!).toList();
+}
+
+List<enums.CampaignPublicViewCompleteCondition>
+campaignPublicViewCompleteConditionListFromJson(
+  List? campaignPublicViewCompleteCondition, [
+  List<enums.CampaignPublicViewCompleteCondition>? defaultValue,
+]) {
+  if (campaignPublicViewCompleteCondition == null) {
+    return defaultValue ?? [];
+  }
+
+  return campaignPublicViewCompleteCondition
+      .map((e) => campaignPublicViewCompleteConditionFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.CampaignPublicViewCompleteCondition>?
+campaignPublicViewCompleteConditionNullableListFromJson(
+  List? campaignPublicViewCompleteCondition, [
+  List<enums.CampaignPublicViewCompleteCondition>? defaultValue,
+]) {
+  if (campaignPublicViewCompleteCondition == null) {
+    return defaultValue;
+  }
+
+  return campaignPublicViewCompleteCondition
+      .map((e) => campaignPublicViewCompleteConditionFromJson(e.toString()))
+      .toList();
+}
+
+String? campaignPublicViewStatusNullableToJson(
+  enums.CampaignPublicViewStatus? campaignPublicViewStatus,
+) {
+  return campaignPublicViewStatus?.value;
+}
+
+String? campaignPublicViewStatusToJson(
+  enums.CampaignPublicViewStatus campaignPublicViewStatus,
+) {
+  return campaignPublicViewStatus.value;
+}
+
+enums.CampaignPublicViewStatus campaignPublicViewStatusFromJson(
+  Object? campaignPublicViewStatus, [
+  enums.CampaignPublicViewStatus? defaultValue,
+]) {
+  return enums.CampaignPublicViewStatus.values.firstWhereOrNull(
+        (e) => e.value == campaignPublicViewStatus,
+      ) ??
+      defaultValue ??
+      enums.CampaignPublicViewStatus.swaggerGeneratedUnknown;
+}
+
+enums.CampaignPublicViewStatus? campaignPublicViewStatusNullableFromJson(
+  Object? campaignPublicViewStatus, [
+  enums.CampaignPublicViewStatus? defaultValue,
+]) {
+  if (campaignPublicViewStatus == null) {
+    return null;
+  }
+  return enums.CampaignPublicViewStatus.values.firstWhereOrNull(
+        (e) => e.value == campaignPublicViewStatus,
+      ) ??
+      defaultValue;
+}
+
+String campaignPublicViewStatusExplodedListToJson(
+  List<enums.CampaignPublicViewStatus>? campaignPublicViewStatus,
+) {
+  return campaignPublicViewStatus?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> campaignPublicViewStatusListToJson(
+  List<enums.CampaignPublicViewStatus>? campaignPublicViewStatus,
+) {
+  if (campaignPublicViewStatus == null) {
+    return [];
+  }
+
+  return campaignPublicViewStatus.map((e) => e.value!).toList();
+}
+
+List<enums.CampaignPublicViewStatus> campaignPublicViewStatusListFromJson(
+  List? campaignPublicViewStatus, [
+  List<enums.CampaignPublicViewStatus>? defaultValue,
+]) {
+  if (campaignPublicViewStatus == null) {
+    return defaultValue ?? [];
+  }
+
+  return campaignPublicViewStatus
+      .map((e) => campaignPublicViewStatusFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.CampaignPublicViewStatus>?
+campaignPublicViewStatusNullableListFromJson(
+  List? campaignPublicViewStatus, [
+  List<enums.CampaignPublicViewStatus>? defaultValue,
+]) {
+  if (campaignPublicViewStatus == null) {
+    return defaultValue;
+  }
+
+  return campaignPublicViewStatus
+      .map((e) => campaignPublicViewStatusFromJson(e.toString()))
+      .toList();
+}
+
 String? campaignPublicViewWithMetaCampaignTypeNullableToJson(
   enums.CampaignPublicViewWithMetaCampaignType?
   campaignPublicViewWithMetaCampaignType,
@@ -26030,6 +26754,93 @@ createOrUpdateCampaignUserRoleRolesNullableListFromJson(
 
   return createOrUpdateCampaignUserRoleRoles
       .map((e) => createOrUpdateCampaignUserRoleRolesFromJson(e.toString()))
+      .toList();
+}
+
+String? createOrUpdateHighlightHighlightTypeNullableToJson(
+  enums.CreateOrUpdateHighlightHighlightType?
+  createOrUpdateHighlightHighlightType,
+) {
+  return createOrUpdateHighlightHighlightType?.value;
+}
+
+String? createOrUpdateHighlightHighlightTypeToJson(
+  enums.CreateOrUpdateHighlightHighlightType
+  createOrUpdateHighlightHighlightType,
+) {
+  return createOrUpdateHighlightHighlightType.value;
+}
+
+enums.CreateOrUpdateHighlightHighlightType
+createOrUpdateHighlightHighlightTypeFromJson(
+  Object? createOrUpdateHighlightHighlightType, [
+  enums.CreateOrUpdateHighlightHighlightType? defaultValue,
+]) {
+  return enums.CreateOrUpdateHighlightHighlightType.values.firstWhereOrNull(
+        (e) => e.value == createOrUpdateHighlightHighlightType,
+      ) ??
+      defaultValue ??
+      enums.CreateOrUpdateHighlightHighlightType.swaggerGeneratedUnknown;
+}
+
+enums.CreateOrUpdateHighlightHighlightType?
+createOrUpdateHighlightHighlightTypeNullableFromJson(
+  Object? createOrUpdateHighlightHighlightType, [
+  enums.CreateOrUpdateHighlightHighlightType? defaultValue,
+]) {
+  if (createOrUpdateHighlightHighlightType == null) {
+    return null;
+  }
+  return enums.CreateOrUpdateHighlightHighlightType.values.firstWhereOrNull(
+        (e) => e.value == createOrUpdateHighlightHighlightType,
+      ) ??
+      defaultValue;
+}
+
+String createOrUpdateHighlightHighlightTypeExplodedListToJson(
+  List<enums.CreateOrUpdateHighlightHighlightType>?
+  createOrUpdateHighlightHighlightType,
+) {
+  return createOrUpdateHighlightHighlightType?.map((e) => e.value!).join(',') ??
+      '';
+}
+
+List<String> createOrUpdateHighlightHighlightTypeListToJson(
+  List<enums.CreateOrUpdateHighlightHighlightType>?
+  createOrUpdateHighlightHighlightType,
+) {
+  if (createOrUpdateHighlightHighlightType == null) {
+    return [];
+  }
+
+  return createOrUpdateHighlightHighlightType.map((e) => e.value!).toList();
+}
+
+List<enums.CreateOrUpdateHighlightHighlightType>
+createOrUpdateHighlightHighlightTypeListFromJson(
+  List? createOrUpdateHighlightHighlightType, [
+  List<enums.CreateOrUpdateHighlightHighlightType>? defaultValue,
+]) {
+  if (createOrUpdateHighlightHighlightType == null) {
+    return defaultValue ?? [];
+  }
+
+  return createOrUpdateHighlightHighlightType
+      .map((e) => createOrUpdateHighlightHighlightTypeFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.CreateOrUpdateHighlightHighlightType>?
+createOrUpdateHighlightHighlightTypeNullableListFromJson(
+  List? createOrUpdateHighlightHighlightType, [
+  List<enums.CreateOrUpdateHighlightHighlightType>? defaultValue,
+]) {
+  if (createOrUpdateHighlightHighlightType == null) {
+    return defaultValue;
+  }
+
+  return createOrUpdateHighlightHighlightType
+      .map((e) => createOrUpdateHighlightHighlightTypeFromJson(e.toString()))
       .toList();
 }
 
@@ -27230,6 +28041,84 @@ gashaponMachinePublicViewStatusNullableListFromJson(
       .toList();
 }
 
+String? highlightHighlightTypeNullableToJson(
+  enums.HighlightHighlightType? highlightHighlightType,
+) {
+  return highlightHighlightType?.value;
+}
+
+String? highlightHighlightTypeToJson(
+  enums.HighlightHighlightType highlightHighlightType,
+) {
+  return highlightHighlightType.value;
+}
+
+enums.HighlightHighlightType highlightHighlightTypeFromJson(
+  Object? highlightHighlightType, [
+  enums.HighlightHighlightType? defaultValue,
+]) {
+  return enums.HighlightHighlightType.values.firstWhereOrNull(
+        (e) => e.value == highlightHighlightType,
+      ) ??
+      defaultValue ??
+      enums.HighlightHighlightType.swaggerGeneratedUnknown;
+}
+
+enums.HighlightHighlightType? highlightHighlightTypeNullableFromJson(
+  Object? highlightHighlightType, [
+  enums.HighlightHighlightType? defaultValue,
+]) {
+  if (highlightHighlightType == null) {
+    return null;
+  }
+  return enums.HighlightHighlightType.values.firstWhereOrNull(
+        (e) => e.value == highlightHighlightType,
+      ) ??
+      defaultValue;
+}
+
+String highlightHighlightTypeExplodedListToJson(
+  List<enums.HighlightHighlightType>? highlightHighlightType,
+) {
+  return highlightHighlightType?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> highlightHighlightTypeListToJson(
+  List<enums.HighlightHighlightType>? highlightHighlightType,
+) {
+  if (highlightHighlightType == null) {
+    return [];
+  }
+
+  return highlightHighlightType.map((e) => e.value!).toList();
+}
+
+List<enums.HighlightHighlightType> highlightHighlightTypeListFromJson(
+  List? highlightHighlightType, [
+  List<enums.HighlightHighlightType>? defaultValue,
+]) {
+  if (highlightHighlightType == null) {
+    return defaultValue ?? [];
+  }
+
+  return highlightHighlightType
+      .map((e) => highlightHighlightTypeFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.HighlightHighlightType>? highlightHighlightTypeNullableListFromJson(
+  List? highlightHighlightType, [
+  List<enums.HighlightHighlightType>? defaultValue,
+]) {
+  if (highlightHighlightType == null) {
+    return defaultValue;
+  }
+
+  return highlightHighlightType
+      .map((e) => highlightHighlightTypeFromJson(e.toString()))
+      .toList();
+}
+
 String? highlightStatusNullableToJson(enums.HighlightStatus? highlightStatus) {
   return highlightStatus?.value;
 }
@@ -27301,6 +28190,89 @@ List<enums.HighlightStatus>? highlightStatusNullableListFromJson(
 
   return highlightStatus
       .map((e) => highlightStatusFromJson(e.toString()))
+      .toList();
+}
+
+String? highlightPublicViewHighlightTypeNullableToJson(
+  enums.HighlightPublicViewHighlightType? highlightPublicViewHighlightType,
+) {
+  return highlightPublicViewHighlightType?.value;
+}
+
+String? highlightPublicViewHighlightTypeToJson(
+  enums.HighlightPublicViewHighlightType highlightPublicViewHighlightType,
+) {
+  return highlightPublicViewHighlightType.value;
+}
+
+enums.HighlightPublicViewHighlightType highlightPublicViewHighlightTypeFromJson(
+  Object? highlightPublicViewHighlightType, [
+  enums.HighlightPublicViewHighlightType? defaultValue,
+]) {
+  return enums.HighlightPublicViewHighlightType.values.firstWhereOrNull(
+        (e) => e.value == highlightPublicViewHighlightType,
+      ) ??
+      defaultValue ??
+      enums.HighlightPublicViewHighlightType.swaggerGeneratedUnknown;
+}
+
+enums.HighlightPublicViewHighlightType?
+highlightPublicViewHighlightTypeNullableFromJson(
+  Object? highlightPublicViewHighlightType, [
+  enums.HighlightPublicViewHighlightType? defaultValue,
+]) {
+  if (highlightPublicViewHighlightType == null) {
+    return null;
+  }
+  return enums.HighlightPublicViewHighlightType.values.firstWhereOrNull(
+        (e) => e.value == highlightPublicViewHighlightType,
+      ) ??
+      defaultValue;
+}
+
+String highlightPublicViewHighlightTypeExplodedListToJson(
+  List<enums.HighlightPublicViewHighlightType>?
+  highlightPublicViewHighlightType,
+) {
+  return highlightPublicViewHighlightType?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> highlightPublicViewHighlightTypeListToJson(
+  List<enums.HighlightPublicViewHighlightType>?
+  highlightPublicViewHighlightType,
+) {
+  if (highlightPublicViewHighlightType == null) {
+    return [];
+  }
+
+  return highlightPublicViewHighlightType.map((e) => e.value!).toList();
+}
+
+List<enums.HighlightPublicViewHighlightType>
+highlightPublicViewHighlightTypeListFromJson(
+  List? highlightPublicViewHighlightType, [
+  List<enums.HighlightPublicViewHighlightType>? defaultValue,
+]) {
+  if (highlightPublicViewHighlightType == null) {
+    return defaultValue ?? [];
+  }
+
+  return highlightPublicViewHighlightType
+      .map((e) => highlightPublicViewHighlightTypeFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.HighlightPublicViewHighlightType>?
+highlightPublicViewHighlightTypeNullableListFromJson(
+  List? highlightPublicViewHighlightType, [
+  List<enums.HighlightPublicViewHighlightType>? defaultValue,
+]) {
+  if (highlightPublicViewHighlightType == null) {
+    return defaultValue;
+  }
+
+  return highlightPublicViewHighlightType
+      .map((e) => highlightPublicViewHighlightTypeFromJson(e.toString()))
       .toList();
 }
 
@@ -29217,6 +30189,87 @@ walletTransactionTransactionTypeNullableListFromJson(
 
   return walletTransactionTransactionType
       .map((e) => walletTransactionTransactionTypeFromJson(e.toString()))
+      .toList();
+}
+
+String? apiV1HighlightsGetHighlightTypeNullableToJson(
+  enums.ApiV1HighlightsGetHighlightType? apiV1HighlightsGetHighlightType,
+) {
+  return apiV1HighlightsGetHighlightType?.value;
+}
+
+String? apiV1HighlightsGetHighlightTypeToJson(
+  enums.ApiV1HighlightsGetHighlightType apiV1HighlightsGetHighlightType,
+) {
+  return apiV1HighlightsGetHighlightType.value;
+}
+
+enums.ApiV1HighlightsGetHighlightType apiV1HighlightsGetHighlightTypeFromJson(
+  Object? apiV1HighlightsGetHighlightType, [
+  enums.ApiV1HighlightsGetHighlightType? defaultValue,
+]) {
+  return enums.ApiV1HighlightsGetHighlightType.values.firstWhereOrNull(
+        (e) => e.value == apiV1HighlightsGetHighlightType,
+      ) ??
+      defaultValue ??
+      enums.ApiV1HighlightsGetHighlightType.swaggerGeneratedUnknown;
+}
+
+enums.ApiV1HighlightsGetHighlightType?
+apiV1HighlightsGetHighlightTypeNullableFromJson(
+  Object? apiV1HighlightsGetHighlightType, [
+  enums.ApiV1HighlightsGetHighlightType? defaultValue,
+]) {
+  if (apiV1HighlightsGetHighlightType == null) {
+    return null;
+  }
+  return enums.ApiV1HighlightsGetHighlightType.values.firstWhereOrNull(
+        (e) => e.value == apiV1HighlightsGetHighlightType,
+      ) ??
+      defaultValue;
+}
+
+String apiV1HighlightsGetHighlightTypeExplodedListToJson(
+  List<enums.ApiV1HighlightsGetHighlightType>? apiV1HighlightsGetHighlightType,
+) {
+  return apiV1HighlightsGetHighlightType?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> apiV1HighlightsGetHighlightTypeListToJson(
+  List<enums.ApiV1HighlightsGetHighlightType>? apiV1HighlightsGetHighlightType,
+) {
+  if (apiV1HighlightsGetHighlightType == null) {
+    return [];
+  }
+
+  return apiV1HighlightsGetHighlightType.map((e) => e.value!).toList();
+}
+
+List<enums.ApiV1HighlightsGetHighlightType>
+apiV1HighlightsGetHighlightTypeListFromJson(
+  List? apiV1HighlightsGetHighlightType, [
+  List<enums.ApiV1HighlightsGetHighlightType>? defaultValue,
+]) {
+  if (apiV1HighlightsGetHighlightType == null) {
+    return defaultValue ?? [];
+  }
+
+  return apiV1HighlightsGetHighlightType
+      .map((e) => apiV1HighlightsGetHighlightTypeFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.ApiV1HighlightsGetHighlightType>?
+apiV1HighlightsGetHighlightTypeNullableListFromJson(
+  List? apiV1HighlightsGetHighlightType, [
+  List<enums.ApiV1HighlightsGetHighlightType>? defaultValue,
+]) {
+  if (apiV1HighlightsGetHighlightType == null) {
+    return defaultValue;
+  }
+
+  return apiV1HighlightsGetHighlightType
+      .map((e) => apiV1HighlightsGetHighlightTypeFromJson(e.toString()))
       .toList();
 }
 

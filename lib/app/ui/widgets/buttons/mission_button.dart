@@ -37,10 +37,10 @@ class MissionButton extends StatelessWidget {
     return ElevatedButton.icon(
       icon: loading
           ? SizedBox(
-              width: 24,
-              height: 24,
+              width: 18,
+              height: 18,
               child: CircularProgressIndicator(
-                strokeWidth: 2,
+                strokeWidth: 2.5,
                 valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
               ),
             )

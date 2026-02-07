@@ -5,6 +5,8 @@ import 'package:walkwing/app/data/repositories/campaign_repository.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_missions/congratulation_popup.dart'
     as congrats;
+import 'package:walkwing/app/utils/exception_helper.dart';
+import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 import 'package:walkwing/app/utils/result.dart';
 
 class CampaignMissionsController extends GetxController {
@@ -18,6 +20,7 @@ class CampaignMissionsController extends GetxController {
   final currentIndex = 0.obs;
   final viewMode = MissionViewMode.card.obs;
   final Rx<congrats.Reward?> reward = Rx<congrats.Reward?>(null);
+  final isOpenReward = false.obs;
 
   final isLoadingMissions = false.obs;
   final missions = <CampaignMissionModel>[].obs;
@@ -29,6 +32,8 @@ class CampaignMissionsController extends GetxController {
   final isSubmittingAnswer = false.obs;
   final answer = ''.obs;
 
+  final isClaimingReward = false.obs;
+
   CampaignMissionModel get currentMission => missions[currentIndex.value];
 
   int get completedCount => missions.where((m) => m.isCompleted).length;
@@ -37,6 +42,9 @@ class CampaignMissionsController extends GetxController {
 
   bool get canClaimReward =>
       campaignProgress.value?.apiModel.hasCompleted ?? false;
+
+  bool get hasClaimedReward =>
+      campaignProgress.value?.apiModel.claimedDate != null;
 
   void next() {
     answer.value = '';
@@ -53,15 +61,6 @@ class CampaignMissionsController extends GetxController {
     viewMode.value = viewMode.value == MissionViewMode.card
         ? MissionViewMode.list
         : MissionViewMode.card;
-  }
-
-  void claimCampaignReward() {
-    // Simulate claiming reward
-    reward.value = congrats.Reward(
-        wwCoins: 100,
-        carbonCoins: 50,
-        badgeTitle: 'Champion',
-        badgeSubtitle: 'Completed all missions');
   }
 
   void handleScanQrCode() {
@@ -98,7 +97,7 @@ class CampaignMissionsController extends GetxController {
       );
       switch (result) {
         case Ok():
-          await loadData();
+          await loadData(refresh: true);
           Get.snackbar(
             'Success',
             'Answer submitted successfully!',
@@ -124,6 +123,74 @@ class CampaignMissionsController extends GetxController {
     }
   }
 
+  void claimCampaignReward() async {
+    isClaimingReward.value = true;
+    try {
+      final result = await _campaignRepository.claimCampaignReward(
+        campaignId: campaign.id,
+      );
+      switch (result) {
+        case Ok():
+          print('Claimed campaign reward successfully');
+          final rewards = result.value;
+          reward.value = congrats.Reward(
+            gashapons: rewards
+                .map(
+                  (r) => congrats.GashaponRollReward(
+                    machineName: r.gashaponMachine.name.getLocalizedName(),
+                    numberOfRolls: r.totalRolls,
+                  ),
+                )
+                .toList(),
+          );
+          isOpenReward.value = true;
+        case Error():
+          String errorMessage = exceptionToMessage(result.error);
+          // TODO: i18n error messages
+          if (errorMessage.contains('Reward already claimed')) {
+            errorMessage = 'Reward already claimed.';
+          } else if (errorMessage.contains('Campaign not completed yet')) {
+            errorMessage = 'Campaign not completed yet.';
+          }
+          Get.snackbar(
+            'Scan Error',
+            errorMessage,
+            snackPosition: SnackPosition.BOTTOM,
+          );
+          Get.snackbar(
+            'Error',
+            errorMessage,
+            snackPosition: SnackPosition.BOTTOM,
+          );
+      }
+    } catch (e) {
+      Get.snackbar(
+        'Error',
+        'An unexpected error occurred: $e',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+      print('Error claiming campaign reward: $e');
+    } finally {
+      isClaimingReward.value = false;
+    }
+  }
+
+  void openRewardPopup(congrats.Reward reward) {
+    this.reward.value = reward;
+    isOpenReward.value = true;
+  }
+
+  void closeRewardPopup() {
+    isOpenReward.value = false;
+  }
+
+  void goToGashapons() {
+    // Close popup
+    closeRewardPopup();
+    // Navigate to gashapons page
+    Get.toNamed(AppRoutes.GASHAPON_MACHINES);
+  }
+
   @override
   Future<void> onInit() async {
     super.onInit();
@@ -131,21 +198,32 @@ class CampaignMissionsController extends GetxController {
     await _fetchCampaignMissions();
   }
 
-  Future<void> loadData() async {
-    await _fetchUserCampaignProgress();
-    await _fetchCampaignMissions();
+  Future<void> loadData({bool refresh = false}) async {
+    await _fetchUserCampaignProgress(refresh: refresh);
+    await _fetchCampaignMissions(refresh: refresh);
   }
 
-  Future<void> _fetchUserCampaignProgress() async {
-    isLoadingCampaignProgress.value = true;
+  Future<void> _fetchUserCampaignProgress({bool refresh = false}) async {
+    if (!refresh) isLoadingCampaignProgress.value = true;
     try {
       final result = await _campaignRepository.getUserCampaignProgress(
         campaign.apiModel.id,
       );
       switch (result) {
         case Ok():
-          this.campaignProgress.value =
-              UserCampaignProgressModel.fromApiModel(result.value);
+          final progress = UserCampaignProgressModel.fromApiModel(result.value);
+          this.campaignProgress.value = progress;
+          if (progress.apiModel.claimedRewards != null)
+            this.reward.value = congrats.Reward(
+                gashapons: progress.apiModel.claimedRewards!.map((reward) {
+              final gashaponReward = congrats.GashaponRollReward(
+                machineName: reward.gashaponMachine.name.getLocalizedName(),
+                numberOfRolls: reward.totalRolls,
+                remainingRolls: reward.remainingRolls,
+              );
+              return gashaponReward;
+            }).toList());
+
         case Error():
           campaignProgressError.value = result.error.toString();
       }
@@ -156,8 +234,8 @@ class CampaignMissionsController extends GetxController {
     }
   }
 
-  Future<void> _fetchCampaignMissions() async {
-    isLoadingMissions.value = true;
+  Future<void> _fetchCampaignMissions({bool refresh = false}) async {
+    if (!refresh) isLoadingMissions.value = true;
     try {
       final result = await _campaignRepository.getCampaignMissions(
         campaign.id,

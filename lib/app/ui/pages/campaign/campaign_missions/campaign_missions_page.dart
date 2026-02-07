@@ -61,7 +61,8 @@ class CampaignMissionsPage extends GetView<CampaignMissionsController> {
                   ),
                 ),
                 // TODO: enable claim reward button if mission completed
-                if (controller.canClaimReward)
+
+                if (controller.canClaimReward && !controller.hasClaimedReward)
                   Positioned(
                     left: 16,
                     right: 16,
@@ -69,19 +70,34 @@ class CampaignMissionsPage extends GetView<CampaignMissionsController> {
                     child: SafeArea(
                       child: ClaimRewardButton(
                         enabled: true,
-                        loading: false,
+                        loading: controller.isClaimingReward.value,
                         onTap: () {
                           controller.claimCampaignReward();
                         },
                       ),
                     ),
                   ),
+
+                if (controller.hasClaimedReward)
+                  Positioned(
+                    left: 16,
+                    right: 16,
+                    bottom: 16,
+                    child: SafeArea(
+                      child: ViewRewardButton(
+                        onTap: () {
+                          controller.isOpenReward.value = true;
+                        },
+                      ),
+                    ),
+                  ),
+
                 if (controller.reward.value != null)
                   CongratulationsRewardPopup(
                     reward: controller.reward.value,
-                    onClose: () {
-                      controller.reward.value = null;
-                    },
+                    isOpen: controller.isOpenReward.value,
+                    onClose: controller.closeRewardPopup,
+                    onGoToGashapons: controller.goToGashapons,
                   ),
               ]),
             ),
@@ -168,7 +184,7 @@ class ClaimRewardButton extends StatelessWidget {
                   width: 22,
                   height: 22,
                   child: CircularProgressIndicator(
-                    strokeWidth: 2.4,
+                    strokeWidth: 2,
                     valueColor: AlwaysStoppedAnimation<Color>(Colors.black),
                   ),
                 ),
@@ -187,6 +203,65 @@ class ClaimRewardButton extends StatelessWidget {
                     ),
                   ),
                 ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class ViewRewardButton extends StatelessWidget {
+  final VoidCallback? onTap;
+
+  const ViewRewardButton({
+    super.key,
+    this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      height: 56,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(28),
+        gradient: const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Color(0xFF00FF9D),
+            Color(0xFF00E08B),
+          ],
+        ),
+        boxShadow: [
+          BoxShadow(
+            blurRadius: 28,
+            offset: const Offset(0, 14),
+            color: const Color(0xFF00FF9D).withOpacity(0.35),
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(18),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: const [
+              Icon(LucideIcons.gift, size: 18, color: Colors.black),
+              SizedBox(width: 10),
+              Text(
+                "View Your Reward",
+                style: TextStyle(
+                  color: Colors.black,
+                  fontSize: 15.5,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: -0.2,
+                ),
+              ),
             ],
           ),
         ),

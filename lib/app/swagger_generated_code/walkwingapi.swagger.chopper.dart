@@ -295,12 +295,17 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
-  Future<Response<List<HighlightPublicView>>> _apiV1HighlightsGet() {
+  Future<Response<List<HighlightPublicView>>> _apiV1HighlightsGet(
+      {String? highlightType}) {
     final Uri $url = Uri.parse('/api/v1/highlights');
+    final Map<String, dynamic> $params = <String, dynamic>{
+      'highlight_type': highlightType
+    };
     final Request $request = Request(
       'GET',
       $url,
       client.baseUrl,
+      parameters: $params,
     );
     return client
         .send<List<HighlightPublicView>, HighlightPublicView>($request);
@@ -537,6 +542,18 @@ final class _$Walkwingapi extends Walkwingapi {
       {required String? campaignId}) {
     final Uri $url =
         Uri.parse('/api/v1/campaigns/${campaignId}/campaign-image');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<dynamic, dynamic>($request);
+  }
+
+  @override
+  Future<Response<dynamic>> _apiV1CampaignsCampaignIdBannerImageGet(
+      {required String? campaignId}) {
+    final Uri $url = Uri.parse('/api/v1/campaigns/${campaignId}/banner-image');
     final Request $request = Request(
       'GET',
       $url,
@@ -1508,9 +1525,13 @@ final class _$Walkwingapi extends Walkwingapi {
   @override
   Future<Response<Campaign>> _apiV1BackOfficeCampaignsCampaignIdPut({
     required String? campaignId,
+    bool? deleteBannerImage,
     required BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPut body,
   }) {
     final Uri $url = Uri.parse('/api/v1/back-office/campaigns/${campaignId}');
+    final Map<String, dynamic> $params = <String, dynamic>{
+      'delete_banner_image': deleteBannerImage
+    };
     final List<PartValue> $parts = <PartValue>[
       PartValue<BodyUpdateCampaignApiV1BackOfficeCampaignsCampaignIdPut>(
         'body',
@@ -1523,6 +1544,7 @@ final class _$Walkwingapi extends Walkwingapi {
       client.baseUrl,
       parts: $parts,
       multipart: true,
+      parameters: $params,
     );
     return client.send<Campaign, Campaign>($request);
   }
@@ -1544,6 +1566,19 @@ final class _$Walkwingapi extends Walkwingapi {
       {required String? campaignId}) {
     final Uri $url =
         Uri.parse('/api/v1/back-office/campaigns/${campaignId}/campaign-image');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<dynamic, dynamic>($request);
+  }
+
+  @override
+  Future<Response<dynamic>> _apiV1BackOfficeCampaignsCampaignIdBannerImageGet(
+      {required String? campaignId}) {
+    final Uri $url =
+        Uri.parse('/api/v1/back-office/campaigns/${campaignId}/banner-image');
     final Request $request = Request(
       'GET',
       $url,
@@ -1653,6 +1688,22 @@ final class _$Walkwingapi extends Walkwingapi {
 
   @override
   Future<Response<CampaignMission>>
+      _apiV1BackOfficeCampaignsCampaignIdCampaignMissionsCampaignMissionIdGet({
+    required String? campaignId,
+    required String? campaignMissionId,
+  }) {
+    final Uri $url = Uri.parse(
+        '/api/v1/back-office/campaigns/${campaignId}/campaign-missions/${campaignMissionId}');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<CampaignMission, CampaignMission>($request);
+  }
+
+  @override
+  Future<Response<CampaignMission>>
       _apiV1BackOfficeCampaignsCampaignIdCampaignMissionsCampaignMissionIdPut({
     required String? campaignId,
     required String? campaignMissionId,
@@ -1751,6 +1802,19 @@ final class _$Walkwingapi extends Walkwingapi {
       client.baseUrl,
     );
     return client.send<CampaignTicket, CampaignTicket>($request);
+  }
+
+  @override
+  Future<Response<dynamic>> _apiV1BackOfficeCampaignsCampaignIdDashboardGet(
+      {required String? campaignId}) {
+    final Uri $url =
+        Uri.parse('/api/v1/back-office/campaigns/${campaignId}/dashboard');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<dynamic, dynamic>($request);
   }
 
   @override

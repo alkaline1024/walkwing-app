@@ -157,6 +157,54 @@ enum CampaignMissionPublicViewWithProgressStatus {
   const CampaignMissionPublicViewWithProgressStatus(this.value);
 }
 
+enum CampaignPublicViewCampaignType {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('mission_walk')
+  missionWalk('mission_walk'),
+  @JsonValue('trip_walk')
+  tripWalk('trip_walk'),
+  @JsonValue('city_walk')
+  cityWalk('city_walk');
+
+  final String? value;
+
+  const CampaignPublicViewCampaignType(this.value);
+}
+
+enum CampaignPublicViewCompleteCondition {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('all_missions')
+  allMissions('all_missions'),
+  @JsonValue('all_required_missions')
+  allRequiredMissions('all_required_missions'),
+  @JsonValue('minimum_completed_missions')
+  minimumCompletedMissions('minimum_completed_missions');
+
+  final String? value;
+
+  const CampaignPublicViewCompleteCondition(this.value);
+}
+
+enum CampaignPublicViewStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('draft')
+  draft('draft'),
+  @JsonValue('publish')
+  publish('publish'),
+  @JsonValue('disactive')
+  disactive('disactive');
+
+  final String? value;
+
+  const CampaignPublicViewStatus(this.value);
+}
+
 enum CampaignPublicViewWithMetaCampaignType {
   @JsonValue(null)
   swaggerGeneratedUnknown(null),
@@ -379,6 +427,20 @@ enum CreateOrUpdateCampaignUserRoleRoles {
   final String? value;
 
   const CreateOrUpdateCampaignUserRoleRoles(this.value);
+}
+
+enum CreateOrUpdateHighlightHighlightType {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('challenge')
+  challenge('challenge'),
+  @JsonValue('campaign')
+  campaign('campaign');
+
+  final String? value;
+
+  const CreateOrUpdateHighlightHighlightType(this.value);
 }
 
 enum CreateOrUpdateHighlightStatus {
@@ -605,6 +667,20 @@ enum GashaponMachinePublicViewStatus {
   const GashaponMachinePublicViewStatus(this.value);
 }
 
+enum HighlightHighlightType {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('challenge')
+  challenge('challenge'),
+  @JsonValue('campaign')
+  campaign('campaign');
+
+  final String? value;
+
+  const HighlightHighlightType(this.value);
+}
+
 enum HighlightStatus {
   @JsonValue(null)
   swaggerGeneratedUnknown(null),
@@ -619,6 +695,20 @@ enum HighlightStatus {
   final String? value;
 
   const HighlightStatus(this.value);
+}
+
+enum HighlightPublicViewHighlightType {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('challenge')
+  challenge('challenge'),
+  @JsonValue('campaign')
+  campaign('campaign');
+
+  final String? value;
+
+  const HighlightPublicViewHighlightType(this.value);
 }
 
 enum HighlightPublicViewStatus {
@@ -1033,6 +1123,20 @@ enum WalletTransactionTransactionType {
   final String? value;
 
   const WalletTransactionTransactionType(this.value);
+}
+
+enum ApiV1HighlightsGetHighlightType {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('challenge')
+  challenge('challenge'),
+  @JsonValue('campaign')
+  campaign('campaign');
+
+  final String? value;
+
+  const ApiV1HighlightsGetHighlightType(this.value);
 }
 
 enum ApiV1BackOfficeTagsGetTagType {

@@ -118,6 +118,8 @@ class CampaignRepository {
     }
   }
 
+  // ! Mission: QR Scan
+
   Future<Result<void>> submitScanQrMission({
     required String campaignId,
     required String missionId,
@@ -138,9 +140,12 @@ class CampaignRepository {
     if (response.isSuccessful) {
       return const Result.ok(null);
     } else {
-      return Result.error(Exception(response.error ?? 'Failed to submit QR scan'));
+      return Result.error(
+          Exception(response.error ?? 'Failed to submit QR scan'));
     }
   }
+
+  // ! Mission: Question
 
   Future<Result<void>> submitAnswerMission({
     required String campaignId,
@@ -159,6 +164,21 @@ class CampaignRepository {
       return const Result.ok(null);
     } else {
       return Result.error(Exception('Failed to submit question answer'));
+    }
+  }
+
+  // ! Reward: Claim campaign reward
+
+  Future<Result<List<ClaimedCampaignReward>>> claimCampaignReward({
+    required String campaignId,
+  }) async {
+    final response = await _api.apiV1CampaignsCampaignIdClaimRewardsPost(
+        campaignId: campaignId);
+    if (response.isSuccessful && response.body != null) {
+      return Result.ok(response.body!);
+    } else {
+      return Result.error(
+          Exception(response.error ?? 'Failed to claim campaign reward'));
     }
   }
 }
