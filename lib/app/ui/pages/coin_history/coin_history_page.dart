@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -103,10 +105,9 @@ class CoinHistoryPage extends GetView<CoinHistoryController> {
                     padding: const EdgeInsets.only(bottom: 24),
                     children: [
                       // Missed Claims Section
-                      Builder(
-                        builder: (context) {
-                          final claimableDays = controller.claimableMissedDays;
-                          final daysCount = claimableDays.length;
+                      Obx(() {
+                        final claimableDays = controller.claimableMissedDays;
+                        final daysCount = claimableDays.length;
 
                           // Show message if no claimable days
                           if (daysCount == 0) {
@@ -206,28 +207,32 @@ class CoinHistoryPage extends GetView<CoinHistoryController> {
                                   ),
                                 ),
 
-                                ListView.separated(
-                                  shrinkWrap: true,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  itemCount: claimableDays.length,
-                                  separatorBuilder: (context, index) =>
-                                      const SizedBox(height: 4),
-                                  padding:
-                                      const EdgeInsets.fromLTRB(12, 0, 12, 12),
-                                  itemBuilder: (context, index) {
-                                    final item = claimableDays[index];
-                                    return _MissedClaimItemWidget(
-                                      item: item,
-                                      onClaim: () =>
-                                          controller.claimMissedDay(item),
-                                    );
-                                  },
+                                ConstrainedBox(
+                                  constraints: const BoxConstraints(
+                                    maxHeight: 400,
+                                  ),
+                                  child: ListView.separated(
+                                    shrinkWrap: true,
+                                    physics: const ClampingScrollPhysics(),
+                                    itemCount: claimableDays.length,
+                                    separatorBuilder: (context, index) =>
+                                        const SizedBox(height: 4),
+                                    padding:
+                                        const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                                    itemBuilder: (context, index) {
+                                      final item = claimableDays[index];
+                                      return _MissedClaimItemWidget(
+                                        item: item,
+                                        onClaim: () => _claimMissedDay(
+                                            context, l10n, item),
+                                      );
+                                    },
+                                  ),
                                 ),
                               ],
                             ),
                           );
-                        },
-                      ),
+                      }),
 
                       const SizedBox(height: 24),
 
@@ -302,6 +307,69 @@ class CoinHistoryPage extends GetView<CoinHistoryController> {
         ),
       ),
     );
+  }
+
+  // Claim Missed Day Points with Dialog
+  Future<void> _claimMissedDay(
+    BuildContext context,
+    AppLocalizations l10n,
+    StepTransactions day,
+  ) async {
+    // Show loading dialog
+    unawaited(
+      showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (context) => const Center(child: CircularProgressIndicator()),
+      ),
+    );
+
+    try {
+      // Claim the points
+      await controller.claimMissedDay(day);
+
+      if (!context.mounted) return;
+      Navigator.of(context).pop(); // Close loading dialog
+
+      // Check if claim was successful by checking if day is now claimed
+      if (day.claimed) {
+        await Get.defaultDialog(
+          title: l10n.pointsClaimed,
+          barrierDismissible: false,
+          backgroundColor: Theme.of(context).colorScheme.surface,
+          contentPadding: const EdgeInsets.all(16),
+          content: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(l10n.congratulations, style: const TextStyle(fontSize: 16)),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(l10n.youveReceived, style: const TextStyle(fontSize: 16)),
+                  const Text(' '),
+                  Text(
+                    '${formatWalkWingPoint(day.points)} ${l10n.wwCoins}',
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.primary,
+                      fontSize: 16,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          confirm: SubmitButton(
+            title: l10n.close,
+            onPressed: () => Get.back(),
+          ),
+        );
+      }
+    } catch (e) {
+      // Ensure loading dialog is closed even if there's an error
+      if (context.mounted) {
+        Navigator.of(context).pop();
+      }
+    }
   }
 }
 
@@ -407,27 +475,26 @@ class _MissedClaimItemWidget extends StatelessWidget {
             ),
           ),
           if (!isClaimed && canClaim)
-            SizedBox(
-              height: 36,
-              child: ElevatedButton(
-                onPressed: onClaim,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF00E689),
-                  foregroundColor: Colors.black,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                  ),
-                  elevation: 0,
+            ElevatedButton(
+              onPressed: onClaim,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF00E689),
+                foregroundColor: Colors.black,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
                 ),
-                child: Text(
-                  l10n.claim,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                  ),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 10,
+                ),
+                elevation: 0,
+                minimumSize: const Size(0, 36),
+              ),
+              child: Text(
+                l10n.claim,
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
             )
