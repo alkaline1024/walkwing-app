@@ -132,15 +132,25 @@ class AuthRepository {
   }
 
   Result<void> logout() {
-    // Clear stored auth token
-    final result = _getStorageService.saveAccessToken(null);
-    if (result is Error<void>) {
-      logger.e('Failed to clear stored auth token');
+    // Clear stored auth tokens (both access and refresh)
+    final accessResult = _getStorageService.saveAccessToken(null);
+    if (accessResult is Error<void>) {
+      logger.e('Failed to clear stored access token');
     }
+    
+    final refreshResult = _getStorageService.saveRefreshToken(null);
+    if (refreshResult is Error<void>) {
+      logger.e('Failed to clear stored refresh token');
+    }
+    
     _accessToken = null;
     _refreshToken = null;
     _isAuthenticated = false;
-    return result;
+    
+    // Return error if either operation failed
+    if (accessResult is Error<void>) return accessResult;
+    if (refreshResult is Error<void>) return refreshResult;
+    return const Result.ok(null);
   }
 
   Future<Result<void>> register({
