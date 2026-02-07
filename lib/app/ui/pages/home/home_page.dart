@@ -898,8 +898,8 @@ class HomePage extends GetView<HomeController> {
           ],
         ),
         confirm: SubmitButton(
-          title: l10n.backToHomepage,
-          onPressed: () => Get.back(closeOverlays: true),
+          title: l10n.close,
+          onPressed: () => Get.back(),
         ),
       );
     } else if (result is Error<int>) {
