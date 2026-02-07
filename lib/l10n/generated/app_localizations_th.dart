@@ -957,4 +957,175 @@ class AppLocalizationsTh extends AppLocalizations {
   String failedToPurchaseItem(String error) {
     return 'ไม่สามารถซื้อสินค้าได้: $error';
   }
+
+  @override
+  String get backpack => 'กระเป๋า';
+
+  @override
+  String get backpackShopItems => 'ของที่แลกจากร้าน';
+
+  @override
+  String get backpackGashaponRewards => 'ของจากกาชาปอง';
+
+  @override
+  String get backpackSearchHint => 'คุณกำลังมองหาอะไร?';
+
+  @override
+  String get backpackHowItWorks => 'ระบบทำงานยังไง?';
+
+  @override
+  String get backpackRedeemMethod => 'วิธีรับของ';
+
+  @override
+  String get backpackShippingStatus => 'สถานะการจัดส่ง';
+
+  @override
+  String get backpackFilterAll => 'ทั้งหมด';
+
+  @override
+  String get backpackShopTab => 'ของจากร้าน';
+
+  @override
+  String get backpackGashaponTab => 'ของจากกาชา';
+
+  @override
+  String get backpackErrorLoadingItems => 'เกิดข้อผิดพลาดในการโหลดสินค้า';
+
+  @override
+  String get backpackErrorLoadingRewards => 'เกิดข้อผิดพลาดในการโหลดของรางวัล';
+
+  @override
+  String get backpackRetry => 'ลองใหม่';
+
+  @override
+  String get backpackNoItemsFound => 'ไม่พบสินค้า';
+
+  @override
+  String get backpackNoRewardsFound => 'ไม่พบของรางวัล';
+
+  @override
+  String get backpackStatusRedeemed => 'รับของแล้ว';
+
+  @override
+  String get backpackStatusReadyToRedeem => 'พร้อมรับของ';
+
+  @override
+  String get backpackDeliveryShipping => 'จัดส่งถึงที่';
+
+  @override
+  String get backpackDeliveryPickup => 'รับที่จุดแลก';
+
+  @override
+  String backpackPurchasedAt(String date) {
+    return 'แลกเมื่อ: $date';
+  }
+
+  @override
+  String backpackPickupLocation(String location) {
+    return 'จุดรับของ: $location';
+  }
+
+  @override
+  String backpackRedeemedAt(String date) {
+    return 'รับของแล้วเมื่อ $date';
+  }
+
+  @override
+  String get backpackRedeemedLabel => 'รับของแล้ว';
+
+  @override
+  String backpackTrackingNo(String trackingNumber) {
+    return 'Tracking No. $trackingNumber';
+  }
+
+  @override
+  String get backpackEnterAddress => 'กรอกที่อยู่จัดส่ง';
+
+  @override
+  String get backpackRequestToShip => 'ขอจัดส่งของรางวัล';
+
+  @override
+  String get backpackSelfRedeem => 'รับของด้วยตัวเอง';
+
+  @override
+  String get backpackShowQrCode => 'แสดง QR Code รับของ';
+
+  @override
+  String get backpackRedeemCode => 'รหัสรับของ';
+
+  @override
+  String get backpackEnterAddressTitle => 'กรุณากรอกที่อยู่';
+
+  @override
+  String get backpackEnterAddressContent =>
+      'กรุณากรอกที่อยู่จัดส่งก่อนขอจัดส่งของรางวัล';
+
+  @override
+  String get backpackEnterAddressButton => 'กรอกที่อยู่';
+
+  @override
+  String get backpackCancel => 'ยกเลิก';
+
+  @override
+  String get backpackConfirmShipping => 'ยืนยันการจัดส่ง';
+
+  @override
+  String get backpackConfirmShippingContent =>
+      'คุณต้องการขอจัดส่งของรางวัลนี้ใช่หรือไม่?';
+
+  @override
+  String get backpackConfirm => 'ยืนยัน';
+
+  @override
+  String get backpackShippingSuccess => 'ขอจัดส่งสำเร็จ';
+
+  @override
+  String get backpackConfirmRedeem => 'ยืนยันการรับของ';
+
+  @override
+  String get backpackRedeemConditionWarning =>
+      'กรุณาอ่านเงื่อนไขการรับของก่อนดำเนินการ';
+
+  @override
+  String get backpackBackToList => 'กลับหน้ารายการ';
+
+  @override
+  String get backpackUnknownLocation => 'ไม่ระบุสถานที่';
+
+  @override
+  String get backpackShowQrCodeInstruction =>
+      'แสดง QR Code นี้ให้พนักงานเพื่อรับของที่';
+
+  @override
+  String get backpackClose => 'ปิด';
+
+  @override
+  String get backpackFailedToGenerateQr => 'ไม่สามารถสร้าง QR Code ได้';
+
+  @override
+  String get backpackNotAvailable => 'N/A';
+
+  @override
+  String get shippingStatusWaiting => 'รอดำเนินการจัดส่ง';
+
+  @override
+  String get shippingStatusInProgress => 'กำลังจัดส่ง';
+
+  @override
+  String get shippingStatusCompleted => 'จัดส่งสำเร็จ';
+
+  @override
+  String get shippingStatusRequested => 'ขอจัดส่งแล้ว';
+
+  @override
+  String get redeemMethodSelf => 'รับของด้วยตัวเอง';
+
+  @override
+  String get redeemMethodStaff => 'รับของที่พนักงาน';
+
+  @override
+  String get redeemMethodShippable => 'สินค้าจัดส่ง';
+
+  @override
+  String get redeemMethodUnredeemable => 'ไม่สามารถรับได้';
 }

@@ -1304,5 +1304,86 @@
         "example": "Network error"
       }
     }
-  }
+  },
+  "backpack": "背包",
+  "backpackShopItems": "商店兑换物品",
+  "backpackGashaponRewards": "扭蛋奖品",
+  "backpackSearchHint": "你在找什么？",
+  "backpackHowItWorks": "如何使用？",
+  "backpackRedeemMethod": "兑换方式",
+  "backpackShippingStatus": "物流状态",
+  "backpackFilterAll": "全部",
+  "backpackShopTab": "商店物品",
+  "backpackGashaponTab": "扭蛋",
+  "backpackErrorLoadingItems": "加载物品失败",
+  "backpackErrorLoadingRewards": "加载奖品失败",
+  "backpackRetry": "重试",
+  "backpackNoItemsFound": "未找到物品",
+  "backpackNoRewardsFound": "未找到奖品",
+  "backpackStatusRedeemed": "已领取",
+  "backpackStatusReadyToRedeem": "可领取",
+  "backpackDeliveryShipping": "快递配送",
+  "backpackDeliveryPickup": "到店自取",
+  "backpackPurchasedAt": "兑换于: {date}",
+  "@backpackPurchasedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backpackPickupLocation": "领取地点: {location}",
+  "@backpackPickupLocation": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "backpackRedeemedAt": "领取于 {date}",
+  "@backpackRedeemedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backpackRedeemedLabel": "已领取",
+  "backpackTrackingNo": "快递单号 {trackingNumber}",
+  "@backpackTrackingNo": {
+    "placeholders": {
+      "trackingNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "backpackEnterAddress": "填写收货地址",
+  "backpackRequestToShip": "申请配送奖品",
+  "backpackSelfRedeem": "自行领取",
+  "backpackShowQrCode": "显示 QR Code 领取",
+  "backpackRedeemCode": "领取码",
+  "backpackEnterAddressTitle": "请填写地址",
+  "backpackEnterAddressContent": "请先填写收货地址再申请配送奖品",
+  "backpackEnterAddressButton": "填写地址",
+  "backpackCancel": "取消",
+  "backpackConfirmShipping": "确认配送",
+  "backpackConfirmShippingContent": "您确定要申请配送此奖品吗？",
+  "backpackConfirm": "确认",
+  "backpackShippingSuccess": "配送申请成功",
+  "backpackConfirmRedeem": "确认领取",
+  "backpackRedeemConditionWarning": "请在继续之前阅读领取条件。",
+  "backpackBackToList": "返回列表",
+  "backpackUnknownLocation": "未知地点",
+  "backpackShowQrCodeInstruction": "向工作人员出示此 QR Code 以领取奖品",
+  "backpackClose": "关闭",
+  "backpackFailedToGenerateQr": "无法生成 QR Code",
+  "backpackNotAvailable": "N/A",
+  "shippingStatusWaiting": "等待申请配送",
+  "shippingStatusInProgress": "配送中",
+  "shippingStatusCompleted": "配送完成",
+  "shippingStatusRequested": "已申请配送",
+  "redeemMethodSelf": "自行领取",
+  "redeemMethodStaff": "工作人员领取",
+  "redeemMethodShippable": "可配送物品",
+  "redeemMethodUnredeemable": "不可领取"
 }

@@ -1256,5 +1256,86 @@
         "example": "Network error"
       }
     }
-  }
+  },
+  "backpack": "Backpack",
+  "backpackShopItems": "Shop Items",
+  "backpackGashaponRewards": "Gashapon Rewards",
+  "backpackSearchHint": "What are you looking for?",
+  "backpackHowItWorks": "How does this work?",
+  "backpackRedeemMethod": "Redeem Method",
+  "backpackShippingStatus": "Shipping Status",
+  "backpackFilterAll": "All",
+  "backpackShopTab": "Shop Items",
+  "backpackGashaponTab": "Gashapon",
+  "backpackErrorLoadingItems": "Error loading items",
+  "backpackErrorLoadingRewards": "Error loading rewards",
+  "backpackRetry": "Retry",
+  "backpackNoItemsFound": "No items found",
+  "backpackNoRewardsFound": "No rewards found",
+  "backpackStatusRedeemed": "Redeemed",
+  "backpackStatusReadyToRedeem": "Ready to Redeem",
+  "backpackDeliveryShipping": "Shipping",
+  "backpackDeliveryPickup": "Pickup at location",
+  "backpackPurchasedAt": "Purchased: {date}",
+  "@backpackPurchasedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backpackPickupLocation": "Pickup: {location}",
+  "@backpackPickupLocation": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "backpackRedeemedAt": "Redeemed at {date}",
+  "@backpackRedeemedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backpackRedeemedLabel": "Redeemed",
+  "backpackTrackingNo": "Tracking No. {trackingNumber}",
+  "@backpackTrackingNo": {
+    "placeholders": {
+      "trackingNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "backpackEnterAddress": "Enter shipping address",
+  "backpackRequestToShip": "Request to ship reward",
+  "backpackSelfRedeem": "Redeem by yourself",
+  "backpackShowQrCode": "Show QR Code to redeem",
+  "backpackRedeemCode": "Redeem Code",
+  "backpackEnterAddressTitle": "Please enter address",
+  "backpackEnterAddressContent": "Please enter your shipping address before requesting to ship the reward",
+  "backpackEnterAddressButton": "Enter Address",
+  "backpackCancel": "Cancel",
+  "backpackConfirmShipping": "Confirm Shipping",
+  "backpackConfirmShippingContent": "Do you want to request shipping for this reward?",
+  "backpackConfirm": "Confirm",
+  "backpackShippingSuccess": "Shipping request successful",
+  "backpackConfirmRedeem": "Confirm Redemption",
+  "backpackRedeemConditionWarning": "Please read the redemption conditions before proceeding.",
+  "backpackBackToList": "Back to list",
+  "backpackUnknownLocation": "Unknown location",
+  "backpackShowQrCodeInstruction": "Show this QR code to staff to redeem your reward at",
+  "backpackClose": "Close",
+  "backpackFailedToGenerateQr": "Failed to generate QR code",
+  "backpackNotAvailable": "N/A",
+  "shippingStatusWaiting": "Waiting for request to ship",
+  "shippingStatusInProgress": "Shipping In Progress",
+  "shippingStatusCompleted": "Shipping Completed",
+  "shippingStatusRequested": "Shipping Requested",
+  "redeemMethodSelf": "Redeem by yourself",
+  "redeemMethodStaff": "Redeem by staff",
+  "redeemMethodShippable": "Shippable Items",
+  "redeemMethodUnredeemable": "Unredeemable"
 }

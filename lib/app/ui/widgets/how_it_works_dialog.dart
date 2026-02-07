@@ -84,7 +84,7 @@ class HowItWorksDialog extends StatelessWidget {
                 child: Material(
                   color: Colors.transparent,
                   child: InkWell(
-                    onTap: Get.back<void>,
+                    onTap: () => Navigator.of(context).pop(),
                     borderRadius: BorderRadius.circular(14),
                     child: Container(
                       padding: const EdgeInsets.symmetric(

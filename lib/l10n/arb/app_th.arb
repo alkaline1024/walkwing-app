@@ -1276,5 +1276,86 @@
         "example": "Network error"
       }
     }
-  }
+  },
+  "backpack": "กระเป๋า",
+  "backpackShopItems": "ของที่แลกจากร้าน",
+  "backpackGashaponRewards": "ของจากกาชาปอง",
+  "backpackSearchHint": "คุณกำลังมองหาอะไร?",
+  "backpackHowItWorks": "ระบบทำงานยังไง?",
+  "backpackRedeemMethod": "วิธีรับของ",
+  "backpackShippingStatus": "สถานะการจัดส่ง",
+  "backpackFilterAll": "ทั้งหมด",
+  "backpackShopTab": "ของจากร้าน",
+  "backpackGashaponTab": "ของจากกาชา",
+  "backpackErrorLoadingItems": "เกิดข้อผิดพลาดในการโหลดสินค้า",
+  "backpackErrorLoadingRewards": "เกิดข้อผิดพลาดในการโหลดของรางวัล",
+  "backpackRetry": "ลองใหม่",
+  "backpackNoItemsFound": "ไม่พบสินค้า",
+  "backpackNoRewardsFound": "ไม่พบของรางวัล",
+  "backpackStatusRedeemed": "รับของแล้ว",
+  "backpackStatusReadyToRedeem": "พร้อมรับของ",
+  "backpackDeliveryShipping": "จัดส่งถึงที่",
+  "backpackDeliveryPickup": "รับที่จุดแลก",
+  "backpackPurchasedAt": "แลกเมื่อ: {date}",
+  "@backpackPurchasedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backpackPickupLocation": "จุดรับของ: {location}",
+  "@backpackPickupLocation": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "backpackRedeemedAt": "รับของแล้วเมื่อ {date}",
+  "@backpackRedeemedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backpackRedeemedLabel": "รับของแล้ว",
+  "backpackTrackingNo": "Tracking No. {trackingNumber}",
+  "@backpackTrackingNo": {
+    "placeholders": {
+      "trackingNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "backpackEnterAddress": "กรอกที่อยู่จัดส่ง",
+  "backpackRequestToShip": "ขอจัดส่งของรางวัล",
+  "backpackSelfRedeem": "รับของด้วยตัวเอง",
+  "backpackShowQrCode": "แสดง QR Code รับของ",
+  "backpackRedeemCode": "รหัสรับของ",
+  "backpackEnterAddressTitle": "กรุณากรอกที่อยู่",
+  "backpackEnterAddressContent": "กรุณากรอกที่อยู่จัดส่งก่อนขอจัดส่งของรางวัล",
+  "backpackEnterAddressButton": "กรอกที่อยู่",
+  "backpackCancel": "ยกเลิก",
+  "backpackConfirmShipping": "ยืนยันการจัดส่ง",
+  "backpackConfirmShippingContent": "คุณต้องการขอจัดส่งของรางวัลนี้ใช่หรือไม่?",
+  "backpackConfirm": "ยืนยัน",
+  "backpackShippingSuccess": "ขอจัดส่งสำเร็จ",
+  "backpackConfirmRedeem": "ยืนยันการรับของ",
+  "backpackRedeemConditionWarning": "กรุณาอ่านเงื่อนไขการรับของก่อนดำเนินการ",
+  "backpackBackToList": "กลับหน้ารายการ",
+  "backpackUnknownLocation": "ไม่ระบุสถานที่",
+  "backpackShowQrCodeInstruction": "แสดง QR Code นี้ให้พนักงานเพื่อรับของที่",
+  "backpackClose": "ปิด",
+  "backpackFailedToGenerateQr": "ไม่สามารถสร้าง QR Code ได้",
+  "backpackNotAvailable": "N/A",
+  "shippingStatusWaiting": "รอดำเนินการจัดส่ง",
+  "shippingStatusInProgress": "กำลังจัดส่ง",
+  "shippingStatusCompleted": "จัดส่งสำเร็จ",
+  "shippingStatusRequested": "ขอจัดส่งแล้ว",
+  "redeemMethodSelf": "รับของด้วยตัวเอง",
+  "redeemMethodStaff": "รับของที่พนักงาน",
+  "redeemMethodShippable": "สินค้าจัดส่ง",
+  "redeemMethodUnredeemable": "ไม่สามารถรับได้"
 }

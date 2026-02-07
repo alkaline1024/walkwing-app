@@ -16,6 +16,7 @@ import 'package:walkwing/app/ui/widgets/expire_countdown.dart';
 import 'package:walkwing/app/utils/date_utils.dart';
 import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 import 'package:walkwing/app/utils/result.dart';
+import 'package:walkwing/l10n/l10n.dart';
 
 class BackpackItemDetailPage extends GetView<BackpackController> {
   const BackpackItemDetailPage({super.key});
@@ -263,7 +264,7 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
                       'Redeem Method:',
                     ),
                     Text(
-                      item.redeemMethod,
+                      item.localizedRedeemMethod(context.l10n),
                       style: context.theme.textTheme.bodyMedium?.copyWith(
                         color: context.theme.colorScheme.primary,
                         fontWeight: FontWeight.w600,
@@ -280,18 +281,18 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
                         'Shipping Status:',
                       ),
                       Text(
-                        item.shippingStatus,
+                        item.localizedShippingStatus(context.l10n),
                         style: context.theme.textTheme.bodyMedium?.copyWith(
                           fontWeight: FontWeight.w600,
                           color: // Not request to ship yet
                               item.apiModel.shippingInfo == null
                                   ? context.theme.colorScheme.onSurface
                                   // Shipping In Progress
-                                  : item.shippingInfo.status ==
+                                  : item.shippingInfo?.status ==
                                           ShippingInfoStatus.shipped
                                       ? context.theme.colorScheme.secondary
                                       // Shipping Completed
-                                      : (item.shippingInfo.status ==
+                                      : (item.shippingInfo?.status ==
                                               ShippingInfoStatus.received
                                           ? Colors.green
                                           // Shipping Requested
@@ -452,11 +453,11 @@ class BackpackItemDetailPage extends GetView<BackpackController> {
           padding: const EdgeInsets.symmetric(vertical: 6),
           alignment: Alignment.center,
           child: Text(
-            item.shippingStatus,
+            item.localizedShippingStatus(context.l10n),
             style: context.theme.textTheme.titleLarge?.copyWith(
-              color: item.shippingInfo.status == ShippingInfoStatus.shipped
+              color: item.shippingInfo?.status == ShippingInfoStatus.shipped
                   ? context.theme.colorScheme.secondary
-                  : (item.shippingInfo.status == ShippingInfoStatus.received
+                  : (item.shippingInfo?.status == ShippingInfoStatus.received
                       ? Colors.green
                       : context.theme.colorScheme.onSurface),
             ),
