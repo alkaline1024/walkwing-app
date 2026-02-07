@@ -84,6 +84,16 @@ extension ShopModelExtension on ShopModel {
   List<String> get categoryNames =>
       apiModel.categories.map((c) => c.value?.toString() ?? '').toList();
 
+  /// Get provinces from shop location
+  List<String> get provinces {
+    final loc = apiModel.location;
+    if (loc == null) return [];
+    final location = loc is Location
+        ? loc
+        : Location.fromJson(loc as Map<String, dynamic>);
+    return (location.provinces as List?)?.cast<String>() ?? [];
+  }
+
   /// Get status as string (convenience method)
   String get statusName => apiModel.status.value?.toString() ?? '';
 }

@@ -31,6 +31,8 @@ class ShopPage extends GetView<ShopController> {
                         SizedBox(height: 8),
                         _ShopSearchBar(),
                         SizedBox(height: 12),
+                        _ProvinceSelector(),
+                        SizedBox(height: 12),
                         _ShopCategorySelector(),
                         SizedBox(height: 16),
                         _PromoBanner(),
@@ -149,6 +151,126 @@ class _PromoBanner extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _ProvinceSelector extends GetView<ShopController> {
+  const _ProvinceSelector();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Obx(() {
+      final selected = controller.selectedProvince;
+      return InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: () => _showProvinceBottomSheet(context),
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+          decoration: BoxDecoration(
+            color: const Color(0xFF1F292B),
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Row(
+            children: [
+              Icon(
+                LucideIcons.mapPin,
+                color: selected.isEmpty ? Colors.grey[500] : Colors.white,
+                size: 20,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  selected.isEmpty ? l10n.selectLocation : selected,
+                  style: TextStyle(
+                    color:
+                        selected.isEmpty ? Colors.grey[500] : Colors.white,
+                    fontSize: 14,
+                  ),
+                ),
+              ),
+              if (selected.isNotEmpty)
+                GestureDetector(
+                  onTap: () => controller.selectedProvince = '',
+                  child: Icon(
+                    LucideIcons.x,
+                    color: Colors.grey[500],
+                    size: 18,
+                  ),
+                ),
+            ],
+          ),
+        ),
+      );
+    });
+  }
+
+  void _showProvinceBottomSheet(BuildContext context) {
+    final l10n = context.l10n;
+    final provinces = controller.availableProvinces;
+    if (provinces.isEmpty) return;
+
+    Get.bottomSheet(
+      Container(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.of(context).size.height * 0.5,
+        ),
+        decoration: const BoxDecoration(
+          color: Color(0xFF1A2324),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(height: 12),
+            Container(
+              width: 40,
+              height: 4,
+              decoration: BoxDecoration(
+                color: Colors.grey[600],
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Text(
+                l10n.selectLocation,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+            Flexible(
+              child: ListView.builder(
+                shrinkWrap: true,
+                itemCount: provinces.length,
+                itemBuilder: (ctx, index) {
+                  final province = provinces[index];
+                  return ListTile(
+                    leading: const Icon(
+                      LucideIcons.mapPin,
+                      color: Colors.white,
+                      size: 18,
+                    ),
+                    title: Text(
+                      province,
+                      style: const TextStyle(color: Colors.white),
+                    ),
+                    onTap: () {
+                      controller.selectedProvince = province;
+                      Navigator.of(ctx).pop();
+                    },
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

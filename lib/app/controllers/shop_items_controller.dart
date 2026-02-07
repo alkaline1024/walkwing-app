@@ -113,6 +113,8 @@ class ShopItemsController extends GetxController {
         userCarbonBalance.value = double.parse(
           (userCarbonBalance.value - item.carbonPrice).toStringAsFixed(2),
         );
+        // Reload shop items to get updated stock count
+        await loadShopItems();
         return const Result.ok(true);
       case Error():
         error.value = result.error.toString();

@@ -396,27 +396,30 @@ class _ShopSearchBar extends GetView<ShopItemsController> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return TextField(
-      onChanged: (value) => controller.selectedCategoryIndex = value,
-      decoration: InputDecoration(
-        hintText: l10n.whatAreYouLookingFor,
-        hintStyle: const TextStyle(color: Colors.white54, fontSize: 14),
-        prefixIcon: const Icon(LucideIcons.search, color: Colors.white54),
-        filled: true,
-        fillColor: const Color(0xFF1F292B),
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide.none,
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide.none,
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: Color(0xFF01DF71)),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: TextField(
+        onChanged: (value) => controller.selectedCategoryIndex = value,
+        decoration: InputDecoration(
+          hintText: l10n.whatAreYouLookingFor,
+          hintStyle: const TextStyle(color: Colors.white54, fontSize: 14),
+          prefixIcon: const Icon(LucideIcons.search, color: Colors.white54),
+          filled: true,
+          fillColor: const Color(0xFF1F292B),
+          contentPadding:
+              const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(14),
+            borderSide: BorderSide.none,
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(14),
+            borderSide: BorderSide.none,
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(14),
+            borderSide: const BorderSide(color: Color(0xFF01DF71)),
+          ),
         ),
       ),
     );
@@ -472,8 +475,8 @@ class _ShopItemsSliverGrid extends GetView<ShopItemsController> {
       return SliverGrid(
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 2,
-          mainAxisSpacing: 16,
-          crossAxisSpacing: 16,
+          mainAxisSpacing: 12,
+          crossAxisSpacing: 12,
           childAspectRatio: 0.65,
         ),
         delegate: SliverChildBuilderDelegate(
@@ -512,7 +515,6 @@ class _ShopItemCard extends StatelessWidget {
         balanceCarbonAfterPurchase: balanceCarbonAfter,
         canAfford: canAfford,
         onConfirm: () {
-          Get.back();
           controller.purchaseItem(item).then((result) {
             switch (result) {
               case Ok():
@@ -522,7 +524,6 @@ class _ShopItemCard extends StatelessWidget {
             }
           });
         },
-        onCancel: () => Get.back(),
       ),
     );
   }
@@ -531,7 +532,6 @@ class _ShopItemCard extends StatelessWidget {
     Get.dialog(
       _PurchaseSuccessDialog(
         item: item,
-        onDone: () => Get.back(),
       ),
       barrierDismissible: false,
     );
@@ -540,15 +540,17 @@ class _ShopItemCard extends StatelessWidget {
   void _showErrorDialog(String error) {
     final l10n = Get.context!.l10n;
     Get.dialog(
-      AlertDialog(
-        title: Text(l10n.error),
-        content: Text(l10n.failedToPurchaseItem(error)),
-        actions: [
-          TextButton(
-            onPressed: () => Get.back<void>(),
-            child: const Text('OK'),
-          ),
-        ],
+      Builder(
+        builder: (context) => AlertDialog(
+          title: Text(l10n.error),
+          content: Text(l10n.failedToPurchaseItem(error)),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Text('OK'),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -565,12 +567,16 @@ class _ShopItemCard extends StatelessWidget {
           // Circular image
           Expanded(
             flex: 3,
-            child: ClipRRect(
-              borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(16),
-                topRight: Radius.circular(16),
-              ),
-              child: _buildImageWidget(),
+            child: Stack(
+              children: [
+                ClipRRect(
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(16),
+                    topRight: Radius.circular(16),
+                  ),
+                  child: _buildImageWidget(),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 8),
@@ -625,9 +631,10 @@ class _ShopItemCard extends StatelessWidget {
           // Buy button
           const SizedBox(height: 4),
           Padding(
-            padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+            padding: const EdgeInsets.fromLTRB(4, 0, 4, 4),
             child: SizedBox(
               width: double.infinity,
+              height: 36,
               child: ElevatedButton(
                 onPressed: _showPurchaseDialog,
                 style: ElevatedButton.styleFrom(
@@ -649,6 +656,7 @@ class _ShopItemCard extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 8),
         ],
       ),
     );
@@ -778,7 +786,6 @@ class _ConfirmPurchaseDialog extends StatelessWidget {
     required this.balanceCarbonAfterPurchase,
     required this.canAfford,
     required this.onConfirm,
-    required this.onCancel,
   });
 
   final ShopItemModel item;
@@ -788,7 +795,6 @@ class _ConfirmPurchaseDialog extends StatelessWidget {
   final double balanceCarbonAfterPurchase;
   final bool canAfford;
   final VoidCallback onConfirm;
-  final VoidCallback onCancel;
 
   bool get isCarbonPrice => item.carbonPrice > 0;
   bool get isWWPrice => item.price > 0;
@@ -816,7 +822,7 @@ class _ConfirmPurchaseDialog extends StatelessWidget {
                   ),
                 ),
                 GestureDetector(
-                  onTap: onCancel,
+                  onTap: () => Navigator.of(context).pop(),
                   child: const Icon(
                     LucideIcons.x,
                     color: Colors.white54,
@@ -941,7 +947,7 @@ class _ConfirmPurchaseDialog extends StatelessWidget {
                     isHighlighted: true,
                   ),
                   _buildPriceRow(
-                    context.l10n.balanceCarbonAfterPurchase,
+                    context.l10n.balanceAfterPurchase,
                     balanceCarbonAfterPurchase.toStringAsFixed(1),
                     'CC',
                     isHighlighted: true,
@@ -955,12 +961,12 @@ class _ConfirmPurchaseDialog extends StatelessWidget {
               children: [
                 Expanded(
                   child: OutlinedButton(
-                    onPressed: onCancel,
+                    onPressed: () => Navigator.of(context).pop(),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: Colors.white,
                       side: const BorderSide(color: Colors.white24),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(24),
+                        borderRadius: BorderRadius.circular(14),
                       ),
                       padding: const EdgeInsets.symmetric(vertical: 12),
                     ),
@@ -976,14 +982,19 @@ class _ConfirmPurchaseDialog extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: ElevatedButton(
-                    onPressed: canAfford ? onConfirm : null,
+                    onPressed: canAfford
+                        ? () {
+                            Navigator.of(context).pop();
+                            onConfirm();
+                          }
+                        : null,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFF01DF71),
                       foregroundColor: Colors.black,
                       disabledBackgroundColor: Colors.grey[700],
                       disabledForegroundColor: Colors.grey[400],
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(24),
+                        borderRadius: BorderRadius.circular(14),
                       ),
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       elevation: 0,
@@ -1086,11 +1097,9 @@ class _ConfirmPurchaseDialog extends StatelessWidget {
 class _PurchaseSuccessDialog extends StatelessWidget {
   const _PurchaseSuccessDialog({
     required this.item,
-    required this.onDone,
   });
 
   final ShopItemModel item;
-  final VoidCallback onDone;
 
   @override
   Widget build(BuildContext context) {
@@ -1125,7 +1134,7 @@ class _PurchaseSuccessDialog extends StatelessWidget {
                   ],
                 ),
                 GestureDetector(
-                  onTap: onDone,
+                  onTap: () => Navigator.of(context).pop(),
                   child: const Icon(
                     LucideIcons.x,
                     color: Colors.white54,
@@ -1266,12 +1275,12 @@ class _PurchaseSuccessDialog extends StatelessWidget {
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
-                onPressed: onDone,
+                onPressed: () => Navigator.of(context).pop(),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF01DF71),
                   foregroundColor: Colors.black,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(24),
+                    borderRadius: BorderRadius.circular(14),
                   ),
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   elevation: 0,
