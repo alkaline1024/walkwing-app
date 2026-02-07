@@ -7,6 +7,7 @@ class AutoCarousel extends StatefulWidget {
   final double height;
   final bool showIndicator;
   final bool infiniteScroll;
+  final EdgeInsets itemPadding;
 
   const AutoCarousel({
     super.key,
@@ -14,6 +15,7 @@ class AutoCarousel extends StatefulWidget {
     this.height = 180,
     this.showIndicator = false,
     this.infiniteScroll = false,
+    this.itemPadding = const EdgeInsets.only(left: 16, right: 6),
   });
 
   @override
@@ -29,7 +31,7 @@ class _AutoCarouselState extends State<AutoCarousel> {
   void initState() {
     super.initState();
     _controller = PageController(
-      viewportFraction: 0.85,
+      viewportFraction: 1.0,
     );
     // Only start auto-scroll timer if there are more than 1 item
     if (widget.items.length > 1) {
@@ -69,7 +71,7 @@ class _AutoCarouselState extends State<AutoCarousel> {
           SizedBox(
             height: widget.height,
             child: Padding(
-              padding: const EdgeInsets.only(left: 16, right: 6),
+              padding: widget.itemPadding,
               child: widget.items.first,
             ),
           ),
@@ -93,10 +95,7 @@ class _AutoCarouselState extends State<AutoCarousel> {
             },
             itemBuilder: (_, i) {
               return Padding(
-                padding: const EdgeInsets.only(
-                  left: 16,
-                  right: 6,
-                ),
+                padding: widget.itemPadding,
                 child: widget.items[i],
               );
             },

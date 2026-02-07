@@ -101,11 +101,9 @@ class _BannerCarouselState extends State<BannerCarousel> {
 
   Widget _buildSingleBanner(api.Banner banner) {
     final theme = Theme.of(context);
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 4),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(widget.borderRadius),
-        child: InkWell(
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(widget.borderRadius),
+      child: InkWell(
           onTap: () => _onBannerTap(banner),
           child: Container(
             width: double.infinity,
@@ -195,7 +193,6 @@ class _BannerCarouselState extends State<BannerCarousel> {
             ),
           ),
         ),
-      ),
     );
   }
 

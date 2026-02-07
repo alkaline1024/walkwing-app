@@ -521,10 +521,15 @@ class HomePage extends GetView<HomeController> {
                                     ),
                                   ),
                                   const SizedBox(height: 16),
-                                  AutoCarousel(
-                                    height: 160,
-                                    items:
-                                        controller.campaignHighlights.map((h) {
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 16,
+                                    ),
+                                    child: AutoCarousel(
+                                      height: 160,
+                                      itemPadding: EdgeInsets.zero,
+                                      items:
+                                          controller.campaignHighlights.map((h) {
                                       return HoverZoomCard(
                                         onTap: () => _navigateToHighlight(h),
                                         imageUrl:
@@ -587,6 +592,7 @@ class HomePage extends GetView<HomeController> {
                                     showIndicator: true,
                                     infiniteScroll: true,
                                   ),
+                                  ),
                                 ],
                               );
                             }),
@@ -596,7 +602,7 @@ class HomePage extends GetView<HomeController> {
                             Obx(() {
                               if (controller.bannersLoading.value) {
                                 return const SizedBox(
-                                  height: 140,
+                                  height: 120,
                                   child: Center(
                                     child: CircularProgressIndicator(
                                       strokeWidth: 2,
@@ -609,16 +615,16 @@ class HomePage extends GetView<HomeController> {
                                 return const SizedBox.shrink();
                               }
 
-                              return Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 16,
-                                ),
-                                child: BannerCarousel(
-                                  banners: controller.banners,
-                                  height: 140,
-                                  borderRadius: 20,
-                                ),
-                              );
+                            return Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                              ),
+                              child: BannerCarousel(
+                                banners: controller.banners,
+                                height: 120,
+                                borderRadius: 20,
+                              ),
+                            );
                             }),
                             const SizedBox(height: 24),
 
