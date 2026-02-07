@@ -86,34 +86,36 @@ class BackpackPage extends GetView<BackpackController> {
               const SizedBox(height: 12),
 
               // Search bar
-              Container(
-                decoration: BoxDecoration(
-                  border: Border.all(color: Colors.white),
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                child: Row(
-                  children: [
-                    const SizedBox(width: 12),
-                    const Icon(
-                      LucideIcons.search,
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: TextField(
-                        onChanged: (value) =>
-                            controller.searchQuery.value = value,
-                        style: context.theme.textTheme.bodyMedium,
-                        decoration: InputDecoration(
-                          hintText: context.l10n.backpackSearchHint,
-                          hintStyle: context.theme.textTheme.bodyMedium,
-                          border: InputBorder.none,
-                          contentPadding:
-                              const EdgeInsets.symmetric(vertical: 8),
-                          isDense: true,
-                        ),
-                      ),
-                    ),
-                  ],
+              TextField(
+                onChanged: (value) =>
+                    controller.searchQuery.value = value,
+                style: context.theme.textTheme.bodyMedium,
+                decoration: InputDecoration(
+                  hintText: context.l10n.backpackSearchHint,
+                  hintStyle: TextStyle(
+                    color: Colors.grey[500],
+                    fontSize: 14,
+                  ),
+                  prefixIcon: Icon(
+                    LucideIcons.search,
+                    color: Colors.grey[500],
+                  ),
+                  filled: true,
+                  fillColor: const Color(0xFF1F292B),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: BorderSide.none,
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: BorderSide.none,
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: BorderSide.none,
+                  ),
+                  contentPadding:
+                      const EdgeInsets.symmetric(vertical: 16),
                 ),
               ),
 
@@ -322,22 +324,22 @@ class BackpackPage extends GetView<BackpackController> {
     required bool isHasAllSelection,
   }) {
     return Container(
-      height: 40,
+      height: 48,
       decoration: BoxDecoration(
-        border: Border.all(color: Colors.white),
-        borderRadius: BorderRadius.circular(4),
+        color: const Color(0xFF1F292B),
+        borderRadius: BorderRadius.circular(14),
       ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<String>(
           value: value.isEmpty ? null : value,
           hint: Text(
             hint,
-            style: context.theme.textTheme.bodyMedium,
+            style: TextStyle(color: Colors.grey[500], fontSize: 14),
           ),
           style: context.theme.textTheme.bodyMedium,
           dropdownColor: context.theme.colorScheme.surface,
           isExpanded: true,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 16),
           items: [
             if (isHasAllSelection)
               DropdownMenuItem<String>(

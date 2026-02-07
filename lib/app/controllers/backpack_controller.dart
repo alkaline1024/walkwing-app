@@ -636,6 +636,11 @@ class BackpackController extends GetxController {
     // Clear filters
     clearFilters();
 
+    // Force recalculate filtered items for the new tab,
+    // since clearFilters() may not trigger everAll listener
+    // if values were already empty from a previous tab switch.
+    _updateFilteredItems();
+
     // Load items based on selected type
     if (itemType == 'Shop Item') {
       if (shopItems.isEmpty) {
