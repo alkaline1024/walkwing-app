@@ -3,9 +3,9 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/home_controller.dart';
+import 'package:walkwing/app/data/models/campaign_models.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/theme/new_theme.dart';
@@ -544,7 +544,7 @@ class HomePage extends GetView<HomeController> {
                                       items:
                                           controller.campaignHighlights.map((h) {
                                       return HoverZoomCard(
-                                        onTap: () => _navigateToHighlight(h),
+                                        onTap: () => _navigateToCampaignHighlight(h),
                                         imageUrl:
                                             ApiUrlHelper.getHighlightImageUrl(
                                                 h.id),
@@ -726,7 +726,7 @@ class HomePage extends GetView<HomeController> {
                                       final h =
                                           controller.challengeHighlights[index];
                                       return HoverBorderCard(
-                                        onTap: () => _navigateToHighlight(h),
+                                        onTap: () => _navigateToChallengeHighlight(h),
                                         borderColor: colorScheme.primary,
                                         child: Container(
                                           decoration: BoxDecoration(
@@ -925,17 +925,51 @@ class HomePage extends GetView<HomeController> {
     }
   }
 
-  void _navigateToHighlight(HighlightPublicView highlight) {
-    // Navigate based on highlight type and link
-    if (highlight.link.isNotEmpty) {
-      // Use the link from highlight
-      Get.toNamed(highlight.link);
-    } else if (highlight.highlightType == 'challenge' &&
-        highlight.challenge != null) {
-      // Navigate to challenge detail
+  void _navigateToChallengeHighlight(HighlightPublicView highlight) {
+    if (highlight.challenge == null) {
       Get.toNamed(AppRoutes.CHALLENGE);
-    } else if (highlight.highlightType == 'campaign') {
-      // Navigate to campaign
+      return;
+    }
+
+    try {
+      final challengeData = highlight.challenge as Map<String, dynamic>;
+      final challengeId = challengeData['id'] as String?;
+      if (challengeId != null) {
+        Get.toNamed(
+          AppRoutes.CHALLENGE_DETAIL,
+          arguments: {
+            'challengeId': challengeId,
+            'isNavigatedFromChallengeListPage': false,
+            'isClaimRewardsAndViewResultsClicked': false,
+          },
+        );
+      } else {
+        Get.toNamed(AppRoutes.CHALLENGE);
+      }
+    } catch (e) {
+      logger.e('Error navigating to challenge from highlight', error: e);
+      Get.toNamed(AppRoutes.CHALLENGE);
+    }
+  }
+
+  void _navigateToCampaignHighlight(HighlightPublicView highlight) {
+    if (highlight.campaign == null) {
+      Get.toNamed(AppRoutes.CAMPAIGN);
+      return;
+    }
+
+    // TODO: Refactor to send only campaign ID instead of full CampaignModel
+    // This requires updating CampaignDetailPage to accept String ID and fetch data internally
+    try {
+      final campaignData = highlight.campaign as Map<String, dynamic>;
+      final campaignView = CampaignPublicViewWithMeta.fromJson(campaignData);
+      final campaignModel = CampaignModel.withImageUrl(
+        campaignView,
+        ApiUrlHelper.getCampaignImageUrl(campaignView.id),
+      );
+      Get.toNamed(AppRoutes.CAMPAIGN_DETAIL, arguments: campaignModel);
+    } catch (e) {
+      logger.e('Error navigating to campaign from highlight', error: e);
       Get.toNamed(AppRoutes.CAMPAIGN);
     }
   }
