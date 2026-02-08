@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:walkwing/app/controllers/home_controller.dart';
 import 'package:walkwing/app/data/models/backpack_models.dart';
 import 'package:walkwing/app/data/repositories/backpack_repository.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
@@ -28,6 +29,8 @@ class BackpackController extends GetxController {
       <BackpackGashaponRewardModel>[].obs;
   final Rxn<RequestToScanResponseModel> requestToScanResponse =
       Rxn<RequestToScanResponseModel>();
+  final Rxn<BackpackGashaponRewardModel> selectedReward =
+      Rxn<BackpackGashaponRewardModel>();
   final RxBool isLoading = false.obs;
   final RxBool isRequestingToScan = false.obs;
   final RxString error = ''.obs;
@@ -350,8 +353,10 @@ class BackpackController extends GetxController {
           }
           logger.d('Successfully requested to redeem item: $itemId');
 
-          // Refresh Backpack Item Detail Page
-          refreshBackpackItemDetailPage(result.value);
+          // Refresh home page data
+          if (Get.isRegistered<HomeController>()) {
+            await Get.find<HomeController>().fetchAll();
+          }
 
         case Error():
           error.value = result.error.toString();
@@ -622,11 +627,7 @@ class BackpackController extends GetxController {
   void refreshBackpackRewardDetailPage(
     BackpackGashaponRewardModel reward,
   ) {
-    Get.offNamed(
-      AppRoutes.BACKPACK_REWARD_DETAIL,
-      arguments: reward,
-      preventDuplicates: false,
-    );
+    selectedReward.value = reward;
   }
 
   Future<void> onItemTypeSelect(String itemType) async {
@@ -634,6 +635,11 @@ class BackpackController extends GetxController {
 
     // Clear filters
     clearFilters();
+
+    // Force recalculate filtered items for the new tab,
+    // since clearFilters() may not trigger everAll listener
+    // if values were already empty from a previous tab switch.
+    _updateFilteredItems();
 
     // Load items based on selected type
     if (itemType == 'Shop Item') {

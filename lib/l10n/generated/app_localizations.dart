@@ -1953,6 +1953,324 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Failed to purchase item: {error}'**
   String failedToPurchaseItem(String error);
+
+  /// No description provided for @backpack.
+  ///
+  /// In en, this message translates to:
+  /// **'Backpack'**
+  String get backpack;
+
+  /// No description provided for @backpackShopItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop Items'**
+  String get backpackShopItems;
+
+  /// No description provided for @backpackGashaponRewards.
+  ///
+  /// In en, this message translates to:
+  /// **'Gashapon Rewards'**
+  String get backpackGashaponRewards;
+
+  /// No description provided for @backpackSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you looking for?'**
+  String get backpackSearchHint;
+
+  /// No description provided for @backpackHowItWorks.
+  ///
+  /// In en, this message translates to:
+  /// **'How does this work?'**
+  String get backpackHowItWorks;
+
+  /// No description provided for @backpackRedeemMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeem Method'**
+  String get backpackRedeemMethod;
+
+  /// No description provided for @backpackShippingStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipping Status'**
+  String get backpackShippingStatus;
+
+  /// No description provided for @backpackFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get backpackFilterAll;
+
+  /// No description provided for @backpackShopTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop Items'**
+  String get backpackShopTab;
+
+  /// No description provided for @backpackGashaponTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Gashapon'**
+  String get backpackGashaponTab;
+
+  /// No description provided for @backpackErrorLoadingItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading items'**
+  String get backpackErrorLoadingItems;
+
+  /// No description provided for @backpackErrorLoadingRewards.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading rewards'**
+  String get backpackErrorLoadingRewards;
+
+  /// No description provided for @backpackRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get backpackRetry;
+
+  /// No description provided for @backpackNoItemsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No items found'**
+  String get backpackNoItemsFound;
+
+  /// No description provided for @backpackNoRewardsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No rewards found'**
+  String get backpackNoRewardsFound;
+
+  /// No description provided for @backpackStatusRedeemed.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeemed'**
+  String get backpackStatusRedeemed;
+
+  /// No description provided for @backpackStatusReadyToRedeem.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to Redeem'**
+  String get backpackStatusReadyToRedeem;
+
+  /// No description provided for @backpackDeliveryShipping.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipping'**
+  String get backpackDeliveryShipping;
+
+  /// No description provided for @backpackDeliveryPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup at location'**
+  String get backpackDeliveryPickup;
+
+  /// No description provided for @backpackPurchasedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchased: {date}'**
+  String backpackPurchasedAt(String date);
+
+  /// No description provided for @backpackPickupLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup: {location}'**
+  String backpackPickupLocation(String location);
+
+  /// No description provided for @backpackRedeemedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeemed at {date}'**
+  String backpackRedeemedAt(String date);
+
+  /// No description provided for @backpackRedeemedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeemed'**
+  String get backpackRedeemedLabel;
+
+  /// No description provided for @backpackTrackingNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking No. {trackingNumber}'**
+  String backpackTrackingNo(String trackingNumber);
+
+  /// No description provided for @backpackEnterAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter shipping address'**
+  String get backpackEnterAddress;
+
+  /// No description provided for @backpackRequestToShip.
+  ///
+  /// In en, this message translates to:
+  /// **'Request to ship reward'**
+  String get backpackRequestToShip;
+
+  /// No description provided for @backpackSelfRedeem.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeem by yourself'**
+  String get backpackSelfRedeem;
+
+  /// No description provided for @backpackShowQrCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Show QR Code to redeem'**
+  String get backpackShowQrCode;
+
+  /// No description provided for @backpackRedeemCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeem Code'**
+  String get backpackRedeemCode;
+
+  /// No description provided for @backpackEnterAddressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter address'**
+  String get backpackEnterAddressTitle;
+
+  /// No description provided for @backpackEnterAddressContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your shipping address before requesting to ship the reward'**
+  String get backpackEnterAddressContent;
+
+  /// No description provided for @backpackEnterAddressButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Address'**
+  String get backpackEnterAddressButton;
+
+  /// No description provided for @backpackCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get backpackCancel;
+
+  /// No description provided for @backpackConfirmShipping.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Shipping'**
+  String get backpackConfirmShipping;
+
+  /// No description provided for @backpackConfirmShippingContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to request shipping for this reward?'**
+  String get backpackConfirmShippingContent;
+
+  /// No description provided for @backpackConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get backpackConfirm;
+
+  /// No description provided for @backpackShippingSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipping request successful'**
+  String get backpackShippingSuccess;
+
+  /// No description provided for @backpackConfirmRedeem.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Redemption'**
+  String get backpackConfirmRedeem;
+
+  /// No description provided for @backpackRedeemConditionWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Please read the redemption conditions before proceeding.'**
+  String get backpackRedeemConditionWarning;
+
+  /// No description provided for @backpackBackToList.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to list'**
+  String get backpackBackToList;
+
+  /// No description provided for @backpackUnknownLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown location'**
+  String get backpackUnknownLocation;
+
+  /// No description provided for @backpackShowQrCodeInstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Show this QR code to staff to redeem your reward at'**
+  String get backpackShowQrCodeInstruction;
+
+  /// No description provided for @backpackClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get backpackClose;
+
+  /// No description provided for @backpackFailedToGenerateQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to generate QR code'**
+  String get backpackFailedToGenerateQr;
+
+  /// No description provided for @backpackNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'N/A'**
+  String get backpackNotAvailable;
+
+  /// No description provided for @shippingStatusWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for request to ship'**
+  String get shippingStatusWaiting;
+
+  /// No description provided for @shippingStatusInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipping In Progress'**
+  String get shippingStatusInProgress;
+
+  /// No description provided for @shippingStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipping Completed'**
+  String get shippingStatusCompleted;
+
+  /// No description provided for @shippingStatusRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipping Requested'**
+  String get shippingStatusRequested;
+
+  /// No description provided for @redeemMethodSelf.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeem by yourself'**
+  String get redeemMethodSelf;
+
+  /// No description provided for @redeemMethodStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeem by staff'**
+  String get redeemMethodStaff;
+
+  /// No description provided for @redeemMethodShippable.
+  ///
+  /// In en, this message translates to:
+  /// **'Shippable Items'**
+  String get redeemMethodShippable;
+
+  /// No description provided for @redeemMethodUnredeemable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unredeemable'**
+  String get redeemMethodUnredeemable;
 }
 
 class _AppLocalizationsDelegate

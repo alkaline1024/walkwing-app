@@ -375,7 +375,7 @@ class _MenuModalState extends State<MenuModal> {
               ),
               padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
             ),
-            onPressed: Get.back<void>,
+            onPressed: () {},
             child: Text(
               context.l10n.cancel,
               style: TextStyle(color: Theme.of(context).colorScheme.onSurface),

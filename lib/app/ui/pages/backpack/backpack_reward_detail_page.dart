@@ -13,47 +13,56 @@ import 'package:walkwing/app/ui/widgets/expire_countdown.dart';
 import 'package:walkwing/app/utils/date_utils.dart';
 import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 import 'package:walkwing/app/utils/result.dart';
+import 'package:walkwing/l10n/l10n.dart';
 
 class BackpackRewardDetailPage extends GetView<BackpackController> {
   const BackpackRewardDetailPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final reward = Get.arguments as BackpackGashaponRewardModel?;
+    // Initialize selectedReward from navigation arguments
+    final arg = Get.arguments as BackpackGashaponRewardModel?;
+    if (arg != null) {
+      controller.selectedReward.value = arg;
+    }
 
     return MainLayout(
       title: 'Item Detail',
-      child: reward == null
-          ? const Center(
-              child: Text(
-                'Item not found',
-                style: TextStyle(color: Colors.white),
-              ),
-            )
-          : Column(
-              children: [
-                // Scrollable Content
-                Expanded(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        // Item Image
-                        _buildRewardImage(context, reward),
-
-                        // Item Details
-                        _buildItemDetails(context, reward),
-
-                        // Add some bottom padding
-                        const SizedBox(height: 16),
-                      ],
-                    ),
-                  ),
-                ),
-
-                // Redeem Bar (fixed at bottom)
-                _buildRedeemBar(context, reward),
-              ],
+      child: Obx(() {
+        final reward = controller.selectedReward.value;
+        if (reward == null) {
+          return const Center(
+            child: Text(
+              'Item not found',
+              style: TextStyle(color: Colors.white),
             ),
+          );
+        }
+        return Column(
+          children: [
+            // Scrollable Content
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    // Item Image
+                    _buildRewardImage(context, reward),
+
+                    // Item Details
+                    _buildItemDetails(context, reward),
+
+                    // Add some bottom padding
+                    const SizedBox(height: 16),
+                  ],
+                ),
+              ),
+            ),
+
+            // Redeem Bar (fixed at bottom)
+            _buildRedeemBar(context, reward),
+          ],
+        );
+      }),
     );
   }
 
@@ -264,7 +273,7 @@ class BackpackRewardDetailPage extends GetView<BackpackController> {
                       'Redeem Method:',
                     ),
                     Text(
-                      reward.redeemMethod,
+                      reward.localizedRedeemMethod(context.l10n),
                       style: context.theme.textTheme.bodyMedium?.copyWith(
                         color: context.theme.colorScheme.primary,
                         fontWeight: FontWeight.w600,
@@ -281,18 +290,18 @@ class BackpackRewardDetailPage extends GetView<BackpackController> {
                         'Shipping Status:',
                       ),
                       Text(
-                        reward.shippingStatus,
+                        reward.localizedShippingStatus(context.l10n),
                         style: context.theme.textTheme.bodyMedium?.copyWith(
                           fontWeight: FontWeight.w600,
                           color: // Not request to ship yet
                               reward.apiModel.shippingInfo == null
                                   ? context.theme.colorScheme.onSurface
                                   // Shipping In Progress
-                                  : reward.shippingInfo.status ==
+                                  : reward.shippingInfo?.status ==
                                           ShippingInfoStatus.shipped
                                       ? context.theme.colorScheme.secondary
                                       // Shipping Completed
-                                      : (reward.shippingInfo.status ==
+                                      : (reward.shippingInfo?.status ==
                                               ShippingInfoStatus.received
                                           ? Colors.green
                                           // Shipping Requested
@@ -454,11 +463,11 @@ class BackpackRewardDetailPage extends GetView<BackpackController> {
           padding: const EdgeInsets.symmetric(vertical: 6),
           alignment: Alignment.center,
           child: Text(
-            reward.shippingStatus,
+            reward.localizedShippingStatus(context.l10n),
             style: context.theme.textTheme.titleLarge?.copyWith(
-              color: reward.shippingInfo.status == ShippingInfoStatus.shipped
+              color: reward.shippingInfo?.status == ShippingInfoStatus.shipped
                   ? context.theme.colorScheme.secondary
-                  : (reward.shippingInfo.status == ShippingInfoStatus.received
+                  : (reward.shippingInfo?.status == ShippingInfoStatus.received
                       ? Colors.green
                       : context.theme.colorScheme.onSurface),
             ),

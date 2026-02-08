@@ -981,4 +981,175 @@ class AppLocalizationsEn extends AppLocalizations {
   String failedToPurchaseItem(String error) {
     return 'Failed to purchase item: $error';
   }
+
+  @override
+  String get backpack => 'Backpack';
+
+  @override
+  String get backpackShopItems => 'Shop Items';
+
+  @override
+  String get backpackGashaponRewards => 'Gashapon Rewards';
+
+  @override
+  String get backpackSearchHint => 'What are you looking for?';
+
+  @override
+  String get backpackHowItWorks => 'How does this work?';
+
+  @override
+  String get backpackRedeemMethod => 'Redeem Method';
+
+  @override
+  String get backpackShippingStatus => 'Shipping Status';
+
+  @override
+  String get backpackFilterAll => 'All';
+
+  @override
+  String get backpackShopTab => 'Shop Items';
+
+  @override
+  String get backpackGashaponTab => 'Gashapon';
+
+  @override
+  String get backpackErrorLoadingItems => 'Error loading items';
+
+  @override
+  String get backpackErrorLoadingRewards => 'Error loading rewards';
+
+  @override
+  String get backpackRetry => 'Retry';
+
+  @override
+  String get backpackNoItemsFound => 'No items found';
+
+  @override
+  String get backpackNoRewardsFound => 'No rewards found';
+
+  @override
+  String get backpackStatusRedeemed => 'Redeemed';
+
+  @override
+  String get backpackStatusReadyToRedeem => 'Ready to Redeem';
+
+  @override
+  String get backpackDeliveryShipping => 'Shipping';
+
+  @override
+  String get backpackDeliveryPickup => 'Pickup at location';
+
+  @override
+  String backpackPurchasedAt(String date) {
+    return 'Purchased: $date';
+  }
+
+  @override
+  String backpackPickupLocation(String location) {
+    return 'Pickup: $location';
+  }
+
+  @override
+  String backpackRedeemedAt(String date) {
+    return 'Redeemed at $date';
+  }
+
+  @override
+  String get backpackRedeemedLabel => 'Redeemed';
+
+  @override
+  String backpackTrackingNo(String trackingNumber) {
+    return 'Tracking No. $trackingNumber';
+  }
+
+  @override
+  String get backpackEnterAddress => 'Enter shipping address';
+
+  @override
+  String get backpackRequestToShip => 'Request to ship reward';
+
+  @override
+  String get backpackSelfRedeem => 'Redeem by yourself';
+
+  @override
+  String get backpackShowQrCode => 'Show QR Code to redeem';
+
+  @override
+  String get backpackRedeemCode => 'Redeem Code';
+
+  @override
+  String get backpackEnterAddressTitle => 'Please enter address';
+
+  @override
+  String get backpackEnterAddressContent =>
+      'Please enter your shipping address before requesting to ship the reward';
+
+  @override
+  String get backpackEnterAddressButton => 'Enter Address';
+
+  @override
+  String get backpackCancel => 'Cancel';
+
+  @override
+  String get backpackConfirmShipping => 'Confirm Shipping';
+
+  @override
+  String get backpackConfirmShippingContent =>
+      'Do you want to request shipping for this reward?';
+
+  @override
+  String get backpackConfirm => 'Confirm';
+
+  @override
+  String get backpackShippingSuccess => 'Shipping request successful';
+
+  @override
+  String get backpackConfirmRedeem => 'Confirm Redemption';
+
+  @override
+  String get backpackRedeemConditionWarning =>
+      'Please read the redemption conditions before proceeding.';
+
+  @override
+  String get backpackBackToList => 'Back to list';
+
+  @override
+  String get backpackUnknownLocation => 'Unknown location';
+
+  @override
+  String get backpackShowQrCodeInstruction =>
+      'Show this QR code to staff to redeem your reward at';
+
+  @override
+  String get backpackClose => 'Close';
+
+  @override
+  String get backpackFailedToGenerateQr => 'Failed to generate QR code';
+
+  @override
+  String get backpackNotAvailable => 'N/A';
+
+  @override
+  String get shippingStatusWaiting => 'Waiting for request to ship';
+
+  @override
+  String get shippingStatusInProgress => 'Shipping In Progress';
+
+  @override
+  String get shippingStatusCompleted => 'Shipping Completed';
+
+  @override
+  String get shippingStatusRequested => 'Shipping Requested';
+
+  @override
+  String get redeemMethodSelf => 'Redeem by yourself';
+
+  @override
+  String get redeemMethodStaff => 'Redeem by staff';
+
+  @override
+  String get redeemMethodShippable => 'Shippable Items';
+
+  @override
+  String get redeemMethodUnredeemable => 'Unredeemable';
 }
