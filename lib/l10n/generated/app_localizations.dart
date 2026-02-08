@@ -1774,6 +1774,30 @@ abstract class AppLocalizations {
   /// **'Privacy policy and terms of use'**
   String get privacyPolicyAndTermsOfUse;
 
+  /// Terms of service label
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get termsOfService;
+
+  /// Privacy policy label
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyPolicy;
+
+  /// Prefix text for terms agreement checkbox
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the '**
+  String get iAgreeToThe;
+
+  /// Conjunction and
+  ///
+  /// In en, this message translates to:
+  /// **' and '**
+  String get andText;
+
   /// Help and support section header
   ///
   /// In en, this message translates to:

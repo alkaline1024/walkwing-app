@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
@@ -11,6 +12,8 @@ import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/noauth/noauth_layout.dart';
 import 'package:walkwing/app/ui/widgets/button.dart';
 import 'package:walkwing/app/ui/widgets/form.dart';
+import 'package:walkwing/app/ui/widgets/dialog_html_viewer.dart';
+import 'package:walkwing/app/data/repositories/content_repository.dart';
 import 'package:walkwing/app/utils/exception_helper.dart';
 import 'package:walkwing/app/utils/result.dart';
 import 'package:walkwing/l10n/l10n.dart';
@@ -360,15 +363,19 @@ class AuthPage extends GetView<AuthController> {
                           text: TextSpan(
                             style: TextStyle(color: theme.textTheme.bodyMedium?.color, fontSize: 14),
                             children: [
-                              const TextSpan(text: 'I agree to the '),
+                              TextSpan(text: l10n.iAgreeToThe),
                               TextSpan(
-                                text: 'Terms of Service',
+                                text: l10n.termsOfService,
                                 style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.bold),
+                                recognizer: TapGestureRecognizer()
+                                  ..onTap = () => _showTermsOfService(context),
                               ),
-                              const TextSpan(text: ' and '),
+                              TextSpan(text: l10n.andText),
                               TextSpan(
-                                text: 'Privacy Policy',
+                                text: l10n.privacyPolicy,
                                 style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.bold),
+                                recognizer: TapGestureRecognizer()
+                                  ..onTap = () => _showPrivacyPolicy(context),
                               ),
                             ],
                           ),
@@ -451,4 +458,120 @@ class AuthPage extends GetView<AuthController> {
       ),
     );
   }
+
+  /// Shows Terms of Service in a modal dialog.
+  Future<void> _showTermsOfService(BuildContext context) async {
+    // Show loading indicator
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => const Center(child: CircularProgressIndicator()),
+    );
+
+    try {
+      final repository = Get.find<ContentRepository>();
+      final result = await repository.getTermsAndCondition();
+
+      if (!context.mounted) return;
+      
+      // Close loading indicator
+      Navigator.of(context).pop();
+
+      switch (result) {
+        case Ok():
+          final htmlContent = result.value?.content ?? '';
+          if (htmlContent.isEmpty) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(context.l10n.noDataAvailable),
+                backgroundColor: Theme.of(context).colorScheme.error,
+              ),
+            );
+            return;
+          }
+          
+          await showHtmlDialog(
+            context,
+            title: context.l10n.termsOfService,
+            htmlContent: htmlContent,
+          );
+          
+        case Error():
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(context.l10n.noDataAvailable),
+              backgroundColor: Theme.of(context).colorScheme.error,
+            ),
+          );
+      }
+    } catch (e) {
+      if (!context.mounted) return;
+      Navigator.of(context).pop(); // Close loading indicator
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Error: ${e.toString()}'),
+          backgroundColor: Theme.of(context).colorScheme.error,
+        ),
+      );
+    }
+  }
+
+  /// Shows Privacy Policy in a modal dialog.
+  Future<void> _showPrivacyPolicy(BuildContext context) async {
+    // Show loading indicator
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => const Center(child: CircularProgressIndicator()),
+    );
+
+    try {
+      final repository = Get.find<ContentRepository>();
+      final result = await repository.getPrivacyPolicy();
+
+      if (!context.mounted) return;
+      
+      // Close loading indicator
+      Navigator.of(context).pop();
+
+      switch (result) {
+        case Ok():
+          final htmlContent = result.value;
+          if (htmlContent.isEmpty) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(context.l10n.noDataAvailable),
+                backgroundColor: Theme.of(context).colorScheme.error,
+              ),
+            );
+            return;
+          }
+          
+          await showHtmlDialog(
+            context,
+            title: context.l10n.privacyPolicy,
+            htmlContent: htmlContent,
+            customStyle: {}, // Empty style to preserve original HTML CSS
+          );
+          
+        case Error():
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(context.l10n.noDataAvailable),
+              backgroundColor: Theme.of(context).colorScheme.error,
+            ),
+          );
+      }
+    } catch (e) {
+      if (!context.mounted) return;
+      Navigator.of(context).pop(); // Close loading indicator
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Error: ${e.toString()}'),
+          backgroundColor: Theme.of(context).colorScheme.error,
+        ),
+      );
+    }
+  }
 }
+

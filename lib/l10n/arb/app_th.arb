@@ -1160,6 +1160,22 @@
   "@privacyPolicyAndTermsOfUse": {
     "description": "Terms and conditions description"
   },
+  "termsOfService": "ข้อกำหนดการใช้บริการ",
+  "@termsOfService": {
+    "description": "Terms of service label"
+  },
+  "privacyPolicy": "นโยบายความเป็นส่วนตัว",
+  "@privacyPolicy": {
+    "description": "Privacy policy label"
+  },
+  "iAgreeToThe": "ฉันยอมรับ",
+  "@iAgreeToThe": {
+    "description": "Prefix text for terms agreement checkbox"
+  },
+  "andText": " และ ",
+  "@andText": {
+    "description": "Conjunction and"
+  },
   "helpAndSupport": "ความช่วยเหลือและการสนับสนุน",
   "@helpAndSupport": {
     "description": "Help and support section header"

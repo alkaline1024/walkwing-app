@@ -81,6 +81,7 @@ class AppPages {
     ),
     GetPage(
       name: AppRoutes.REGISTER,
+      middlewares: [CheckLoggedIn()],
       page: AuthPage.new,
       binding: AuthBinding(),
       transition: _defaultTransition,

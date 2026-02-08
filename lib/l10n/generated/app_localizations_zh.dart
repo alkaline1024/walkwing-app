@@ -862,6 +862,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get privacyPolicyAndTermsOfUse => '隐私政策和使用条款';
 
   @override
+  String get termsOfService => '服务条款';
+
+  @override
+  String get privacyPolicy => '隐私政策';
+
+  @override
+  String get iAgreeToThe => '我同意';
+
+  @override
+  String get andText => '和';
+
+  @override
   String get helpAndSupport => '帮助与支持';
 
   @override

@@ -41,4 +41,14 @@ class ContentRepository {
       return Result.error(Exception('Failed to fetch introductions'));
     }
   }
+
+  /// Fetch privacy policy HTML content
+  Future<Result<String>> getPrivacyPolicy() async {
+    final response = await _api.privacyPolicyGet();
+    if (response.isSuccessful) {
+      return Result.ok(response.bodyString);
+    } else {
+      return Result.error(Exception('Failed to fetch privacy policy'));
+    }
+  }
 }

@@ -1188,6 +1188,22 @@
   "@privacyPolicyAndTermsOfUse": {
     "description": "Terms and conditions description"
   },
+  "termsOfService": "服务条款",
+  "@termsOfService": {
+    "description": "Terms of service label"
+  },
+  "privacyPolicy": "隐私政策",
+  "@privacyPolicy": {
+    "description": "Privacy policy label"
+  },
+  "iAgreeToThe": "我同意",
+  "@iAgreeToThe": {
+    "description": "Prefix text for terms agreement checkbox"
+  },
+  "andText": "和",
+  "@andText": {
+    "description": "Conjunction and"
+  },
   "helpAndSupport": "帮助与支持",
   "@helpAndSupport": {
     "description": "Help and support section header"

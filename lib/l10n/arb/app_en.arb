@@ -1140,6 +1140,22 @@
   "@privacyPolicyAndTermsOfUse": {
     "description": "Terms and conditions description"
   },
+  "termsOfService": "Terms of Service",
+  "@termsOfService": {
+    "description": "Terms of service label"
+  },
+  "privacyPolicy": "Privacy Policy",
+  "@privacyPolicy": {
+    "description": "Privacy policy label"
+  },
+  "iAgreeToThe": "I agree to the ",
+  "@iAgreeToThe": {
+    "description": "Prefix text for terms agreement checkbox"
+  },
+  "andText": " and ",
+  "@andText": {
+    "description": "Conjunction and"
+  },
   "helpAndSupport": "Help and Support",
   "@helpAndSupport": {
     "description": "Help and support section header"

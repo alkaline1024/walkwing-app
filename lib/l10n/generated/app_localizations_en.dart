@@ -888,6 +888,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyPolicyAndTermsOfUse => 'Privacy policy and terms of use';
 
   @override
+  String get termsOfService => 'Terms of Service';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get iAgreeToThe => 'I agree to the ';
+
+  @override
+  String get andText => ' and ';
+
+  @override
   String get helpAndSupport => 'Help and Support';
 
   @override

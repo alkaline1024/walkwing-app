@@ -876,6 +876,18 @@ class AppLocalizationsTh extends AppLocalizations {
       'นโยบายความเป็นส่วนตัวและข้อกำหนดการใช้งาน';
 
   @override
+  String get termsOfService => 'ข้อกำหนดการใช้บริการ';
+
+  @override
+  String get privacyPolicy => 'นโยบายความเป็นส่วนตัว';
+
+  @override
+  String get iAgreeToThe => 'ฉันยอมรับ';
+
+  @override
+  String get andText => ' และ ';
+
+  @override
   String get helpAndSupport => 'ความช่วยเหลือและการสนับสนุน';
 
   @override
