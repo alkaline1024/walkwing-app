@@ -96,7 +96,7 @@ class _MenuModalState extends State<MenuModal> {
                 _buildOption(
                   context: context,
                   icon: LucideIcons.medal,
-                  title: l10n.collectionBag,
+                  title: l10n.backpack,
                   onTap: () {
                     Get.back();
                     controller.navigateToCollectionBag();
