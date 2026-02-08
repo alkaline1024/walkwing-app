@@ -5,6 +5,7 @@ import 'package:walkwing/app/controllers/shop_controller.dart';
 import 'package:walkwing/app/data/models/shop_models.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
+import 'package:walkwing/app/ui/widgets/form.dart';
 import 'package:walkwing/l10n/l10n.dart';
 
 export 'shop_page.dart';
@@ -58,28 +59,13 @@ class _ShopSearchBar extends GetView<ShopController> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return TextField(
-      onChanged: (value) => controller.searchQuery = value,
-      decoration: InputDecoration(
-        hintText: l10n.searchByShopName,
-        hintStyle: TextStyle(color: Colors.grey[500], fontSize: 14),
-        prefixIcon: Icon(LucideIcons.search, color: Colors.grey[500]),
-        filled: true,
-        fillColor: const Color(0xFF1F292B),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide.none,
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide.none,
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide.none,
-        ),
-        contentPadding: const EdgeInsets.symmetric(vertical: 16),
-      ),
+    return AppTextFormField(
+      name: 'search',
+      label: l10n.searchByShopName,
+      hintText: l10n.searchByShopName,
+      prefixIcon: const Icon(LucideIcons.search),
+      onChanged: (value) => controller.searchQuery = value ?? '',
+      autofocus: false,
     );
   }
 }
@@ -164,115 +150,24 @@ class _ProvinceSelector extends GetView<ShopController> {
     final l10n = context.l10n;
     return Obx(() {
       final selected = controller.selectedProvince;
-      return InkWell(
-        borderRadius: BorderRadius.circular(14),
-        onTap: () => _showProvinceBottomSheet(context),
-        child: Container(
-          width: double.infinity,
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-          decoration: BoxDecoration(
-            color: const Color(0xFF1F292B),
-            borderRadius: BorderRadius.circular(14),
+      final provinces = controller.availableProvinces;
+      return AppDropdownButtonFormField<String>(
+        label: l10n.selectLocation,
+        value: selected.isEmpty ? '' : selected,
+        isExpanded: true,
+        items: [
+          DropdownMenuItem<String>(
+            value: '',
+            child: Text(l10n.backpackFilterAll),
           ),
-          child: Row(
-            children: [
-              Icon(
-                LucideIcons.mapPin,
-                color: selected.isEmpty ? Colors.grey[500] : Colors.white,
-                size: 20,
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  selected.isEmpty ? l10n.selectLocation : selected,
-                  style: TextStyle(
-                    color:
-                        selected.isEmpty ? Colors.grey[500] : Colors.white,
-                    fontSize: 14,
-                  ),
-                ),
-              ),
-              if (selected.isNotEmpty)
-                GestureDetector(
-                  onTap: () => controller.selectedProvince = '',
-                  child: Icon(
-                    LucideIcons.x,
-                    color: Colors.grey[500],
-                    size: 18,
-                  ),
-                ),
-            ],
-          ),
-        ),
+          ...provinces.map((province) => DropdownMenuItem<String>(
+                value: province,
+                child: Text(province),
+              )),
+        ],
+        onChanged: (value) => controller.selectedProvince = value ?? '',
       );
     });
-  }
-
-  void _showProvinceBottomSheet(BuildContext context) {
-    final l10n = context.l10n;
-    final provinces = controller.availableProvinces;
-    if (provinces.isEmpty) return;
-
-    Get.bottomSheet(
-      Container(
-        constraints: BoxConstraints(
-          maxHeight: MediaQuery.of(context).size.height * 0.5,
-        ),
-        decoration: const BoxDecoration(
-          color: Color(0xFF1A2324),
-          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const SizedBox(height: 12),
-            Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: Colors.grey[600],
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: Text(
-                l10n.selectLocation,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-            Flexible(
-              child: ListView.builder(
-                shrinkWrap: true,
-                itemCount: provinces.length,
-                itemBuilder: (ctx, index) {
-                  final province = provinces[index];
-                  return ListTile(
-                    leading: const Icon(
-                      LucideIcons.mapPin,
-                      color: Colors.white,
-                      size: 18,
-                    ),
-                    title: Text(
-                      province,
-                      style: const TextStyle(color: Colors.white),
-                    ),
-                    onTap: () {
-                      controller.selectedProvince = province;
-                      Navigator.of(ctx).pop();
-                    },
-                  );
-                },
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
   }
 }
 
