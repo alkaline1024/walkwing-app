@@ -87,7 +87,7 @@ class _MenuModalState extends State<MenuModal> {
                 _buildOption(
                   context: context,
                   icon: LucideIcons.coins,
-                  title: l10n.coinHistory,
+                  title: l10n.coinAndStatsHistory,
                   onTap: () {
                     Get.back();
                     controller.navigateToHistory();
