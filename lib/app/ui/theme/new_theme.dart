@@ -6,6 +6,7 @@ class WalkWingTheme {
   static const Color _deepBlueBg = Color(0xFF101828);
   static const Color _darkerBg = Color(0xFF1C212D);
   static const Color _textSecondary = Color(0xFF94A3B8);
+  static const Color _accent = Color(0xFF3B82F6); // blue-500
 
   static const Color warning = Color(0xFFFFCC00);
   static const Color warningContainer = Color(0xFF3A3125);
@@ -35,7 +36,7 @@ class WalkWingTheme {
         primary: _neonGreen,
         onPrimary: Colors.black,
         secondary: _darkerBg,
-        onSecondary: Colors.white,
+        onSecondary: _textSecondary,
         tertiary: Color(0xFFFF6B35),
         tertiaryContainer: _darkerBg,
         surface: Colors.black,
@@ -45,6 +46,7 @@ class WalkWingTheme {
         outline: Color(0xFF2A2E35), // Inactive Border
         error: Colors.red,
         onError: Colors.white,
+        surfaceTint: _accent,
       ),
 
       textTheme: GoogleFonts.robotoCondensedTextTheme(

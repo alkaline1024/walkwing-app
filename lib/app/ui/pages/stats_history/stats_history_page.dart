@@ -158,12 +158,12 @@ class StatsHistoryPage extends GetView<StatsHistoryController> {
                             Container(
                               padding: const EdgeInsets.all(12),
                               decoration: BoxDecoration(
-                                color: (isCarbon ? theme.colorScheme.primary : theme.colorScheme.tertiaryContainer).withOpacity(0.4),
+                                color: (isCarbon ? theme.colorScheme.surfaceTint : theme.colorScheme.tertiaryContainer).withOpacity(0.4),
                                 borderRadius: BorderRadius.circular(50),
                               ),
                               child: Icon(
                                 isCarbon ? LucideIcons.leaf : LucideIcons.flame,
-                                color: isCarbon ? theme.colorScheme.primary : theme.colorScheme.tertiary,
+                                color: isCarbon ? theme.colorScheme.surfaceTint : theme.colorScheme.tertiary,
                                 size: 24,
                               ),
                             ),
@@ -172,7 +172,7 @@ class StatsHistoryPage extends GetView<StatsHistoryController> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  controller.statTitle,
+                                  controller.selectedStatType.value == 0 ? l10n.reduceCarbon : l10n.burnCalories,
                                   style: TextStyle(
                                     color: Colors.grey[400],
                                     fontSize: 14,
@@ -226,7 +226,7 @@ class StatsHistoryPage extends GetView<StatsHistoryController> {
                         
                         final maxY = controller.chartStats.map((e) => e.value).reduce((a, b) => a > b ? a : b);
                         final isCarbon = controller.selectedStatType.value == 0;
-                        final color = isCarbon ? theme.colorScheme.primary : theme.colorScheme.tertiary;
+                        final color = isCarbon ? theme.colorScheme.surfaceTint : theme.colorScheme.tertiary;
 
                         // Use Bar Chart for Burn Calories, Line Chart for Reduce Carbon
                         if (isCarbon) {
@@ -428,7 +428,7 @@ class StatsHistoryPage extends GetView<StatsHistoryController> {
                         itemBuilder: (context, index) {
                           final stat = controller.stats[index];
                           final isCarbon = controller.selectedStatType.value == 0;
-                          final color = isCarbon ? theme.colorScheme.primary : theme.colorScheme.tertiary;
+                          final color = isCarbon ? theme.colorScheme.surfaceTint : theme.colorScheme.tertiary;
                           
                           return Container(
                             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
