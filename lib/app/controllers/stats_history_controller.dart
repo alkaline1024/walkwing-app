@@ -184,9 +184,6 @@ class StatsHistoryController extends GetxController {
   // Total value from chart stats (most recent 7/30 days)
   double get totalValue => chartStats.fold(0, (sum, item) => sum + item.value);
   String get totalUnit => selectedStatType.value == 0 ? 'g CO₂' : 'kcal';
-
-  String get statTitle =>
-      selectedStatType.value == 0 ? 'ลดคาร์บอนรวม' : 'เผาผลาญแคลอรี่รวม';
 }
 
 class DailyStat {
