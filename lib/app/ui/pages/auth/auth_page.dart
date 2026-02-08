@@ -46,7 +46,7 @@ class AuthPage extends GetView<AuthController> {
         final result = await controller.register(
           username: value['username'].toString(),
           password: value['password'].toString(),
-          email: value['email']?.toString(),
+          email: value['email'].toString(),
           firstName: value['firstName']?.toString(),
           lastName: value['lastName']?.toString(),
           phoneNumber: value['phoneNumber']?.toString(),
@@ -252,6 +252,17 @@ class AuthPage extends GetView<AuthController> {
                           prefixIcon: const Icon(LucideIcons.user),
                         ),
                         const SizedBox(height: 16),
+                        AppTextFormField(
+                          name: 'email',
+                          label: l10n.email,
+                          required: true,
+                          hintText: l10n.enterYourEmail,
+                          prefixIcon: const Icon(LucideIcons.mail),
+                          additionalValidators: [
+                            FormBuilderValidators.email(),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
                         AppPasswordFormField(
                           key: const ValueKey('register_password'),
                           name: 'password',
@@ -298,14 +309,6 @@ class AuthPage extends GetView<AuthController> {
                               ),
                             ),
                           ],
-                        ),
-                        const SizedBox(height: 16),
-                        AppTextFormField(
-                          name: 'email',
-                          label: l10n.email,
-                          required: false,
-                          hintText: l10n.enterYourEmail,
-                          prefixIcon: const Icon(LucideIcons.mail),
                         ),
                         const SizedBox(height: 16),
                         AppTextFormField(

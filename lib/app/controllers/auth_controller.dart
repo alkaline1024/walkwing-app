@@ -42,7 +42,7 @@ class AuthController extends GetxController {
   Future<Result<void>> register({
     required String username,
     required String password,
-    String? email,
+    required String email,
     String? firstName,
     String? lastName,
     String? phoneNumber,
