@@ -542,9 +542,26 @@ class HomePage extends GetView<HomeController> {
                                       height: 160,
                                       itemPadding: EdgeInsets.zero,
                                       items:
-                                          controller.campaignHighlights.map((h) {
+                                        controller.campaignHighlights.map((h) {
+                                      final campaign =
+                                          CampaignPublicViewWithMeta.fromJson(
+                                        Map<String, dynamic>.from(
+                                            h.campaign as Map),
+                                      );
+
+                                      // Localize Name & Address
+                                      final locale = Localizations.localeOf(context).languageCode;
+                                      final nameMap = campaign.name as Map;
+                                      final campaignName =
+                                        nameMap[locale]?.toString() ?? nameMap['en']?.toString() ?? h.name;
+
+                                      final addrMap = campaign.location.address as Map;
+                                      final campaignAddress =
+                                        addrMap[locale]?.toString() ?? addrMap['en']?.toString();
+
                                       return HoverZoomCard(
-                                        onTap: () => _navigateToCampaignHighlight(h),
+                                        onTap: () =>
+                                            _navigateToCampaignHighlight(h),
                                         imageUrl:
                                             ApiUrlHelper.getHighlightImageUrl(
                                                 h.id),
@@ -564,37 +581,157 @@ class HomePage extends GetView<HomeController> {
                                                 ),
                                               ),
                                             ),
+
+                                            // Type Badge
+                                            Positioned(
+                                                top: 12,
+                                                right: 12,
+                                                child: Builder(
+                                                  builder: (context) {
+                                                    Color badgeColor;
+                                                    switch (campaign
+                                                        .campaignType) {
+                                                      case CampaignPublicViewWithMetaCampaignType
+                                                            .tripWalk:
+                                                        badgeColor =
+                                                            const Color(
+                                                                0xFFA855F7);
+                                                        break;
+                                                      case CampaignPublicViewWithMetaCampaignType
+                                                            .cityWalk:
+                                                        badgeColor =
+                                                            colorScheme
+                                                                .surfaceTint;
+                                                        break;
+                                                      case CampaignPublicViewWithMetaCampaignType
+                                                            .missionWalk:
+                                                      default:
+                                                        badgeColor =
+                                                            colorScheme.primary;
+                                                        break;
+                                                    }
+
+                                                    return Container(
+                                                      padding: const EdgeInsets
+                                                          .symmetric(
+                                                        horizontal: 12,
+                                                        vertical: 4,
+                                                      ),
+                                                      decoration: BoxDecoration(
+                                                        color: badgeColor,
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(16),
+                                                      ),
+                                                      child: Text(
+                                                        campaign.campaignType
+                                                                .value
+                                                                ?.split('_')
+                                                                .first
+                                                                .capitalizeFirst ??
+                                                            'Trip',
+                                                        style: const TextStyle(
+                                                          color: Colors.white,
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                          fontSize: 12,
+                                                        ),
+                                                      ),
+                                                    );
+                                                  },
+                                                ),
+                                              ),
+
+                                            // Price Badge
+                                            Positioned(
+                                                bottom: 12,
+                                                right: 12,
+                                                child: Container(
+                                                  padding: const EdgeInsets
+                                                      .symmetric(
+                                                    horizontal: 12,
+                                                    vertical: 4,
+                                                  ),
+                                                  decoration: BoxDecoration(
+                                                    color:
+                                                        colorScheme.primary,
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            16),
+                                                  ),
+                                                  child: Text(
+                                                    campaign.startingPrice == null || campaign.startingPrice == 0
+                                                        ? 'Free'
+                                                        : '฿${formatInt(campaign.startingPrice!)}',
+                                                    style: const TextStyle(
+                                                      color: Colors.black,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                      fontSize: 14,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+
                                             Positioned(
                                               left: 12,
                                               bottom: 12,
-                                              right: 12,
+                                              right: 88, // Avoid overlapping with price
                                               child: Column(
                                                 crossAxisAlignment:
                                                     CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    h.name,
-                                                    maxLines: 2,
+                                                    campaignName,
+                                                    maxLines: 1,
                                                     overflow:
                                                         TextOverflow.ellipsis,
                                                     style: const TextStyle(
                                                       color: Colors.white,
                                                       fontWeight:
                                                           FontWeight.bold,
-                                                      fontSize: 14,
+                                                      fontSize: 18,
                                                     ),
                                                   ),
                                                   const SizedBox(height: 4),
-                                                  Text(
-                                                    DateFormatter
-                                                        .formatDateRange(
-                                                            h.startedDate,
-                                                            h.endedDate),
-                                                    style: const TextStyle(
-                                                      color: Colors.white70,
-                                                      fontSize: 10,
+                                                  if (campaignAddress != null)
+                                                    Row(
+                                                      children: [
+                                                        const Icon(
+                                                          LucideIcons.mapPin,
+                                                          color: Colors.white,
+                                                          size: 14,
+                                                        ),
+                                                        const SizedBox(
+                                                            width: 4),
+                                                        Expanded(
+                                                          child: Text(
+                                                            campaignAddress,
+                                                            maxLines: 1,
+                                                            overflow:
+                                                                TextOverflow
+                                                                    .ellipsis,
+                                                            style:
+                                                                const TextStyle(
+                                                              color:
+                                                                  Colors.white,
+                                                              fontSize: 12,
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    )
+                                                  else
+                                                    Text(
+                                                      DateFormatter
+                                                          .formatDateRange(
+                                                              h.startedDate,
+                                                              h.endedDate),
+                                                      style: const TextStyle(
+                                                        color: Colors.white70,
+                                                        fontSize: 10,
+                                                      ),
                                                     ),
-                                                  ),
                                                 ],
                                               ),
                                             ),
