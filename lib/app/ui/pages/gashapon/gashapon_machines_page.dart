@@ -44,9 +44,9 @@ class _BalanceDisplay extends GetView<GashaponMachineController> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        const Icon(
+        Icon(
           LucideIcons.wallet,
-          color: Colors.white,
+          color: context.theme.colorScheme.onSurface,
           size: 24,
         ),
         const SizedBox(width: 8),
@@ -91,7 +91,7 @@ class _GashaponMachineGrid extends GetView<GashaponMachineController> {
             children: [
               Text(
                 'Error: ${controller.error}',
-                style: const TextStyle(color: Colors.red),
+                style: TextStyle(color: context.theme.colorScheme.error),
               ),
               ElevatedButton(
                 onPressed: () => controller.loadGashaponMachines(),
@@ -132,7 +132,7 @@ class _GashaponMachineCard extends StatelessWidget {
       },
       child: Container(
         decoration: BoxDecoration(
-          color: context.theme.colorScheme.surface,
+          color: context.theme.colorScheme.surfaceContainer,
           borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
@@ -184,14 +184,16 @@ class _GashaponMachineCard extends StatelessWidget {
         return Container(
           width: double.infinity,
           height: 160,
-          color: Colors.grey[800],
+          color: Theme.of(context).colorScheme.surface,
           child: Center(
             child: CircularProgressIndicator(
               value: loadingProgress.expectedTotalBytes != null
                   ? loadingProgress.cumulativeBytesLoaded /
                       loadingProgress.expectedTotalBytes!
                   : null,
-              valueColor: const AlwaysStoppedAnimation<Color>(Colors.white),
+              valueColor: AlwaysStoppedAnimation<Color>(
+                Theme.of(context).colorScheme.onSurface,
+              ),
             ),
           ),
         );
@@ -200,10 +202,10 @@ class _GashaponMachineCard extends StatelessWidget {
         return Container(
           width: double.infinity,
           height: 160,
-          color: Colors.grey[800],
-          child: const Icon(
+          color: Theme.of(context).colorScheme.surface,
+          child: Icon(
             LucideIcons.archive,
-            color: Colors.white,
+            color: Theme.of(context).colorScheme.onSurface,
             size: 30,
           ),
         );

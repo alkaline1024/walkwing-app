@@ -279,9 +279,7 @@ class ChallengeDetailPage extends GetView<ChallengeDetailController> {
         children: [
           Text(
             'Reward',
-            style: context.theme.textTheme.bodyLarge?.copyWith(
-              color: context.theme.colorScheme.secondary,
-            ),
+            style: context.theme.textTheme.bodyLarge,
           ),
           const SizedBox(height: 6),
           Text(
@@ -351,18 +349,14 @@ class _ChallengeRewardTable extends StatelessWidget {
             child: Text(
               'Rank Percentile',
               textAlign: TextAlign.center,
-              style: context.theme.textTheme.bodyMedium?.copyWith(
-                color: context.theme.colorScheme.secondary,
-              ),
+              style: context.theme.textTheme.bodyMedium,
             ),
           ),
           Expanded(
             child: Text(
               'Number of Rolls',
               textAlign: TextAlign.center,
-              style: context.theme.textTheme.bodyMedium?.copyWith(
-                color: context.theme.colorScheme.secondary,
-              ),
+              style: context.theme.textTheme.bodyMedium,
             ),
           ),
         ],

@@ -7,9 +7,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/shop_item_detail_controller.dart';
 import 'package:walkwing/app/data/models/shop_models.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
-import 'package:walkwing/app/ui/theme/colors.dart';
 import 'package:walkwing/app/utils/exception_helper.dart';
-import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 import 'package:walkwing/app/utils/number_utis.dart';
 import 'package:walkwing/app/utils/result.dart';
 
@@ -61,10 +59,10 @@ class _ItemImage extends GetView<ShopItemDetailController> {
                 return Container(
                   width: double.infinity,
                   height: 329.5,
-                  color: Colors.grey[800],
-                  child: const Icon(
+                  color: context.theme.colorScheme.surfaceContainerHighest,
+                  child: Icon(
                     LucideIcons.archive,
-                    color: Colors.white,
+                    color: context.theme.colorScheme.onSurface,
                     size: 80,
                   ),
                 );
@@ -73,10 +71,10 @@ class _ItemImage extends GetView<ShopItemDetailController> {
           : Container(
               width: double.infinity,
               height: 329.5,
-              color: Colors.grey[800],
-              child: const Icon(
+              color: context.theme.colorScheme.surfaceContainerHighest,
+              child: Icon(
                 LucideIcons.archive,
-                color: Colors.white,
+                color: context.theme.colorScheme.onSurface,
                 size: 80,
               ),
             ),
@@ -115,8 +113,8 @@ class _ItemNameAndDescription extends GetView<ShopItemDetailController> {
       children: [
         Text(
           controller.itemName,
-          style: const TextStyle(
-            color: Colors.white,
+          style: TextStyle(
+            color: context.theme.colorScheme.onSurface,
             fontSize: 20,
             fontWeight: FontWeight.w400,
           ),
@@ -124,8 +122,8 @@ class _ItemNameAndDescription extends GetView<ShopItemDetailController> {
         const SizedBox(height: 8),
         Text(
           controller.itemDescription,
-          style: const TextStyle(
-            color: Colors.white,
+          style: TextStyle(
+            color: context.theme.colorScheme.onSurface,
             fontSize: 14,
             fontWeight: FontWeight.w400,
           ),
@@ -154,8 +152,8 @@ class _ItemPrice extends GetView<ShopItemDetailController> {
               : controller.itemPrice > 0
                   ? '${controller.itemPrice} \$WW Points'
                   : '${controller.itemCarbonPrice} \$CC Points',
-          style: const TextStyle(
-            color: Colors.white,
+          style: TextStyle(
+            color: context.theme.colorScheme.onSurface,
             fontSize: 16,
             fontWeight: FontWeight.w400,
           ),
@@ -180,8 +178,8 @@ class _ItemDateRange extends GetView<ShopItemDetailController> {
         const SizedBox(width: 8),
         Text(
           controller.dateRange,
-          style: const TextStyle(
-            color: Colors.white,
+          style: TextStyle(
+            color: context.theme.colorScheme.onSurface,
             fontSize: 16,
             fontWeight: FontWeight.w400,
           ),
@@ -206,8 +204,8 @@ class _ItemLocation extends GetView<ShopItemDetailController> {
         const SizedBox(width: 8),
         Text(
           controller.shopName,
-          style: const TextStyle(
-            color: Colors.white,
+          style: TextStyle(
+            color: context.theme.colorScheme.onSurface,
             fontSize: 16,
             fontWeight: FontWeight.w400,
           ),
@@ -223,9 +221,9 @@ class _RedeemBar extends GetView<ShopItemDetailController> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        color: Color(0xFF1F292B),
-        borderRadius: BorderRadius.only(
+      decoration: BoxDecoration(
+        color: context.theme.colorScheme.surfaceContainer,
+        borderRadius: const BorderRadius.only(
           topLeft: Radius.circular(24),
           topRight: Radius.circular(24),
         ),
@@ -254,10 +252,10 @@ class _BalanceAndCost extends GetView<ShopItemDetailController> {
           RichText(
             text: TextSpan(
               children: [
-                const TextSpan(
+                TextSpan(
                   text: 'Balance ',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: context.theme.colorScheme.onSurface,
                     fontSize: 14,
                     fontWeight: FontWeight.w400,
                   ),
@@ -276,8 +274,8 @@ class _BalanceAndCost extends GetView<ShopItemDetailController> {
                   text: (controller.itemCarbonPrice > 0)
                       ? r' $CC Points'
                       : r' $WW Points',
-                  style: const TextStyle(
-                    color: Colors.white,
+                  style: TextStyle(
+                    color: context.theme.colorScheme.onSurface,
                     fontSize: 14,
                     fontWeight: FontWeight.w400,
                   ),
@@ -290,19 +288,19 @@ class _BalanceAndCost extends GetView<ShopItemDetailController> {
               children: [
                 if (controller.itemPrice == 0 &&
                     controller.itemCarbonPrice == 0)
-                  const TextSpan(
+                  TextSpan(
                     text: 'FREE',
                     style: TextStyle(
-                      color: Colors.green,
+                      color: context.theme.colorScheme.primary,
                       fontSize: 14,
                       fontWeight: FontWeight.w400,
                     ),
                   )
                 else ...[
-                  const TextSpan(
+                  TextSpan(
                     text: 'Cost ',
                     style: TextStyle(
-                      color: Colors.white,
+                      color: context.theme.colorScheme.onSurface,
                       fontSize: 14,
                       fontWeight: FontWeight.w400,
                     ),
@@ -311,8 +309,8 @@ class _BalanceAndCost extends GetView<ShopItemDetailController> {
                     text: controller.itemPrice > 0
                         ? '${controller.itemPrice}'
                         : '${controller.itemCarbonPrice}',
-                    style: const TextStyle(
-                      color: AppColors.gold,
+                    style: TextStyle(
+                      color: context.theme.colorScheme.secondary,
                       fontSize: 14,
                       fontWeight: FontWeight.w400,
                     ),
@@ -321,8 +319,8 @@ class _BalanceAndCost extends GetView<ShopItemDetailController> {
                     text: (controller.itemPrice > 0)
                         ? r' $WW Points'
                         : r' $CC Points',
-                    style: const TextStyle(
-                      color: Colors.white,
+                    style: TextStyle(
+                      color: context.theme.colorScheme.onSurface,
                       fontSize: 14,
                       fontWeight: FontWeight.w400,
                     ),
@@ -460,7 +458,7 @@ class _ConfirmPurchaseDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      backgroundColor: const Color(0xFF1F292B),
+      backgroundColor: context.theme.colorScheme.surfaceContainer,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Padding(
         padding: const EdgeInsets.all(20),
@@ -471,19 +469,19 @@ class _ConfirmPurchaseDialog extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
+                Text(
                   'Confirm Purchase',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: context.theme.colorScheme.onSurface,
                     fontSize: 18,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
                 GestureDetector(
                   onTap: onCancel,
-                  child: const Icon(
+                  child: Icon(
                     LucideIcons.x,
-                    color: Colors.white54,
+                    color: context.theme.colorScheme.onSurfaceVariant,
                     size: 24,
                   ),
                 ),
@@ -505,10 +503,11 @@ class _ConfirmPurchaseDialog extends StatelessWidget {
                       return Container(
                         width: 70,
                         height: 70,
-                        color: Colors.grey[800],
-                        child: const Icon(
+                        color:
+                            context.theme.colorScheme.surfaceContainerHighest,
+                        child: Icon(
                           LucideIcons.image,
-                          color: Colors.white54,
+                          color: context.theme.colorScheme.onSurfaceVariant,
                         ),
                       );
                     },
@@ -522,8 +521,8 @@ class _ConfirmPurchaseDialog extends StatelessWidget {
                     children: [
                       Text(
                         item.name,
-                        style: const TextStyle(
-                          color: Colors.white,
+                        style: TextStyle(
+                          color: context.theme.colorScheme.onSurface,
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
                         ),
@@ -533,8 +532,8 @@ class _ConfirmPurchaseDialog extends StatelessWidget {
                       const SizedBox(height: 4),
                       Text(
                         item.description,
-                        style: const TextStyle(
-                          color: Colors.white70,
+                        style: TextStyle(
+                          color: context.theme.colorScheme.onSurfaceVariant,
                           fontSize: 12,
                         ),
                         maxLines: 2,
@@ -548,13 +547,14 @@ class _ConfirmPurchaseDialog extends StatelessWidget {
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.white12,
+                          color: context.theme.colorScheme.onSurface
+                              .withValues(alpha: .12),
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: const Text(
+                        child: Text(
                           'Food',
                           style: TextStyle(
-                            color: Colors.white70,
+                            color: context.theme.colorScheme.onSurfaceVariant,
                             fontSize: 10,
                           ),
                         ),
@@ -569,26 +569,30 @@ class _ConfirmPurchaseDialog extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: const Color(0xFF151D1F),
+                color: context.theme.colorScheme.surfaceContainerLowest,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Column(
                 children: [
                   _buildPriceRow(
+                    context,
                     'Price',
-                    isCarbonPrice
-                        ? item.carbonPrice.toInt()
-                        : item.price,
+                    isCarbonPrice ? item.carbonPrice.toInt() : item.price,
                     isCarbonPrice ? 'CC' : 'WW',
                   ),
-                  const Divider(color: Colors.white12, height: 24),
+                  Divider(
+                      color: context.theme.colorScheme.onSurface
+                          .withValues(alpha: .12),
+                      height: 24),
                   _buildPriceRow(
+                    context,
                     'Current Balance',
                     currentBalance.toInt(),
                     isCarbonPrice ? 'CC' : 'WW',
                   ),
                   const SizedBox(height: 12),
                   _buildPriceRow(
+                    context,
                     'Balance After\nPurchase',
                     balanceAfterPurchase.toInt(),
                     isCarbonPrice ? 'CC' : 'WW',
@@ -605,8 +609,10 @@ class _ConfirmPurchaseDialog extends StatelessWidget {
                   child: OutlinedButton(
                     onPressed: onCancel,
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: Colors.white,
-                      side: const BorderSide(color: Colors.white24),
+                      foregroundColor: context.theme.colorScheme.onSurface,
+                      side: BorderSide(
+                          color: context.theme.colorScheme.onSurface
+                              .withValues(alpha: .24)),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(24),
                       ),
@@ -626,8 +632,8 @@ class _ConfirmPurchaseDialog extends StatelessWidget {
                   child: ElevatedButton(
                     onPressed: onConfirm,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF01DF71),
-                      foregroundColor: Colors.black,
+                      backgroundColor: context.theme.colorScheme.primary,
+                      foregroundColor: context.theme.colorScheme.onPrimary,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(24),
                       ),
@@ -652,6 +658,7 @@ class _ConfirmPurchaseDialog extends StatelessWidget {
   }
 
   Widget _buildPriceRow(
+    BuildContext context,
     String label,
     int value,
     String currency, {
@@ -663,7 +670,9 @@ class _ConfirmPurchaseDialog extends StatelessWidget {
         Text(
           label,
           style: TextStyle(
-            color: isHighlighted ? Colors.white : Colors.white70,
+            color: isHighlighted
+                ? context.theme.colorScheme.onSurface
+                : context.theme.colorScheme.onSurfaceVariant,
             fontSize: 13,
             fontWeight: isHighlighted ? FontWeight.w600 : FontWeight.w400,
           ),
@@ -673,23 +682,23 @@ class _ConfirmPurchaseDialog extends StatelessWidget {
             Container(
               width: 18,
               height: 18,
-              decoration: const BoxDecoration(
-                color: Color(0xFF01DF71),
+              decoration: BoxDecoration(
+                color: context.theme.colorScheme.primary,
                 shape: BoxShape.circle,
               ),
               child: Center(
                 child: currency == 'WW'
-                    ? const Text(
+                    ? Text(
                         r'$',
                         style: TextStyle(
-                          color: Colors.black,
+                          color: context.theme.colorScheme.onPrimary,
                           fontSize: 10,
                           fontWeight: FontWeight.bold,
                         ),
                       )
-                    : const Icon(
+                    : Icon(
                         LucideIcons.leaf,
-                        color: Colors.black,
+                        color: context.theme.colorScheme.onPrimary,
                         size: 10,
                       ),
               ),
@@ -699,8 +708,8 @@ class _ConfirmPurchaseDialog extends StatelessWidget {
               '$value $currency',
               style: TextStyle(
                 color: isHighlighted
-                    ? const Color(0xFF01DF71)
-                    : Colors.white,
+                    ? context.theme.colorScheme.primary
+                    : context.theme.colorScheme.onSurface,
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
               ),
@@ -724,7 +733,7 @@ class _PurchaseSuccessDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      backgroundColor: const Color(0xFF1F292B),
+      backgroundColor: context.theme.colorScheme.surfaceContainer,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Padding(
         padding: const EdgeInsets.all(20),
@@ -743,10 +752,10 @@ class _PurchaseSuccessDialog extends StatelessWidget {
                       size: 20,
                     ),
                     const SizedBox(width: 8),
-                    const Text(
+                    Text(
                       'Purchase Successful',
                       style: TextStyle(
-                        color: Colors.white,
+                        color: context.theme.colorScheme.onSurface,
                         fontSize: 18,
                         fontWeight: FontWeight.w600,
                       ),
@@ -755,9 +764,9 @@ class _PurchaseSuccessDialog extends StatelessWidget {
                 ),
                 GestureDetector(
                   onTap: onDone,
-                  child: const Icon(
+                  child: Icon(
                     LucideIcons.x,
-                    color: Colors.white54,
+                    color: context.theme.colorScheme.onSurfaceVariant,
                     size: 24,
                   ),
                 ),
@@ -771,32 +780,32 @@ class _PurchaseSuccessDialog extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: const Color(0xFF01DF71),
+                  color: context.theme.colorScheme.primary,
                   width: 3,
                 ),
               ),
-              child: const Center(
+              child: Center(
                 child: Icon(
                   LucideIcons.check,
-                  color: Color(0xFF01DF71),
+                  color: context.theme.colorScheme.primary,
                   size: 40,
                 ),
               ),
             ),
             const SizedBox(height: 20),
-            const Text(
+            Text(
               'Purchase Complete!',
               style: TextStyle(
-                color: Colors.white,
+                color: context.theme.colorScheme.onSurface,
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
               ),
             ),
             const SizedBox(height: 8),
-            const Text(
+            Text(
               'Your item has been added successfully',
               style: TextStyle(
-                color: Colors.white54,
+                color: context.theme.colorScheme.onSurfaceVariant,
                 fontSize: 13,
               ),
             ),
@@ -806,7 +815,7 @@ class _PurchaseSuccessDialog extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF151D1F),
+                  color: context.theme.colorScheme.surfaceContainerLowest,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
@@ -822,10 +831,11 @@ class _PurchaseSuccessDialog extends StatelessWidget {
                           return Container(
                             width: 50,
                             height: 50,
-                            color: Colors.grey[800],
-                            child: const Icon(
+                            color: context
+                                .theme.colorScheme.surfaceContainerHighest,
+                            child: Icon(
                               LucideIcons.image,
-                              color: Colors.white54,
+                              color: context.theme.colorScheme.onSurfaceVariant,
                               size: 20,
                             ),
                           );
@@ -839,8 +849,8 @@ class _PurchaseSuccessDialog extends StatelessWidget {
                         children: [
                           Text(
                             item!.name,
-                            style: const TextStyle(
-                              color: Colors.white,
+                            style: TextStyle(
+                              color: context.theme.colorScheme.onSurface,
                               fontSize: 14,
                               fontWeight: FontWeight.w500,
                             ),
@@ -853,21 +863,23 @@ class _PurchaseSuccessDialog extends StatelessWidget {
                               Container(
                                 width: 16,
                                 height: 16,
-                                decoration: const BoxDecoration(
-                                  color: Color(0xFF01DF71),
+                                decoration: BoxDecoration(
+                                  color: context.theme.colorScheme.primary,
                                   shape: BoxShape.circle,
                                 ),
                                 child: Center(
                                   child: item!.carbonPrice > 0
-                                      ? const Icon(
+                                      ? Icon(
                                           LucideIcons.leaf,
-                                          color: Colors.black,
+                                          color: context
+                                              .theme.colorScheme.onPrimary,
                                           size: 9,
                                         )
-                                      : const Text(
+                                      : Text(
                                           r'$',
                                           style: TextStyle(
-                                            color: Colors.black,
+                                            color: context
+                                                .theme.colorScheme.onPrimary,
                                             fontSize: 9,
                                             fontWeight: FontWeight.bold,
                                           ),
@@ -879,8 +891,8 @@ class _PurchaseSuccessDialog extends StatelessWidget {
                                 item!.carbonPrice > 0
                                     ? '${item!.carbonPrice.toInt()} CC'
                                     : '${item!.price} WW',
-                                style: const TextStyle(
-                                  color: Color(0xFF01DF71),
+                                style: TextStyle(
+                                  color: context.theme.colorScheme.primary,
                                   fontSize: 12,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -900,8 +912,8 @@ class _PurchaseSuccessDialog extends StatelessWidget {
               child: ElevatedButton(
                 onPressed: onDone,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF01DF71),
-                  foregroundColor: Colors.black,
+                  backgroundColor: context.theme.colorScheme.primary,
+                  foregroundColor: context.theme.colorScheme.onPrimary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(24),
                   ),

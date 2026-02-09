@@ -95,8 +95,8 @@ class _PromoBanner extends StatelessWidget {
               children: [
                 Text(
                   l10n.shopWithUs,
-                  style: const TextStyle(
-                    color: Colors.white,
+                  style: TextStyle(
+                    color: context.theme.colorScheme.onPrimary,
                     fontSize: 22,
                     fontWeight: FontWeight.bold,
                   ),
@@ -105,7 +105,8 @@ class _PromoBanner extends StatelessWidget {
                 Text(
                   l10n.specialDiscountsForMembers,
                   style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.9),
+                    color: context.theme.colorScheme.onPrimary
+                        .withValues(alpha: 0.9),
                     fontSize: 14,
                   ),
                 ),
@@ -117,7 +118,8 @@ class _PromoBanner extends StatelessWidget {
             height: 70,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: Colors.white, width: 2),
+              border: Border.all(
+                  color: context.theme.colorScheme.onPrimary, width: 2),
             ),
             child: ClipOval(
               child: Image.network(
@@ -125,10 +127,10 @@ class _PromoBanner extends StatelessWidget {
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) {
                   return Container(
-                    color: Colors.grey[800],
-                    child: const Icon(
+                    color: context.theme.colorScheme.surfaceContainer,
+                    child: Icon(
                       LucideIcons.image,
-                      color: Colors.white,
+                      color: context.theme.colorScheme.onSurface,
                       size: 30,
                     ),
                   );
@@ -203,16 +205,16 @@ class _ShopCategorySelector extends GetView<ShopController> {
                     decoration: BoxDecoration(
                       color: isSelected
                           ? context.theme.colorScheme.primary
-                          : Theme.of(context)
-                              .colorScheme
-                              .surface, // dark background
+                          : context.theme.colorScheme.surfaceContainer,
                       borderRadius: BorderRadius.circular(5),
                     ),
                     child: Center(
                       child: Text(
                         controller.categoryDisplayNames[index],
                         style: TextStyle(
-                          color: isSelected ? Colors.black : Colors.white,
+                          color: isSelected
+                              ? context.theme.colorScheme.onPrimary
+                              : context.theme.colorScheme.onSurface,
                           fontWeight: FontWeight.w400,
                           fontSize: 14,
                         ),
@@ -251,7 +253,7 @@ class _ShopGrid extends GetView<ShopController> {
               children: [
                 Text(
                   '${context.l10n.error}: ${controller.error}',
-                  style: const TextStyle(color: Colors.red),
+                  style: TextStyle(color: context.theme.colorScheme.error),
                 ),
                 ElevatedButton(
                   onPressed: () => controller.loadShops(),
@@ -268,7 +270,7 @@ class _ShopGrid extends GetView<ShopController> {
           child: Center(
             child: Text(
               context.l10n.noFilteredShopsAvailable,
-              style: const TextStyle(color: Colors.white),
+              style: TextStyle(color: context.theme.colorScheme.onSurface),
             ),
           ),
         );
@@ -311,7 +313,7 @@ class _ShopCard extends StatelessWidget {
       },
       child: Container(
         decoration: BoxDecoration(
-          color: const Color(0xFF1F292B),
+          color: context.theme.colorScheme.surfaceContainer,
           borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
@@ -335,10 +337,10 @@ class _ShopCard extends StatelessWidget {
                         return Container(
                           width: double.infinity,
                           height: double.infinity,
-                          color: Colors.grey[800],
-                          child: const Icon(
+                          color: context.theme.colorScheme.surfaceContainer,
+                          child: Icon(
                             LucideIcons.store,
-                            color: Colors.white,
+                            color: context.theme.colorScheme.onSurface,
                             size: 40,
                           ),
                         );
@@ -355,13 +357,14 @@ class _ShopCard extends StatelessWidget {
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.7),
+                          color: context.theme.colorScheme.surface
+                              .withValues(alpha: 0.7),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
                           _categoryName,
-                          style: const TextStyle(
-                            color: Colors.white,
+                          style: TextStyle(
+                            color: context.theme.colorScheme.onSurface,
                             fontSize: 11,
                             fontWeight: FontWeight.w500,
                           ),
@@ -380,8 +383,8 @@ class _ShopCard extends StatelessWidget {
                   children: [
                     Text(
                       shop.name,
-                      style: const TextStyle(
-                        color: Colors.white,
+                      style: TextStyle(
+                        color: context.theme.colorScheme.onSurface,
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                       ),
@@ -392,7 +395,7 @@ class _ShopCard extends StatelessWidget {
                     Text(
                       shop.description,
                       style: TextStyle(
-                        color: Colors.grey[400],
+                        color: context.theme.colorScheme.onSurfaceVariant,
                         fontSize: 12,
                       ),
                       maxLines: 2,

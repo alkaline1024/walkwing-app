@@ -71,10 +71,10 @@ class _GashaponMachineImageAndTextStatus
                         return Container(
                           width: double.infinity,
                           height: 300,
-                          color: Colors.grey[800],
-                          child: const Icon(
+                          color: context.theme.colorScheme.surface,
+                          child: Icon(
                             LucideIcons.archive,
-                            color: Colors.white,
+                            color: context.theme.colorScheme.onSurface,
                             size: 80,
                           ),
                         );
@@ -83,10 +83,10 @@ class _GashaponMachineImageAndTextStatus
                   : Container(
                       width: double.infinity,
                       height: 300,
-                      color: Colors.grey[800],
-                      child: const Icon(
+                      color: context.theme.colorScheme.surface,
+                      child: Icon(
                         LucideIcons.archive,
-                        color: Colors.white,
+                        color: context.theme.colorScheme.onSurface,
                         size: 80,
                       ),
                     ),
@@ -101,13 +101,14 @@ class _GashaponMachineImageAndTextStatus
                   padding:
                       const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
-                    color: Colors.green.withValues(alpha: .85),
+                    color: context.theme.colorScheme.primary
+                        .withValues(alpha: .85),
                     borderRadius: BorderRadius.circular(16),
                   ),
-                  child: const Text(
+                  child: Text(
                     'Ongoing',
                     style: TextStyle(
-                      color: Colors.white,
+                      color: context.theme.colorScheme.onPrimary,
                       fontSize: 14,
                     ),
                   ),
@@ -145,24 +146,16 @@ class _GashaponMachineNameAndPurchaseLimit
       children: [
         Text(
           controller.gashaponMachineName,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 20,
-            fontWeight: FontWeight.w400,
-          ),
+          style: context.theme.textTheme.titleMedium,
         ),
         RichText(
           text: TextSpan(
             text: 'Purchase Limit: ',
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 16,
-              fontWeight: FontWeight.w400,
-            ),
+            style: context.theme.textTheme.bodyMedium,
             children: [
               TextSpan(
                 text: formatNumber(controller.gashaponMachinePurchaseLimit),
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                style: context.theme.textTheme.titleMedium?.copyWith(
                     color: context.theme.colorScheme.primary,
                     fontWeight: FontWeight.w500),
               ),
@@ -191,7 +184,7 @@ class _GashaponRewardTable extends GetView<GashaponMachineDetailController> {
             if (controller.error.value.isNotEmpty)
               Text(
                 'Error: ${controller.error.value}',
-                style: const TextStyle(color: Colors.red),
+                style: TextStyle(color: context.theme.colorScheme.error),
               )
             else
               const SizedBox.shrink(),
@@ -201,7 +194,7 @@ class _GashaponRewardTable extends GetView<GashaponMachineDetailController> {
 
       return Container(
         decoration: BoxDecoration(
-          color: const Color(0xFF232323),
+          color: context.theme.cardTheme.color,
           borderRadius: const BorderRadius.only(
             topLeft: Radius.circular(16),
             topRight: Radius.circular(16),
@@ -230,9 +223,9 @@ class _GashaponRewardTable extends GetView<GashaponMachineDetailController> {
 
   Container _buildHeader(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        color: Color(0xFF232323),
-        borderRadius: BorderRadius.only(
+      decoration: BoxDecoration(
+        color: context.theme.cardTheme.color,
+        borderRadius: const BorderRadius.only(
           topLeft: Radius.circular(16),
           topRight: Radius.circular(16),
         ),
@@ -244,20 +237,14 @@ class _GashaponRewardTable extends GetView<GashaponMachineDetailController> {
             child: Text(
               'Reward',
               textAlign: TextAlign.center,
-              style: TextStyle(
-                color: context.theme.colorScheme.secondary,
-                fontSize: 16,
-              ),
+              style: context.theme.textTheme.bodyMedium,
             ),
           ),
           Expanded(
             child: Text(
               'Chance',
               textAlign: TextAlign.center,
-              style: TextStyle(
-                color: context.theme.colorScheme.secondary,
-                fontSize: 16,
-              ),
+              style: context.theme.textTheme.bodyMedium,
             ),
           ),
         ],
@@ -268,48 +255,51 @@ class _GashaponRewardTable extends GetView<GashaponMachineDetailController> {
   Column _buildDataRow(GashaponRewardModel reward, int i) {
     return Column(
       children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
-          color: const Color(0xFF232323),
-          child: Row(
-            children: [
-              Expanded(
-                child: Row(
-                  children: [
-                    Container(
-                      width: 60,
-                      height: 60,
-                      margin: const EdgeInsets.only(right: 16),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      child: _BuildImageWidget(
-                        imageUrl: reward.imageUrl,
-                        width: 60,
-                        height: 60,
-                      ),
+        Builder(
+          builder: (context) {
+            return Container(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+              color: context.theme.cardTheme.color,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 60,
+                          height: 60,
+                          margin: const EdgeInsets.only(right: 16),
+                          decoration: BoxDecoration(
+                            color: context.theme.colorScheme.onSurface,
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          child: _BuildImageWidget(
+                            imageUrl: reward.imageUrl,
+                            width: 60,
+                            height: 60,
+                          ),
+                        ),
+                        Expanded(
+                          child: Text(
+                            reward.gashaponItemName,
+                            style: context.theme.textTheme.bodySmall,
+                            overflow: TextOverflow.visible,
+                          ),
+                        ),
+                      ],
                     ),
-                    Expanded(
-                      child: Text(
-                        reward.gashaponItemName,
-                        style:
-                            const TextStyle(color: Colors.white, fontSize: 13),
-                        overflow: TextOverflow.visible,
-                      ),
+                  ),
+                  Expanded(
+                    child: Text(
+                      '${formatNumber(reward.chancePercentage, maxDecimal: 2)}%',
+                      textAlign: TextAlign.center,
+                      style: context.theme.textTheme.bodySmall,
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-              Expanded(
-                child: Text(
-                  '${formatNumber(reward.chancePercentage, maxDecimal: 2)}%',
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: Colors.white, fontSize: 13),
-                ),
-              ),
-            ],
-          ),
+            );
+          },
         ),
         // Divider between rows (except last)
         if (i != controller.gashaponRewards.length - 1) _buildDivider(),
@@ -331,9 +321,9 @@ class _RollBar extends GetView<GashaponMachineDetailController> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        color: Color(0xFF1F292B),
-        borderRadius: BorderRadius.only(
+      decoration: BoxDecoration(
+        color: context.theme.colorScheme.surface,
+        borderRadius: const BorderRadius.only(
           topLeft: Radius.circular(24),
           topRight: Radius.circular(24),
         ),
@@ -362,33 +352,23 @@ class _BalanceAndCost extends GetView<GashaponMachineDetailController> {
           RichText(
             text: TextSpan(
               children: [
-                const TextSpan(
+                TextSpan(
                   text: 'Balance ',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400,
-                  ),
+                  style: context.theme.textTheme.bodySmall,
                 ),
                 TextSpan(
                   text: controller.gashaponMachineCarbonPoint > 0
                       ? '${formatCarbonPoint(controller.userCarbonBalance.value)}'
                       : '${formatWalkWingPoint(controller.userPointBalance.value)}',
-                  style: TextStyle(
+                  style: context.theme.textTheme.bodySmall?.copyWith(
                     color: context.theme.colorScheme.primary,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400,
                   ),
                 ),
                 TextSpan(
                   text: (controller.gashaponMachineCarbonPoint > 0)
                       ? r' $CC Points'
                       : r' $WW Points',
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400,
-                  ),
+                  style: context.theme.textTheme.bodySmall,
                 ),
               ],
             ),
@@ -398,42 +378,30 @@ class _BalanceAndCost extends GetView<GashaponMachineDetailController> {
               children: [
                 if (controller.gashaponMachinePoint == 0 &&
                     controller.gashaponMachineCarbonPoint == 0)
-                  const TextSpan(
+                  TextSpan(
                     text: 'FREE',
-                    style: TextStyle(
-                      color: Colors.green,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w400,
+                    style: context.theme.textTheme.bodySmall?.copyWith(
+                      color: context.theme.colorScheme.primary,
                     ),
                   )
                 else ...[
-                  const TextSpan(
+                  TextSpan(
                     text: 'Cost ',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w400,
-                    ),
+                    style: context.theme.textTheme.bodySmall,
                   ),
                   TextSpan(
                     text: controller.gashaponMachinePoint > 0
                         ? '${formatWalkWingPoint(controller.gashaponMachinePoint)}'
                         : '${formatCarbonPoint(controller.gashaponMachineCarbonPoint)}',
-                    style: TextStyle(
-                      color: context.theme.colorScheme.secondary,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w400,
+                    style: context.theme.textTheme.bodySmall?.copyWith(
+                      color: context.theme.colorScheme.primary,
                     ),
                   ),
                   TextSpan(
                     text: (controller.gashaponMachinePoint > 0)
                         ? r' $WW Points'
                         : r' $CC Points',
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w400,
-                    ),
+                    style: context.theme.textTheme.bodySmall,
                   ),
                 ]
               ],
@@ -570,93 +538,59 @@ class _RollConfirmationDialog extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
+            Text(
               'Confirm Roll',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 24,
-                fontWeight: FontWeight.w400,
-              ),
+              style: context.theme.textTheme.headlineSmall,
             ),
             const SizedBox(height: 32),
             Column(
               children: [
-                const Text('You are about to roll',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w400,
-                    )),
+                Text('You are about to roll',
+                    style: context.theme.textTheme.bodyMedium),
                 Text(
                   gashaponMachineName,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w400,
-                  ),
+                  style: context.theme.textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 8),
                 RichText(
                   text: TextSpan(
                     children: [
                       if (price == 0 && carbonPrice == 0)
-                        const TextSpan(
+                        TextSpan(
                           text: 'FREE',
-                          style: TextStyle(
-                            color: Colors.green,
-                            fontSize: 18,
-                            fontWeight: FontWeight.w400,
+                          style: context.theme.textTheme.titleMedium?.copyWith(
+                            color: context.theme.colorScheme.primary,
                           ),
                         )
                       else if (carbonPrice > 0) ...[
-                        const TextSpan(
+                        TextSpan(
                           text: 'Cost ',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 18,
-                            fontWeight: FontWeight.w400,
-                          ),
+                          style: context.theme.textTheme.titleMedium,
                         ),
                         TextSpan(
                           text: '${formatCarbonPoint(carbonPrice)} ',
-                          style: TextStyle(
+                          style: context.theme.textTheme.titleMedium?.copyWith(
                             color: context.theme.colorScheme.primary,
-                            fontSize: 18,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                        const TextSpan(
-                          text: r'$CC Points',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 18,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                      ] else ...[
-                        const TextSpan(
-                          text: 'Cost ',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 18,
-                            fontWeight: FontWeight.w400,
                           ),
                         ),
                         TextSpan(
+                          text: r'$CC Points',
+                          style: context.theme.textTheme.titleMedium,
+                        ),
+                      ] else ...[
+                        TextSpan(
+                          text: 'Cost ',
+                          style: context.theme.textTheme.titleMedium,
+                        ),
+                        TextSpan(
                           text: '${formatWalkWingPoint(price)} ',
-                          style: TextStyle(
+                          style: context.theme.textTheme.titleMedium?.copyWith(
                             color: context.theme.colorScheme.primary,
-                            fontSize: 18,
-                            fontWeight: FontWeight.w400,
                           ),
                         ),
-                        const TextSpan(
+                        TextSpan(
                           text: r'$WW Points',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 18,
-                            fontWeight: FontWeight.w400,
-                          ),
+                          style: context.theme.textTheme.titleMedium,
                         ),
                       ]
                     ],
@@ -696,8 +630,9 @@ class _RollConfirmationDialog extends StatelessWidget {
                   child: OutlinedButton(
                     onPressed: onCancel,
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: Colors.white,
-                      side: const BorderSide(color: Colors.white),
+                      foregroundColor: context.theme.colorScheme.onSurface,
+                      side: BorderSide(
+                          color: context.theme.colorScheme.onSurface),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),
                       ),
@@ -748,32 +683,22 @@ class _RollSuccessDialog extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
+            Text(
               'Reward Received!',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 24,
-                fontWeight: FontWeight.w400,
-              ),
+              style: context.theme.textTheme.headlineSmall,
             ),
             const SizedBox(height: 32),
-            const Text(
+            Text(
               'Congratulations! You received',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 16,
-                fontWeight: FontWeight.w400,
-              ),
+              style: context.theme.textTheme.bodyMedium,
             ),
             const SizedBox(height: 8),
             _BuildImageWidget(imageUrl: imageUrl, width: 96, height: 96),
             const SizedBox(height: 8),
             Text(
               itemName,
-              style: TextStyle(
+              style: context.theme.textTheme.bodyMedium?.copyWith(
                 color: context.theme.colorScheme.primary,
-                fontSize: 16,
-                fontWeight: FontWeight.w400,
               ),
             ),
             const SizedBox(height: 32),
@@ -831,8 +756,10 @@ class _RollSuccessDialog extends StatelessWidget {
                   child: OutlinedButton(
                     onPressed: onBackToShop,
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: const Color(0xFFF7F9FB),
-                      side: const BorderSide(color: Color(0xFFD1D5DC)),
+                      foregroundColor: context.theme.colorScheme.onSurface,
+                      side: BorderSide(
+                          color: context.theme.colorScheme.onSurface
+                              .withValues(alpha: .5)),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(4),
                       ),
@@ -882,14 +809,16 @@ class _BuildImageWidget extends StatelessWidget {
         return Container(
           width: width,
           height: height,
-          color: Colors.white,
+          color: context.theme.colorScheme.onSurface,
           child: Center(
             child: CircularProgressIndicator(
               value: loadingProgress.expectedTotalBytes != null
                   ? loadingProgress.cumulativeBytesLoaded /
                       loadingProgress.expectedTotalBytes!
                   : null,
-              valueColor: const AlwaysStoppedAnimation<Color>(Colors.white),
+              valueColor: AlwaysStoppedAnimation<Color>(
+                context.theme.colorScheme.surface,
+              ),
             ),
           ),
         );
@@ -898,10 +827,10 @@ class _BuildImageWidget extends StatelessWidget {
         return Container(
           width: width,
           height: height,
-          color: Colors.white,
-          child: const Icon(
+          color: context.theme.colorScheme.onSurface,
+          child: Icon(
             LucideIcons.archive,
-            color: Colors.grey,
+            color: context.theme.colorScheme.surface,
             size: 20,
           ),
         );
