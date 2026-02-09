@@ -12,6 +12,7 @@ import 'package:walkwing/app/swagger_generated_code/walkwingapi.enums.swagger.da
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 import 'package:walkwing/app/ui/widgets/expire_countdown.dart';
+import 'package:walkwing/app/ui/widgets/form.dart';
 import 'package:walkwing/app/ui/widgets/how_it_works_dialog.dart';
 import 'package:walkwing/app/utils/date_utils.dart';
 import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
@@ -60,7 +61,7 @@ class BackpackPage extends GetView<BackpackController> {
 
   Widget _buildSearchAndFilters(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
       child: Obx(
         () {
           final isShopItem =
@@ -71,97 +72,50 @@ class BackpackPage extends GetView<BackpackController> {
               // Tab selector
               _buildTabSelector(context, isShopItem),
 
-              const SizedBox(height: 16),
-
-              // Section header
-              Text(
-                isShopItem
-                    ? context.l10n.backpackShopItems
-                    : context.l10n.backpackGashaponRewards,
-                style: context.theme.textTheme.bodyMedium?.copyWith(
-                  color: Colors.white70,
-                ),
-              ),
-
               const SizedBox(height: 12),
 
-              // Search bar
-              TextField(
-                onChanged: (value) =>
-                    controller.searchQuery.value = value,
-                style: context.theme.textTheme.bodyMedium,
-                decoration: InputDecoration(
-                  hintText: context.l10n.backpackSearchHint,
-                  hintStyle: TextStyle(
-                    color: Colors.grey[500],
-                    fontSize: 14,
+              // Search bar + How it works button
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Expanded(
+                    child: AppTextFormField(
+                      name: 'search',
+                      label: context.l10n.backpackSearchHint,
+                      hintText: context.l10n.backpackSearchHint,
+                      autofocus: false,
+                      onChanged: (value) =>
+                          controller.searchQuery.value = value ?? '',
+                      prefixIcon: Icon(
+                        LucideIcons.search,
+                        color: Colors.grey[500],
+                      ),
+                    ),
                   ),
-                  prefixIcon: Icon(
-                    LucideIcons.search,
-                    color: Colors.grey[500],
+                  const SizedBox(width: 8),
+                  GestureDetector(
+                    onTap: showHowItWorksDialog,
+                    child: Container(
+                      width: 54,
+                      height: 54,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFD1D5DC),
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: const Icon(
+                        LucideIcons.circleQuestionMark,
+                        color: Colors.black,
+                      ),
+                    ),
                   ),
-                  filled: true,
-                  fillColor: const Color(0xFF1F292B),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
-                    borderSide: BorderSide.none,
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
-                    borderSide: BorderSide.none,
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
-                    borderSide: BorderSide.none,
-                  ),
-                  contentPadding:
-                      const EdgeInsets.symmetric(vertical: 16),
-                ),
+                ],
               ),
 
-              const SizedBox(height: 12),
+              const SizedBox(height: 10),
 
               // Filter dropdowns - different for each tab
               if (isShopItem) _buildShopItemFilters(context),
               if (!isShopItem) _buildGashaponFilters(context),
-
-              const SizedBox(height: 16),
-
-              // How's this work button
-              GestureDetector(
-                onTap: showHowItWorksDialog,
-                child: Container(
-                  width: double.infinity,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFD1D5DC),
-                    borderRadius: BorderRadius.circular(14),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.25),
-                        blurRadius: 4,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(
-                        LucideIcons.circleQuestionMark,
-                        color: Colors.black,
-                      ),
-                      const SizedBox(width: 8),
-                      Text(
-                        context.l10n.backpackHowItWorks,
-                        style: const TextStyle(
-                          color: Colors.black,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
             ],
           );
         },
@@ -259,26 +213,52 @@ class BackpackPage extends GetView<BackpackController> {
     return Row(
       children: [
         Expanded(
-          child: _buildFilterDropdown(
-            hint: context.l10n.backpackRedeemMethod,
-            value: controller.selectedRedeemMethod.value,
-            items: controller.availableRedeemMethods,
+          child: AppDropdownButtonFormField<String>(
+            label: context.l10n.backpackRedeemMethod,
+            value: controller.selectedRedeemMethod.value.isEmpty
+                ? null
+                : controller.selectedRedeemMethod.value,
+            hint: Text(context.l10n.backpackRedeemMethod),
+            isExpanded: true,
+            items: [
+              DropdownMenuItem<String>(
+                value: '',
+                child: Text(context.l10n.backpackFilterAll),
+              ),
+              ...controller.availableRedeemMethods.map(
+                (item) => DropdownMenuItem<String>(
+                  value: item,
+                  child: Text(item),
+                ),
+              ),
+            ],
             onChanged: (value) =>
                 controller.selectedRedeemMethod.value = value ?? '',
-            context: context,
-            isHasAllSelection: true,
           ),
         ),
         const SizedBox(width: 12),
         Expanded(
-          child: _buildFilterDropdown(
-            hint: context.l10n.backpackShippingStatus,
-            value: controller.selectedShippingStatus.value,
-            items: controller.availableShippingStatuses,
+          child: AppDropdownButtonFormField<String>(
+            label: context.l10n.backpackShippingStatus,
+            value: controller.selectedShippingStatus.value.isEmpty
+                ? null
+                : controller.selectedShippingStatus.value,
+            hint: Text(context.l10n.backpackShippingStatus),
+            isExpanded: true,
+            items: [
+              DropdownMenuItem<String>(
+                value: '',
+                child: Text(context.l10n.backpackFilterAll),
+              ),
+              ...controller.availableShippingStatuses.map(
+                (item) => DropdownMenuItem<String>(
+                  value: item,
+                  child: Text(item),
+                ),
+              ),
+            ],
             onChanged: (value) =>
                 controller.selectedShippingStatus.value = value ?? '',
-            context: context,
-            isHasAllSelection: true,
           ),
         ),
       ],
@@ -289,83 +269,55 @@ class BackpackPage extends GetView<BackpackController> {
     return Row(
       children: [
         Expanded(
-          child: _buildFilterDropdown(
-            hint: context.l10n.backpackRedeemMethod,
-            value: controller.selectedRedeemMethod.value,
-            items: controller.availableRedeemMethods,
+          child: AppDropdownButtonFormField<String>(
+            label: context.l10n.backpackRedeemMethod,
+            value: controller.selectedRedeemMethod.value.isEmpty
+                ? null
+                : controller.selectedRedeemMethod.value,
+            hint: Text(context.l10n.backpackRedeemMethod),
+            isExpanded: true,
+            items: [
+              DropdownMenuItem<String>(
+                value: '',
+                child: Text(context.l10n.backpackFilterAll),
+              ),
+              ...controller.availableRedeemMethods.map(
+                (item) => DropdownMenuItem<String>(
+                  value: item,
+                  child: Text(item),
+                ),
+              ),
+            ],
             onChanged: (value) =>
                 controller.selectedRedeemMethod.value = value ?? '',
-            context: context,
-            isHasAllSelection: true,
           ),
         ),
         const SizedBox(width: 12),
         Expanded(
-          child: _buildFilterDropdown(
-            hint: context.l10n.backpackShippingStatus,
-            value: controller.selectedShippingStatus.value,
-            items: controller.availableShippingStatuses,
+          child: AppDropdownButtonFormField<String>(
+            label: context.l10n.backpackShippingStatus,
+            value: controller.selectedShippingStatus.value.isEmpty
+                ? null
+                : controller.selectedShippingStatus.value,
+            hint: Text(context.l10n.backpackShippingStatus),
+            isExpanded: true,
+            items: [
+              DropdownMenuItem<String>(
+                value: '',
+                child: Text(context.l10n.backpackFilterAll),
+              ),
+              ...controller.availableShippingStatuses.map(
+                (item) => DropdownMenuItem<String>(
+                  value: item,
+                  child: Text(item),
+                ),
+              ),
+            ],
             onChanged: (value) =>
                 controller.selectedShippingStatus.value = value ?? '',
-            context: context,
-            isHasAllSelection: true,
           ),
         ),
       ],
-    );
-  }
-
-  Widget _buildFilterDropdown({
-    required String hint,
-    required String value,
-    required List<String> items,
-    required ValueChanged<String?> onChanged,
-    required BuildContext context,
-    required bool isHasAllSelection,
-  }) {
-    return Container(
-      height: 48,
-      decoration: BoxDecoration(
-        color: const Color(0xFF1F292B),
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: DropdownButtonHideUnderline(
-        child: DropdownButton<String>(
-          value: value.isEmpty ? null : value,
-          hint: Text(
-            hint,
-            style: TextStyle(color: Colors.grey[500], fontSize: 14),
-          ),
-          style: context.theme.textTheme.bodyMedium,
-          dropdownColor: context.theme.colorScheme.surface,
-          isExpanded: true,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          items: [
-            if (isHasAllSelection)
-              DropdownMenuItem<String>(
-                value: '',
-                child: Text(
-                  context.l10n.backpackFilterAll,
-                  style: context.theme.textTheme.bodyMedium,
-                ),
-              ),
-            ...items.map(
-              (item) => DropdownMenuItem<String>(
-                value: item,
-                child: Text(
-                  item,
-                  style: context.theme.textTheme.bodyMedium,
-                ),
-              ),
-            ),
-          ],
-          onChanged: onChanged,
-          icon: Icon(
-            LucideIcons.chevronDown,
-            color: context.theme.colorScheme.onSurface,
-          ),
-        ),
-      ),
     );
   }
 
@@ -582,7 +534,7 @@ class BackpackPage extends GetView<BackpackController> {
                         item.itemName.getLocalizedName(),
                         style: context.theme.textTheme.bodyLarge,
                       ),
-                      const SizedBox(height: 6),
+                      const SizedBox(height: 2),
                       // Status badge
                       _buildStatusBadge(
                         context,
@@ -789,7 +741,8 @@ class BackpackPage extends GetView<BackpackController> {
             const SizedBox(width: 4),
             Text(
               context.l10n.backpackPurchasedAt(
-                  DateFormatter.formatLocalizedDate(item.purchaseDate)),
+                DateFormatter.formatLocalizedDate(item.purchaseDate),
+              ),
               style: context.theme.textTheme.bodySmall?.copyWith(
                 color: Colors.white70,
                 fontSize: 11,
@@ -854,12 +807,18 @@ class BackpackPage extends GetView<BackpackController> {
         // Purchase date
         Row(
           children: [
-            const Icon(LucideIcons.calendarDays,
-                size: 12, color: Colors.white70),
+            const Icon(
+              LucideIcons.calendarDays,
+              size: 12,
+              color: Colors.white70,
+            ),
             const SizedBox(width: 4),
             Text(
               context.l10n.backpackPurchasedAt(
-                  DateFormatter.formatLocalizedDate(reward.purchaseDate)),
+                DateFormatter.formatLocalizedDate(
+                  reward.purchaseDate,
+                ),
+              ),
               style: context.theme.textTheme.bodySmall?.copyWith(
                 color: Colors.white70,
                 fontSize: 11,
@@ -877,8 +836,9 @@ class BackpackPage extends GetView<BackpackController> {
               Expanded(
                 child: Text(
                   context.l10n.backpackPickupLocation(
-                      reward.redeemLocationAddress ??
-                          context.l10n.backpackNotAvailable),
+                    reward.redeemLocationAddress ??
+                        context.l10n.backpackNotAvailable,
+                  ),
                   style: context.theme.textTheme.bodySmall?.copyWith(
                     color: Colors.white70,
                     fontSize: 11,
@@ -1011,16 +971,17 @@ class BackpackPage extends GetView<BackpackController> {
 
   Widget _buildRedeemedStatus(BuildContext context, DateTime? redeemedDate) {
     return Container(
-      width: double.infinity,
+      width: 80,
       padding: const EdgeInsets.symmetric(vertical: 10),
       decoration: BoxDecoration(
         color: Colors.grey[800],
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(14),
       ),
       child: Text(
         redeemedDate != null
             ? context.l10n.backpackRedeemedAt(
-                DateFormatter.formatDateWithTime(redeemedDate))
+                DateFormatter.formatDateWithTime(redeemedDate),
+              )
             : context.l10n.backpackRedeemedLabel,
         style: const TextStyle(
           color: Colors.white54,
@@ -1129,7 +1090,7 @@ class BackpackPage extends GetView<BackpackController> {
         style: ElevatedButton.styleFrom(
           backgroundColor: context.theme.colorScheme.primary,
           foregroundColor: context.theme.colorScheme.onPrimary,
-          padding: const EdgeInsets.symmetric(vertical: 10),
+          padding: const EdgeInsets.symmetric(vertical: 4),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
           ),
@@ -1153,7 +1114,7 @@ class BackpackPage extends GetView<BackpackController> {
         style: ElevatedButton.styleFrom(
           backgroundColor: context.theme.colorScheme.primary,
           foregroundColor: context.theme.colorScheme.onPrimary,
-          padding: const EdgeInsets.symmetric(vertical: 10),
+          padding: const EdgeInsets.symmetric(vertical: 4),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
           ),
@@ -1173,12 +1134,13 @@ class BackpackPage extends GetView<BackpackController> {
   }) {
     return SizedBox(
       width: double.infinity,
+      height: 40,
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
           backgroundColor: context.theme.colorScheme.primary,
           foregroundColor: context.theme.colorScheme.onPrimary,
-          padding: const EdgeInsets.symmetric(vertical: 10),
+          padding: const EdgeInsets.symmetric(vertical: 4),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
           ),
@@ -1287,7 +1249,7 @@ class BackpackPage extends GetView<BackpackController> {
             onPressed: () async {
               final result = await Get.toNamed(AppRoutes.EDIT_ADDRESS);
               if (result != null && result == true) {
-                controller.refreshItems();
+                await controller.refreshItems();
               }
             },
             filled: true,
