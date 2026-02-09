@@ -38,17 +38,11 @@ class _AutoCarouselState extends State<AutoCarousel> {
       _timer = Timer.periodic(const Duration(seconds: 3), (_) {
         if (_controller.hasClients) {
           final nextIndex = (_currentIndex + 1) % widget.items.length;
-          if (nextIndex == 0 && widget.infiniteScroll) {
-            // Jump to first without animation, then let next cycle animate
-            _controller.jumpToPage(0);
-            _currentIndex = 0;
-          } else {
-            _controller.animateToPage(
-              nextIndex,
-              duration: const Duration(milliseconds: 400),
-              curve: Curves.easeInOut,
-            );
-          }
+          _controller.animateToPage(
+            nextIndex,
+            duration: const Duration(milliseconds: 300),
+            curve: Curves.easeInOut,
+          );
         }
       });
     }
