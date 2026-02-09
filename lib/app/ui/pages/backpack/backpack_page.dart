@@ -1090,7 +1090,8 @@ class BackpackPage extends GetView<BackpackController> {
         style: ElevatedButton.styleFrom(
           backgroundColor: context.theme.colorScheme.primary,
           foregroundColor: context.theme.colorScheme.onPrimary,
-          padding: const EdgeInsets.symmetric(vertical: 4),
+          padding: EdgeInsets.zero,
+          minimumSize: const Size(0, 36),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
           ),
@@ -1298,14 +1299,10 @@ class BackpackPage extends GetView<BackpackController> {
             text: context.l10n.backpackConfirm,
             onPressed: () async {
               final successMessage = context.l10n.backpackShippingSuccess;
-              final backToListText = context.l10n.backpackBackToList;
               final result =
                   await controller.requestToShipBackpackShopItem(item.id);
               if (result is Ok<BackpackItemModel>) {
-                _showSuccessDialog(
-                  message: successMessage,
-                  backToListText: backToListText,
-                );
+                _showSuccessDialog(context, message: successMessage);
               }
             },
             filled: true,
@@ -1354,14 +1351,10 @@ class BackpackPage extends GetView<BackpackController> {
             text: context.l10n.backpackConfirm,
             onPressed: () async {
               final successMessage = context.l10n.backpackShippingSuccess;
-              final backToListText = context.l10n.backpackBackToList;
               final result = await controller
                   .requestToShipBackpackGashaponReward(reward.id);
               if (result is Ok<BackpackGashaponRewardModel>) {
-                _showSuccessDialog(
-                  message: successMessage,
-                  backToListText: backToListText,
-                );
+                _showSuccessDialog(context, message: successMessage);
               }
             },
             filled: true,
@@ -1497,10 +1490,7 @@ class BackpackPage extends GetView<BackpackController> {
     );
   }
 
-  void _showSuccessDialog({
-    required String message,
-    required String backToListText,
-  }) {
+  void _showSuccessDialog(BuildContext context, {required String message}) {
     Get.dialog(
       _GenericDialog(
         title: message,
@@ -1520,7 +1510,7 @@ class BackpackPage extends GetView<BackpackController> {
         ),
         actions: [
           _DialogButton(
-            text: backToListText,
+            text: context.l10n.backpackBackToList,
             onPressed: () {
               controller.refreshItems();
             },
@@ -1600,9 +1590,7 @@ class _DialogButton extends StatelessWidget {
 
   void _handlePress(BuildContext context) {
     Navigator.of(context).pop();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      onPressed();
-    });
+    onPressed();
   }
 
   @override
