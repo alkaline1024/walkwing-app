@@ -592,6 +592,10 @@
   "@logoutConfirmation": {
     "description": "Logout confirmation message"
   },
+  "downloadCatalog": "ดาวน์โหลดแคตตาล็อก",
+  "@downloadCatalog": {
+    "description": "Download catalog button label"
+  },
   "shop": "ร้านค้า",
   "@shop": {
     "description": "Shop page title"
@@ -1373,5 +1377,8 @@
   "redeemMethodSelf": "รับของด้วยตัวเอง",
   "redeemMethodStaff": "รับของที่พนักงาน",
   "redeemMethodShippable": "สินค้าจัดส่ง",
-  "redeemMethodUnredeemable": "ไม่สามารถรับได้"
+  "redeemMethodUnredeemable": "ไม่สามารถรับได้",
+  "saveFile": "บันทึกไฟล์",
+  "fileSavedSuccessfully": "บันทึกไฟล์ไปที่ดาวน์โหลดแล้ว",
+  "failedToSaveFile": "บันทึกไฟล์ไม่สำเร็จ"
 }

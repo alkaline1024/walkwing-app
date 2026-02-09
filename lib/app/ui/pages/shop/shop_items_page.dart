@@ -46,6 +46,8 @@ class ShopItemsPage extends GetView<ShopItemsController> {
                         _ShopDescription(),
                         _ContactShopSection(),
                         SizedBox(height: 16),
+                        _DownloadCatalogButton(),
+                        SizedBox(height: 16),
                         _ShopSearchBar(),
                         SizedBox(height: 16),
                       ],
@@ -385,6 +387,45 @@ class _ContactIconButton extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _DownloadCatalogButton extends GetView<ShopItemsController> {
+  const _DownloadCatalogButton();
+
+  @override
+  Widget build(BuildContext context) {
+    final hasCatalog = controller.shop?.apiModel.hasShopItemCatalog ?? false;
+    final l10n = context.l10n;
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: SizedBox(
+        width: double.infinity,
+        child: OutlinedButton.icon(
+          onPressed: hasCatalog ? controller.navigateToItemCatalogsPage : null,
+          icon: Icon(
+            LucideIcons.download,
+            size: 18,
+            color: hasCatalog ? Colors.black : Colors.white38,
+          ),
+          label: Text(l10n.downloadCatalog),
+          style: OutlinedButton.styleFrom(
+            backgroundColor:
+                hasCatalog ? const Color(0xFF01DF71) : Colors.transparent,
+            foregroundColor: hasCatalog ? Colors.black : Colors.white38,
+            side: BorderSide(
+              color: hasCatalog ? const Color(0xFF01DF71) : Colors.white24,
+            ),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+            ),
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            elevation: 0,
+          ),
+        ),
       ),
     );
   }

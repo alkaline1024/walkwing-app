@@ -456,6 +456,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logoutConfirmation => 'Are you sure you want to logout?';
 
   @override
+  String get downloadCatalog => 'Download Catalog';
+
+  @override
   String get shop => 'Shop';
 
   @override
@@ -1152,4 +1155,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get redeemMethodUnredeemable => 'Unredeemable';
+
+  @override
+  String get saveFile => 'Save File';
+
+  @override
+  String get fileSavedSuccessfully => 'File saved to Downloads';
+
+  @override
+  String get failedToSaveFile => 'Failed to save file';
 }
