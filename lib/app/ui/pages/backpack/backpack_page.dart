@@ -1298,10 +1298,14 @@ class BackpackPage extends GetView<BackpackController> {
             text: context.l10n.backpackConfirm,
             onPressed: () async {
               final successMessage = context.l10n.backpackShippingSuccess;
+              final backToListText = context.l10n.backpackBackToList;
               final result =
                   await controller.requestToShipBackpackShopItem(item.id);
               if (result is Ok<BackpackItemModel>) {
-                _showSuccessDialog(context, message: successMessage);
+                _showSuccessDialog(
+                  message: successMessage,
+                  backToListText: backToListText,
+                );
               }
             },
             filled: true,
@@ -1350,10 +1354,14 @@ class BackpackPage extends GetView<BackpackController> {
             text: context.l10n.backpackConfirm,
             onPressed: () async {
               final successMessage = context.l10n.backpackShippingSuccess;
+              final backToListText = context.l10n.backpackBackToList;
               final result = await controller
                   .requestToShipBackpackGashaponReward(reward.id);
               if (result is Ok<BackpackGashaponRewardModel>) {
-                _showSuccessDialog(context, message: successMessage);
+                _showSuccessDialog(
+                  message: successMessage,
+                  backToListText: backToListText,
+                );
               }
             },
             filled: true,
@@ -1489,7 +1497,10 @@ class BackpackPage extends GetView<BackpackController> {
     );
   }
 
-  void _showSuccessDialog(BuildContext context, {required String message}) {
+  void _showSuccessDialog({
+    required String message,
+    required String backToListText,
+  }) {
     Get.dialog(
       _GenericDialog(
         title: message,
@@ -1509,7 +1520,7 @@ class BackpackPage extends GetView<BackpackController> {
         ),
         actions: [
           _DialogButton(
-            text: context.l10n.backpackBackToList,
+            text: backToListText,
             onPressed: () {
               controller.refreshItems();
             },
@@ -1589,7 +1600,9 @@ class _DialogButton extends StatelessWidget {
 
   void _handlePress(BuildContext context) {
     Navigator.of(context).pop();
-    onPressed();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      onPressed();
+    });
   }
 
   @override

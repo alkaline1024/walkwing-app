@@ -67,21 +67,25 @@ class EditAddressPage extends GetView<EditAddressController> {
                                 _EditAddressForm(),
                                 const SizedBox(height: 32),
                                 Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
                                   children: [
-                                    AbortButton(
-                                      onPressed: () => Get.back(result: false),
-                                      title: 'Cancel',
+                                    Expanded(
+                                      child: AbortButton(
+                                        onPressed: () =>
+                                            Get.back(result: false),
+                                        title: 'Cancel',
+                                      ),
                                     ),
-                                    SubmitButton(
-                                      title: controller.isLoading.value
-                                          ? 'Saving...'
-                                          : 'Save Changes',
-                                      onPressed: controller.isLoading.value
-                                          ? null
-                                          : controller.saveAddressInfo,
-                                      enabled: !controller.isLoading.value,
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: SubmitButton(
+                                        title: controller.isLoading.value
+                                            ? 'Saving...'
+                                            : 'Save Changes',
+                                        onPressed: controller.isLoading.value
+                                            ? null
+                                            : controller.saveAddressInfo,
+                                        enabled: !controller.isLoading.value,
+                                      ),
                                     ),
                                   ],
                                 ),

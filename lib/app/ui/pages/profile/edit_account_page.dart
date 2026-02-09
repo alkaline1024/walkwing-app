@@ -67,21 +67,24 @@ class EditAccountPage extends GetView<EditAccountController> {
                                 _EditAccountForm(),
                                 const SizedBox(height: 32),
                                 Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
                                   children: [
-                                    AbortButton(
-                                      onPressed: Get.back<void>,
-                                      title: 'Cancel',
+                                    Expanded(
+                                      child: AbortButton(
+                                        onPressed: Get.back<void>,
+                                        title: 'Cancel',
+                                      ),
                                     ),
-                                    SubmitButton(
-                                      title: controller.isLoading.value
-                                          ? 'Saving...'
-                                          : 'Save Changes',
-                                      onPressed: controller.isLoading.value
-                                          ? null
-                                          : controller.saveAccountInfo,
-                                      enabled: !controller.isLoading.value,
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: SubmitButton(
+                                        title: controller.isLoading.value
+                                            ? 'Saving...'
+                                            : 'Save Changes',
+                                        onPressed: controller.isLoading.value
+                                            ? null
+                                            : controller.saveAccountInfo,
+                                        enabled: !controller.isLoading.value,
+                                      ),
                                     ),
                                   ],
                                 ),
