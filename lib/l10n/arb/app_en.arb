@@ -584,6 +584,10 @@
   "@logoutConfirmation": {
     "description": "Logout confirmation message"
   },
+  "downloadCatalog": "Download Catalog",
+  "@downloadCatalog": {
+    "description": "Download catalog button label"
+  },
   "shop": "Shop",
   "@shop": {
     "description": "Shop page title"
@@ -1353,5 +1357,17 @@
   "redeemMethodSelf": "Redeem by yourself",
   "redeemMethodStaff": "Redeem by staff",
   "redeemMethodShippable": "Shippable Items",
-  "redeemMethodUnredeemable": "Unredeemable"
+  "redeemMethodUnredeemable": "Unredeemable",
+  "saveFile": "Save File",
+  "@saveFile": {
+    "description": "Save file button label"
+  },
+  "fileSavedSuccessfully": "File saved to Downloads",
+  "@fileSavedSuccessfully": {
+    "description": "File saved success message"
+  },
+  "failedToSaveFile": "Failed to save file",
+  "@failedToSaveFile": {
+    "description": "File save error message"
+  }
 }

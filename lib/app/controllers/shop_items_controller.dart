@@ -131,7 +131,10 @@ class ShopItemsController extends GetxController {
   void navigateToItemCatalogsPage() {
     Get.toNamed(
       AppRoutes.PDF_FROM_URL,
-      arguments: ApiUrlHelper.getShopCatalogUrl(shop!.apiModel.id),
+      arguments: {
+        'url': ApiUrlHelper.getShopCatalogUrl(shop!.apiModel.id),
+        'title': shopName,
+      },
     );
   }
 

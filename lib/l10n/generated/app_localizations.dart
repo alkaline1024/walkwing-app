@@ -958,6 +958,12 @@ abstract class AppLocalizations {
   /// **'Are you sure you want to logout?'**
   String get logoutConfirmation;
 
+  /// Download catalog button label
+  ///
+  /// In en, this message translates to:
+  /// **'Download Catalog'**
+  String get downloadCatalog;
+
   /// Shop page title
   ///
   /// In en, this message translates to:
@@ -2271,6 +2277,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unredeemable'**
   String get redeemMethodUnredeemable;
+
+  /// Save file button label
+  ///
+  /// In en, this message translates to:
+  /// **'Save File'**
+  String get saveFile;
+
+  /// File saved success message
+  ///
+  /// In en, this message translates to:
+  /// **'File saved to Downloads'**
+  String get fileSavedSuccessfully;
+
+  /// File save error message
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to save file'**
+  String get failedToSaveFile;
 }
 
 class _AppLocalizationsDelegate

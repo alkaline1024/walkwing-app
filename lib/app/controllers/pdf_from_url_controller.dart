@@ -1,24 +1,40 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
+import 'package:path_provider/path_provider.dart';
 import 'package:pdfx/pdfx.dart';
 
 class PdfFromUrlController extends GetxController {
   final isLoading = false.obs;
+  final isSaving = false.obs;
   final progressText = "".obs; // http ไม่มี progress จริง เลยทำเป็นข้อความเฉยๆ
   final errorMessage = "".obs;
 
   final pdfUrl = "".obs;
+  final pdfTitle = "".obs;
   final pdfController = Rxn<PdfControllerPinch>();
+
+  Uint8List? _pdfBytes;
+
+  bool get hasPdfBytes => _pdfBytes != null;
 
   @override
   void onInit() {
     super.onInit();
 
     final args = Get.arguments;
-    final url = args as String?;
+    String? url;
+
+    if (args is String) {
+      url = args;
+    } else if (args is Map) {
+      url = args['url'] as String?;
+      pdfTitle.value = (args['title'] as String?) ?? '';
+    }
 
     if (url == null || url.isEmpty) {
       errorMessage.value = "Missing PDF url";
@@ -41,6 +57,7 @@ class PdfFromUrlController extends GetxController {
 
     try {
       final bytes = await _downloadPdfBytes(url: url);
+      _pdfBytes = bytes;
 
       // validate signature
       final head = utf8.decode(bytes.take(10).toList(), allowMalformed: true);
@@ -91,6 +108,41 @@ class PdfFromUrlController extends GetxController {
     }
 
     return res.bodyBytes;
+  }
+
+  static const _fileSaverChannel = MethodChannel('co.walkwing/file_saver');
+
+  Future<String> savePdfToDevice() async {
+    final bytes = _pdfBytes;
+    if (bytes == null) throw Exception("No PDF data to save");
+
+    isSaving.value = true;
+    try {
+      final baseName = pdfTitle.value.isNotEmpty
+          ? pdfTitle.value.replaceAll(RegExp(r'[\\/:*?"<>|]'), '_')
+          : 'catalog';
+      final fileName = '${baseName}.pdf';
+
+      if (Platform.isAndroid) {
+        final result = await _fileSaverChannel.invokeMethod<String>(
+          'saveToDownloads',
+          {
+            'bytes': bytes,
+            'fileName': fileName,
+            'mimeType': 'application/pdf',
+          },
+        );
+        return result ?? fileName;
+      }
+
+      // iOS fallback
+      final dir = await getApplicationDocumentsDirectory();
+      final file = File('${dir.path}/$fileName');
+      await file.writeAsBytes(bytes);
+      return file.path;
+    } finally {
+      isSaving.value = false;
+    }
   }
 
   @override

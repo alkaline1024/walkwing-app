@@ -446,6 +446,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get logoutConfirmation => 'คุณแน่ใจหรือไม่ว่าต้องการออกจากระบบ?';
 
   @override
+  String get downloadCatalog => 'ดาวน์โหลดแคตตาล็อก';
+
+  @override
   String get shop => 'ร้านค้า';
 
   @override
@@ -1140,4 +1143,13 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get redeemMethodUnredeemable => 'ไม่สามารถรับได้';
+
+  @override
+  String get saveFile => 'บันทึกไฟล์';
+
+  @override
+  String get fileSavedSuccessfully => 'บันทึกไฟล์ไปที่ดาวน์โหลดแล้ว';
+
+  @override
+  String get failedToSaveFile => 'บันทึกไฟล์ไม่สำเร็จ';
 }

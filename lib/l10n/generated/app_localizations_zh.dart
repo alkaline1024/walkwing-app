@@ -443,6 +443,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get logoutConfirmation => '您确定要退出登录吗？';
 
   @override
+  String get downloadCatalog => '下载目录';
+
+  @override
   String get shop => '商店';
 
   @override
@@ -1121,4 +1124,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get redeemMethodUnredeemable => '不可领取';
+
+  @override
+  String get saveFile => '保存文件';
+
+  @override
+  String get fileSavedSuccessfully => '文件已保存到下载';
+
+  @override
+  String get failedToSaveFile => '保存文件失败';
 }

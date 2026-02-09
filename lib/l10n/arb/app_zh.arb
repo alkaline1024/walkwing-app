@@ -596,6 +596,10 @@
   "@logoutConfirmation": {
     "description": "Logout confirmation message"
   },
+  "downloadCatalog": "下载目录",
+  "@downloadCatalog": {
+    "description": "Download catalog button label"
+  },
   "shop": "商店",
   "@shop": {
     "description": "Shop page title"
@@ -1401,5 +1405,8 @@
   "redeemMethodSelf": "自行领取",
   "redeemMethodStaff": "工作人员领取",
   "redeemMethodShippable": "可配送物品",
-  "redeemMethodUnredeemable": "不可领取"
+  "redeemMethodUnredeemable": "不可领取",
+  "saveFile": "保存文件",
+  "fileSavedSuccessfully": "文件已保存到下载",
+  "failedToSaveFile": "保存文件失败"
 }

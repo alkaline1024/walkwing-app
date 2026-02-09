@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pdfx/pdfx.dart';
 import 'package:walkwing/app/controllers/pdf_from_url_controller.dart';
+import 'package:walkwing/l10n/l10n.dart';
 
 class PdfFromUrlPage extends GetView<PdfFromUrlController> {
   const PdfFromUrlPage({super.key});
@@ -10,8 +11,30 @@ class PdfFromUrlPage extends GetView<PdfFromUrlController> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("PDF"),
+        title: Obx(
+          () => Text(
+            controller.pdfTitle.value.isNotEmpty
+                ? controller.pdfTitle.value
+                : 'PDF',
+          ),
+        ),
         actions: [
+          Obx(
+            () => IconButton(
+              icon: controller.isSaving.value
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.download),
+              onPressed:
+                  controller.pdfController.value != null &&
+                          !controller.isSaving.value
+                      ? () => _savePdf(context)
+                      : null,
+            ),
+          ),
           IconButton(
             icon: const Icon(Icons.refresh),
             onPressed: () {
@@ -68,5 +91,44 @@ class PdfFromUrlPage extends GetView<PdfFromUrlController> {
         );
       }),
     );
+  }
+
+  Future<void> _savePdf(BuildContext context) async {
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final filePath = await controller.savePdfToDevice();
+      messenger.showSnackBar(
+        SnackBar(
+          content: Row(
+            children: [
+              const Icon(Icons.check_circle, color: Colors.white),
+              const SizedBox(width: 8),
+              Text(l10n.fileSavedSuccessfully),
+            ],
+          ),
+          backgroundColor: const Color(0xFF01DF71),
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(seconds: 3),
+        ),
+      );
+      debugPrint('PDF saved to: $filePath');
+    } catch (e) {
+      messenger.showSnackBar(
+        SnackBar(
+          content: Row(
+            children: [
+              const Icon(Icons.error_outline, color: Colors.white),
+              const SizedBox(width: 8),
+              Text(l10n.failedToSaveFile),
+            ],
+          ),
+          backgroundColor: Colors.red,
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(seconds: 3),
+        ),
+      );
+      debugPrint('Failed to save PDF: $e');
+    }
   }
 }

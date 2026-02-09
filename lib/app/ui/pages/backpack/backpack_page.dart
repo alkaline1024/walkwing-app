@@ -1090,7 +1090,8 @@ class BackpackPage extends GetView<BackpackController> {
         style: ElevatedButton.styleFrom(
           backgroundColor: context.theme.colorScheme.primary,
           foregroundColor: context.theme.colorScheme.onPrimary,
-          padding: const EdgeInsets.symmetric(vertical: 4),
+          padding: EdgeInsets.zero,
+          minimumSize: const Size(0, 36),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
           ),
