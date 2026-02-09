@@ -400,30 +400,33 @@ class _DownloadCatalogButton extends GetView<ShopItemsController> {
     final hasCatalog = controller.shop?.apiModel.hasShopItemCatalog ?? false;
     final l10n = context.l10n;
 
+    final iconColor = hasCatalog ? const Color(0xFF01DF71) : Colors.white38;
+    final textColor = hasCatalog ? Colors.white : Colors.white38;
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: SizedBox(
         width: double.infinity,
-        child: OutlinedButton.icon(
+        child: ElevatedButton(
           onPressed: hasCatalog ? controller.navigateToItemCatalogsPage : null,
-          icon: Icon(
-            LucideIcons.download,
-            size: 18,
-            color: hasCatalog ? Colors.black : Colors.white38,
-          ),
-          label: Text(l10n.downloadCatalog),
-          style: OutlinedButton.styleFrom(
-            backgroundColor:
-                hasCatalog ? const Color(0xFF01DF71) : Colors.transparent,
-            foregroundColor: hasCatalog ? Colors.black : Colors.white38,
-            side: BorderSide(
-              color: hasCatalog ? const Color(0xFF01DF71) : Colors.white24,
-            ),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: const Color(0xFF101828),
+            foregroundColor: Colors.white,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(14),
             ),
-            padding: const EdgeInsets.symmetric(vertical: 14),
+            padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
             elevation: 0,
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(LucideIcons.fileText, size: 18, color: iconColor),
+              const SizedBox(width: 8),
+              Text(l10n.downloadCatalog),
+              const SizedBox(width: 8),
+              Icon(LucideIcons.download, size: 18, color: iconColor),
+            ],
           ),
         ),
       ),
