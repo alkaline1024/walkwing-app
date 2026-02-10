@@ -6,7 +6,7 @@ import 'package:walkwing/app/data/services/locale_service.dart';
 import 'package:walkwing/app/data/services/theme_service.dart';
 import 'package:walkwing/app/routes/app_pages.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
-import 'package:walkwing/app/ui/theme/new_theme.dart';
+import 'package:walkwing/app/ui/theme/theme.dart';
 import 'package:walkwing/l10n/l10n.dart';
 
 class App extends StatelessWidget {

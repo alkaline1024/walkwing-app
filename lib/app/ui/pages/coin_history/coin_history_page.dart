@@ -6,7 +6,7 @@ import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/coin_history_controller.dart';
 import 'package:walkwing/app/controllers/missed_points_controller.dart';
-import 'package:walkwing/app/ui/theme/new_theme.dart';
+import 'package:walkwing/app/ui/theme/colors.dart';
 import 'package:walkwing/app/ui/widgets/button.dart';
 import 'package:walkwing/app/ui/widgets/page_selector.dart';
 import 'package:walkwing/app/ui/widgets/wallet_transaction_item.dart';
@@ -151,10 +151,10 @@ class CoinHistoryPage extends GetView<CoinHistoryController> {
                           // Show claimable days list
                           return Container(
                             decoration: BoxDecoration(
-                              color: WalkWingTheme.warningSurface,
+                              color: AppColors.warningSurface,
                               borderRadius: BorderRadius.circular(16),
                               border: Border.all(
-                                color: WalkWingTheme.warningBorder,
+                                color: AppColors.warningBorder,
                                 width: 1,
                               ),
                             ),
@@ -168,13 +168,13 @@ class CoinHistoryPage extends GetView<CoinHistoryController> {
                                       Container(
                                         padding: const EdgeInsets.all(8),
                                         decoration: BoxDecoration(
-                                          color: WalkWingTheme.warningContainer,
+                                          color: AppColors.warningContainer,
                                           borderRadius:
                                               BorderRadius.circular(50),
                                         ),
-                                        child: const Icon(
+                                        child: Icon(
                                           Icons.warning_rounded,
-                                          color: WalkWingTheme.warning,
+                                          color: AppColors.warning,
                                           size: 20,
                                         ),
                                       ),

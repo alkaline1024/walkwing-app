@@ -8,7 +8,7 @@ import 'package:walkwing/app/controllers/home_controller.dart';
 import 'package:walkwing/app/data/models/campaign_models.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
-import 'package:walkwing/app/ui/theme/new_theme.dart';
+import 'package:walkwing/app/ui/theme/theme.dart';
 import 'package:walkwing/app/ui/widgets/banner_carousel.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 import 'package:walkwing/app/ui/widgets/button.dart';
@@ -98,12 +98,16 @@ class HomePage extends GetView<HomeController> {
                               ),
                             ),
                           const SizedBox(width: 12),
-                          Text(
+                          Expanded(
+                            child: Text(
                             name,
                             style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.bold,
                               fontSize: 18,
+                            ),
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 1,
                             ),
                           ),
                         ],

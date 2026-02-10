@@ -8,6 +8,10 @@ abstract final class AppColors {
   static const grey3 = Color(0xFFA4A4A4);
   static const grey400 = Color(0xFF98A2B3);
   static const gold = Color(0xFFE9B10D);
+  static const warning = Color(0xFFFFCC00);
+  static const warningContainer = Color(0xFF3A3125);
+  static const warningBorder = Color(0xFF4A3B28);
+  static const warningSurface = Color(0xFF161616);
   static const whiteTransparent = Color(
     0x4DFFFFFF,
   ); // Figma rgba(255, 255, 255, 0.3)

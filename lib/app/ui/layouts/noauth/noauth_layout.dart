@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:walkwing/app/ui/theme/new_theme.dart';
+import 'package:walkwing/app/ui/theme/theme.dart';
 
 export 'package:flutter_screenutil/flutter_screenutil.dart';
 
