@@ -107,6 +107,7 @@ class AbortButton extends StatelessWidget {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
         ),
+        minimumSize: const Size(0, 48), // กำหนดความสูงขั้นต่ำแต่ไม่ตายตัว
       ),
       onPressed: enabled ? onPressed : null,
       icon: icon ?? const SizedBox.shrink(),
