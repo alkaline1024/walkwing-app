@@ -190,10 +190,6 @@ class _BalanceDisplay extends GetView<ShopItemsController> {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         color: context.theme.colorScheme.surfaceContainerLowest,
-        border: Border.all(
-          color: context.theme.colorScheme.outlineVariant,
-          width: 1,
-        ),
       ),
       child: Row(
         children: [
