@@ -114,8 +114,8 @@ class BackpackPage extends GetView<BackpackController> {
               const SizedBox(height: 10),
 
               // Filter dropdowns - different for each tab
-              if (isShopItem) _buildShopItemFilters(context),
-              if (!isShopItem) _buildGashaponFilters(context),
+              // if (isShopItem) _buildShopItemFilters(context),
+              // if (!isShopItem) _buildGashaponFilters(context),
             ],
           );
         },
@@ -510,7 +510,7 @@ class BackpackPage extends GetView<BackpackController> {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        color: context.theme.colorScheme.surfaceContainer,
+        color: context.theme.colorScheme.surface,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Padding(
@@ -568,7 +568,7 @@ class BackpackPage extends GetView<BackpackController> {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        color: context.theme.colorScheme.surfaceContainer,
+        color: context.theme.colorScheme.surface,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Padding(
@@ -673,13 +673,13 @@ class BackpackPage extends GetView<BackpackController> {
       statusText = shippingStatus;
       backgroundColor =
           context.theme.colorScheme.secondary.withValues(alpha: 0.2);
-      textColor = context.theme.colorScheme.secondary;
+      textColor = Colors.white;
       icon = LucideIcons.truck;
     } else {
       statusText = context.l10n.backpackStatusReadyToRedeem;
       backgroundColor =
           context.theme.colorScheme.primary.withValues(alpha: 0.2);
-      textColor = context.theme.colorScheme.primary;
+      textColor = Colors.white;
       icon = LucideIcons.circleCheck;
     }
 
