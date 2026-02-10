@@ -496,9 +496,9 @@
   "@missedADayClaimPastPoints": {
     "description": "Missed points message"
   },
-  "claimMissedPoints": "领取错过的积分",
-  "@claimMissedPoints": {
-    "description": "Claim missed points button"
+  "claimMissed": "补领",
+  "@claimMissed": {
+    "description": "Claim missed button"
   },
   "dailyCarbonReduction": "每日碳减排 (g)",
   "@dailyCarbonReduction": {
@@ -596,6 +596,10 @@
   "@logoutConfirmation": {
     "description": "Logout confirmation message"
   },
+  "downloadCatalog": "下载目录",
+  "@downloadCatalog": {
+    "description": "Download catalog button label"
+  },
   "shop": "商店",
   "@shop": {
     "description": "Shop page title"
@@ -615,6 +619,10 @@
   "claim": "领取",
   "@claim": {
     "description": "Claim button text"
+  },
+  "getCoins": "领取金币",
+  "@getCoins": {
+    "description": "Get coins button text"
   },
   "intro": "介绍",
   "@intro": {
@@ -893,5 +901,512 @@
   "unknownError": "发生未知错误，请重试",
   "@unknownError": {
     "description": "Unknown error message"
-  }
+  },
+  "forgotPassword": "忘记密码？",
+  "@forgotPassword": {
+    "description": "Forgot password link text"
+  },
+  "register": "注册",
+  "@register": {
+    "description": "Register text"
+  },
+  "createAccount": "创建账户",
+  "@createAccount": {
+    "description": "Create Account button text"
+  },
+  "orContinueWith": "或继续使用",
+  "@orContinueWith": {
+    "description": "Text between divider for login"
+  },
+  "orRegisterWith": "或注册使用",
+  "@orRegisterWith": {
+    "description": "Text between divider for register"
+  },
+  "signInWithGoogle": "使用 Google 登录",
+  "@signInWithGoogle": {
+    "description": "Google sign in button"
+  },
+  "signUpWithGoogle": "使用 Google 注册",
+  "@signUpWithGoogle": {
+    "description": "Google sign up button"
+  },
+  "chooseAUsername": "选择用户名",
+  "@chooseAUsername": {
+    "description": "Hint for username registration"
+  },
+  "createAPassword": "创建密码",
+  "@createAPassword": {
+    "description": "Hint for password registration"
+  },
+  "confirmYourPassword": "确认密码",
+  "@confirmYourPassword": {
+    "description": "Hint for confirm password"
+  },
+  "username": "用户名",
+  "@username": {
+    "description": "Username field label"
+  },
+  "enterYourUsername": "请输入您的用户名",
+  "@enterYourUsername": {
+    "description": "Username field hint text"
+  },
+  "firstName": "名字",
+  "@firstName": {
+    "description": "First name field label"
+  },
+  "enterYourFirstName": "请输入您的名字",
+  "@enterYourFirstName": {
+    "description": "First name field hint text"
+  },
+  "lastName": "姓氏",
+  "@lastName": {
+    "description": "Last name field label"
+  },
+  "enterYourLastName": "请输入您的姓氏",
+  "@enterYourLastName": {
+    "description": "Last name field hint text"
+  },
+  "phoneNumber": "电话号码",
+  "@phoneNumber": {
+    "description": "Phone number field label"
+  },
+  "enterYourPhoneNumber": "请输入您的电话号码",
+  "@enterYourPhoneNumber": {
+    "description": "Phone number field hint text"
+  },
+  "registrationSuccessfulPleaseLogin": "注册成功，请登录。",
+  "@registrationSuccessfulPleaseLogin": {
+    "description": "Success message after registration"
+  },
+  "youMustAcceptTermsToContinue": "您必须同意条款才能继续",
+  "@youMustAcceptTermsToContinue": {
+    "description": "Validation error for terms"
+  },
+  "passwordValidationError": "密码长度至少为 8 个字符，且必须包含至少一个小写字母、一个大写字母和一个数字",
+  "@passwordValidationError": {
+    "description": "Password validation error"
+  },
+  "weak": "弱",
+  "@weak": {
+    "description": "Password strength weak"
+  },
+  "fair": "中等",
+  "@fair": {
+    "description": "Password strength fair"
+  },
+  "strong": "强",
+  "@strong": {
+    "description": "Password strength strong"
+  },
+  "campaignsHighlights": "热门活动",
+  "@campaignsHighlights": {
+    "description": "Section title for campaigns highlights"
+  },
+  "challengesHighlights": "热门挑战",
+  "@challengesHighlights": {
+    "description": "Section title for challenges highlights"
+  },
+  "mission": "任务",
+  "@mission": {
+    "description": "Label for mission activity type"
+  },
+  "joinNow": "立即加入",
+  "@joinNow": {
+    "description": "Button text to join"
+  },
+  "availableToClaim": "可领取",
+  "@availableToClaim": {
+    "description": "Label for available points to claim"
+  },
+  "coins": "硬币",
+  "@coins": {
+    "description": "Coins label"
+  },
+  "stepsToGoal": "步到达目标",
+  "@stepsToGoal": {
+    "description": "Label for steps remaining to goal"
+  },
+  "seeAll": "查看全部",
+  "@seeAll": {
+    "description": "See all button text"
+  },
+  "exploreThailand": "探索泰国！",
+  "@exploreThailand": {
+    "description": "Banner title for exploring Thailand"
+  },
+  "discoverAmazingDestinations": "发现令人惊叹的目的地",
+  "@discoverAmazingDestinations": {
+    "description": "Banner subtitle"
+  },
+  "wwCoins": "WW 硬币",
+  "@wwCoins": {
+    "description": "WW Coins label"
+  },
+  "ccCoins": "CC 硬币",
+  "@ccCoins": {
+    "description": "CC Coins label"
+  },
+  "caloriesLabel": "卡路里",
+  "@caloriesLabel": {
+    "description": "Calories label"
+  },
+  "co2eLabel": "CO2e",
+  "@co2eLabel": {
+    "description": "CO2e label"
+  },
+  "trip": "旅行",
+  "@trip": {
+    "description": "Label for trip activity type"
+  },
+  "free": "免费",
+  "@free": {
+    "description": "Free label"
+  },
+  "coinHistory": "硬币记录",
+  "@coinHistory": {
+    "description": "Coin history tab label"
+  },
+  "collectionBag": "收藏袋",
+  "@collectionBag": {
+    "description": "Collection bag menu option"
+  },
+  "statsHistory": "统计记录",
+  "@statsHistory": {
+    "description": "Stats history tab label"
+  },
+  "coinAndStatsHistory": "金币历史与统计",
+  "@coinAndStatsHistory": {
+    "description": "Page title for coin and stats history"
+  },
+  "transactionMintStep": "步行积累",
+  "@transactionMintStep": {
+    "description": "Transaction title for mint step"
+  },
+  "transactionGashapon": "扭蛋机",
+  "@transactionGashapon": {
+    "description": "Transaction title for gashapon purchase"
+  },
+  "transactionShop": "商店购买",
+  "@transactionShop": {
+    "description": "Transaction title for shop purchase"
+  },
+  "transactionCampaign": "活动",
+  "@transactionCampaign": {
+    "description": "Transaction title for campaign reward"
+  },
+  "transactionMission": "任务",
+  "@transactionMission": {
+    "description": "Transaction title for mission reward"
+  },
+  "transactionCoinList": "硬币列表",
+  "@transactionCoinList": {
+    "description": "Default transaction title"
+  },
+  "transactionSubtitleStep": "来自步行",
+  "@transactionSubtitleStep": {
+    "description": "Subtitle for walking transactions"
+  },
+  "transactionSubtitleSuccess": "交易成功",
+  "@transactionSubtitleSuccess": {
+    "description": "Generic success subtitle"
+  },
+  "unclaimedItems": "未领取项目",
+  "@unclaimedItems": {
+    "description": "Header for unclaimed items section"
+  },
+  "daysAgo": "天前",
+  "@daysAgo": {
+    "description": "Suffix for days ago"
+  },
+  "claimBackRate": "可按 50% 比例补领",
+  "@claimBackRate": {
+    "description": "Explanation for claiming past items"
+  },
+  "noTransactionHistory": "暂无交易记录",
+  "@noTransactionHistory": {
+    "description": "Empty state for transaction history"
+  },
+  "allPointsClaimed": "积分已全部领取！没有需要补领的项目。",
+  "@allPointsClaimed": {
+    "description": "Message when all past points have been claimed"
+  },
+
+  "reduceCarbon": "减少碳排放",
+  "@reduceCarbon": {
+    "description": "Reduce Carbon stat type"
+  },
+  "burnCalories": "燃烧卡路里",
+  "@burnCalories": {
+    "description": "Burn Calories stat type"
+  },
+  "week": "周",
+  "@week": {
+    "description": "Week time period"
+  },
+  "month": "月",
+  "@month": {
+    "description": "Month time period"
+  },
+  "noData": "暂无数据",
+  "@noData": {
+    "description": "Empty state text when no data is available"
+  },
+
+  "accountSettings": "账户设置",
+  "@accountSettings": {
+    "description": "Account settings section header"
+  },
+  "language": "语言",
+  "@language": {
+    "description": "Language setting label"
+  },
+  "selectLanguageYouPrefer": "选择您偏好的语言",
+  "@selectLanguageYouPrefer": {
+    "description": "Language setting description"
+  },
+  "pushNotifications": "推送通知",
+  "@pushNotifications": {
+    "description": "Push notifications setting label"
+  },
+  "receiveNotificationsAboutActivities": "接收活动通知",
+  "@receiveNotificationsAboutActivities": {
+    "description": "Push notifications description"
+  },
+  "privacyAndSecurity": "隐私与安全",
+  "@privacyAndSecurity": {
+    "description": "Privacy and security section header"
+  },
+  "locationTracking": "位置追踪",
+  "@locationTracking": {
+    "description": "Location tracking setting label"
+  },
+  "allowAccessToYourLocationForActivities": "允许访问您的位置以进行活动",
+  "@allowAccessToYourLocationForActivities": {
+    "description": "Location tracking description"
+  },
+  "termsAndConditionsPolicy": "条款和条件",
+  "@termsAndConditionsPolicy": {
+    "description": "Terms and conditions setting label"
+  },
+  "privacyPolicyAndTermsOfUse": "隐私政策和使用条款",
+  "@privacyPolicyAndTermsOfUse": {
+    "description": "Terms and conditions description"
+  },
+  "termsOfService": "服务条款",
+  "@termsOfService": {
+    "description": "Terms of service label"
+  },
+  "privacyPolicy": "隐私政策",
+  "@privacyPolicy": {
+    "description": "Privacy policy label"
+  },
+  "iAgreeToThe": "我同意",
+  "@iAgreeToThe": {
+    "description": "Prefix text for terms agreement checkbox"
+  },
+  "andText": "和",
+  "@andText": {
+    "description": "Conjunction and"
+  },
+  "helpAndSupport": "帮助与支持",
+  "@helpAndSupport": {
+    "description": "Help and support section header"
+  },
+  "contactSupport": "联系支持",
+  "@contactSupport": {
+    "description": "Contact support setting label"
+  },
+  "recommendApp": "推荐应用",
+  "@recommendApp": {
+    "description": "Recommend app setting label"
+  },
+  "dangerZone": "危险区域",
+  "@dangerZone": {
+    "description": "Danger zone section header"
+  },
+  "deleteAccountAndAllDataPermanently": "永久删除账户和所有数据",
+  "@deleteAccountAndAllDataPermanently": {
+    "description": "Delete account description"
+  },
+
+  "searchByShopName": "按店铺名搜索...",
+  "@searchByShopName": {
+    "description": "Shop search placeholder"
+  },
+  "selectLocation": "选择位置",
+  "@selectLocation": {
+    "description": "Location selector placeholder"
+  },
+  "shopWithUs": "和我们一起购物！",
+  "@shopWithUs": {
+    "description": "Shop promo banner title"
+  },
+  "specialDiscountsForMembers": "会员专属折扣",
+  "@specialDiscountsForMembers": {
+    "description": "Shop promo banner subtitle"
+  },
+  "noItemsAvailable": "暂无商品",
+  "@noItemsAvailable": {
+    "description": "Empty state for shop items"
+  },
+  "stockCount": "库存: {count}",
+  "@stockCount": {
+    "description": "Stock count label",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "buy": "购买",
+  "@buy": {
+    "description": "Buy button text"
+  },
+  "confirmPurchase": "确认购买",
+  "@confirmPurchase": {
+    "description": "Purchase confirmation dialog title"
+  },
+  "wwPrice": "WW 价格",
+  "@wwPrice": {
+    "description": "WW price label"
+  },
+  "ccPrice": "CC 价格",
+  "@ccPrice": {
+    "description": "CC price label"
+  },
+  "currentBalance": "当前余额",
+  "@currentBalance": {
+    "description": "Current balance label"
+  },
+  "balanceAfterPurchase": "购买后\n余额",
+  "@balanceAfterPurchase": {
+    "description": "Balance after purchase label"
+  },
+  "balanceCarbonAfterPurchase": "购买后\n碳积分余额",
+  "@balanceCarbonAfterPurchase": {
+    "description": "Carbon balance after purchase label"
+  },
+  "confirm": "确认",
+  "@confirm": {
+    "description": "Confirm button text"
+  },
+  "insufficientBalance": "余额不足",
+  "@insufficientBalance": {
+    "description": "Insufficient balance error message"
+  },
+  "purchaseSuccessful": "购买成功",
+  "@purchaseSuccessful": {
+    "description": "Purchase success dialog title"
+  },
+  "purchaseComplete": "购买完成！",
+  "@purchaseComplete": {
+    "description": "Purchase complete message"
+  },
+  "itemAddedSuccessfully": "您的商品已成功添加",
+  "@itemAddedSuccessfully": {
+    "description": "Item added success message"
+  },
+  "done": "完成",
+  "@done": {
+    "description": "Done button text"
+  },
+  "free": "免费",
+  "@free": {
+    "description": "Free price label"
+  },
+  "failedToPurchaseItem": "购买商品失败: {error}",
+  "@failedToPurchaseItem": {
+    "description": "Purchase error message",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Network error"
+      }
+    }
+  },
+  "backpack": "背包",
+  "backpackShopItems": "商店兑换物品",
+  "backpackGashaponRewards": "扭蛋奖品",
+  "backpackSearchHint": "你在找什么？",
+  "backpackHowItWorks": "如何使用？",
+  "backpackRedeemMethod": "兑换方式",
+  "backpackShippingStatus": "物流状态",
+  "backpackFilterAll": "全部",
+  "backpackShopTab": "商店物品",
+  "backpackGashaponTab": "扭蛋",
+  "backpackErrorLoadingItems": "加载物品失败",
+  "backpackErrorLoadingRewards": "加载奖品失败",
+  "backpackRetry": "重试",
+  "backpackNoItemsFound": "未找到物品",
+  "backpackNoRewardsFound": "未找到奖品",
+  "backpackStatusRedeemed": "已领取",
+  "backpackStatusReadyToRedeem": "可领取",
+  "backpackDeliveryShipping": "快递配送",
+  "backpackDeliveryPickup": "到店自取",
+  "backpackPurchasedAt": "兑换于: {date}",
+  "@backpackPurchasedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backpackPickupLocation": "领取地点: {location}",
+  "@backpackPickupLocation": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "backpackRedeemedAt": "领取于 {date}",
+  "@backpackRedeemedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backpackRedeemedLabel": "已领取",
+  "backpackTrackingNo": "快递单号 {trackingNumber}",
+  "@backpackTrackingNo": {
+    "placeholders": {
+      "trackingNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "backpackEnterAddress": "填写收货地址",
+  "backpackRequestToShip": "申请配送奖品",
+  "backpackSelfRedeem": "自行领取",
+  "backpackShowQrCode": "显示 QR Code 领取",
+  "backpackRedeemCode": "领取码",
+  "backpackEnterAddressTitle": "请填写地址",
+  "backpackEnterAddressContent": "请先填写收货地址再申请配送奖品",
+  "backpackEnterAddressButton": "填写地址",
+  "backpackCancel": "取消",
+  "backpackConfirmShipping": "确认配送",
+  "backpackConfirmShippingContent": "您确定要申请配送此奖品吗？",
+  "backpackConfirm": "确认",
+  "backpackShippingSuccess": "配送申请成功",
+  "backpackConfirmRedeem": "确认领取",
+  "backpackRedeemConditionWarning": "请在继续之前阅读领取条件。",
+  "backpackBackToList": "返回列表",
+  "backpackUnknownLocation": "未知地点",
+  "backpackShowQrCodeInstruction": "向工作人员出示此 QR Code 以领取奖品",
+  "backpackClose": "关闭",
+  "backpackFailedToGenerateQr": "无法生成 QR Code",
+  "backpackNotAvailable": "N/A",
+  "shippingStatusWaiting": "等待申请配送",
+  "shippingStatusInProgress": "配送中",
+  "shippingStatusCompleted": "配送完成",
+  "shippingStatusRequested": "已申请配送",
+  "redeemMethodSelf": "自行领取",
+  "redeemMethodStaff": "工作人员领取",
+  "redeemMethodShippable": "可配送物品",
+  "redeemMethodUnredeemable": "不可领取",
+  "saveFile": "保存文件",
+  "fileSavedSuccessfully": "文件已保存到下载",
+  "failedToSaveFile": "保存文件失败"
 }

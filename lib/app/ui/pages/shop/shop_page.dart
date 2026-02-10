@@ -5,7 +5,7 @@ import 'package:walkwing/app/controllers/shop_controller.dart';
 import 'package:walkwing/app/data/models/shop_models.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
-import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
+import 'package:walkwing/app/ui/widgets/form.dart';
 import 'package:walkwing/l10n/l10n.dart';
 
 export 'shop_page.dart';
@@ -24,20 +24,24 @@ class ShopPage extends GetView<ShopController> {
             child: SafeArea(
               minimum: EdgeInsets.symmetric(horizontal: 16),
               bottom: false,
-              child: Column(
-                spacing: 10,
-                children: [
-                  Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      SizedBox(height: 8),
-                      _ShopSearchBar(),
-                      _ShopCategorySelector(),
-                    ],
+              child: CustomScrollView(
+                slivers: [
+                  SliverToBoxAdapter(
+                    child: Column(
+                      children: [
+                        SizedBox(height: 8),
+                        _ShopSearchBar(),
+                        SizedBox(height: 12),
+                        _ProvinceSelector(),
+                        SizedBox(height: 12),
+                        _ShopCategorySelector(),
+                        SizedBox(height: 16),
+                        _PromoBanner(),
+                        SizedBox(height: 16),
+                      ],
+                    ),
                   ),
-                  Expanded(
-                    child: _ShopGrid(),
-                  ),
+                  _ShopGrid(),
                 ],
               ),
             ),
@@ -55,24 +59,117 @@ class _ShopSearchBar extends GetView<ShopController> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return TextField(
-      onChanged: (value) => controller.searchQuery = value,
-      decoration: InputDecoration(
-        hintText: l10n.whatAreYouLookingFor,
-        hintStyle: const TextStyle(color: Color(0xFFF7F9FB), fontSize: 14),
-        prefixIcon: const Icon(LucideIcons.search, color: Colors.white),
-        filled: true,
-        fillColor: const Color(0xFF1F292B),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: Color(0xFFF7F9FB)),
+    return AppTextFormField(
+      name: 'search',
+      label: l10n.searchByShopName,
+      hintText: l10n.searchByShopName,
+      prefixIcon: const Icon(LucideIcons.search),
+      onChanged: (value) => controller.searchQuery = value ?? '',
+      autofocus: false,
+    );
+  }
+}
+
+class _PromoBanner extends StatelessWidget {
+  const _PromoBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [Color(0xFFE91E63), Color(0xFFEC407A)],
+          begin: Alignment.centerLeft,
+          end: Alignment.centerRight,
         ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: Color(0xFFF7F9FB)),
-        ),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.shopWithUs,
+                  style: TextStyle(
+                    color: context.theme.colorScheme.onPrimary,
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  l10n.specialDiscountsForMembers,
+                  style: TextStyle(
+                    color: context.theme.colorScheme.onPrimary
+                        .withValues(alpha: 0.9),
+                    fontSize: 14,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Container(
+            width: 70,
+            height: 70,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(
+                  color: context.theme.colorScheme.onPrimary, width: 2),
+            ),
+            child: ClipOval(
+              child: Image.network(
+                'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=150',
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) {
+                  return Container(
+                    color: context.theme.colorScheme.surfaceContainer,
+                    child: Icon(
+                      LucideIcons.image,
+                      color: context.theme.colorScheme.onSurface,
+                      size: 30,
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+        ],
       ),
     );
+  }
+}
+
+class _ProvinceSelector extends GetView<ShopController> {
+  const _ProvinceSelector();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Obx(() {
+      final selected = controller.selectedProvince;
+      final provinces = controller.availableProvinces;
+      return AppDropdownButtonFormField<String>(
+        label: l10n.selectLocation,
+        value: selected.isEmpty ? '' : selected,
+        isExpanded: true,
+        items: [
+          DropdownMenuItem<String>(
+            value: '',
+            child: Text(l10n.backpackFilterAll),
+          ),
+          ...provinces.map((province) => DropdownMenuItem<String>(
+                value: province,
+                child: Text(province),
+              )),
+        ],
+        onChanged: (value) => controller.selectedProvince = value ?? '',
+      );
+    });
   }
 }
 
@@ -108,16 +205,16 @@ class _ShopCategorySelector extends GetView<ShopController> {
                     decoration: BoxDecoration(
                       color: isSelected
                           ? context.theme.colorScheme.primary
-                          : Theme.of(context)
-                              .colorScheme
-                              .surface, // dark background
+                          : context.theme.colorScheme.surfaceContainer,
                       borderRadius: BorderRadius.circular(5),
                     ),
                     child: Center(
                       child: Text(
                         controller.categoryDisplayNames[index],
                         style: TextStyle(
-                          color: isSelected ? Colors.black : Colors.white,
+                          color: isSelected
+                              ? context.theme.colorScheme.onPrimary
+                              : context.theme.colorScheme.onSurface,
                           fontWeight: FontWeight.w400,
                           fontSize: 14,
                         ),
@@ -143,48 +240,56 @@ class _ShopGrid extends GetView<ShopController> {
   Widget build(BuildContext context) {
     return Obx(() {
       if (controller.isLoading) {
-        return const Center(child: CircularProgressIndicator());
+        return const SliverFillRemaining(
+          child: Center(child: CircularProgressIndicator()),
+        );
       }
 
       if (controller.error != null) {
-        return Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                '${context.l10n.error}: ${controller.error}',
-                style: const TextStyle(color: Colors.red),
-              ),
-              ElevatedButton(
-                onPressed: () => controller.loadShops(),
-                child: Text(context.l10n.retry),
-              ),
-            ],
+        return SliverFillRemaining(
+          child: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  '${context.l10n.error}: ${controller.error}',
+                  style: TextStyle(color: context.theme.colorScheme.error),
+                ),
+                ElevatedButton(
+                  onPressed: () => controller.loadShops(),
+                  child: Text(context.l10n.retry),
+                ),
+              ],
+            ),
           ),
         );
       }
 
       if (controller.filteredShops.isEmpty) {
-        return Center(
-          child: Text(
-            context.l10n.noFilteredShopsAvailable,
-            style: const TextStyle(color: Colors.white),
+        return SliverFillRemaining(
+          child: Center(
+            child: Text(
+              context.l10n.noFilteredShopsAvailable,
+              style: TextStyle(color: context.theme.colorScheme.onSurface),
+            ),
           ),
         );
       }
 
-      return GridView.builder(
+      return SliverGrid(
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 2,
-          mainAxisSpacing: 20,
-          crossAxisSpacing: 20,
-          childAspectRatio: 0.75, // Increase card height relative to width
+          mainAxisSpacing: 16,
+          crossAxisSpacing: 16,
+          childAspectRatio: 0.68,
         ),
-        itemCount: controller.filteredShops.length,
-        itemBuilder: (context, index) {
-          final shop = controller.filteredShops[index];
-          return _ShopCard(shop: shop);
-        },
+        delegate: SliverChildBuilderDelegate(
+          (context, index) {
+            final shop = controller.filteredShops[index];
+            return _ShopCard(shop: shop);
+          },
+          childCount: controller.filteredShops.length,
+        ),
       );
     });
   }
@@ -194,6 +299,12 @@ class _ShopCard extends StatelessWidget {
   const _ShopCard({required this.shop});
   final ShopModel shop;
 
+  String get _categoryName {
+    final categories = shop.categoryNames;
+    if (categories.isEmpty) return '';
+    return categories.first;
+  }
+
   @override
   Widget build(BuildContext context) {
     return InkWell(
@@ -202,91 +313,101 @@ class _ShopCard extends StatelessWidget {
       },
       child: Container(
         decoration: BoxDecoration(
-          color: const Color(0xFF1F292B),
-          borderRadius:
-              BorderRadius.circular(16), // Slightly larger border radius
+          color: context.theme.colorScheme.surfaceContainer,
+          borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            ClipRRect(
-              borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(16),
-                topRight: Radius.circular(16),
-              ),
-              child: FutureBuilder<Widget>(
-                future: _loadShopImage(),
-                builder: (context, snapshot) {
-                  if (snapshot.connectionState == ConnectionState.waiting) {
-                    return Container(
+            Expanded(
+              flex: 3,
+              child: Stack(
+                children: [
+                  ClipRRect(
+                    borderRadius: const BorderRadius.only(
+                      topLeft: Radius.circular(16),
+                      topRight: Radius.circular(16),
+                    ),
+                    child: Image.network(
+                      shop.imageUrl,
                       width: double.infinity,
-                      height: 160, // Increased from 120 to 160
-                      color: Colors.grey[800],
-                      child: const Center(
-                        child: CircularProgressIndicator(
-                          color: Colors.white,
+                      height: double.infinity,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) {
+                        return Container(
+                          width: double.infinity,
+                          height: double.infinity,
+                          color: context.theme.colorScheme.surfaceContainer,
+                          child: Icon(
+                            LucideIcons.store,
+                            color: context.theme.colorScheme.onSurface,
+                            size: 40,
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                  if (_categoryName.isNotEmpty)
+                    Positioned(
+                      top: 8,
+                      right: 8,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: context.theme.colorScheme.surface
+                              .withValues(alpha: 0.7),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          _categoryName,
+                          style: TextStyle(
+                            color: context.theme.colorScheme.onSurface,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w500,
+                          ),
                         ),
                       ),
-                    );
-                  }
-
-                  if (snapshot.hasData) {
-                    return snapshot.data!;
-                  }
-
-                  // Fallback when image fails to load
-                  return Container(
-                    width: double.infinity,
-                    height: 160, // Increased from 120 to 160
-                    color: Colors.grey[800],
-                    child: const Icon(
-                      LucideIcons.store,
-                      color: Colors.white,
-                      size: 50, // Slightly larger icon
                     ),
-                  );
-                },
+                ],
               ),
             ),
-            const SizedBox(height: 12), // Increased spacing
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Text(
-                shop.name,
-                style: const TextStyle(
-                  color: Color(0xFFF7F9FB),
-                  fontSize: 15, // Slightly larger font
-                  fontWeight: FontWeight.w500, // Slightly bolder
+            Expanded(
+              flex: 2,
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      shop.name,
+                      style: TextStyle(
+                        color: context.theme.colorScheme.onSurface,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      shop.description,
+                      style: TextStyle(
+                        color: context.theme.colorScheme.onSurfaceVariant,
+                        fontSize: 12,
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
                 ),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
               ),
             ),
-            const SizedBox(height: 8), // Add bottom padding
           ],
         ),
       ),
-    );
-  }
-
-  Future<Widget> _loadShopImage() async {
-    return Image.network(
-      shop.imageUrl,
-      width: double.infinity,
-      height: 160, // Increased from 120 to 160
-      fit: BoxFit.cover,
-      errorBuilder: (context, error, stackTrace) {
-        return Container(
-          width: double.infinity,
-          height: 160, // Increased from 120 to 160
-          color: Colors.grey[800],
-          child: const Icon(
-            LucideIcons.store,
-            color: Colors.white,
-            size: 50, // Slightly larger icon
-          ),
-        );
-      },
     );
   }
 }

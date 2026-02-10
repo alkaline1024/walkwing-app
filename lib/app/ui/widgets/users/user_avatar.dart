@@ -26,6 +26,11 @@ class UserAvatar extends StatelessWidget {
   Widget build(BuildContext context) {
     final userRepository = Get.find<UserRepository>();
     final avatarUrl = ApiUrlHelper.getUserProfileImageUrl(userId);
+    final colorScheme = Theme.of(context).colorScheme;
+
+    // Use theme colors
+    final bgColor = colorScheme.surfaceContainerHighest;
+    final borderColor = colorScheme.primary;
 
     return Obx(() {
       // Add version parameter only if current user and image version > 0
@@ -36,12 +41,18 @@ class UserAvatar extends StatelessWidget {
           ? '$avatarUrl?v=${userRepository.imageVersion}'
           : avatarUrl;
 
+      // Get username from current user for fallback display
+      final displayName = currentUser?.id == userId 
+          ? currentUser?.username?.toString() 
+          : null;
+
       Widget avatar = Container(
         width: size,
         height: size,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: Theme.of(context).colorScheme.surface,
+          color: bgColor,
+          border: Border.all(color: borderColor, width: 2),
         ),
         child: ClipOval(
           child: Image.network(
@@ -50,8 +61,11 @@ class UserAvatar extends StatelessWidget {
             height: size,
             fit: BoxFit.cover,
             errorBuilder: (context, error, stackTrace) {
-              // Show default avatar icon when image fails to load
-              return _DefaultAvatar(size: size);
+              // Show initial letter or default avatar icon when image fails
+              return _DefaultAvatar(
+                size: size,
+                name: displayName,
+              );
             },
             loadingBuilder: (context, child, loadingProgress) {
               if (loadingProgress == null) {
@@ -76,26 +90,45 @@ class UserAvatar extends StatelessWidget {
   }
 }
 
+
 /// Default avatar shown when no image is available or image fails to load
 class _DefaultAvatar extends StatelessWidget {
-  const _DefaultAvatar({required this.size});
+  const _DefaultAvatar({
+    required this.size,
+    this.name,
+  });
 
   final double size;
+  final String? name;
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final initial = name?.isNotEmpty == true ? name![0].toUpperCase() : null;
+
     return Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: Theme.of(context).colorScheme.surface,
+        color: colorScheme.surfaceContainerHighest,
       ),
-      child: Icon(
-        LucideIcons.circleUser,
-        size: size * 0.8,
-        color: Colors.grey[600],
-      ),
+      child: initial != null
+          ? Center(
+              child: Text(
+                initial,
+                style: TextStyle(
+                  fontSize: size * 0.45,
+                  fontWeight: FontWeight.bold,
+                  color: colorScheme.primary,
+                ),
+              ),
+            )
+          : Icon(
+              LucideIcons.circleUser,
+              size: size * 0.8,
+              color: colorScheme.onSurfaceVariant,
+            ),
     );
   }
 }
@@ -108,12 +141,13 @@ class _LoadingAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: Theme.of(context).colorScheme.surface,
+        color: colorScheme.surfaceContainerHighest,
       ),
       child: Center(
         child: SizedBox(
@@ -122,7 +156,7 @@ class _LoadingAvatar extends StatelessWidget {
           child: CircularProgressIndicator(
             strokeWidth: 2,
             valueColor: AlwaysStoppedAnimation<Color>(
-              Theme.of(context).colorScheme.primary,
+              colorScheme.primary,
             ),
           ),
         ),

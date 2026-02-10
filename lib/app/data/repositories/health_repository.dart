@@ -183,6 +183,73 @@ class HealthRepository {
     }
   }
 
+  /// Fetch all step transactions for a given date range
+  Future<Result<List<StepTransaction>>> fetchStepTransactions({
+    required String healthTrackerId,
+    required DateTime start,
+    required DateTime end,
+  }) async {
+    logger.t(
+      'Fetching step transactions for health tracker: $healthTrackerId from ${start.toIso8601String().split('T').first} to ${end.toIso8601String().split('T').first}',
+    );
+
+    final allTransactionsResult =
+        await PaginationUtils.fetchAllPages<StepTransaction>(
+      fetchPage: (page, size) =>
+          _api.apiV1HealthsHealthTrackerIdTransactionsGet(
+        healthTrackerId: healthTrackerId,
+        startedDate: start.toIso8601String().split('T').first,
+        endedDate: end.toIso8601String().split('T').first,
+        page: page,
+        size: size,
+      ),
+      extractItems: (response) {
+        final body = response.body;
+        if (body is CustomizedPageStepTransaction) {
+          return body.items;
+        }
+        return <StepTransaction>[];
+      },
+    );
+
+    return allTransactionsResult;
+  }
+
+  /// Fetch daily step transactions with pagination
+  Future<Result<CustomizedPageDailyStepTransaction>> fetchDailyStepTransactions({
+    required String healthTrackerId,
+    DateTime? startDate,
+    DateTime? endDate,
+    int page = 1,
+  }) async {
+    logger.t(
+      'Fetching daily step transactions for health tracker: $healthTrackerId, page: $page',
+    );
+
+    try {
+      final response =
+          await _api.apiV1HealthsHealthTrackerIdTransactionsDailyGet(
+        healthTrackerId: healthTrackerId,
+        page: page,
+        startedDate: startDate?.toIso8601String().split('T').first,
+        endedDate: endDate?.toIso8601String().split('T').first,
+      );
+
+      if (response.isSuccessful && response.body != null) {
+        logger.d(
+          'Fetched ${response.body!.items.length} daily transactions, total: ${response.body!.total}, pages: ${response.body!.pages}',
+        );
+        return Result.ok(response.body!);
+      } else {
+        logger.e('API error: ${response.error}');
+        return Result.error(AppException(response.error!));
+      }
+    } catch (e) {
+      logger.e('Error fetching daily step transactions', error: e);
+      return Result.error(Exception('Failed to fetch daily step transactions: $e'));
+    }
+  }
+
   /// Calculate unclaimed steps available for claiming today
   Future<Result<int>> calculateUnclaimedSteps({
     required String healthTrackerId,

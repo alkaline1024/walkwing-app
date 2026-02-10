@@ -1,8 +1,9 @@
 import 'package:get/get.dart';
-import 'package:health/health.dart';
 import 'package:walkwing/app/controllers/missed_points_controller.dart';
 import 'package:walkwing/app/data/repositories/banner_repository.dart';
-import 'package:walkwing/app/data/repositories/health_repository.dart';
+import 'package:walkwing/app/data/repositories/health_repository.dart'
+    show HealthPermissionState, HealthRepository;
+import 'package:walkwing/app/data/repositories/highlight_repository.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
 import 'package:walkwing/app/data/repositories/wallet_repository.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
@@ -16,17 +17,20 @@ class HomeController extends GetxController {
     required WalletRepository walletRepository,
     required HealthRepository healthRepository,
     required BannerRepository bannerRepository,
+    required HighlightRepository highlightRepository,
     required MissedPointsController missedPointsController,
   })  : _userRepository = userRepository,
         _walletRepository = walletRepository,
         _healthRepository = healthRepository,
         _bannerRepository = bannerRepository,
+        _highlightRepository = highlightRepository,
         _missedPointsController = missedPointsController;
 
   final UserRepository _userRepository;
   final WalletRepository _walletRepository;
   final HealthRepository _healthRepository;
   final BannerRepository _bannerRepository;
+  final HighlightRepository _highlightRepository;
   final MissedPointsController _missedPointsController;
 
   final healthPermissionState = HealthPermissionState.idle.obs;
@@ -47,6 +51,13 @@ class HomeController extends GetxController {
   // Banner state
   final RxList<Banner> banners = <Banner>[].obs;
   final RxBool bannersLoading = false.obs;
+
+  // Highlight state
+  final RxList<HighlightPublicView> campaignHighlights =
+      <HighlightPublicView>[].obs;
+  final RxList<HighlightPublicView> challengeHighlights =
+      <HighlightPublicView>[].obs;
+  final RxBool highlightsLoading = false.obs;
 
   // Getters
   MissedPointsController get missedPointsController => _missedPointsController;
@@ -89,6 +100,9 @@ class HomeController extends GetxController {
           await _fetchWalletBalance();
           await _fetchClaimedPointsToday();
           await _fetchUnclaimedSteps();
+          await _fetchTotalSteps();
+          await _fetchCalories();
+          await _fetchCarbonReduction();
         }
         return result;
       case Error<int>():
@@ -127,13 +141,16 @@ class HomeController extends GetxController {
     await checkHealthPermission();
     await Future.wait([
       _fetchTotalSteps(),
+      _fetchUser(),
+    ]);
+    await Future.wait([
       _fetchCalories(),
       _fetchCarbonReduction(),
-      _fetchUser(),
       _fetchWalletBalance(),
       _fetchClaimedPointsToday(),
       _fetchUnclaimedSteps(),
       _fetchBanners(),
+      _fetchHighlights(),
       _fetchMissedDays(),
     ]);
   }
@@ -245,5 +262,43 @@ class HomeController extends GetxController {
         banners.clear();
     }
     bannersLoading.value = false;
+  }
+
+  Future<void> _fetchHighlights() async {
+    highlightsLoading.value = true;
+
+    // Fetch campaign and challenge highlights in parallel
+    final results = await Future.wait([
+      _highlightRepository.getCampaignHighlights(),
+      _highlightRepository.getChallengeHighlights(),
+    ]);
+
+    final campaignResult = results[0];
+    final challengeResult = results[1];
+
+    // Handle campaign highlights
+    switch (campaignResult) {
+      case Ok<List<HighlightPublicView>>():
+        campaignHighlights.value = campaignResult.value;
+      case Error<List<HighlightPublicView>>():
+        logger.e('Failed to fetch campaign highlights',
+            error: campaignResult.error);
+        campaignHighlights.clear();
+    }
+
+    // Handle challenge highlights
+    switch (challengeResult) {
+      case Ok<List<HighlightPublicView>>():
+        challengeHighlights.value = challengeResult.value;
+      case Error<List<HighlightPublicView>>():
+        logger.e('Failed to fetch challenge highlights',
+            error: challengeResult.error);
+        challengeHighlights.clear();
+    }
+
+    logger.d(
+      'Loaded ${campaignHighlights.length} campaign highlights, ${challengeHighlights.length} challenge highlights',
+    );
+    highlightsLoading.value = false;
   }
 }

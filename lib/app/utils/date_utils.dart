@@ -36,4 +36,10 @@ class DateFormatter {
     final locale = Get.locale ?? const Locale('en');
     return DateFormat('d/MM/yyyy HH:mm', locale.languageCode).format(date);
   }
+
+  /// Formats a date range in short format (e.g., "10/01 - 24/01")
+  static String formatDateRange(DateTime start, DateTime end) {
+    final dateFormat = DateFormat('dd/MM');
+    return '${dateFormat.format(start)} - ${dateFormat.format(end)}';
+  }
 }

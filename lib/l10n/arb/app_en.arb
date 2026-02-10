@@ -484,9 +484,9 @@
   "@missedADayClaimPastPoints": {
     "description": "Missed points message"
   },
-  "claimMissedPoints": "Claim Missed Points",
-  "@claimMissedPoints": {
-    "description": "Claim missed points button"
+  "claimMissed": "Claim Missed",
+  "@claimMissed": {
+    "description": "Claim missed button"
   },
   "dailyCarbonReduction": "Daily Carbon Reduction (g)",
   "@dailyCarbonReduction": {
@@ -584,6 +584,10 @@
   "@logoutConfirmation": {
     "description": "Logout confirmation message"
   },
+  "downloadCatalog": "Download Catalog",
+  "@downloadCatalog": {
+    "description": "Download catalog button label"
+  },
   "shop": "Shop",
   "@shop": {
     "description": "Shop page title"
@@ -607,6 +611,10 @@
   "claim": "Claim",
   "@claim": {
     "description": "Claim button text"
+  },
+  "getCoins": "Get Coins",
+  "@getCoins": {
+    "description": "Get coins button text"
   },
   "intro": "Intro",
   "@intro": {
@@ -881,5 +889,485 @@
   "unknownError": "An unknown error occurred, please try again",
   "@unknownError": {
     "description": "Unknown error message"
+  },
+  "forgotPassword": "Forgot Password?",
+  "@forgotPassword": {
+    "description": "Forgot password link text"
+  },
+  "register": "Register",
+  "@register": {
+    "description": "Register text"
+  },
+  "createAccount": "Create Account",
+  "@createAccount": {
+    "description": "Create Account button text"
+  },
+  "orContinueWith": "Or continue with",
+  "@orContinueWith": {
+    "description": "Text between divider for login"
+  },
+  "orRegisterWith": "Or register with",
+  "@orRegisterWith": {
+    "description": "Text between divider for register"
+  },
+  "signInWithGoogle": "Sign in with Google",
+  "@signInWithGoogle": {
+    "description": "Google sign in button"
+  },
+  "signUpWithGoogle": "Sign up with Google",
+  "@signUpWithGoogle": {
+    "description": "Google sign up button"
+  },
+  "chooseAUsername": "Choose a username",
+  "@chooseAUsername": {
+    "description": "Hint for username registration"
+  },
+  "createAPassword": "Create a password",
+  "@createAPassword": {
+    "description": "Hint for password registration"
+  },
+  "confirmYourPassword": "Confirm your password",
+  "@confirmYourPassword": {
+    "description": "Hint for confirm password"
+  },
+  "registrationSuccessfulPleaseLogin": "Registration successful. Please login.",
+  "@registrationSuccessfulPleaseLogin": {
+    "description": "Success message after registration"
+  },
+  "youMustAcceptTermsToContinue": "You must accept terms to continue",
+  "@youMustAcceptTermsToContinue": {
+    "description": "Validation error for terms"
+  },
+  "passwordValidationError": "Password must be at least 8 characters and contain at least one lowercase letter, one uppercase letter, and one number",
+  "@passwordValidationError": {
+    "description": "Password validation error"
+  },
+  "weak": "Weak",
+  "@weak": {
+    "description": "Password strength weak"
+  },
+  "fair": "Fair",
+  "@fair": {
+    "description": "Password strength fair"
+  },
+  "strong": "Strong",
+  "@strong": {
+    "description": "Password strength strong"
+  },
+  "stepsToGoal": "steps to goal",
+  "@stepsToGoal": {
+    "description": "Steps to goal text"
+  },
+  "availableToClaim": "Available to Claim",
+  "@availableToClaim": {
+    "description": "Available to claim label"
+  },
+  "coins": "Coins",
+  "@coins": {
+    "description": "Generic coins label"
+  },
+  "wwCoins": "WW Coins",
+  "@wwCoins": {
+    "description": "WW coins label"
+  },
+  "ccCoins": "CC Coins",
+  "@ccCoins": {
+    "description": "CC coins label"
+  },
+  "caloriesLabel": "Calories",
+  "@caloriesLabel": {
+    "description": "Calories label"
+  },
+  "co2eLabel": "CO2e",
+  "@co2eLabel": {
+    "description": "CO2e emissions label"
+  },
+  "campaignsHighlights": "Campaign Highlights",
+  "@campaignsHighlights": {
+    "description": "Campaign highlights section title"
+  },
+  "seeAll": "See all",
+  "@seeAll": {
+    "description": "See all link text"
+  },
+  "challengesHighlights": "Challenge Highlights",
+  "@challengesHighlights": {
+    "description": "Challenge highlights section title"
+  },
+  "joinNow": "Join now",
+  "@joinNow": {
+    "description": "Join now button text"
+  },
+  "exploreThailand": "Explore Thailand!",
+  "@exploreThailand": {
+    "description": "Banner title for exploring Thailand"
+  },
+  "discoverAmazingDestinations": "Discover amazing destinations",
+  "@discoverAmazingDestinations": {
+    "description": "Banner subtitle"
+  },
+  "mission": "Mission",
+  "@mission": {
+    "description": "Label for mission activity type"
+  },
+  "trip": "Trip",
+  "@trip": {
+    "description": "Label for trip activity type"
+  },
+  "coinHistory": "Coin History",
+  "@coinHistory": {
+    "description": "Coin history tab label"
+  },
+  "collectionBag": "Collection Bag",
+  "@collectionBag": {
+    "description": "Collection bag menu option"
+  },
+  "statsHistory": "Stats History",
+  "@statsHistory": {
+    "description": "Stats history tab label"
+  },
+  "coinAndStatsHistory": "Coin History & Stats",
+  "@coinAndStatsHistory": {
+    "description": "Page title for coin and stats history"
+  },
+  "transactionMintStep": "Walking",
+  "@transactionMintStep": {
+    "description": "Transaction title for mint step"
+  },
+  "transactionGashapon": "Gashapon",
+  "@transactionGashapon": {
+    "description": "Transaction title for gashapon purchase"
+  },
+  "transactionShop": "Shop Purchase",
+  "@transactionShop": {
+    "description": "Transaction title for shop purchase"
+  },
+  "transactionCampaign": "Campaign",
+  "@transactionCampaign": {
+    "description": "Transaction title for campaign reward"
+  },
+  "transactionMission": "Mission",
+  "@transactionMission": {
+    "description": "Transaction title for mission reward"
+  },
+  "transactionCoinList": "Coin Transaction",
+  "@transactionCoinList": {
+    "description": "Default transaction title"
+  },
+  "transactionSubtitleStep": "From walking",
+  "@transactionSubtitleStep": {
+    "description": "Subtitle for walking transactions"
+  },
+  "transactionSubtitleSuccess": "Transaction successful",
+  "@transactionSubtitleSuccess": {
+    "description": "Generic success subtitle"
+  },
+  "unclaimedItems": "Unclaimed Items",
+  "@unclaimedItems": {
+    "description": "Header for unclaimed items section"
+  },
+  "daysAgo": "days ago",
+  "@daysAgo": {
+    "description": "Suffix for days ago"
+  },
+  "claimBackRate": "Claim back at 50% rate",
+  "@claimBackRate": {
+    "description": "Explanation for claiming past items"
+  },
+  "noTransactionHistory": "No transaction history found",
+  "@noTransactionHistory": {
+    "description": "Empty state for transaction history"
+  },
+  "allPointsClaimed": "All points claimed! No past items to claim.",
+  "@allPointsClaimed": {
+    "description": "Message when all past points have been claimed"
+  },
+
+  "reduceCarbon": "Reduce Carbon",
+  "@reduceCarbon": {
+    "description": "Reduce Carbon stat type"
+  },
+  "burnCalories": "Burn Calories",
+  "@burnCalories": {
+    "description": "Burn Calories stat type"
+  },
+  "week": "Week",
+  "@week": {
+    "description": "Week time period"
+  },
+  "month": "Month",
+  "@month": {
+    "description": "Month time period"
+  },
+  "noData": "No Data",
+  "@noData": {
+    "description": "Empty state text when no data is available"
+  },
+
+  "accountSettings": "Account Settings",
+  "@accountSettings": {
+    "description": "Account settings section header"
+  },
+  "language": "Language",
+  "@language": {
+    "description": "Language setting label"
+  },
+  "selectLanguageYouPrefer": "Select the language you prefer",
+  "@selectLanguageYouPrefer": {
+    "description": "Language setting description"
+  },
+  "pushNotifications": "Push Notifications",
+  "@pushNotifications": {
+    "description": "Push notifications setting label"
+  },
+  "receiveNotificationsAboutActivities": "Receive notifications about activities",
+  "@receiveNotificationsAboutActivities": {
+    "description": "Push notifications description"
+  },
+  "privacyAndSecurity": "Privacy and Security",
+  "@privacyAndSecurity": {
+    "description": "Privacy and security section header"
+  },
+  "locationTracking": "Location Tracking",
+  "@locationTracking": {
+    "description": "Location tracking setting label"
+  },
+  "allowAccessToYourLocationForActivities": "Allow access to your location for activities",
+  "@allowAccessToYourLocationForActivities": {
+    "description": "Location tracking description"
+  },
+  "termsAndConditionsPolicy": "Terms and Conditions",
+  "@termsAndConditionsPolicy": {
+    "description": "Terms and conditions setting label"
+  },
+  "privacyPolicyAndTermsOfUse": "Privacy policy and terms of use",
+  "@privacyPolicyAndTermsOfUse": {
+    "description": "Terms and conditions description"
+  },
+  "termsOfService": "Terms of Service",
+  "@termsOfService": {
+    "description": "Terms of service label"
+  },
+  "privacyPolicy": "Privacy Policy",
+  "@privacyPolicy": {
+    "description": "Privacy policy label"
+  },
+  "iAgreeToThe": "I agree to the ",
+  "@iAgreeToThe": {
+    "description": "Prefix text for terms agreement checkbox"
+  },
+  "andText": " and ",
+  "@andText": {
+    "description": "Conjunction and"
+  },
+  "helpAndSupport": "Help and Support",
+  "@helpAndSupport": {
+    "description": "Help and support section header"
+  },
+  "contactSupport": "Contact Support",
+  "@contactSupport": {
+    "description": "Contact support setting label"
+  },
+  "recommendApp": "Recommend App",
+  "@recommendApp": {
+    "description": "Recommend app setting label"
+  },
+  "dangerZone": "Danger Zone",
+  "@dangerZone": {
+    "description": "Danger zone section header"
+  },
+  "deleteAccountAndAllDataPermanently": "Delete account and all data permanently",
+  "@deleteAccountAndAllDataPermanently": {
+    "description": "Delete account description"
+  },
+
+  "searchByShopName": "Search by shop name...",
+  "@searchByShopName": {
+    "description": "Shop search placeholder"
+  },
+  "selectLocation": "Select location",
+  "@selectLocation": {
+    "description": "Location selector placeholder"
+  },
+  "shopWithUs": "Shop with Us!",
+  "@shopWithUs": {
+    "description": "Shop promo banner title"
+  },
+  "specialDiscountsForMembers": "Special discounts for members",
+  "@specialDiscountsForMembers": {
+    "description": "Shop promo banner subtitle"
+  },
+  "noItemsAvailable": "No items available",
+  "@noItemsAvailable": {
+    "description": "Empty state for shop items"
+  },
+  "stockCount": "Stock: {count}",
+  "@stockCount": {
+    "description": "Stock count label",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "buy": "Buy",
+  "@buy": {
+    "description": "Buy button text"
+  },
+  "confirmPurchase": "Confirm Purchase",
+  "@confirmPurchase": {
+    "description": "Purchase confirmation dialog title"
+  },
+  "wwPrice": "WW Price",
+  "@wwPrice": {
+    "description": "WW price label"
+  },
+  "ccPrice": "CC Price",
+  "@ccPrice": {
+    "description": "CC price label"
+  },
+  "currentBalance": "Current Balance",
+  "@currentBalance": {
+    "description": "Current balance label"
+  },
+  "balanceAfterPurchase": "Balance After\nPurchase",
+  "@balanceAfterPurchase": {
+    "description": "Balance after purchase label"
+  },
+  "balanceCarbonAfterPurchase": "Balance Carbon After\nPurchase",
+  "@balanceCarbonAfterPurchase": {
+    "description": "Carbon balance after purchase label"
+  },
+  "confirm": "Confirm",
+  "@confirm": {
+    "description": "Confirm button text"
+  },
+  "insufficientBalance": "Insufficient balance",
+  "@insufficientBalance": {
+    "description": "Insufficient balance error message"
+  },
+  "purchaseSuccessful": "Purchase Successful",
+  "@purchaseSuccessful": {
+    "description": "Purchase success dialog title"
+  },
+  "purchaseComplete": "Purchase Complete!",
+  "@purchaseComplete": {
+    "description": "Purchase complete message"
+  },
+  "itemAddedSuccessfully": "Your item has been added successfully",
+  "@itemAddedSuccessfully": {
+    "description": "Item added success message"
+  },
+  "done": "Done",
+  "@done": {
+    "description": "Done button text"
+  },
+  "free": "FREE",
+  "@free": {
+    "description": "Free price label"
+  },
+  "failedToPurchaseItem": "Failed to purchase item: {error}",
+  "@failedToPurchaseItem": {
+    "description": "Purchase error message",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Network error"
+      }
+    }
+  },
+  "backpack": "Backpack",
+  "backpackShopItems": "Shop Items",
+  "backpackGashaponRewards": "Gashapon Rewards",
+  "backpackSearchHint": "What are you looking for?",
+  "backpackHowItWorks": "How does this work?",
+  "backpackRedeemMethod": "Redeem Method",
+  "backpackShippingStatus": "Shipping Status",
+  "backpackFilterAll": "All",
+  "backpackShopTab": "Shop Items",
+  "backpackGashaponTab": "Gashapon",
+  "backpackErrorLoadingItems": "Error loading items",
+  "backpackErrorLoadingRewards": "Error loading rewards",
+  "backpackRetry": "Retry",
+  "backpackNoItemsFound": "No items found",
+  "backpackNoRewardsFound": "No rewards found",
+  "backpackStatusRedeemed": "Redeemed",
+  "backpackStatusReadyToRedeem": "Ready to Redeem",
+  "backpackDeliveryShipping": "Shipping",
+  "backpackDeliveryPickup": "Pickup at location",
+  "backpackPurchasedAt": "Purchased: {date}",
+  "@backpackPurchasedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backpackPickupLocation": "Pickup: {location}",
+  "@backpackPickupLocation": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "backpackRedeemedAt": "Redeemed at {date}",
+  "@backpackRedeemedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backpackRedeemedLabel": "Redeemed",
+  "backpackTrackingNo": "Tracking No. {trackingNumber}",
+  "@backpackTrackingNo": {
+    "placeholders": {
+      "trackingNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "backpackEnterAddress": "Enter shipping address",
+  "backpackRequestToShip": "Request to ship reward",
+  "backpackSelfRedeem": "Redeem by yourself",
+  "backpackShowQrCode": "Show QR Code to redeem",
+  "backpackRedeemCode": "Redeem Code",
+  "backpackEnterAddressTitle": "Please enter address",
+  "backpackEnterAddressContent": "Please enter your shipping address before requesting to ship the reward",
+  "backpackEnterAddressButton": "Enter Address",
+  "backpackCancel": "Cancel",
+  "backpackConfirmShipping": "Confirm Shipping",
+  "backpackConfirmShippingContent": "Do you want to request shipping for this reward?",
+  "backpackConfirm": "Confirm",
+  "backpackShippingSuccess": "Shipping request successful",
+  "backpackConfirmRedeem": "Confirm Redemption",
+  "backpackRedeemConditionWarning": "Please read the redemption conditions before proceeding.",
+  "backpackBackToList": "Back to list",
+  "backpackUnknownLocation": "Unknown location",
+  "backpackShowQrCodeInstruction": "Show this QR code to staff to redeem your reward at",
+  "backpackClose": "Close",
+  "backpackFailedToGenerateQr": "Failed to generate QR code",
+  "backpackNotAvailable": "N/A",
+  "shippingStatusWaiting": "Waiting for request to ship",
+  "shippingStatusInProgress": "Shipping In Progress",
+  "shippingStatusCompleted": "Shipping Completed",
+  "shippingStatusRequested": "Shipping Requested",
+  "redeemMethodSelf": "Redeem by yourself",
+  "redeemMethodStaff": "Redeem by staff",
+  "redeemMethodShippable": "Shippable Items",
+  "redeemMethodUnredeemable": "Unredeemable",
+  "saveFile": "Save File",
+  "@saveFile": {
+    "description": "Save file button label"
+  },
+  "fileSavedSuccessfully": "File saved to Downloads",
+  "@fileSavedSuccessfully": {
+    "description": "File saved success message"
+  },
+  "failedToSaveFile": "Failed to save file",
+  "@failedToSaveFile": {
+    "description": "File save error message"
   }
 }

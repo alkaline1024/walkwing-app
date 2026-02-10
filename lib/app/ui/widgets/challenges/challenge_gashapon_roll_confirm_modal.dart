@@ -103,8 +103,8 @@ class ChallengeGashaponRollConfirmModal extends StatelessWidget {
           : OutlinedButton(
               onPressed: onPressed,
               style: OutlinedButton.styleFrom(
-                foregroundColor: Colors.white,
-                side: const BorderSide(color: Colors.white),
+                foregroundColor: context.theme.colorScheme.onSurface,
+                side: BorderSide(color: context.theme.colorScheme.outline),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(14),
                 ),
@@ -114,7 +114,7 @@ class ChallengeGashaponRollConfirmModal extends StatelessWidget {
                 child: Text(
                   title,
                   style: context.textTheme.bodyLarge?.copyWith(
-                    color: Colors.white,
+                    color: context.theme.colorScheme.onSurface,
                   ),
                 ),
               ),

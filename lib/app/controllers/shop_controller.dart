@@ -20,6 +20,7 @@ class ShopController extends GetxController {
   final RxBool _isLoading = false.obs;
   final RxnString _error = RxnString();
   final RxString _searchQuery = ''.obs;
+  final RxString _selectedProvince = ''.obs;
   final RxInt _selectedCategoryIndex = 0.obs;
   final RxList<enums.ShopPublicViewCategories> _categories =
       <enums.ShopPublicViewCategories>[].obs;
@@ -75,6 +76,10 @@ class ShopController extends GetxController {
     _searchQuery.value = query;
   }
 
+  set selectedProvince(String province) {
+    _selectedProvince.value = province;
+  }
+
   void navigateToShopItems(ShopModel shop) {
     Get.toNamed(AppRoutes.SHOP_ITEMS, arguments: shop);
   }
@@ -101,7 +106,14 @@ class ShopController extends GetxController {
       }
     }
 
-    // 2) Then filter by search query
+    // 2) Filter by province
+    if (_selectedProvince.value.isNotEmpty) {
+      filteredShops = filteredShops.where((shop) {
+        return shop.provinces.contains(_selectedProvince.value);
+      }).toList();
+    }
+
+    // 3) Then filter by search query
     if (searchQuery.isEmpty) {
       return filteredShops;
     }
@@ -123,6 +135,13 @@ class ShopController extends GetxController {
   List<enums.ShopPublicViewCategories> get categories => _categories;
   int get selectedCategoryIndex => _selectedCategoryIndex.value;
   String get searchQuery => _searchQuery.value;
+  String get selectedProvince => _selectedProvince.value;
   bool get isLoading => _isLoading.value;
   String? get error => _error.value;
+
+  List<String> get availableProvinces {
+    final provinces = _shops.expand((shop) => shop.provinces).toSet().toList()
+      ..sort();
+    return provinces;
+  }
 }

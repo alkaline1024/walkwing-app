@@ -3,6 +3,7 @@ import 'package:walkwing/app/data/models/location_models.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/api_url_helper.dart';
 import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
+import 'package:walkwing/l10n/generated/app_localizations.dart';
 
 part 'backpack_models.freezed.dart';
 part 'backpack_models.g.dart';
@@ -72,16 +73,21 @@ extension BackpackItemModelExtension on BackpackItemModel {
   }
 
   // Redeem information
-  RedeemInfo get redeemInfo => RedeemInfo.fromJson(
-        apiModel.shopItem.redeemInfo as Map<String, dynamic>,
-      );
+  RedeemInfo? get redeemInfo {
+    final raw = apiModel.shopItem.redeemInfo;
+    if (raw == null) return null;
+    return RedeemInfo.fromJson(raw as Map<String, dynamic>);
+  }
+
   // Self Redeem code
   String? get redeemCode => apiModel.redeemCode as String?;
 
   // Shipping infomation
-  ShippingInfo get shippingInfo => ShippingInfo.fromJson(
-        apiModel.shippingInfo as Map<String, dynamic>,
-      );
+  ShippingInfo? get shippingInfo {
+    final raw = apiModel.shippingInfo;
+    if (raw == null) return null;
+    return ShippingInfo.fromJson(raw as Map<String, dynamic>);
+  }
 
   // Status
   bool get isRedeemable => apiModel.shopItem.redeemInfo != null;
@@ -89,7 +95,7 @@ extension BackpackItemModelExtension on BackpackItemModel {
   bool get isRedeemed => apiModel.redeemed;
   String get redeemMethod {
     if (isRedeemable) {
-      if (redeemInfo.method == RedeemInfoMethod.selfRedeem) {
+      if (redeemInfo?.method == RedeemInfoMethod.selfRedeem) {
         return 'Redeem by yourself';
       } else {
         return 'Redeem by staff';
@@ -101,25 +107,54 @@ extension BackpackItemModelExtension on BackpackItemModel {
     }
   }
 
-  bool get isRedeemByYourself => redeemMethod == 'Redeem by yourself';
+  bool get isRedeemByYourself =>
+      redeemInfo?.method == RedeemInfoMethod.selfRedeem;
 
   bool get isShippingRequested => apiModel.shippingInfo != null;
   String get shippingStatus {
     if (apiModel.shippingInfo == null) {
       return 'Waiting for request to ship';
-    } else if (shippingInfo.status == ShippingInfoStatus.shipped) {
+    } else if (shippingInfo?.status == ShippingInfoStatus.shipped) {
       return 'Shipping In Progress';
-    } else if (shippingInfo.status == ShippingInfoStatus.received) {
+    } else if (shippingInfo?.status == ShippingInfoStatus.received) {
       return 'Shipping Completed';
     } else {
       return 'Shipping Requested';
     }
   }
 
-  LocationModel? get redeemLocation {
+  String localizedShippingStatus(AppLocalizations l10n) {
+    if (apiModel.shippingInfo == null) {
+      return l10n.shippingStatusWaiting;
+    } else if (shippingInfo?.status == ShippingInfoStatus.shipped) {
+      return l10n.shippingStatusInProgress;
+    } else if (shippingInfo?.status == ShippingInfoStatus.received) {
+      return l10n.shippingStatusCompleted;
+    } else {
+      return l10n.shippingStatusRequested;
+    }
+  }
+
+  String localizedRedeemMethod(AppLocalizations l10n) {
     if (isRedeemable) {
+      if (redeemInfo?.method == RedeemInfoMethod.selfRedeem) {
+        return l10n.redeemMethodSelf;
+      } else {
+        return l10n.redeemMethodStaff;
+      }
+    } else if (isShippable) {
+      return l10n.redeemMethodShippable;
+    } else {
+      return l10n.redeemMethodUnredeemable;
+    }
+  }
+
+  LocationModel? get redeemLocation {
+    if (isRedeemable && redeemInfo != null) {
+      final raw = redeemInfo!.location;
+      if (raw == null) return null;
       final locationJson = Location.fromJson(
-        redeemInfo.location as Map<String, dynamic>,
+        raw as Map<String, dynamic>,
       );
       return LocationModel.fromApiModel(locationJson);
     }
@@ -128,7 +163,7 @@ extension BackpackItemModelExtension on BackpackItemModel {
 
   // Tracking Number
   String? get trackingNumber => apiModel.shippingInfo != null
-      ? shippingInfo.trackingNumber as String?
+      ? shippingInfo?.trackingNumber as String?
       : null;
 
   // Display shop name; fallback to id when actual name not available in payload
@@ -205,16 +240,21 @@ extension BackpackGashaponRewardModelExtension on BackpackGashaponRewardModel {
   }
 
   // Redeem information
-  RedeemInfo get redeemInfo => RedeemInfo.fromJson(
-        apiModel.gashaponReward.gashaponItem.redeemInfo as Map<String, dynamic>,
-      );
+  RedeemInfo? get redeemInfo {
+    final raw = apiModel.gashaponReward.gashaponItem.redeemInfo;
+    if (raw == null) return null;
+    return RedeemInfo.fromJson(raw as Map<String, dynamic>);
+  }
+
   // Self Redeem code
   String? get redeemCode => apiModel.redeemCode as String?;
 
   // Shipping infomation
-  ShippingInfo get shippingInfo => ShippingInfo.fromJson(
-        apiModel.shippingInfo as Map<String, dynamic>,
-      );
+  ShippingInfo? get shippingInfo {
+    final raw = apiModel.shippingInfo;
+    if (raw == null) return null;
+    return ShippingInfo.fromJson(raw as Map<String, dynamic>);
+  }
 
   // Status
   bool get isRedeemable =>
@@ -225,7 +265,7 @@ extension BackpackGashaponRewardModelExtension on BackpackGashaponRewardModel {
       GashaponItemPublicViewDeliveryMethod.shipping;
   String get redeemMethod {
     if (isRedeemable) {
-      if (redeemInfo.method == RedeemInfoMethod.selfRedeem) {
+      if (redeemInfo?.method == RedeemInfoMethod.selfRedeem) {
         return 'Redeem by yourself';
       } else {
         return 'Redeem by staff';
@@ -237,26 +277,55 @@ extension BackpackGashaponRewardModelExtension on BackpackGashaponRewardModel {
     }
   }
 
-  bool get isRedeemByYourself => redeemMethod == 'Redeem by yourself';
+  bool get isRedeemByYourself =>
+      redeemInfo?.method == RedeemInfoMethod.selfRedeem;
 
   bool get isShippingRequested => apiModel.shippingInfo != null;
   String get shippingStatus {
     if (apiModel.shippingInfo == null) {
       return 'Waiting for request to ship';
-    } else if (shippingInfo.status == ShippingInfoStatus.shipped) {
+    } else if (shippingInfo?.status == ShippingInfoStatus.shipped) {
       return 'Shipping In Progress';
-    } else if (shippingInfo.status == ShippingInfoStatus.received) {
+    } else if (shippingInfo?.status == ShippingInfoStatus.received) {
       return 'Shipping Completed';
     } else {
       return 'Shipping Requested';
     }
   }
 
+  String localizedShippingStatus(AppLocalizations l10n) {
+    if (apiModel.shippingInfo == null) {
+      return l10n.shippingStatusWaiting;
+    } else if (shippingInfo?.status == ShippingInfoStatus.shipped) {
+      return l10n.shippingStatusInProgress;
+    } else if (shippingInfo?.status == ShippingInfoStatus.received) {
+      return l10n.shippingStatusCompleted;
+    } else {
+      return l10n.shippingStatusRequested;
+    }
+  }
+
+  String localizedRedeemMethod(AppLocalizations l10n) {
+    if (isRedeemable) {
+      if (redeemInfo?.method == RedeemInfoMethod.selfRedeem) {
+        return l10n.redeemMethodSelf;
+      } else {
+        return l10n.redeemMethodStaff;
+      }
+    } else if (isShippable) {
+      return l10n.redeemMethodShippable;
+    } else {
+      return l10n.redeemMethodUnredeemable;
+    }
+  }
+
   // Redeem location
   Location? get redeemLocation {
-    if (isRedeemable) {
+    if (isRedeemable && redeemInfo != null) {
+      final raw = redeemInfo!.location;
+      if (raw == null) return null;
       final locationJson = Location.fromJson(
-        redeemInfo.location as Map<String, dynamic>,
+        raw as Map<String, dynamic>,
       );
       return locationJson;
     }
@@ -271,7 +340,7 @@ extension BackpackGashaponRewardModelExtension on BackpackGashaponRewardModel {
 
   // Tracking Number
   String? get trackingNumber => apiModel.shippingInfo != null
-      ? shippingInfo.trackingNumber as String?
+      ? shippingInfo?.trackingNumber as String?
       : null;
 
   // Display gashapon machine name; fallback to id when actual name not available in payload

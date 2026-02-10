@@ -808,11 +808,11 @@ abstract class AppLocalizations {
   /// **'Missed a day? Claim past points'**
   String get missedADayClaimPastPoints;
 
-  /// Claim missed points button
+  /// Claim missed button
   ///
   /// In en, this message translates to:
-  /// **'Claim Missed Points'**
-  String get claimMissedPoints;
+  /// **'Claim Missed'**
+  String get claimMissed;
 
   /// Carbon reduction label
   ///
@@ -958,6 +958,12 @@ abstract class AppLocalizations {
   /// **'Are you sure you want to logout?'**
   String get logoutConfirmation;
 
+  /// Download catalog button label
+  ///
+  /// In en, this message translates to:
+  /// **'Download Catalog'**
+  String get downloadCatalog;
+
   /// Shop page title
   ///
   /// In en, this message translates to:
@@ -993,6 +999,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Claim'**
   String get claim;
+
+  /// Get coins button text
+  ///
+  /// In en, this message translates to:
+  /// **'Get Coins'**
+  String get getCoins;
 
   /// Intro page title
   ///
@@ -1389,6 +1401,900 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'An unknown error occurred, please try again'**
   String get unknownError;
+
+  /// Forgot password link text
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot Password?'**
+  String get forgotPassword;
+
+  /// Register text
+  ///
+  /// In en, this message translates to:
+  /// **'Register'**
+  String get register;
+
+  /// Create Account button text
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get createAccount;
+
+  /// Text between divider for login
+  ///
+  /// In en, this message translates to:
+  /// **'Or continue with'**
+  String get orContinueWith;
+
+  /// Text between divider for register
+  ///
+  /// In en, this message translates to:
+  /// **'Or register with'**
+  String get orRegisterWith;
+
+  /// Google sign in button
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with Google'**
+  String get signInWithGoogle;
+
+  /// Google sign up button
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up with Google'**
+  String get signUpWithGoogle;
+
+  /// Hint for username registration
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a username'**
+  String get chooseAUsername;
+
+  /// Hint for password registration
+  ///
+  /// In en, this message translates to:
+  /// **'Create a password'**
+  String get createAPassword;
+
+  /// Hint for confirm password
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your password'**
+  String get confirmYourPassword;
+
+  /// Success message after registration
+  ///
+  /// In en, this message translates to:
+  /// **'Registration successful. Please login.'**
+  String get registrationSuccessfulPleaseLogin;
+
+  /// Validation error for terms
+  ///
+  /// In en, this message translates to:
+  /// **'You must accept terms to continue'**
+  String get youMustAcceptTermsToContinue;
+
+  /// Password validation error
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 8 characters and contain at least one lowercase letter, one uppercase letter, and one number'**
+  String get passwordValidationError;
+
+  /// Password strength weak
+  ///
+  /// In en, this message translates to:
+  /// **'Weak'**
+  String get weak;
+
+  /// Password strength fair
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get fair;
+
+  /// Password strength strong
+  ///
+  /// In en, this message translates to:
+  /// **'Strong'**
+  String get strong;
+
+  /// Steps to goal text
+  ///
+  /// In en, this message translates to:
+  /// **'steps to goal'**
+  String get stepsToGoal;
+
+  /// Available to claim label
+  ///
+  /// In en, this message translates to:
+  /// **'Available to Claim'**
+  String get availableToClaim;
+
+  /// Generic coins label
+  ///
+  /// In en, this message translates to:
+  /// **'Coins'**
+  String get coins;
+
+  /// WW coins label
+  ///
+  /// In en, this message translates to:
+  /// **'WW Coins'**
+  String get wwCoins;
+
+  /// CC coins label
+  ///
+  /// In en, this message translates to:
+  /// **'CC Coins'**
+  String get ccCoins;
+
+  /// Calories label
+  ///
+  /// In en, this message translates to:
+  /// **'Calories'**
+  String get caloriesLabel;
+
+  /// CO2e emissions label
+  ///
+  /// In en, this message translates to:
+  /// **'CO2e'**
+  String get co2eLabel;
+
+  /// Campaign highlights section title
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign Highlights'**
+  String get campaignsHighlights;
+
+  /// See all link text
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get seeAll;
+
+  /// Challenge highlights section title
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge Highlights'**
+  String get challengesHighlights;
+
+  /// Join now button text
+  ///
+  /// In en, this message translates to:
+  /// **'Join now'**
+  String get joinNow;
+
+  /// Banner title for exploring Thailand
+  ///
+  /// In en, this message translates to:
+  /// **'Explore Thailand!'**
+  String get exploreThailand;
+
+  /// Banner subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Discover amazing destinations'**
+  String get discoverAmazingDestinations;
+
+  /// Label for mission activity type
+  ///
+  /// In en, this message translates to:
+  /// **'Mission'**
+  String get mission;
+
+  /// Label for trip activity type
+  ///
+  /// In en, this message translates to:
+  /// **'Trip'**
+  String get trip;
+
+  /// Coin history tab label
+  ///
+  /// In en, this message translates to:
+  /// **'Coin History'**
+  String get coinHistory;
+
+  /// Collection bag menu option
+  ///
+  /// In en, this message translates to:
+  /// **'Collection Bag'**
+  String get collectionBag;
+
+  /// Stats history tab label
+  ///
+  /// In en, this message translates to:
+  /// **'Stats History'**
+  String get statsHistory;
+
+  /// Page title for coin and stats history
+  ///
+  /// In en, this message translates to:
+  /// **'Coin History & Stats'**
+  String get coinAndStatsHistory;
+
+  /// Transaction title for mint step
+  ///
+  /// In en, this message translates to:
+  /// **'Walking'**
+  String get transactionMintStep;
+
+  /// Transaction title for gashapon purchase
+  ///
+  /// In en, this message translates to:
+  /// **'Gashapon'**
+  String get transactionGashapon;
+
+  /// Transaction title for shop purchase
+  ///
+  /// In en, this message translates to:
+  /// **'Shop Purchase'**
+  String get transactionShop;
+
+  /// Transaction title for campaign reward
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign'**
+  String get transactionCampaign;
+
+  /// Transaction title for mission reward
+  ///
+  /// In en, this message translates to:
+  /// **'Mission'**
+  String get transactionMission;
+
+  /// Default transaction title
+  ///
+  /// In en, this message translates to:
+  /// **'Coin Transaction'**
+  String get transactionCoinList;
+
+  /// Subtitle for walking transactions
+  ///
+  /// In en, this message translates to:
+  /// **'From walking'**
+  String get transactionSubtitleStep;
+
+  /// Generic success subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction successful'**
+  String get transactionSubtitleSuccess;
+
+  /// Header for unclaimed items section
+  ///
+  /// In en, this message translates to:
+  /// **'Unclaimed Items'**
+  String get unclaimedItems;
+
+  /// Suffix for days ago
+  ///
+  /// In en, this message translates to:
+  /// **'days ago'**
+  String get daysAgo;
+
+  /// Explanation for claiming past items
+  ///
+  /// In en, this message translates to:
+  /// **'Claim back at 50% rate'**
+  String get claimBackRate;
+
+  /// Empty state for transaction history
+  ///
+  /// In en, this message translates to:
+  /// **'No transaction history found'**
+  String get noTransactionHistory;
+
+  /// Message when all past points have been claimed
+  ///
+  /// In en, this message translates to:
+  /// **'All points claimed! No past items to claim.'**
+  String get allPointsClaimed;
+
+  /// Reduce Carbon stat type
+  ///
+  /// In en, this message translates to:
+  /// **'Reduce Carbon'**
+  String get reduceCarbon;
+
+  /// Burn Calories stat type
+  ///
+  /// In en, this message translates to:
+  /// **'Burn Calories'**
+  String get burnCalories;
+
+  /// Week time period
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get week;
+
+  /// Month time period
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get month;
+
+  /// Empty state text when no data is available
+  ///
+  /// In en, this message translates to:
+  /// **'No Data'**
+  String get noData;
+
+  /// Account settings section header
+  ///
+  /// In en, this message translates to:
+  /// **'Account Settings'**
+  String get accountSettings;
+
+  /// Language setting label
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// Language setting description
+  ///
+  /// In en, this message translates to:
+  /// **'Select the language you prefer'**
+  String get selectLanguageYouPrefer;
+
+  /// Push notifications setting label
+  ///
+  /// In en, this message translates to:
+  /// **'Push Notifications'**
+  String get pushNotifications;
+
+  /// Push notifications description
+  ///
+  /// In en, this message translates to:
+  /// **'Receive notifications about activities'**
+  String get receiveNotificationsAboutActivities;
+
+  /// Privacy and security section header
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy and Security'**
+  String get privacyAndSecurity;
+
+  /// Location tracking setting label
+  ///
+  /// In en, this message translates to:
+  /// **'Location Tracking'**
+  String get locationTracking;
+
+  /// Location tracking description
+  ///
+  /// In en, this message translates to:
+  /// **'Allow access to your location for activities'**
+  String get allowAccessToYourLocationForActivities;
+
+  /// Terms and conditions setting label
+  ///
+  /// In en, this message translates to:
+  /// **'Terms and Conditions'**
+  String get termsAndConditionsPolicy;
+
+  /// Terms and conditions description
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy and terms of use'**
+  String get privacyPolicyAndTermsOfUse;
+
+  /// Terms of service label
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get termsOfService;
+
+  /// Privacy policy label
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyPolicy;
+
+  /// Prefix text for terms agreement checkbox
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the '**
+  String get iAgreeToThe;
+
+  /// Conjunction and
+  ///
+  /// In en, this message translates to:
+  /// **' and '**
+  String get andText;
+
+  /// Help and support section header
+  ///
+  /// In en, this message translates to:
+  /// **'Help and Support'**
+  String get helpAndSupport;
+
+  /// Contact support setting label
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Support'**
+  String get contactSupport;
+
+  /// Recommend app setting label
+  ///
+  /// In en, this message translates to:
+  /// **'Recommend App'**
+  String get recommendApp;
+
+  /// Danger zone section header
+  ///
+  /// In en, this message translates to:
+  /// **'Danger Zone'**
+  String get dangerZone;
+
+  /// Delete account description
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account and all data permanently'**
+  String get deleteAccountAndAllDataPermanently;
+
+  /// Shop search placeholder
+  ///
+  /// In en, this message translates to:
+  /// **'Search by shop name...'**
+  String get searchByShopName;
+
+  /// Location selector placeholder
+  ///
+  /// In en, this message translates to:
+  /// **'Select location'**
+  String get selectLocation;
+
+  /// Shop promo banner title
+  ///
+  /// In en, this message translates to:
+  /// **'Shop with Us!'**
+  String get shopWithUs;
+
+  /// Shop promo banner subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Special discounts for members'**
+  String get specialDiscountsForMembers;
+
+  /// Empty state for shop items
+  ///
+  /// In en, this message translates to:
+  /// **'No items available'**
+  String get noItemsAvailable;
+
+  /// Stock count label
+  ///
+  /// In en, this message translates to:
+  /// **'Stock: {count}'**
+  String stockCount(int count);
+
+  /// Buy button text
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get buy;
+
+  /// Purchase confirmation dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Purchase'**
+  String get confirmPurchase;
+
+  /// WW price label
+  ///
+  /// In en, this message translates to:
+  /// **'WW Price'**
+  String get wwPrice;
+
+  /// CC price label
+  ///
+  /// In en, this message translates to:
+  /// **'CC Price'**
+  String get ccPrice;
+
+  /// Current balance label
+  ///
+  /// In en, this message translates to:
+  /// **'Current Balance'**
+  String get currentBalance;
+
+  /// Balance after purchase label
+  ///
+  /// In en, this message translates to:
+  /// **'Balance After\nPurchase'**
+  String get balanceAfterPurchase;
+
+  /// Carbon balance after purchase label
+  ///
+  /// In en, this message translates to:
+  /// **'Balance Carbon After\nPurchase'**
+  String get balanceCarbonAfterPurchase;
+
+  /// Confirm button text
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// Insufficient balance error message
+  ///
+  /// In en, this message translates to:
+  /// **'Insufficient balance'**
+  String get insufficientBalance;
+
+  /// Purchase success dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Successful'**
+  String get purchaseSuccessful;
+
+  /// Purchase complete message
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Complete!'**
+  String get purchaseComplete;
+
+  /// Item added success message
+  ///
+  /// In en, this message translates to:
+  /// **'Your item has been added successfully'**
+  String get itemAddedSuccessfully;
+
+  /// Done button text
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// Free price label
+  ///
+  /// In en, this message translates to:
+  /// **'FREE'**
+  String get free;
+
+  /// Purchase error message
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to purchase item: {error}'**
+  String failedToPurchaseItem(String error);
+
+  /// No description provided for @backpack.
+  ///
+  /// In en, this message translates to:
+  /// **'Backpack'**
+  String get backpack;
+
+  /// No description provided for @backpackShopItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop Items'**
+  String get backpackShopItems;
+
+  /// No description provided for @backpackGashaponRewards.
+  ///
+  /// In en, this message translates to:
+  /// **'Gashapon Rewards'**
+  String get backpackGashaponRewards;
+
+  /// No description provided for @backpackSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you looking for?'**
+  String get backpackSearchHint;
+
+  /// No description provided for @backpackHowItWorks.
+  ///
+  /// In en, this message translates to:
+  /// **'How does this work?'**
+  String get backpackHowItWorks;
+
+  /// No description provided for @backpackRedeemMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeem Method'**
+  String get backpackRedeemMethod;
+
+  /// No description provided for @backpackShippingStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipping Status'**
+  String get backpackShippingStatus;
+
+  /// No description provided for @backpackFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get backpackFilterAll;
+
+  /// No description provided for @backpackShopTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop Items'**
+  String get backpackShopTab;
+
+  /// No description provided for @backpackGashaponTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Gashapon'**
+  String get backpackGashaponTab;
+
+  /// No description provided for @backpackErrorLoadingItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading items'**
+  String get backpackErrorLoadingItems;
+
+  /// No description provided for @backpackErrorLoadingRewards.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading rewards'**
+  String get backpackErrorLoadingRewards;
+
+  /// No description provided for @backpackRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get backpackRetry;
+
+  /// No description provided for @backpackNoItemsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No items found'**
+  String get backpackNoItemsFound;
+
+  /// No description provided for @backpackNoRewardsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No rewards found'**
+  String get backpackNoRewardsFound;
+
+  /// No description provided for @backpackStatusRedeemed.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeemed'**
+  String get backpackStatusRedeemed;
+
+  /// No description provided for @backpackStatusReadyToRedeem.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to Redeem'**
+  String get backpackStatusReadyToRedeem;
+
+  /// No description provided for @backpackDeliveryShipping.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipping'**
+  String get backpackDeliveryShipping;
+
+  /// No description provided for @backpackDeliveryPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup at location'**
+  String get backpackDeliveryPickup;
+
+  /// No description provided for @backpackPurchasedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchased: {date}'**
+  String backpackPurchasedAt(String date);
+
+  /// No description provided for @backpackPickupLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup: {location}'**
+  String backpackPickupLocation(String location);
+
+  /// No description provided for @backpackRedeemedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeemed at {date}'**
+  String backpackRedeemedAt(String date);
+
+  /// No description provided for @backpackRedeemedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeemed'**
+  String get backpackRedeemedLabel;
+
+  /// No description provided for @backpackTrackingNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking No. {trackingNumber}'**
+  String backpackTrackingNo(String trackingNumber);
+
+  /// No description provided for @backpackEnterAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter shipping address'**
+  String get backpackEnterAddress;
+
+  /// No description provided for @backpackRequestToShip.
+  ///
+  /// In en, this message translates to:
+  /// **'Request to ship reward'**
+  String get backpackRequestToShip;
+
+  /// No description provided for @backpackSelfRedeem.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeem by yourself'**
+  String get backpackSelfRedeem;
+
+  /// No description provided for @backpackShowQrCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Show QR Code to redeem'**
+  String get backpackShowQrCode;
+
+  /// No description provided for @backpackRedeemCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeem Code'**
+  String get backpackRedeemCode;
+
+  /// No description provided for @backpackEnterAddressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter address'**
+  String get backpackEnterAddressTitle;
+
+  /// No description provided for @backpackEnterAddressContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your shipping address before requesting to ship the reward'**
+  String get backpackEnterAddressContent;
+
+  /// No description provided for @backpackEnterAddressButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Address'**
+  String get backpackEnterAddressButton;
+
+  /// No description provided for @backpackCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get backpackCancel;
+
+  /// No description provided for @backpackConfirmShipping.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Shipping'**
+  String get backpackConfirmShipping;
+
+  /// No description provided for @backpackConfirmShippingContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to request shipping for this reward?'**
+  String get backpackConfirmShippingContent;
+
+  /// No description provided for @backpackConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get backpackConfirm;
+
+  /// No description provided for @backpackShippingSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipping request successful'**
+  String get backpackShippingSuccess;
+
+  /// No description provided for @backpackConfirmRedeem.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Redemption'**
+  String get backpackConfirmRedeem;
+
+  /// No description provided for @backpackRedeemConditionWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Please read the redemption conditions before proceeding.'**
+  String get backpackRedeemConditionWarning;
+
+  /// No description provided for @backpackBackToList.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to list'**
+  String get backpackBackToList;
+
+  /// No description provided for @backpackUnknownLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown location'**
+  String get backpackUnknownLocation;
+
+  /// No description provided for @backpackShowQrCodeInstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Show this QR code to staff to redeem your reward at'**
+  String get backpackShowQrCodeInstruction;
+
+  /// No description provided for @backpackClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get backpackClose;
+
+  /// No description provided for @backpackFailedToGenerateQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to generate QR code'**
+  String get backpackFailedToGenerateQr;
+
+  /// No description provided for @backpackNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'N/A'**
+  String get backpackNotAvailable;
+
+  /// No description provided for @shippingStatusWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for request to ship'**
+  String get shippingStatusWaiting;
+
+  /// No description provided for @shippingStatusInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipping In Progress'**
+  String get shippingStatusInProgress;
+
+  /// No description provided for @shippingStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipping Completed'**
+  String get shippingStatusCompleted;
+
+  /// No description provided for @shippingStatusRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipping Requested'**
+  String get shippingStatusRequested;
+
+  /// No description provided for @redeemMethodSelf.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeem by yourself'**
+  String get redeemMethodSelf;
+
+  /// No description provided for @redeemMethodStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeem by staff'**
+  String get redeemMethodStaff;
+
+  /// No description provided for @redeemMethodShippable.
+  ///
+  /// In en, this message translates to:
+  /// **'Shippable Items'**
+  String get redeemMethodShippable;
+
+  /// No description provided for @redeemMethodUnredeemable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unredeemable'**
+  String get redeemMethodUnredeemable;
+
+  /// Save file button label
+  ///
+  /// In en, this message translates to:
+  /// **'Save File'**
+  String get saveFile;
+
+  /// File saved success message
+  ///
+  /// In en, this message translates to:
+  /// **'File saved to Downloads'**
+  String get fileSavedSuccessfully;
+
+  /// File save error message
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to save file'**
+  String get failedToSaveFile;
 }
 
 class _AppLocalizationsDelegate

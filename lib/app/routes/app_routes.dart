@@ -1,14 +1,13 @@
 // ignore_for_file: constant_identifier_names
 class AppRoutes {
   static const OTP = '/auth/otp';
-  static const LOGIN_OPTION = '/auth/option';
-  static const USERNAME_LOGIN = '/auth/sign-in';
+  static const LOGIN = '/auth/login';
+  static const REGISTER = '/auth/register';
   static const INTRO = '/intro';
   static const HOME = '/';
   static const HEALTH_CONNECT = '/health/connect';
   static const UNKNOWN = '/404';
   static const COUNTER = '/counter';
-  static const REGISTRATION = '/auth/registration';
   static const HISTORY = '/history';
   static const SHOP = '/shop';
   static const SHOP_ITEMS = '/shop/items';
@@ -36,4 +35,7 @@ class AppRoutes {
   static const PAYMENT = '/payment';
   static const BOOKING_SUCCESS = '/booking-success';
   static const CAMPAIGN_MISSIONS = '/campaign/missions';
+  static const COIN_HISTORY = '/coin-history';
+  static const STATS_HISTORY = '/stats-history';
+  static const SETTINGS = '/settings';
 }

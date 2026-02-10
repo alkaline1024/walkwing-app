@@ -118,7 +118,7 @@ class _AvailableRollsText extends StatelessWidget {
           TextSpan(
             text: 'Available Rolls: ',
             style: context.theme.textTheme.bodyLarge?.copyWith(
-              color: Colors.white,
+              color: context.theme.colorScheme.onSurface,
             ),
           ),
           TextSpan(
@@ -149,6 +149,7 @@ class _NavBarItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return GestureDetector(
       onTap: onTap,
       child: Column(
@@ -156,21 +157,18 @@ class _NavBarItem extends StatelessWidget {
         children: [
           Container(
             decoration: BoxDecoration(
-              color: active
-                  ? Theme.of(context).colorScheme.primary
-                  : Colors.transparent,
+              color: active ? theme.colorScheme.primary : Colors.transparent,
               borderRadius: BorderRadius.circular(30),
             ),
             padding: const EdgeInsets.all(8),
-            child: Icon(icon, color: active ? Colors.black : Colors.white),
+            child: Icon(icon, color: active ? theme.colorScheme.onPrimary : theme.colorScheme.onSurface),
           ),
           const SizedBox(height: 4),
           Text(
             label,
             style: TextStyle(
               fontSize: 12,
-              color:
-                  active ? Theme.of(context).colorScheme.primary : Colors.white,
+              color: active ? theme.colorScheme.primary : theme.colorScheme.onSurface,
             ),
           ),
         ],

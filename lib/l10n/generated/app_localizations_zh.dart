@@ -368,7 +368,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get missedADayClaimPastPoints => '错过了一天? 领取过去的积分';
 
   @override
-  String get claimMissedPoints => '领取错过的积分';
+  String get claimMissed => '补领';
 
   @override
   String get dailyCarbonReduction => '每日碳减排 (g)';
@@ -443,6 +443,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get logoutConfirmation => '您确定要退出登录吗？';
 
   @override
+  String get downloadCatalog => '下载目录';
+
+  @override
   String get shop => '商店';
 
   @override
@@ -459,6 +462,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get claim => '领取';
+
+  @override
+  String get getCoins => '领取金币';
 
   @override
   String get intro => '介绍';
@@ -667,4 +673,464 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get unknownError => '发生未知错误，请重试';
+
+  @override
+  String get forgotPassword => '忘记密码？';
+
+  @override
+  String get register => '注册';
+
+  @override
+  String get createAccount => '创建账户';
+
+  @override
+  String get orContinueWith => '或继续使用';
+
+  @override
+  String get orRegisterWith => '或注册使用';
+
+  @override
+  String get signInWithGoogle => '使用 Google 登录';
+
+  @override
+  String get signUpWithGoogle => '使用 Google 注册';
+
+  @override
+  String get chooseAUsername => '选择用户名';
+
+  @override
+  String get createAPassword => '创建密码';
+
+  @override
+  String get confirmYourPassword => '确认密码';
+
+  @override
+  String get registrationSuccessfulPleaseLogin => '注册成功，请登录。';
+
+  @override
+  String get youMustAcceptTermsToContinue => '您必须同意条款才能继续';
+
+  @override
+  String get passwordValidationError =>
+      '密码长度至少为 8 个字符，且必须包含至少一个小写字母、一个大写字母和一个数字';
+
+  @override
+  String get weak => '弱';
+
+  @override
+  String get fair => '中等';
+
+  @override
+  String get strong => '强';
+
+  @override
+  String get stepsToGoal => '步到达目标';
+
+  @override
+  String get availableToClaim => '可领取';
+
+  @override
+  String get coins => '硬币';
+
+  @override
+  String get wwCoins => 'WW 硬币';
+
+  @override
+  String get ccCoins => 'CC 硬币';
+
+  @override
+  String get caloriesLabel => '卡路里';
+
+  @override
+  String get co2eLabel => 'CO2e';
+
+  @override
+  String get campaignsHighlights => '热门活动';
+
+  @override
+  String get seeAll => '查看全部';
+
+  @override
+  String get challengesHighlights => '热门挑战';
+
+  @override
+  String get joinNow => '立即加入';
+
+  @override
+  String get exploreThailand => '探索泰国！';
+
+  @override
+  String get discoverAmazingDestinations => '发现令人惊叹的目的地';
+
+  @override
+  String get mission => '任务';
+
+  @override
+  String get trip => '旅行';
+
+  @override
+  String get coinHistory => '硬币记录';
+
+  @override
+  String get collectionBag => '收藏袋';
+
+  @override
+  String get statsHistory => '统计记录';
+
+  @override
+  String get coinAndStatsHistory => '金币历史与统计';
+
+  @override
+  String get transactionMintStep => '步行积累';
+
+  @override
+  String get transactionGashapon => '扭蛋机';
+
+  @override
+  String get transactionShop => '商店购买';
+
+  @override
+  String get transactionCampaign => '活动';
+
+  @override
+  String get transactionMission => '任务';
+
+  @override
+  String get transactionCoinList => '硬币列表';
+
+  @override
+  String get transactionSubtitleStep => '来自步行';
+
+  @override
+  String get transactionSubtitleSuccess => '交易成功';
+
+  @override
+  String get unclaimedItems => '未领取项目';
+
+  @override
+  String get daysAgo => '天前';
+
+  @override
+  String get claimBackRate => '可按 50% 比例补领';
+
+  @override
+  String get noTransactionHistory => '暂无交易记录';
+
+  @override
+  String get allPointsClaimed => '积分已全部领取！没有需要补领的项目。';
+
+  @override
+  String get reduceCarbon => '减少碳排放';
+
+  @override
+  String get burnCalories => '燃烧卡路里';
+
+  @override
+  String get week => '周';
+
+  @override
+  String get month => '月';
+
+  @override
+  String get noData => '暂无数据';
+
+  @override
+  String get accountSettings => '账户设置';
+
+  @override
+  String get language => '语言';
+
+  @override
+  String get selectLanguageYouPrefer => '选择您偏好的语言';
+
+  @override
+  String get pushNotifications => '推送通知';
+
+  @override
+  String get receiveNotificationsAboutActivities => '接收活动通知';
+
+  @override
+  String get privacyAndSecurity => '隐私与安全';
+
+  @override
+  String get locationTracking => '位置追踪';
+
+  @override
+  String get allowAccessToYourLocationForActivities => '允许访问您的位置以进行活动';
+
+  @override
+  String get termsAndConditionsPolicy => '条款和条件';
+
+  @override
+  String get privacyPolicyAndTermsOfUse => '隐私政策和使用条款';
+
+  @override
+  String get termsOfService => '服务条款';
+
+  @override
+  String get privacyPolicy => '隐私政策';
+
+  @override
+  String get iAgreeToThe => '我同意';
+
+  @override
+  String get andText => '和';
+
+  @override
+  String get helpAndSupport => '帮助与支持';
+
+  @override
+  String get contactSupport => '联系支持';
+
+  @override
+  String get recommendApp => '推荐应用';
+
+  @override
+  String get dangerZone => '危险区域';
+
+  @override
+  String get deleteAccountAndAllDataPermanently => '永久删除账户和所有数据';
+
+  @override
+  String get searchByShopName => '按店铺名搜索...';
+
+  @override
+  String get selectLocation => '选择位置';
+
+  @override
+  String get shopWithUs => '和我们一起购物！';
+
+  @override
+  String get specialDiscountsForMembers => '会员专属折扣';
+
+  @override
+  String get noItemsAvailable => '暂无商品';
+
+  @override
+  String stockCount(int count) {
+    return '库存: $count';
+  }
+
+  @override
+  String get buy => '购买';
+
+  @override
+  String get confirmPurchase => '确认购买';
+
+  @override
+  String get wwPrice => 'WW 价格';
+
+  @override
+  String get ccPrice => 'CC 价格';
+
+  @override
+  String get currentBalance => '当前余额';
+
+  @override
+  String get balanceAfterPurchase => '购买后\n余额';
+
+  @override
+  String get balanceCarbonAfterPurchase => '购买后\n碳积分余额';
+
+  @override
+  String get confirm => '确认';
+
+  @override
+  String get insufficientBalance => '余额不足';
+
+  @override
+  String get purchaseSuccessful => '购买成功';
+
+  @override
+  String get purchaseComplete => '购买完成！';
+
+  @override
+  String get itemAddedSuccessfully => '您的商品已成功添加';
+
+  @override
+  String get done => '完成';
+
+  @override
+  String get free => '免费';
+
+  @override
+  String failedToPurchaseItem(String error) {
+    return '购买商品失败: $error';
+  }
+
+  @override
+  String get backpack => '背包';
+
+  @override
+  String get backpackShopItems => '商店兑换物品';
+
+  @override
+  String get backpackGashaponRewards => '扭蛋奖品';
+
+  @override
+  String get backpackSearchHint => '你在找什么？';
+
+  @override
+  String get backpackHowItWorks => '如何使用？';
+
+  @override
+  String get backpackRedeemMethod => '兑换方式';
+
+  @override
+  String get backpackShippingStatus => '物流状态';
+
+  @override
+  String get backpackFilterAll => '全部';
+
+  @override
+  String get backpackShopTab => '商店物品';
+
+  @override
+  String get backpackGashaponTab => '扭蛋';
+
+  @override
+  String get backpackErrorLoadingItems => '加载物品失败';
+
+  @override
+  String get backpackErrorLoadingRewards => '加载奖品失败';
+
+  @override
+  String get backpackRetry => '重试';
+
+  @override
+  String get backpackNoItemsFound => '未找到物品';
+
+  @override
+  String get backpackNoRewardsFound => '未找到奖品';
+
+  @override
+  String get backpackStatusRedeemed => '已领取';
+
+  @override
+  String get backpackStatusReadyToRedeem => '可领取';
+
+  @override
+  String get backpackDeliveryShipping => '快递配送';
+
+  @override
+  String get backpackDeliveryPickup => '到店自取';
+
+  @override
+  String backpackPurchasedAt(String date) {
+    return '兑换于: $date';
+  }
+
+  @override
+  String backpackPickupLocation(String location) {
+    return '领取地点: $location';
+  }
+
+  @override
+  String backpackRedeemedAt(String date) {
+    return '领取于 $date';
+  }
+
+  @override
+  String get backpackRedeemedLabel => '已领取';
+
+  @override
+  String backpackTrackingNo(String trackingNumber) {
+    return '快递单号 $trackingNumber';
+  }
+
+  @override
+  String get backpackEnterAddress => '填写收货地址';
+
+  @override
+  String get backpackRequestToShip => '申请配送奖品';
+
+  @override
+  String get backpackSelfRedeem => '自行领取';
+
+  @override
+  String get backpackShowQrCode => '显示 QR Code 领取';
+
+  @override
+  String get backpackRedeemCode => '领取码';
+
+  @override
+  String get backpackEnterAddressTitle => '请填写地址';
+
+  @override
+  String get backpackEnterAddressContent => '请先填写收货地址再申请配送奖品';
+
+  @override
+  String get backpackEnterAddressButton => '填写地址';
+
+  @override
+  String get backpackCancel => '取消';
+
+  @override
+  String get backpackConfirmShipping => '确认配送';
+
+  @override
+  String get backpackConfirmShippingContent => '您确定要申请配送此奖品吗？';
+
+  @override
+  String get backpackConfirm => '确认';
+
+  @override
+  String get backpackShippingSuccess => '配送申请成功';
+
+  @override
+  String get backpackConfirmRedeem => '确认领取';
+
+  @override
+  String get backpackRedeemConditionWarning => '请在继续之前阅读领取条件。';
+
+  @override
+  String get backpackBackToList => '返回列表';
+
+  @override
+  String get backpackUnknownLocation => '未知地点';
+
+  @override
+  String get backpackShowQrCodeInstruction => '向工作人员出示此 QR Code 以领取奖品';
+
+  @override
+  String get backpackClose => '关闭';
+
+  @override
+  String get backpackFailedToGenerateQr => '无法生成 QR Code';
+
+  @override
+  String get backpackNotAvailable => 'N/A';
+
+  @override
+  String get shippingStatusWaiting => '等待申请配送';
+
+  @override
+  String get shippingStatusInProgress => '配送中';
+
+  @override
+  String get shippingStatusCompleted => '配送完成';
+
+  @override
+  String get shippingStatusRequested => '已申请配送';
+
+  @override
+  String get redeemMethodSelf => '自行领取';
+
+  @override
+  String get redeemMethodStaff => '工作人员领取';
+
+  @override
+  String get redeemMethodShippable => '可配送物品';
+
+  @override
+  String get redeemMethodUnredeemable => '不可领取';
+
+  @override
+  String get saveFile => '保存文件';
+
+  @override
+  String get fileSavedSuccessfully => '文件已保存到下载';
+
+  @override
+  String get failedToSaveFile => '保存文件失败';
 }

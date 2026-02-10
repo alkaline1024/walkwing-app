@@ -23,23 +23,23 @@ class MainLayout extends GetView<MainController> {
           title,
           style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.w600,
-                color: const Color(0xFF01DF71),
+                color: Theme.of(context).colorScheme.primary,
               ),
         ),
         actions: [
           IconButton(
             icon: const Icon(LucideIcons.backpack),
-            color: Colors.white,
+            color: Theme.of(context).appBarTheme.iconTheme?.color,
             onPressed: () => Get.toNamed(AppRoutes.BACKPACK),
           ),
           IconButton(
             icon: const Icon(LucideIcons.bell),
-            color: Colors.white,
+            color: Theme.of(context).appBarTheme.iconTheme?.color,
             onPressed: () => Get.toNamed(AppRoutes.NOTIFICATION_SETTINGS),
           ),
           IconButton(
             icon: const Icon(LucideIcons.circleUserRound),
-            color: Colors.white,
+            color: Theme.of(context).appBarTheme.iconTheme?.color,
             onPressed: () => Get.toNamed(AppRoutes.PROFILE),
           ),
         ],

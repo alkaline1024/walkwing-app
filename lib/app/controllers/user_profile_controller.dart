@@ -1,8 +1,9 @@
 import 'package:flutter_exif_rotation/flutter_exif_rotation.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:walkwing/app/controllers/username_login_controller.dart';
+import 'package:walkwing/app/controllers/auth_controller.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';
+import 'package:walkwing/app/data/repositories/wallet_repository.dart';
 import 'package:walkwing/app/data/services/get_storage_service.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
@@ -13,13 +14,16 @@ import 'package:walkwing/l10n/l10n.dart';
 
 class UserProfileController extends GetxController {
   UserProfileController({
-    required UsernameLoginController authController,
+    required AuthController authController,
     required UserRepository userRepository,
+    required WalletRepository walletRepository,
   })  : _authController = authController,
-        _userRepository = userRepository;
+        _userRepository = userRepository,
+        _walletRepository = walletRepository;
 
-  final UsernameLoginController _authController;
+  final AuthController _authController;
   final UserRepository _userRepository;
+  final WalletRepository _walletRepository;
   final ImagePicker _imagePicker = ImagePicker();
 
   // Observable variables
@@ -39,6 +43,8 @@ class UserProfileController extends GetxController {
   final RxString zipCode = ''.obs;
   final RxString country = ''.obs;
   final RxInt totalSteps = 0.obs;
+  final RxInt wwPoints = 0.obs;
+  final RxDouble carbonPoints = 0.0.obs;
 
   // Badges list - display badges from user profile
   final RxList<UserGashaponRewardPublicView> displayBadges =
@@ -63,6 +69,20 @@ class UserProfileController extends GetxController {
   void onInit() {
     super.onInit();
     loadUserProfile();
+    refreshWalletBalance();
+  }
+
+  Future<void> refreshWalletBalance() async {
+    final result = await _walletRepository.fetchWalletBalance();
+    switch (result) {
+      case Ok():
+        final wallet = result.value;
+        // Directly update controller's reactive properties
+        wwPoints.value = wallet.point;
+        carbonPoints.value = wallet.carbonPoint;
+      case Error():
+        logger.e('Failed to fetch wallet balance', error: result.error);
+    }
   }
 
   Future<void> loadUserProfile() async {
@@ -310,8 +330,24 @@ class UserProfileController extends GetxController {
     await loadUserProfile();
   }
 
+  void navigateToProfile() {
+    Get.toNamed(AppRoutes.PROFILE);
+  }
+
+  void navigateToHistory() {
+    Get.toNamed(AppRoutes.COIN_HISTORY);
+  }
+
+  void navigateToCollectionBag() {
+    Get.toNamed(AppRoutes.BACKPACK);
+  }
+
   void navigateToLanguageSettings() {
     Get.toNamed(AppRoutes.LANGUAGE_SETTINGS);
+  }
+
+  void navigateToSettings() {
+    Get.toNamed(AppRoutes.SETTINGS);
   }
 
   void navigateToNotifications() {
@@ -471,7 +507,7 @@ class UserProfileController extends GetxController {
     final result = _authController.logout();
     switch (result) {
       case Ok():
-        Get.offAllNamed<void>(AppRoutes.LOGIN_OPTION);
+        Get.offAllNamed<void>(AppRoutes.LOGIN);
       case Error():
         Get.snackbar(
           'Error',

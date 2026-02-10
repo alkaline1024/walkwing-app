@@ -165,14 +165,14 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
         Row(
           spacing: 8,
           children: [
-            if (campaign.apiModel.participantCount != null)
+            if (campaign.apiModel.participantsCount != null)
               Expanded(
                 child: card(
                   Icons.people,
                   'Participants',
                   (campaign.apiModel.maximumParticipants <= 0)
-                      ? '${campaign.apiModel.participantCount}'
-                      : '${campaign.apiModel.participantCount}/${campaign.apiModel.maximumParticipants}',
+                      ? '${campaign.apiModel.participantsCount}'
+                      : '${campaign.apiModel.participantsCount}/${campaign.apiModel.maximumParticipants}',
                 ),
               ),
             Expanded(

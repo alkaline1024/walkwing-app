@@ -70,7 +70,7 @@ class _ChallengeGrid extends GetView<ChallengeController> {
               children: [
                 Text(
                   'Error: ${controller.error.value}',
-                  style: const TextStyle(color: Colors.red),
+                  style: TextStyle(color: context.theme.colorScheme.error),
                 ),
                 ElevatedButton(
                   onPressed: () => controller.loadChallenges(),
@@ -131,7 +131,7 @@ class _ChallengeCard extends GetView<ChallengeController> {
         }
       },
       child: Card(
-        color: context.theme.colorScheme.surface,
+        color: context.theme.colorScheme.surfaceContainer,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -166,9 +166,7 @@ class _ChallengeCard extends GetView<ChallengeController> {
                 style: context.textTheme.bodyMedium?.copyWith(
                   color: challenge.isOngoing
                       ? context.theme.colorScheme.primary
-                      : challenge.isUpcoming
-                          ? context.theme.colorScheme.secondary
-                          : null,
+                      : context.theme.colorScheme.onSurfaceVariant,
                 ),
               ),
             ),
@@ -191,17 +189,19 @@ class _ChallengeCard extends GetView<ChallengeController> {
                 ? loadingProgress.cumulativeBytesLoaded /
                     loadingProgress.expectedTotalBytes!
                 : null,
-            valueColor: const AlwaysStoppedAnimation<Color>(Colors.white),
+            valueColor: AlwaysStoppedAnimation<Color>(
+              context.theme.colorScheme.primary,
+            ),
           ),
         );
       },
       errorBuilder: (context, error, stackTrace) {
         return Container(
           width: double.infinity,
-          color: Colors.grey[800],
-          child: const Icon(
+          color: context.theme.colorScheme.surfaceContainerHighest,
+          child: Icon(
             LucideIcons.imageOff,
-            color: Colors.white,
+            color: context.theme.colorScheme.onSurface.withOpacity(0.6),
             size: 30,
           ),
         );

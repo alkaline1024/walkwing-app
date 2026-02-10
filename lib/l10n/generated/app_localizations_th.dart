@@ -370,7 +370,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get missedADayClaimPastPoints => 'ลิมรับเหรียญ? รับคะแนนที่ผ่านมา';
 
   @override
-  String get claimMissedPoints => 'รับคะแนนที่พลาด';
+  String get claimMissed => 'รับย้อนหลัง';
 
   @override
   String get dailyCarbonReduction => 'การลดคาร์บอนรายวัน (g)';
@@ -446,6 +446,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get logoutConfirmation => 'คุณแน่ใจหรือไม่ว่าต้องการออกจากระบบ?';
 
   @override
+  String get downloadCatalog => 'ดาวน์โหลดแคตตาล็อก';
+
+  @override
   String get shop => 'ร้านค้า';
 
   @override
@@ -462,6 +465,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get claim => 'รับ';
+
+  @override
+  String get getCoins => 'รับเหรียญ';
 
   @override
   String get intro => 'แนะนำ';
@@ -675,4 +681,475 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get unknownError => 'เกิดข้อผิดพลาดที่ไม่ทราบสาเหตุ กรุณาลองอีกครั้ง';
+
+  @override
+  String get forgotPassword => 'ลืมรหัสผ่าน?';
+
+  @override
+  String get register => 'ลงทะเบียน';
+
+  @override
+  String get createAccount => 'สร้างบัญชี';
+
+  @override
+  String get orContinueWith => 'หรือดำเนินการต่อด้วย';
+
+  @override
+  String get orRegisterWith => 'หรือลงทะเบียนด้วย';
+
+  @override
+  String get signInWithGoogle => 'เข้าสู่ระบบด้วย Google';
+
+  @override
+  String get signUpWithGoogle => 'ลงทะเบียนด้วย Google';
+
+  @override
+  String get chooseAUsername => 'เลือกชื่อผู้ใช้';
+
+  @override
+  String get createAPassword => 'สร้างรหัสผ่าน';
+
+  @override
+  String get confirmYourPassword => 'ยืนยันรหัสผ่าน';
+
+  @override
+  String get registrationSuccessfulPleaseLogin =>
+      'ลงทะเบียนสำเร็จ กรุณาเข้าสู่ระบบ';
+
+  @override
+  String get youMustAcceptTermsToContinue =>
+      'คุณต้องยอมรับเงื่อนไขเพื่อดำเนินการต่อ';
+
+  @override
+  String get passwordValidationError =>
+      'รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร, มีตัวพิมพ์เล็ก, ตัวพิมพ์ใหญ่ และตัวเลขอย่างน้อย 1 ตัว';
+
+  @override
+  String get weak => 'อ่อน';
+
+  @override
+  String get fair => 'ปานกลาง';
+
+  @override
+  String get strong => 'แข็งแรง';
+
+  @override
+  String get stepsToGoal => 'ก้าวเพื่อเป้าหมาย';
+
+  @override
+  String get availableToClaim => 'กดรับได้';
+
+  @override
+  String get coins => 'เหรียญ';
+
+  @override
+  String get wwCoins => 'WW Coins';
+
+  @override
+  String get ccCoins => 'CC Coins';
+
+  @override
+  String get caloriesLabel => 'แคลอรี่';
+
+  @override
+  String get co2eLabel => 'CO2e';
+
+  @override
+  String get campaignsHighlights => 'ไฮไลท์แคมเปญ';
+
+  @override
+  String get seeAll => 'ดูทั้งหมด';
+
+  @override
+  String get challengesHighlights => 'ไฮไลท์ท้าชิง';
+
+  @override
+  String get joinNow => 'เข้าร่วมตอนนี้';
+
+  @override
+  String get exploreThailand => 'สำรวจประเทศไทย!';
+
+  @override
+  String get discoverAmazingDestinations => 'ค้นพบจุดหมายปลายทางที่น่าสนใจ';
+
+  @override
+  String get mission => 'ภารกิจ';
+
+  @override
+  String get trip => 'ทริป';
+
+  @override
+  String get coinHistory => 'ประวัติเหรียญ';
+
+  @override
+  String get collectionBag => 'กระเป๋าสะสม';
+
+  @override
+  String get statsHistory => 'ประวัติสถิติ';
+
+  @override
+  String get coinAndStatsHistory => 'ประวัติเหรียญ และ สถิติ';
+
+  @override
+  String get transactionMintStep => 'เดินสะสม';
+
+  @override
+  String get transactionGashapon => 'ตู้กาชาปอง';
+
+  @override
+  String get transactionShop => 'ซื้อของใน Shop';
+
+  @override
+  String get transactionCampaign => 'แคมเปญ';
+
+  @override
+  String get transactionMission => 'ภารกิจ';
+
+  @override
+  String get transactionCoinList => 'รายการเหรียญ';
+
+  @override
+  String get transactionSubtitleStep => 'จากการเดิน';
+
+  @override
+  String get transactionSubtitleSuccess => 'ทำรายการสำเร็จ';
+
+  @override
+  String get unclaimedItems => 'รายการที่ยังไม่ได้เคลม';
+
+  @override
+  String get daysAgo => 'วันที่แล้ว';
+
+  @override
+  String get claimBackRate => 'สามารถเคลมย้อนหลังได้ที่อัตรา 50%';
+
+  @override
+  String get noTransactionHistory => 'ไม่พบประวัติรายการ';
+
+  @override
+  String get allPointsClaimed =>
+      'คุณได้รับคะแนนครบแล้ว! ไม่มีรายการย้อนหลังที่ต้องเคลม';
+
+  @override
+  String get reduceCarbon => 'ลดคาร์บอน';
+
+  @override
+  String get burnCalories => 'เผาผลาญแคลอรี่';
+
+  @override
+  String get week => 'สัปดาห์';
+
+  @override
+  String get month => 'เดือน';
+
+  @override
+  String get noData => 'ยังไม่มีข้อมูล';
+
+  @override
+  String get accountSettings => 'ตั้งค่าบัญชี';
+
+  @override
+  String get language => 'ภาษา';
+
+  @override
+  String get selectLanguageYouPrefer => 'เลือกภาษาที่คุณต้องการ';
+
+  @override
+  String get pushNotifications => 'แจ้งเตือนแบบ Push';
+
+  @override
+  String get receiveNotificationsAboutActivities =>
+      'รับการแจ้งเตือนเกี่ยวกับกิจกรรม';
+
+  @override
+  String get privacyAndSecurity => 'ความเป็นส่วนตัวและความปลอดภัย';
+
+  @override
+  String get locationTracking => 'ติดตามตำแหน่ง';
+
+  @override
+  String get allowAccessToYourLocationForActivities =>
+      'อนุญาตให้เข้าถึงตำแหน่งสำหรับกิจกรรม';
+
+  @override
+  String get termsAndConditionsPolicy => 'ข้อกำหนดและเงื่อนไข';
+
+  @override
+  String get privacyPolicyAndTermsOfUse =>
+      'นโยบายความเป็นส่วนตัวและข้อกำหนดการใช้งาน';
+
+  @override
+  String get termsOfService => 'ข้อกำหนดการใช้บริการ';
+
+  @override
+  String get privacyPolicy => 'นโยบายความเป็นส่วนตัว';
+
+  @override
+  String get iAgreeToThe => 'ฉันยอมรับ';
+
+  @override
+  String get andText => ' และ ';
+
+  @override
+  String get helpAndSupport => 'ความช่วยเหลือและการสนับสนุน';
+
+  @override
+  String get contactSupport => 'ติดต่อฝ่ายสนับสนุน';
+
+  @override
+  String get recommendApp => 'แนะนำแอป';
+
+  @override
+  String get dangerZone => 'โซนอันตราย';
+
+  @override
+  String get deleteAccountAndAllDataPermanently =>
+      'ลบบัญชีและข้อมูลทั้งหมดอย่างถาวร';
+
+  @override
+  String get searchByShopName => 'ค้นหาตามชื่อร้าน...';
+
+  @override
+  String get selectLocation => 'เลือกสถานที่';
+
+  @override
+  String get shopWithUs => 'ช้อปกับเรา!';
+
+  @override
+  String get specialDiscountsForMembers => 'ส่วนลดพิเศษสำหรับสมาชิก';
+
+  @override
+  String get noItemsAvailable => 'ไม่มีสินค้า';
+
+  @override
+  String stockCount(int count) {
+    return 'คงเหลือ: $count';
+  }
+
+  @override
+  String get buy => 'ซื้อ';
+
+  @override
+  String get confirmPurchase => 'ยืนยันการซื้อ';
+
+  @override
+  String get wwPrice => 'ราคา WW';
+
+  @override
+  String get ccPrice => 'ราคา CC';
+
+  @override
+  String get currentBalance => 'ยอดคงเหลือ';
+
+  @override
+  String get balanceAfterPurchase => 'ยอดคงเหลือ\nหลังซื้อ';
+
+  @override
+  String get balanceCarbonAfterPurchase => 'ยอด Carbon คงเหลือ\nหลังซื้อ';
+
+  @override
+  String get confirm => 'ยืนยัน';
+
+  @override
+  String get insufficientBalance => 'ยอดเงินไม่เพียงพอ';
+
+  @override
+  String get purchaseSuccessful => 'ซื้อสำเร็จ';
+
+  @override
+  String get purchaseComplete => 'การซื้อเสร็จสิ้น!';
+
+  @override
+  String get itemAddedSuccessfully => 'เพิ่มสินค้าของคุณเรียบร้อยแล้ว';
+
+  @override
+  String get done => 'เสร็จ';
+
+  @override
+  String get free => 'ฟรี';
+
+  @override
+  String failedToPurchaseItem(String error) {
+    return 'ไม่สามารถซื้อสินค้าได้: $error';
+  }
+
+  @override
+  String get backpack => 'กระเป๋า';
+
+  @override
+  String get backpackShopItems => 'ของที่แลกจากร้าน';
+
+  @override
+  String get backpackGashaponRewards => 'ของจากกาชาปอง';
+
+  @override
+  String get backpackSearchHint => 'คุณกำลังมองหาอะไร?';
+
+  @override
+  String get backpackHowItWorks => 'ระบบทำงานยังไง?';
+
+  @override
+  String get backpackRedeemMethod => 'วิธีรับของ';
+
+  @override
+  String get backpackShippingStatus => 'สถานะการจัดส่ง';
+
+  @override
+  String get backpackFilterAll => 'ทั้งหมด';
+
+  @override
+  String get backpackShopTab => 'ของจากร้าน';
+
+  @override
+  String get backpackGashaponTab => 'ของจากกาชา';
+
+  @override
+  String get backpackErrorLoadingItems => 'เกิดข้อผิดพลาดในการโหลดสินค้า';
+
+  @override
+  String get backpackErrorLoadingRewards => 'เกิดข้อผิดพลาดในการโหลดของรางวัล';
+
+  @override
+  String get backpackRetry => 'ลองใหม่';
+
+  @override
+  String get backpackNoItemsFound => 'ไม่พบสินค้า';
+
+  @override
+  String get backpackNoRewardsFound => 'ไม่พบของรางวัล';
+
+  @override
+  String get backpackStatusRedeemed => 'รับของแล้ว';
+
+  @override
+  String get backpackStatusReadyToRedeem => 'พร้อมรับของ';
+
+  @override
+  String get backpackDeliveryShipping => 'จัดส่งถึงที่';
+
+  @override
+  String get backpackDeliveryPickup => 'รับที่จุดแลก';
+
+  @override
+  String backpackPurchasedAt(String date) {
+    return 'แลกเมื่อ: $date';
+  }
+
+  @override
+  String backpackPickupLocation(String location) {
+    return 'จุดรับของ: $location';
+  }
+
+  @override
+  String backpackRedeemedAt(String date) {
+    return 'รับของแล้วเมื่อ $date';
+  }
+
+  @override
+  String get backpackRedeemedLabel => 'รับของแล้ว';
+
+  @override
+  String backpackTrackingNo(String trackingNumber) {
+    return 'Tracking No. $trackingNumber';
+  }
+
+  @override
+  String get backpackEnterAddress => 'กรอกที่อยู่จัดส่ง';
+
+  @override
+  String get backpackRequestToShip => 'ขอจัดส่งของรางวัล';
+
+  @override
+  String get backpackSelfRedeem => 'รับของด้วยตัวเอง';
+
+  @override
+  String get backpackShowQrCode => 'แสดง QR Code รับของ';
+
+  @override
+  String get backpackRedeemCode => 'รหัสรับของ';
+
+  @override
+  String get backpackEnterAddressTitle => 'กรุณากรอกที่อยู่';
+
+  @override
+  String get backpackEnterAddressContent =>
+      'กรุณากรอกที่อยู่จัดส่งก่อนขอจัดส่งของรางวัล';
+
+  @override
+  String get backpackEnterAddressButton => 'กรอกที่อยู่';
+
+  @override
+  String get backpackCancel => 'ยกเลิก';
+
+  @override
+  String get backpackConfirmShipping => 'ยืนยันการจัดส่ง';
+
+  @override
+  String get backpackConfirmShippingContent =>
+      'คุณต้องการขอจัดส่งของรางวัลนี้ใช่หรือไม่?';
+
+  @override
+  String get backpackConfirm => 'ยืนยัน';
+
+  @override
+  String get backpackShippingSuccess => 'ขอจัดส่งสำเร็จ';
+
+  @override
+  String get backpackConfirmRedeem => 'ยืนยันการรับของ';
+
+  @override
+  String get backpackRedeemConditionWarning =>
+      'กรุณาอ่านเงื่อนไขการรับของก่อนดำเนินการ';
+
+  @override
+  String get backpackBackToList => 'กลับหน้ารายการ';
+
+  @override
+  String get backpackUnknownLocation => 'ไม่ระบุสถานที่';
+
+  @override
+  String get backpackShowQrCodeInstruction =>
+      'แสดง QR Code นี้ให้พนักงานเพื่อรับของที่';
+
+  @override
+  String get backpackClose => 'ปิด';
+
+  @override
+  String get backpackFailedToGenerateQr => 'ไม่สามารถสร้าง QR Code ได้';
+
+  @override
+  String get backpackNotAvailable => 'N/A';
+
+  @override
+  String get shippingStatusWaiting => 'รอดำเนินการจัดส่ง';
+
+  @override
+  String get shippingStatusInProgress => 'กำลังจัดส่ง';
+
+  @override
+  String get shippingStatusCompleted => 'จัดส่งสำเร็จ';
+
+  @override
+  String get shippingStatusRequested => 'ขอจัดส่งแล้ว';
+
+  @override
+  String get redeemMethodSelf => 'รับของด้วยตัวเอง';
+
+  @override
+  String get redeemMethodStaff => 'รับของที่พนักงาน';
+
+  @override
+  String get redeemMethodShippable => 'สินค้าจัดส่ง';
+
+  @override
+  String get redeemMethodUnredeemable => 'ไม่สามารถรับได้';
+
+  @override
+  String get saveFile => 'บันทึกไฟล์';
+
+  @override
+  String get fileSavedSuccessfully => 'บันทึกไฟล์ไปที่ดาวน์โหลดแล้ว';
+
+  @override
+  String get failedToSaveFile => 'บันทึกไฟล์ไม่สำเร็จ';
 }

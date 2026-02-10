@@ -492,9 +492,9 @@
   "@missedADayClaimPastPoints": {
     "description": "Missed points message"
   },
-  "claimMissedPoints": "รับคะแนนที่พลาด",
-  "@claimMissedPoints": {
-    "description": "Claim missed points button"
+  "claimMissed": "รับย้อนหลัง",
+  "@claimMissed": {
+    "description": "Claim missed button"
   },
   "dailyCarbonReduction": "การลดคาร์บอนรายวัน (g)",
   "@dailyCarbonReduction": {
@@ -592,6 +592,10 @@
   "@logoutConfirmation": {
     "description": "Logout confirmation message"
   },
+  "downloadCatalog": "ดาวน์โหลดแคตตาล็อก",
+  "@downloadCatalog": {
+    "description": "Download catalog button label"
+  },
   "shop": "ร้านค้า",
   "@shop": {
     "description": "Shop page title"
@@ -611,6 +615,10 @@
   "claim": "รับ",
   "@claim": {
     "description": "Claim button text"
+  },
+  "getCoins": "รับเหรียญ",
+  "@getCoins": {
+    "description": "Get coins button text"
   },
   "intro": "แนะนำ",
   "@intro": {
@@ -901,5 +909,476 @@
   "unknownError": "เกิดข้อผิดพลาดที่ไม่ทราบสาเหตุ กรุณาลองอีกครั้ง",
   "@unknownError": {
     "description": "Unknown error message"
-  }
+  },
+  "forgotPassword": "ลืมรหัสผ่าน?",
+  "@forgotPassword": {
+    "description": "Forgot password link text"
+  },
+  "register": "ลงทะเบียน",
+  "@register": {
+    "description": "Register text"
+  },
+  "createAccount": "สร้างบัญชี",
+  "@createAccount": {
+    "description": "Create Account button text"
+  },
+  "orContinueWith": "หรือดำเนินการต่อด้วย",
+  "@orContinueWith": {
+    "description": "Text between divider for login"
+  },
+  "orRegisterWith": "หรือลงทะเบียนด้วย",
+  "@orRegisterWith": {
+    "description": "Text between divider for register"
+  },
+  "signInWithGoogle": "เข้าสู่ระบบด้วย Google",
+  "@signInWithGoogle": {
+    "description": "Google sign in button"
+  },
+  "signUpWithGoogle": "ลงทะเบียนด้วย Google",
+  "@signUpWithGoogle": {
+    "description": "Google sign up button"
+  },
+  "chooseAUsername": "เลือกชื่อผู้ใช้",
+  "@chooseAUsername": {
+    "description": "Hint for username registration"
+  },
+  "createAPassword": "สร้างรหัสผ่าน",
+  "@createAPassword": {
+    "description": "Hint for password registration"
+  },
+  "confirmYourPassword": "ยืนยันรหัสผ่าน",
+  "@confirmYourPassword": {
+    "description": "Hint for confirm password"
+  },
+  "registrationSuccessfulPleaseLogin": "ลงทะเบียนสำเร็จ กรุณาเข้าสู่ระบบ",
+  "@registrationSuccessfulPleaseLogin": {
+    "description": "Success message after registration"
+  },
+  "youMustAcceptTermsToContinue": "คุณต้องยอมรับเงื่อนไขเพื่อดำเนินการต่อ",
+  "@youMustAcceptTermsToContinue": {
+    "description": "Validation error for terms"
+  },
+  "passwordValidationError": "รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร, มีตัวพิมพ์เล็ก, ตัวพิมพ์ใหญ่ และตัวเลขอย่างน้อย 1 ตัว",
+  "@passwordValidationError": {
+    "description": "Password validation error"
+  },
+  "weak": "อ่อน",
+  "@weak": {
+    "description": "Password strength weak"
+  },
+  "fair": "ปานกลาง",
+  "@fair": {
+    "description": "Password strength fair"
+  },
+  "strong": "แข็งแรง",
+  "@strong": {
+    "description": "Password strength strong"
+  },
+  "stepsToGoal": "ก้าวเพื่อเป้าหมาย",
+  "@stepsToGoal": {
+    "description": "Steps to goal text"
+  },
+  "availableToClaim": "กดรับได้",
+  "@availableToClaim": {
+    "description": "Available to claim label"
+  },
+  "coins": "เหรียญ",
+  "@coins": {
+    "description": "Generic coins label"
+  },
+  "wwCoins": "WW Coins",
+  "@wwCoins": {
+    "description": "WW coins label"
+  },
+  "ccCoins": "CC Coins",
+  "@ccCoins": {
+    "description": "CC coins label"
+  },
+  "caloriesLabel": "แคลอรี่",
+  "@caloriesLabel": {
+    "description": "Calories label"
+  },
+  "co2eLabel": "CO2e",
+  "@co2eLabel": {
+    "description": "CO2e emissions label"
+  },
+  "campaignsHighlights": "ไฮไลท์แคมเปญ",
+  "@campaignsHighlights": {
+    "description": "Campaign highlights section title"
+  },
+  "seeAll": "ดูทั้งหมด",
+  "@seeAll": {
+    "description": "See all link text"
+  },
+  "challengesHighlights": "ไฮไลท์ท้าชิง",
+  "@challengesHighlights": {
+    "description": "Challenge highlights section title"
+  },
+  "joinNow": "เข้าร่วมตอนนี้",
+  "@joinNow": {
+    "description": "Join now button text"
+  },
+  "exploreThailand": "สำรวจประเทศไทย!",
+  "@exploreThailand": {
+    "description": "Banner title for exploring Thailand"
+  },
+  "discoverAmazingDestinations": "ค้นพบจุดหมายปลายทางที่น่าสนใจ",
+  "@discoverAmazingDestinations": {
+    "description": "Banner subtitle"
+  },
+  "mission": "ภารกิจ",
+  "@mission": {
+    "description": "Label for mission activity type"
+  },
+  "trip": "ทริป",
+  "@trip": {
+    "description": "Label for trip activity type"
+  },
+  "coinHistory": "ประวัติเหรียญ",
+  "@coinHistory": {
+    "description": "Coin history tab label"
+  },
+  "collectionBag": "กระเป๋าสะสม",
+  "@collectionBag": {
+    "description": "Collection bag menu option"
+  },
+  "statsHistory": "ประวัติสถิติ",
+  "@statsHistory": {
+    "description": "Stats history tab label"
+  },
+  "coinAndStatsHistory": "ประวัติเหรียญ และ สถิติ",
+  "@coinAndStatsHistory": {
+    "description": "Page title for coin and stats history"
+  },
+  "transactionMintStep": "เดินสะสม",
+  "@transactionMintStep": {
+    "description": "Transaction title for mint step"
+  },
+  "transactionGashapon": "ตู้กาชาปอง",
+  "@transactionGashapon": {
+    "description": "Transaction title for gashapon purchase"
+  },
+  "transactionShop": "ซื้อของใน Shop",
+  "@transactionShop": {
+    "description": "Transaction title for shop purchase"
+  },
+  "transactionCampaign": "แคมเปญ",
+  "@transactionCampaign": {
+    "description": "Transaction title for campaign reward"
+  },
+  "transactionMission": "ภารกิจ",
+  "@transactionMission": {
+    "description": "Transaction title for mission reward"
+  },
+  "transactionCoinList": "รายการเหรียญ",
+  "@transactionCoinList": {
+    "description": "Default transaction title"
+  },
+  "transactionSubtitleStep": "จากการเดิน",
+  "@transactionSubtitleStep": {
+    "description": "Subtitle for walking transactions"
+  },
+  "transactionSubtitleSuccess": "ทำรายการสำเร็จ",
+  "@transactionSubtitleSuccess": {
+    "description": "Generic success subtitle"
+  },
+  "unclaimedItems": "รายการที่ยังไม่ได้เคลม",
+  "@unclaimedItems": {
+    "description": "Header for unclaimed items section"
+  },
+  "daysAgo": "วันที่แล้ว",
+  "@daysAgo": {
+    "description": "Suffix for days ago"
+  },
+  "claimBackRate": "สามารถเคลมย้อนหลังได้ที่อัตรา 50%",
+  "@claimBackRate": {
+    "description": "Explanation for claiming past items"
+  },
+  "noTransactionHistory": "ไม่พบประวัติรายการ",
+  "@noTransactionHistory": {
+    "description": "Empty state for transaction history"
+  },
+  "allPointsClaimed": "คุณได้รับคะแนนครบแล้ว! ไม่มีรายการย้อนหลังที่ต้องเคลม",
+  "@allPointsClaimed": {
+    "description": "Message when all past points have been claimed"
+  },
+
+  "reduceCarbon": "ลดคาร์บอน",
+  "@reduceCarbon": {
+    "description": "Reduce Carbon stat type"
+  },
+  "burnCalories": "เผาผลาญแคลอรี่",
+  "@burnCalories": {
+    "description": "Burn Calories stat type"
+  },
+  "week": "สัปดาห์",
+  "@week": {
+    "description": "Week time period"
+  },
+  "month": "เดือน",
+  "@month": {
+    "description": "Month time period"
+  },
+  "noData": "ยังไม่มีข้อมูล",
+  "@noData": {
+    "description": "Empty state text when no data is available"
+  },
+
+  "accountSettings": "ตั้งค่าบัญชี",
+  "@accountSettings": {
+    "description": "Account settings section header"
+  },
+  "language": "ภาษา",
+  "@language": {
+    "description": "Language setting label"
+  },
+  "selectLanguageYouPrefer": "เลือกภาษาที่คุณต้องการ",
+  "@selectLanguageYouPrefer": {
+    "description": "Language setting description"
+  },
+  "pushNotifications": "แจ้งเตือนแบบ Push",
+  "@pushNotifications": {
+    "description": "Push notifications setting label"
+  },
+  "receiveNotificationsAboutActivities": "รับการแจ้งเตือนเกี่ยวกับกิจกรรม",
+  "@receiveNotificationsAboutActivities": {
+    "description": "Push notifications description"
+  },
+  "privacyAndSecurity": "ความเป็นส่วนตัวและความปลอดภัย",
+  "@privacyAndSecurity": {
+    "description": "Privacy and security section header"
+  },
+  "locationTracking": "ติดตามตำแหน่ง",
+  "@locationTracking": {
+    "description": "Location tracking setting label"
+  },
+  "allowAccessToYourLocationForActivities": "อนุญาตให้เข้าถึงตำแหน่งสำหรับกิจกรรม",
+  "@allowAccessToYourLocationForActivities": {
+    "description": "Location tracking description"
+  },
+  "termsAndConditionsPolicy": "ข้อกำหนดและเงื่อนไข",
+  "@termsAndConditionsPolicy": {
+    "description": "Terms and conditions setting label"
+  },
+  "privacyPolicyAndTermsOfUse": "นโยบายความเป็นส่วนตัวและข้อกำหนดการใช้งาน",
+  "@privacyPolicyAndTermsOfUse": {
+    "description": "Terms and conditions description"
+  },
+  "termsOfService": "ข้อกำหนดการใช้บริการ",
+  "@termsOfService": {
+    "description": "Terms of service label"
+  },
+  "privacyPolicy": "นโยบายความเป็นส่วนตัว",
+  "@privacyPolicy": {
+    "description": "Privacy policy label"
+  },
+  "iAgreeToThe": "ฉันยอมรับ",
+  "@iAgreeToThe": {
+    "description": "Prefix text for terms agreement checkbox"
+  },
+  "andText": " และ ",
+  "@andText": {
+    "description": "Conjunction and"
+  },
+  "helpAndSupport": "ความช่วยเหลือและการสนับสนุน",
+  "@helpAndSupport": {
+    "description": "Help and support section header"
+  },
+  "contactSupport": "ติดต่อฝ่ายสนับสนุน",
+  "@contactSupport": {
+    "description": "Contact support setting label"
+  },
+  "recommendApp": "แนะนำแอป",
+  "@recommendApp": {
+    "description": "Recommend app setting label"
+  },
+  "dangerZone": "โซนอันตราย",
+  "@dangerZone": {
+    "description": "Danger zone section header"
+  },
+  "deleteAccountAndAllDataPermanently": "ลบบัญชีและข้อมูลทั้งหมดอย่างถาวร",
+  "@deleteAccountAndAllDataPermanently": {
+    "description": "Delete account description"
+  },
+
+  "searchByShopName": "ค้นหาตามชื่อร้าน...",
+  "@searchByShopName": {
+    "description": "Shop search placeholder"
+  },
+  "selectLocation": "เลือกสถานที่",
+  "@selectLocation": {
+    "description": "Location selector placeholder"
+  },
+  "shopWithUs": "ช้อปกับเรา!",
+  "@shopWithUs": {
+    "description": "Shop promo banner title"
+  },
+  "specialDiscountsForMembers": "ส่วนลดพิเศษสำหรับสมาชิก",
+  "@specialDiscountsForMembers": {
+    "description": "Shop promo banner subtitle"
+  },
+  "noItemsAvailable": "ไม่มีสินค้า",
+  "@noItemsAvailable": {
+    "description": "Empty state for shop items"
+  },
+  "stockCount": "คงเหลือ: {count}",
+  "@stockCount": {
+    "description": "Stock count label",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "buy": "ซื้อ",
+  "@buy": {
+    "description": "Buy button text"
+  },
+  "confirmPurchase": "ยืนยันการซื้อ",
+  "@confirmPurchase": {
+    "description": "Purchase confirmation dialog title"
+  },
+  "wwPrice": "ราคา WW",
+  "@wwPrice": {
+    "description": "WW price label"
+  },
+  "ccPrice": "ราคา CC",
+  "@ccPrice": {
+    "description": "CC price label"
+  },
+  "currentBalance": "ยอดคงเหลือ",
+  "@currentBalance": {
+    "description": "Current balance label"
+  },
+  "balanceAfterPurchase": "ยอดคงเหลือ\nหลังซื้อ",
+  "@balanceAfterPurchase": {
+    "description": "Balance after purchase label"
+  },
+  "balanceCarbonAfterPurchase": "ยอด Carbon คงเหลือ\nหลังซื้อ",
+  "@balanceCarbonAfterPurchase": {
+    "description": "Carbon balance after purchase label"
+  },
+  "confirm": "ยืนยัน",
+  "@confirm": {
+    "description": "Confirm button text"
+  },
+  "insufficientBalance": "ยอดเงินไม่เพียงพอ",
+  "@insufficientBalance": {
+    "description": "Insufficient balance error message"
+  },
+  "purchaseSuccessful": "ซื้อสำเร็จ",
+  "@purchaseSuccessful": {
+    "description": "Purchase success dialog title"
+  },
+  "purchaseComplete": "การซื้อเสร็จสิ้น!",
+  "@purchaseComplete": {
+    "description": "Purchase complete message"
+  },
+  "itemAddedSuccessfully": "เพิ่มสินค้าของคุณเรียบร้อยแล้ว",
+  "@itemAddedSuccessfully": {
+    "description": "Item added success message"
+  },
+  "done": "เสร็จ",
+  "@done": {
+    "description": "Done button text"
+  },
+  "free": "ฟรี",
+  "@free": {
+    "description": "Free price label"
+  },
+  "failedToPurchaseItem": "ไม่สามารถซื้อสินค้าได้: {error}",
+  "@failedToPurchaseItem": {
+    "description": "Purchase error message",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Network error"
+      }
+    }
+  },
+  "backpack": "กระเป๋า",
+  "backpackShopItems": "ของที่แลกจากร้าน",
+  "backpackGashaponRewards": "ของจากกาชาปอง",
+  "backpackSearchHint": "คุณกำลังมองหาอะไร?",
+  "backpackHowItWorks": "ระบบทำงานยังไง?",
+  "backpackRedeemMethod": "วิธีรับของ",
+  "backpackShippingStatus": "สถานะการจัดส่ง",
+  "backpackFilterAll": "ทั้งหมด",
+  "backpackShopTab": "ของจากร้าน",
+  "backpackGashaponTab": "ของจากกาชา",
+  "backpackErrorLoadingItems": "เกิดข้อผิดพลาดในการโหลดสินค้า",
+  "backpackErrorLoadingRewards": "เกิดข้อผิดพลาดในการโหลดของรางวัล",
+  "backpackRetry": "ลองใหม่",
+  "backpackNoItemsFound": "ไม่พบสินค้า",
+  "backpackNoRewardsFound": "ไม่พบของรางวัล",
+  "backpackStatusRedeemed": "รับของแล้ว",
+  "backpackStatusReadyToRedeem": "พร้อมรับของ",
+  "backpackDeliveryShipping": "จัดส่งถึงที่",
+  "backpackDeliveryPickup": "รับที่จุดแลก",
+  "backpackPurchasedAt": "แลกเมื่อ: {date}",
+  "@backpackPurchasedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backpackPickupLocation": "จุดรับของ: {location}",
+  "@backpackPickupLocation": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "backpackRedeemedAt": "รับของแล้วเมื่อ {date}",
+  "@backpackRedeemedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backpackRedeemedLabel": "รับของแล้ว",
+  "backpackTrackingNo": "Tracking No. {trackingNumber}",
+  "@backpackTrackingNo": {
+    "placeholders": {
+      "trackingNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "backpackEnterAddress": "กรอกที่อยู่จัดส่ง",
+  "backpackRequestToShip": "ขอจัดส่งของรางวัล",
+  "backpackSelfRedeem": "รับของด้วยตัวเอง",
+  "backpackShowQrCode": "แสดง QR Code รับของ",
+  "backpackRedeemCode": "รหัสรับของ",
+  "backpackEnterAddressTitle": "กรุณากรอกที่อยู่",
+  "backpackEnterAddressContent": "กรุณากรอกที่อยู่จัดส่งก่อนขอจัดส่งของรางวัล",
+  "backpackEnterAddressButton": "กรอกที่อยู่",
+  "backpackCancel": "ยกเลิก",
+  "backpackConfirmShipping": "ยืนยันการจัดส่ง",
+  "backpackConfirmShippingContent": "คุณต้องการขอจัดส่งของรางวัลนี้ใช่หรือไม่?",
+  "backpackConfirm": "ยืนยัน",
+  "backpackShippingSuccess": "ขอจัดส่งสำเร็จ",
+  "backpackConfirmRedeem": "ยืนยันการรับของ",
+  "backpackRedeemConditionWarning": "กรุณาอ่านเงื่อนไขการรับของก่อนดำเนินการ",
+  "backpackBackToList": "กลับหน้ารายการ",
+  "backpackUnknownLocation": "ไม่ระบุสถานที่",
+  "backpackShowQrCodeInstruction": "แสดง QR Code นี้ให้พนักงานเพื่อรับของที่",
+  "backpackClose": "ปิด",
+  "backpackFailedToGenerateQr": "ไม่สามารถสร้าง QR Code ได้",
+  "backpackNotAvailable": "N/A",
+  "shippingStatusWaiting": "รอดำเนินการจัดส่ง",
+  "shippingStatusInProgress": "กำลังจัดส่ง",
+  "shippingStatusCompleted": "จัดส่งสำเร็จ",
+  "shippingStatusRequested": "ขอจัดส่งแล้ว",
+  "redeemMethodSelf": "รับของด้วยตัวเอง",
+  "redeemMethodStaff": "รับของที่พนักงาน",
+  "redeemMethodShippable": "สินค้าจัดส่ง",
+  "redeemMethodUnredeemable": "ไม่สามารถรับได้",
+  "saveFile": "บันทึกไฟล์",
+  "fileSavedSuccessfully": "บันทึกไฟล์ไปที่ดาวน์โหลดแล้ว",
+  "failedToSaveFile": "บันทึกไฟล์ไม่สำเร็จ"
 }

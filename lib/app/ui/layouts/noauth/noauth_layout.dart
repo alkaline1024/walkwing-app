@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:walkwing/app/ui/theme/new_theme.dart';
 
 export 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -13,19 +14,12 @@ class NoauthLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          title,
-          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.w600,
-                color: Theme.of(context).colorScheme.primary,
-              ),
-        ),
-        centerTitle: true,
-        elevation: 0,
+    return Theme(
+      data: WalkWingTheme.darkTheme,
+      child: Scaffold(
+        appBar: null,
+        body: child,
       ),
-      body: child,
     );
   }
 }

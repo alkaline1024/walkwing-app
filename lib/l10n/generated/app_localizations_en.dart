@@ -380,7 +380,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get missedADayClaimPastPoints => 'Missed a day? Claim past points';
 
   @override
-  String get claimMissedPoints => 'Claim Missed Points';
+  String get claimMissed => 'Claim Missed';
 
   @override
   String get dailyCarbonReduction => 'Daily Carbon Reduction (g)';
@@ -456,6 +456,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logoutConfirmation => 'Are you sure you want to logout?';
 
   @override
+  String get downloadCatalog => 'Download Catalog';
+
+  @override
   String get shop => 'Shop';
 
   @override
@@ -472,6 +475,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get claim => 'Claim';
+
+  @override
+  String get getCoins => 'Get Coins';
 
   @override
   String get intro => 'Intro';
@@ -689,4 +695,473 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unknownError => 'An unknown error occurred, please try again';
+
+  @override
+  String get forgotPassword => 'Forgot Password?';
+
+  @override
+  String get register => 'Register';
+
+  @override
+  String get createAccount => 'Create Account';
+
+  @override
+  String get orContinueWith => 'Or continue with';
+
+  @override
+  String get orRegisterWith => 'Or register with';
+
+  @override
+  String get signInWithGoogle => 'Sign in with Google';
+
+  @override
+  String get signUpWithGoogle => 'Sign up with Google';
+
+  @override
+  String get chooseAUsername => 'Choose a username';
+
+  @override
+  String get createAPassword => 'Create a password';
+
+  @override
+  String get confirmYourPassword => 'Confirm your password';
+
+  @override
+  String get registrationSuccessfulPleaseLogin =>
+      'Registration successful. Please login.';
+
+  @override
+  String get youMustAcceptTermsToContinue =>
+      'You must accept terms to continue';
+
+  @override
+  String get passwordValidationError =>
+      'Password must be at least 8 characters and contain at least one lowercase letter, one uppercase letter, and one number';
+
+  @override
+  String get weak => 'Weak';
+
+  @override
+  String get fair => 'Fair';
+
+  @override
+  String get strong => 'Strong';
+
+  @override
+  String get stepsToGoal => 'steps to goal';
+
+  @override
+  String get availableToClaim => 'Available to Claim';
+
+  @override
+  String get coins => 'Coins';
+
+  @override
+  String get wwCoins => 'WW Coins';
+
+  @override
+  String get ccCoins => 'CC Coins';
+
+  @override
+  String get caloriesLabel => 'Calories';
+
+  @override
+  String get co2eLabel => 'CO2e';
+
+  @override
+  String get campaignsHighlights => 'Campaign Highlights';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String get challengesHighlights => 'Challenge Highlights';
+
+  @override
+  String get joinNow => 'Join now';
+
+  @override
+  String get exploreThailand => 'Explore Thailand!';
+
+  @override
+  String get discoverAmazingDestinations => 'Discover amazing destinations';
+
+  @override
+  String get mission => 'Mission';
+
+  @override
+  String get trip => 'Trip';
+
+  @override
+  String get coinHistory => 'Coin History';
+
+  @override
+  String get collectionBag => 'Collection Bag';
+
+  @override
+  String get statsHistory => 'Stats History';
+
+  @override
+  String get coinAndStatsHistory => 'Coin History & Stats';
+
+  @override
+  String get transactionMintStep => 'Walking';
+
+  @override
+  String get transactionGashapon => 'Gashapon';
+
+  @override
+  String get transactionShop => 'Shop Purchase';
+
+  @override
+  String get transactionCampaign => 'Campaign';
+
+  @override
+  String get transactionMission => 'Mission';
+
+  @override
+  String get transactionCoinList => 'Coin Transaction';
+
+  @override
+  String get transactionSubtitleStep => 'From walking';
+
+  @override
+  String get transactionSubtitleSuccess => 'Transaction successful';
+
+  @override
+  String get unclaimedItems => 'Unclaimed Items';
+
+  @override
+  String get daysAgo => 'days ago';
+
+  @override
+  String get claimBackRate => 'Claim back at 50% rate';
+
+  @override
+  String get noTransactionHistory => 'No transaction history found';
+
+  @override
+  String get allPointsClaimed => 'All points claimed! No past items to claim.';
+
+  @override
+  String get reduceCarbon => 'Reduce Carbon';
+
+  @override
+  String get burnCalories => 'Burn Calories';
+
+  @override
+  String get week => 'Week';
+
+  @override
+  String get month => 'Month';
+
+  @override
+  String get noData => 'No Data';
+
+  @override
+  String get accountSettings => 'Account Settings';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get selectLanguageYouPrefer => 'Select the language you prefer';
+
+  @override
+  String get pushNotifications => 'Push Notifications';
+
+  @override
+  String get receiveNotificationsAboutActivities =>
+      'Receive notifications about activities';
+
+  @override
+  String get privacyAndSecurity => 'Privacy and Security';
+
+  @override
+  String get locationTracking => 'Location Tracking';
+
+  @override
+  String get allowAccessToYourLocationForActivities =>
+      'Allow access to your location for activities';
+
+  @override
+  String get termsAndConditionsPolicy => 'Terms and Conditions';
+
+  @override
+  String get privacyPolicyAndTermsOfUse => 'Privacy policy and terms of use';
+
+  @override
+  String get termsOfService => 'Terms of Service';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get iAgreeToThe => 'I agree to the ';
+
+  @override
+  String get andText => ' and ';
+
+  @override
+  String get helpAndSupport => 'Help and Support';
+
+  @override
+  String get contactSupport => 'Contact Support';
+
+  @override
+  String get recommendApp => 'Recommend App';
+
+  @override
+  String get dangerZone => 'Danger Zone';
+
+  @override
+  String get deleteAccountAndAllDataPermanently =>
+      'Delete account and all data permanently';
+
+  @override
+  String get searchByShopName => 'Search by shop name...';
+
+  @override
+  String get selectLocation => 'Select location';
+
+  @override
+  String get shopWithUs => 'Shop with Us!';
+
+  @override
+  String get specialDiscountsForMembers => 'Special discounts for members';
+
+  @override
+  String get noItemsAvailable => 'No items available';
+
+  @override
+  String stockCount(int count) {
+    return 'Stock: $count';
+  }
+
+  @override
+  String get buy => 'Buy';
+
+  @override
+  String get confirmPurchase => 'Confirm Purchase';
+
+  @override
+  String get wwPrice => 'WW Price';
+
+  @override
+  String get ccPrice => 'CC Price';
+
+  @override
+  String get currentBalance => 'Current Balance';
+
+  @override
+  String get balanceAfterPurchase => 'Balance After\nPurchase';
+
+  @override
+  String get balanceCarbonAfterPurchase => 'Balance Carbon After\nPurchase';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get insufficientBalance => 'Insufficient balance';
+
+  @override
+  String get purchaseSuccessful => 'Purchase Successful';
+
+  @override
+  String get purchaseComplete => 'Purchase Complete!';
+
+  @override
+  String get itemAddedSuccessfully => 'Your item has been added successfully';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get free => 'FREE';
+
+  @override
+  String failedToPurchaseItem(String error) {
+    return 'Failed to purchase item: $error';
+  }
+
+  @override
+  String get backpack => 'Backpack';
+
+  @override
+  String get backpackShopItems => 'Shop Items';
+
+  @override
+  String get backpackGashaponRewards => 'Gashapon Rewards';
+
+  @override
+  String get backpackSearchHint => 'What are you looking for?';
+
+  @override
+  String get backpackHowItWorks => 'How does this work?';
+
+  @override
+  String get backpackRedeemMethod => 'Redeem Method';
+
+  @override
+  String get backpackShippingStatus => 'Shipping Status';
+
+  @override
+  String get backpackFilterAll => 'All';
+
+  @override
+  String get backpackShopTab => 'Shop Items';
+
+  @override
+  String get backpackGashaponTab => 'Gashapon';
+
+  @override
+  String get backpackErrorLoadingItems => 'Error loading items';
+
+  @override
+  String get backpackErrorLoadingRewards => 'Error loading rewards';
+
+  @override
+  String get backpackRetry => 'Retry';
+
+  @override
+  String get backpackNoItemsFound => 'No items found';
+
+  @override
+  String get backpackNoRewardsFound => 'No rewards found';
+
+  @override
+  String get backpackStatusRedeemed => 'Redeemed';
+
+  @override
+  String get backpackStatusReadyToRedeem => 'Ready to Redeem';
+
+  @override
+  String get backpackDeliveryShipping => 'Shipping';
+
+  @override
+  String get backpackDeliveryPickup => 'Pickup at location';
+
+  @override
+  String backpackPurchasedAt(String date) {
+    return 'Purchased: $date';
+  }
+
+  @override
+  String backpackPickupLocation(String location) {
+    return 'Pickup: $location';
+  }
+
+  @override
+  String backpackRedeemedAt(String date) {
+    return 'Redeemed at $date';
+  }
+
+  @override
+  String get backpackRedeemedLabel => 'Redeemed';
+
+  @override
+  String backpackTrackingNo(String trackingNumber) {
+    return 'Tracking No. $trackingNumber';
+  }
+
+  @override
+  String get backpackEnterAddress => 'Enter shipping address';
+
+  @override
+  String get backpackRequestToShip => 'Request to ship reward';
+
+  @override
+  String get backpackSelfRedeem => 'Redeem by yourself';
+
+  @override
+  String get backpackShowQrCode => 'Show QR Code to redeem';
+
+  @override
+  String get backpackRedeemCode => 'Redeem Code';
+
+  @override
+  String get backpackEnterAddressTitle => 'Please enter address';
+
+  @override
+  String get backpackEnterAddressContent =>
+      'Please enter your shipping address before requesting to ship the reward';
+
+  @override
+  String get backpackEnterAddressButton => 'Enter Address';
+
+  @override
+  String get backpackCancel => 'Cancel';
+
+  @override
+  String get backpackConfirmShipping => 'Confirm Shipping';
+
+  @override
+  String get backpackConfirmShippingContent =>
+      'Do you want to request shipping for this reward?';
+
+  @override
+  String get backpackConfirm => 'Confirm';
+
+  @override
+  String get backpackShippingSuccess => 'Shipping request successful';
+
+  @override
+  String get backpackConfirmRedeem => 'Confirm Redemption';
+
+  @override
+  String get backpackRedeemConditionWarning =>
+      'Please read the redemption conditions before proceeding.';
+
+  @override
+  String get backpackBackToList => 'Back to list';
+
+  @override
+  String get backpackUnknownLocation => 'Unknown location';
+
+  @override
+  String get backpackShowQrCodeInstruction =>
+      'Show this QR code to staff to redeem your reward at';
+
+  @override
+  String get backpackClose => 'Close';
+
+  @override
+  String get backpackFailedToGenerateQr => 'Failed to generate QR code';
+
+  @override
+  String get backpackNotAvailable => 'N/A';
+
+  @override
+  String get shippingStatusWaiting => 'Waiting for request to ship';
+
+  @override
+  String get shippingStatusInProgress => 'Shipping In Progress';
+
+  @override
+  String get shippingStatusCompleted => 'Shipping Completed';
+
+  @override
+  String get shippingStatusRequested => 'Shipping Requested';
+
+  @override
+  String get redeemMethodSelf => 'Redeem by yourself';
+
+  @override
+  String get redeemMethodStaff => 'Redeem by staff';
+
+  @override
+  String get redeemMethodShippable => 'Shippable Items';
+
+  @override
+  String get redeemMethodUnredeemable => 'Unredeemable';
+
+  @override
+  String get saveFile => 'Save File';
+
+  @override
+  String get fileSavedSuccessfully => 'File saved to Downloads';
+
+  @override
+  String get failedToSaveFile => 'Failed to save file';
 }

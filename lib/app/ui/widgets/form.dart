@@ -4,7 +4,7 @@ import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:walkwing/app/ui/theme/colors.dart';
+import 'package:walkwing/app/ui/widgets/password_strength_bar.dart';
 import 'package:walkwing/l10n/l10n.dart';
 
 class AppTextFormField extends StatelessWidget {
@@ -25,6 +25,7 @@ class AppTextFormField extends StatelessWidget {
     this.controller,
     this.autovalidateMode,
     this.initialValue,
+    this.autofocus = true,
     super.key,
   });
 
@@ -45,9 +46,11 @@ class AppTextFormField extends StatelessWidget {
   final TextEditingController? controller;
   final AutovalidateMode? autovalidateMode;
   final String? initialValue;
+  final bool autofocus;
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -57,25 +60,29 @@ class AppTextFormField extends StatelessWidget {
             Text(label.capitalizeFirst!),
             if (required)
               Text(context.l10n.requiredFieldMarker,
-                  style: const TextStyle(color: Colors.red))
+                  style: TextStyle(color: theme.textTheme.labelMedium?.color ?? Colors.red))
             else
               const SizedBox(),
           ],
         ),
+        const SizedBox(height: 8),
         FormBuilderTextField(
           key: fieldKey,
           name: name,
-          autofocus: true,
+          autofocus: autofocus,
           obscureText: obscureText,
-          style: const TextStyle(color: Colors.black, height: 2),
+          style: TextStyle(
+            color: theme.textTheme.bodyMedium?.color ?? Colors.black,
+            height: theme.textTheme.bodyMedium?.height ?? 2.0,
+          ),
           decoration: InputDecoration(
             hintText: hintText,
-            fillColor: Colors.white,
-            filled: true,
+            fillColor: theme.inputDecorationTheme.fillColor ?? Colors.white,
+            filled: theme.inputDecorationTheme.filled,
             errorMaxLines: 3,
             prefixIcon: prefixIcon,
             suffixIcon: suffixIcon,
-          ),
+          ).applyDefaults(theme.inputDecorationTheme),
           onChanged: onChanged,
           onSaved: onSaved,
           readOnly: readOnly,
@@ -101,21 +108,27 @@ class AppPasswordFormField extends StatefulWidget {
     this.onSaved,
     this.required = false,
     this.hintText,
+    this.prefixIcon,
     this.additionalValidators,
     this.autovalidateMode,
     this.initialValue,
+    this.autofocus = false,
+    this.showStrengthMeter = false,
     super.key,
   });
 
   final String name;
   final String label;
   final String? hintText;
+  final Widget? prefixIcon;
   final bool required;
   final List<FormFieldValidator<String>>? additionalValidators;
   final ValueChanged<String?>? onChanged;
   final FormFieldSetter<String>? onSaved;
   final AutovalidateMode? autovalidateMode;
   final String? initialValue;
+  final bool autofocus;
+  final bool showStrengthMeter;
 
   @override
   State<AppPasswordFormField> createState() => _AppPasswordFormFieldState();
@@ -123,31 +136,53 @@ class AppPasswordFormField extends StatefulWidget {
 
 class _AppPasswordFormFieldState extends State<AppPasswordFormField> {
   bool _obscureText = true;
+  String _currentValue = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _currentValue = widget.initialValue ?? '';
+  }
 
   @override
   Widget build(BuildContext context) {
-    return AppTextFormField(
-      name: widget.name,
-      label: widget.label,
-      required: widget.required,
-      hintText: widget.hintText,
-      obscureText: _obscureText,
-      additionalValidators: widget.additionalValidators,
-      onChanged: widget.onChanged,
-      onSaved: widget.onSaved,
-      autovalidateMode: widget.autovalidateMode,
-      initialValue: widget.initialValue,
-      suffixIcon: GestureDetector(
-        onTap: () {
-          setState(() {
-            _obscureText = !_obscureText;
-          });
-        },
-        child: Icon(
-          color: Colors.black54,
-          _obscureText ? LucideIcons.eyeClosed : LucideIcons.eye,
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AppTextFormField(
+          name: widget.name,
+          label: widget.label,
+          required: widget.required,
+          hintText: widget.hintText,
+          prefixIcon: widget.prefixIcon,
+          autofocus: widget.autofocus,
+          obscureText: _obscureText,
+          additionalValidators: widget.additionalValidators,
+          onChanged: (value) {
+            setState(() {
+              _currentValue = value ?? '';
+            });
+            widget.onChanged?.call(value);
+          },
+          onSaved: widget.onSaved,
+          autovalidateMode: widget.autovalidateMode,
+          initialValue: widget.initialValue,
+          suffixIcon: GestureDetector(
+            onTap: () {
+              setState(() {
+                _obscureText = !_obscureText;
+              });
+            },
+            child: Icon(
+              color: theme.inputDecorationTheme.suffixIconColor ?? Colors.black54,
+              _obscureText ? LucideIcons.eyeClosed : LucideIcons.eye,
+            ),
+          ),
         ),
-      ),
+        if (widget.showStrengthMeter)
+          PasswordStrengthBar(password: _currentValue),
+      ],
     );
   }
 }
@@ -187,6 +222,7 @@ class AppDropdownButtonFormField<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -195,11 +231,10 @@ class AppDropdownButtonFormField<T> extends StatelessWidget {
           children: [
             Text(
               label.capitalizeFirst!,
-              style: const TextStyle(color: Colors.white),
+              style: TextStyle(color: theme.colorScheme.onSurface),
             ),
             if (required)
-              Text(context.l10n.requiredFieldMarker,
-                  style: const TextStyle(color: Colors.red))
+              Text(context.l10n.requiredFieldMarker, style: TextStyle(color: theme.colorScheme.error))
             else
               const SizedBox(),
           ],
@@ -216,7 +251,7 @@ class AppDropdownButtonFormField<T> extends StatelessWidget {
                     alignment: Alignment.centerLeft,
                     child: DefaultTextStyle(
                       style: TextStyle(
-                        color: Colors.black,
+                        color: theme.colorScheme.onSurface,
                         fontSize: maxFontSize,
                       ),
                       child: item.child,
@@ -229,7 +264,7 @@ class AppDropdownButtonFormField<T> extends StatelessWidget {
           value: value,
           hint: hint != null
               ? DefaultTextStyle(
-                  style: const TextStyle(color: AppColors.grey400),
+                  style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
                   child: hint!,
                 )
               : null,
@@ -241,12 +276,12 @@ class AppDropdownButtonFormField<T> extends StatelessWidget {
           ]),
           autovalidateMode: autovalidateMode,
           onTap: onTap,
-          style: const TextStyle(color: Colors.black),
-          dropdownColor: Colors.white,
+          style: TextStyle(color: theme.colorScheme.onSurface),
+          dropdownColor: theme.colorScheme.surface,
           decoration: decoration ??
-              const InputDecoration(
+              InputDecoration(
                 filled: true,
-                fillColor: Colors.white,
+                fillColor: theme.inputDecorationTheme.fillColor,
               ),
         ),
       ],
@@ -287,6 +322,7 @@ class AppDateTimePickerFormField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -295,11 +331,10 @@ class AppDateTimePickerFormField extends StatelessWidget {
           children: [
             Text(
               label.capitalizeFirst!,
-              style: const TextStyle(color: Colors.white),
+              style: TextStyle(color: theme.colorScheme.onSurface),
             ),
             if (required)
-              Text(context.l10n.requiredFieldMarker,
-                  style: const TextStyle(color: Colors.red))
+              Text(context.l10n.requiredFieldMarker, style: TextStyle(color: theme.colorScheme.error))
             else
               const SizedBox(),
           ],
@@ -311,7 +346,7 @@ class AppDateTimePickerFormField extends StatelessWidget {
           style: style,
           decoration: decoration ??
               InputDecoration(
-                fillColor: Colors.white,
+                fillColor: theme.inputDecorationTheme.fillColor,
                 filled: true,
                 hintText: hintText,
               ),
