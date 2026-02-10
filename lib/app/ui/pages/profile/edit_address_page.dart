@@ -37,11 +37,11 @@ class EditAddressPage extends GetView<EditAddressController> {
                           ),
                           child: Container(
                             decoration: BoxDecoration(
-                              color: const Color(0xFF191919),
+                              color: context.theme.colorScheme.surfaceContainer,
                               borderRadius: BorderRadius.circular(14),
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.black.withValues(alpha: 0.12),
+                                  color: context.theme.colorScheme.shadow.withValues(alpha: 0.12),
                                   blurRadius: 24,
                                   offset: const Offset(0, 8),
                                 ),
@@ -97,7 +97,7 @@ class EditAddressPage extends GetView<EditAddressController> {
                       if (controller.isLoading.value)
                         Positioned.fill(
                           child: ColoredBox(
-                            color: Colors.black.withValues(alpha: 0.4),
+                            color: context.theme.colorScheme.scrim.withValues(alpha: 0.4),
                             child: const Center(
                               child: CircularProgressIndicator(),
                             ),
@@ -354,15 +354,15 @@ class _CountryPicker extends GetView<EditAddressController> {
               children: [
                 Text(label),
                 if (required)
-                  const Text(' *', style: TextStyle(color: Colors.red)),
+                  Text(' *', style: TextStyle(color: context.theme.colorScheme.error)),
               ],
             ),
             Container(
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: context.theme.colorScheme.surfaceContainerHighest,
                 borderRadius:
                     const BorderRadius.vertical(top: Radius.circular(4)),
-                border: field.hasError ? Border.all(color: Colors.red) : null,
+                border: field.hasError ? Border.all(color: context.theme.colorScheme.error) : null,
               ),
               padding: EdgeInsets.zero,
               child: Obx(
@@ -381,9 +381,9 @@ class _CountryPicker extends GetView<EditAddressController> {
                   favorite: const ['TH'],
                   showDropDownButton: true,
                   alignLeft: true,
-                  dialogBackgroundColor: Colors.black,
-                  textStyle: const TextStyle(color: Colors.black),
-                  barrierColor: Colors.black54,
+                  dialogBackgroundColor: context.theme.colorScheme.surfaceContainer,
+                  textStyle: TextStyle(color: context.theme.colorScheme.onSurface),
+                  barrierColor: context.theme.colorScheme.scrim.withValues(alpha: 0.54),
                 ),
               ),
             ),
@@ -392,8 +392,8 @@ class _CountryPicker extends GetView<EditAddressController> {
                 padding: const EdgeInsets.only(top: 4, left: 12),
                 child: Text(
                   field.errorText!,
-                  style: const TextStyle(
-                    color: Colors.red,
+                  style: TextStyle(
+                    color: context.theme.colorScheme.error,
                     fontSize: 12,
                   ),
                 ),

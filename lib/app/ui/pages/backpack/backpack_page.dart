@@ -510,7 +510,7 @@ class BackpackPage extends GetView<BackpackController> {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        color: context.theme.colorScheme.surface,
+        color: context.theme.colorScheme.surfaceContainer,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Padding(
@@ -568,7 +568,7 @@ class BackpackPage extends GetView<BackpackController> {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        color: context.theme.colorScheme.surface,
+        color: context.theme.colorScheme.surfaceContainer,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Padding(
