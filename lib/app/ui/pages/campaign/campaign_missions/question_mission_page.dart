@@ -16,6 +16,7 @@ import 'package:walkwing/app/ui/pages/campaign/campaign_missions/mission_list_vi
 import 'package:walkwing/app/ui/widgets/app_header.dart';
 import 'package:walkwing/app/ui/widgets/buttons/primary_button.dart';
 import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
+import 'package:walkwing/l10n/l10n.dart';
 
 class QuestionMissionPage extends GetView<QuestionMissionController> {
   const QuestionMissionPage({super.key});
@@ -32,7 +33,7 @@ class QuestionMissionPage extends GetView<QuestionMissionController> {
               child: Column(
                 children: [
                   AppHeader(
-                    title: "Question Mission",
+                    title: context.l10n.questionMission,
                     description: controller.mission.value.name,
                   ),
                   const SizedBox(height: 24),
@@ -46,7 +47,7 @@ class QuestionMissionPage extends GetView<QuestionMissionController> {
                     if (controller.missionError.value != null) {
                       return Center(
                         child: Text(
-                          'Error: ${controller.missionError.value}',
+                          '${context.l10n.error}: ${controller.missionError.value}',
                           style: const TextStyle(color: Colors.red),
                         ),
                       );
@@ -72,11 +73,12 @@ class QuestionMissionPage extends GetView<QuestionMissionController> {
                         ),
                         const SizedBox(height: 24),
                         TextField(
-                          decoration: const InputDecoration(
+                          decoration: InputDecoration(
                             border: OutlineInputBorder(
-                                borderRadius:
-                                    BorderRadius.all(Radius.circular(18))),
-                            labelText: 'Your Answer',
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(18)),
+                            ),
+                            labelText: context.l10n.yourAnswer,
                           ),
                           onChanged: (value) {
                             controller.answer.value = value;
@@ -84,7 +86,7 @@ class QuestionMissionPage extends GetView<QuestionMissionController> {
                         ),
                         const SizedBox(height: 24),
                         PrimaryButton(
-                          label: 'Submit Answer',
+                          label: context.l10n.submitAnswer,
                           disabled: controller.answer.value.isEmpty,
                           loading: controller.isSubmitting.value,
                           onTap: () async {

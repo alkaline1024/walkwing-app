@@ -766,7 +766,7 @@
   "@enableHealthInstructions": {
     "description": "Instructions to enable health permission"
   },
-   "openHealthSettings": "Go to Health Settings",
+  "openHealthSettings": "Go to Health Settings",
   "@openHealthSettings": {
     "description": "Open health settings button text"
   },
@@ -1082,7 +1082,6 @@
   "@allPointsClaimed": {
     "description": "Message when all past points have been claimed"
   },
-
   "reduceCarbon": "Reduce Carbon",
   "@reduceCarbon": {
     "description": "Reduce Carbon stat type"
@@ -1103,7 +1102,6 @@
   "@noData": {
     "description": "Empty state text when no data is available"
   },
-
   "accountSettings": "Account Settings",
   "@accountSettings": {
     "description": "Account settings section header"
@@ -1180,7 +1178,6 @@
   "@deleteAccountAndAllDataPermanently": {
     "description": "Delete account description"
   },
-
   "searchByShopName": "Search by shop name...",
   "@searchByShopName": {
     "description": "Shop search placeholder"
@@ -1359,15 +1356,126 @@
   "redeemMethodShippable": "Shippable Items",
   "redeemMethodUnredeemable": "Unredeemable",
   "saveFile": "Save File",
-  "@saveFile": {
-    "description": "Save file button label"
-  },
   "fileSavedSuccessfully": "File saved to Downloads",
-  "@fileSavedSuccessfully": {
-    "description": "File saved success message"
-  },
   "failedToSaveFile": "Failed to save file",
-  "@failedToSaveFile": {
-    "description": "File save error message"
-  }
+  "challengeNotFound": "No challenge found. Please check back later.",
+  "highlights": "Highlights",
+  "all": "All",
+  "missionWalk": "Mission",
+  "tripWalk": "Trip",
+  "cityWalk": "City",
+  "registrationDate": "Registration Date",
+  "campaignDate": "Campaign Start Date",
+  "location": "Location",
+  "participants": "Participants",
+  "rewards": "Rewards",
+  "aboutThisCampaign": "About This Campaign",
+  "walkingRoute": "Walking Route",
+  "followThisPathForBestExperience": "Follow this path for the best experience",
+  "completeMissionAlongTheRouteToEarnRewards": "Complete missions along the route to earn rewards",
+  "stops": "Stops",
+  "missions": "Missions",
+  "required": "Required",
+  "rollAmount": "{count} rolls",
+  "@rollAmount": {
+    "description": "Number of rolls",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "organizedBy": "Organized by",
+  "startingFrom": "Starting from",
+  "registerDisabledBefore": "Registration not open yet",
+  "registerEnabled": "Register",
+  "buyTicket": "Buy ticket",
+  "registerExpired": "Registration closed",
+  "joinedDisabledBefore": "Campaign not started yet",
+  "joinedEnabled": "Join Campaign",
+  "joinedExpired": "Campaign ended",
+  "campaignStartsOn": "Campaign starts on {date}",
+  "@campaignStartsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "registrationOpensOn": "Registration opens on {date}",
+  "@registrationOpensOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "missionsCompleted": "{completed} of {total} missions completed",
+  "@missionsCompleted": {
+    "placeholders": {
+      "completed": {
+        "type": "int",
+        "example": "3"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "claimMyRewards": "Claim My Rewards",
+  "viewMyRewards": "View My Rewards",
+  "completedAllMissions": "You have completed all missions",
+  "rolls": "Rolls",
+  "remainingRolls": "Remaining rolls: {count}",
+  "@remainingRolls": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "gashaponMachineTickets": "Gashapon Machine Tickets",
+  "goToGashapons": "Go to Gashapons",
+  "noMissionsAvailable": "No missions available at the moment",
+  "missionOf": "Mission {number} of {total}",
+  "@missionOf": {
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "1"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "swipeToBrowseMissions": "Swipe to browse next/previous missions",
+  "missionTypeScanQr": "Scan QR",
+  "missionTypeQuestion": "Question",
+  "missionRequiredLabel": "Required",
+  "missionCompletedLabel": "Completed",
+  "typeYourAnswerHere": "Type your answer here...",
+  "unknownLocation": "Unknown location",
+  "questionMission": "Question mission",
+  "yourAnswer": "Your answer",
+  "submitAnswer": "Submit answer",
+  "scanQrCode": "Scan QR Code",
+  "cameraPermission": "Camera Permission",
+  "cameraPermissionDescription": "To scan QR Codes, the app needs access to your camera. Please grant camera permission in settings.",
+  "cameraPermissionDenied": "Camera access denied",
+  "positionQRCodeInFrame": "Position the QR Code within the frame to scan",
+  "qrCodeScannedSuccessfully": "QR Code scanned successfully",
+  "stopScanning": "Stop scanning",
+  "startScanning": "Start scanning",
+  "locationPermissionRequired": "Location Permission Required",
+  "locationPermissionDescription": "To verify your location for this mission, the app needs access to your location. Please grant location permission in settings.",
+  "locationPermissionDenied": "Location access denied",
+  "grantPermission": "Grant Permission",
+  "grantLocationPermission": "Grant Location Permission",
+  "missionCompleted": "Mission Completed",
+  "answerQuestion": "Answer Question"
 }

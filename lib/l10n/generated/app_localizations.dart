@@ -2278,23 +2278,413 @@ abstract class AppLocalizations {
   /// **'Unredeemable'**
   String get redeemMethodUnredeemable;
 
-  /// Save file button label
+  /// No description provided for @saveFile.
   ///
   /// In en, this message translates to:
   /// **'Save File'**
   String get saveFile;
 
-  /// File saved success message
+  /// No description provided for @fileSavedSuccessfully.
   ///
   /// In en, this message translates to:
   /// **'File saved to Downloads'**
   String get fileSavedSuccessfully;
 
-  /// File save error message
+  /// No description provided for @failedToSaveFile.
   ///
   /// In en, this message translates to:
   /// **'Failed to save file'**
   String get failedToSaveFile;
+
+  /// No description provided for @challengeNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No challenge found. Please check back later.'**
+  String get challengeNotFound;
+
+  /// No description provided for @highlights.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlights'**
+  String get highlights;
+
+  /// No description provided for @all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get all;
+
+  /// No description provided for @missionWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Mission'**
+  String get missionWalk;
+
+  /// No description provided for @tripWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip'**
+  String get tripWalk;
+
+  /// No description provided for @cityWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get cityWalk;
+
+  /// No description provided for @registrationDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration Date'**
+  String get registrationDate;
+
+  /// No description provided for @campaignDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign Start Date'**
+  String get campaignDate;
+
+  /// No description provided for @location.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get location;
+
+  /// No description provided for @participants.
+  ///
+  /// In en, this message translates to:
+  /// **'Participants'**
+  String get participants;
+
+  /// No description provided for @rewards.
+  ///
+  /// In en, this message translates to:
+  /// **'Rewards'**
+  String get rewards;
+
+  /// No description provided for @aboutThisCampaign.
+  ///
+  /// In en, this message translates to:
+  /// **'About This Campaign'**
+  String get aboutThisCampaign;
+
+  /// No description provided for @walkingRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Walking Route'**
+  String get walkingRoute;
+
+  /// No description provided for @followThisPathForBestExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow this path for the best experience'**
+  String get followThisPathForBestExperience;
+
+  /// No description provided for @completeMissionAlongTheRouteToEarnRewards.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete missions along the route to earn rewards'**
+  String get completeMissionAlongTheRouteToEarnRewards;
+
+  /// No description provided for @stops.
+  ///
+  /// In en, this message translates to:
+  /// **'Stops'**
+  String get stops;
+
+  /// No description provided for @missions.
+  ///
+  /// In en, this message translates to:
+  /// **'Missions'**
+  String get missions;
+
+  /// No description provided for @required.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get required;
+
+  /// Number of rolls
+  ///
+  /// In en, this message translates to:
+  /// **'{count} rolls'**
+  String rollAmount(int count);
+
+  /// No description provided for @organizedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Organized by'**
+  String get organizedBy;
+
+  /// No description provided for @startingFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting from'**
+  String get startingFrom;
+
+  /// No description provided for @registerDisabledBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration not open yet'**
+  String get registerDisabledBefore;
+
+  /// No description provided for @registerEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Register'**
+  String get registerEnabled;
+
+  /// No description provided for @buyTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy ticket'**
+  String get buyTicket;
+
+  /// No description provided for @registerExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration closed'**
+  String get registerExpired;
+
+  /// No description provided for @joinedDisabledBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign not started yet'**
+  String get joinedDisabledBefore;
+
+  /// No description provided for @joinedEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Join Campaign'**
+  String get joinedEnabled;
+
+  /// No description provided for @joinedExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign ended'**
+  String get joinedExpired;
+
+  /// No description provided for @campaignStartsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign starts on {date}'**
+  String campaignStartsOn(String date);
+
+  /// No description provided for @registrationOpensOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration opens on {date}'**
+  String registrationOpensOn(String date);
+
+  /// No description provided for @missionsCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{completed} of {total} missions completed'**
+  String missionsCompleted(int completed, int total);
+
+  /// No description provided for @claimMyRewards.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim My Rewards'**
+  String get claimMyRewards;
+
+  /// No description provided for @viewMyRewards.
+  ///
+  /// In en, this message translates to:
+  /// **'View My Rewards'**
+  String get viewMyRewards;
+
+  /// No description provided for @completedAllMissions.
+  ///
+  /// In en, this message translates to:
+  /// **'You have completed all missions'**
+  String get completedAllMissions;
+
+  /// No description provided for @rolls.
+  ///
+  /// In en, this message translates to:
+  /// **'Rolls'**
+  String get rolls;
+
+  /// No description provided for @remainingRolls.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining rolls: {count}'**
+  String remainingRolls(int count);
+
+  /// No description provided for @gashaponMachineTickets.
+  ///
+  /// In en, this message translates to:
+  /// **'Gashapon Machine Tickets'**
+  String get gashaponMachineTickets;
+
+  /// No description provided for @goToGashapons.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Gashapons'**
+  String get goToGashapons;
+
+  /// No description provided for @noMissionsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No missions available at the moment'**
+  String get noMissionsAvailable;
+
+  /// No description provided for @missionOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Mission {number} of {total}'**
+  String missionOf(int number, int total);
+
+  /// No description provided for @swipeToBrowseMissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe to browse next/previous missions'**
+  String get swipeToBrowseMissions;
+
+  /// No description provided for @missionTypeScanQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan QR'**
+  String get missionTypeScanQr;
+
+  /// No description provided for @missionTypeQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get missionTypeQuestion;
+
+  /// No description provided for @missionRequiredLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get missionRequiredLabel;
+
+  /// No description provided for @missionCompletedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get missionCompletedLabel;
+
+  /// No description provided for @typeYourAnswerHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your answer here...'**
+  String get typeYourAnswerHere;
+
+  /// No description provided for @unknownLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown location'**
+  String get unknownLocation;
+
+  /// No description provided for @questionMission.
+  ///
+  /// In en, this message translates to:
+  /// **'Question mission'**
+  String get questionMission;
+
+  /// No description provided for @yourAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer'**
+  String get yourAnswer;
+
+  /// No description provided for @submitAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit answer'**
+  String get submitAnswer;
+
+  /// No description provided for @scanQrCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan QR Code'**
+  String get scanQrCode;
+
+  /// No description provided for @cameraPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera Permission'**
+  String get cameraPermission;
+
+  /// No description provided for @cameraPermissionDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'To scan QR Codes, the app needs access to your camera. Please grant camera permission in settings.'**
+  String get cameraPermissionDescription;
+
+  /// No description provided for @cameraPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera access denied'**
+  String get cameraPermissionDenied;
+
+  /// No description provided for @positionQRCodeInFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'Position the QR Code within the frame to scan'**
+  String get positionQRCodeInFrame;
+
+  /// No description provided for @qrCodeScannedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'QR Code scanned successfully'**
+  String get qrCodeScannedSuccessfully;
+
+  /// No description provided for @stopScanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop scanning'**
+  String get stopScanning;
+
+  /// No description provided for @startScanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Start scanning'**
+  String get startScanning;
+
+  /// No description provided for @locationPermissionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Location Permission Required'**
+  String get locationPermissionRequired;
+
+  /// No description provided for @locationPermissionDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'To verify your location for this mission, the app needs access to your location. Please grant location permission in settings.'**
+  String get locationPermissionDescription;
+
+  /// No description provided for @locationPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location access denied'**
+  String get locationPermissionDenied;
+
+  /// No description provided for @grantPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Grant Permission'**
+  String get grantPermission;
+
+  /// No description provided for @grantLocationPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Grant Location Permission'**
+  String get grantLocationPermission;
+
+  /// No description provided for @missionCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Mission Completed'**
+  String get missionCompleted;
+
+  /// No description provided for @answerQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer Question'**
+  String get answerQuestion;
 }
 
 class _AppLocalizationsDelegate

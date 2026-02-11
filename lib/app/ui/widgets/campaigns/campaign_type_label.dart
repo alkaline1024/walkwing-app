@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:walkwing/app/data/models/campaign_models.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_page.dart';
+import 'package:walkwing/l10n/l10n.dart';
 
 class CampaignTypeLabel extends StatelessWidget {
   final CampaignType type;
@@ -13,7 +14,7 @@ class CampaignTypeLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final _LabelStyle style = _styleByType(type);
+    final _LabelStyle style = _styleByType(context, type);
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -32,23 +33,24 @@ class CampaignTypeLabel extends StatelessWidget {
     );
   }
 
-  _LabelStyle _styleByType(CampaignType type) {
+  _LabelStyle _styleByType(BuildContext context, CampaignType type) {
+    final l10n = context.l10n;
     switch (type) {
       case CampaignType.missionWalk:
-        return const _LabelStyle(
-          label: 'Mission',
+        return  _LabelStyle(
+          label:  l10n.missionWalk,
           backgroundColor: Color(0xFF00FF9D),
           textColor: Colors.black,
         );
       case CampaignType.tripWalk:
-        return const _LabelStyle(
-          label: 'Trip',
+        return  _LabelStyle(
+          label: l10n.tripWalk,
           backgroundColor: Color(0xFF8B5CF6), // purple-500
           textColor: Colors.white,
         );
       case CampaignType.cityWalk:
-        return const _LabelStyle(
-          label: 'City',
+        return  _LabelStyle(
+          label: l10n.cityWalk,
           backgroundColor: Color(0xFF3B82F6), // blue-500
           textColor: Colors.white,
         );

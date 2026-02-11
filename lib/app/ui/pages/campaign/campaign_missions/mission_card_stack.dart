@@ -14,6 +14,7 @@ import 'package:walkwing/app/ui/theme/colors.dart';
 import 'package:walkwing/app/ui/widgets/buttons/mission_button.dart';
 import 'package:walkwing/app/ui/widgets/buttons/primary_button.dart';
 import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
+import 'package:walkwing/l10n/l10n.dart';
 
 class MissionCardStack extends StatefulWidget {
   const MissionCardStack({super.key, required this.controller});
@@ -148,7 +149,7 @@ class _MissionCardStackState extends State<MissionCardStack>
           if (missions.isEmpty) {
             return Center(
               child: Text(
-                'No missions available.',
+                context.l10n.noMissionsAvailable,
                 style: theme.textTheme.bodyMedium,
               ),
             );
@@ -180,7 +181,7 @@ class _MissionCardStackState extends State<MissionCardStack>
                               campaign: widget.controller.campaign,
                               mission: shadowMission,
                               footerText:
-                                  "Mission ${_shadowIndexText(currentIndex, missions.length, dragDirection)} of ${missions.length}",
+                                  "${context.l10n.missionOf(_shadowIndexText(currentIndex, missions.length, dragDirection), missions.length)}",
                               onSubmit:
                                   shadowMission.isCompleted ? null : () {},
                             ),
@@ -206,7 +207,7 @@ class _MissionCardStackState extends State<MissionCardStack>
                                 campaign: widget.controller.campaign,
                                 mission: widget.controller.currentMission,
                                 footerText:
-                                    "Mission ${currentIndex + 1} of ${missions.length}",
+                                    "${context.l10n.missionOf(currentIndex + 1, missions.length)}",
                                 onAnswerChanged: (value) {
                                   widget.controller.answer.value = value;
                                 },
@@ -240,7 +241,7 @@ class _MissionCardStackState extends State<MissionCardStack>
                 spacing: 16,
                 children: [
                   Text(
-                    '👆 Swipe to browse missions',
+                    '👆 ${context.l10n.swipeToBrowseMissions}',
                     style: theme.textTheme.bodyMedium,
                   ),
                   SwipeBrowseIndicator(
@@ -322,6 +323,7 @@ class _MissionCard extends StatelessWidget {
     final bg = _buildBackground();
     final radius = BorderRadius.circular(28);
     final primary = Theme.of(context).colorScheme.primary;
+    final l10n = context.l10n;
     return Container(
       decoration: BoxDecoration(
         borderRadius: radius,
@@ -375,7 +377,7 @@ class _MissionCard extends StatelessWidget {
                         icon: _isQr
                             ? LucideIcons.qrCode
                             : LucideIcons.messageCircleQuestionMark,
-                        text: _isQr ? "QR Scan" : "Question",
+                        text: _isQr ? l10n.missionTypeScanQr : l10n.missionTypeQuestion,
                         tone: _isQr ? _ChipTone.blue : _ChipTone.purple,
                       ),
                       const Spacer(),
@@ -385,13 +387,13 @@ class _MissionCard extends StatelessWidget {
                                   CampaignPublicViewWithMetaCompleteCondition
                                       .allMissions))
                         _TopChip(
-                          text: "REQUIRED",
+                          text: l10n.missionRequiredLabel,
                           tone: _ChipTone.red,
                         )
                       else if (_isCompleted)
                         _TopChip(
                           icon: Icons.check_rounded,
-                          text: "COMPLETED",
+                          text: l10n.missionCompletedLabel,
                           tone: _ChipTone.green,
                         ),
                     ],
@@ -581,7 +583,7 @@ class _AnswerInput extends StatelessWidget {
           fontWeight: FontWeight.w600,
         ),
         decoration: InputDecoration(
-          hintText: answer == null ? "Type your answer..." : answer,
+          hintText: answer == null ? context.l10n.typeYourAnswerHere : answer,
           hintStyle: TextStyle(
             color: Colors.white.withOpacity(0.24),
             fontWeight: FontWeight.w600,

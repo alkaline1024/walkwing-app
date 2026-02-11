@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/ui/widgets/popup/animate_popup.dart';
+import 'package:walkwing/l10n/l10n.dart';
 
 class Reward {
   const Reward({
@@ -69,6 +70,7 @@ class _PopupCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final radius = BorderRadius.circular(26);
 
     return Container(
@@ -138,8 +140,8 @@ class _PopupCard extends StatelessWidget {
                       ],
                     ),
 
-                    const Text(
-                      "Congratulations!",
+                     Text(
+                      l10n.congratulations,
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 30,
@@ -149,7 +151,7 @@ class _PopupCard extends StatelessWidget {
                     ),
 
                     Text(
-                      "You've completed all missions!",
+                      l10n.completedAllMissions,
                       style: TextStyle(
                         color: Colors.white.withOpacity(0.55),
                         fontSize: 14.5,
@@ -165,10 +167,12 @@ class _PopupCard extends StatelessWidget {
                         _RewardTile(
                           tone: _RewardTone.purple,
                           title:
-                              "+${reward.numberOfRolls} Rolls ${reward.machineName}",
+                              "+${reward.numberOfRolls} ${l10n.rolls} ${reward.machineName}",
                           subtitle: reward.remainingRolls != null
-                              ? "${reward.remainingRolls} Remaining Rolls"
-                              : "Gashapon Machine Tickets",
+                              ? l10n.remainingRolls(
+                                  reward.remainingRolls!,
+                                )
+                              : l10n.gashaponMachineTickets,
                           iconBg: const Color(0xFF9B5CFF),
                           icon: LucideIcons.ticket,
                         ).animate().fadeIn(
@@ -214,7 +218,7 @@ class _PopupCard extends StatelessWidget {
                     Column(
                       children: [
                         _PopupPrimaryButton(
-                          label: "Go to Gashapons",
+                          label: l10n.goToGashapons,
                           onTap: onGoToGashapons,
                         ),
                         const SizedBox(height: 12),
@@ -222,7 +226,7 @@ class _PopupCard extends StatelessWidget {
                         TextButton(
                           onPressed: onClose,
                           child: Text(
-                            "Close",
+                            l10n.close,
                             style: TextStyle(
                               color: Colors.white.withOpacity(0.78),
                               fontWeight: FontWeight.w700,
@@ -374,11 +378,11 @@ class _PopupPrimaryButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(18),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
-            children: const [
+            children: [
               Icon(LucideIcons.ticket, size: 18, color: Colors.black),
               SizedBox(width: 10),
               Text(
-                "Go to Gashapons",
+                context.l10n.goToGashapons,
                 style: TextStyle(
                   color: Colors.black,
                   fontSize: 15.2,

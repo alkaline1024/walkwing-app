@@ -1133,4 +1133,212 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get failedToSaveFile => '保存文件失败';
+
+  @override
+  String get challengeNotFound => '未找到挑战';
+
+  @override
+  String get highlights => '热门活动';
+
+  @override
+  String get all => '全部';
+
+  @override
+  String get missionWalk => '任务';
+
+  @override
+  String get tripWalk => '旅行';
+
+  @override
+  String get cityWalk => '城市';
+
+  @override
+  String get registrationDate => '注册日期';
+
+  @override
+  String get campaignDate => '活动开始日期';
+
+  @override
+  String get location => '地点';
+
+  @override
+  String get participants => '参与者';
+
+  @override
+  String get rewards => '奖励';
+
+  @override
+  String get aboutThisCampaign => '关于本活动';
+
+  @override
+  String get walkingRoute => '步行路线';
+
+  @override
+  String get followThisPathForBestExperience => '沿此路径获得最佳体验';
+
+  @override
+  String get completeMissionAlongTheRouteToEarnRewards => '完成沿途任务以获得奖励';
+
+  @override
+  String get stops => '停靠点';
+
+  @override
+  String get missions => '任务';
+
+  @override
+  String get required => '必需的';
+
+  @override
+  String rollAmount(int count) {
+    return '$count 次抽奖';
+  }
+
+  @override
+  String get organizedBy => '组织者';
+
+  @override
+  String get startingFrom => '开始于';
+
+  @override
+  String get registerDisabledBefore => '尚未开放注册';
+
+  @override
+  String get registerEnabled => '注册';
+
+  @override
+  String get buyTicket => '购买票券';
+
+  @override
+  String get registerExpired => '注册已关闭';
+
+  @override
+  String get joinedDisabledBefore => '活动尚未开始';
+
+  @override
+  String get joinedEnabled => '加入活动';
+
+  @override
+  String get joinedExpired => '活动已结束';
+
+  @override
+  String campaignStartsOn(String date) {
+    return '活动开始于 $date';
+  }
+
+  @override
+  String registrationOpensOn(String date) {
+    return '注册开放于 $date';
+  }
+
+  @override
+  String missionsCompleted(int completed, int total) {
+    return '已完成 $completed 个任务，共 $total 个任务';
+  }
+
+  @override
+  String get claimMyRewards => '领取我的奖励';
+
+  @override
+  String get viewMyRewards => '查看我的奖励';
+
+  @override
+  String get completedAllMissions => '您已完成所有任务';
+
+  @override
+  String get rolls => '抽奖次数';
+
+  @override
+  String remainingRolls(int count) {
+    return '剩余抽奖次数: $count';
+  }
+
+  @override
+  String get gashaponMachineTickets => '扭蛋机票券';
+
+  @override
+  String get goToGashapons => '前往扭蛋机';
+
+  @override
+  String get noMissionsAvailable => '当前没有可用的任务';
+
+  @override
+  String missionOf(int number, int total) {
+    return '任务 $number / $total';
+  }
+
+  @override
+  String get swipeToBrowseMissions => '滑动浏览上一/下一任务';
+
+  @override
+  String get missionTypeScanQr => '扫描二维码';
+
+  @override
+  String get missionTypeQuestion => '问题';
+
+  @override
+  String get missionRequiredLabel => '必需的';
+
+  @override
+  String get missionCompletedLabel => '已完成';
+
+  @override
+  String get typeYourAnswerHere => '在此输入您的答案...';
+
+  @override
+  String get unknownLocation => '未知地点';
+
+  @override
+  String get questionMission => '问题任务';
+
+  @override
+  String get yourAnswer => '您的答案';
+
+  @override
+  String get submitAnswer => '提交答案';
+
+  @override
+  String get scanQrCode => '扫描二维码';
+
+  @override
+  String get cameraPermission => '相机权限';
+
+  @override
+  String get cameraPermissionDescription => '要扫描二维码，应用需要访问您的相机。请在设置中授予相机权限。';
+
+  @override
+  String get cameraPermissionDenied => '相机访问被拒绝';
+
+  @override
+  String get positionQRCodeInFrame => '将二维码置于框内以扫描';
+
+  @override
+  String get qrCodeScannedSuccessfully => '二维码扫描成功';
+
+  @override
+  String get stopScanning => '停止扫描';
+
+  @override
+  String get startScanning => '开始扫描';
+
+  @override
+  String get locationPermissionRequired => '需要位置权限';
+
+  @override
+  String get locationPermissionDescription =>
+      '为了验证您在此任务中的位置，应用需要访问您的位置。请在设置中授予位置权限。';
+
+  @override
+  String get locationPermissionDenied => '位置访问被拒绝';
+
+  @override
+  String get grantPermission => '授予权限';
+
+  @override
+  String get grantLocationPermission => '授予位置权限';
+
+  @override
+  String get missionCompleted => '任务完成!';
+
+  @override
+  String get answerQuestion => '回答问题';
 }

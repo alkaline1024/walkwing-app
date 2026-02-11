@@ -7,17 +7,23 @@ extension LocalizedNameExtension on Object {
       final locale = Get.locale?.languageCode ?? 'en';
 
       // Try to get the localized name based on device locale
+      String? localizedName;
       switch (locale) {
         case 'th':
-          return map['th']?.toString() ?? map['en']?.toString() ?? '';
+          localizedName = map['th']?.toString();
         case 'zh':
-          return map['zh']?.toString() ?? map['en']?.toString() ?? '';
+          localizedName = map['zh']?.toString();
         case 'ms':
-          return map['ms']?.toString() ?? map['en']?.toString() ?? '';
+          localizedName = map['ms']?.toString();
         case 'en':
         default:
-          return map['en']?.toString() ?? '';
+          localizedName = map['en']?.toString();
       }
+      // Fallback to English if localized name is not available
+      if (localizedName != null && localizedName.isNotEmpty) {
+        return localizedName;
+      }
+      return map['en']?.toString() ?? '';
     }
 
     // Fallback to string representation

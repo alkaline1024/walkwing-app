@@ -4,6 +4,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/data/models/campaign_models.dart';
 import 'package:walkwing/app/ui/theme/colors.dart';
 import 'package:walkwing/app/ui/widgets/buttons/primary_button.dart';
+import 'package:walkwing/l10n/l10n.dart';
 
 class MissionButton extends StatelessWidget {
   const MissionButton({
@@ -23,6 +24,7 @@ class MissionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final theme = Theme.of(context);
     final icon = completed
         ? LucideIcons.check
@@ -30,10 +32,10 @@ class MissionButton extends StatelessWidget {
             ? LucideIcons.camera
             : LucideIcons.messageCircleQuestionMark);
     final label = completed
-        ? 'Mission Completed'
+        ? l10n.missionCompleted
         : type == CampaignMissionType.scanQrCode
-            ? 'Scan QR Code'
-            : 'Answer Question';
+            ? l10n.scanQrCode
+            : l10n.answerQuestion;
     return ElevatedButton.icon(
       icon: loading
           ? SizedBox(

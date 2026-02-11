@@ -6,6 +6,8 @@ import 'package:walkwing/app/data/models/challenge_models.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
+import 'package:walkwing/l10n/generated/app_localizations.dart';
+import 'package:walkwing/l10n/l10n.dart';
 
 class ChallengePage extends GetView<ChallengeController> {
   const ChallengePage({super.key});
@@ -57,21 +59,25 @@ class _ChallengeGrid extends GetView<ChallengeController> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Obx(
       () {
         if (controller.isLoading.value) {
           return const Center(child: CircularProgressIndicator());
         }
 
-        if (controller.error.value != null) {
+        if (controller.error.value.toString().contains('not found')) {
+          return Center(
+            child: Text(
+              l10n.challengeNotFound,
+              style: context.textTheme.bodyMedium,
+            ),
+          );
+        } else if (controller.error.value != null) {
           return Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(
-                  'Error: ${controller.error.value}',
-                  style: TextStyle(color: context.theme.colorScheme.error),
-                ),
                 ElevatedButton(
                   onPressed: () => controller.loadChallenges(),
                   child: const Text('Retry'),
@@ -82,7 +88,7 @@ class _ChallengeGrid extends GetView<ChallengeController> {
         }
 
         if (controller.challenges.isEmpty) {
-          return const Center(child: Text('No challenges available.'));
+          return Center(child: Text(l10n.challengeNotFound));
         }
 
         return RefreshIndicator(

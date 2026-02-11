@@ -1102,7 +1102,6 @@
   "@allPointsClaimed": {
     "description": "Message when all past points have been claimed"
   },
-
   "reduceCarbon": "ลดคาร์บอน",
   "@reduceCarbon": {
     "description": "Reduce Carbon stat type"
@@ -1123,7 +1122,6 @@
   "@noData": {
     "description": "Empty state text when no data is available"
   },
-
   "accountSettings": "ตั้งค่าบัญชี",
   "@accountSettings": {
     "description": "Account settings section header"
@@ -1200,7 +1198,6 @@
   "@deleteAccountAndAllDataPermanently": {
     "description": "Delete account description"
   },
-
   "searchByShopName": "ค้นหาตามชื่อร้าน...",
   "@searchByShopName": {
     "description": "Shop search placeholder"
@@ -1380,5 +1377,125 @@
   "redeemMethodUnredeemable": "ไม่สามารถรับได้",
   "saveFile": "บันทึกไฟล์",
   "fileSavedSuccessfully": "บันทึกไฟล์ไปที่ดาวน์โหลดแล้ว",
-  "failedToSaveFile": "บันทึกไฟล์ไม่สำเร็จ"
+  "failedToSaveFile": "บันทึกไฟล์ไม่สำเร็จ",
+  "challengeNotFound": "ยังไม่มีชาเลนจ์ในขณะนี้",
+  "highlights": "ไฮไลท์",
+  "all": "ทั้งหมด",
+  "missionWalk": "ภารกิจ",
+  "tripWalk": "ทริป",
+  "cityWalk": "เมือง",
+  "registrationDate": "วันที่ลงทะเบียน",
+  "campaignDate": "วันที่เริ่มแคมเปญ",
+  "location": "สถานที่",
+  "participants": "ผู้เข้าร่วม",
+  "rewards": "รางวัล",
+  "aboutThisCampaign": "เกี่ยวกับแคมเปญนี้",
+  "walkingRoute": "เส้นทางการเดิน",
+  "followThisPathForBestExperience": "เดินตามเส้นทางนี้เพื่อประสบการณ์ที่ดีที่สุด",
+  "completeMissionAlongTheRouteToEarnRewards": "ทำภารกิจตามเส้นทางเพื่อรับรางวัล",
+  "stops": "จุดแวะ",
+  "missions": "ภารกิจ",
+  "required": "จำเป็น",
+  "rollAmount": "{count} ครั้ง",
+  "@rollAmount": {
+    "description": "Number of rolls",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "organizedBy": "จัดโดย",
+  "startingFrom": "ราคาเริ่มต้นที่",
+  "registerDisabledBefore": "ยังไม่เปิดให้ลงทะเบียน",
+  "registerEnabled": "ลงทะเบียน",
+  "buyTicket": "ซื้อบัตรเข้าร่วม",
+  "registerExpired": "หมดเขตรับสมัคร",
+  "joinedDisabledBefore": "แคมเปญยังไม่เริ่ม",
+  "joinedEnabled": "เข้าร่วมแคมเปญ",
+  "joinedExpired": "แคมเปญสิ้นสุดแล้ว",
+  "campaignStartsOn": "แคมเปญเริ่มวันที่ {date}",
+  "@campaignStartsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "registrationOpensOn": "เปิดให้ลงทะเบียนวันที่ {date}",
+  "@registrationOpensOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "missionsCompleted": "เสร็จสิ้นไปแล้ว {completed} จาก {total}",
+  "@missionsCompleted": {
+    "placeholders": {
+      "completed": {
+        "type": "int",
+        "example": "3"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "claimMyRewards": "รับรางวัล!",
+  "viewMyRewards": "ดูรางวัลที่ได้รับ",
+  "completedAllMissions": "คุณทำภารกิจทั้งหมดสำเร็จแล้ว",
+  "rolls": "สุ่ม",
+  "remainingRolls": "สุ่มที่เหลือ {count} ครั้ง",
+  "@remainingRolls": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "gashaponMachineTickets": "ตั๋วสุ่มกาชาปอง",
+  "goToGashapons": "ไปที่กาชาปอง",
+  "noMissionsAvailable": "ไม่มีภารกิจในขณะนี้",
+  "missionOf": "ภารกิจที่ {number} จาก {total}",
+  "@missionOf": {
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "1"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "swipeToBrowseMissions": "ปัดเพื่อดูภารกิจถัดไป/ก่อนหน้า",
+  "missionTypeScanQr": "สแกน QR",
+  "missionTypeQuestion": "ตอบคำถาม",
+  "missionRequiredLabel": "จำเป็น",
+  "missionCompletedLabel": "สำเร็จ",
+  "typeYourAnswerHere": "พิมพ์คำตอบของคุณที่นี่...",
+  "unknownLocation": "ไม่ระบุสถานที่",
+  "questionMission": "ภารกิจคำถาม",
+  "yourAnswer": "คำตอบของคุณ",
+  "submitAnswer": "ส่งคำตอบ",
+  "scanQrCode": "สแกน QR Code",
+  "cameraPermission": "สิทธิ์การใช้กล้อง",
+  "cameraPermissionDescription": "เพื่อให้สามารถสแกน QR Code ได้ แอปต้องการสิทธิ์ในการเข้าถึงกล้องของคุณ โปรดอนุญาตสิทธิ์กล้องในการตั้งค่า",
+  "cameraPermissionDenied": "ไม่ได้รับอนุญาตให้ใช้กล้อง",
+  "positionQRCodeInFrame": "วาง QR Code ในกรอบเพื่อสแกน",
+  "qrCodeScannedSuccessfully": "สแกน QR Code สำเร็จ",
+  "stopScanning": "หยุดการสแกน",
+  "startScanning": "เริ่มการสแกน",
+  "locationPermissionRequired": "ต้องการสิทธิ์ตำแหน่ง",
+  "locationPermissionDescription": "เพื่อให้สามารถตรวจสอบตำแหน่งของคุณสำหรับภารกิจนี้ แอปต้องการสิทธิ์ในการเข้าถึงตำแหน่งของคุณ โปรดอนุญาตสิทธิ์ตำแหน่งในการตั้งค่า",
+  "locationPermissionDenied": "ไม่ได้รับอนุญาตให้ใช้ตำแหน่ง",
+  "grantPermission": "อนุญาตสิทธิ์",
+  "grantLocationPermission": "อนุญาตสิทธิ์ตำแหน่ง",
+  "missionCompleted": "ภารกิจสำเร็จ",
+  "answerQuestion": "ตอบคำถาม"
 }

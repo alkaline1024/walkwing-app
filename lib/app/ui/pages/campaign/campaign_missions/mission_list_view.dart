@@ -13,6 +13,7 @@ import 'package:walkwing/app/ui/widgets/campaigns/mission_badge.dart';
 import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:get/get.dart';
+import 'package:walkwing/l10n/l10n.dart';
 
 class MissionListView extends StatelessWidget {
   final CampaignMissionsController controller;
@@ -225,7 +226,7 @@ class _MissionContent extends StatelessWidget {
             ),
             if (mission.isCompleted)
               MissionBadge(
-                text: 'Completed',
+                text: context.l10n.missionCompletedLabel,
                 bg: primary.withOpacity(0.2),
                 fg: primary,
               ),
@@ -235,7 +236,7 @@ class _MissionContent extends StatelessWidget {
                         CampaignPublicViewWithMetaCompleteCondition
                             .allMissions))
               MissionBadge(
-                text: 'Required',
+                text: context.l10n.missionRequiredLabel,
                 bg: AppColors.missionRequired.withOpacity(0.2),
                 fg: AppColors.missionRequired,
               ),
@@ -281,7 +282,7 @@ class _MissionContent extends StatelessWidget {
               Icon(LucideIcons.mapPin, size: 16, color: primary),
               const SizedBox(width: 8),
               Text(
-                mission.qrLocation!.location.address ?? 'Unknown Location',
+                mission.qrLocation!.location.address ?? context.l10n.unknownLocation,
                 style: TextStyle(
                   fontSize: 14,
                   color: isDark ? Colors.grey[400] : Colors.grey[600],

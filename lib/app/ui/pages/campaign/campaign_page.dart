@@ -21,8 +21,9 @@ class CampaignPage extends GetView<CampaignController> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return MainLayout(
-      title: 'Campaigns',
+      title: l10n.campaigns,
       child: Scaffold(
         body: Column(
           children: [
@@ -48,6 +49,7 @@ class _RenderCampaignPage extends GetView<CampaignController> {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
+    // TODO: Get provinces from JSON
     final provinces = <String>[
       'กรุงเทพมหานคร',
       'เชียงใหม่',
@@ -105,6 +107,7 @@ class _RenderCampaignHighlights extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = context.l10n;
     return Column(
       children: [
         Padding(
@@ -117,7 +120,7 @@ class _RenderCampaignHighlights extends StatelessWidget {
                 color: theme.colorScheme.primary,
                 size: 32,
               ),
-              Text('Highlights',
+              Text(l10n.highlights,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
@@ -214,15 +217,16 @@ class _HighlightCard extends StatelessWidget {
 
 class _RenderCampaignTypeSelector extends GetView<CampaignController> {
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Wrap(
         spacing: 8,
         children: [
-          _tab(context, 'All', null),
-          _tab(context, 'Mission', ActivityType.mission),
-          _tab(context, 'Trip', ActivityType.trip),
-          _tab(context, 'City', ActivityType.city),
+          _tab(context, l10n.all, null),
+          _tab(context, l10n.missionWalk, ActivityType.mission),
+          _tab(context, l10n.tripWalk, ActivityType.trip),
+          _tab(context, l10n.cityWalk, ActivityType.city),
         ],
       ),
     );
@@ -266,6 +270,7 @@ class _RenderProvinceSelector extends StatelessWidget {
   });
 
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final theme = Theme.of(context);
     final border = selectedProvince.isNotEmpty
         ? OutlineInputBorder(
@@ -280,7 +285,7 @@ class _RenderProvinceSelector extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: DropdownButtonFormField<String>(
           value: selectedProvince.isEmpty ? null : selectedProvince,
-          hint: const Text('Select Location'),
+          hint: Text(l10n.selectLocation),
           items: provinces
               .map((p) => DropdownMenuItem(value: p, child: Text(p)))
               .toList(),
@@ -451,7 +456,7 @@ class _CampaignCard extends GetView<CampaignController> {
                       Text(
                         campaign.startingPrice != null
                             ? '฿${campaign.startingPrice}'
-                            : 'FREE',
+                            : context.l10n.free,
                         style: TextStyle(
                             color: Theme.of(context).colorScheme.primary,
                             fontWeight: FontWeight.bold,

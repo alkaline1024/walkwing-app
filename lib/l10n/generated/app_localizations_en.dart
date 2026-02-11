@@ -1164,4 +1164,217 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get failedToSaveFile => 'Failed to save file';
+
+  @override
+  String get challengeNotFound =>
+      'No challenge found. Please check back later.';
+
+  @override
+  String get highlights => 'Highlights';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get missionWalk => 'Mission';
+
+  @override
+  String get tripWalk => 'Trip';
+
+  @override
+  String get cityWalk => 'City';
+
+  @override
+  String get registrationDate => 'Registration Date';
+
+  @override
+  String get campaignDate => 'Campaign Start Date';
+
+  @override
+  String get location => 'Location';
+
+  @override
+  String get participants => 'Participants';
+
+  @override
+  String get rewards => 'Rewards';
+
+  @override
+  String get aboutThisCampaign => 'About This Campaign';
+
+  @override
+  String get walkingRoute => 'Walking Route';
+
+  @override
+  String get followThisPathForBestExperience =>
+      'Follow this path for the best experience';
+
+  @override
+  String get completeMissionAlongTheRouteToEarnRewards =>
+      'Complete missions along the route to earn rewards';
+
+  @override
+  String get stops => 'Stops';
+
+  @override
+  String get missions => 'Missions';
+
+  @override
+  String get required => 'Required';
+
+  @override
+  String rollAmount(int count) {
+    return '$count rolls';
+  }
+
+  @override
+  String get organizedBy => 'Organized by';
+
+  @override
+  String get startingFrom => 'Starting from';
+
+  @override
+  String get registerDisabledBefore => 'Registration not open yet';
+
+  @override
+  String get registerEnabled => 'Register';
+
+  @override
+  String get buyTicket => 'Buy ticket';
+
+  @override
+  String get registerExpired => 'Registration closed';
+
+  @override
+  String get joinedDisabledBefore => 'Campaign not started yet';
+
+  @override
+  String get joinedEnabled => 'Join Campaign';
+
+  @override
+  String get joinedExpired => 'Campaign ended';
+
+  @override
+  String campaignStartsOn(String date) {
+    return 'Campaign starts on $date';
+  }
+
+  @override
+  String registrationOpensOn(String date) {
+    return 'Registration opens on $date';
+  }
+
+  @override
+  String missionsCompleted(int completed, int total) {
+    return '$completed of $total missions completed';
+  }
+
+  @override
+  String get claimMyRewards => 'Claim My Rewards';
+
+  @override
+  String get viewMyRewards => 'View My Rewards';
+
+  @override
+  String get completedAllMissions => 'You have completed all missions';
+
+  @override
+  String get rolls => 'Rolls';
+
+  @override
+  String remainingRolls(int count) {
+    return 'Remaining rolls: $count';
+  }
+
+  @override
+  String get gashaponMachineTickets => 'Gashapon Machine Tickets';
+
+  @override
+  String get goToGashapons => 'Go to Gashapons';
+
+  @override
+  String get noMissionsAvailable => 'No missions available at the moment';
+
+  @override
+  String missionOf(int number, int total) {
+    return 'Mission $number of $total';
+  }
+
+  @override
+  String get swipeToBrowseMissions => 'Swipe to browse next/previous missions';
+
+  @override
+  String get missionTypeScanQr => 'Scan QR';
+
+  @override
+  String get missionTypeQuestion => 'Question';
+
+  @override
+  String get missionRequiredLabel => 'Required';
+
+  @override
+  String get missionCompletedLabel => 'Completed';
+
+  @override
+  String get typeYourAnswerHere => 'Type your answer here...';
+
+  @override
+  String get unknownLocation => 'Unknown location';
+
+  @override
+  String get questionMission => 'Question mission';
+
+  @override
+  String get yourAnswer => 'Your answer';
+
+  @override
+  String get submitAnswer => 'Submit answer';
+
+  @override
+  String get scanQrCode => 'Scan QR Code';
+
+  @override
+  String get cameraPermission => 'Camera Permission';
+
+  @override
+  String get cameraPermissionDescription =>
+      'To scan QR Codes, the app needs access to your camera. Please grant camera permission in settings.';
+
+  @override
+  String get cameraPermissionDenied => 'Camera access denied';
+
+  @override
+  String get positionQRCodeInFrame =>
+      'Position the QR Code within the frame to scan';
+
+  @override
+  String get qrCodeScannedSuccessfully => 'QR Code scanned successfully';
+
+  @override
+  String get stopScanning => 'Stop scanning';
+
+  @override
+  String get startScanning => 'Start scanning';
+
+  @override
+  String get locationPermissionRequired => 'Location Permission Required';
+
+  @override
+  String get locationPermissionDescription =>
+      'To verify your location for this mission, the app needs access to your location. Please grant location permission in settings.';
+
+  @override
+  String get locationPermissionDenied => 'Location access denied';
+
+  @override
+  String get grantPermission => 'Grant Permission';
+
+  @override
+  String get grantLocationPermission => 'Grant Location Permission';
+
+  @override
+  String get missionCompleted => 'Mission Completed';
+
+  @override
+  String get answerQuestion => 'Answer Question';
 }

@@ -1130,7 +1130,6 @@
   "@allPointsClaimed": {
     "description": "Message when all past points have been claimed"
   },
-
   "reduceCarbon": "减少碳排放",
   "@reduceCarbon": {
     "description": "Reduce Carbon stat type"
@@ -1151,7 +1150,6 @@
   "@noData": {
     "description": "Empty state text when no data is available"
   },
-
   "accountSettings": "账户设置",
   "@accountSettings": {
     "description": "Account settings section header"
@@ -1228,7 +1226,6 @@
   "@deleteAccountAndAllDataPermanently": {
     "description": "Delete account description"
   },
-
   "searchByShopName": "按店铺名搜索...",
   "@searchByShopName": {
     "description": "Shop search placeholder"
@@ -1408,5 +1405,125 @@
   "redeemMethodUnredeemable": "不可领取",
   "saveFile": "保存文件",
   "fileSavedSuccessfully": "文件已保存到下载",
-  "failedToSaveFile": "保存文件失败"
+  "failedToSaveFile": "保存文件失败",
+  "challengeNotFound": "未找到挑战",
+  "highlights": "热门活动",
+  "all": "全部",
+  "missionWalk": "任务",
+  "tripWalk": "旅行",
+  "cityWalk": "城市",
+  "registrationDate": "注册日期",
+  "campaignDate": "活动开始日期",
+  "location": "地点",
+  "participants": "参与者",
+  "rewards": "奖励",
+  "aboutThisCampaign": "关于本活动",
+  "walkingRoute": "步行路线",
+  "followThisPathForBestExperience": "沿此路径获得最佳体验",
+  "completeMissionAlongTheRouteToEarnRewards": "完成沿途任务以获得奖励",
+  "stops": "停靠点",
+  "missions": "任务",
+  "required": "必需的",
+  "rollAmount": "{count} 次抽奖",
+  "@rollAmount": {
+    "description": "Number of rolls",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "organizedBy": "组织者",
+  "startingFrom": "开始于",
+  "registerDisabledBefore": "尚未开放注册",
+  "registerEnabled": "注册",
+  "buyTicket": "购买票券",
+  "registerExpired": "注册已关闭",
+  "joinedDisabledBefore": "活动尚未开始",
+  "joinedEnabled": "加入活动",
+  "joinedExpired": "活动已结束",
+  "campaignStartsOn": "活动开始于 {date}",
+  "@campaignStartsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "registrationOpensOn": "注册开放于 {date}",
+  "@registrationOpensOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "missionsCompleted": "已完成 {completed} 个任务，共 {total} 个任务",
+  "@missionsCompleted": {
+    "placeholders": {
+      "completed": {
+        "type": "int",
+        "example": "3"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "claimMyRewards": "领取我的奖励",
+  "viewMyRewards": "查看我的奖励",
+  "completedAllMissions": "您已完成所有任务",
+  "rolls": "抽奖次数",
+  "remainingRolls": "剩余抽奖次数: {count}",
+  "@remainingRolls": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "gashaponMachineTickets": "扭蛋机票券",
+  "goToGashapons": "前往扭蛋机",
+  "noMissionsAvailable": "当前没有可用的任务",
+  "missionOf": "任务 {number} / {total}",
+  "@missionOf": {
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "1"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "swipeToBrowseMissions": "滑动浏览上一/下一任务",
+  "missionTypeScanQr": "扫描二维码",
+  "missionTypeQuestion": "问题",
+  "missionRequiredLabel": "必需的",
+  "missionCompletedLabel": "已完成",
+  "typeYourAnswerHere": "在此输入您的答案...",
+  "unknownLocation": "未知地点",
+  "questionMission": "问题任务",
+  "yourAnswer": "您的答案",
+  "submitAnswer": "提交答案",
+  "scanQrCode": "扫描二维码",
+  "cameraPermission": "相机权限",
+  "cameraPermissionDescription": "要扫描二维码，应用需要访问您的相机。请在设置中授予相机权限。",
+  "cameraPermissionDenied": "相机访问被拒绝",
+  "positionQRCodeInFrame": "将二维码置于框内以扫描",
+  "qrCodeScannedSuccessfully": "二维码扫描成功",
+  "stopScanning": "停止扫描",
+  "startScanning": "开始扫描",
+  "locationPermissionRequired": "需要位置权限",
+  "locationPermissionDescription": "为了验证您在此任务中的位置，应用需要访问您的位置。请在设置中授予位置权限。",
+  "locationPermissionDenied": "位置访问被拒绝",
+  "grantPermission": "授予权限",
+  "grantLocationPermission": "授予位置权限",
+  "missionCompleted": "任务完成!",
+  "answerQuestion": "回答问题"
 }

@@ -39,6 +39,7 @@ class App extends StatelessWidget {
                 OverlayEntry(
                   builder: (context) => Material(
                     child: Container(
+                      height: double.infinity,
                       decoration: const BoxDecoration(
                         gradient: LinearGradient(
                           begin: Alignment.topCenter,

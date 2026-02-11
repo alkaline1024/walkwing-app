@@ -15,6 +15,7 @@ import 'package:walkwing/app/ui/pages/campaign/campaign_missions/mission_list_vi
 import 'package:walkwing/app/ui/widgets/app_header.dart';
 import 'package:walkwing/app/ui/widgets/buttons/primary_button.dart';
 import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
+import 'package:walkwing/l10n/l10n.dart';
 
 class ScanQrMissionPage extends GetView<ScanQrMissionController> {
   const ScanQrMissionPage({super.key});
@@ -31,7 +32,7 @@ class ScanQrMissionPage extends GetView<ScanQrMissionController> {
               child: Column(
                 children: [
                   AppHeader(
-                    title: "Scan QR Code",
+                    title: context.l10n.scanQrCode,
                     description: controller.mission.value.name,
                   ),
                   const SizedBox(height: 24),
@@ -66,8 +67,8 @@ class ScanQrMissionPage extends GetView<ScanQrMissionController> {
                             onPermissionSet: (ctrl, p) {
                               if (!p) {
                                 Get.snackbar(
-                                  'Camera Permission',
-                                  'Camera permission is required to scan QR codes.',
+                                  context.l10n.cameraPermission,
+                                  context.l10n.cameraPermissionDescription,
                                   snackPosition: SnackPosition.BOTTOM,
                                 );
                               }
@@ -135,7 +136,7 @@ class ScanQrMissionPage extends GetView<ScanQrMissionController> {
                     );
                   }),
                   Text(
-                    'Position QR Code in Frame',
+                    context.l10n.positionQRCodeInFrame,
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
@@ -163,7 +164,7 @@ class ScanQrMissionPage extends GetView<ScanQrMissionController> {
                   Obx(() {
                     final scanning = controller.isScanning.value;
                     return PrimaryButton(
-                      label: scanning ? 'Stop Scanning' : 'Start Scanning',
+                      label: scanning ? context.l10n.stopScanning : context.l10n.startScanning,
                       icon: LucideIcons.camera,
                       onTap: () async {
                         if (scanning) {
@@ -192,14 +193,14 @@ class ScanQrMissionPage extends GetView<ScanQrMissionController> {
                           padding: const EdgeInsets.all(12),
                           child: Column(
                             children: [
-                              Text('Location Permission Required',
+                              Text(context.l10n.locationPermissionRequired,
                                   style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.bold,
                                       color:
                                           Theme.of(context).colorScheme.error)),
                               Text(
-                                'Location permission is required to verify QR code scans.',
+                                context.l10n.locationPermissionDescription,
                                 style: TextStyle(
                                   color:
                                       Theme.of(context).colorScheme.onSurface,
@@ -216,7 +217,7 @@ class ScanQrMissionPage extends GetView<ScanQrMissionController> {
                                   children: [
                                     Icon(LucideIcons.mapPin),
                                     SizedBox(width: 8),
-                                    Text('Grant Location Permission'),
+                                    Text(context.l10n.grantLocationPermission),
                                   ],
                                 ),
                               ),

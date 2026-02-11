@@ -11,11 +11,13 @@ import 'package:walkwing/app/ui/pages/campaign/campaign_missions/mission_list_vi
 import 'package:walkwing/app/ui/widgets/app_header.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
+import 'package:walkwing/l10n/l10n.dart';
 
 class CampaignMissionsPage extends GetView<CampaignMissionsController> {
   const CampaignMissionsPage({super.key});
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final campaign = controller.campaign;
     return Scaffold(
       body: Column(
@@ -32,8 +34,9 @@ class CampaignMissionsPage extends GetView<CampaignMissionsController> {
                         children: [
                           AppHeader(
                             title: campaign.name.getLocalizedName(),
-                            description:
-                                '${controller.completedCount} / ${controller.missions.length} missions completed',
+                            description: l10n.missionsCompleted(
+                                controller.completedCount,
+                                controller.missions.length),
                             rightWidget: IconButton(
                               icon: Icon(
                                 controller.viewMode.value ==
@@ -60,8 +63,6 @@ class CampaignMissionsPage extends GetView<CampaignMissionsController> {
                     ),
                   ),
                 ),
-                // TODO: enable claim reward button if mission completed
-
                 if (controller.canClaimReward && !controller.hasClaimedReward)
                   Positioned(
                     left: 16,
@@ -77,7 +78,6 @@ class CampaignMissionsPage extends GetView<CampaignMissionsController> {
                       ),
                     ),
                   ),
-
                 if (controller.hasClaimedReward)
                   Positioned(
                     left: 16,
@@ -91,7 +91,6 @@ class CampaignMissionsPage extends GetView<CampaignMissionsController> {
                       ),
                     ),
                   ),
-
                 if (controller.reward.value != null)
                   CongratulationsRewardPopup(
                     reward: controller.reward.value,
@@ -160,11 +159,11 @@ class ClaimRewardButton extends StatelessWidget {
                 opacity: loading ? 0 : 1,
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
-                  children: const [
+                  children: [
                     Icon(LucideIcons.gift, size: 18, color: Colors.black),
                     SizedBox(width: 10),
                     Text(
-                      "Claim Your Reward!",
+                      context.l10n.claimMyRewards,
                       style: TextStyle(
                         color: Colors.black,
                         fontSize: 15.5,
@@ -221,6 +220,8 @@ class ViewRewardButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
     return Container(
       width: double.infinity,
       height: 56,
@@ -250,11 +251,11 @@ class ViewRewardButton extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
-            children: const [
+            children: [
               Icon(LucideIcons.gift, size: 18, color: Colors.black),
               SizedBox(width: 10),
               Text(
-                "View Your Reward",
+                l10n.viewMyRewards,
                 style: TextStyle(
                   color: Colors.black,
                   fontSize: 15.5,

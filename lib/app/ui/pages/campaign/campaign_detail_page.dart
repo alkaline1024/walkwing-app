@@ -14,6 +14,7 @@ import 'package:walkwing/app/ui/widgets/campaigns/campaign_type_label.dart';
 import 'package:walkwing/app/utils/date_utils.dart';
 import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 import 'package:walkwing/app/ui/widgets/campaigns/mission_badge.dart';
+import 'package:walkwing/l10n/l10n.dart';
 
 enum CampaignButtonState {
   registerDisabledBefore, // ยังไม่ถึงวันสมัคร
@@ -144,6 +145,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
   Widget _infoGrid(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final campaign = controller.campaign;
+    final l10n = context.l10n;
 
     Widget card(IconData icon, String label, String value) {
       return Container(
@@ -174,17 +176,17 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
       children: [
         card(
           Icons.calendar_today,
-          'Registration Date',
+          l10n.registrationDate,
           '${DateFormatter.formatLocalizedDate(campaign.value.registrationStartedDate)} - ${DateFormatter.formatLocalizedDate(campaign.value.registrationEndedDate)}',
         ),
         card(
           Icons.calendar_today,
-          'Campaign Date',
+          l10n.campaignDate,
           '${DateFormatter.formatLocalizedDate(campaign.value.campaignStartedDate)} - ${DateFormatter.formatLocalizedDate(campaign.value.campaignEndedDate)}',
         ),
         card(
           Icons.place,
-          'Location',
+          l10n.location,
           campaign.value.location.address!,
         ),
         Row(
@@ -194,7 +196,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
               Expanded(
                 child: card(
                   Icons.people,
-                  'Participants',
+                  l10n.participants,
                   (campaign.value.apiModel.maximumParticipants <= 0)
                       ? '${campaign.value.apiModel.participantsCount}'
                       : '${campaign.value.apiModel.participantsCount}/${campaign.value.apiModel.maximumParticipants}',
@@ -203,7 +205,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
             Expanded(
               child: card(
                 Icons.card_giftcard,
-                'Rewards',
+                l10n.rewards,
                 '${campaign.value.apiModel.campaignRewards?.fold<int>(0, (s, r) => s + r.gashaponMachineRolls)} Rolls',
               ),
             ),
@@ -214,14 +216,15 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
   }
 
   Widget _description(BuildContext context) {
+    final l10n = context.l10n;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final campaign = controller.campaign;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'About This Activity',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        Text(
+          l10n.aboutThisCampaign,
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 12),
         Text(
@@ -237,6 +240,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
   }
 
   Widget _walkingRoute(BuildContext context) {
+    final l10n = context.l10n;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final campaign = controller.campaign;
     final missions = controller.missions;
@@ -244,9 +248,9 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 24),
-        const Text(
-          'Walking Route',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        Text(
+          l10n.walkingRoute,
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 12),
         Container(
@@ -283,13 +287,13 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
-                          'Follow this path for the best experience',
-                          style: TextStyle(fontWeight: FontWeight.bold),
+                        Text(
+                          l10n.followThisPathForBestExperience,
+                          style: const TextStyle(fontWeight: FontWeight.bold),
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'Complete missions along the route to unlock rewards',
+                          l10n.completeMissionAlongTheRouteToEarnRewards,
                           style: TextStyle(
                             fontSize: 13,
                             color: isDark
@@ -325,7 +329,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
-                        '${missions.length} Stops',
+                        '${missions.length} ${l10n.stops}',
                         style: const TextStyle(
                           color: Colors.white,
                           fontSize: 12,
@@ -345,13 +349,14 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
 
   Widget _missionsPreview(
       BuildContext context, List<CampaignMissionModel> missions) {
+    final l10n = context.l10n;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 24),
         Text(
-          'Missions (${missions.length})',
+          '${l10n.missions} (${missions.length})',
           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 12),
@@ -393,14 +398,14 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
                                   CampaignPublicViewWithMetaCompleteCondition
                                       .allMissions)
                             MissionBadge(
-                              text: 'Required',
+                              text: l10n.required,
                               bg: AppColors.missionRequired.withOpacity(0.2),
                               fg: AppColors.missionRequired,
                             ),
                         ],
                       ),
                       Text(
-                        mission.description.getLocalizedName(),
+                        mission.description,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(fontSize: 12),
@@ -440,6 +445,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
   }
 
   Widget _rewards(BuildContext context) {
+    final l10n = context.l10n;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final campaign = controller.campaign;
     final rewards = campaign.value.apiModel.campaignRewards ?? [];
@@ -448,7 +454,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
       children: [
         SizedBox(height: 24),
         Text(
-          'Rewards',
+          l10n.rewards,
           style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 12),
@@ -492,7 +498,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
                         style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
                       Text(
-                        '${reward.gashaponMachineRolls} ${reward.gashaponMachineRolls > 1 ? 'Rolls' : 'Roll'}',
+                        l10n.rollAmount(reward.gashaponMachineRolls),
                         style: TextStyle(
                           fontSize: 13,
                           color: isDark
@@ -516,6 +522,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
   }
 
   Widget _organizer(BuildContext context) {
+    final l10n = context.l10n;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       width: double.infinity,
@@ -528,7 +535,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Organized by',
+            l10n.organizedBy,
             style: TextStyle(
               fontSize: 12,
               color: isDark ? Colors.grey.shade400 : Colors.grey.shade600,
@@ -545,6 +552,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
   }
 
   Widget _bottomCTA(BuildContext context) {
+    final l10n = context.l10n;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final campaign = controller.campaign;
     final startingPrice = campaign.value.startingPrice;
@@ -570,7 +578,8 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Starting from', style: TextStyle(fontSize: 12)),
+                          Text(l10n.startingFrom,
+                              style: TextStyle(fontSize: 12)),
                           Text(
                             '฿$startingPrice',
                             style: TextStyle(
@@ -619,20 +628,22 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
     }
   }
 
-  String _buttonText(CampaignButtonState state, bool isFreeCampaign) {
+  String _buttonText(
+      BuildContext context, CampaignButtonState state, bool isFreeCampaign) {
+    final l10n = context.l10n;
     switch (state) {
       case CampaignButtonState.registerDisabledBefore:
-        return 'เปิดลงทะเบียนเร็ว ๆ นี้';
+        return l10n.registerDisabledBefore;
       case CampaignButtonState.registerEnabled:
-        return isFreeCampaign ? 'ลงทะเบียน' : 'ซื้อบัตรเข้าร่วม';
+        return isFreeCampaign ? l10n.registerEnabled : l10n.buyTicket;
       case CampaignButtonState.registerExpired:
-        return 'หมดเขตรับสมัคร';
+        return l10n.registerExpired;
       case CampaignButtonState.joinedDisabledBefore:
-        return 'กิจกรรมยังไม่เริ่ม';
+        return l10n.joinedDisabledBefore;
       case CampaignButtonState.joinedEnabled:
-        return 'เข้าร่วมกิจกรรม';
+        return l10n.joinedEnabled;
       case CampaignButtonState.joinedExpired:
-        return 'กิจกรรมสิ้นสุดแล้ว';
+        return l10n.joinedExpired;
     }
   }
 
@@ -654,6 +665,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
   }
 
   Widget _joinCampaignButton(BuildContext context) {
+    final l10n = context.l10n;
     return Obx(() {
       final isFreeCampaign = controller.campaign.value.startingPrice == null;
 
@@ -667,7 +679,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
         isJoined: controller.campaignProgress.value != null,
       );
       final onPressed = _buttonOnPressed(state, isFreeCampaign);
-      final actionText = _buttonText(state, isFreeCampaign);
+      final actionText = _buttonText(context, state, isFreeCampaign);
 
       final loading = controller.isJoiningFreeCampaign.value ||
           controller.isLoadingCampaignProgress.value;
@@ -677,11 +689,13 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
         children: [
           if (state == CampaignButtonState.joinedDisabledBefore)
             Text(
-              "Campaign starts on ${DateFormatter.formatDateWithTime(controller.campaign.value.campaignStartedDate)}",
+              l10n.campaignStartsOn(DateFormatter.formatDateWithTime(
+                  controller.campaign.value.campaignStartedDate)),
             ),
           if (state == CampaignButtonState.registerDisabledBefore)
             Text(
-              "Registration opens on ${DateFormatter.formatDateWithTime(controller.campaign.value.registrationStartedDate)}",
+              l10n.registrationOpensOn(DateFormatter.formatDateWithTime(
+                  controller.campaign.value.registrationStartedDate)),
             ),
           ElevatedButton(
             onPressed: loading ? null : onPressed,

@@ -1152,4 +1152,215 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get failedToSaveFile => 'บันทึกไฟล์ไม่สำเร็จ';
+
+  @override
+  String get challengeNotFound => 'ยังไม่มีชาเลนจ์ในขณะนี้';
+
+  @override
+  String get highlights => 'ไฮไลท์';
+
+  @override
+  String get all => 'ทั้งหมด';
+
+  @override
+  String get missionWalk => 'ภารกิจ';
+
+  @override
+  String get tripWalk => 'ทริป';
+
+  @override
+  String get cityWalk => 'เมือง';
+
+  @override
+  String get registrationDate => 'วันที่ลงทะเบียน';
+
+  @override
+  String get campaignDate => 'วันที่เริ่มแคมเปญ';
+
+  @override
+  String get location => 'สถานที่';
+
+  @override
+  String get participants => 'ผู้เข้าร่วม';
+
+  @override
+  String get rewards => 'รางวัล';
+
+  @override
+  String get aboutThisCampaign => 'เกี่ยวกับแคมเปญนี้';
+
+  @override
+  String get walkingRoute => 'เส้นทางการเดิน';
+
+  @override
+  String get followThisPathForBestExperience =>
+      'เดินตามเส้นทางนี้เพื่อประสบการณ์ที่ดีที่สุด';
+
+  @override
+  String get completeMissionAlongTheRouteToEarnRewards =>
+      'ทำภารกิจตามเส้นทางเพื่อรับรางวัล';
+
+  @override
+  String get stops => 'จุดแวะ';
+
+  @override
+  String get missions => 'ภารกิจ';
+
+  @override
+  String get required => 'จำเป็น';
+
+  @override
+  String rollAmount(int count) {
+    return '$count ครั้ง';
+  }
+
+  @override
+  String get organizedBy => 'จัดโดย';
+
+  @override
+  String get startingFrom => 'ราคาเริ่มต้นที่';
+
+  @override
+  String get registerDisabledBefore => 'ยังไม่เปิดให้ลงทะเบียน';
+
+  @override
+  String get registerEnabled => 'ลงทะเบียน';
+
+  @override
+  String get buyTicket => 'ซื้อบัตรเข้าร่วม';
+
+  @override
+  String get registerExpired => 'หมดเขตรับสมัคร';
+
+  @override
+  String get joinedDisabledBefore => 'แคมเปญยังไม่เริ่ม';
+
+  @override
+  String get joinedEnabled => 'เข้าร่วมแคมเปญ';
+
+  @override
+  String get joinedExpired => 'แคมเปญสิ้นสุดแล้ว';
+
+  @override
+  String campaignStartsOn(String date) {
+    return 'แคมเปญเริ่มวันที่ $date';
+  }
+
+  @override
+  String registrationOpensOn(String date) {
+    return 'เปิดให้ลงทะเบียนวันที่ $date';
+  }
+
+  @override
+  String missionsCompleted(int completed, int total) {
+    return 'เสร็จสิ้นไปแล้ว $completed จาก $total';
+  }
+
+  @override
+  String get claimMyRewards => 'รับรางวัล!';
+
+  @override
+  String get viewMyRewards => 'ดูรางวัลที่ได้รับ';
+
+  @override
+  String get completedAllMissions => 'คุณทำภารกิจทั้งหมดสำเร็จแล้ว';
+
+  @override
+  String get rolls => 'สุ่ม';
+
+  @override
+  String remainingRolls(int count) {
+    return 'สุ่มที่เหลือ $count ครั้ง';
+  }
+
+  @override
+  String get gashaponMachineTickets => 'ตั๋วสุ่มกาชาปอง';
+
+  @override
+  String get goToGashapons => 'ไปที่กาชาปอง';
+
+  @override
+  String get noMissionsAvailable => 'ไม่มีภารกิจในขณะนี้';
+
+  @override
+  String missionOf(int number, int total) {
+    return 'ภารกิจที่ $number จาก $total';
+  }
+
+  @override
+  String get swipeToBrowseMissions => 'ปัดเพื่อดูภารกิจถัดไป/ก่อนหน้า';
+
+  @override
+  String get missionTypeScanQr => 'สแกน QR';
+
+  @override
+  String get missionTypeQuestion => 'ตอบคำถาม';
+
+  @override
+  String get missionRequiredLabel => 'จำเป็น';
+
+  @override
+  String get missionCompletedLabel => 'สำเร็จ';
+
+  @override
+  String get typeYourAnswerHere => 'พิมพ์คำตอบของคุณที่นี่...';
+
+  @override
+  String get unknownLocation => 'ไม่ระบุสถานที่';
+
+  @override
+  String get questionMission => 'ภารกิจคำถาม';
+
+  @override
+  String get yourAnswer => 'คำตอบของคุณ';
+
+  @override
+  String get submitAnswer => 'ส่งคำตอบ';
+
+  @override
+  String get scanQrCode => 'สแกน QR Code';
+
+  @override
+  String get cameraPermission => 'สิทธิ์การใช้กล้อง';
+
+  @override
+  String get cameraPermissionDescription =>
+      'เพื่อให้สามารถสแกน QR Code ได้ แอปต้องการสิทธิ์ในการเข้าถึงกล้องของคุณ โปรดอนุญาตสิทธิ์กล้องในการตั้งค่า';
+
+  @override
+  String get cameraPermissionDenied => 'ไม่ได้รับอนุญาตให้ใช้กล้อง';
+
+  @override
+  String get positionQRCodeInFrame => 'วาง QR Code ในกรอบเพื่อสแกน';
+
+  @override
+  String get qrCodeScannedSuccessfully => 'สแกน QR Code สำเร็จ';
+
+  @override
+  String get stopScanning => 'หยุดการสแกน';
+
+  @override
+  String get startScanning => 'เริ่มการสแกน';
+
+  @override
+  String get locationPermissionRequired => 'ต้องการสิทธิ์ตำแหน่ง';
+
+  @override
+  String get locationPermissionDescription =>
+      'เพื่อให้สามารถตรวจสอบตำแหน่งของคุณสำหรับภารกิจนี้ แอปต้องการสิทธิ์ในการเข้าถึงตำแหน่งของคุณ โปรดอนุญาตสิทธิ์ตำแหน่งในการตั้งค่า';
+
+  @override
+  String get locationPermissionDenied => 'ไม่ได้รับอนุญาตให้ใช้ตำแหน่ง';
+
+  @override
+  String get grantPermission => 'อนุญาตสิทธิ์';
+
+  @override
+  String get grantLocationPermission => 'อนุญาตสิทธิ์ตำแหน่ง';
+
+  @override
+  String get missionCompleted => 'ภารกิจสำเร็จ';
+
+  @override
+  String get answerQuestion => 'ตอบคำถาม';
 }
