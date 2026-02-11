@@ -36,4 +36,11 @@ class DateFormatter {
     final locale = Get.locale ?? const Locale('en');
     return DateFormat('d/MM/yyyy HH:mm', locale.languageCode).format(date);
   }
+
+  /// Is between two dates (inclusive)
+  static bool isBetween(DateTime date, DateTime start, DateTime end) {
+    return date.isAtSameMomentAs(start) ||
+        date.isAtSameMomentAs(end) ||
+        (date.isAfter(start) && date.isBefore(end));
+  }
 }

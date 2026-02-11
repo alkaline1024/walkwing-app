@@ -5,6 +5,7 @@ import 'package:walkwing/app/data/repositories/campaign_repository.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_page.dart';
 import 'package:walkwing/app/utils/api_url_helper.dart';
+import 'package:walkwing/app/utils/date_utils.dart';
 import 'package:walkwing/app/utils/result.dart';
 
 class CampaignDetailController extends GetxController {
@@ -17,6 +18,7 @@ class CampaignDetailController extends GetxController {
   String get campaignId => campaign.value.apiModel.id;
 
   final isLoadingCampaignDetail = false.obs;
+  final isLoadingCampaignProgress = false.obs;
   final isLoadingMissions = false.obs;
   final missions = <CampaignMissionModel>[].obs;
 
@@ -27,20 +29,30 @@ class CampaignDetailController extends GetxController {
     Get.toNamed(AppRoutes.CAMPAIGN_MISSIONS, arguments: campaign.value);
   }
 
+  void onJoinSuccess() {
+    loadData();
+    // After successfully joining the campaign, check if it's active and navigate to missions
+    if (DateFormatter.isBetween(DateTime.now(),
+        campaign.value.campaignStartedDate, campaign.value.campaignEndedDate)) {
+      gotoCampaignMissions();
+    }
+  }
+
   Future<void> handleJoinFreeCampaign() async {
     isJoiningFreeCampaign.value = true;
     try {
       final result = await _campaignRepository.joinFreeCampaign(campaignId);
       switch (result) {
         case Ok():
-          gotoCampaignMissions();
+          // If join is successful, check if campaign is active and navigate to missions
+          onJoinSuccess();
         case Error():
           // Handle error if needed
           if (result.error
               .toString()
               .contains('User has already joined this campaign')) {
             // User already joined, navigate to missions
-            return gotoCampaignMissions();
+            return onJoinSuccess();
           }
           Get.snackbar(
             'Error',
@@ -93,6 +105,7 @@ class CampaignDetailController extends GetxController {
   }
 
   Future<void> _fetchUserCampaignProgress() async {
+    isLoadingCampaignProgress.value = true;
     try {
       final result = await _campaignRepository.getUserCampaignProgress(
         campaignId,
@@ -107,7 +120,9 @@ class CampaignDetailController extends GetxController {
       }
     } catch (e) {
       print('Error fetching user campaign progress: $e');
-    } finally {}
+    } finally {
+      isLoadingCampaignProgress.value = false;
+    }
   }
 
   Future<void> _fetchCampaignMissions() async {

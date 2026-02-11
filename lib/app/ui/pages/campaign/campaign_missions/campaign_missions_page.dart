@@ -21,8 +21,8 @@ class CampaignMissionsPage extends GetView<CampaignMissionsController> {
       body: Column(
         children: [
           Expanded(
-            child: Obx(
-              () => Stack(children: [
+            child: Obx(() {
+              return Stack(children: [
                 RefreshIndicator(
                   onRefresh: () => controller.loadData(),
                   child: SafeArea(
@@ -99,8 +99,8 @@ class CampaignMissionsPage extends GetView<CampaignMissionsController> {
                     onClose: controller.closeRewardPopup,
                     onGoToGashapons: controller.goToGashapons,
                   ),
-              ]),
-            ),
+              ]);
+            }),
           ),
           BottomNavBar(currentIndex: 1)
         ],

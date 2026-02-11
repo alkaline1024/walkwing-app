@@ -85,6 +85,7 @@ class QuestionMissionPage extends GetView<QuestionMissionController> {
                         const SizedBox(height: 24),
                         PrimaryButton(
                           label: 'Submit Answer',
+                          disabled: controller.answer.value.isEmpty,
                           loading: controller.isSubmitting.value,
                           onTap: () async {
                             if (controller.isSubmitting.value) return;

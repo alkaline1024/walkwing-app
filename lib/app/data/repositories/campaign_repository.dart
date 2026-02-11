@@ -114,7 +114,11 @@ class CampaignRepository {
     if (response.isSuccessful && response.body != null) {
       return Result.ok(response.body!);
     } else {
-      return Result.error(Exception('Failed to fetch user campaign progress'));
+      if (response.statusCode == 404) {
+        return Result.error(Exception('User has not joined this campaign'));
+      }
+      return Result.error(
+          Exception(response.error ?? 'Failed to join free campaign'));
     }
   }
 

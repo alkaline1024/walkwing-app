@@ -15,6 +15,15 @@ import 'package:walkwing/app/utils/date_utils.dart';
 import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 import 'package:walkwing/app/ui/widgets/campaigns/mission_badge.dart';
 
+enum CampaignButtonState {
+  registerDisabledBefore, // ยังไม่ถึงวันสมัคร
+  registerEnabled, // สมัครได้
+  registerExpired, // สมัครหมดอายุ
+  joinedDisabledBefore, // สมัครแล้ว แต่ยังไม่ถึงวันเล่น
+  joinedEnabled, // เข้าเล่นได้
+  joinedExpired, // กิจกรรมหมดอายุ
+}
+
 class CampaignDetailPage extends GetView<CampaignDetailController> {
   const CampaignDetailPage({super.key});
 
@@ -551,10 +560,13 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
         ),
         child: SafeArea(
           top: false,
-          child: startingPrice != null
-              ? Row(
-                  children: [
-                    Expanded(
+          child: Row(
+            mainAxisSize: MainAxisSize.max,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              startingPrice == null
+                  ? const SizedBox.shrink()
+                  : Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -570,74 +582,131 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
                         ],
                       ),
                     ),
-                    // Expanded(
-                    //   child: Padding(
-                    //     padding: const EdgeInsets.only(right: 8),
-                    //     child: ElevatedButton(
-                    //       onPressed: controller.handleJoinCampaign,
-                    //       style: ElevatedButton.styleFrom(
-                    //         backgroundColor:
-                    //             Theme.of(context).colorScheme.primary,
-                    //         padding: const EdgeInsets.symmetric(vertical: 16),
-                    //       ),
-                    //       child: Text(
-                    //         'Join Now (Test)',
-                    //         style: TextStyle(
-                    //             color: Theme.of(context).colorScheme.onPrimary),
-                    //       ),
-                    //     ),
-                    //   ),
-                    // ),
-                    Expanded(
-                      child: ElevatedButton(
-                        onPressed: controller.handleBuyTicket,
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor:
-                              Theme.of(context).colorScheme.primary,
-                          padding: const EdgeInsets.symmetric(vertical: 16),
-                        ),
-                        child: Text(
-                          'Buy Ticket',
-                          style: TextStyle(
-                              color: Theme.of(context).colorScheme.onPrimary),
-                        ),
-                      ),
-                    ),
-                  ],
-                )
-              : Obx(
-                  () => ElevatedButton(
-                    onPressed: () {
-                      if (controller.isJoiningFreeCampaign.value) return;
-                      if (controller.campaignProgress.value != null) {
-                        // User already joined, navigate to missions
-                        return controller.gotoCampaignMissions();
-                      }
-                      controller.handleJoinFreeCampaign();
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Theme.of(context).colorScheme.primary,
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                    ),
-                    child: controller.isJoiningFreeCampaign.value
-                        ? SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 3,
-                              color: Theme.of(context).colorScheme.onPrimary,
-                            ),
-                          )
-                        : Text(
-                            'Join Now - FREE',
-                            style: TextStyle(
-                              color: Theme.of(context).colorScheme.onPrimary,
-                            ),
-                          ),
-                  ),
-                ),
+              Flexible(
+                child: _joinCampaignButton(context),
+              ),
+            ],
+          ),
         ),
       ),
     );
+  }
+
+  CampaignButtonState getCampaignButtonState({
+    required DateTime now,
+    required DateTime registrationStartedDate,
+    required DateTime registrationEndedDate,
+    required DateTime startedDate,
+    required DateTime endedDate,
+    required bool isJoined,
+  }) {
+    if (!isJoined) {
+      if (now.isBefore(registrationStartedDate)) {
+        return CampaignButtonState.registerDisabledBefore;
+      }
+      if (now.isAfter(registrationEndedDate)) {
+        return CampaignButtonState.registerExpired;
+      }
+      return CampaignButtonState.registerEnabled;
+    } else {
+      if (now.isBefore(startedDate)) {
+        return CampaignButtonState.joinedDisabledBefore;
+      }
+      if (now.isAfter(endedDate)) {
+        return CampaignButtonState.joinedExpired;
+      }
+      return CampaignButtonState.joinedEnabled;
+    }
+  }
+
+  String _buttonText(CampaignButtonState state, bool isFreeCampaign) {
+    switch (state) {
+      case CampaignButtonState.registerDisabledBefore:
+        return 'เปิดลงทะเบียนเร็ว ๆ นี้';
+      case CampaignButtonState.registerEnabled:
+        return isFreeCampaign ? 'ลงทะเบียน' : 'ซื้อบัตรเข้าร่วม';
+      case CampaignButtonState.registerExpired:
+        return 'หมดเขตรับสมัคร';
+      case CampaignButtonState.joinedDisabledBefore:
+        return 'กิจกรรมยังไม่เริ่ม';
+      case CampaignButtonState.joinedEnabled:
+        return 'เข้าร่วมกิจกรรม';
+      case CampaignButtonState.joinedExpired:
+        return 'กิจกรรมสิ้นสุดแล้ว';
+    }
+  }
+
+  VoidCallback? _buttonOnPressed(
+      CampaignButtonState state, bool isFreeCampaign) {
+    switch (state) {
+      case CampaignButtonState.registerDisabledBefore:
+      case CampaignButtonState.registerExpired:
+      case CampaignButtonState.joinedDisabledBefore:
+      case CampaignButtonState.joinedExpired:
+        return null;
+      case CampaignButtonState.registerEnabled:
+        return isFreeCampaign
+            ? controller.handleJoinFreeCampaign
+            : controller.handleBuyTicket;
+      case CampaignButtonState.joinedEnabled:
+        return controller.gotoCampaignMissions;
+    }
+  }
+
+  Widget _joinCampaignButton(BuildContext context) {
+    return Obx(() {
+      final isFreeCampaign = controller.campaign.value.startingPrice == null;
+
+      final state = getCampaignButtonState(
+        now: DateTime.now(),
+        registrationStartedDate:
+            controller.campaign.value.registrationStartedDate,
+        registrationEndedDate: controller.campaign.value.registrationEndedDate,
+        startedDate: controller.campaign.value.campaignStartedDate,
+        endedDate: controller.campaign.value.campaignEndedDate,
+        isJoined: controller.campaignProgress.value != null,
+      );
+      final onPressed = _buttonOnPressed(state, isFreeCampaign);
+      final actionText = _buttonText(state, isFreeCampaign);
+
+      final loading = controller.isJoiningFreeCampaign.value ||
+          controller.isLoadingCampaignProgress.value;
+
+      return Column(
+        spacing: 16,
+        children: [
+          if (state == CampaignButtonState.joinedDisabledBefore)
+            Text(
+              "Campaign starts on ${DateFormatter.formatDateWithTime(controller.campaign.value.campaignStartedDate)}",
+            ),
+          if (state == CampaignButtonState.registerDisabledBefore)
+            Text(
+              "Registration opens on ${DateFormatter.formatDateWithTime(controller.campaign.value.registrationStartedDate)}",
+            ),
+          ElevatedButton(
+            onPressed: loading ? null : onPressed,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Theme.of(context).colorScheme.primary,
+              foregroundColor: onPressed != null
+                  ? Theme.of(context).colorScheme.onPrimary
+                  : Colors.white.withOpacity(0.7),
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              minimumSize: const Size(double.infinity, 48),
+            ),
+            child: loading
+                ? SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 3,
+                    ),
+                  )
+                : Text(
+                    actionText,
+                  ),
+          ),
+        ],
+      );
+    });
   }
 }

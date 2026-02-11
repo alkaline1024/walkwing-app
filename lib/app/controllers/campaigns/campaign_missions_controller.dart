@@ -157,11 +157,6 @@ class CampaignMissionsController extends GetxController {
             errorMessage,
             snackPosition: SnackPosition.BOTTOM,
           );
-          Get.snackbar(
-            'Error',
-            errorMessage,
-            snackPosition: SnackPosition.BOTTOM,
-          );
       }
     } catch (e) {
       Get.snackbar(
@@ -172,6 +167,7 @@ class CampaignMissionsController extends GetxController {
       print('Error claiming campaign reward: $e');
     } finally {
       isClaimingReward.value = false;
+      loadData(refresh: true);
     }
   }
 
@@ -215,16 +211,25 @@ class CampaignMissionsController extends GetxController {
           this.campaignProgress.value = progress;
           if (progress.apiModel.claimedRewards != null)
             this.reward.value = congrats.Reward(
-                gashapons: progress.apiModel.claimedRewards!.map((reward) {
-              final gashaponReward = congrats.GashaponRollReward(
-                machineName: reward.gashaponMachine.name.getLocalizedName(),
-                numberOfRolls: reward.totalRolls,
-                remainingRolls: reward.remainingRolls,
-              );
-              return gashaponReward;
-            }).toList());
-
+              gashapons: progress.apiModel.claimedRewards!.map((reward) {
+                final gashaponReward = congrats.GashaponRollReward(
+                  machineName: reward.gashaponMachine.name.getLocalizedName(),
+                  numberOfRolls: reward.totalRolls,
+                  remainingRolls: reward.remainingRolls,
+                );
+                return gashaponReward;
+              }).toList(),
+            );
         case Error():
+          if (result.error
+              .toString()
+              .contains('User has not joined this campaign')) {
+            campaignProgress.value = null;
+            campaignProgressError.value = null;
+            print('User has not joined this campaign');
+            Get.key.currentState?.pop();
+            return;
+          }
           campaignProgressError.value = result.error.toString();
       }
     } catch (e) {
