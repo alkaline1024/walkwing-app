@@ -1377,4 +1377,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get answerQuestion => 'Answer Question';
+
+  @override
+  String get noCampaignsAvailable => 'No campaigns available at the moment';
 }

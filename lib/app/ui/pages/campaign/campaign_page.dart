@@ -4,6 +4,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/campaigns/campaign_controller.dart';
 import 'package:walkwing/app/data/models/campaign_models.dart';
 import 'package:walkwing/app/data/models/location_models.dart';
+import 'package:walkwing/app/data/services/thailand_address_service.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
@@ -14,8 +15,6 @@ import 'package:walkwing/app/utils/date_utils.dart';
 import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 import 'package:walkwing/l10n/l10n.dart';
 
-enum ActivityType { mission, trip, city }
-
 class CampaignPage extends GetView<CampaignController> {
   const CampaignPage({super.key});
 
@@ -24,20 +23,13 @@ class CampaignPage extends GetView<CampaignController> {
     final l10n = context.l10n;
     return MainLayout(
       title: l10n.campaigns,
-      child: Scaffold(
-        body: Column(
-          children: [
-            Expanded(
-              child: RefreshIndicator(
-                onRefresh: () async {
-                  await controller.fetchCampaigns();
-                },
-                child: _RenderCampaignPage(),
-              ),
-            ),
-            BottomNavBar(currentIndex: 1),
-          ],
-        ),
+      child: Column(
+        children: [
+          Expanded(
+            child: _RenderCampaignPage(),
+          ),
+          BottomNavBar(currentIndex: 1),
+        ],
       ),
     );
   }
@@ -49,52 +41,117 @@ class _RenderCampaignPage extends GetView<CampaignController> {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    // TODO: Get provinces from JSON
-    final provinces = <String>[
-      'กรุงเทพมหานคร',
-      'เชียงใหม่',
-    ];
-    return SingleChildScrollView(
-      child: Obx(
-        () {
-          final isLoading = controller.isLoadingCampaigns.value;
-          if (isLoading) {
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(32),
-                child: CircularProgressIndicator(
-                  color: isDark
-                      ? theme.colorScheme.onSurface
-                      : theme.colorScheme.primary,
-                ),
-              ),
+
+    return Obx(
+      () {
+        return RefreshIndicator(
+          onRefresh: () async {
+            await controller.fetchCampaigns(
+              province: controller.selectedProvince.value,
+              type: controller.selectedCampaignType.value?.value,
             );
-          }
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
+          },
+          child: CustomScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            slivers: [
               if (controller.highlights.isNotEmpty) ...[
                 /// Campaign Highlights
-                _RenderCampaignHighlights(highlights: controller.highlights),
+                SliverToBoxAdapter(
+                  child: _RenderCampaignHighlights(
+                    highlights: controller.highlights,
+                  ),
+                ),
               ],
 
               /// Tabs
-              _RenderCampaignTypeSelector(),
-
-              // Province Selector
-              _RenderProvinceSelector(
-                provinces: provinces,
-                selectedProvince: controller.selectedProvince.value,
-                onSelectProvince: (province) =>
-                    controller.onSelectProvince(province),
+              SliverToBoxAdapter(
+                child: _RenderCampaignTypeSelector(),
               ),
 
-              // Campaign Grid
-              _RenderCampaignGrid(campaigns: controller.campaigns),
+              // Province Selector
+              SliverToBoxAdapter(
+                child: _RenderProvinceSelector(
+                  provinces: controller.provinceOptions,
+                  selectedProvince: controller.selectedProvince.value,
+                  onSelectProvince: (province) =>
+                      controller.onSelectProvince(province),
+                ),
+              ),
+
+              // Campaign Grid: Loading
+              if (controller.isLoadingCampaigns.value)
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.all(64),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        CircularProgressIndicator(
+                          color: isDark
+                              ? theme.colorScheme.onSurface
+                              : theme.colorScheme.primary,
+                        ),
+                      ],
+                    ),
+                  ),
+                )
+              // Campaign Grid: Error Message
+              else if (controller.campaignsError.value != null)
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.all(32),
+                    child: Center(
+                      child: Text(
+                        controller.campaignsError.value!,
+                        style: TextStyle(
+                          color: theme.colorScheme.error,
+                          fontSize: 16,
+                        ),
+                      ),
+                    ),
+                  ),
+                )
+              // Campaign Grid: No Campaigns Available
+              else if (controller.campaigns.isEmpty)
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.all(32),
+                    child: Center(
+                      child: Text(
+                        l10n.noCampaignsAvailable,
+                        style: TextStyle(
+                          color: theme.colorScheme.onSurfaceVariant,
+                          fontSize: 16,
+                        ),
+                      ),
+                    ),
+                  ),
+                )
+              // Campaign Grid: Campaigns Loaded
+              else
+                SliverPadding(
+                  padding: const EdgeInsets.all(16),
+                  sliver: SliverGrid(
+                    delegate: SliverChildBuilderDelegate(
+                      (context, index) {
+                        final campaign = controller.campaigns[index];
+                        return _CampaignCard(campaign: campaign);
+                      },
+                      childCount: controller.campaigns.length,
+                    ),
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                      crossAxisSpacing: 16,
+                      mainAxisSpacing: 16,
+                      mainAxisExtent: 300,
+                    ),
+                  ),
+                ),
             ],
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
   }
 }
@@ -120,11 +177,13 @@ class _RenderCampaignHighlights extends StatelessWidget {
                 color: theme.colorScheme.primary,
                 size: 32,
               ),
-              Text(l10n.highlights,
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                  )),
+              Text(
+                l10n.highlights,
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
             ],
           ),
         ),
@@ -224,15 +283,15 @@ class _RenderCampaignTypeSelector extends GetView<CampaignController> {
         spacing: 8,
         children: [
           _tab(context, l10n.all, null),
-          _tab(context, l10n.missionWalk, ActivityType.mission),
-          _tab(context, l10n.tripWalk, ActivityType.trip),
-          _tab(context, l10n.cityWalk, ActivityType.city),
+          _tab(context, l10n.missionWalk, CampaignTypeOption.missionWalk),
+          _tab(context, l10n.tripWalk, CampaignTypeOption.tripWalk),
+          _tab(context, l10n.cityWalk, CampaignTypeOption.cityWalk),
         ],
       ),
     );
   }
 
-  Widget _tab(BuildContext context, String label, ActivityType? type) {
+  Widget _tab(BuildContext context, String label, CampaignTypeOption? type) {
     final selected = controller.selectedCampaignType.value == type;
     final theme = Theme.of(context);
     return GestureDetector(
@@ -258,21 +317,20 @@ class _RenderCampaignTypeSelector extends GetView<CampaignController> {
 }
 
 class _RenderProvinceSelector extends StatelessWidget {
-  final List<String> provinces;
-  final String selectedProvince;
-  final Function(String) onSelectProvince;
-
   const _RenderProvinceSelector({
-    super.key,
     required this.provinces,
     required this.selectedProvince,
     required this.onSelectProvince,
   });
 
+  final List<ProvinceOption> provinces;
+  final ProvinceOption? selectedProvince;
+  final Function(ProvinceOption?) onSelectProvince;
+
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final border = selectedProvince.isNotEmpty
+    final border = selectedProvince != null
         ? OutlineInputBorder(
             borderRadius: BorderRadius.circular(100),
             borderSide: BorderSide(color: theme.colorScheme.primary),
@@ -283,21 +341,21 @@ class _RenderProvinceSelector extends StatelessWidget {
           );
     return Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: DropdownButtonFormField<String>(
-          value: selectedProvince.isEmpty ? null : selectedProvince,
+        child: DropdownButtonFormField<ProvinceOption>(
+          value: selectedProvince,
           hint: Text(l10n.selectLocation),
           items: provinces
-              .map((p) => DropdownMenuItem(value: p, child: Text(p)))
+              .map((p) => DropdownMenuItem(value: p, child: Text(p.label)))
               .toList(),
-          onChanged: (v) => onSelectProvince(v ?? ''),
+          onChanged: (v) => onSelectProvince(v),
           decoration: InputDecoration(
             prefixIcon: Icon(
               LucideIcons.mapPin,
               color: theme.colorScheme.primary,
             ),
-            suffixIcon: selectedProvince.isNotEmpty
+            suffixIcon: selectedProvince != null
                 ? GestureDetector(
-                    onTap: () => onSelectProvince(''),
+                    onTap: () => onSelectProvince(null),
                     child: Container(
                       margin: const EdgeInsets.only(right: 8),
                       decoration: BoxDecoration(
@@ -319,34 +377,6 @@ class _RenderProvinceSelector extends StatelessWidget {
             focusedBorder: border,
           ),
         ));
-  }
-}
-
-class _RenderCampaignGrid extends StatelessWidget {
-  const _RenderCampaignGrid({super.key, required this.campaigns});
-
-  final List<CampaignModel> campaigns;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(16),
-      child: GridView.builder(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          crossAxisSpacing: 16,
-          mainAxisSpacing: 16,
-          mainAxisExtent: 300,
-        ),
-        itemCount: campaigns.length,
-        itemBuilder: (context, index) {
-          final campaign = campaigns[index];
-          return _CampaignCard(campaign: campaign);
-        },
-      ),
-    );
   }
 }
 

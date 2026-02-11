@@ -2685,6 +2685,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Answer Question'**
   String get answerQuestion;
+
+  /// No description provided for @noCampaignsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No campaigns available at the moment'**
+  String get noCampaignsAvailable;
 }
 
 class _AppLocalizationsDelegate

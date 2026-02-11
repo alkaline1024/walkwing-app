@@ -11,8 +11,14 @@ class CampaignRepository {
 
   final Walkwingapi _api;
 
-  Future<Result<List<CampaignPublicViewWithMeta>>> getCampaigns() async {
-    final response = await _api.apiV1CampaignsGet();
+  Future<Result<List<CampaignPublicViewWithMeta>>> getCampaigns({
+    String? campaignType,
+    String? province,
+  }) async {
+    final response = await _api.apiV1CampaignsGet(
+      campaignType: campaignType,
+      province: province,
+    );
     if (response.isSuccessful && response.body != null) {
       return Result.ok(response.body!);
     } else {
@@ -22,7 +28,7 @@ class CampaignRepository {
         );
         return const Result.ok([]);
       }
-      return Result.error(Exception('Failed to fetch campaigns'));
+      return Result.error(Exception(response.error ?? 'Failed to fetch campaigns'));
     }
   }
 
@@ -183,6 +189,24 @@ class CampaignRepository {
     } else {
       return Result.error(
           Exception(response.error ?? 'Failed to claim campaign reward'));
+    }
+  }
+
+  // ! Campaign Highlight: Get campaign highlights
+
+  Future<Result<List<HighlightPublicView>>> getCampaignHighlights() async {
+    final response = await _api.apiV1HighlightsGet(
+        highlightType: ApiV1HighlightsGetHighlightType.campaign);
+    if (response.isSuccessful && response.body != null) {
+      return Result.ok(response.body!);
+    } else {
+      if (response.statusCode == 404) {
+        logger.t(
+          'No campaign highlights (404) - returning empty list',
+        );
+        return const Result.ok([]);
+      }
+      return Result.error(Exception('Failed to fetch campaign highlights'));
     }
   }
 }

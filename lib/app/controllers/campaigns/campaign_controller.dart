@@ -1,12 +1,22 @@
 import 'package:get/get.dart';
+import 'package:intl/locale.dart';
 import 'package:walkwing/app/data/models/campaign_models.dart';
 import 'package:walkwing/app/data/repositories/campaign_repository.dart';
+import 'package:walkwing/app/data/services/thailand_address_service.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_page.dart';
 import 'package:walkwing/app/utils/api_url_helper.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
+
+enum CampaignTypeOption {
+  missionWalk('mission_walk'),
+  tripWalk('trip_walk'),
+  cityWalk('city_walk');
+  const CampaignTypeOption(this.value);
+  final String value;
+}
 
 class CampaignController extends GetxController {
   CampaignController({
@@ -16,9 +26,10 @@ class CampaignController extends GetxController {
   final CampaignRepository _campaignRepository;
 
   final count = 0.obs;
-  final selectedProvince = ''.obs;
-  final selectedCampaignType = Rxn<ActivityType>();
+  final selectedProvince = Rxn<ProvinceOption>();
+  final selectedCampaignType = Rxn<CampaignTypeOption>();
   final isLoadingCampaigns = false.obs;
+  final campaignsError = RxnString();
 
   final campaigns = <CampaignModel>[].obs;
   final highlights = <HighlightPublicView>[].obs;
@@ -30,11 +41,12 @@ class CampaignController extends GetxController {
     Get.toNamed(AppRoutes.CAMPAIGN_DETAIL, arguments: campaign);
   }
 
-  void onSelectProvince(String province) {
-    selectedProvince.value = province;
+  final provinceOptions = RxList<ProvinceOption>([]);
+  void onSelectProvince(ProvinceOption? option) {
+    selectedProvince.value = option;
   }
 
-  void onSelectCampaignType(ActivityType? type) {
+  void onSelectCampaignType(CampaignTypeOption? type) {
     selectedCampaignType.value = type;
   }
 
@@ -42,12 +54,33 @@ class CampaignController extends GetxController {
   void onInit() {
     super.onInit();
     fetchCampaigns();
+    loadProvinceOptions();
+
+    everAll(
+  [selectedProvince, selectedCampaignType],
+  (_) {
+    fetchCampaigns(
+      province: selectedProvince.value,
+      type: selectedCampaignType.value?.value,
+    );
+  },
+);
   }
 
-  Future<void> fetchCampaigns() async {
+  Future<void> loadProvinceOptions() async {
+    // load province options from JSON
+    await ThailandAddressService.load();
+    final provinces = ThailandAddressService.getProvinceOptions(
+      lang: Get.locale == 'th' ? AddressLang.th : AddressLang.en,
+    );
+    provinceOptions.assignAll(provinces);
+  }
+
+  Future<void> fetchCampaigns({ProvinceOption? province, String? type}) async {
     isLoadingCampaigns.value = true;
+    campaignsError.value = null;
     try {
-      final result = await _campaignRepository.getCampaigns();
+      final result = await _campaignRepository.getCampaigns(campaignType: type, province: province?.value);
       switch (result) {
         case Ok():
           campaigns.value = result.value
@@ -61,6 +94,7 @@ class CampaignController extends GetxController {
           logger.d('Loaded ${campaigns.length} campaigns');
         case Error():
           logger.e('Failed to load campaigns: ${result.error}');
+          campaignsError.value = result.error.toString();
           campaigns.value = [];
       }
     } catch (e) {
@@ -68,6 +102,23 @@ class CampaignController extends GetxController {
       campaigns.value = [];
     } finally {
       isLoadingCampaigns.value = false;
+    }
+  }
+
+  Future<void> fetchHighlights() async {
+    try {
+      final result = await _campaignRepository.getCampaignHighlights();
+      switch (result) {
+        case Ok():
+          highlights.value = result.value;
+          logger.d('Loaded ${highlights.length} highlights');
+        case Error():
+          logger.e('Failed to load highlights: ${result.error}');
+          highlights.value = [];
+      }
+    } catch (e) {
+      logger.e('Error loading highlights', error: e);
+      highlights.value = [];
     }
   }
 }

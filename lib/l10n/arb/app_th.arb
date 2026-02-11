@@ -1497,5 +1497,6 @@
   "grantPermission": "อนุญาตสิทธิ์",
   "grantLocationPermission": "อนุญาตสิทธิ์ตำแหน่ง",
   "missionCompleted": "ภารกิจสำเร็จ",
-  "answerQuestion": "ตอบคำถาม"
+  "answerQuestion": "ตอบคำถาม",
+  "noCampaignsAvailable": "ยังไม่มีแคมเปญในขณะนี้"
 }

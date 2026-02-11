@@ -1525,5 +1525,6 @@
   "grantPermission": "授予权限",
   "grantLocationPermission": "授予位置权限",
   "missionCompleted": "任务完成!",
-  "answerQuestion": "回答问题"
+  "answerQuestion": "回答问题",
+  "noCampaignsAvailable": "暂无可用活动"
 }

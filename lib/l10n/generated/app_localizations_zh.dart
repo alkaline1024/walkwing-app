@@ -1341,4 +1341,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get answerQuestion => '回答问题';
+
+  @override
+  String get noCampaignsAvailable => '暂无可用活动';
 }

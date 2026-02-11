@@ -1363,4 +1363,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get answerQuestion => 'ตอบคำถาม';
+
+  @override
+  String get noCampaignsAvailable => 'ยังไม่มีแคมเปญในขณะนี้';
 }

@@ -1477,5 +1477,6 @@
   "grantPermission": "Grant Permission",
   "grantLocationPermission": "Grant Location Permission",
   "missionCompleted": "Mission Completed",
-  "answerQuestion": "Answer Question"
+  "answerQuestion": "Answer Question",
+  "noCampaignsAvailable": "No campaigns available at the moment"
 }

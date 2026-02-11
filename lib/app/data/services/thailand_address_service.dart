@@ -3,6 +3,17 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:walkwing/app/data/models/geography_entry.dart';
 
+enum AddressLang { en, th }
+
+class ProvinceOption {
+  ProvinceOption({
+    required this.label,
+    required this.value,
+  });
+  final String label;
+  final String value;
+}
+
 class ThailandAddressService {
   static List<GeographyEntry> _entries = [];
   static bool _useThai = false;
@@ -23,6 +34,26 @@ class ThailandAddressService {
         .toList()
       ..sort();
     return provinces;
+  }
+
+  static List<ProvinceOption> getProvinceOptions({
+    AddressLang lang = AddressLang.en,
+  }) {
+    // map province { code: ProvinceOption } to avoid duplicates
+    final Map<int, ProvinceOption> provinceMap = {};
+    for (final entry in _entries) {
+      final code = entry.provinceCode;
+      final name =
+          lang == AddressLang.th ? entry.provinceNameTh : entry.provinceNameEn;
+
+      provinceMap[code] = ProvinceOption(
+        label: name,
+        value: entry.provinceNameEn, // use province English name as value
+      );
+    }
+    final options = provinceMap.values.toList()
+      ..sort((a, b) => a.label.compareTo(b.label));
+    return options;
   }
 
   static List<String> getDistricts(String province) {
