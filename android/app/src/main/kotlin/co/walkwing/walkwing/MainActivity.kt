@@ -1,4 +1,4 @@
-package co.tuber.walkwing
+package co.tuber.walkwing.dev
 
 import android.content.ContentValues
 import android.net.Uri
