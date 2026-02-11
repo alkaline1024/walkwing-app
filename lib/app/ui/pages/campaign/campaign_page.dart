@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/campaigns/campaign_controller.dart';
 import 'package:walkwing/app/data/models/campaign_models.dart';
+import 'package:walkwing/app/data/models/highlight_models.dart';
 import 'package:walkwing/app/data/models/location_models.dart';
 import 'package:walkwing/app/data/services/thailand_address_service.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
@@ -159,7 +160,7 @@ class _RenderCampaignPage extends GetView<CampaignController> {
 class _RenderCampaignHighlights extends StatelessWidget {
   const _RenderCampaignHighlights({required this.highlights});
 
-  final List<HighlightPublicView> highlights;
+  final List<HighlightModel> highlights;
 
   @override
   Widget build(BuildContext context) {
@@ -198,10 +199,10 @@ class _RenderCampaignHighlights extends StatelessWidget {
 }
 
 class _HighlightCard extends StatelessWidget {
-  const _HighlightCard({super.key, this.onTap, required this.highlight});
+  const _HighlightCard({this.onTap, required this.highlight});
 
   final Function? onTap;
-  final HighlightPublicView highlight;
+  final HighlightModel highlight;
 
   @override
   Widget build(BuildContext context) {
@@ -232,13 +233,13 @@ class _HighlightCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  CampaignTypeLabel(
-                    type:
-                        CampaignType.cityWalk, // TODO: highlight campaign type
-                  ),
+                  if (highlight.campaign != null)
+                    CampaignTypeLabel(type: highlight.campaign!.campaignType),
                   const SizedBox(height: 8),
                   Text(
-                    highlight.name,
+                    highlight.campaign != null
+                        ? highlight.campaign!.name
+                        : highlight.name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -247,23 +248,27 @@ class _HighlightCard extends StatelessWidget {
                       fontSize: 18,
                     ),
                   ),
-                  Row(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(top: 2),
-                        child: Icon(LucideIcons.mapPin,
-                            color: Colors.white, size: 14),
-                      ),
-                      const SizedBox(width: 4),
-                      Text(
-                        highlight.name, // TODO: highlight campaign location
-                        style: const TextStyle(
-                          color: Color.fromARGB(224, 31, 28, 28),
-                          fontSize: 14,
+                  if (highlight.campaignAddress != null &&
+                      highlight.campaignAddress!.isNotEmpty)
+                    Row(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(top: 2),
+                          child: Icon(LucideIcons.mapPin,
+                              color: Colors.white70, size: 14),
                         ),
-                      ),
-                    ],
-                  )
+                        const SizedBox(width: 4),
+                        Text(
+                          highlight.campaignAddress!,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: Colors.white70,
+                            fontSize: 14,
+                          ),
+                        )
+                      ],
+                    )
                 ],
               ),
             )

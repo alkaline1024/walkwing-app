@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:intl/locale.dart';
 import 'package:walkwing/app/data/models/campaign_models.dart';
+import 'package:walkwing/app/data/models/highlight_models.dart';
 import 'package:walkwing/app/data/repositories/campaign_repository.dart';
 import 'package:walkwing/app/data/services/thailand_address_service.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
@@ -14,6 +15,7 @@ enum CampaignTypeOption {
   missionWalk('mission_walk'),
   tripWalk('trip_walk'),
   cityWalk('city_walk');
+
   const CampaignTypeOption(this.value);
   final String value;
 }
@@ -32,7 +34,7 @@ class CampaignController extends GetxController {
   final campaignsError = RxnString();
 
   final campaigns = <CampaignModel>[].obs;
-  final highlights = <HighlightPublicView>[].obs;
+  final highlights = <HighlightModel>[].obs;
 
   void increment() => count.value++;
   void decrement() => count.value--;
@@ -53,18 +55,19 @@ class CampaignController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    fetchCampaigns();
     loadProvinceOptions();
+    fetchCampaigns();
+    fetchCampaignHighlights();
 
     everAll(
-  [selectedProvince, selectedCampaignType],
-  (_) {
-    fetchCampaigns(
-      province: selectedProvince.value,
-      type: selectedCampaignType.value?.value,
+      [selectedProvince, selectedCampaignType],
+      (_) {
+        fetchCampaigns(
+          province: selectedProvince.value,
+          type: selectedCampaignType.value?.value,
+        );
+      },
     );
-  },
-);
   }
 
   Future<void> loadProvinceOptions() async {
@@ -80,7 +83,8 @@ class CampaignController extends GetxController {
     isLoadingCampaigns.value = true;
     campaignsError.value = null;
     try {
-      final result = await _campaignRepository.getCampaigns(campaignType: type, province: province?.value);
+      final result = await _campaignRepository.getCampaigns(
+          campaignType: type, province: province?.value);
       switch (result) {
         case Ok():
           campaigns.value = result.value
@@ -105,12 +109,13 @@ class CampaignController extends GetxController {
     }
   }
 
-  Future<void> fetchHighlights() async {
+  Future<void> fetchCampaignHighlights() async {
     try {
       final result = await _campaignRepository.getCampaignHighlights();
       switch (result) {
         case Ok():
-          highlights.value = result.value;
+          highlights.value =
+              result.value.map(HighlightModel.fromApiModel).toList();
           logger.d('Loaded ${highlights.length} highlights');
         case Error():
           logger.e('Failed to load highlights: ${result.error}');

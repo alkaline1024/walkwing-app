@@ -5,12 +5,12 @@ import 'package:walkwing/app/ui/pages/campaign/campaign_page.dart';
 import 'package:walkwing/l10n/l10n.dart';
 
 class CampaignTypeLabel extends StatelessWidget {
-  final CampaignType type;
-
   const CampaignTypeLabel({
-    super.key,
     required this.type,
+    super.key,
   });
+
+  final CampaignType type;
 
   @override
   Widget build(BuildContext context) {
