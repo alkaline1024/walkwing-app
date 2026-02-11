@@ -5,6 +5,7 @@ import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:get/get.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:walkwing/app/config/app_key.dart';
 import 'package:walkwing/app/controllers/auth_controller.dart';
 import 'package:walkwing/app/data/services/get_storage_service.dart';
@@ -66,7 +67,8 @@ class AuthPage extends GetView<AuthController> {
           if (context.mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text('${context.l10n.failedToLogin}: ${exceptionToMessage(result.error)}'),
+                content: Text(
+                    '${context.l10n.failedToLogin}: ${exceptionToMessage(result.error)}'),
                 backgroundColor: Theme.of(context).colorScheme.error,
               ),
             );
@@ -76,7 +78,8 @@ class AuthPage extends GetView<AuthController> {
     }
   }
 
-  Future<void> _handleLoginResult(BuildContext context, Result<void> result) async {
+  Future<void> _handleLoginResult(
+      BuildContext context, Result<void> result) async {
     if (result is Ok) {
       final storage = Get.find<GetStorageService>();
       if (storage.getShowIntro()) {
@@ -89,7 +92,8 @@ class AuthPage extends GetView<AuthController> {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('${context.l10n.failedToLogin}: ${exceptionToMessage(result.error)}'),
+            content: Text(
+                '${context.l10n.failedToLogin}: ${exceptionToMessage(result.error)}'),
             backgroundColor: Theme.of(context).colorScheme.error,
           ),
         );
@@ -115,7 +119,8 @@ class AuthPage extends GetView<AuthController> {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('${context.l10n.failedToLogin}: ${exceptionToMessage(error)}'),
+            content: Text(
+                '${context.l10n.failedToLogin}: ${exceptionToMessage(error)}'),
             backgroundColor: Theme.of(context).colorScheme.error,
           ),
         );
@@ -125,6 +130,69 @@ class AuthPage extends GetView<AuthController> {
 
   Future<void> _loginWithGoogle(BuildContext context, String idToken) async {
     final result = await controller.loginWithGoogle(idToken);
+    _handleLoginResult(context, result);
+  }
+
+  Future<void> _authenticateWithApple(BuildContext context) async {
+    try {
+      print('Starting Apple Sign-In process V2');
+
+      final credential = await Future.microtask(() {
+        return SignInWithApple.getAppleIDCredential(
+          scopes: [
+            AppleIDAuthorizationScopes.email,
+            AppleIDAuthorizationScopes.fullName,
+          ],
+        );
+      });
+
+      print('Apple Credential: $credential');
+
+      final identityToken = credential.identityToken;
+      if (identityToken == null) {
+        throw Exception('Apple Sign-In failed: No identity token received');
+      }
+
+      print('Apple Identity Token: $identityToken');
+
+      await _loginWithApple(
+        context: context,
+        identityToken: identityToken,
+        authorizationCode: credential.authorizationCode,
+        userIdentifier: credential.userIdentifier,
+        email: credential.email,
+        fullName: credential.givenName != null
+            ? '${credential.givenName} ${credential.familyName ?? ''}'.trim()
+            : null,
+      );
+    } catch (error) {
+      print('Apple Sign-In failed: $error');
+      if (context.mounted) {
+        Get.snackbar(
+          context.l10n.failedToLogin,
+          exceptionToMessage(error),
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Theme.of(context).colorScheme.error,
+        );
+      }
+    }
+  }
+
+  Future<void> _loginWithApple({
+    required BuildContext context,
+    required String identityToken,
+    String? authorizationCode,
+    String? userIdentifier,
+    String? email,
+    String? fullName,
+  }) async {
+    final result = await controller.loginWithApple(
+      identityToken: identityToken,
+      authorizationCode: authorizationCode,
+      appleUserId: userIdentifier,
+      email: email,
+      fullName: fullName,
+    );
     _handleLoginResult(context, result);
   }
 
@@ -148,16 +216,16 @@ class AuthPage extends GetView<AuthController> {
               Center(
                 child: Column(
                   children: [
-                      Container(
-                        child: SizedBox(
-                          width: 120,
-                          height: 120,
-                          child: Image.asset(
-                            'assets/images/walkwing_logo.png',
-                            fit: BoxFit.contain,
-                          ),
+                    Container(
+                      child: SizedBox(
+                        width: 120,
+                        height: 120,
+                        child: Image.asset(
+                          'assets/images/walkwing_logo.png',
+                          fit: BoxFit.contain,
                         ),
                       ),
+                    ),
                     const SizedBox(height: 4),
                     RichText(
                       text: TextSpan(
@@ -167,14 +235,19 @@ class AuthPage extends GetView<AuthController> {
                           letterSpacing: 1.2,
                         ),
                         children: [
-                          TextSpan(text: 'WalkWing', style: TextStyle(color: theme.colorScheme.primary)),
+                          TextSpan(
+                              text: 'WalkWing',
+                              style:
+                                  TextStyle(color: theme.colorScheme.primary)),
                         ],
                       ),
                     ),
                     const SizedBox(height: 8),
                     Text(
                       'Explore. Walk. Discover.',
-                      style: TextStyle(color: theme.colorScheme.onSurfaceVariant, fontSize: 16),
+                      style: TextStyle(
+                          color: theme.colorScheme.onSurfaceVariant,
+                          fontSize: 16),
                     ),
                   ],
                 ),
@@ -194,19 +267,25 @@ class AuthPage extends GetView<AuthController> {
                       children: [
                         Expanded(
                           child: GestureDetector(
-                            onTap: controller.isLogin.value ? null : controller.switchToLogin,
+                            onTap: controller.isLogin.value
+                                ? null
+                                : controller.switchToLogin,
                             behavior: HitTestBehavior.opaque,
                             child: AnimatedContainer(
                               duration: const Duration(milliseconds: 200),
                               alignment: Alignment.center,
                               decoration: BoxDecoration(
-                                color: controller.isLogin.value ? theme.colorScheme.primary : Colors.transparent,
+                                color: controller.isLogin.value
+                                    ? theme.colorScheme.primary
+                                    : Colors.transparent,
                                 borderRadius: BorderRadius.circular(26),
                               ),
                               child: Text(
                                 l10n.login,
                                 style: TextStyle(
-                                  color: controller.isLogin.value ? Colors.black : Colors.white,
+                                  color: controller.isLogin.value
+                                      ? Colors.black
+                                      : Colors.white,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -215,19 +294,25 @@ class AuthPage extends GetView<AuthController> {
                         ),
                         Expanded(
                           child: GestureDetector(
-                            onTap: !controller.isLogin.value ? null : controller.switchToRegister,
+                            onTap: !controller.isLogin.value
+                                ? null
+                                : controller.switchToRegister,
                             behavior: HitTestBehavior.opaque,
                             child: AnimatedContainer(
                               duration: const Duration(milliseconds: 200),
                               alignment: Alignment.center,
                               decoration: BoxDecoration(
-                                color: !controller.isLogin.value ? theme.colorScheme.primary : Colors.transparent,
+                                color: !controller.isLogin.value
+                                    ? theme.colorScheme.primary
+                                    : Colors.transparent,
                                 borderRadius: BorderRadius.circular(26),
                               ),
                               child: Text(
                                 l10n.register,
                                 style: TextStyle(
-                                  color: !controller.isLogin.value ? Colors.black : Colors.white,
+                                  color: !controller.isLogin.value
+                                      ? Colors.black
+                                      : Colors.white,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -273,7 +358,8 @@ class AuthPage extends GetView<AuthController> {
                           showStrengthMeter: true,
                           additionalValidators: [
                             FormBuilderValidators.match(
-                              RegExp(r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,}$'),
+                              RegExp(
+                                  r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,}$'),
                               errorText: l10n.passwordValidationError,
                             ),
                           ],
@@ -350,7 +436,9 @@ class AuthPage extends GetView<AuthController> {
                       onPressed: () {/* TODO: forgot password */},
                       child: Text(
                         l10n.forgotPassword,
-                        style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                            color: theme.colorScheme.primary,
+                            fontWeight: FontWeight.bold),
                       ),
                     ),
                   );
@@ -360,23 +448,30 @@ class AuthPage extends GetView<AuthController> {
                       const SizedBox(height: 4),
                       FormBuilderCheckbox(
                         name: 'accept_terms',
-                        visualDensity: const VisualDensity(horizontal: -4, vertical: -4),
+                        visualDensity:
+                            const VisualDensity(horizontal: -4, vertical: -4),
                         contentPadding: EdgeInsets.zero,
                         title: RichText(
                           text: TextSpan(
-                            style: TextStyle(color: theme.textTheme.bodyMedium?.color, fontSize: 14),
+                            style: TextStyle(
+                                color: theme.textTheme.bodyMedium?.color,
+                                fontSize: 14),
                             children: [
                               TextSpan(text: l10n.iAgreeToThe),
                               TextSpan(
                                 text: l10n.termsOfService,
-                                style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.bold),
+                                style: TextStyle(
+                                    color: theme.colorScheme.primary,
+                                    fontWeight: FontWeight.bold),
                                 recognizer: TapGestureRecognizer()
                                   ..onTap = () => _showTermsOfService(context),
                               ),
                               TextSpan(text: l10n.andText),
                               TextSpan(
                                 text: l10n.privacyPolicy,
-                                style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.bold),
+                                style: TextStyle(
+                                    color: theme.colorScheme.primary,
+                                    fontWeight: FontWeight.bold),
                                 recognizer: TapGestureRecognizer()
                                   ..onTap = () => _showPrivacyPolicy(context),
                               ),
@@ -411,7 +506,9 @@ class AuthPage extends GetView<AuthController> {
                 () => controller.isLoading.value
                     ? const Center(child: CircularProgressIndicator())
                     : SubmitButton(
-                        title: controller.isLogin.value ? l10n.login : l10n.createAccount,
+                        title: controller.isLogin.value
+                            ? l10n.login
+                            : l10n.createAccount,
                         onPressed: () => _submit(context),
                       ),
               ),
@@ -425,8 +522,12 @@ class AuthPage extends GetView<AuthController> {
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         child: Text(
-                          controller.isLogin.value ? l10n.orContinueWith : l10n.orRegisterWith,
-                          style: TextStyle(color: Colors.white.withOpacity(0.5), fontSize: 14),
+                          controller.isLogin.value
+                              ? l10n.orContinueWith
+                              : l10n.orRegisterWith,
+                          style: TextStyle(
+                              color: Colors.white.withOpacity(0.5),
+                              fontSize: 14),
                         ),
                       ),
                       const Expanded(child: Divider()),
@@ -434,6 +535,31 @@ class AuthPage extends GetView<AuthController> {
                   )),
 
               const SizedBox(height: 24),
+
+              // Apple Login Button (iOS only)
+              if (GetPlatform.isIOS) ...[
+                Obx(() => ElevatedButton.icon(
+                      onPressed: () => _authenticateWithApple(context),
+                      icon: SizedBox(
+                        width: 30,
+                        height: 30,
+                        child: Image.asset(
+                          'assets/images/apple_logo.png',
+                          fit: BoxFit.contain,
+                          errorBuilder: (context, error, stackTrace) =>
+                              Icon(Icons.g_mobiledata, size: 30),
+                        ),
+                      ),
+                      label: Text(controller.isLogin.value
+                          ? l10n.signInWithApple
+                          : l10n.signUpWithApple),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: Colors.black,
+                      ),
+                    )),
+                const SizedBox(height: 12),
+              ],
 
               // Google Login Button
               Obx(() => ElevatedButton.icon(
@@ -444,10 +570,13 @@ class AuthPage extends GetView<AuthController> {
                       child: Image.asset(
                         'assets/images/google_g_logo.png',
                         fit: BoxFit.contain,
-                        errorBuilder: (context, error, stackTrace) => Icon(Icons.g_mobiledata, size: 30),
+                        errorBuilder: (context, error, stackTrace) =>
+                            Icon(Icons.g_mobiledata, size: 30),
                       ),
                     ),
-                    label: Text(controller.isLogin.value ? l10n.signInWithGoogle : l10n.signUpWithGoogle),
+                    label: Text(controller.isLogin.value
+                        ? l10n.signInWithGoogle
+                        : l10n.signUpWithGoogle),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.white,
                       foregroundColor: Colors.black,
@@ -476,7 +605,7 @@ class AuthPage extends GetView<AuthController> {
       final result = await repository.getTermsAndCondition();
 
       if (!context.mounted) return;
-      
+
       // Close loading indicator
       Navigator.of(context).pop();
 
@@ -492,13 +621,13 @@ class AuthPage extends GetView<AuthController> {
             );
             return;
           }
-          
+
           await showHtmlDialog(
             context,
             title: context.l10n.termsOfService,
             htmlContent: htmlContent,
           );
-          
+
         case Error():
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
@@ -533,7 +662,7 @@ class AuthPage extends GetView<AuthController> {
       final result = await repository.getPrivacyPolicy();
 
       if (!context.mounted) return;
-      
+
       // Close loading indicator
       Navigator.of(context).pop();
 
@@ -549,14 +678,14 @@ class AuthPage extends GetView<AuthController> {
             );
             return;
           }
-          
+
           await showHtmlDialog(
             context,
             title: context.l10n.privacyPolicy,
             htmlContent: htmlContent,
             customStyle: {}, // Empty style to preserve original HTML CSS
           );
-          
+
         case Error():
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
@@ -577,4 +706,3 @@ class AuthPage extends GetView<AuthController> {
     }
   }
 }
-

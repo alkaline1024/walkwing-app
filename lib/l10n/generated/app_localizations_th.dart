@@ -704,6 +704,12 @@ class AppLocalizationsTh extends AppLocalizations {
   String get signUpWithGoogle => 'ลงทะเบียนด้วย Google';
 
   @override
+  String get signInWithApple => 'เข้าสู่ระบบด้วย Apple';
+
+  @override
+  String get signUpWithApple => 'ลงทะเบียนด้วย Apple';
+
+  @override
   String get chooseAUsername => 'เลือกชื่อผู้ใช้';
 
   @override

@@ -930,6 +930,14 @@
   "@signUpWithGoogle": {
     "description": "Google sign up button"
   },
+  "signInWithApple": "使用 Apple 登录",
+  "@signInWithApple": {
+    "description": "Apple sign in button"
+  },
+  "signUpWithApple": "使用 Apple 注册",
+  "@signUpWithApple": {
+    "description": "Apple sign up button"
+  },
   "chooseAUsername": "选择用户名",
   "@chooseAUsername": {
     "description": "Hint for username registration"

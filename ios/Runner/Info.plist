@@ -54,10 +54,6 @@
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>This app needs location to scan QR missions</string>
-	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>This app needs location access</string>
 	<key>NSCameraUsageDescription</key>
 	<string>To capture profile photo please grant camera access and use the camera for scanning QR codes.</string>
 	<key>NSHealthShareUsageDescription</key>

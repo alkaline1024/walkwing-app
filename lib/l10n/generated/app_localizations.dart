@@ -1444,6 +1444,18 @@ abstract class AppLocalizations {
   /// **'Sign up with Google'**
   String get signUpWithGoogle;
 
+  /// Apple sign in button
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with Apple'**
+  String get signInWithApple;
+
+  /// Apple sign up button
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up with Apple'**
+  String get signUpWithApple;
+
   /// Hint for username registration
   ///
   /// In en, this message translates to:

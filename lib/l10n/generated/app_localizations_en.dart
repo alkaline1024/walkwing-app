@@ -718,6 +718,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signUpWithGoogle => 'Sign up with Google';
 
   @override
+  String get signInWithApple => 'Sign in with Apple';
+
+  @override
+  String get signUpWithApple => 'Sign up with Apple';
+
+  @override
   String get chooseAUsername => 'Choose a username';
 
   @override

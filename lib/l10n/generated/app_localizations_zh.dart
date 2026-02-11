@@ -696,6 +696,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get signUpWithGoogle => '使用 Google 注册';
 
   @override
+  String get signInWithApple => '使用 Apple 登录';
+
+  @override
+  String get signUpWithApple => '使用 Apple 注册';
+
+  @override
   String get chooseAUsername => '选择用户名';
 
   @override

@@ -938,6 +938,14 @@
   "@signUpWithGoogle": {
     "description": "Google sign up button"
   },
+  "signInWithApple": "เข้าสู่ระบบด้วย Apple",
+  "@signInWithApple": {
+    "description": "Apple sign in button"
+  },
+  "signUpWithApple": "ลงทะเบียนด้วย Apple",
+  "@signUpWithApple": {
+    "description": "Apple sign up button"
+  },
   "chooseAUsername": "เลือกชื่อผู้ใช้",
   "@chooseAUsername": {
     "description": "Hint for username registration"

@@ -528,7 +528,7 @@
 				);
 				MARKETING_VERSION = 1.1.0;
 				PACKAGE_CONFIG = .dart_tool/package_config.json;
-				PRODUCT_BUNDLE_IDENTIFIER = co.tuber.walkwing;
+				PRODUCT_BUNDLE_IDENTIFIER = co.tuber.walkwing.dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -641,10 +641,10 @@
 				);
 				MARKETING_VERSION = 1.1.0;
 				PACKAGE_CONFIG = .dart_tool/package_config.json;
-				PRODUCT_BUNDLE_IDENTIFIER = co.tuber.walkwing;
+				PRODUCT_BUNDLE_IDENTIFIER = co.tuber.walkwing.dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "AppStoreProfile (co.tuber.walkwing)";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "AppStoreProfile (co.tuber.walkwing.dev) - Sherbet";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				URL_SCHEME = "com.googleusercontent.apps.412037042027-7pqfv3s4dmaq6r21sct2ivt5v13u1cvs";
@@ -1081,7 +1081,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = co.tuber.walkwing.dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = WalkWingAppStoreDev;
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "AppStoreProfile (co.tuber.walkwing.dev) - Sherbet";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				URL_SCHEME = "com.googleusercontent.apps.412037042027-3aphrll5gmehqc9f2sj798d0f1209oj1";

@@ -918,6 +918,14 @@
   "@signUpWithGoogle": {
     "description": "Google sign up button"
   },
+  "signInWithApple": "Sign in with Apple",
+  "@signInWithApple": {
+    "description": "Apple sign in button"
+  },
+  "signUpWithApple": "Sign up with Apple",
+  "@signUpWithApple": {
+    "description": "Apple sign up button"
+  },
   "chooseAUsername": "Choose a username",
   "@chooseAUsername": {
     "description": "Hint for username registration"
