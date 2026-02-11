@@ -1125,6 +1125,20 @@ enum WalletTransactionTransactionType {
   const WalletTransactionTransactionType(this.value);
 }
 
+enum ApiV1HighlightsGetHighlightType {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('challenge')
+  challenge('challenge'),
+  @JsonValue('campaign')
+  campaign('campaign');
+
+  final String? value;
+
+  const ApiV1HighlightsGetHighlightType(this.value);
+}
+
 enum ApiV1BackOfficeTagsGetTagType {
   @JsonValue(null)
   swaggerGeneratedUnknown(null),

@@ -3,12 +3,13 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:walkwing/app/controllers/campaign_missions_controller.dart';
+import 'package:walkwing/app/controllers/campaigns/campaign_missions_controller.dart';
 import 'package:walkwing/app/data/models/campaign_models.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_missions/congratulation_popup.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_missions/mission_card_stack.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_missions/mission_list_view.dart';
 import 'package:walkwing/app/ui/widgets/app_header.dart';
+import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 
 class CampaignMissionsPage extends GetView<CampaignMissionsController> {
@@ -16,63 +17,95 @@ class CampaignMissionsPage extends GetView<CampaignMissionsController> {
   @override
   Widget build(BuildContext context) {
     final campaign = controller.campaign;
-    return Obx(() => Scaffold(
-          body: Stack(children: [
-            SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  children: [
-                    AppHeader(
-                      title: campaign.name.getLocalizedName(),
-                      description:
-                          '${controller.completedCount} / ${controller.missions.length} missions completed',
-                      rightWidget: IconButton(
-                        icon: Icon(
-                          controller.viewMode.value == MissionViewMode.card
-                              ? LucideIcons.list
-                              : LucideIcons.galleryHorizontal,
-                          color: Theme.of(context).colorScheme.primary,
-                        ),
-                        onPressed: () => controller.toggleView(),
+    return Scaffold(
+      body: Column(
+        children: [
+          Expanded(
+            child: Obx(() {
+              return Stack(children: [
+                RefreshIndicator(
+                  onRefresh: () => controller.loadData(),
+                  child: SafeArea(
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        children: [
+                          AppHeader(
+                            title: campaign.name.getLocalizedName(),
+                            description:
+                                '${controller.completedCount} / ${controller.missions.length} missions completed',
+                            rightWidget: IconButton(
+                              icon: Icon(
+                                controller.viewMode.value ==
+                                        MissionViewMode.card
+                                    ? LucideIcons.list
+                                    : LucideIcons.galleryHorizontal,
+                                color: Theme.of(context).colorScheme.primary,
+                              ),
+                              onPressed: () => controller.toggleView(),
+                            ),
+                            titleCrossAlign: CrossAxisAlignment.center,
+                            decoration: const BoxDecoration(),
+                            padding: EdgeInsets.zero,
+                          ),
+                          const SizedBox(height: 24),
+                          Expanded(
+                            child: controller.viewMode.value ==
+                                    MissionViewMode.card
+                                ? MissionCardStack(controller: controller)
+                                : MissionListView(controller: controller),
+                          ),
+                        ],
                       ),
-                      titleCrossAlign: CrossAxisAlignment.center,
-                      decoration: const BoxDecoration(),
-                      padding: EdgeInsets.zero,
                     ),
-                    const SizedBox(height: 24),
-                    Expanded(
-                      child: controller.viewMode.value == MissionViewMode.card
-                          ? MissionCardStack(controller: controller)
-                          : MissionListView(controller: controller),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            if (false)
-              Positioned(
-                left: 16,
-                right: 16,
-                bottom: 16,
-                child: SafeArea(
-                  child: ClaimRewardButton(
-                    enabled: true,
-                    loading: false,
-                    onTap: () {
-                      controller.claimCampaignReward();
-                    },
                   ),
                 ),
-              ),
-            if (controller.reward.value != null)
-              CongratulationsRewardPopup(
-                  reward: controller.reward.value,
-                  onClose: () {
-                    controller.reward.value = null;
-                  }),
-          ]),
-        ));
+                // TODO: enable claim reward button if mission completed
+
+                if (controller.canClaimReward && !controller.hasClaimedReward)
+                  Positioned(
+                    left: 16,
+                    right: 16,
+                    bottom: 16,
+                    child: SafeArea(
+                      child: ClaimRewardButton(
+                        enabled: true,
+                        loading: controller.isClaimingReward.value,
+                        onTap: () {
+                          controller.claimCampaignReward();
+                        },
+                      ),
+                    ),
+                  ),
+
+                if (controller.hasClaimedReward)
+                  Positioned(
+                    left: 16,
+                    right: 16,
+                    bottom: 16,
+                    child: SafeArea(
+                      child: ViewRewardButton(
+                        onTap: () {
+                          controller.isOpenReward.value = true;
+                        },
+                      ),
+                    ),
+                  ),
+
+                if (controller.reward.value != null)
+                  CongratulationsRewardPopup(
+                    reward: controller.reward.value,
+                    isOpen: controller.isOpenReward.value,
+                    onClose: controller.closeRewardPopup,
+                    onGoToGashapons: controller.goToGashapons,
+                  ),
+              ]);
+            }),
+          ),
+          BottomNavBar(currentIndex: 1)
+        ],
+      ),
+    );
   }
 }
 
@@ -151,7 +184,7 @@ class ClaimRewardButton extends StatelessWidget {
                   width: 22,
                   height: 22,
                   child: CircularProgressIndicator(
-                    strokeWidth: 2.4,
+                    strokeWidth: 2,
                     valueColor: AlwaysStoppedAnimation<Color>(Colors.black),
                   ),
                 ),
@@ -170,6 +203,65 @@ class ClaimRewardButton extends StatelessWidget {
                     ),
                   ),
                 ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class ViewRewardButton extends StatelessWidget {
+  final VoidCallback? onTap;
+
+  const ViewRewardButton({
+    super.key,
+    this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      height: 56,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(28),
+        gradient: const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Color(0xFF00FF9D),
+            Color(0xFF00E08B),
+          ],
+        ),
+        boxShadow: [
+          BoxShadow(
+            blurRadius: 28,
+            offset: const Offset(0, 14),
+            color: const Color(0xFF00FF9D).withOpacity(0.35),
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(18),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: const [
+              Icon(LucideIcons.gift, size: 18, color: Colors.black),
+              SizedBox(width: 10),
+              Text(
+                "View Your Reward",
+                style: TextStyle(
+                  color: Colors.black,
+                  fontSize: 15.5,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: -0.2,
+                ),
+              ),
             ],
           ),
         ),

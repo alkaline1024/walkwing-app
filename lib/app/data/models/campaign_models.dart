@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/data/models/location_models.dart';
+import 'package:walkwing/app/data/models/qr_location_model.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/api_url_helper.dart';
 import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
@@ -115,6 +116,12 @@ extension CampaignModelExtension on CampaignModel {
   DateTime get registrationEndedDate =>
       apiModel.registrationEndedDate.toLocal();
 
+  int get maximumParticipants => apiModel.maximumParticipants ?? 0;
+  int get participantsCount => (apiModel.participantsCount as int) ?? 0;
+
+  CampaignPublicViewWithMetaCompleteCondition get completeCondition =>
+      apiModel.completeCondition;
+
   DateTime get createdDate => apiModel.createdDate.toLocal();
   DateTime get updatedDate => apiModel.updatedDate.toLocal();
 
@@ -166,6 +173,17 @@ extension CampaignMissionModelExtension on CampaignMissionModel {
 
   CampaignMissionPublicViewWithProgressStatus get status => apiModel.status;
 
+  QrLocationModel? get qrLocation {
+    if (apiModel.qrLocation == null) {
+      return null;
+    }
+    return QrLocationModel.fromApiModel(
+      QrLocation.fromJson(apiModel.qrLocation as Map<String, dynamic>),
+    );
+  }
+
+  String? get locationAddress => qrLocation?.location.address;
+
   DateTime get createdDate => apiModel.createdDate.toLocal();
   DateTime get updatedDate => apiModel.updatedDate.toLocal();
 
@@ -213,4 +231,22 @@ extension CampaignTicketModelExtension on CampaignTicketModel {
       (carbonPointDiscount?.enabled != null && carbonPointDiscount!.enabled!);
 
   CampaignTicketPublicViewStatus get status => apiModel.status;
+}
+
+// ! ==================== User Campaign Progress Model ====================
+
+@freezed
+abstract class UserCampaignProgressModel with _$UserCampaignProgressModel {
+  const factory UserCampaignProgressModel({
+    required UserCampaignProgressPublicView apiModel,
+  }) = _UserCampaignProgressModel;
+
+  factory UserCampaignProgressModel.fromJson(Map<String, dynamic> json) =>
+      _$UserCampaignProgressModelFromJson(json);
+
+  factory UserCampaignProgressModel.fromApiModel(
+    UserCampaignProgressPublicView apiModel,
+  ) {
+    return UserCampaignProgressModel(apiModel: apiModel);
+  }
 }

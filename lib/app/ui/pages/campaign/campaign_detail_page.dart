@@ -1,15 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:walkwing/app/controllers/campaign_controller.dart';
-import 'package:walkwing/app/controllers/campaign_detail_controller.dart';
+import 'package:walkwing/app/controllers/campaigns/campaign_controller.dart';
+import 'package:walkwing/app/controllers/campaigns/campaign_detail_controller.dart';
 import 'package:walkwing/app/data/models/campaign_models.dart';
 import 'package:walkwing/app/data/models/location_models.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
+import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_page.dart';
+import 'package:walkwing/app/ui/theme/colors.dart';
+import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 import 'package:walkwing/app/ui/widgets/campaigns/campaign_type_label.dart';
 import 'package:walkwing/app/utils/date_utils.dart';
 import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
+import 'package:walkwing/app/ui/widgets/campaigns/mission_badge.dart';
+
+enum CampaignButtonState {
+  registerDisabledBefore, // ยังไม่ถึงวันสมัคร
+  registerEnabled, // สมัครได้
+  registerExpired, // สมัครหมดอายุ
+  joinedDisabledBefore, // สมัครแล้ว แต่ยังไม่ถึงวันเล่น
+  joinedEnabled, // เข้าเล่นได้
+  joinedExpired, // กิจกรรมหมดอายุ
+}
 
 class CampaignDetailPage extends GetView<CampaignDetailController> {
   const CampaignDetailPage({super.key});
@@ -21,37 +34,49 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
     final campaign = controller.campaign;
 
     return Scaffold(
-      body: Stack(
+      body: Column(
         children: [
-          SingleChildScrollView(
-            padding: const EdgeInsets.only(bottom: 140),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          Expanded(
+            child: Stack(
               children: [
-                _header(context),
-                Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Obx(() {
-                    return Column(
+                RefreshIndicator(
+                  onRefresh: () async {
+                    await controller.loadData();
+                  },
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.only(bottom: 140),
+                    child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        _infoGrid(context),
-                        const SizedBox(height: 24),
-                        _description(context),
-                        if (controller.campaign.campaignType ==
-                            CampaignType.cityWalk)
-                          _walkingRoute(context),
-                        _missionsPreview(context, controller.missions),
-                        _rewards(context),
-                        _organizer(context),
+                        _header(context),
+                        Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Obx(() {
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                _infoGrid(context),
+                                const SizedBox(height: 24),
+                                _description(context),
+                                if (controller.campaign.value.campaignType ==
+                                    CampaignType.cityWalk)
+                                  _walkingRoute(context),
+                                _missionsPreview(context, controller.missions),
+                                _rewards(context),
+                                _organizer(context),
+                              ],
+                            );
+                          }),
+                        ),
                       ],
-                    );
-                  }),
+                    ),
+                  ),
                 ),
+                _bottomCTA(context),
               ],
             ),
           ),
-          _bottomCTA(context),
+          BottomNavBar(currentIndex: 1)
         ],
       ),
     );
@@ -62,7 +87,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
     return Stack(
       children: [
         Image.network(
-          campaign.imageUrl,
+          campaign.value.imageUrl,
           width: double.infinity,
           height: 260,
           fit: BoxFit.cover,
@@ -99,10 +124,10 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              CampaignTypeLabel(type: campaign.campaignType),
+              CampaignTypeLabel(type: campaign.value.campaignType),
               const SizedBox(height: 8),
               Text(
-                campaign.name.getLocalizedName(),
+                campaign.value.name.getLocalizedName(),
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 24,
@@ -150,36 +175,36 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
         card(
           Icons.calendar_today,
           'Registration Date',
-          '${DateFormatter.formatLocalizedDate(campaign.registrationStartedDate)} - ${DateFormatter.formatLocalizedDate(campaign.registrationEndedDate)}',
+          '${DateFormatter.formatLocalizedDate(campaign.value.registrationStartedDate)} - ${DateFormatter.formatLocalizedDate(campaign.value.registrationEndedDate)}',
         ),
         card(
           Icons.calendar_today,
           'Campaign Date',
-          '${DateFormatter.formatLocalizedDate(campaign.campaignStartedDate)} - ${DateFormatter.formatLocalizedDate(campaign.campaignEndedDate)}',
+          '${DateFormatter.formatLocalizedDate(campaign.value.campaignStartedDate)} - ${DateFormatter.formatLocalizedDate(campaign.value.campaignEndedDate)}',
         ),
         card(
           Icons.place,
           'Location',
-          campaign.location.address!,
+          campaign.value.location.address!,
         ),
         Row(
           spacing: 8,
           children: [
-            if (campaign.apiModel.participantsCount != null)
+            if (campaign.value.apiModel.participantsCount != null)
               Expanded(
                 child: card(
                   Icons.people,
                   'Participants',
-                  (campaign.apiModel.maximumParticipants <= 0)
-                      ? '${campaign.apiModel.participantsCount}'
-                      : '${campaign.apiModel.participantsCount}/${campaign.apiModel.maximumParticipants}',
+                  (campaign.value.apiModel.maximumParticipants <= 0)
+                      ? '${campaign.value.apiModel.participantsCount}'
+                      : '${campaign.value.apiModel.participantsCount}/${campaign.value.apiModel.maximumParticipants}',
                 ),
               ),
             Expanded(
               child: card(
                 Icons.card_giftcard,
                 'Rewards',
-                '${campaign.apiModel.campaignRewards?.fold<int>(0, (s, r) => s + r.gashaponMachineRolls)} Rolls',
+                '${campaign.value.apiModel.campaignRewards?.fold<int>(0, (s, r) => s + r.gashaponMachineRolls)} Rolls',
               ),
             ),
           ],
@@ -200,7 +225,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
         ),
         const SizedBox(height: 12),
         Text(
-          campaign.description.getLocalizedName(),
+          campaign.value.description.getLocalizedName(),
           style: TextStyle(
             fontSize: 14,
             height: 1.6,
@@ -340,21 +365,39 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
               borderRadius: BorderRadius.circular(12),
             ),
             child: Row(
+              spacing: 12,
               children: [
                 CircleAvatar(
                   radius: 14,
                   child: Text('${entry.key + 1}'),
                 ),
-                const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        mission.name.getLocalizedName(),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      Row(
+                        spacing: 8,
+                        children: [
+                          Flexible(
+                            child: Text(
+                              mission.name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                          ),
+                          if (mission.isRequired ||
+                              controller.campaign.value.apiModel
+                                      .completeCondition ==
+                                  CampaignPublicViewWithMetaCompleteCondition
+                                      .allMissions)
+                            MissionBadge(
+                              text: 'Required',
+                              bg: AppColors.missionRequired.withOpacity(0.2),
+                              fg: AppColors.missionRequired,
+                            ),
+                        ],
                       ),
                       Text(
                         mission.description.getLocalizedName(),
@@ -370,15 +413,22 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(
                     color: mission.missionType == CampaignMissionType.scanQrCode
-                        ? Colors.blue.withOpacity(0.75)
-                        : Colors.purple.withOpacity(0.75),
+                        ? AppColors.missionScan.withOpacity(0.2)
+                        : AppColors.missionQuestion.withOpacity(0.2),
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(
                     mission.missionType == CampaignMissionType.scanQrCode
                         ? 'QR'
                         : 'Q&A',
-                    style: const TextStyle(fontSize: 12),
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontFamily: 'Inter',
+                      color:
+                          mission.missionType == CampaignMissionType.scanQrCode
+                              ? AppColors.missionScanLight
+                              : AppColors.missionQuestionLight,
+                    ),
                   ),
                 ),
               ],
@@ -392,7 +442,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
   Widget _rewards(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final campaign = controller.campaign;
-    final rewards = campaign.apiModel.campaignRewards ?? [];
+    final rewards = campaign.value.apiModel.campaignRewards ?? [];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -497,7 +547,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
   Widget _bottomCTA(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final campaign = controller.campaign;
-    final startingPrice = campaign.apiModel.startingPrice;
+    final startingPrice = campaign.value.startingPrice;
     return Positioned(
       bottom: 0,
       left: 0,
@@ -510,10 +560,13 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
         ),
         child: SafeArea(
           top: false,
-          child: startingPrice != null
-              ? Row(
-                  children: [
-                    Expanded(
+          child: Row(
+            mainAxisSize: MainAxisSize.max,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              startingPrice == null
+                  ? const SizedBox.shrink()
+                  : Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -529,56 +582,131 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
                         ],
                       ),
                     ),
-                    // Expanded(
-                    //   child: Padding(
-                    //     padding: const EdgeInsets.only(right: 8),
-                    //     child: ElevatedButton(
-                    //       onPressed: controller.handleJoinCampaign,
-                    //       style: ElevatedButton.styleFrom(
-                    //         backgroundColor:
-                    //             Theme.of(context).colorScheme.primary,
-                    //         padding: const EdgeInsets.symmetric(vertical: 16),
-                    //       ),
-                    //       child: Text(
-                    //         'Join Now (Test)',
-                    //         style: TextStyle(
-                    //             color: Theme.of(context).colorScheme.onPrimary),
-                    //       ),
-                    //     ),
-                    //   ),
-                    // ),
-                    Expanded(
-                      child: ElevatedButton(
-                        onPressed: controller.handleBuyTicket,
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor:
-                              Theme.of(context).colorScheme.primary,
-                          padding: const EdgeInsets.symmetric(vertical: 16),
-                        ),
-                        child: Text(
-                          'Buy Ticket',
-                          style: TextStyle(
-                              color: Theme.of(context).colorScheme.onPrimary),
-                        ),
-                      ),
-                    ),
-                  ],
-                )
-              : ElevatedButton(
-                  onPressed: controller.handleJoinCampaign,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Theme.of(context).colorScheme.primary,
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                  ),
-                  child: Text(
-                    'Join Now - FREE',
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.onPrimary,
-                    ),
-                  ),
-                ),
+              Flexible(
+                child: _joinCampaignButton(context),
+              ),
+            ],
+          ),
         ),
       ),
     );
+  }
+
+  CampaignButtonState getCampaignButtonState({
+    required DateTime now,
+    required DateTime registrationStartedDate,
+    required DateTime registrationEndedDate,
+    required DateTime startedDate,
+    required DateTime endedDate,
+    required bool isJoined,
+  }) {
+    if (!isJoined) {
+      if (now.isBefore(registrationStartedDate)) {
+        return CampaignButtonState.registerDisabledBefore;
+      }
+      if (now.isAfter(registrationEndedDate)) {
+        return CampaignButtonState.registerExpired;
+      }
+      return CampaignButtonState.registerEnabled;
+    } else {
+      if (now.isBefore(startedDate)) {
+        return CampaignButtonState.joinedDisabledBefore;
+      }
+      if (now.isAfter(endedDate)) {
+        return CampaignButtonState.joinedExpired;
+      }
+      return CampaignButtonState.joinedEnabled;
+    }
+  }
+
+  String _buttonText(CampaignButtonState state, bool isFreeCampaign) {
+    switch (state) {
+      case CampaignButtonState.registerDisabledBefore:
+        return 'เปิดลงทะเบียนเร็ว ๆ นี้';
+      case CampaignButtonState.registerEnabled:
+        return isFreeCampaign ? 'ลงทะเบียน' : 'ซื้อบัตรเข้าร่วม';
+      case CampaignButtonState.registerExpired:
+        return 'หมดเขตรับสมัคร';
+      case CampaignButtonState.joinedDisabledBefore:
+        return 'กิจกรรมยังไม่เริ่ม';
+      case CampaignButtonState.joinedEnabled:
+        return 'เข้าร่วมกิจกรรม';
+      case CampaignButtonState.joinedExpired:
+        return 'กิจกรรมสิ้นสุดแล้ว';
+    }
+  }
+
+  VoidCallback? _buttonOnPressed(
+      CampaignButtonState state, bool isFreeCampaign) {
+    switch (state) {
+      case CampaignButtonState.registerDisabledBefore:
+      case CampaignButtonState.registerExpired:
+      case CampaignButtonState.joinedDisabledBefore:
+      case CampaignButtonState.joinedExpired:
+        return null;
+      case CampaignButtonState.registerEnabled:
+        return isFreeCampaign
+            ? controller.handleJoinFreeCampaign
+            : controller.handleBuyTicket;
+      case CampaignButtonState.joinedEnabled:
+        return controller.gotoCampaignMissions;
+    }
+  }
+
+  Widget _joinCampaignButton(BuildContext context) {
+    return Obx(() {
+      final isFreeCampaign = controller.campaign.value.startingPrice == null;
+
+      final state = getCampaignButtonState(
+        now: DateTime.now(),
+        registrationStartedDate:
+            controller.campaign.value.registrationStartedDate,
+        registrationEndedDate: controller.campaign.value.registrationEndedDate,
+        startedDate: controller.campaign.value.campaignStartedDate,
+        endedDate: controller.campaign.value.campaignEndedDate,
+        isJoined: controller.campaignProgress.value != null,
+      );
+      final onPressed = _buttonOnPressed(state, isFreeCampaign);
+      final actionText = _buttonText(state, isFreeCampaign);
+
+      final loading = controller.isJoiningFreeCampaign.value ||
+          controller.isLoadingCampaignProgress.value;
+
+      return Column(
+        spacing: 16,
+        children: [
+          if (state == CampaignButtonState.joinedDisabledBefore)
+            Text(
+              "Campaign starts on ${DateFormatter.formatDateWithTime(controller.campaign.value.campaignStartedDate)}",
+            ),
+          if (state == CampaignButtonState.registerDisabledBefore)
+            Text(
+              "Registration opens on ${DateFormatter.formatDateWithTime(controller.campaign.value.registrationStartedDate)}",
+            ),
+          ElevatedButton(
+            onPressed: loading ? null : onPressed,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Theme.of(context).colorScheme.primary,
+              foregroundColor: onPressed != null
+                  ? Theme.of(context).colorScheme.onPrimary
+                  : Colors.white.withOpacity(0.7),
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              minimumSize: const Size(double.infinity, 48),
+            ),
+            child: loading
+                ? SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 3,
+                    ),
+                  )
+                : Text(
+                    actionText,
+                  ),
+          ),
+        ],
+      );
+    });
   }
 }

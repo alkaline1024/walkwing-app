@@ -1,9 +1,9 @@
 import 'package:get/get.dart';
-import 'package:walkwing/app/controllers/challenge_controller.dart';
-import 'package:walkwing/app/controllers/challenge_detail_controller.dart';
-import 'package:walkwing/app/controllers/challenge_gashapon_controller.dart';
-import 'package:walkwing/app/controllers/challenge_leaderboard_controller.dart';
-import 'package:walkwing/app/controllers/challenge_team_controller.dart';
+import 'package:walkwing/app/controllers/challenges/challenge_controller.dart';
+import 'package:walkwing/app/controllers/challenges/challenge_detail_controller.dart';
+import 'package:walkwing/app/controllers/challenges/challenge_gashapon_controller.dart';
+import 'package:walkwing/app/controllers/challenges/challenge_leaderboard_controller.dart';
+import 'package:walkwing/app/controllers/challenges/challenge_team_controller.dart';
 import 'package:walkwing/app/data/repositories/challenge_repository.dart';
 import 'package:walkwing/app/data/repositories/gashapon_repository.dart';
 import 'package:walkwing/app/data/repositories/user_repository.dart';

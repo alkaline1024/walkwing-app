@@ -1,12 +1,16 @@
 import 'package:get/get.dart';
-import 'package:walkwing/app/controllers/campaign_controller.dart';
-import 'package:walkwing/app/controllers/campaign_detail_controller.dart';
-import 'package:walkwing/app/controllers/campaign_missions_controller.dart';
-import 'package:walkwing/app/controllers/campaign_tickets_controller.dart';
+import 'package:walkwing/app/controllers/campaigns/campaign_controller.dart';
+import 'package:walkwing/app/controllers/campaigns/campaign_detail_controller.dart';
+import 'package:walkwing/app/controllers/campaigns/campaign_missions_controller.dart';
+import 'package:walkwing/app/controllers/campaigns/campaign_tickets_controller.dart';
+import 'package:walkwing/app/controllers/campaigns/question_mission_controller.dart';
+import 'package:walkwing/app/controllers/campaigns/scan_qr_mission_controller.dart';
 import 'package:walkwing/app/data/models/campaign_models.dart';
 import 'package:walkwing/app/data/repositories/campaign_purchase_repository.dart';
 import 'package:walkwing/app/data/repositories/campaign_repository.dart';
 import 'package:walkwing/app/data/services/api/api_client.dart';
+import 'package:walkwing/app/data/services/location_service.dart';
+import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 
 class CampaignBinding implements Bindings {
   @override
@@ -26,6 +30,18 @@ class CampaignBinding implements Bindings {
       )
       ..lazyPut<CampaignMissionsController>(
         () => CampaignMissionsController(
+          campaignRepository: Get.find<CampaignRepository>(),
+        ),
+      )
+      ..lazyPut<LocationService>(LocationService.new)
+      ..lazyPut<ScanQrMissionController>(
+        () => ScanQrMissionController(
+          locationService: Get.find<LocationService>(),
+          campaignRepository: Get.find<CampaignRepository>(),
+        ),
+      )
+      ..lazyPut<QuestionMissionController>(
+        () => QuestionMissionController(
           campaignRepository: Get.find<CampaignRepository>(),
         ),
       )

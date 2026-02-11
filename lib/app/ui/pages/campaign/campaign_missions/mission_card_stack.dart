@@ -3,12 +3,16 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:walkwing/app/controllers/campaign_detail_controller.dart';
-import 'package:walkwing/app/controllers/campaign_missions_controller.dart';
+import 'package:walkwing/app/controllers/campaigns/campaign_detail_controller.dart';
+import 'package:walkwing/app/controllers/campaigns/campaign_missions_controller.dart';
 import 'package:walkwing/app/data/models/campaign_models.dart';
 import 'package:walkwing/app/data/models/location_models.dart';
+import 'package:walkwing/app/data/models/qr_location_model.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_detail_page.dart';
+import 'package:walkwing/app/ui/theme/colors.dart';
+import 'package:walkwing/app/ui/widgets/buttons/mission_button.dart';
+import 'package:walkwing/app/ui/widgets/buttons/primary_button.dart';
 import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 
 class MissionCardStack extends StatefulWidget {
@@ -164,7 +168,7 @@ class _MissionCardStackState extends State<MissionCardStack>
               Expanded(
                 child: Stack(
                   children: [
-                    // background card
+                    // Shadow background card
                     if (shadowMission != null)
                       Positioned.fill(
                         child: Opacity(
@@ -172,15 +176,19 @@ class _MissionCardStackState extends State<MissionCardStack>
                           child: Transform.scale(
                             scale: bgScale,
                             child: _MissionCard(
+                              key: ValueKey(shadowMission.id),
+                              campaign: widget.controller.campaign,
                               mission: shadowMission,
                               footerText:
                                   "Mission ${_shadowIndexText(currentIndex, missions.length, dragDirection)} of ${missions.length}",
+                              onSubmit:
+                                  shadowMission.isCompleted ? null : () {},
                             ),
                           ),
                         ),
                       ),
 
-                    // active card
+                    // Active card
                     Positioned.fill(
                       child: GestureDetector(
                         onPanUpdate: _onPanUpdate,
@@ -192,9 +200,33 @@ class _MissionCardStackState extends State<MissionCardStack>
                             child: Transform.scale(
                               scale: activeScale,
                               child: _MissionCard(
+                                key: ValueKey(
+                                  widget.controller.currentMission.id,
+                                ),
+                                campaign: widget.controller.campaign,
                                 mission: widget.controller.currentMission,
                                 footerText:
                                     "Mission ${currentIndex + 1} of ${missions.length}",
+                                onAnswerChanged: (value) {
+                                  widget.controller.answer.value = value;
+                                },
+                                submitting:
+                                    widget.controller.isSubmittingAnswer.value,
+                                onSubmit: widget
+                                        .controller.isSubmittingAnswer.value
+                                    ? null
+                                    : () {
+                                        if (widget.controller.currentMission
+                                                .missionType ==
+                                            CampaignMissionType.scanQrCode) {
+                                          widget.controller.handleScanQrCode();
+                                        } else if (widget.controller
+                                                .currentMission.missionType ==
+                                            CampaignMissionType.question) {
+                                          widget.controller
+                                              .handleSubmitAnswerQuestion();
+                                        }
+                                      },
                               ),
                             ),
                           ),
@@ -255,6 +287,18 @@ class _MissionCardStackState extends State<MissionCardStack>
 }
 
 class _MissionCard extends StatelessWidget {
+  const _MissionCard({
+    required this.campaign,
+    required this.mission,
+    required this.footerText,
+    this.onSubmit,
+    this.submitting = false,
+    this.onAnswerChanged,
+    this.answerController,
+    super.key,
+  });
+
+  final CampaignModel campaign;
   final CampaignMissionModel mission;
 
   /// example: "Mission 1 of 3"
@@ -265,14 +309,9 @@ class _MissionCard extends StatelessWidget {
 
   /// optional callback
   final VoidCallback? onSubmit;
+  final bool submitting;
 
-  const _MissionCard({
-    super.key,
-    required this.mission,
-    required this.footerText,
-    this.answerController,
-    this.onSubmit,
-  });
+  final ValueChanged<String>? onAnswerChanged;
 
   bool get _isQr => mission.missionType == CampaignMissionType.scanQrCode;
   bool get _isQuestion => mission.missionType == CampaignMissionType.question;
@@ -283,10 +322,7 @@ class _MissionCard extends StatelessWidget {
     final bg = _buildBackground();
     final radius = BorderRadius.circular(28);
     final primary = Theme.of(context).colorScheme.primary;
-
     return Container(
-      width: 390,
-      height: 710,
       decoration: BoxDecoration(
         borderRadius: radius,
         gradient: bg,
@@ -343,7 +379,16 @@ class _MissionCard extends StatelessWidget {
                         tone: _isQr ? _ChipTone.blue : _ChipTone.purple,
                       ),
                       const Spacer(),
-                      if (_isCompleted)
+                      if (!_isCompleted &&
+                          (mission.isRequired ||
+                              campaign.completeCondition ==
+                                  CampaignPublicViewWithMetaCompleteCondition
+                                      .allMissions))
+                        _TopChip(
+                          text: "REQUIRED",
+                          tone: _ChipTone.red,
+                        )
+                      else if (_isCompleted)
                         _TopChip(
                           icon: Icons.check_rounded,
                           text: "COMPLETED",
@@ -380,34 +425,27 @@ class _MissionCard extends StatelessWidget {
                   ),
 
                   const Spacer(),
-
-                  // TODO: mission qr location
-                  // // // bottom panel (location for qr)
-                  // if (_isQr &&
-                  //     mission.apiModel.qrLocation?.location != null) ...[
-                  //   _LocationPanel(location: location),
-                  //   const SizedBox(height: 14),
-                  // ],
+                  // // bottom panel (location for qr)
+                  if (_isQr && mission.qrLocation != null) ...[
+                    _LocationPanel(location: mission.qrLocation!.location),
+                    const SizedBox(height: 14),
+                  ],
 
                   // input + button (for question)
                   if (_isQuestion) ...[
-                    _AnswerInput(controller: answerController),
+                    _AnswerInput(
+                      controller: answerController,
+                      onChanged: onAnswerChanged,
+                      answer: mission.apiModel.answer as String?,
+                    ),
                     const SizedBox(height: 14),
                   ],
 
                   // action button
-                  _PrimaryButton(
-                    label: _isCompleted
-                        ? "Mission Completed"
-                        : (_isQr ? "Scan QR Code" : "Submit Answer"),
-                    icon: _isCompleted
-                        ? LucideIcons.check
-                        : (_isQr
-                            ? LucideIcons.qrCode
-                            : LucideIcons.messageCircleQuestionMark),
-                    enabled: false, // as in screenshot (disabled)
-                    glow: _isCompleted,
-                    onTap: onSubmit,
+                  MissionButton(
+                    type: mission.missionType,
+                    onPressed: _isCompleted ? null : onSubmit,
+                    completed: _isCompleted,
                   ),
 
                   const SizedBox(height: 12),
@@ -471,7 +509,6 @@ class _LocationPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final address = location.address;
     return Container(
-      height: 84,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(18),
         color: const Color(0xFF0A0F1C).withOpacity(0.32),
@@ -480,12 +517,10 @@ class _LocationPanel extends StatelessWidget {
           width: 1,
         ),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 18),
+      padding: const EdgeInsets.all(16),
       child: Row(
         children: [
           Container(
-            width: 34,
-            height: 34,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: Theme.of(context).colorScheme.primary.withOpacity(0.10),
@@ -506,22 +541,11 @@ class _LocationPanel extends StatelessWidget {
                   Text(
                     address,
                     style: const TextStyle(
-                      fontSize: 15,
+                      fontSize: 16,
                       fontWeight: FontWeight.w700,
                       color: Colors.white,
                     ),
                   ),
-                // if (location.subtitle != null) ...[
-                //   const SizedBox(height: 3),
-                //   Text(
-                //     location.subtitle!,
-                //     style: TextStyle(
-                //       fontSize: 12.5,
-                //       fontWeight: FontWeight.w500,
-                //       color: Colors.white.withOpacity(0.38),
-                //     ),
-                //   ),
-                // ],
               ],
             ),
           )
@@ -533,22 +557,31 @@ class _LocationPanel extends StatelessWidget {
 
 class _AnswerInput extends StatelessWidget {
   final TextEditingController? controller;
-  const _AnswerInput({this.controller});
+  final ValueChanged<String>? onChanged;
+  final String? answer;
+  const _AnswerInput({this.controller, this.onChanged, this.answer});
 
   @override
   Widget build(BuildContext context) {
+    final enabled = answer == null;
     return SizedBox(
       height: 54,
       child: TextField(
+        readOnly: !enabled,
+        enabled: enabled,
         controller: controller,
-        enabled: false, // screenshot shows disabled
+        onChanged: (value) {
+          if (onChanged != null) {
+            onChanged!(value);
+          }
+        },
         style: const TextStyle(
           fontSize: 15,
           color: Colors.white,
           fontWeight: FontWeight.w600,
         ),
         decoration: InputDecoration(
-          hintText: "Type your answer...",
+          hintText: answer == null ? "Type your answer..." : answer,
           hintStyle: TextStyle(
             color: Colors.white.withOpacity(0.24),
             fontWeight: FontWeight.w600,
@@ -573,8 +606,8 @@ class _AnswerInput extends StatelessWidget {
           disabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(18),
             borderSide: BorderSide(
-              color: const Color(0xFF8B5CF6).withOpacity(0.45),
-              width: 1.2,
+              color: const Color(0xFF8B5CF6).withOpacity(0.25),
+              width: 1,
             ),
           ),
         ),
@@ -583,100 +616,37 @@ class _AnswerInput extends StatelessWidget {
   }
 }
 
-class _PrimaryButton extends StatelessWidget {
-  final String label;
-  final IconData? icon;
-  final bool enabled;
-  final bool glow;
-  final VoidCallback? onTap;
-
-  const _PrimaryButton({
-    required this.label,
-    this.icon,
-    required this.enabled,
-    required this.glow,
-    this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 58,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(18),
-        color: const Color(0xFFB6BDC9).withOpacity(0.22),
-        boxShadow: glow
-            ? [
-                BoxShadow(
-                  blurRadius: 34,
-                  offset: const Offset(0, 12),
-                  color: const Color(0xFF00FF9D).withOpacity(0.08),
-                )
-              ]
-            : null,
-        border: Border.all(
-          width: 1,
-          color: Colors.white.withOpacity(0.06),
-        ),
-      ),
-      child: InkWell(
-        onTap: enabled ? onTap : null,
-        borderRadius: BorderRadius.circular(18),
-        child: Center(
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (icon != null) ...[
-                Icon(
-                  icon,
-                  size: 18,
-                  color: Colors.white.withOpacity(0.26),
-                ),
-                const SizedBox(width: 10),
-              ],
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
-                  color: Colors.white.withOpacity(0.24),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-enum _ChipTone { blue, purple, green }
+enum _ChipTone { blue, purple, green, red }
 
 class _TopChip extends StatelessWidget {
-  final IconData icon;
   final String text;
   final _ChipTone tone;
+  final IconData? icon;
 
   const _TopChip({
-    required this.icon,
     required this.text,
     required this.tone,
+    this.icon,
   });
 
   @override
   Widget build(BuildContext context) {
     final (bg, fg) = switch (tone) {
       _ChipTone.blue => (
-          const Color(0xFF2D77FF).withOpacity(0.18),
-          const Color(0xFF8BB4FF),
+          AppColors.missionScan.withOpacity(0.2),
+          AppColors.missionScanLight,
         ),
       _ChipTone.purple => (
-          const Color(0xFF8B5CF6).withOpacity(0.18),
-          const Color(0xFFC4A7FF),
+          AppColors.missionQuestion.withOpacity(0.2),
+          AppColors.missionQuestionLight,
         ),
       _ChipTone.green => (
           const Color(0xFF00FF9D).withOpacity(0.16),
           const Color(0xFF00FF9D),
+        ),
+      _ChipTone.red => (
+          AppColors.missionRequired.withOpacity(0.2),
+          AppColors.missionRequired,
         ),
     };
 
@@ -691,15 +661,15 @@ class _TopChip extends StatelessWidget {
             color: bg,
             borderRadius: BorderRadius.circular(100),
             border: Border.all(
-              width: 1,
-              color: Colors.white.withOpacity(0.06),
+              width: 0.5,
+              color: fg.withOpacity(0.5),
             ),
           ),
           child: Row(
+            spacing: 8,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 16, color: fg),
-              const SizedBox(width: 8),
+              if (icon != null) Icon(icon, size: 16, color: fg),
               Text(
                 text,
                 style: TextStyle(
@@ -718,22 +688,20 @@ class _TopChip extends StatelessWidget {
 }
 
 class SwipeBrowseIndicator extends StatelessWidget {
+  const SwipeBrowseIndicator({
+    required this.index,
+    required this.total,
+    super.key,
+  });
+
   /// current mission index (0-based)
   final int index;
 
   /// total missions
   final int total;
 
-  const SwipeBrowseIndicator({
-    super.key,
-    required this.index,
-    required this.total,
-  });
-
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return _MissionPagerDots(
       index: index,
       total: total,
@@ -742,13 +710,13 @@ class SwipeBrowseIndicator extends StatelessWidget {
 }
 
 class _MissionPagerDots extends StatelessWidget {
-  final int index;
-  final int total;
-
   const _MissionPagerDots({
     required this.index,
     required this.total,
   });
+
+  final int index;
+  final int total;
 
   @override
   Widget build(BuildContext context) {

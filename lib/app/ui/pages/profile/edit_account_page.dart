@@ -6,7 +6,7 @@ import 'package:intl/intl.dart';
 import 'package:walkwing/app/controllers/edit_account_controller.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
-import 'package:walkwing/app/ui/widgets/button.dart';
+import 'package:walkwing/app/ui/widgets/buttons/button.dart';
 import 'package:walkwing/app/ui/widgets/form.dart';
 
 class EditAccountPage extends GetView<EditAccountController> {

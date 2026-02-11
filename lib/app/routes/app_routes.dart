@@ -38,4 +38,6 @@ class AppRoutes {
   static const COIN_HISTORY = '/coin-history';
   static const STATS_HISTORY = '/stats-history';
   static const SETTINGS = '/settings';
+  static const SCAN_QR_MISSION = '/campaign/missions/scan-qr';
+  static const QUESTION_MISSION = '/campaign/missions/question';
 }

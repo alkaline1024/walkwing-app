@@ -43,3 +43,16 @@ Map<String, dynamic> _$CampaignTicketModelToJson(
     <String, dynamic>{
       'apiModel': instance.apiModel,
     };
+
+_UserCampaignProgressModel _$UserCampaignProgressModelFromJson(
+        Map<String, dynamic> json) =>
+    _UserCampaignProgressModel(
+      apiModel: UserCampaignProgressPublicView.fromJson(
+          json['apiModel'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$UserCampaignProgressModelToJson(
+        _UserCampaignProgressModel instance) =>
+    <String, dynamic>{
+      'apiModel': instance.apiModel,
+    };

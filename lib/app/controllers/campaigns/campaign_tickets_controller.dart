@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:uuid/uuid.dart';
-import 'package:walkwing/app/controllers/campaign_detail_controller.dart';
+import 'package:walkwing/app/controllers/campaigns/campaign_detail_controller.dart';
 import 'package:walkwing/app/data/models/campaign_models.dart';
 import 'package:walkwing/app/data/models/campaign_purchase_model.dart';
 import 'package:walkwing/app/data/repositories/campaign_purchase_repository.dart';

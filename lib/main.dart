@@ -32,23 +32,30 @@ class App extends StatelessWidget {
           ],
           supportedLocales: AppLocalizations.supportedLocales,
           getPages: AppPages.pages,
+          // builder: (context, child) => Scaffold(body: child),
           builder: (context, child) {
-            return Material(
-              child: Container(
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [Color(0xFF000000), Color(0xFF101827)],
+            return Overlay(
+              initialEntries: [
+                OverlayEntry(
+                  builder: (context) => Material(
+                    child: Container(
+                      decoration: const BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [Color(0xFF000000), Color(0xFF101827)],
+                        ),
+                      ),
+                      child: child,
+                    ),
                   ),
                 ),
-                child: child,
-              ),
+              ],
             );
           },
         );
       },
-      //! Must change it to true if you want to use the ScreenUtil
+      // ! Must change it to true if you want to use the ScreenUtil
       designSize: const Size(375, 812),
     );
   }

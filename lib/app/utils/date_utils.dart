@@ -42,4 +42,11 @@ class DateFormatter {
     final dateFormat = DateFormat('dd/MM');
     return '${dateFormat.format(start)} - ${dateFormat.format(end)}';
   }
+
+  /// Is between two dates (inclusive)
+  static bool isBetween(DateTime date, DateTime start, DateTime end) {
+    return date.isAtSameMomentAs(start) ||
+        date.isAtSameMomentAs(end) ||
+        (date.isAfter(start) && date.isBefore(end));
+  }
 }
