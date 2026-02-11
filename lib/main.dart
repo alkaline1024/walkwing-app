@@ -32,12 +32,19 @@ class App extends StatelessWidget {
           ],
           supportedLocales: AppLocalizations.supportedLocales,
           getPages: AppPages.pages,
-          builder: (_, child) {
-            return Scaffold(body: child);
+          // builder: (context, child) => Scaffold(body: child),
+          builder: (context, child) {
+            return Overlay(
+              initialEntries: [
+                OverlayEntry(
+                  builder: (context) => Scaffold(body: child),
+                ),
+              ],
+            );
           },
         );
       },
-      //! Must change it to true if you want to use the ScreenUtil
+      // ! Must change it to true if you want to use the ScreenUtil
       designSize: const Size(375, 812),
     );
   }

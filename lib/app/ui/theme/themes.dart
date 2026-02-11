@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:walkwing/app/ui/theme/colors.dart';
 
 class Themes {
@@ -13,14 +12,13 @@ class Themes {
 
   final lightTheme = ThemeData.light().copyWith(
     colorScheme: AppColors.lightColorScheme,
-    textTheme:
-        GoogleFonts.robotoCondensedTextTheme(ThemeData.light().textTheme),
+    textTheme: ThemeData.light().textTheme.apply(fontFamily: 'RobotoCondensed'),
     inputDecorationTheme: _inputDecorationTheme,
   );
 
   final darkTheme = ThemeData.dark().copyWith(
     colorScheme: AppColors.darkColorScheme,
-    textTheme: GoogleFonts.robotoCondensedTextTheme(ThemeData.dark().textTheme),
+    textTheme: ThemeData.dark().textTheme.apply(fontFamily: 'RobotoCondensed'),
     scaffoldBackgroundColor: Colors.black,
     inputDecorationTheme: _inputDecorationTheme,
     cardTheme: const CardThemeData(color: AppColors.card),

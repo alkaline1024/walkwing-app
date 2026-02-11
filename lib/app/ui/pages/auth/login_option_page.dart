@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -65,11 +64,13 @@ class _HeaderText extends StatelessWidget {
     final theme = Theme.of(context);
     final l10n = context.l10n;
     return Column(
+      spacing: 16,
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
           l10n.welcomeTo,
-          style: GoogleFonts.staatliches(
+          style: TextStyle(
+            fontFamily: 'Staatliches',
             color: theme.colorScheme.primary,
             fontSize: 24,
             fontWeight: FontWeight.w400,
@@ -78,7 +79,8 @@ class _HeaderText extends StatelessWidget {
         ),
         Text(
           l10n.walkwing,
-          style: GoogleFonts.staatliches(
+          style: TextStyle(
+            fontFamily: 'Staatliches',
             color: theme.colorScheme.primary,
             fontSize: 48,
             fontWeight: FontWeight.w400,
@@ -280,7 +282,8 @@ class _LoginButton extends StatelessWidget {
       label: Text(
         text,
         textAlign: TextAlign.center,
-        style: GoogleFonts.robotoCondensed(
+        style: TextStyle(
+          fontFamily: 'RobotoCondensed',
           fontWeight: FontWeight.w400,
           color: Theme.of(context).colorScheme.onSurface,
           fontSize: 16,

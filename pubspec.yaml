@@ -25,7 +25,6 @@ dependencies:
   get: 4.7.2
   get_storage: ^2.1.1
   flutter_exif_rotation: ^0.5.2
-  google_fonts: ^6.2.1
   health: ^13.1.1
   image_picker: ^1.0.7
   intl: ^0.20.0
@@ -78,16 +77,14 @@ flutter_launcher_icons:
   image_path: "assets/images/walkwing_logo.png"
 
 flutter:
+  generate: true
+  uses-material-design: true
+  default-flavor: production
   assets:
-    # - assets/icons/
     - assets/fonts/
     - assets/images/
-    # - assets/animation/
     - assets/thailand/geography.json
     - .env
-  uses-material-design: true
-  generate: true
-  default-flavor: production
 
   fonts:
     - family: RobotoCondensed
