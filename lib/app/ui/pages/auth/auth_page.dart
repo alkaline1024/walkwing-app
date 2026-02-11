@@ -10,7 +10,7 @@ import 'package:walkwing/app/controllers/auth_controller.dart';
 import 'package:walkwing/app/data/services/get_storage_service.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/ui/layouts/noauth/noauth_layout.dart';
-import 'package:walkwing/app/ui/widgets/button.dart';
+import 'package:walkwing/app/ui/widgets/buttons/button.dart';
 import 'package:walkwing/app/ui/widgets/form.dart';
 import 'package:walkwing/app/ui/widgets/dialog_html_viewer.dart';
 import 'package:walkwing/app/data/repositories/content_repository.dart';

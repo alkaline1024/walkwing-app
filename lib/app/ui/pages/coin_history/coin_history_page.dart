@@ -7,7 +7,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/coin_history_controller.dart';
 import 'package:walkwing/app/controllers/missed_points_controller.dart';
 import 'package:walkwing/app/ui/theme/colors.dart';
-import 'package:walkwing/app/ui/widgets/button.dart';
+import 'package:walkwing/app/ui/widgets/buttons/button.dart';
 import 'package:walkwing/app/ui/widgets/page_selector.dart';
 import 'package:walkwing/app/ui/widgets/wallet_transaction_item.dart';
 import 'package:walkwing/app/utils/number_utis.dart';
@@ -109,129 +109,128 @@ class CoinHistoryPage extends GetView<CoinHistoryController> {
                         final claimableDays = controller.claimableMissedDays;
                         final daysCount = claimableDays.length;
 
-                          // Show message if no claimable days
-                          if (daysCount == 0) {
-                            return Container(
-                              width: double.infinity,
-                              padding: const EdgeInsets.all(16),
-                              decoration: BoxDecoration(
-                                color: const Color(0xFF1F1F1F),
-                                borderRadius: BorderRadius.circular(16),
-                              ),
-                              child: Row(
-                                children: [
-                                  Container(
-                                    padding: const EdgeInsets.all(8),
-                                    decoration: BoxDecoration(
-                                      color: Colors.green.withOpacity(0.2),
-                                      borderRadius: BorderRadius.circular(50),
-                                    ),
-                                    child: const Icon(
-                                      Icons.check_circle_rounded,
-                                      color: Colors.green,
-                                      size: 20,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 12),
-                                  Expanded(
-                                    child: Text(
-                                      l10n.allPointsClaimed,
-                                      style: const TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            );
-                          }
-
-                          // Show claimable days list
+                        // Show message if no claimable days
+                        if (daysCount == 0) {
                           return Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.all(16),
                             decoration: BoxDecoration(
-                              color: AppColors.warningSurface,
+                              color: const Color(0xFF1F1F1F),
                               borderRadius: BorderRadius.circular(16),
-                              border: Border.all(
-                                color: AppColors.warningBorder,
-                                width: 1,
-                              ),
                             ),
-                            child: Column(
+                            child: Row(
                               children: [
-                                // Header
-                                Padding(
-                                  padding: const EdgeInsets.all(16),
-                                  child: Row(
-                                    children: [
-                                      Container(
-                                        padding: const EdgeInsets.all(8),
-                                        decoration: BoxDecoration(
-                                          color: AppColors.warningContainer,
-                                          borderRadius:
-                                              BorderRadius.circular(50),
-                                        ),
-                                        child: Icon(
-                                          Icons.warning_rounded,
-                                          color: AppColors.warning,
-                                          size: 20,
-                                        ),
-                                      ),
-                                      const SizedBox(width: 12),
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              '${l10n.unclaimedItems} ($daysCount ${l10n.daysAgo})',
-                                              style: const TextStyle(
-                                                color: Colors.white,
-                                                fontSize: 15,
-                                                fontWeight: FontWeight.w700,
-                                              ),
-                                            ),
-                                            const SizedBox(height: 4),
-                                            Text(
-                                              l10n.claimBackRate,
-                                              style: TextStyle(
-                                                color: Colors.grey[500],
-                                                fontSize: 12,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
+                                Container(
+                                  padding: const EdgeInsets.all(8),
+                                  decoration: BoxDecoration(
+                                    color: Colors.green.withOpacity(0.2),
+                                    borderRadius: BorderRadius.circular(50),
+                                  ),
+                                  child: const Icon(
+                                    Icons.check_circle_rounded,
+                                    color: Colors.green,
+                                    size: 20,
                                   ),
                                 ),
-
-                                ConstrainedBox(
-                                  constraints: const BoxConstraints(
-                                    maxHeight: 400,
-                                  ),
-                                  child: ListView.separated(
-                                    shrinkWrap: true,
-                                    physics: const ClampingScrollPhysics(),
-                                    itemCount: claimableDays.length,
-                                    separatorBuilder: (context, index) =>
-                                        const SizedBox(height: 4),
-                                    padding:
-                                        const EdgeInsets.fromLTRB(12, 0, 12, 12),
-                                    itemBuilder: (context, index) {
-                                      final item = claimableDays[index];
-                                      return _MissedClaimItemWidget(
-                                        item: item,
-                                        onClaim: () => _claimMissedDay(
-                                            context, l10n, item),
-                                      );
-                                    },
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Text(
+                                    l10n.allPointsClaimed,
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w500,
+                                    ),
                                   ),
                                 ),
                               ],
                             ),
                           );
+                        }
+
+                        // Show claimable days list
+                        return Container(
+                          decoration: BoxDecoration(
+                            color: AppColors.warningSurface,
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(
+                              color: AppColors.warningBorder,
+                              width: 1,
+                            ),
+                          ),
+                          child: Column(
+                            children: [
+                              // Header
+                              Padding(
+                                padding: const EdgeInsets.all(16),
+                                child: Row(
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.all(8),
+                                      decoration: BoxDecoration(
+                                        color: AppColors.warningContainer,
+                                        borderRadius: BorderRadius.circular(50),
+                                      ),
+                                      child: Icon(
+                                        Icons.warning_rounded,
+                                        color: AppColors.warning,
+                                        size: 20,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            '${l10n.unclaimedItems} ($daysCount ${l10n.daysAgo})',
+                                            style: const TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 15,
+                                              fontWeight: FontWeight.w700,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 4),
+                                          Text(
+                                            l10n.claimBackRate,
+                                            style: TextStyle(
+                                              color: Colors.grey[500],
+                                              fontSize: 12,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+
+                              ConstrainedBox(
+                                constraints: const BoxConstraints(
+                                  maxHeight: 400,
+                                ),
+                                child: ListView.separated(
+                                  shrinkWrap: true,
+                                  physics: const ClampingScrollPhysics(),
+                                  itemCount: claimableDays.length,
+                                  separatorBuilder: (context, index) =>
+                                      const SizedBox(height: 4),
+                                  padding:
+                                      const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                                  itemBuilder: (context, index) {
+                                    final item = claimableDays[index];
+                                    return _MissedClaimItemWidget(
+                                      item: item,
+                                      onClaim: () =>
+                                          _claimMissedDay(context, l10n, item),
+                                    );
+                                  },
+                                ),
+                              ),
+                            ],
+                          ),
+                        );
                       }),
 
                       const SizedBox(height: 24),
@@ -290,14 +289,14 @@ class CoinHistoryPage extends GetView<CoinHistoryController> {
                             isCarbon: controller.selectedCoinTab.value == 1,
                           );
                         }),
-                      
+
                       // Page Selector
                       const SizedBox(height: 16),
                       Obx(() => PageSelector(
-                        currentPage: controller.currentPage.value,
-                        totalPages: controller.totalPages.value,
-                        onPageChanged: controller.loadPage,
-                      )),
+                            currentPage: controller.currentPage.value,
+                            totalPages: controller.totalPages.value,
+                            onPageChanged: controller.loadPage,
+                          )),
                     ],
                   );
                 }),
@@ -345,7 +344,8 @@ class CoinHistoryPage extends GetView<CoinHistoryController> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(l10n.youveReceived, style: const TextStyle(fontSize: 16)),
+                  Text(l10n.youveReceived,
+                      style: const TextStyle(fontSize: 16)),
                   const Text(' '),
                   Text(
                     '${formatWalkWingPoint(day.points)} ${l10n.wwCoins}',

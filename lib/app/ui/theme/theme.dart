@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class WalkWingTheme {
   static const Color _neonGreen = Color(0xFF00FF9D);
@@ -44,14 +43,19 @@ class WalkWingTheme {
         surfaceTint: _accent,
       ),
 
-      textTheme: GoogleFonts.robotoCondensedTextTheme(
-        ThemeData.dark().textTheme,
-      ).copyWith(
-        displayLarge: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
-        bodyMedium: const TextStyle(color: Colors.white, fontSize: 16),
-        labelLarge: const TextStyle(color: _neonGreen, fontWeight: FontWeight.w600),
-        labelMedium: const TextStyle(color: _textSecondary),
-      ),
+      textTheme: ThemeData.dark()
+          .textTheme
+          .apply(
+            fontFamily: 'RobotoCondensed',
+          )
+          .copyWith(
+            displayLarge: const TextStyle(
+                color: Colors.white, fontWeight: FontWeight.bold),
+            bodyMedium: const TextStyle(color: Colors.white, fontSize: 16),
+            labelLarge:
+                const TextStyle(color: _neonGreen, fontWeight: FontWeight.w600),
+            labelMedium: const TextStyle(color: _textSecondary),
+          ),
 
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
@@ -60,7 +64,8 @@ class WalkWingTheme {
         labelStyle: const TextStyle(color: Colors.white),
         prefixIconColor: _textSecondary,
         suffixIconColor: _textSecondary,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: _darkerBg, width: 1),
@@ -90,7 +95,8 @@ class WalkWingTheme {
           backgroundColor: _neonGreen,
           foregroundColor: Colors.black,
           minimumSize: const Size(double.infinity, 54),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           elevation: 0,
         ),
