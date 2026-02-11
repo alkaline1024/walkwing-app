@@ -32,6 +32,20 @@ class App extends StatelessWidget {
           ],
           supportedLocales: AppLocalizations.supportedLocales,
           getPages: AppPages.pages,
+          builder: (context, child) {
+            return Material(
+              child: Container(
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Color(0xFF000000), Color(0xFF101827)],
+                  ),
+                ),
+                child: child,
+              ),
+            );
+          },
         );
       },
       //! Must change it to true if you want to use the ScreenUtil

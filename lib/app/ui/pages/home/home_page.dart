@@ -198,7 +198,6 @@ class HomePage extends GetView<HomeController> {
                 ),
               ),
             ),
-            backgroundColor: Colors.black,
             body: SafeArea(
               top: false,
               bottom: false,

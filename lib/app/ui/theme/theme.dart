@@ -12,7 +12,7 @@ class WalkWingTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
-      scaffoldBackgroundColor: const Color(0xFF101827),
+      scaffoldBackgroundColor: const Color(0x00000000),
       disabledColor: const Color(0xFF9E9E9E), // Inactive Text
 
       appBarTheme: const AppBarTheme(
