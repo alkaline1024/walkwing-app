@@ -9,7 +9,6 @@ import 'package:walkwing/app/controllers/shop_items_controller.dart';
 import 'package:walkwing/app/data/models/shop_models.dart';
 import 'package:walkwing/app/data/services/external_link_service.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
-import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 import 'package:walkwing/app/utils/api_url_helper.dart';
 import 'package:walkwing/app/utils/exception_helper.dart';
@@ -23,10 +22,8 @@ class ShopItemsPage extends GetView<ShopItemsController> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return MainLayout(
-      title: l10n.shop,
-      child: const Column(
+    return const Scaffold(
+      body: Column(
         children: [
           Expanded(
             child: CustomScrollView(
@@ -34,24 +31,20 @@ class ShopItemsPage extends GetView<ShopItemsController> {
                 SliverToBoxAdapter(
                   child: _ShopHeader(),
                 ),
-                SliverSafeArea(
-                  top: false,
-                  bottom: false,
-                  sliver: SliverToBoxAdapter(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        _BalanceDisplay(),
-                        SizedBox(height: 12),
-                        _ShopDescription(),
-                        _ContactShopSection(),
-                        SizedBox(height: 16),
-                        _DownloadCatalogButton(),
-                        SizedBox(height: 16),
-                        _ShopSearchBar(),
-                        SizedBox(height: 16),
-                      ],
-                    ),
+                SliverToBoxAdapter(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      _BalanceDisplay(),
+                      SizedBox(height: 12),
+                      _ShopDescription(),
+                      _ContactShopSection(),
+                      SizedBox(height: 16),
+                      _DownloadCatalogButton(),
+                      SizedBox(height: 16),
+                      _ShopSearchBar(),
+                      SizedBox(height: 16),
+                    ],
                   ),
                 ),
                 SliverPadding(
@@ -75,15 +68,18 @@ class _ShopHeader extends GetView<ShopItemsController> {
   @override
   Widget build(BuildContext context) {
     final shop = controller.shop;
+
     final imageUrl =
         shop != null ? ApiUrlHelper.getShopImageUrl(shop.id) : null;
-
+    final topPadding = MediaQuery.of(context).padding.top;
+    final imageHeight = 250.0 + topPadding;
+    debugPrint('shop location: ${shop?.apiModel.location}');
     return Stack(
       children: [
         // Shop Image
         Container(
           width: double.infinity,
-          height: 200,
+          height: imageHeight,
           decoration: BoxDecoration(
             color: context.theme.colorScheme.surfaceContainer,
           ),
@@ -111,7 +107,7 @@ class _ShopHeader extends GetView<ShopItemsController> {
         // Gradient overlay
         Container(
           width: double.infinity,
-          height: 200,
+          height: imageHeight,
           decoration: BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topCenter,
@@ -120,6 +116,27 @@ class _ShopHeader extends GetView<ShopItemsController> {
                 Colors.transparent,
                 context.theme.colorScheme.surface.withValues(alpha: 0.7),
               ],
+            ),
+          ),
+        ),
+        // Back button
+        Positioned(
+          top: topPadding + 8,
+          left: 16,
+          child: GestureDetector(
+            onTap: () => Get.back<void>(),
+            child: Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: Colors.black.withValues(alpha: 0.5),
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                LucideIcons.chevronLeft,
+                color: Colors.white,
+                size: 24,
+              ),
             ),
           ),
         ),
@@ -151,9 +168,24 @@ class _ShopHeader extends GetView<ShopItemsController> {
   Widget _buildLocationRow(BuildContext context, ShopModel shop) {
     final location = shop.apiModel.location;
     var address = '';
+    final locale = Get.locale?.languageCode ?? 'en';
+
+    dynamic addr;
     if (location is Location) {
-      address = (location.address as String?) ?? '';
+      addr = location.address;
+    } else if (location is Map) {
+      addr = location['address'];
     }
+
+    if (addr is String) {
+      address = addr;
+    } else if (addr is Map) {
+      address = addr[locale]?.toString() ??
+          addr['en']?.toString() ??
+          addr.values.first?.toString() ??
+          '';
+    }
+
     if (address.isEmpty) return const SizedBox.shrink();
 
     return Row(
@@ -188,9 +220,6 @@ class _BalanceDisplay extends GetView<ShopItemsController> {
     final l10n = context.l10n;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: BoxDecoration(
-        color: context.theme.colorScheme.surfaceContainerLowest,
-      ),
       child: Row(
         children: [
           // WW Coins
@@ -234,13 +263,7 @@ class _BalanceDisplay extends GetView<ShopItemsController> {
                     ),
                   ],
                 ),
-              ],
-            ),
-          ),
-          // CC Coins
-          Expanded(
-            child: Row(
-              children: [
+                const SizedBox(width: 10),
                 Container(
                   width: 24,
                   height: 24,
@@ -284,6 +307,7 @@ class _BalanceDisplay extends GetView<ShopItemsController> {
               ],
             ),
           ),
+          // CC Coins
         ],
       ),
     );
@@ -672,7 +696,7 @@ class _ShopItemCard extends StatelessWidget {
           // Price
           _buildPriceRow(context),
           // Buy button
-          const SizedBox(height: 4),
+          const SizedBox(height: 8),
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 0, 4, 4),
             child: SizedBox(
@@ -720,61 +744,63 @@ class _ShopItemCard extends StatelessWidget {
       );
     }
 
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        if (hasWW) ...[
-          Container(
-            width: 16,
-            height: 16,
-            decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-            ),
-            child: ClipOval(
-              child: Image.asset(
-                'assets/images/ww_coin.png',
-                fit: BoxFit.cover,
+    return Padding(
+      padding: const EdgeInsets.only(left: 10),
+      child: Row(
+        children: [
+          if (hasWW) ...[
+            Container(
+              width: 16,
+              height: 16,
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+              ),
+              child: ClipOval(
+                child: Image.asset(
+                  'assets/images/ww_coin.png',
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
-          ),
-          const SizedBox(width: 4),
-          Text(
-            '${item.price} WW',
-            style: TextStyle(
-              color: context.theme.colorScheme.primary,
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
+            const SizedBox(width: 4),
+            Text(
+              '${item.price} WW',
+              style: TextStyle(
+                color: context.theme.colorScheme.primary,
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+              ),
             ),
-          ),
-        ],
-        if (hasWW && hasCC) const SizedBox(width: 8),
-        if (hasCC) ...[
-          Container(
-            width: 16,
-            height: 16,
-            decoration: BoxDecoration(
-              color: context.theme.colorScheme.surfaceTint.withOpacity(0.4),
-              shape: BoxShape.circle,
+          ],
+          if (hasWW && hasCC) const SizedBox(width: 8),
+          if (hasCC) ...[
+            Container(
+              width: 16,
+              height: 16,
+              decoration: BoxDecoration(
+                color: context.theme.colorScheme.surfaceTint.withOpacity(0.4),
+                shape: BoxShape.circle,
+              ),
+              child: Center(
+                child: Icon(
+                  LucideIcons.leaf,
+                  color: context.theme.colorScheme.surfaceTint,
+                  size: 10,
+                ),
+              ),
             ),
-            child: Center(
-              child: Icon(
-                LucideIcons.leaf,
+            const SizedBox(width: 4),
+            Text(
+              '${item.carbonPrice.toStringAsFixed(1)} CC',
+              style: TextStyle(
                 color: context.theme.colorScheme.surfaceTint,
-                size: 10,
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
               ),
             ),
-          ),
-          const SizedBox(width: 4),
-          Text(
-            '${item.carbonPrice.toStringAsFixed(1)} CC',
-            style: TextStyle(
-              color: context.theme.colorScheme.surfaceTint,
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
+          ],
         ],
-      ],
+      ),
     );
   }
 
@@ -850,7 +876,7 @@ class _ConfirmPurchaseDialog extends StatelessWidget {
       backgroundColor: context.theme.colorScheme.surfaceContainer,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Padding(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(10),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -878,87 +904,94 @@ class _ConfirmPurchaseDialog extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             // Item info
-            Row(
-              children: [
-                // Item image
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
-                  child: Image.network(
-                    item.imageUrl,
-                    width: 70,
-                    height: 70,
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) {
-                      return Container(
-                        width: 70,
-                        height: 70,
-                        color:
-                            context.theme.colorScheme.surfaceContainerHighest,
-                        child: Icon(
-                          LucideIcons.image,
-                          color: context.theme.colorScheme.onSurfaceVariant,
-                        ),
-                      );
-                    },
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: const Color(0xFF233147),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Row(
+                children: [
+                  // Item image
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: Image.network(
+                      item.imageUrl,
+                      width: 70,
+                      height: 70,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) {
+                        return Container(
+                          width: 70,
+                          height: 70,
+                          color:
+                              context.theme.colorScheme.surfaceContainerHighest,
+                          child: Icon(
+                            LucideIcons.image,
+                            color: context.theme.colorScheme.onSurfaceVariant,
+                          ),
+                        );
+                      },
+                    ),
                   ),
-                ),
-                const SizedBox(width: 12),
-                // Item details
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        item.name,
-                        style: TextStyle(
-                          color: context.theme.colorScheme.onSurface,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
+                  const SizedBox(width: 12),
+                  // Item details
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          item.name,
+                          style: TextStyle(
+                            color: context.theme.colorScheme.onSurface,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        item.description,
-                        style: TextStyle(
-                          color: context.theme.colorScheme.onSurfaceVariant,
-                          fontSize: 12,
-                        ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: 6),
-                      // Category tag
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: context.theme.colorScheme.onSurface
-                              .withValues(alpha: .12),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Text(
-                          'Food',
+                        const SizedBox(height: 4),
+                        Text(
+                          item.description,
                           style: TextStyle(
                             color: context.theme.colorScheme.onSurfaceVariant,
-                            fontSize: 10,
+                            fontSize: 12,
+                          ),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        const SizedBox(height: 6),
+                        // Category tag
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: context.theme.colorScheme.onSurface
+                                .withValues(alpha: .12),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Text(
+                            'Food',
+                            style: TextStyle(
+                              color: context.theme.colorScheme.onSurfaceVariant,
+                              fontSize: 10,
+                            ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
             const SizedBox(height: 20),
             // Price details
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: context.theme.colorScheme.surfaceContainerLowest,
+                color: const Color(0xFF233147),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Column(
@@ -977,9 +1010,10 @@ class _ConfirmPurchaseDialog extends StatelessWidget {
                     'CC',
                   ),
                   Divider(
-                      color: context.theme.colorScheme.onSurface
-                          .withValues(alpha: .12),
-                      height: 24),
+                    color: context.theme.colorScheme.onSurface
+                        .withValues(alpha: .12),
+                    height: 24,
+                  ),
                   _buildPriceRow(
                     context,
                     context.l10n.currentBalance,
@@ -994,9 +1028,10 @@ class _ConfirmPurchaseDialog extends StatelessWidget {
                     'CC',
                   ),
                   Divider(
-                      color: context.theme.colorScheme.onSurface
-                          .withValues(alpha: .12),
-                      height: 12),
+                    color: context.theme.colorScheme.onSurface
+                        .withValues(alpha: .12),
+                    height: 12,
+                  ),
                   _buildPriceRow(
                     context,
                     context.l10n.balanceAfterPurchase,
@@ -1024,12 +1059,13 @@ class _ConfirmPurchaseDialog extends StatelessWidget {
                     style: OutlinedButton.styleFrom(
                       foregroundColor: context.theme.colorScheme.onSurface,
                       side: BorderSide(
-                          color: context.theme.colorScheme.onSurface
-                              .withValues(alpha: .24)),
+                        color: context.theme.colorScheme.onSurface
+                            .withValues(alpha: .24),
+                      ),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),
                       ),
-                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      minimumSize: const Size(0, 48),
                     ),
                     child: Text(
                       context.l10n.cancel,
@@ -1059,7 +1095,7 @@ class _ConfirmPurchaseDialog extends StatelessWidget {
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),
                       ),
-                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      minimumSize: const Size(0, 48),
                       elevation: 0,
                     ),
                     child: Text(

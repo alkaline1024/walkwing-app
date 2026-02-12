@@ -88,9 +88,8 @@ extension ShopModelExtension on ShopModel {
   List<String> get provinces {
     final loc = apiModel.location;
     if (loc == null) return [];
-    final location = loc is Location
-        ? loc
-        : Location.fromJson(loc as Map<String, dynamic>);
+    final location =
+        loc is Location ? loc : Location.fromJson(loc as Map<String, dynamic>);
     return (location.provinces as List?)?.cast<String>() ?? [];
   }
 
