@@ -4,6 +4,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/shop_controller.dart';
 import 'package:walkwing/app/data/models/shop_models.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
+import 'package:walkwing/app/ui/widgets/banner_carousel.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 import 'package:walkwing/app/ui/widgets/form.dart';
 import 'package:walkwing/l10n/l10n.dart';
@@ -70,77 +71,29 @@ class _ShopSearchBar extends GetView<ShopController> {
   }
 }
 
-class _PromoBanner extends StatelessWidget {
+class _PromoBanner extends GetView<ShopController> {
   const _PromoBanner();
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFFE91E63), Color(0xFFEC407A)],
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
-        ),
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.shopWithUs,
-                  style: TextStyle(
-                    color: context.theme.colorScheme.onPrimary,
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  l10n.specialDiscountsForMembers,
-                  style: TextStyle(
-                    color: context.theme.colorScheme.onPrimary
-                        .withValues(alpha: 0.9),
-                    fontSize: 14,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Container(
-            width: 70,
-            height: 70,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(
-                  color: context.theme.colorScheme.onPrimary, width: 2),
-            ),
-            child: ClipOval(
-              child: Image.network(
-                'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=150',
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) {
-                  return Container(
-                    color: context.theme.colorScheme.surfaceContainer,
-                    child: Icon(
-                      LucideIcons.image,
-                      color: context.theme.colorScheme.onSurface,
-                      size: 30,
-                    ),
-                  );
-                },
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
+    return Obx(() {
+      if (controller.bannersLoading.value) {
+        return const SizedBox(
+          height: 120,
+          child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
+        );
+      }
+
+      if (controller.banners.isEmpty) {
+        return const SizedBox.shrink();
+      }
+
+      return BannerCarousel(
+        banners: controller.banners,
+        height: 120,
+        borderRadius: 16,
+      );
+    });
   }
 }
 
