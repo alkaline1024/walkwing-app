@@ -56,10 +56,11 @@ class CoinHistoryController extends GetxController {
     await _missedPointsController.fetchMissedDays();
   }
 
-  Future<void> claimMissedDay(StepTransactions day) async {
-    await _missedPointsController.claimDay(day);
+  Future<Result<void>> claimMissedDay(StepTransactions day) async {
+    final result = await _missedPointsController.claimDay(day);
     // Refresh wallet balance after claiming
     await _fetchWalletTransactions();
+    return result;
   }
 
   Future<void> _fetchWalletTransactions() async {
@@ -95,8 +96,9 @@ class CoinHistoryController extends GetxController {
       }
     } catch (e) {
       debugPrint('Exception fetching transactions: $e');
+    } finally {
+      isLoading.value = false;
     }
-    isLoading.value = false;
   }
   
   void loadPage(int page) {

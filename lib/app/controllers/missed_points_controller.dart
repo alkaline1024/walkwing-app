@@ -176,18 +176,18 @@ class MissedPointsController extends GetxController {
     );
   }
 
-  Future<void> claimDay(StepTransactions day) async {
+  Future<Result<void>> claimDay(StepTransactions day) async {
     final user = _userRepository.user;
     if (user?.healthTracker == null) {
       logger.e('No health tracker ID available for claiming');
-      return;
+      return Result.error(Exception('No health tracker ID available'));
     }
 
     if (day.unclaimedSteps <= 0) {
       logger.w(
         'No unclaimed steps available for day ${DateFormat('yyyy-MM-dd').format(day.date)}',
       );
-      return;
+      return Result.error(Exception('No unclaimed steps available'));
     }
 
     final start = day.date;
@@ -214,20 +214,19 @@ class MissedPointsController extends GetxController {
           'Successfully claimed ${result.value} points for day ${DateFormat('yyyy-MM-dd').format(day.date)}',
         );
         update();
+        return const Result.ok(null);
       case Error<int>():
         if (result.error.toString().contains('Duplicated step transaction')) {
           _getStorageService.markTransactionAsClaimed(start, end, true);
-          Get.snackbar(
-            'Duplicate Claim',
-            'Points for ${DateFormat('yyyy-MM-dd').format(day.date)} have already been claimed.',
-            snackPosition: SnackPosition.BOTTOM,
+          return Result.error(
+            Exception('Points for ${DateFormat('yyyy-MM-dd').format(day.date)} have already been claimed.'),
           );
-          return;
         }
         logger.e(
           'Failed to claim points for day ${DateFormat('yyyy-MM-dd').format(day.date)}',
           error: result.error,
         );
+        return Result.error(result.error);
     }
   }
 }

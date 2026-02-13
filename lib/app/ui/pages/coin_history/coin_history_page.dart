@@ -11,6 +11,7 @@ import 'package:walkwing/app/ui/widgets/buttons/button.dart';
 import 'package:walkwing/app/ui/widgets/page_selector.dart';
 import 'package:walkwing/app/ui/widgets/wallet_transaction_item.dart';
 import 'package:walkwing/app/utils/number_utis.dart';
+import 'package:walkwing/app/utils/result.dart';
 import 'package:walkwing/l10n/generated/app_localizations.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 
@@ -314,6 +315,9 @@ class CoinHistoryPage extends GetView<CoinHistoryController> {
     AppLocalizations l10n,
     StepTransactions day,
   ) async {
+    // Capture navigator before async gap to safely pop the dialog later
+    final navigator = Navigator.of(context);
+
     // Show loading dialog
     unawaited(
       showDialog(
@@ -323,53 +327,65 @@ class CoinHistoryPage extends GetView<CoinHistoryController> {
       ),
     );
 
+    Result<void> result;
     try {
       // Claim the points
-      await controller.claimMissedDay(day);
+      result = await controller.claimMissedDay(day);
+    } catch (e) {
+      debugPrint('Error claiming missed day: $e');
+      result = Result.error(Exception('$e'));
+    } finally {
+      // Always close the loading dialog
+      if (navigator.canPop()) {
+        navigator.pop();
+      }
+    }
 
-      if (!context.mounted) return;
-      Navigator.of(context).pop(); // Close loading dialog
+    if (!context.mounted) return;
 
-      // Check if claim was successful by checking if day is now claimed
-      if (day.claimed) {
-        await Get.defaultDialog(
-          title: l10n.pointsClaimed,
-          barrierDismissible: false,
-          backgroundColor: Theme.of(context).colorScheme.surface,
-          contentPadding: const EdgeInsets.all(16),
-          content: Column(
+    // Show error snackbar if claim failed
+    if (result is Error<void>) {
+      Get.snackbar(
+        l10n.error,
+        result.error.toString(),
+        snackPosition: SnackPosition.BOTTOM,
+      );
+      return;
+    }
+
+    if (!day.claimed) return;
+
+    await Get.defaultDialog(
+      title: l10n.pointsClaimed,
+      barrierDismissible: false,
+      backgroundColor: Theme.of(context).colorScheme.surface,
+      contentPadding: const EdgeInsets.all(16),
+      content: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(l10n.congratulations, style: const TextStyle(fontSize: 16)),
+          Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(l10n.congratulations, style: const TextStyle(fontSize: 16)),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(l10n.youveReceived,
-                      style: const TextStyle(fontSize: 16)),
-                  const Text(' '),
-                  Text(
-                    '${formatWalkWingPoint(day.points)} ${l10n.wwCoins}',
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.primary,
-                      fontSize: 16,
-                    ),
-                  ),
-                ],
+              Text(l10n.youveReceived,
+                  style: const TextStyle(fontSize: 16)),
+              const Text(' '),
+              Text(
+                '${formatWalkWingPoint(day.points)} ${l10n.wwCoins}',
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.primary,
+                  fontSize: 16,
+                ),
               ),
             ],
           ),
-          confirm: SubmitButton(
-            title: l10n.close,
-            onPressed: () => Get.back(),
-          ),
-        );
-      }
-    } catch (e) {
-      // Ensure loading dialog is closed even if there's an error
-      if (context.mounted) {
-        Navigator.of(context).pop();
-      }
-    }
+        ],
+      ),
+      confirm: SubmitButton(
+        title: l10n.close,
+        onPressed: () => Get.back(),
+      ),
+    );
   }
 }
 
