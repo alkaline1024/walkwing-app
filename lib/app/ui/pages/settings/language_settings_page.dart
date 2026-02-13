@@ -86,46 +86,49 @@ class LanguageSettingsPage extends GetView<LanguageSettingsController> {
 
   Widget _buildLanguageOption(BuildContext context, LanguageOption language) {
     final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 24),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          // Language info
-          Row(
-            children: [
-              // Flag
-              Container(
-                width: 32,
-                height: 32,
-                decoration: BoxDecoration(
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                child: Center(
-                  child: Text(
-                    language.flag,
-                    style: const TextStyle(fontSize: 16),
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: language.isAvailable
+          ? () => controller.changeLanguage(language.code)
+          : null,
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 24),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            // Language info
+            Row(
+              children: [
+                // Flag
+                Container(
+                  width: 32,
+                  height: 32,
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.onSurface.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: Center(
+                    child: Text(
+                      language.flag,
+                      style: const TextStyle(fontSize: 16),
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              // Language name
-              Text(
-                language.name,
-                style: theme.textTheme.bodyLarge?.copyWith(
-                  color: theme.colorScheme.onSurface,
+                const SizedBox(width: 8),
+                // Language name
+                Text(
+                  language.name,
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    color: theme.colorScheme.onSurface,
+                  ),
                 ),
-              ),
-            ],
-          ),
+              ],
+            ),
 
-          // Checkbox or Coming Soon
-          if (language.isAvailable)
-            Obx(
-              () => GestureDetector(
-                onTap: () => controller.changeLanguage(language.code),
-                child: Container(
+            // Checkbox or Coming Soon
+            if (language.isAvailable)
+              Obx(
+                () => Container(
                   width: 16,
                   height: 16,
                   decoration: BoxDecoration(
@@ -135,7 +138,8 @@ class LanguageSettingsPage extends GetView<LanguageSettingsController> {
                     border: Border.all(
                       color: controller.isLanguageSelected(language.code)
                           ? theme.colorScheme.primary
-                          : theme.colorScheme.onSurface.withValues(alpha: 0.3),
+                          : theme.colorScheme.onSurface
+                              .withValues(alpha: 0.3),
                     ),
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -147,16 +151,16 @@ class LanguageSettingsPage extends GetView<LanguageSettingsController> {
                         )
                       : null,
                 ),
+              )
+            else
+              Text(
+                context.l10n.comingSoon,
+                style: theme.textTheme.bodyLarge?.copyWith(
+                  color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                ),
               ),
-            )
-          else
-            Text(
-              context.l10n.comingSoon,
-              style: theme.textTheme.bodyLarge?.copyWith(
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
-              ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }
