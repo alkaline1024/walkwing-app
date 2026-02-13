@@ -46,7 +46,6 @@ class UserProfilePage extends GetView<UserProfileController> {
                           _buildUserInfoSection(context),
                           _buildBadgesSection(context),
                           _buildAccountInformationSection(context),
-                          _buildSettingsAndLogoutSection(context),
                         ],
                       ),
                     ),
@@ -504,72 +503,6 @@ class UserProfilePage extends GetView<UserProfileController> {
     );
   }
 
-  Widget _buildSettingsAndLogoutSection(BuildContext context) {
-    final theme = Theme.of(context);
-    final l10n = context.l10n;
-    return Column(
-      children: [
-        // Settings Button
-        GestureDetector(
-          onTap: _showSettingsModal,
-          child: Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            decoration: BoxDecoration(
-              color: theme.colorScheme.primary,
-              border: Border.all(color: theme.colorScheme.surface),
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Row(
-              children: [
-                Icon(
-                  LucideIcons.settings,
-                  color: theme.colorScheme.surface,
-                ),
-                const SizedBox(width: 16),
-                Text(
-                  l10n.settings,
-                  style: theme.textTheme.bodyLarge?.copyWith(
-                    color: theme.colorScheme.surface,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 8),
-
-        // Logout Button
-        GestureDetector(
-          onTap: _showLogoutModal,
-          child: Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            decoration: BoxDecoration(
-              color: AppColors.grey2,
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Row(
-              children: [
-                Icon(
-                  LucideIcons.logOut,
-                  color: theme.colorScheme.onError,
-                ),
-                const SizedBox(width: 16),
-                Text(
-                  l10n.logout,
-                  style: theme.textTheme.bodyLarge?.copyWith(
-                    color: theme.colorScheme.onError,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
   Widget _buildInfoRow(String label, RxString value, BuildContext context) {
     final theme = Theme.of(context);
     return Padding(
@@ -608,58 +541,6 @@ class UserProfilePage extends GetView<UserProfileController> {
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (context) => const ProfilePictureModal(),
-    );
-  }
-
-  void _showSettingsModal() {
-    showModalBottomSheet(
-      context: Get.context!,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (context) => const SettingsModal(),
-    );
-  }
-
-  void _showLogoutModal() {
-    showDialog<bool>(
-      context: Get.context!,
-      builder: (context) => AlertDialog(
-        title: Text(context.l10n.logout),
-        content: Text(context.l10n.logoutConfirmation),
-        actions: [
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Theme.of(context).colorScheme.surface,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
-              ),
-              padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
-            ),
-            onPressed: Get.back<void>,
-            child: Text(
-              context.l10n.cancel,
-              style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
-            ),
-          ),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Theme.of(context).colorScheme.error,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
-              ),
-              padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
-            ),
-            onPressed: () {
-              controller.logout();
-              Get.back<void>();
-            },
-            child: Text(
-              context.l10n.logout,
-              style: TextStyle(color: Theme.of(context).colorScheme.onError),
-            ),
-          ),
-        ],
-      ),
     );
   }
 
