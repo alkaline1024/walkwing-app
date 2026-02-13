@@ -346,7 +346,6 @@ class _ContactShopSection extends GetView<ShopItemsController> {
     final l10n = context.l10n;
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Text(
           '${l10n.contact} ${l10n.shop}',
@@ -357,16 +356,26 @@ class _ContactShopSection extends GetView<ShopItemsController> {
           ),
         ),
         const SizedBox(height: 12),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            for (final media in socialMedias)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                child: _ContactIconButton(media: media),
-              ),
-          ],
-        ),
+        if (socialMedias.length <= 3)
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              for (final media in socialMedias)
+                _ContactIconButton(media: media),
+            ],
+          )
+        else
+          SizedBox(
+            height: 94,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: socialMedias.length,
+              separatorBuilder: (_, __) => const SizedBox(width: 16),
+              itemBuilder: (context, index) {
+                return _ContactIconButton(media: socialMedias[index]);
+              },
+            ),
+          ),
       ],
     );
   }
@@ -381,9 +390,11 @@ class _ContactIconButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () => ExternalLinkService().openSocialMediaApp(media),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
+      child: SizedBox(
+        width: 72,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
           Container(
             width: 48,
             height: 48,
@@ -406,8 +417,12 @@ class _ContactIconButton extends StatelessWidget {
               color: context.theme.colorScheme.onSurface,
               fontSize: 11,
             ),
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
           ),
-        ],
+          ],
+        ),
       ),
     );
   }
