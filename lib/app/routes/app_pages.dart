@@ -1,3 +1,4 @@
+import 'package:flutter/animation.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/bindings/auth_binding.dart';
 import 'package:walkwing/app/bindings/backpack_binding.dart';
@@ -25,6 +26,8 @@ import 'package:walkwing/app/controllers/pdf_from_url_controller.dart';
 import 'package:walkwing/app/middlewares/auth_guard.dart';
 import 'package:walkwing/app/middlewares/check_logged_in.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
+import 'package:walkwing/app/routes/transitions/no_fade_down_to_up.dart';
+import 'package:walkwing/app/ui/pages/auth/forgot_password_page.dart';
 import 'package:walkwing/app/ui/pages/auth/otp_page.dart';
 import 'package:walkwing/app/ui/pages/auth/auth_page.dart';
 import 'package:walkwing/app/ui/pages/backpack/backpack_item_detail_page.dart';
@@ -87,6 +90,15 @@ class AppPages {
       page: AuthPage.new,
       binding: AuthBinding(),
       transition: _defaultTransition,
+    ),
+    GetPage(
+      name: AppRoutes.FORGOT_PASSWORD,
+      middlewares: [CheckLoggedIn()],
+      page: ForgotPasswordPage.new,
+      binding: AuthBinding(),
+      customTransition: NoFadeDownToUp(),
+      curve: Curves.easeInOut,
+      fullscreenDialog: true,
     ),
     GetPage(
       name: AppRoutes.HOME,

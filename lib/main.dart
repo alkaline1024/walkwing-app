@@ -40,13 +40,7 @@ class App extends StatelessWidget {
                   builder: (context) => Material(
                     child: Container(
                       height: double.infinity,
-                      decoration: const BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [Color(0xFF000000), Color(0xFF101827)],
-                        ),
-                      ),
+                      decoration: WalkWingTheme.appBackgroundDecoration,
                       child: child,
                     ),
                   ),

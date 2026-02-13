@@ -29,7 +29,7 @@ class UserAvatar extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
 
     // Use theme colors
-    final bgColor = colorScheme.surfaceContainerHighest;
+    final bgColor = colorScheme.primary;
     final borderColor = colorScheme.primary;
 
     return Obx(() {
@@ -111,7 +111,7 @@ class _DefaultAvatar extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: colorScheme.surfaceContainerHighest,
+        color: colorScheme.primary,
       ),
       child: initial != null
           ? Center(
@@ -120,14 +120,14 @@ class _DefaultAvatar extends StatelessWidget {
                 style: TextStyle(
                   fontSize: size * 0.45,
                   fontWeight: FontWeight.bold,
-                  color: colorScheme.primary,
+                  color: colorScheme.onPrimary,
                 ),
               ),
             )
           : Icon(
               LucideIcons.circleUser,
               size: size * 0.8,
-              color: colorScheme.onSurfaceVariant,
+              color: colorScheme.onPrimary,
             ),
     );
   }
@@ -147,7 +147,7 @@ class _LoadingAvatar extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: colorScheme.surfaceContainerHighest,
+        color: colorScheme.primary,
       ),
       child: Center(
         child: SizedBox(
@@ -156,7 +156,7 @@ class _LoadingAvatar extends StatelessWidget {
           child: CircularProgressIndicator(
             strokeWidth: 2,
             valueColor: AlwaysStoppedAnimation<Color>(
-              colorScheme.primary,
+              colorScheme.onPrimary,
             ),
           ),
         ),

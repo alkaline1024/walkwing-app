@@ -3,6 +3,7 @@ class AppRoutes {
   static const OTP = '/auth/otp';
   static const LOGIN = '/auth/login';
   static const REGISTER = '/auth/register';
+  static const FORGOT_PASSWORD = '/auth/forgot-password';
   static const INTRO = '/intro';
   static const HOME = '/';
   static const HEALTH_CONNECT = '/health/connect';

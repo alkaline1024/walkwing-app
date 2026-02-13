@@ -56,15 +56,14 @@ class SettingsPage extends GetView<SettingsController> {
                       _buildSectionHeader(context, l10n.accountSettings),
                       const SizedBox(height: 8),
                       _buildLanguageTile(context),
-
                       const SizedBox(height: 24),
 
                       // Notifications Section
-                      _buildSectionHeader(context, l10n.notifications),
-                      const SizedBox(height: 8),
-                      _buildPushNotificationTile(context),
-
-                      const SizedBox(height: 24),
+                      // ซ่อนไว้ก่อน เพราะยังไม่ Implement ฟีเจอร์นี้
+                      // _buildSectionHeader(context, l10n.notifications),
+                      // const SizedBox(height: 8),
+                      // _buildPushNotificationTile(context),
+                      // const SizedBox(height: 24),
 
                       // Privacy and Security Section
                       _buildSectionHeader(context, l10n.privacyAndSecurity),

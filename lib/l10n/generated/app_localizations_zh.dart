@@ -1353,4 +1353,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get noCampaignsAvailable => '暂无可用活动';
+
+  @override
+  String get forgotPasswordTitle => '忘记密码';
+
+  @override
+  String get forgotPasswordDescription => '请输入您的电子邮件地址，我们将向您发送重置密码的说明。';
+
+  @override
+  String get sendResetLink => '发送重置链接';
+
+  @override
+  String get sendResetLinkSuccess => '如果该电子邮件有对应的账户，重置密码的链接已发送。';
+
+  @override
+  String get backToLogin => '返回登录';
 }

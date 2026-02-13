@@ -433,7 +433,9 @@ class AuthPage extends GetView<AuthController> {
                   return Align(
                     alignment: Alignment.centerRight,
                     child: TextButton(
-                      onPressed: () {/* TODO: forgot password */},
+                      onPressed: () {
+                        Get.toNamed<void>(AppRoutes.FORGOT_PASSWORD);
+                      },
                       child: Text(
                         l10n.forgotPassword,
                         style: TextStyle(

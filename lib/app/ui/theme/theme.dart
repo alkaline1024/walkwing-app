@@ -7,6 +7,14 @@ class WalkWingTheme {
   static const Color _textSecondary = Color(0xFF94A3B8);
   static const Color _accent = Color(0xFF3B82F6); // blue-500
 
+  static const BoxDecoration appBackgroundDecoration = BoxDecoration(
+    gradient: LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: [Color(0xFF000000), Color(0xFF101827)],
+    ),
+  );
+
   static ThemeData get darkTheme {
     return ThemeData(
       useMaterial3: true,
