@@ -149,17 +149,17 @@ class _ShopCategorySelector extends GetView<ShopController> {
               () {
                 final isSelected = controller.selectedCategoryIndex == index;
                 return InkWell(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(20),
                   onTap: () => controller.selectedCategoryIndex = index,
                   child: Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
+                      horizontal: 10,
                     ),
                     decoration: BoxDecoration(
                       color: isSelected
                           ? context.theme.colorScheme.primary
                           : context.theme.colorScheme.surfaceContainer,
-                      borderRadius: BorderRadius.circular(5),
+                      borderRadius: BorderRadius.circular(20),
                     ),
                     child: Center(
                       child: Text(
