@@ -10,6 +10,7 @@ import 'package:walkwing/app/data/models/shop_models.dart';
 import 'package:walkwing/app/data/services/external_link_service.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
+import 'package:walkwing/app/ui/widgets/shop_filter_bar.dart';
 import 'package:walkwing/app/utils/api_url_helper.dart';
 import 'package:walkwing/app/utils/exception_helper.dart';
 import 'package:walkwing/app/utils/number_utis.dart';
@@ -395,32 +396,32 @@ class _ContactIconButton extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-          Container(
-            width: 48,
-            height: 48,
-            decoration: BoxDecoration(
-              color: context.theme.colorScheme.primary,
-              shape: BoxShape.circle,
-            ),
-            child: Center(
-              child: FaIcon(
-                faIconForType(media.type),
-                size: 22,
-                color: context.theme.colorScheme.onPrimary,
+            Container(
+              width: 48,
+              height: 48,
+              decoration: BoxDecoration(
+                color: context.theme.colorScheme.primary,
+                shape: BoxShape.circle,
+              ),
+              child: Center(
+                child: FaIcon(
+                  faIconForType(media.type),
+                  size: 22,
+                  color: context.theme.colorScheme.onPrimary,
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            media.name,
-            style: TextStyle(
-              color: context.theme.colorScheme.onSurface,
-              fontSize: 11,
+            const SizedBox(height: 6),
+            Text(
+              media.name,
+              style: TextStyle(
+                color: context.theme.colorScheme.onSurface,
+                fontSize: 11,
+              ),
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
-            textAlign: TextAlign.center,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
           ],
         ),
       ),
@@ -475,34 +476,11 @@ class _ShopSearchBar extends GetView<ShopItemsController> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: TextField(
+      child: ShopSearchField(
+        hintText: context.l10n.whatAreYouLookingFor,
         onChanged: (value) => controller.selectedCategoryIndex = value,
-        decoration: InputDecoration(
-          hintText: l10n.whatAreYouLookingFor,
-          hintStyle: TextStyle(
-              color: context.theme.colorScheme.onSurfaceVariant, fontSize: 14),
-          prefixIcon: Icon(LucideIcons.search,
-              color: context.theme.colorScheme.onSurfaceVariant),
-          filled: true,
-          fillColor: context.theme.colorScheme.surfaceContainer,
-          contentPadding:
-              const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
-            borderSide: BorderSide.none,
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
-            borderSide: BorderSide.none,
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
-            borderSide: BorderSide(color: context.theme.colorScheme.primary),
-          ),
-        ),
       ),
     );
   }

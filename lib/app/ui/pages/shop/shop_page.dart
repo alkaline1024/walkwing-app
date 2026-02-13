@@ -6,7 +6,7 @@ import 'package:walkwing/app/data/models/shop_models.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/banner_carousel.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
-import 'package:walkwing/app/ui/widgets/form.dart';
+import 'package:walkwing/app/ui/widgets/shop_filter_bar.dart';
 import 'package:walkwing/l10n/l10n.dart';
 
 export 'shop_page.dart';
@@ -31,9 +31,9 @@ class ShopPage extends GetView<ShopController> {
                     child: Column(
                       children: [
                         SizedBox(height: 8),
-                        _ShopSearchBar(),
+                        _ShopSearchField(),
                         SizedBox(height: 12),
-                        _ProvinceSelector(),
+                        _ShopLocationSelector(),
                         SizedBox(height: 12),
                         _ShopCategorySelector(),
                         SizedBox(height: 16),
@@ -54,19 +54,14 @@ class ShopPage extends GetView<ShopController> {
   }
 }
 
-class _ShopSearchBar extends GetView<ShopController> {
-  const _ShopSearchBar();
+class _ShopSearchField extends GetView<ShopController> {
+  const _ShopSearchField();
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return AppTextFormField(
-      name: 'search',
-      label: l10n.searchByShopName,
-      hintText: l10n.searchByShopName,
-      prefixIcon: const Icon(LucideIcons.search),
-      onChanged: (value) => controller.searchQuery = value ?? '',
-      autofocus: false,
+    return ShopSearchField(
+      hintText: context.l10n.searchByShopName,
+      onChanged: (value) => controller.searchQuery = value,
     );
   }
 }
@@ -97,30 +92,18 @@ class _PromoBanner extends GetView<ShopController> {
   }
 }
 
-class _ProvinceSelector extends GetView<ShopController> {
-  const _ProvinceSelector();
+class _ShopLocationSelector extends GetView<ShopController> {
+  const _ShopLocationSelector();
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Obx(() {
-      final selected = controller.selectedProvince;
-      final provinces = controller.availableProvinces;
-      return AppDropdownButtonFormField<String>(
-        label: l10n.selectLocation,
-        value: selected.isEmpty ? '' : selected,
-        isExpanded: true,
-        items: [
-          DropdownMenuItem<String>(
-            value: '',
-            child: Text(l10n.backpackFilterAll),
-          ),
-          ...provinces.map((province) => DropdownMenuItem<String>(
-                value: province,
-                child: Text(province),
-              )),
-        ],
-        onChanged: (value) => controller.selectedProvince = value ?? '',
+      return ShopLocationSelector(
+        selectedProvince: controller.selectedProvince,
+        provinces: controller.availableProvinces,
+        allLabel: l10n.backpackFilterAll,
+        onChanged: (value) => controller.selectedProvince = value,
       );
     });
   }
