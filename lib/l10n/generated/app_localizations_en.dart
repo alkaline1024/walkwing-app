@@ -417,6 +417,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profile => 'Profile';
 
   @override
+  String get joinHistory => 'History join';
+
+  @override
   String get addBadge => 'Add Badge';
 
   @override

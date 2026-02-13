@@ -880,6 +880,12 @@ abstract class AppLocalizations {
   /// **'Profile'**
   String get profile;
 
+  /// Profile page title
+  ///
+  /// In en, this message translates to:
+  /// **'History join'**
+  String get joinHistory;
+
   /// Add badge text
   ///
   /// In en, this message translates to:
