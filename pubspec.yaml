@@ -1,6 +1,6 @@
 name: walkwing
 description: Earn Points with Every Step
-version: 1.1.0+6
+version: 2.0.0+7
 publish_to: none
 
 environment:
