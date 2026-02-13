@@ -81,6 +81,22 @@ class AuthApiClient {
     }
   }
 
+  Future<Result<void>> forgotPassword(String email) async {
+    try {
+      final response = await _api.apiV1AuthForgotPasswordPost(
+          body: RequestForgotPasswordEmail(email: email));
+      if (response.isSuccessful) {
+        return const Result.ok(null);
+      } else {
+        return Result.error(
+          AppException(response.error!),
+        );
+      }
+    } catch (e) {
+      return Result.error(Exception(e.toString()));
+    }
+  }
+
   Future<Result<AccessTokenResponse>> refreshToken(
     RefreshToken request,
   ) async {

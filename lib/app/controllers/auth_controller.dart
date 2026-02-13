@@ -13,6 +13,7 @@ class AuthController extends GetxController {
   final AuthRepository _authRepository;
   RxBool isLoading = false.obs;
   RxBool isLogin = true.obs;
+  RxBool isSendingResetLink = false.obs;
 
   void switchToLogin() {
     isLogin.value = true;
@@ -57,6 +58,20 @@ class AuthController extends GetxController {
       phoneNumber: phoneNumber,
     );
     isLoading.value = false;
+    if (result is Error<void>) {
+      final detail = extractErrorDetail(result.error);
+      logger.e(detail, error: result.error);
+      return Result.error(Exception(detail));
+    }
+    return result;
+  }
+
+  Future<Result<void>> forgotPassword(String email) async {
+    isSendingResetLink.value = true;
+    final result = await _authRepository.forgotPassword(
+      email: email,
+    );
+    isSendingResetLink.value = false;
     if (result is Error<void>) {
       final detail = extractErrorDetail(result.error);
       logger.e(detail, error: result.error);

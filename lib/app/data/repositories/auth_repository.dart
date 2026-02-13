@@ -137,16 +137,16 @@ class AuthRepository {
     if (accessResult is Error<void>) {
       logger.e('Failed to clear stored access token');
     }
-    
+
     final refreshResult = _getStorageService.saveRefreshToken(null);
     if (refreshResult is Error<void>) {
       logger.e('Failed to clear stored refresh token');
     }
-    
+
     _accessToken = null;
     _refreshToken = null;
     _isAuthenticated = false;
-    
+
     // Return error if either operation failed
     if (accessResult is Error<void>) return accessResult;
     if (refreshResult is Error<void>) return refreshResult;
@@ -175,6 +175,19 @@ class AuthRepository {
     switch (result) {
       case Ok():
         logger.d('User Registered');
+        return const Result.ok(null);
+      case Error():
+        return result;
+    }
+  }
+
+  Future<Result<void>> forgotPassword({
+    required String email,
+  }) async {
+    final result = await _authApiClient.forgotPassword(email);
+    switch (result) {
+      case Ok():
+        logger.d('Forgot Password request successful');
         return const Result.ok(null);
       case Error():
         return result;

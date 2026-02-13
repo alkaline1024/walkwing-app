@@ -1506,5 +1506,10 @@
   "grantLocationPermission": "อนุญาตสิทธิ์ตำแหน่ง",
   "missionCompleted": "ภารกิจสำเร็จ",
   "answerQuestion": "ตอบคำถาม",
-  "noCampaignsAvailable": "ยังไม่มีแคมเปญในขณะนี้"
+  "noCampaignsAvailable": "ยังไม่มีแคมเปญในขณะนี้",
+  "forgotPasswordTitle": "รีเซ็ตรหัสผ่าน",
+  "forgotPasswordDescription": "กรอกที่อยู่อีเมลของคุณด้านล่างและเราจะส่งคำแนะนำในการรีเซ็ตรหัสผ่านให้คุณ",
+  "sendResetLink": "ส่งลิงก์รีเซ็ต",
+  "sendResetLinkSuccess": "หากมีบัญชีที่ใช้อีเมลดังกล่าวอยู่ ลิงก์สำหรับรีเซ็ตรหัสผ่านจะถูกส่งไปแล้ว",
+  "backToLogin": "กลับไปที่การเข้าสู่ระบบ"
 }

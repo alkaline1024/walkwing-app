@@ -2703,6 +2703,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No campaigns available at the moment'**
   String get noCampaignsAvailable;
+
+  /// No description provided for @forgotPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Your Password'**
+  String get forgotPasswordTitle;
+
+  /// No description provided for @forgotPasswordDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email address below and we\'ll send you instructions to reset your password.'**
+  String get forgotPasswordDescription;
+
+  /// No description provided for @sendResetLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Reset Link'**
+  String get sendResetLink;
+
+  /// No description provided for @sendResetLinkSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'If an account with that email exists, a password reset link has been sent.'**
+  String get sendResetLinkSuccess;
+
+  /// No description provided for @backToLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Login'**
+  String get backToLogin;
 }
 
 class _AppLocalizationsDelegate

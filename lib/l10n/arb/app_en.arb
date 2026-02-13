@@ -1486,5 +1486,10 @@
   "grantLocationPermission": "Grant Location Permission",
   "missionCompleted": "Mission Completed",
   "answerQuestion": "Answer Question",
-  "noCampaignsAvailable": "No campaigns available at the moment"
+  "noCampaignsAvailable": "No campaigns available at the moment",
+  "forgotPasswordTitle": "Reset Your Password",
+  "forgotPasswordDescription": "Enter your email address below and we'll send you instructions to reset your password.",
+  "sendResetLink": "Send Reset Link",
+  "sendResetLinkSuccess": "If an account with that email exists, a password reset link has been sent.",
+  "backToLogin": "Back to Login"
 }

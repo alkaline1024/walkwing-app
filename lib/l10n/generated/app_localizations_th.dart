@@ -1372,4 +1372,21 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get noCampaignsAvailable => 'ยังไม่มีแคมเปญในขณะนี้';
+
+  @override
+  String get forgotPasswordTitle => 'รีเซ็ตรหัสผ่าน';
+
+  @override
+  String get forgotPasswordDescription =>
+      'กรอกที่อยู่อีเมลของคุณด้านล่างและเราจะส่งคำแนะนำในการรีเซ็ตรหัสผ่านให้คุณ';
+
+  @override
+  String get sendResetLink => 'ส่งลิงก์รีเซ็ต';
+
+  @override
+  String get sendResetLinkSuccess =>
+      'หากมีบัญชีที่ใช้อีเมลดังกล่าวอยู่ ลิงก์สำหรับรีเซ็ตรหัสผ่านจะถูกส่งไปแล้ว';
+
+  @override
+  String get backToLogin => 'กลับไปที่การเข้าสู่ระบบ';
 }

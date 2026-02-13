@@ -1386,4 +1386,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noCampaignsAvailable => 'No campaigns available at the moment';
+
+  @override
+  String get forgotPasswordTitle => 'Reset Your Password';
+
+  @override
+  String get forgotPasswordDescription =>
+      'Enter your email address below and we\'ll send you instructions to reset your password.';
+
+  @override
+  String get sendResetLink => 'Send Reset Link';
+
+  @override
+  String get sendResetLinkSuccess =>
+      'If an account with that email exists, a password reset link has been sent.';
+
+  @override
+  String get backToLogin => 'Back to Login';
 }
