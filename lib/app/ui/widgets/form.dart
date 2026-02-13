@@ -25,7 +25,7 @@ class AppTextFormField extends StatelessWidget {
     this.controller,
     this.autovalidateMode,
     this.initialValue,
-    this.autofocus = true,
+    this.autofocus = false,
     super.key,
   });
 
@@ -59,8 +59,12 @@ class AppTextFormField extends StatelessWidget {
           children: [
             Text(label.capitalizeFirst!),
             if (required)
-              Text(context.l10n.requiredFieldMarker,
-                  style: TextStyle(color: theme.textTheme.labelMedium?.color ?? Colors.red))
+              Text(
+                context.l10n.requiredFieldMarker,
+                style: TextStyle(
+                  color: theme.textTheme.labelMedium?.color ?? Colors.red,
+                ),
+              )
             else
               const SizedBox(),
           ],
@@ -175,7 +179,8 @@ class _AppPasswordFormFieldState extends State<AppPasswordFormField> {
               });
             },
             child: Icon(
-              color: theme.inputDecorationTheme.suffixIconColor ?? Colors.black54,
+              color:
+                  theme.inputDecorationTheme.suffixIconColor ?? Colors.black54,
               _obscureText ? LucideIcons.eyeClosed : LucideIcons.eye,
             ),
           ),
@@ -234,7 +239,8 @@ class AppDropdownButtonFormField<T> extends StatelessWidget {
               style: TextStyle(color: theme.colorScheme.onSurface),
             ),
             if (required)
-              Text(context.l10n.requiredFieldMarker, style: TextStyle(color: theme.colorScheme.error))
+              Text(context.l10n.requiredFieldMarker,
+                  style: TextStyle(color: theme.colorScheme.error))
             else
               const SizedBox(),
           ],
@@ -334,7 +340,8 @@ class AppDateTimePickerFormField extends StatelessWidget {
               style: TextStyle(color: theme.colorScheme.onSurface),
             ),
             if (required)
-              Text(context.l10n.requiredFieldMarker, style: TextStyle(color: theme.colorScheme.error))
+              Text(context.l10n.requiredFieldMarker,
+                  style: TextStyle(color: theme.colorScheme.error))
             else
               const SizedBox(),
           ],
