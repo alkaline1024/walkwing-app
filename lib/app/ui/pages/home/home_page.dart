@@ -744,13 +744,13 @@ class HomePage extends GetView<HomeController> {
                                 ],
                               );
                             }),
-                            const SizedBox(height: 24),
+                            const SizedBox(height: 34),
 
                             // Banner Carousel
                             Obx(() {
                               if (controller.bannersLoading.value) {
                                 return const SizedBox(
-                                  height: 120,
+                                  height: 130,
                                   child: Center(
                                     child: CircularProgressIndicator(
                                       strokeWidth: 2,
@@ -769,12 +769,12 @@ class HomePage extends GetView<HomeController> {
                               ),
                               child: BannerCarousel(
                                 banners: controller.banners,
-                                height: 120,
+                                height: 130,
                                 borderRadius: 20,
                               ),
                             );
                             }),
-                            const SizedBox(height: 24),
+                            const SizedBox(height: 34),
 
                             // Challenges Section
                             Obx(() {
