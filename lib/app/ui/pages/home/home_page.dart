@@ -361,14 +361,9 @@ class HomePage extends GetView<HomeController> {
                                             Container(
                                               height: 48,
                                               width: 48,
-                                              decoration: BoxDecoration(
-                                                shape: BoxShape.circle,
-                                                border: Border.all(
-                                                    color: colorScheme.primary),
-                                              ),
                                               padding: const EdgeInsets.all(8),
                                               child: Image.asset(
-                                                'assets/images/walkwing_logo.png',
+                                                'assets/images/ww_coin.png',
                                                 fit: BoxFit.contain,
                                               ),
                                             ),
