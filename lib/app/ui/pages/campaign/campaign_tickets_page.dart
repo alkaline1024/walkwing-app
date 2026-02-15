@@ -7,6 +7,7 @@ import 'package:walkwing/app/data/models/campaign_models.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/widgets/app_header.dart';
+import 'package:walkwing/app/utils/date_utils.dart';
 import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 
 class CampaignTicketsPage extends GetView<CampaignTicketsController> {
@@ -133,60 +134,97 @@ class TicketCard extends StatelessWidget {
     final primary = theme.colorScheme.primary;
 
     final now = DateTime.now();
-
     final isAvailable =
         ticket.status == CampaignTicketPublicViewStatus.publish &&
             (now.isAfter(ticket.saleStartedDate)) &&
             (now.isBefore(ticket.saleEndedDate));
 
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
+    return Stack(
+      children: [
+        InkWell(
+          onTap: isAvailable ? onTap : null,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: isSelected ? primary : theme.dividerColor,
-          ),
-          color: isSelected ? primary.withOpacity(0.05) : theme.cardColor,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              ticket.name,
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          child: Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: isSelected ? primary : theme.dividerColor,
+              ),
+              color: isSelected ? primary.withOpacity(0.05) : theme.cardColor,
             ),
-            const SizedBox(height: 4),
-            Text(
-              ticket.description,
-              style: TextStyle(
-                  fontSize: 13, color: theme.textTheme.bodySmall!.color),
-            ),
-            const SizedBox(height: 8),
-            Row(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '฿${ticket.salePrice}',
-                  style: TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold,
-                      color: primary),
+                  ticket.name,
+                  style: const TextStyle(
+                      fontSize: 18, fontWeight: FontWeight.bold),
                 ),
-                const SizedBox(width: 6),
-                const Text('per person', style: TextStyle(fontSize: 12)),
+                const SizedBox(height: 4),
+                Text(
+                  ticket.description,
+                  style: TextStyle(
+                      fontSize: 13, color: theme.textTheme.bodySmall!.color),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Text(
+                      '฿${ticket.salePrice}',
+                      style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.bold,
+                          color: primary),
+                    ),
+                    const SizedBox(width: 6),
+                    const Text('per person', style: TextStyle(fontSize: 12)),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Divider(color: theme.dividerColor),
+                Text(
+                  'Sales Period',
+                  style: TextStyle(color: Colors.white70, fontSize: 14),
+                ),
+                Text(
+                  '${DateFormatter.formatDateWithTime(ticket.saleStartedDate)} - ${DateFormatter.formatDateWithTime(ticket.saleEndedDate)}',
+                  style: TextStyle(color: Colors.white, fontSize: 14),
+                ),
               ],
             ),
-            const SizedBox(height: 12),
-            Divider(color: theme.dividerColor),
-            Text(
-              'Sales Period: 01/01/2026 - 29/06/2026',
-              style: TextStyle(color: Colors.grey),
-            ),
-          ],
+          ),
         ),
-      ),
+        if (!isAvailable)
+          Positioned.fill(
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colors.black.withOpacity(0.50),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Center(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      LucideIcons.info,
+                      color: Colors.orange,
+                      size: 18,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      'Sales Closed',
+                      style: const TextStyle(
+                        color: Colors.orange,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+      ],
     );
   }
 
