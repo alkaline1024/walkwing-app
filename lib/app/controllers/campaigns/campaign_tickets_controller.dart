@@ -223,11 +223,11 @@ class CampaignTicketsController extends GetxController {
       await Stripe.instance.initPaymentSheet(
         paymentSheetParameters: SetupPaymentSheetParameters(
           merchantDisplayName: 'WalkWing',
+          returnURL: 'walkwing://stripe-redirect',
           paymentIntentClientSecret: clientSecret,
           customerId: customerId,
           customerEphemeralKeySecret: ephemeralKey,
           style: ThemeMode.dark,
-
         ),
       );
 
