@@ -9337,300 +9337,6 @@ extension $CampaignMissionPublicViewWithProgressExtension
 }
 
 @JsonSerializable(explicitToJson: true)
-class CampaignPublicView {
-  const CampaignPublicView({
-    required this.name,
-    required this.description,
-    required this.campaignType,
-    required this.location,
-    required this.registrationStartedDate,
-    required this.registrationEndedDate,
-    required this.campaignStartedDate,
-    required this.campaignEndedDate,
-    required this.maximumParticipants,
-    required this.completeCondition,
-    this.minimumCompletedMissions,
-    this.campaignRewards,
-    required this.status,
-    required this.id,
-    required this.createdDate,
-    required this.updatedDate,
-    this.campaignStatus,
-  });
-
-  factory CampaignPublicView.fromJson(Map<String, dynamic> json) =>
-      _$CampaignPublicViewFromJson(json);
-
-  static const toJsonFactory = _$CampaignPublicViewToJson;
-  Map<String, dynamic> toJson() => _$CampaignPublicViewToJson(this);
-
-  @JsonKey(name: 'name')
-  final Object name;
-  @JsonKey(name: 'description')
-  final Object description;
-  @JsonKey(
-    name: 'campaign_type',
-    toJson: campaignPublicViewCampaignTypeToJson,
-    fromJson: campaignPublicViewCampaignTypeFromJson,
-  )
-  final enums.CampaignPublicViewCampaignType campaignType;
-  @JsonKey(name: 'location')
-  final Location location;
-  @JsonKey(name: 'registration_started_date')
-  final DateTime registrationStartedDate;
-  @JsonKey(name: 'registration_ended_date')
-  final DateTime registrationEndedDate;
-  @JsonKey(name: 'campaign_started_date')
-  final DateTime campaignStartedDate;
-  @JsonKey(name: 'campaign_ended_date')
-  final DateTime campaignEndedDate;
-  @JsonKey(name: 'maximum_participants')
-  final int maximumParticipants;
-  @JsonKey(
-    name: 'complete_condition',
-    toJson: campaignPublicViewCompleteConditionToJson,
-    fromJson: campaignPublicViewCompleteConditionFromJson,
-  )
-  final enums.CampaignPublicViewCompleteCondition completeCondition;
-  @JsonKey(name: 'minimum_completed_missions')
-  final dynamic minimumCompletedMissions;
-  @JsonKey(name: 'campaign_rewards', defaultValue: <CampaignRewardPublicView>[])
-  final List<CampaignRewardPublicView>? campaignRewards;
-  @JsonKey(
-    name: 'status',
-    toJson: campaignPublicViewStatusToJson,
-    fromJson: campaignPublicViewStatusFromJson,
-  )
-  final enums.CampaignPublicViewStatus status;
-  @JsonKey(name: 'id')
-  final String id;
-  @JsonKey(name: 'created_date')
-  final DateTime createdDate;
-  @JsonKey(name: 'updated_date')
-  final DateTime updatedDate;
-  @JsonKey(name: 'campaign_status')
-  final dynamic campaignStatus;
-  static const fromJsonFactory = _$CampaignPublicViewFromJson;
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other is CampaignPublicView &&
-            (identical(other.name, name) ||
-                const DeepCollectionEquality().equals(other.name, name)) &&
-            (identical(other.description, description) ||
-                const DeepCollectionEquality().equals(
-                  other.description,
-                  description,
-                )) &&
-            (identical(other.campaignType, campaignType) ||
-                const DeepCollectionEquality().equals(
-                  other.campaignType,
-                  campaignType,
-                )) &&
-            (identical(other.location, location) ||
-                const DeepCollectionEquality().equals(
-                  other.location,
-                  location,
-                )) &&
-            (identical(
-                  other.registrationStartedDate,
-                  registrationStartedDate,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.registrationStartedDate,
-                  registrationStartedDate,
-                )) &&
-            (identical(other.registrationEndedDate, registrationEndedDate) ||
-                const DeepCollectionEquality().equals(
-                  other.registrationEndedDate,
-                  registrationEndedDate,
-                )) &&
-            (identical(other.campaignStartedDate, campaignStartedDate) ||
-                const DeepCollectionEquality().equals(
-                  other.campaignStartedDate,
-                  campaignStartedDate,
-                )) &&
-            (identical(other.campaignEndedDate, campaignEndedDate) ||
-                const DeepCollectionEquality().equals(
-                  other.campaignEndedDate,
-                  campaignEndedDate,
-                )) &&
-            (identical(other.maximumParticipants, maximumParticipants) ||
-                const DeepCollectionEquality().equals(
-                  other.maximumParticipants,
-                  maximumParticipants,
-                )) &&
-            (identical(other.completeCondition, completeCondition) ||
-                const DeepCollectionEquality().equals(
-                  other.completeCondition,
-                  completeCondition,
-                )) &&
-            (identical(
-                  other.minimumCompletedMissions,
-                  minimumCompletedMissions,
-                ) ||
-                const DeepCollectionEquality().equals(
-                  other.minimumCompletedMissions,
-                  minimumCompletedMissions,
-                )) &&
-            (identical(other.campaignRewards, campaignRewards) ||
-                const DeepCollectionEquality().equals(
-                  other.campaignRewards,
-                  campaignRewards,
-                )) &&
-            (identical(other.status, status) ||
-                const DeepCollectionEquality().equals(other.status, status)) &&
-            (identical(other.id, id) ||
-                const DeepCollectionEquality().equals(other.id, id)) &&
-            (identical(other.createdDate, createdDate) ||
-                const DeepCollectionEquality().equals(
-                  other.createdDate,
-                  createdDate,
-                )) &&
-            (identical(other.updatedDate, updatedDate) ||
-                const DeepCollectionEquality().equals(
-                  other.updatedDate,
-                  updatedDate,
-                )) &&
-            (identical(other.campaignStatus, campaignStatus) ||
-                const DeepCollectionEquality().equals(
-                  other.campaignStatus,
-                  campaignStatus,
-                )));
-  }
-
-  @override
-  String toString() => jsonEncode(this);
-
-  @override
-  int get hashCode =>
-      const DeepCollectionEquality().hash(name) ^
-      const DeepCollectionEquality().hash(description) ^
-      const DeepCollectionEquality().hash(campaignType) ^
-      const DeepCollectionEquality().hash(location) ^
-      const DeepCollectionEquality().hash(registrationStartedDate) ^
-      const DeepCollectionEquality().hash(registrationEndedDate) ^
-      const DeepCollectionEquality().hash(campaignStartedDate) ^
-      const DeepCollectionEquality().hash(campaignEndedDate) ^
-      const DeepCollectionEquality().hash(maximumParticipants) ^
-      const DeepCollectionEquality().hash(completeCondition) ^
-      const DeepCollectionEquality().hash(minimumCompletedMissions) ^
-      const DeepCollectionEquality().hash(campaignRewards) ^
-      const DeepCollectionEquality().hash(status) ^
-      const DeepCollectionEquality().hash(id) ^
-      const DeepCollectionEquality().hash(createdDate) ^
-      const DeepCollectionEquality().hash(updatedDate) ^
-      const DeepCollectionEquality().hash(campaignStatus) ^
-      runtimeType.hashCode;
-}
-
-extension $CampaignPublicViewExtension on CampaignPublicView {
-  CampaignPublicView copyWith({
-    Object? name,
-    Object? description,
-    enums.CampaignPublicViewCampaignType? campaignType,
-    Location? location,
-    DateTime? registrationStartedDate,
-    DateTime? registrationEndedDate,
-    DateTime? campaignStartedDate,
-    DateTime? campaignEndedDate,
-    int? maximumParticipants,
-    enums.CampaignPublicViewCompleteCondition? completeCondition,
-    dynamic minimumCompletedMissions,
-    List<CampaignRewardPublicView>? campaignRewards,
-    enums.CampaignPublicViewStatus? status,
-    String? id,
-    DateTime? createdDate,
-    DateTime? updatedDate,
-    dynamic campaignStatus,
-  }) {
-    return CampaignPublicView(
-      name: name ?? this.name,
-      description: description ?? this.description,
-      campaignType: campaignType ?? this.campaignType,
-      location: location ?? this.location,
-      registrationStartedDate:
-          registrationStartedDate ?? this.registrationStartedDate,
-      registrationEndedDate:
-          registrationEndedDate ?? this.registrationEndedDate,
-      campaignStartedDate: campaignStartedDate ?? this.campaignStartedDate,
-      campaignEndedDate: campaignEndedDate ?? this.campaignEndedDate,
-      maximumParticipants: maximumParticipants ?? this.maximumParticipants,
-      completeCondition: completeCondition ?? this.completeCondition,
-      minimumCompletedMissions:
-          minimumCompletedMissions ?? this.minimumCompletedMissions,
-      campaignRewards: campaignRewards ?? this.campaignRewards,
-      status: status ?? this.status,
-      id: id ?? this.id,
-      createdDate: createdDate ?? this.createdDate,
-      updatedDate: updatedDate ?? this.updatedDate,
-      campaignStatus: campaignStatus ?? this.campaignStatus,
-    );
-  }
-
-  CampaignPublicView copyWithWrapped({
-    Wrapped<Object>? name,
-    Wrapped<Object>? description,
-    Wrapped<enums.CampaignPublicViewCampaignType>? campaignType,
-    Wrapped<Location>? location,
-    Wrapped<DateTime>? registrationStartedDate,
-    Wrapped<DateTime>? registrationEndedDate,
-    Wrapped<DateTime>? campaignStartedDate,
-    Wrapped<DateTime>? campaignEndedDate,
-    Wrapped<int>? maximumParticipants,
-    Wrapped<enums.CampaignPublicViewCompleteCondition>? completeCondition,
-    Wrapped<dynamic>? minimumCompletedMissions,
-    Wrapped<List<CampaignRewardPublicView>?>? campaignRewards,
-    Wrapped<enums.CampaignPublicViewStatus>? status,
-    Wrapped<String>? id,
-    Wrapped<DateTime>? createdDate,
-    Wrapped<DateTime>? updatedDate,
-    Wrapped<dynamic>? campaignStatus,
-  }) {
-    return CampaignPublicView(
-      name: (name != null ? name.value : this.name),
-      description: (description != null ? description.value : this.description),
-      campaignType: (campaignType != null
-          ? campaignType.value
-          : this.campaignType),
-      location: (location != null ? location.value : this.location),
-      registrationStartedDate: (registrationStartedDate != null
-          ? registrationStartedDate.value
-          : this.registrationStartedDate),
-      registrationEndedDate: (registrationEndedDate != null
-          ? registrationEndedDate.value
-          : this.registrationEndedDate),
-      campaignStartedDate: (campaignStartedDate != null
-          ? campaignStartedDate.value
-          : this.campaignStartedDate),
-      campaignEndedDate: (campaignEndedDate != null
-          ? campaignEndedDate.value
-          : this.campaignEndedDate),
-      maximumParticipants: (maximumParticipants != null
-          ? maximumParticipants.value
-          : this.maximumParticipants),
-      completeCondition: (completeCondition != null
-          ? completeCondition.value
-          : this.completeCondition),
-      minimumCompletedMissions: (minimumCompletedMissions != null
-          ? minimumCompletedMissions.value
-          : this.minimumCompletedMissions),
-      campaignRewards: (campaignRewards != null
-          ? campaignRewards.value
-          : this.campaignRewards),
-      status: (status != null ? status.value : this.status),
-      id: (id != null ? id.value : this.id),
-      createdDate: (createdDate != null ? createdDate.value : this.createdDate),
-      updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
-      campaignStatus: (campaignStatus != null
-          ? campaignStatus.value
-          : this.campaignStatus),
-    );
-  }
-}
-
-@JsonSerializable(explicitToJson: true)
 class CampaignPublicViewWithMeta {
   const CampaignPublicViewWithMeta({
     required this.name,
@@ -22162,7 +21868,7 @@ class User {
     this.address,
     this.phone,
     this.countryCode,
-    required this.email,
+    this.email,
     this.gender,
     this.birthdate,
     required this.wallet,
@@ -22198,7 +21904,7 @@ class User {
   @JsonKey(name: 'country_code')
   final dynamic countryCode;
   @JsonKey(name: 'email')
-  final String email;
+  final dynamic email;
   @JsonKey(name: 'gender')
   final dynamic gender;
   @JsonKey(name: 'birthdate')
@@ -22334,7 +22040,7 @@ extension $UserExtension on User {
     dynamic address,
     dynamic phone,
     dynamic countryCode,
-    String? email,
+    dynamic email,
     dynamic gender,
     dynamic birthdate,
     String? wallet,
@@ -22376,7 +22082,7 @@ extension $UserExtension on User {
     Wrapped<dynamic>? address,
     Wrapped<dynamic>? phone,
     Wrapped<dynamic>? countryCode,
-    Wrapped<String>? email,
+    Wrapped<dynamic>? email,
     Wrapped<dynamic>? gender,
     Wrapped<dynamic>? birthdate,
     Wrapped<String>? wallet,
@@ -23448,7 +23154,7 @@ class UserProfile {
     this.address,
     this.phone,
     this.countryCode,
-    required this.email,
+    this.email,
     this.gender,
     this.birthdate,
     required this.wallet,
@@ -23488,7 +23194,7 @@ class UserProfile {
   @JsonKey(name: 'country_code')
   final dynamic countryCode;
   @JsonKey(name: 'email')
-  final String email;
+  final dynamic email;
   @JsonKey(name: 'gender')
   final dynamic gender;
   @JsonKey(name: 'birthdate')
@@ -23651,7 +23357,7 @@ extension $UserProfileExtension on UserProfile {
     dynamic address,
     dynamic phone,
     dynamic countryCode,
-    String? email,
+    dynamic email,
     dynamic gender,
     dynamic birthdate,
     String? wallet,
@@ -23699,7 +23405,7 @@ extension $UserProfileExtension on UserProfile {
     Wrapped<dynamic>? address,
     Wrapped<dynamic>? phone,
     Wrapped<dynamic>? countryCode,
-    Wrapped<String>? email,
+    Wrapped<dynamic>? email,
     Wrapped<dynamic>? gender,
     Wrapped<dynamic>? birthdate,
     Wrapped<String>? wallet,
@@ -25594,252 +25300,6 @@ campaignMissionPublicViewWithProgressStatusNullableListFromJson(
         (e) =>
             campaignMissionPublicViewWithProgressStatusFromJson(e.toString()),
       )
-      .toList();
-}
-
-String? campaignPublicViewCampaignTypeNullableToJson(
-  enums.CampaignPublicViewCampaignType? campaignPublicViewCampaignType,
-) {
-  return campaignPublicViewCampaignType?.value;
-}
-
-String? campaignPublicViewCampaignTypeToJson(
-  enums.CampaignPublicViewCampaignType campaignPublicViewCampaignType,
-) {
-  return campaignPublicViewCampaignType.value;
-}
-
-enums.CampaignPublicViewCampaignType campaignPublicViewCampaignTypeFromJson(
-  Object? campaignPublicViewCampaignType, [
-  enums.CampaignPublicViewCampaignType? defaultValue,
-]) {
-  return enums.CampaignPublicViewCampaignType.values.firstWhereOrNull(
-        (e) => e.value == campaignPublicViewCampaignType,
-      ) ??
-      defaultValue ??
-      enums.CampaignPublicViewCampaignType.swaggerGeneratedUnknown;
-}
-
-enums.CampaignPublicViewCampaignType?
-campaignPublicViewCampaignTypeNullableFromJson(
-  Object? campaignPublicViewCampaignType, [
-  enums.CampaignPublicViewCampaignType? defaultValue,
-]) {
-  if (campaignPublicViewCampaignType == null) {
-    return null;
-  }
-  return enums.CampaignPublicViewCampaignType.values.firstWhereOrNull(
-        (e) => e.value == campaignPublicViewCampaignType,
-      ) ??
-      defaultValue;
-}
-
-String campaignPublicViewCampaignTypeExplodedListToJson(
-  List<enums.CampaignPublicViewCampaignType>? campaignPublicViewCampaignType,
-) {
-  return campaignPublicViewCampaignType?.map((e) => e.value!).join(',') ?? '';
-}
-
-List<String> campaignPublicViewCampaignTypeListToJson(
-  List<enums.CampaignPublicViewCampaignType>? campaignPublicViewCampaignType,
-) {
-  if (campaignPublicViewCampaignType == null) {
-    return [];
-  }
-
-  return campaignPublicViewCampaignType.map((e) => e.value!).toList();
-}
-
-List<enums.CampaignPublicViewCampaignType>
-campaignPublicViewCampaignTypeListFromJson(
-  List? campaignPublicViewCampaignType, [
-  List<enums.CampaignPublicViewCampaignType>? defaultValue,
-]) {
-  if (campaignPublicViewCampaignType == null) {
-    return defaultValue ?? [];
-  }
-
-  return campaignPublicViewCampaignType
-      .map((e) => campaignPublicViewCampaignTypeFromJson(e.toString()))
-      .toList();
-}
-
-List<enums.CampaignPublicViewCampaignType>?
-campaignPublicViewCampaignTypeNullableListFromJson(
-  List? campaignPublicViewCampaignType, [
-  List<enums.CampaignPublicViewCampaignType>? defaultValue,
-]) {
-  if (campaignPublicViewCampaignType == null) {
-    return defaultValue;
-  }
-
-  return campaignPublicViewCampaignType
-      .map((e) => campaignPublicViewCampaignTypeFromJson(e.toString()))
-      .toList();
-}
-
-String? campaignPublicViewCompleteConditionNullableToJson(
-  enums.CampaignPublicViewCompleteCondition?
-  campaignPublicViewCompleteCondition,
-) {
-  return campaignPublicViewCompleteCondition?.value;
-}
-
-String? campaignPublicViewCompleteConditionToJson(
-  enums.CampaignPublicViewCompleteCondition campaignPublicViewCompleteCondition,
-) {
-  return campaignPublicViewCompleteCondition.value;
-}
-
-enums.CampaignPublicViewCompleteCondition
-campaignPublicViewCompleteConditionFromJson(
-  Object? campaignPublicViewCompleteCondition, [
-  enums.CampaignPublicViewCompleteCondition? defaultValue,
-]) {
-  return enums.CampaignPublicViewCompleteCondition.values.firstWhereOrNull(
-        (e) => e.value == campaignPublicViewCompleteCondition,
-      ) ??
-      defaultValue ??
-      enums.CampaignPublicViewCompleteCondition.swaggerGeneratedUnknown;
-}
-
-enums.CampaignPublicViewCompleteCondition?
-campaignPublicViewCompleteConditionNullableFromJson(
-  Object? campaignPublicViewCompleteCondition, [
-  enums.CampaignPublicViewCompleteCondition? defaultValue,
-]) {
-  if (campaignPublicViewCompleteCondition == null) {
-    return null;
-  }
-  return enums.CampaignPublicViewCompleteCondition.values.firstWhereOrNull(
-        (e) => e.value == campaignPublicViewCompleteCondition,
-      ) ??
-      defaultValue;
-}
-
-String campaignPublicViewCompleteConditionExplodedListToJson(
-  List<enums.CampaignPublicViewCompleteCondition>?
-  campaignPublicViewCompleteCondition,
-) {
-  return campaignPublicViewCompleteCondition?.map((e) => e.value!).join(',') ??
-      '';
-}
-
-List<String> campaignPublicViewCompleteConditionListToJson(
-  List<enums.CampaignPublicViewCompleteCondition>?
-  campaignPublicViewCompleteCondition,
-) {
-  if (campaignPublicViewCompleteCondition == null) {
-    return [];
-  }
-
-  return campaignPublicViewCompleteCondition.map((e) => e.value!).toList();
-}
-
-List<enums.CampaignPublicViewCompleteCondition>
-campaignPublicViewCompleteConditionListFromJson(
-  List? campaignPublicViewCompleteCondition, [
-  List<enums.CampaignPublicViewCompleteCondition>? defaultValue,
-]) {
-  if (campaignPublicViewCompleteCondition == null) {
-    return defaultValue ?? [];
-  }
-
-  return campaignPublicViewCompleteCondition
-      .map((e) => campaignPublicViewCompleteConditionFromJson(e.toString()))
-      .toList();
-}
-
-List<enums.CampaignPublicViewCompleteCondition>?
-campaignPublicViewCompleteConditionNullableListFromJson(
-  List? campaignPublicViewCompleteCondition, [
-  List<enums.CampaignPublicViewCompleteCondition>? defaultValue,
-]) {
-  if (campaignPublicViewCompleteCondition == null) {
-    return defaultValue;
-  }
-
-  return campaignPublicViewCompleteCondition
-      .map((e) => campaignPublicViewCompleteConditionFromJson(e.toString()))
-      .toList();
-}
-
-String? campaignPublicViewStatusNullableToJson(
-  enums.CampaignPublicViewStatus? campaignPublicViewStatus,
-) {
-  return campaignPublicViewStatus?.value;
-}
-
-String? campaignPublicViewStatusToJson(
-  enums.CampaignPublicViewStatus campaignPublicViewStatus,
-) {
-  return campaignPublicViewStatus.value;
-}
-
-enums.CampaignPublicViewStatus campaignPublicViewStatusFromJson(
-  Object? campaignPublicViewStatus, [
-  enums.CampaignPublicViewStatus? defaultValue,
-]) {
-  return enums.CampaignPublicViewStatus.values.firstWhereOrNull(
-        (e) => e.value == campaignPublicViewStatus,
-      ) ??
-      defaultValue ??
-      enums.CampaignPublicViewStatus.swaggerGeneratedUnknown;
-}
-
-enums.CampaignPublicViewStatus? campaignPublicViewStatusNullableFromJson(
-  Object? campaignPublicViewStatus, [
-  enums.CampaignPublicViewStatus? defaultValue,
-]) {
-  if (campaignPublicViewStatus == null) {
-    return null;
-  }
-  return enums.CampaignPublicViewStatus.values.firstWhereOrNull(
-        (e) => e.value == campaignPublicViewStatus,
-      ) ??
-      defaultValue;
-}
-
-String campaignPublicViewStatusExplodedListToJson(
-  List<enums.CampaignPublicViewStatus>? campaignPublicViewStatus,
-) {
-  return campaignPublicViewStatus?.map((e) => e.value!).join(',') ?? '';
-}
-
-List<String> campaignPublicViewStatusListToJson(
-  List<enums.CampaignPublicViewStatus>? campaignPublicViewStatus,
-) {
-  if (campaignPublicViewStatus == null) {
-    return [];
-  }
-
-  return campaignPublicViewStatus.map((e) => e.value!).toList();
-}
-
-List<enums.CampaignPublicViewStatus> campaignPublicViewStatusListFromJson(
-  List? campaignPublicViewStatus, [
-  List<enums.CampaignPublicViewStatus>? defaultValue,
-]) {
-  if (campaignPublicViewStatus == null) {
-    return defaultValue ?? [];
-  }
-
-  return campaignPublicViewStatus
-      .map((e) => campaignPublicViewStatusFromJson(e.toString()))
-      .toList();
-}
-
-List<enums.CampaignPublicViewStatus>?
-campaignPublicViewStatusNullableListFromJson(
-  List? campaignPublicViewStatus, [
-  List<enums.CampaignPublicViewStatus>? defaultValue,
-]) {
-  if (campaignPublicViewStatus == null) {
-    return defaultValue;
-  }
-
-  return campaignPublicViewStatus
-      .map((e) => campaignPublicViewStatusFromJson(e.toString()))
       .toList();
 }
 
