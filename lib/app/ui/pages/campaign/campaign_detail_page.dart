@@ -568,33 +568,36 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
         ),
         child: SafeArea(
           top: false,
-          child: Row(
-            mainAxisSize: MainAxisSize.max,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              startingPrice == null
-                  ? const SizedBox.shrink()
-                  : Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(l10n.startingFrom,
-                              style: TextStyle(fontSize: 12)),
-                          Text(
-                            '฿$startingPrice',
-                            style: TextStyle(
-                              fontSize: 24,
-                              fontWeight: FontWeight.bold,
-                              color: Theme.of(context).colorScheme.primary,
+          child: Obx(
+            () => Row(
+              mainAxisSize: MainAxisSize.max,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                (startingPrice == null ||
+                        controller.campaignProgress.value != null)
+                    ? const SizedBox.shrink()
+                    : Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(l10n.startingFrom,
+                                style: TextStyle(fontSize: 12)),
+                            Text(
+                              '฿$startingPrice',
+                              style: TextStyle(
+                                fontSize: 24,
+                                fontWeight: FontWeight.bold,
+                                color: Theme.of(context).colorScheme.primary,
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
-              Flexible(
-                child: _joinCampaignButton(context),
-              ),
-            ],
+                Flexible(
+                  child: _joinCampaignButton(context),
+                ),
+              ],
+            ),
           ),
         ),
       ),
