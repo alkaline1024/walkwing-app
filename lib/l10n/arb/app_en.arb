@@ -532,7 +532,7 @@
   "@profile": {
     "description": "Profile page title"
   },
-  "joinHistory": "History join",
+  "joinHistory": "Join History",
   "@joinHistory": {
     "description": "Profile page title"
   },
