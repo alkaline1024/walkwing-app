@@ -435,10 +435,9 @@ class _DownloadCatalogButton extends GetView<ShopItemsController> {
   @override
   Widget build(BuildContext context) {
     final hasCatalog = controller.shop?.apiModel.hasShopItemCatalog ?? false;
-    final l10n = context.l10n;
+    if (!hasCatalog) return const SizedBox.shrink();
 
-    final iconColor = hasCatalog ? const Color(0xFF01DF71) : Colors.white38;
-    final textColor = hasCatalog ? Colors.white : Colors.white38;
+    final l10n = context.l10n;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -458,11 +457,13 @@ class _DownloadCatalogButton extends GetView<ShopItemsController> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(LucideIcons.fileText, size: 18, color: iconColor),
+              const Icon(LucideIcons.fileText,
+                  size: 18, color: Color(0xFF01DF71)),
               const SizedBox(width: 8),
               Text(l10n.downloadCatalog),
               const SizedBox(width: 8),
-              Icon(LucideIcons.download, size: 18, color: iconColor),
+              const Icon(LucideIcons.download,
+                  size: 18, color: Color(0xFF01DF71)),
             ],
           ),
         ),

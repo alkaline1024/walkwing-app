@@ -883,7 +883,7 @@ abstract class AppLocalizations {
   /// Profile page title
   ///
   /// In en, this message translates to:
-  /// **'History join'**
+  /// **'Join History'**
   String get joinHistory;
 
   /// Add badge text
