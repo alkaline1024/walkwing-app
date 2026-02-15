@@ -6,6 +6,7 @@ import 'package:walkwing/app/data/models/campaign_models.dart';
 import 'package:walkwing/app/data/models/highlight_models.dart';
 import 'package:walkwing/app/data/models/location_models.dart';
 import 'package:walkwing/app/data/services/thailand_address_service.dart';
+import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
@@ -190,7 +191,15 @@ class _RenderCampaignHighlights extends StatelessWidget {
         ),
         AutoCarousel(
           items: highlights
-              .map((highlight) => _HighlightCard(highlight: highlight))
+              .map((highlight) => _HighlightCard(
+                    highlight: highlight,
+                    onTap: () => highlight.campaign?.id != null
+                        ? Get.toNamed(
+                            AppRoutes.CAMPAIGN_DETAIL,
+                            arguments: highlight.campaign!.id,
+                          )
+                        : null,
+                  ))
               .toList(),
         )
       ],

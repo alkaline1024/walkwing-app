@@ -3,6 +3,7 @@ import 'package:walkwing/app/controllers/campaigns/campaign_controller.dart';
 import 'package:walkwing/app/data/models/campaign_models.dart';
 import 'package:walkwing/app/data/repositories/campaign_repository.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
+import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_page.dart';
 import 'package:walkwing/app/utils/api_url_helper.dart';
 import 'package:walkwing/app/utils/date_utils.dart';
@@ -14,8 +15,8 @@ class CampaignDetailController extends GetxController {
   }) : _campaignRepository = campaignRepository;
   final CampaignRepository _campaignRepository;
 
-  final campaign = Rx<CampaignModel>(Get.arguments as CampaignModel);
-  String get campaignId => campaign.value.apiModel.id;
+  final campaignId = Get.arguments as String;
+  final campaign = Rx<CampaignModel?>(null);
 
   final isLoadingCampaignDetail = false.obs;
   final isLoadingCampaignProgress = false.obs;
@@ -32,8 +33,11 @@ class CampaignDetailController extends GetxController {
   void onJoinSuccess() {
     loadData();
     // After successfully joining the campaign, check if it's active and navigate to missions
-    if (DateFormatter.isBetween(DateTime.now(),
-        campaign.value.campaignStartedDate, campaign.value.campaignEndedDate)) {
+    if (DateFormatter.isBetween(
+      DateTime.now(),
+      campaign.value!.campaignStartedDate,
+      campaign.value!.campaignEndedDate,
+    )) {
       gotoCampaignMissions();
     }
   }

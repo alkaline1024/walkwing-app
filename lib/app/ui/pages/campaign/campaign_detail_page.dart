@@ -37,46 +37,52 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
     return Scaffold(
       body: Column(
         children: [
-          Expanded(
-            child: Stack(
-              children: [
-                RefreshIndicator(
-                  onRefresh: () async {
-                    await controller.loadData();
-                  },
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.only(bottom: 140),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _header(context),
-                        Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Obx(() {
-                            return Column(
+          Obx(() {
+            if (controller.isLoadingCampaignDetail.value) {
+              return const Expanded(
+                child: Center(child: CircularProgressIndicator()),
+              );
+            }
+            return Expanded(
+              child: Stack(
+                children: [
+                  RefreshIndicator(
+                    onRefresh: () async {
+                      await controller.loadData();
+                    },
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.only(bottom: 140),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _header(context),
+                          Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                _infoGrid(context),
+                                _infoGrid(context, controller.campaign.value!),
                                 const SizedBox(height: 24),
-                                _description(context),
-                                if (controller.campaign.value.campaignType ==
+                                _description(
+                                    context, controller.campaign.value!),
+                                if (controller.campaign.value?.campaignType ==
                                     CampaignType.cityWalk)
                                   _walkingRoute(context),
                                 _missionsPreview(context, controller.missions),
                                 _rewards(context),
                                 _organizer(context),
                               ],
-                            );
-                          }),
-                        ),
-                      ],
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-                _bottomCTA(context),
-              ],
-            ),
-          ),
+                  _bottomCTA(context),
+                ],
+              ),
+            );
+          }),
           BottomNavBar(currentIndex: 1)
         ],
       ),
@@ -88,7 +94,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
     return Stack(
       children: [
         Image.network(
-          campaign.value.imageUrl,
+          campaign.value?.imageUrl ?? '',
           width: double.infinity,
           height: 260,
           fit: BoxFit.cover,
@@ -122,27 +128,29 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
           bottom: 16,
           left: 16,
           right: 16,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              CampaignTypeLabel(type: campaign.value.campaignType),
-              const SizedBox(height: 8),
-              Text(
-                campaign.value.name.getLocalizedName(),
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
+          child: Obx(
+            () => Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CampaignTypeLabel(type: campaign.value!.campaignType),
+                const SizedBox(height: 8),
+                Text(
+                  campaign.value!.name.getLocalizedName(),
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ],
     );
   }
 
-  Widget _infoGrid(BuildContext context) {
+  Widget _infoGrid(BuildContext context, CampaignModel data) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final campaign = controller.campaign;
     final l10n = context.l10n;
@@ -177,36 +185,36 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
         card(
           Icons.calendar_today,
           l10n.registrationDate,
-          '${DateFormatter.formatLocalizedDate(campaign.value.registrationStartedDate)} - ${DateFormatter.formatLocalizedDate(campaign.value.registrationEndedDate)}',
+          '${DateFormatter.formatLocalizedDate(data.registrationStartedDate)} - ${DateFormatter.formatLocalizedDate(data.registrationEndedDate)}',
         ),
         card(
           Icons.calendar_today,
           l10n.campaignDate,
-          '${DateFormatter.formatLocalizedDate(campaign.value.campaignStartedDate)} - ${DateFormatter.formatLocalizedDate(campaign.value.campaignEndedDate)}',
+          '${DateFormatter.formatLocalizedDate(data.campaignStartedDate)} - ${DateFormatter.formatLocalizedDate(data.campaignEndedDate)}',
         ),
         card(
           Icons.place,
           l10n.location,
-          campaign.value.location.address!,
+          data.location.address!,
         ),
         Row(
           spacing: 8,
           children: [
-            if (campaign.value.apiModel.participantsCount != null)
+            if (data.apiModel.participantsCount != null)
               Expanded(
                 child: card(
                   Icons.people,
                   l10n.participants,
-                  (campaign.value.apiModel.maximumParticipants <= 0)
-                      ? '${campaign.value.apiModel.participantsCount}'
-                      : '${campaign.value.apiModel.participantsCount}/${campaign.value.apiModel.maximumParticipants}',
+                  (data.apiModel.maximumParticipants <= 0)
+                      ? '${data.apiModel.participantsCount}'
+                      : '${data.apiModel.participantsCount}/${data.apiModel.maximumParticipants}',
                 ),
               ),
             Expanded(
               child: card(
                 Icons.card_giftcard,
                 l10n.rewards,
-                '${campaign.value.apiModel.campaignRewards?.fold<int>(0, (s, r) => s + r.gashaponMachineRolls)} Rolls',
+                '${data.apiModel.campaignRewards?.fold<int>(0, (s, r) => s + r.gashaponMachineRolls)} Rolls',
               ),
             ),
           ],
@@ -215,10 +223,9 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
     );
   }
 
-  Widget _description(BuildContext context) {
+  Widget _description(BuildContext context, CampaignModel data) {
     final l10n = context.l10n;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final campaign = controller.campaign;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -228,7 +235,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
         ),
         const SizedBox(height: 12),
         Text(
-          campaign.value.description.getLocalizedName(),
+          data.description.getLocalizedName(),
           style: TextStyle(
             fontSize: 14,
             height: 1.6,
@@ -393,7 +400,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
                             ),
                           ),
                           if (mission.isRequired ||
-                              controller.campaign.value.apiModel
+                              controller.campaign.value?.apiModel
                                       .completeCondition ==
                                   CampaignPublicViewWithMetaCompleteCondition
                                       .allMissions)
@@ -448,7 +455,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
     final l10n = context.l10n;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final campaign = controller.campaign;
-    final rewards = campaign.value.apiModel.campaignRewards ?? [];
+    final rewards = campaign.value?.apiModel.campaignRewards ?? [];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -555,7 +562,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
     final l10n = context.l10n;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final campaign = controller.campaign;
-    final startingPrice = campaign.value.startingPrice;
+    final startingPrice = campaign.value?.startingPrice;
     return Positioned(
       bottom: 0,
       left: 0,
@@ -569,35 +576,38 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
         child: SafeArea(
           top: false,
           child: Obx(
-            () => Row(
-              mainAxisSize: MainAxisSize.max,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                (startingPrice == null ||
-                        controller.campaignProgress.value != null)
-                    ? const SizedBox.shrink()
-                    : Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(l10n.startingFrom,
-                                style: TextStyle(fontSize: 12)),
-                            Text(
-                              '฿$startingPrice',
-                              style: TextStyle(
-                                fontSize: 24,
-                                fontWeight: FontWeight.bold,
-                                color: Theme.of(context).colorScheme.primary,
+            () => controller.isLoadingCampaignDetail.value
+                ? CircularProgressIndicator()
+                : Row(
+                    mainAxisSize: MainAxisSize.max,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      (startingPrice == null ||
+                              controller.campaignProgress.value != null)
+                          ? const SizedBox.shrink()
+                          : Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(l10n.startingFrom,
+                                      style: TextStyle(fontSize: 12)),
+                                  Text(
+                                    '฿$startingPrice',
+                                    style: TextStyle(
+                                      fontSize: 24,
+                                      fontWeight: FontWeight.bold,
+                                      color:
+                                          Theme.of(context).colorScheme.primary,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
-                          ],
-                        ),
+                      Flexible(
+                        child: _joinCampaignButton(context, campaign.value!),
                       ),
-                Flexible(
-                  child: _joinCampaignButton(context),
-                ),
-              ],
-            ),
+                    ],
+                  ),
           ),
         ),
       ),
@@ -667,18 +677,17 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
     }
   }
 
-  Widget _joinCampaignButton(BuildContext context) {
+  Widget _joinCampaignButton(BuildContext context, CampaignModel data) {
     final l10n = context.l10n;
     return Obx(() {
-      final isFreeCampaign = controller.campaign.value.startingPrice == null;
+      final isFreeCampaign = data.startingPrice == null;
 
       final state = getCampaignButtonState(
         now: DateTime.now(),
-        registrationStartedDate:
-            controller.campaign.value.registrationStartedDate,
-        registrationEndedDate: controller.campaign.value.registrationEndedDate,
-        startedDate: controller.campaign.value.campaignStartedDate,
-        endedDate: controller.campaign.value.campaignEndedDate,
+        registrationStartedDate: data.registrationStartedDate,
+        registrationEndedDate: data.registrationEndedDate,
+        startedDate: data.campaignStartedDate,
+        endedDate: data.campaignEndedDate,
         isJoined: controller.campaignProgress.value != null,
       );
       final onPressed = _buttonOnPressed(state, isFreeCampaign);
@@ -692,13 +701,13 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
         children: [
           if (state == CampaignButtonState.joinedDisabledBefore)
             Text(
-              l10n.campaignStartsOn(DateFormatter.formatDateWithTime(
-                  controller.campaign.value.campaignStartedDate)),
+              l10n.campaignStartsOn(
+                  DateFormatter.formatDateWithTime(data.campaignStartedDate)),
             ),
           if (state == CampaignButtonState.registerDisabledBefore)
             Text(
               l10n.registrationOpensOn(DateFormatter.formatDateWithTime(
-                  controller.campaign.value.registrationStartedDate)),
+                  data.registrationStartedDate)),
             ),
           ElevatedButton(
             onPressed: loading ? null : onPressed,

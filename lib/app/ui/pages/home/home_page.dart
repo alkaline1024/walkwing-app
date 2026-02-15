@@ -100,12 +100,12 @@ class HomePage extends GetView<HomeController> {
                           const SizedBox(width: 12),
                           Expanded(
                             child: Text(
-                            name,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 18,
-                            ),
+                              name,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 18,
+                              ),
                               overflow: TextOverflow.ellipsis,
                               maxLines: 1,
                             ),
@@ -539,56 +539,63 @@ class HomePage extends GetView<HomeController> {
                                     child: AutoCarousel(
                                       height: 160,
                                       itemPadding: EdgeInsets.zero,
-                                      items:
-                                        controller.campaignHighlights.map((h) {
-                                      final campaign =
-                                          CampaignPublicViewWithMeta.fromJson(
-                                        Map<String, dynamic>.from(
-                                            h.campaign as Map),
-                                      );
+                                      items: controller.campaignHighlights
+                                          .map((h) {
+                                        final campaign =
+                                            CampaignPublicViewWithMeta.fromJson(
+                                          Map<String, dynamic>.from(
+                                              h.campaign as Map),
+                                        );
 
-                                      // Localize Name & Address
-                                      final locale = Localizations.localeOf(context).languageCode;
-                                      final nameMap = campaign.name as Map;
-                                      final campaignName =
-                                        nameMap[locale]?.toString() ?? nameMap['en']?.toString() ?? h.name;
+                                        // Localize Name & Address
+                                        final locale =
+                                            Localizations.localeOf(context)
+                                                .languageCode;
+                                        final nameMap = campaign.name as Map;
+                                        final campaignName =
+                                            nameMap[locale]?.toString() ??
+                                                nameMap['en']?.toString() ??
+                                                h.name;
 
-                                      final addrMap = campaign.location.address as Map;
-                                      final campaignAddress =
-                                        addrMap[locale]?.toString() ?? addrMap['en']?.toString();
+                                        final addrMap =
+                                            campaign.location.address as Map;
+                                        final campaignAddress =
+                                            addrMap[locale]?.toString() ??
+                                                addrMap['en']?.toString();
 
-                                      return HoverZoomCard(
-                                        onTap: () =>
-                                            _navigateToCampaignHighlight(h),
-                                        imageUrl:
-                                            ApiUrlHelper.getHighlightImageUrl(
-                                                h.id),
-                                        child: Stack(
-                                          fit: StackFit.expand,
-                                          children: [
-                                            Container(
-                                              decoration: const BoxDecoration(
-                                                gradient: LinearGradient(
-                                                  begin: Alignment.bottomCenter,
-                                                  end: Alignment.topCenter,
-                                                  colors: [
-                                                    Colors.black87,
-                                                    Colors.transparent,
-                                                  ],
-                                                  stops: [0.0, 0.6],
+                                        return HoverZoomCard(
+                                          onTap: () =>
+                                              _navigateToCampaignHighlight(h),
+                                          imageUrl:
+                                              ApiUrlHelper.getHighlightImageUrl(
+                                                  h.id),
+                                          child: Stack(
+                                            fit: StackFit.expand,
+                                            children: [
+                                              Container(
+                                                decoration: const BoxDecoration(
+                                                  gradient: LinearGradient(
+                                                    begin:
+                                                        Alignment.bottomCenter,
+                                                    end: Alignment.topCenter,
+                                                    colors: [
+                                                      Colors.black87,
+                                                      Colors.transparent,
+                                                    ],
+                                                    stops: [0.0, 0.6],
+                                                  ),
                                                 ),
                                               ),
-                                            ),
 
-                                            // Type Badge
-                                            Positioned(
+                                              // Type Badge
+                                              Positioned(
                                                 top: 12,
                                                 right: 12,
                                                 child: Builder(
                                                   builder: (context) {
                                                     Color badgeColor;
-                                                    switch (campaign
-                                                        .campaignType) {
+                                                    switch (
+                                                        campaign.campaignType) {
                                                       case CampaignPublicViewWithMetaCampaignType
                                                             .tripWalk:
                                                         badgeColor =
@@ -597,9 +604,8 @@ class HomePage extends GetView<HomeController> {
                                                         break;
                                                       case CampaignPublicViewWithMetaCampaignType
                                                             .cityWalk:
-                                                        badgeColor =
-                                                            colorScheme
-                                                                .surfaceTint;
+                                                        badgeColor = colorScheme
+                                                            .surfaceTint;
                                                         break;
                                                       case CampaignPublicViewWithMetaCampaignType
                                                             .missionWalk:
@@ -640,8 +646,8 @@ class HomePage extends GetView<HomeController> {
                                                 ),
                                               ),
 
-                                            // Price Badge
-                                            Positioned(
+                                              // Price Badge
+                                              Positioned(
                                                 bottom: 12,
                                                 right: 12,
                                                 child: Container(
@@ -651,14 +657,16 @@ class HomePage extends GetView<HomeController> {
                                                     vertical: 4,
                                                   ),
                                                   decoration: BoxDecoration(
-                                                    color:
-                                                        colorScheme.primary,
+                                                    color: colorScheme.primary,
                                                     borderRadius:
                                                         BorderRadius.circular(
                                                             16),
                                                   ),
                                                   child: Text(
-                                                    campaign.startingPrice == null || campaign.startingPrice == 0
+                                                    campaign.startingPrice ==
+                                                                null ||
+                                                            campaign.startingPrice ==
+                                                                0
                                                         ? 'Free'
                                                         : '฿${formatInt(campaign.startingPrice!)}',
                                                     style: const TextStyle(
@@ -671,75 +679,76 @@ class HomePage extends GetView<HomeController> {
                                                 ),
                                               ),
 
-                                            Positioned(
-                                              left: 12,
-                                              bottom: 12,
-                                              right: 88, // Avoid overlapping with price
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  Text(
-                                                    campaignName,
-                                                    maxLines: 1,
-                                                    overflow:
-                                                        TextOverflow.ellipsis,
-                                                    style: const TextStyle(
-                                                      color: Colors.white,
-                                                      fontWeight:
-                                                          FontWeight.bold,
-                                                      fontSize: 18,
-                                                    ),
-                                                  ),
-                                                  const SizedBox(height: 4),
-                                                  if (campaignAddress != null)
-                                                    Row(
-                                                      children: [
-                                                        const Icon(
-                                                          LucideIcons.mapPin,
-                                                          color: Colors.white,
-                                                          size: 14,
-                                                        ),
-                                                        const SizedBox(
-                                                            width: 4),
-                                                        Expanded(
-                                                          child: Text(
-                                                            campaignAddress,
-                                                            maxLines: 1,
-                                                            overflow:
-                                                                TextOverflow
-                                                                    .ellipsis,
-                                                            style:
-                                                                const TextStyle(
-                                                              color:
-                                                                  Colors.white,
-                                                              fontSize: 12,
-                                                            ),
-                                                          ),
-                                                        ),
-                                                      ],
-                                                    )
-                                                  else
+                                              Positioned(
+                                                left: 12,
+                                                bottom: 12,
+                                                right:
+                                                    88, // Avoid overlapping with price
+                                                child: Column(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  children: [
                                                     Text(
-                                                      DateFormatter
-                                                          .formatDateRange(
-                                                              h.startedDate,
-                                                              h.endedDate),
+                                                      campaignName,
+                                                      maxLines: 1,
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
                                                       style: const TextStyle(
-                                                        color: Colors.white70,
-                                                        fontSize: 10,
+                                                        color: Colors.white,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        fontSize: 18,
                                                       ),
                                                     ),
-                                                ],
+                                                    const SizedBox(height: 4),
+                                                    if (campaignAddress != null)
+                                                      Row(
+                                                        children: [
+                                                          const Icon(
+                                                            LucideIcons.mapPin,
+                                                            color: Colors.white,
+                                                            size: 14,
+                                                          ),
+                                                          const SizedBox(
+                                                              width: 4),
+                                                          Expanded(
+                                                            child: Text(
+                                                              campaignAddress,
+                                                              maxLines: 1,
+                                                              overflow:
+                                                                  TextOverflow
+                                                                      .ellipsis,
+                                                              style:
+                                                                  const TextStyle(
+                                                                color: Colors
+                                                                    .white,
+                                                                fontSize: 12,
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      )
+                                                    else
+                                                      Text(
+                                                        DateFormatter
+                                                            .formatDateRange(
+                                                                h.startedDate,
+                                                                h.endedDate),
+                                                        style: const TextStyle(
+                                                          color: Colors.white70,
+                                                          fontSize: 10,
+                                                        ),
+                                                      ),
+                                                  ],
+                                                ),
                                               ),
-                                            ),
-                                          ],
-                                        ),
-                                      );
-                                    }).toList(),
-                                    showIndicator: true,
-                                    infiniteScroll: true,
-                                  ),
+                                            ],
+                                          ),
+                                        );
+                                      }).toList(),
+                                      showIndicator: true,
+                                      infiniteScroll: true,
+                                    ),
                                   ),
                                 ],
                               );
@@ -763,16 +772,16 @@ class HomePage extends GetView<HomeController> {
                                 return const SizedBox.shrink();
                               }
 
-                            return Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 16,
-                              ),
-                              child: BannerCarousel(
-                                banners: controller.banners,
-                                height: 130,
-                                borderRadius: 20,
-                              ),
-                            );
+                              return Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 16,
+                                ),
+                                child: BannerCarousel(
+                                  banners: controller.banners,
+                                  height: 130,
+                                  borderRadius: 20,
+                                ),
+                              );
                             }),
                             const SizedBox(height: 34),
 
@@ -861,7 +870,8 @@ class HomePage extends GetView<HomeController> {
                                       final h =
                                           controller.challengeHighlights[index];
                                       return HoverBorderCard(
-                                        onTap: () => _navigateToChallengeHighlight(h),
+                                        onTap: () =>
+                                            _navigateToChallengeHighlight(h),
                                         borderColor: colorScheme.primary,
                                         child: Container(
                                           decoration: BoxDecoration(
@@ -1092,21 +1102,7 @@ class HomePage extends GetView<HomeController> {
       Get.toNamed(AppRoutes.CAMPAIGN);
       return;
     }
-
-    // TODO: Refactor to send only campaign ID instead of full CampaignModel
-    // This requires updating CampaignDetailPage to accept String ID and fetch data internally
-    try {
-      final campaignData = highlight.campaign as Map<String, dynamic>;
-      final campaignView = CampaignPublicViewWithMeta.fromJson(campaignData);
-      final campaignModel = CampaignModel.withImageUrl(
-        campaignView,
-        ApiUrlHelper.getCampaignImageUrl(campaignView.id),
-      );
-      Get.toNamed(AppRoutes.CAMPAIGN_DETAIL, arguments: campaignModel);
-    } catch (e) {
-      logger.e('Error navigating to campaign from highlight', error: e);
-      Get.toNamed(AppRoutes.CAMPAIGN);
-    }
+    Get.toNamed(AppRoutes.CAMPAIGN_DETAIL, arguments: highlight.campaign['id']);
   }
 }
 
