@@ -55,7 +55,7 @@ class BottomNavBar extends StatelessWidget {
           ),
           _NavBarItem(
             icon: LucideIcons.gift,
-            label: 'Rewards',
+            label: l10n.rewards,
             active: currentIndex == 3,
             onTap: () => routeTo(AppRoutes.GASHAPON_MACHINES),
           ),
