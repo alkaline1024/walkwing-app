@@ -78,7 +78,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
                       ),
                     ),
                   ),
-                  _bottomCTA(context),
+                  _bottomCTA(context, controller.campaign.value!),
                 ],
               ),
             );
@@ -558,11 +558,10 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
     );
   }
 
-  Widget _bottomCTA(BuildContext context) {
+  Widget _bottomCTA(BuildContext context, CampaignModel data) {
     final l10n = context.l10n;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final campaign = controller.campaign;
-    final startingPrice = campaign.value?.startingPrice;
+    final startingPrice = data.startingPrice;
     return Positioned(
       bottom: 0,
       left: 0,
@@ -575,39 +574,34 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
         ),
         child: SafeArea(
           top: false,
-          child: Obx(
-            () => controller.isLoadingCampaignDetail.value
-                ? CircularProgressIndicator()
-                : Row(
-                    mainAxisSize: MainAxisSize.max,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      (startingPrice == null ||
-                              controller.campaignProgress.value != null)
-                          ? const SizedBox.shrink()
-                          : Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(l10n.startingFrom,
-                                      style: TextStyle(fontSize: 12)),
-                                  Text(
-                                    '฿$startingPrice',
-                                    style: TextStyle(
-                                      fontSize: 24,
-                                      fontWeight: FontWeight.bold,
-                                      color:
-                                          Theme.of(context).colorScheme.primary,
-                                    ),
-                                  ),
-                                ],
-                              ),
+          child: Row(
+            mainAxisSize: MainAxisSize.max,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              (startingPrice == null ||
+                      controller.campaignProgress.value != null)
+                  ? const SizedBox.shrink()
+                  : Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(l10n.startingFrom,
+                              style: TextStyle(fontSize: 12)),
+                          Text(
+                            '฿$startingPrice',
+                            style: TextStyle(
+                              fontSize: 24,
+                              fontWeight: FontWeight.bold,
+                              color: Theme.of(context).colorScheme.primary,
                             ),
-                      Flexible(
-                        child: _joinCampaignButton(context, campaign.value!),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
+                    ),
+              Flexible(
+                child: _joinCampaignButton(context, data),
+              ),
+            ],
           ),
         ),
       ),
