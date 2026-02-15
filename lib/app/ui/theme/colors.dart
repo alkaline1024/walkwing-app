@@ -26,7 +26,6 @@ abstract final class AppColors {
 
   static const missionRequired = Color(0xFFFF6467);
 
-
   static const lightColorScheme = ColorScheme.light(
     primary: AppColors.black1,
     onPrimary: AppColors.white1,
@@ -38,7 +37,7 @@ abstract final class AppColors {
   );
 
   static const darkColorScheme = ColorScheme.dark(
-    primary: Color(0xFF01DF71),
+    primary: Color(0xFF00FF9D),
     onPrimary: Color(0xFF100C1A),
     secondary: Color(0xFFE9B10D),
     onSecondary: Color(0xFF010516),

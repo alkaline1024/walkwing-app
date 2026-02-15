@@ -708,7 +708,10 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
                   ? Theme.of(context).colorScheme.onPrimary
                   : Colors.white.withOpacity(0.7),
               padding: const EdgeInsets.symmetric(vertical: 16),
-              minimumSize: const Size(double.infinity, 48),
+              minimumSize: const Size(double.infinity, 56),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(999),
+              ),
             ),
             child: loading
                 ? SizedBox(
