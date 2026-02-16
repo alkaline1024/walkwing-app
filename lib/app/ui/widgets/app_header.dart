@@ -3,6 +3,16 @@ import 'package:get/get.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 
 class AppHeader extends StatelessWidget {
+  const AppHeader({
+    required this.title,
+    this.description,
+    this.rightWidget,
+    this.padding,
+    this.decoration,
+    this.titleCrossAlign = CrossAxisAlignment.start,
+    super.key,
+  });
+
   final String title;
   final String? description;
   final Widget? rightWidget;
@@ -10,20 +20,12 @@ class AppHeader extends StatelessWidget {
   final EdgeInsetsGeometry? padding;
   final BoxDecoration? decoration;
 
-  const AppHeader(
-      {super.key,
-      required this.title,
-      this.description,
-      this.rightWidget,
-      this.padding,
-      this.decoration,
-      this.titleCrossAlign = CrossAxisAlignment.start});
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
     return SafeArea(
+      bottom: false,
       child: Container(
         padding: padding ?? const EdgeInsets.all(8),
         decoration: decoration ??
