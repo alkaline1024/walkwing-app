@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:walkwing/app/routes/app_routes.dart';
 
 class AppHeader extends StatelessWidget {
   final String title;
@@ -36,20 +37,39 @@ class AppHeader extends StatelessWidget {
           children: [
             IconButton(
               icon: Icon(Icons.chevron_left, color: theme.colorScheme.primary),
-              onPressed: () => Get.back(),
+              onPressed: () {
+                const mainRoutes = [
+                  AppRoutes.CAMPAIGN,
+                  AppRoutes.CHALLENGE,
+                  AppRoutes.GASHAPON_MACHINES,
+                  AppRoutes.SHOP,
+                ];
+                if (mainRoutes.contains(Get.currentRoute)) {
+                  Get.offAllNamed(AppRoutes.HOME);
+                  return;
+                }
+                Get.back(closeOverlays: true);
+              },
             ),
             Expanded(
               child: Column(
                 crossAxisAlignment: titleCrossAlign,
                 children: [
-                  Text(title,
-                      style:
-                          TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                   if (description != null)
-                    Text(description!,
-                        style: TextStyle(
-                            fontSize: 13,
-                            color: theme.textTheme.bodySmall!.color)),
+                    Text(
+                      description!,
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: theme.textTheme.bodySmall!.color,
+                      ),
+                    ),
                 ],
               ),
             ),
