@@ -116,7 +116,9 @@ class HomePage extends GetView<HomeController> {
                     actions: [
                       // Ticket Button
                       GestureDetector(
-                        onTap: () {},
+                        onTap: () {
+                          Get.toNamed(AppRoutes.CAMPAIGN_HISTORY);
+                        },
                         child: Container(
                           width: 44,
                           height: 44,
