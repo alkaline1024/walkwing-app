@@ -3,18 +3,19 @@ import 'package:geolocator/geolocator.dart';
 
 class LocationService {
   Future<PermissionStatus> checkLocationPermission() async {
-    final status = await Permission.location.status;
+    final status = await Permission.locationWhenInUse.status;
     return status;
   }
 
   Future<PermissionStatus> requestLocationPermission() async {
-    final status = await Permission.location.request();
+    final status = await Permission.locationWhenInUse.request();
     return status;
   }
 
   Future<Position?> requestAndGetLocation() async {
     // ขอ permission
     final status = await requestLocationPermission();
+    print('Location permission status: $status');
     if (!status.isGranted) {
       print('Location: permission not granted');
       return null;
@@ -28,6 +29,15 @@ class LocationService {
     }
 
     // ดึงตำแหน่ง
+    return Geolocator.getCurrentPosition(
+      locationSettings: const LocationSettings(
+        accuracy: LocationAccuracy.high,
+      ),
+    );
+  }
+
+  Future<Position?> getCurrentLocationOnly() async {
+    if (!await Geolocator.isLocationServiceEnabled()) return null;
     return Geolocator.getCurrentPosition(
       locationSettings: const LocationSettings(
         accuracy: LocationAccuracy.high,
