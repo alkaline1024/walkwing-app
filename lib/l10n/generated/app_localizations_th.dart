@@ -407,6 +407,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get profile => 'โปรไฟล์';
 
   @override
+  String get joinHistory => 'ประวัติการเข้าร่วม';
+
+  @override
   String get addBadge => 'เพิ่มป้าย';
 
   @override

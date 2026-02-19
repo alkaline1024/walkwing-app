@@ -157,54 +157,6 @@ enum CampaignMissionPublicViewWithProgressStatus {
   const CampaignMissionPublicViewWithProgressStatus(this.value);
 }
 
-enum CampaignPublicViewCampaignType {
-  @JsonValue(null)
-  swaggerGeneratedUnknown(null),
-
-  @JsonValue('mission_walk')
-  missionWalk('mission_walk'),
-  @JsonValue('trip_walk')
-  tripWalk('trip_walk'),
-  @JsonValue('city_walk')
-  cityWalk('city_walk');
-
-  final String? value;
-
-  const CampaignPublicViewCampaignType(this.value);
-}
-
-enum CampaignPublicViewCompleteCondition {
-  @JsonValue(null)
-  swaggerGeneratedUnknown(null),
-
-  @JsonValue('all_missions')
-  allMissions('all_missions'),
-  @JsonValue('all_required_missions')
-  allRequiredMissions('all_required_missions'),
-  @JsonValue('minimum_completed_missions')
-  minimumCompletedMissions('minimum_completed_missions');
-
-  final String? value;
-
-  const CampaignPublicViewCompleteCondition(this.value);
-}
-
-enum CampaignPublicViewStatus {
-  @JsonValue(null)
-  swaggerGeneratedUnknown(null),
-
-  @JsonValue('draft')
-  draft('draft'),
-  @JsonValue('publish')
-  publish('publish'),
-  @JsonValue('disactive')
-  disactive('disactive');
-
-  final String? value;
-
-  const CampaignPublicViewStatus(this.value);
-}
-
 enum CampaignPublicViewWithMetaCampaignType {
   @JsonValue(null)
   swaggerGeneratedUnknown(null),

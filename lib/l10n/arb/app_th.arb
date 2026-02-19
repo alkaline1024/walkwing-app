@@ -540,6 +540,10 @@
   "@profile": {
     "description": "Profile page title"
   },
+  "joinHistory": "ประวัติการเข้าร่วม",
+  "@joinHistory": {
+    "description": "Profile page title"
+  },
   "addBadge": "เพิ่มป้าย",
   "@addBadge": {
     "description": "Add badge text"

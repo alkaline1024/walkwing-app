@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:get/get.dart';
 import 'package:uuid/uuid.dart';
 import 'package:walkwing/app/controllers/campaigns/campaign_detail_controller.dart';
@@ -87,14 +89,51 @@ class CampaignTicketsController extends GetxController {
   final paymentError = RxnString();
 
   Future<void> proceedToPayment() async {
+    final purchase = await _createPurchase();
+    if (purchase == null) {
+      return;
+    }
+
+    final status = await _purchaseRepository.getPurchaseStatus(
+        uctId: purchase.userCampaignTicketId);
+    switch (status) {
+      case Ok():
+        print('Purchase status: ${status.value}');
+      case Error():
+        // ignore แล้วไปต่อ
+        break;
+    }
+
+    final intent = await _createPaymentIntent(purchase.paymentTransactionId);
+    if (intent == null) {
+      return;
+    }
+
+    final isPaymentSuccessful = await _makePayment(
+      publishableKey: intent.publishableKey,
+      clientSecret: intent.clientSecret,
+      customerId: intent.customerId,
+      ephemeralKey: intent.ephemeralKeySecret,
+    );
+    if (!isPaymentSuccessful) {
+      return;
+    }
+
+    await _pollPurchaseStatus(purchase.userCampaignTicketId);
+  }
+
+  Future<CreatePurchaseResponse?> _createPurchase() async {
     if (selectedTicket.value == null) {
       Get.snackbar('Error', 'Please select at least one ticket');
-      return;
+      return null;
     }
     if (isLoadingProceedToPayment.value) {
-      return;
+      return null;
     }
+
     isLoadingProceedToPayment.value = true;
+    paymentError.value = null;
+
     final ticket = selectedTicket.value!;
     CreatePurchaseResponse? purchaseResponse;
     try {
@@ -107,7 +146,7 @@ class CampaignTicketsController extends GetxController {
       switch (result) {
         case Ok():
           purchaseResponse = result.value;
-          logger.d('Purchase created successfully: ${result.value}');
+          print('Purchase created successfully: ${result.value}');
         case Error():
           paymentError.value = result.error.toString();
           logger.e('Payment error: ${result.error}');
@@ -120,30 +159,133 @@ class CampaignTicketsController extends GetxController {
     }
 
     if (paymentError.value != null) {
+      print('Payment error: ${paymentError.value}');
       Get.snackbar('Payment Error', paymentError.value!);
-      return;
+      return null;
     }
 
     if (purchaseResponse == null) {
-      logger.e('Purchase response is null');
+      print('Purchase response is null without error');
       Get.snackbar('Payment Error', 'Failed to create purchase.');
-      return;
+      return null;
     }
 
-    isLoadingProceedToPayment.value = false;
+    return purchaseResponse;
 
-    await Get.toNamed(
-      AppRoutes.PAYMENT,
-      arguments: {
-        'campaign': campaign,
-        'ticket': ticket,
-        'purchase': purchaseResponse,
-        'subtotal': purchaseResponse.amount,
-        'point_discount': 0, // TODO: point discount
-        'carbon_point_discount': 0, // TODO: carbon point discount
-        'total': purchaseResponse.amount,
-      },
-    );
+    // await Get.toNamed(
+    //   AppRoutes.PAYMENT,
+    //   arguments: {
+    //     'campaign': campaign,
+    //     'ticket': ticket,
+    //     'purchase': purchaseResponse,
+    //     'subtotal': purchaseResponse.amount,
+    //     'point_discount': 0, // TODO: point discount
+    //     'carbon_point_discount': 0, // TODO: carbon point discount
+    //     'total': purchaseResponse.amount,
+    //   },
+    // );
+  }
+
+  Future<CreateStripePaymentIntentResponse?> _createPaymentIntent(
+      String transactionId) async {
+    print('Creating payment intent for transaction ID: $transactionId');
+    isLoadingProceedToPayment.value = true;
+    try {
+      final result =
+          await _purchaseRepository.createStripeIntent(txId: transactionId);
+      switch (result) {
+        case Ok():
+          print('Stripe intent created successfully: ${result.value}');
+          return result.value;
+        case Error():
+          print('Error creating Stripe intent: ${result.error}');
+          paymentError.value = result.error.toString();
+          logger.e('Payment error: ${result.error}');
+      }
+    } catch (e) {
+      paymentError.value = e.toString();
+      logger.e('Error processing payment', error: e);
+    } finally {
+      isLoadingProceedToPayment.value = false;
+    }
+  }
+
+  Future<bool> _makePayment({
+    required String publishableKey,
+    required String clientSecret,
+    required String customerId,
+    required String ephemeralKey,
+  }) async {
+    Stripe.publishableKey = publishableKey;
+    await Stripe.instance.applySettings();
+
+    try {
+      await Stripe.instance.initPaymentSheet(
+        paymentSheetParameters: SetupPaymentSheetParameters(
+          merchantDisplayName: 'WalkWing',
+          returnURL: 'walkwing://stripe-redirect',
+          paymentIntentClientSecret: clientSecret,
+          customerId: customerId,
+          customerEphemeralKeySecret: ephemeralKey,
+          style: ThemeMode.dark,
+        ),
+      );
+
+      await Stripe.instance.presentPaymentSheet();
+
+      return true;
+    } on StripeException catch (e) {
+      if (e.error.code == FailureCode.Canceled) {
+        // user กดปิด sheet
+      } else {
+        print('Stripe error: ${e.error.code} - ${e.error.message}');
+      }
+      paymentError.value = e.error.message;
+    } catch (e) {
+      paymentError.value = e.toString();
+      print('Error initializing payment sheet: $e');
+    }
+    return false;
+  }
+
+  Future<void> _pollPurchaseStatus(String uctId) async {
+    const maxAttempts = 10;
+    const delay = Duration(seconds: 2);
+
+    for (int i = 0; i < maxAttempts; i++) {
+      final result = await _purchaseRepository.getPurchaseStatus(uctId: uctId);
+
+      switch (result) {
+        case Ok():
+          final status = result.value;
+          print('Purchase status: $status');
+
+          if (status.ticketStatus ==
+              PurchaseStatusResponseTicketStatus.active) {
+            Get.toNamed(AppRoutes.BOOKING_SUCCESS, arguments: {
+              'campaign': campaign,
+              'ticket': selectedTicket.value,
+              'purchaseStatus': status,
+            });
+            return;
+          }
+
+          if (status.paymentStatus ==
+              PurchaseStatusResponsePaymentStatus.failed) {
+            Get.snackbar('Payment Failed', 'Payment was not successful');
+            return;
+          }
+
+        case Error():
+          print('Error fetching purchase status: ${result.error}');
+          // ignore แล้ว retry
+          break;
+      }
+
+      await Future.delayed(delay);
+    }
+
+    Get.snackbar('Processing', 'Payment is still being confirmed');
   }
 
   @override

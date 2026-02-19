@@ -86,6 +86,15 @@ class _MenuModalState extends State<MenuModal> {
                 ),
                 _buildOption(
                   context: context,
+                  icon: LucideIcons.history,
+                  title: l10n.joinHistory,
+                  onTap: () {
+                    Get.back();
+                    controller.navigateToJoinHistory();
+                  },
+                ),
+                _buildOption(
+                  context: context,
                   icon: LucideIcons.coins,
                   title: l10n.coinAndStatsHistory,
                   onTap: () {

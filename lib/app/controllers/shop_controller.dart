@@ -1,20 +1,24 @@
 import 'package:get/get.dart';
 import 'package:walkwing/app/data/models/shop_models.dart';
+import 'package:walkwing/app/data/repositories/banner_repository.dart';
 import 'package:walkwing/app/data/repositories/shop_repository.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.enums.swagger.dart'
     as enums;
+import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/api_url_helper.dart';
-import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 import 'package:walkwing/app/utils/logger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
 class ShopController extends GetxController {
   ShopController({
     required ShopRepository shopRepository,
-  }) : _shopRepository = shopRepository;
+    required BannerRepository bannerRepository,
+  })  : _shopRepository = shopRepository,
+        _bannerRepository = bannerRepository;
 
   final ShopRepository _shopRepository;
+  final BannerRepository _bannerRepository;
 
   // Reactive state
   final RxBool _isLoading = false.obs;
@@ -26,6 +30,10 @@ class ShopController extends GetxController {
       <enums.ShopPublicViewCategories>[].obs;
   final RxList<ShopModel> _shops = <ShopModel>[].obs;
 
+  // Banner state
+  final RxList<Banner> banners = <Banner>[].obs;
+  final RxBool bannersLoading = false.obs;
+
   @override
   void onInit() {
     super.onInit();
@@ -34,10 +42,24 @@ class ShopController extends GetxController {
 
   Future<void> _loadInitialData() async {
     _isLoading.value = true;
-    // Load shops
-    await loadShops();
-    // Load categories
+    await Future.wait([
+      loadShops(),
+      _fetchBanners(),
+    ]);
     _categories.value = _shopRepository.getCategories(_shops);
+  }
+
+  Future<void> _fetchBanners() async {
+    bannersLoading.value = true;
+    final result = await _bannerRepository.getBanners();
+    switch (result) {
+      case Ok<List<Banner>>():
+        banners.value = result.value;
+      case Error<List<Banner>>():
+        logger.e('Failed to fetch banners', error: result.error);
+        banners.clear();
+    }
+    bannersLoading.value = false;
   }
 
   Future<void> loadShops() async {

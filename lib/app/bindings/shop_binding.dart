@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/shop_controller.dart';
 import 'package:walkwing/app/controllers/shop_item_detail_controller.dart';
 import 'package:walkwing/app/controllers/shop_items_controller.dart';
+import 'package:walkwing/app/data/repositories/banner_repository.dart';
 import 'package:walkwing/app/data/repositories/shop_repository.dart';
 import 'package:walkwing/app/data/repositories/wallet_repository.dart';
 import 'package:walkwing/app/data/services/api/api_client.dart';
@@ -17,10 +18,16 @@ class ShopBinding extends Bindings {
       ..lazyPut<WalletRepository>(
         () => WalletRepository(apiClient: Get.find<ApiClient>()),
       )
+      ..lazyPut<BannerRepository>(
+        () => BannerRepository(apiClient: Get.find<ApiClient>()),
+      )
 
       // Register controllers
       ..lazyPut<ShopController>(
-        () => ShopController(shopRepository: Get.find<ShopRepository>()),
+        () => ShopController(
+          shopRepository: Get.find<ShopRepository>(),
+          bannerRepository: Get.find<BannerRepository>(),
+        ),
       )
       ..lazyPut<ShopItemsController>(
         () => ShopItemsController(

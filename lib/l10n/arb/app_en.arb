@@ -532,6 +532,10 @@
   "@profile": {
     "description": "Profile page title"
   },
+  "joinHistory": "Join History",
+  "@joinHistory": {
+    "description": "Profile page title"
+  },
   "addBadge": "Add Badge",
   "@addBadge": {
     "description": "Add badge text"

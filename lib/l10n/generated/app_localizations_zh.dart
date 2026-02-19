@@ -404,6 +404,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get profile => '个人资料';
 
   @override
+  String get joinHistory => '参与历史';
+
+  @override
   String get addBadge => '添加徽章';
 
   @override

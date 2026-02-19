@@ -40,7 +40,7 @@ class CampaignController extends GetxController {
   void decrement() => count.value--;
 
   void navigateToCampaignDetail(CampaignModel campaign) {
-    Get.toNamed(AppRoutes.CAMPAIGN_DETAIL, arguments: campaign);
+    Get.toNamed(AppRoutes.CAMPAIGN_DETAIL, arguments: campaign.id);
   }
 
   final provinceOptions = RxList<ProvinceOption>([]);

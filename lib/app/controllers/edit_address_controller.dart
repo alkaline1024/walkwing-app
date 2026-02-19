@@ -263,7 +263,7 @@ class EditAddressController extends GetxController {
         username: user.username as String,
         firstName: user.firstName as String? ?? 'Name',
         lastName: user.lastName as String? ?? 'Surname',
-        email: user.email,
+        email: user.email as String,
         phone: user.phone as String? ?? '0000000000',
         countryCode: user.countryCode as String? ?? '+66',
         gender: user.gender as String? ?? 'other',

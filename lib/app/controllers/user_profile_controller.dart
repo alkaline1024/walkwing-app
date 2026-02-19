@@ -334,6 +334,10 @@ class UserProfileController extends GetxController {
     Get.toNamed(AppRoutes.PROFILE);
   }
 
+  void navigateToJoinHistory() {
+    Get.toNamed(AppRoutes.HISTORY);
+  }
+
   void navigateToHistory() {
     Get.toNamed(AppRoutes.COIN_HISTORY);
   }

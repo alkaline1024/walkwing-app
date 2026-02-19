@@ -700,62 +700,6 @@ Map<String, dynamic> _$CampaignMissionPublicViewWithProgressToJson(
       'answer': instance.answer,
     };
 
-CampaignPublicView _$CampaignPublicViewFromJson(Map<String, dynamic> json) =>
-    CampaignPublicView(
-      name: json['name'] as Object,
-      description: json['description'] as Object,
-      campaignType:
-          campaignPublicViewCampaignTypeFromJson(json['campaign_type']),
-      location: Location.fromJson(json['location'] as Map<String, dynamic>),
-      registrationStartedDate:
-          DateTime.parse(json['registration_started_date'] as String),
-      registrationEndedDate:
-          DateTime.parse(json['registration_ended_date'] as String),
-      campaignStartedDate:
-          DateTime.parse(json['campaign_started_date'] as String),
-      campaignEndedDate: DateTime.parse(json['campaign_ended_date'] as String),
-      maximumParticipants: (json['maximum_participants'] as num).toInt(),
-      completeCondition: campaignPublicViewCompleteConditionFromJson(
-          json['complete_condition']),
-      minimumCompletedMissions: json['minimum_completed_missions'],
-      campaignRewards: (json['campaign_rewards'] as List<dynamic>?)
-              ?.map((e) =>
-                  CampaignRewardPublicView.fromJson(e as Map<String, dynamic>))
-              .toList() ??
-          [],
-      status: campaignPublicViewStatusFromJson(json['status']),
-      id: json['id'] as String,
-      createdDate: DateTime.parse(json['created_date'] as String),
-      updatedDate: DateTime.parse(json['updated_date'] as String),
-      campaignStatus: json['campaign_status'],
-    );
-
-Map<String, dynamic> _$CampaignPublicViewToJson(CampaignPublicView instance) =>
-    <String, dynamic>{
-      'name': instance.name,
-      'description': instance.description,
-      'campaign_type':
-          campaignPublicViewCampaignTypeToJson(instance.campaignType),
-      'location': instance.location.toJson(),
-      'registration_started_date':
-          instance.registrationStartedDate.toIso8601String(),
-      'registration_ended_date':
-          instance.registrationEndedDate.toIso8601String(),
-      'campaign_started_date': instance.campaignStartedDate.toIso8601String(),
-      'campaign_ended_date': instance.campaignEndedDate.toIso8601String(),
-      'maximum_participants': instance.maximumParticipants,
-      'complete_condition':
-          campaignPublicViewCompleteConditionToJson(instance.completeCondition),
-      'minimum_completed_missions': instance.minimumCompletedMissions,
-      'campaign_rewards':
-          instance.campaignRewards?.map((e) => e.toJson()).toList(),
-      'status': campaignPublicViewStatusToJson(instance.status),
-      'id': instance.id,
-      'created_date': instance.createdDate.toIso8601String(),
-      'updated_date': instance.updatedDate.toIso8601String(),
-      'campaign_status': instance.campaignStatus,
-    };
-
 CampaignPublicViewWithMeta _$CampaignPublicViewWithMetaFromJson(
         Map<String, dynamic> json) =>
     CampaignPublicViewWithMeta(
@@ -3246,7 +3190,7 @@ User _$UserFromJson(Map<String, dynamic> json) => User(
       address: json['address'],
       phone: json['phone'],
       countryCode: json['country_code'],
-      email: json['email'] as String,
+      email: json['email'],
       gender: json['gender'],
       birthdate: json['birthdate'],
       wallet: json['wallet'] as String,
@@ -3477,7 +3421,7 @@ UserProfile _$UserProfileFromJson(Map<String, dynamic> json) => UserProfile(
       address: json['address'],
       phone: json['phone'],
       countryCode: json['country_code'],
-      email: json['email'] as String,
+      email: json['email'],
       gender: json['gender'],
       birthdate: json['birthdate'],
       wallet: json['wallet'] as String,

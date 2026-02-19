@@ -36,7 +36,35 @@ class CampaignPurchaseRepository {
     if (res.isSuccessful && res.body != null) {
       return Result.ok(res.body!);
     } else {
-      return Result.error(Exception('Failed to create stripe intent: ${res.error}'));
+      return Result.error(
+          Exception('Failed to create stripe intent: ${res.error}'));
+    }
+  }
+
+  Future<Result<PurchaseStatusResponse>> getPurchaseStatus({
+    required String uctId,
+  }) async {
+    final res = await _api.apiV1CampaignsPurchasesUserCampaignTicketIdGet(
+      userCampaignTicketId: uctId,
+    );
+    if (res.isSuccessful && res.body != null) {
+      return Result.ok(res.body!);
+    } else {
+      return Result.error(
+          Exception('Failed to get purchase status: ${res.error}'));
+    }
+  }
+
+  Future<Result<bool>> cancelPurchase({
+    required String uctId,
+  }) async {
+    final res =
+        await _api.apiV1CampaignsPurchasesUserCampaignTicketIdCancelPost(
+            userCampaignTicketId: uctId);
+    if (res.isSuccessful) {
+      return Result.ok(true);
+    } else {
+      return Result.error(Exception('Failed to cancel purchase: ${res.error}'));
     }
   }
 }

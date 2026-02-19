@@ -34,6 +34,7 @@
 			<string>Editor</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
+				<string>walkwing</string>
 				<string>$(URL_SCHEME)</string>
 			</array>
 		</dict>

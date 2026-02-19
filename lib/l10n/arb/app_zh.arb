@@ -544,6 +544,10 @@
   "@profile": {
     "description": "Profile page title"
   },
+  "joinHistory": "参与历史",
+  "@joinHistory": {
+    "description": "Profile page title"
+  },
   "addBadge": "添加徽章",
   "@addBadge": {
     "description": "Add badge text"
