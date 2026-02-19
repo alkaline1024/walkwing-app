@@ -84,6 +84,21 @@ class ScanQrMissionController extends GetxController {
     }
   }
 
+  Future<void> checkLocationPermission() async {
+    try {
+      final status = await _locationService.checkLocationPermission();
+      print('Current location permission status: $status');
+      if (status.isGranted) {
+        locationPermissionGranted.value = true;
+      } else {
+        locationPermissionGranted.value = false;
+      }
+    } catch (e) {
+      print('Error checking location permission: $e');
+      locationPermissionGranted.value = false;
+    }
+  }
+
   Future<void> requestLocationPermission() async {
     isRequestingLocation.value = true;
     try {
@@ -106,6 +121,7 @@ class ScanQrMissionController extends GetxController {
   void onInit() {
     super.onInit();
     loadData();
+    checkLocationPermission();
   }
 
   @override

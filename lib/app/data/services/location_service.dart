@@ -9,12 +9,22 @@ class LocationService {
 
   Future<PermissionStatus> requestLocationPermission() async {
     final status = await Permission.locationWhenInUse.request();
+    if (status.isGranted) {
+      print('Location permission granted');
+    } else if (status.isDenied) {
+      print('Location permission denied');
+    } else if (status.isPermanentlyDenied) {
+      print(
+          'Location permission permanently denied: open app settings to grant permission');
+      openAppSettings();
+    }
     return status;
   }
 
   Future<Position?> requestAndGetLocation() async {
     // ขอ permission
     final status = await requestLocationPermission();
+
     print('Location permission status: $status');
     if (!status.isGranted) {
       print('Location: permission not granted');
