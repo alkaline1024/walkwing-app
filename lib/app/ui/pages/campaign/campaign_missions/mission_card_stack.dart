@@ -368,6 +368,7 @@ class _MissionCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(22, 22, 22, 18),
               child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // top chips row
@@ -377,7 +378,9 @@ class _MissionCard extends StatelessWidget {
                         icon: _isQr
                             ? LucideIcons.qrCode
                             : LucideIcons.messageCircleQuestionMark,
-                        text: _isQr ? l10n.missionTypeScanQr : l10n.missionTypeQuestion,
+                        text: _isQr
+                            ? l10n.missionTypeScanQr
+                            : l10n.missionTypeQuestion,
                         tone: _isQr ? _ChipTone.blue : _ChipTone.purple,
                       ),
                       const Spacer(),
@@ -399,70 +402,76 @@ class _MissionCard extends StatelessWidget {
                     ],
                   ),
 
-                  const SizedBox(height: 86),
-
                   // title
-                  Text(
-                    mission.name.getLocalizedName(),
-                    style: const TextStyle(
-                      height: 1.07,
-                      fontSize: 36,
-                      fontWeight: FontWeight.w800,
-                      color: Colors.white,
-                      letterSpacing: -0.6,
-                    ),
-                  ),
-
-                  const SizedBox(height: 16),
-
-                  // description
-                  Text(
-                    mission.description.getLocalizedName(),
-                    style: TextStyle(
-                      height: 1.5,
-                      fontSize: 15.5,
-                      fontWeight: FontWeight.w400,
-                      color: Colors.white.withOpacity(0.64),
-                    ),
-                  ),
-
-                  const Spacer(),
-                  // // bottom panel (location for qr)
-                  if (_isQr && mission.qrLocation != null) ...[
-                    _LocationPanel(location: mission.qrLocation!.location),
-                    const SizedBox(height: 14),
-                  ],
-
-                  // input + button (for question)
-                  if (_isQuestion) ...[
-                    _AnswerInput(
-                      controller: answerController,
-                      onChanged: onAnswerChanged,
-                      answer: mission.apiModel.answer as String?,
-                    ),
-                    const SizedBox(height: 14),
-                  ],
-
-                  // action button
-                  MissionButton(
-                    type: mission.missionType,
-                    onPressed: _isCompleted ? null : onSubmit,
-                    completed: _isCompleted,
-                  ),
-
-                  const SizedBox(height: 12),
-
-                  // footer
-                  Center(
-                    child: Text(
-                      footerText,
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.white.withOpacity(0.28),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        mission.name.getLocalizedName(),
+                        style: const TextStyle(
+                          height: 1.07,
+                          fontSize: 36,
+                          fontWeight: FontWeight.w800,
+                          color: Colors.white,
+                          letterSpacing: -0.6,
+                        ),
                       ),
-                    ),
+
+                      const SizedBox(height: 16),
+
+                      // description
+                      Text(
+                        mission.description.getLocalizedName(),
+                        style: TextStyle(
+                          height: 1.5,
+                          fontSize: 15.5,
+                          fontWeight: FontWeight.w400,
+                          color: Colors.white.withOpacity(0.64),
+                        ),
+                      ),
+                    ],
                   ),
+
+                  Column(
+                    children: [
+                      // // bottom panel (location for qr)
+                      if (_isQr && mission.qrLocation != null) ...[
+                        _LocationPanel(location: mission.qrLocation!.location),
+                        const SizedBox(height: 14),
+                      ],
+
+                      // input + button (for question)
+                      if (_isQuestion) ...[
+                        _AnswerInput(
+                          controller: answerController,
+                          onChanged: onAnswerChanged,
+                          answer: mission.apiModel.answer as String?,
+                        ),
+                        const SizedBox(height: 14),
+                      ],
+
+                      // action button
+                      MissionButton(
+                        type: mission.missionType,
+                        onPressed: _isCompleted ? null : onSubmit,
+                        completed: _isCompleted,
+                      ),
+
+                      const SizedBox(height: 12),
+
+                      // footer
+                      Center(
+                        child: Text(
+                          footerText,
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.white.withOpacity(0.28),
+                          ),
+                        ),
+                      ),
+                    ],
+                  )
                 ],
               ),
             ),

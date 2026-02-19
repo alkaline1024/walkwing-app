@@ -162,9 +162,14 @@ class ScanQrMissionPage extends GetView<ScanQrMissionController> {
                   ],
                   SizedBox(height: 24),
                   Obx(() {
+                    if (controller.locationPermissionGranted.value != true) {
+                      return SizedBox.shrink();
+                    }
                     final scanning = controller.isScanning.value;
                     return PrimaryButton(
-                      label: scanning ? context.l10n.stopScanning : context.l10n.startScanning,
+                      label: scanning
+                          ? context.l10n.stopScanning
+                          : context.l10n.startScanning,
                       icon: LucideIcons.camera,
                       onTap: () async {
                         if (scanning) {
