@@ -77,7 +77,6 @@ class HomePage extends GetView<HomeController> {
                     ),
                     leadingWidth: 76,
                     title: Obx(() {
-                      final name = controller.username.value;
                       final userId = controller.currentUserId.value;
                       return Row(
                         children: [
@@ -98,22 +97,29 @@ class HomePage extends GetView<HomeController> {
                               ),
                             ),
                           const SizedBox(width: 12),
-                          Expanded(
-                            child: Text(
-                              name,
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 18,
-                              ),
-                              overflow: TextOverflow.ellipsis,
-                              maxLines: 1,
-                            ),
-                          ),
                         ],
                       );
                     }),
                     actions: [
+                      // Backpack Button
+                      GestureDetector(
+                        onTap: () {
+                          Get.toNamed(AppRoutes.BACKPACK);
+                        },
+                        child: Container(
+                          width: 44,
+                          height: 44,
+                          margin: const EdgeInsets.only(right: 12),
+                          clipBehavior: Clip.none,
+                          decoration: BoxDecoration(
+                            color: colorScheme.surfaceContainer,
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(color: Colors.white12),
+                          ),
+                          child: Icon(LucideIcons.backpack,
+                              size: 22, color: colorScheme.primary),
+                        ),
+                      ),
                       // Ticket Button
                       GestureDetector(
                         onTap: () {
