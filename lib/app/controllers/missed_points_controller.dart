@@ -42,108 +42,111 @@ class MissedPointsController extends GetxController {
   /// is used to indicate loading state.
   Future<void> fetchMissedDays() async {
     isLoading.value = true;
-    final now = DateTime.now();
-    final days = <StepTransactions>[];
-    final healthTrackerId = _userRepository.user?.healthTracker ?? '';
+    try {
+      final now = DateTime.now();
+      final days = <StepTransactions>[];
+      final healthTrackerId = _userRepository.user?.healthTracker ?? '';
 
-    for (var i = 1; i <= 3; i++) {
-      final day = now.subtract(Duration(days: i));
-      final start = DateTime(day.year, day.month, day.day);
-      final end = start
-          .add(const Duration(days: 1))
-          .subtract(const Duration(milliseconds: 1));
+      for (var i = 1; i <= 3; i++) {
+        final day = now.subtract(Duration(days: i));
+        final start = DateTime(day.year, day.month, day.day);
+        final end = start
+            .add(const Duration(days: 1))
+            .subtract(const Duration(milliseconds: 1));
 
-      final claimedTransaction =
-          _getStorageService.hasClaimedTransaction(start, end);
-      if (claimedTransaction == true) {
-        days.add(
-          StepTransactions(
-            date: start,
-            steps: 0,
-            unclaimedSteps: 0,
-            canClaim: false,
-            claimed: true,
-            points: 0,
-            carbonPoints: 0.0,
-          ),
+        final claimedTransaction =
+            _getStorageService.hasClaimedTransaction(start, end);
+        if (claimedTransaction == true) {
+          days.add(
+            StepTransactions(
+              date: start,
+              steps: 0,
+              unclaimedSteps: 0,
+              canClaim: false,
+              claimed: true,
+              points: 0,
+              carbonPoints: 0.0,
+            ),
+          );
+          continue;
+        }
+
+        final healthStepsResult = await _fetchStepsForDate(start, end);
+        final healthSteps = switch (healthStepsResult) {
+          Ok<int>() => healthStepsResult.value,
+          Error<int>() => 0,
+        };
+
+        // If no steps were walked, mark as not claimable.
+        if (healthSteps <= 0) {
+          days.add(
+            StepTransactions(
+              date: start,
+              steps: healthSteps,
+              unclaimedSteps: 0,
+              canClaim: false,
+              claimed: false,
+              points: 0,
+              carbonPoints: 0.0,
+            ),
+          );
+          continue;
+        }
+
+        final claimedStepsResult = await _fetchClaimedStepsForDate(
+          healthTrackerId: healthTrackerId,
+          start: start,
+          end: end,
         );
-        continue;
-      }
+        final claimedSteps = switch (claimedStepsResult) {
+          Ok<int>() => claimedStepsResult.value,
+          Error<int>() => 0,
+        };
 
-      final healthStepsResult = await _fetchStepsForDate(start, end);
-      final healthSteps = switch (healthStepsResult) {
-        Ok<int>() => healthStepsResult.value,
-        Error<int>() => 0,
-      };
+        final unclaimedSteps = healthSteps - claimedSteps;
+        // divide by 2 for missed days (50% reduction)
+        final unclaimedPoints =
+            WalkwingCalculator.calculateWWPoints(unclaimedSteps) ~/ 2;
+        // Calculate carbon points with 50% reduction for backdated claims
+        final unclaimedCarbonPoints =
+            WalkwingCalculator.calculateCarbonPointsFromSteps(unclaimedSteps) / 2;
+        final canClaim = unclaimedPoints > 0;
+        final claimed = unclaimedPoints <= 0;
+        var points = 0;
+        var carbonPoints = 0.0;
+        if (canClaim) {
+          points = unclaimedPoints;
+          carbonPoints = unclaimedCarbonPoints;
+        } else {
+          points = WalkwingCalculator.calculateWWPoints(healthSteps) ~/ 2;
+          carbonPoints =
+              WalkwingCalculator.calculateCarbonPointsFromSteps(healthSteps) / 2;
+        }
+        logger.d('Day start: ${DateFormat('yyyy-MM-dd').format(start)} '
+            ', end: ${DateFormat('yyyy-MM-dd').format(end)} '
+            'health=$healthSteps, claimedSteps=$claimedSteps, '
+            'unclaimedPoints=$unclaimedPoints, '
+            'unclaimedCarbonPoints=$unclaimedCarbonPoints, '
+            'unclaimedSteps=$unclaimedSteps, '
+            'canClaim=$canClaim, claimed=$claimed');
 
-      // If no steps were walked, mark as not claimable.
-      if (healthSteps <= 0) {
         days.add(
           StepTransactions(
             date: start,
             steps: healthSteps,
-            unclaimedSteps: 0,
-            canClaim: false,
-            claimed: false,
-            points: 0,
-            carbonPoints: 0.0,
+            unclaimedSteps: unclaimedSteps,
+            canClaim: canClaim,
+            claimed: claimed,
+            points: points,
+            carbonPoints: carbonPoints,
           ),
         );
-        continue;
       }
 
-      final claimedStepsResult = await _fetchClaimedStepsForDate(
-        healthTrackerId: healthTrackerId,
-        start: start,
-        end: end,
-      );
-      final claimedSteps = switch (claimedStepsResult) {
-        Ok<int>() => claimedStepsResult.value,
-        Error<int>() => 0,
-      };
-
-      final unclaimedSteps = healthSteps - claimedSteps;
-      // divide by 2 for missed days (50% reduction)
-      final unclaimedPoints =
-          WalkwingCalculator.calculateWWPoints(unclaimedSteps) ~/ 2;
-      // Calculate carbon points with 50% reduction for backdated claims
-      final unclaimedCarbonPoints =
-          WalkwingCalculator.calculateCarbonPointsFromSteps(unclaimedSteps) / 2;
-      final canClaim = unclaimedPoints > 0;
-      final claimed = unclaimedPoints <= 0;
-      var points = 0;
-      var carbonPoints = 0.0;
-      if (canClaim) {
-        points = unclaimedPoints;
-        carbonPoints = unclaimedCarbonPoints;
-      } else {
-        points = WalkwingCalculator.calculateWWPoints(healthSteps) ~/ 2;
-        carbonPoints =
-            WalkwingCalculator.calculateCarbonPointsFromSteps(healthSteps) / 2;
-      }
-      logger.d('Day start: ${DateFormat('yyyy-MM-dd').format(start)} '
-          ', end: ${DateFormat('yyyy-MM-dd').format(end)} '
-          'health=$healthSteps, claimedSteps=$claimedSteps, '
-          'unclaimedPoints=$unclaimedPoints, '
-          'unclaimedCarbonPoints=$unclaimedCarbonPoints, '
-          'unclaimedSteps=$unclaimedSteps, '
-          'canClaim=$canClaim, claimed=$claimed');
-
-      days.add(
-        StepTransactions(
-          date: start,
-          steps: healthSteps,
-          unclaimedSteps: unclaimedSteps,
-          canClaim: canClaim,
-          claimed: claimed,
-          points: points,
-          carbonPoints: carbonPoints,
-        ),
-      );
+      missedDays.value = days;
+    } finally {
+      isLoading.value = false;
     }
-
-    missedDays.value = days;
-    isLoading.value = false;
   }
 
   /// Fetch steps for a specific date from health app
