@@ -1018,18 +1018,29 @@ class HomePage extends GetView<HomeController> {
 
   // Claim Points
   Future<void> _claimPoints(BuildContext context, AppLocalizations l10n) async {
+    final navigator = Navigator.of(context);
     unawaited(
-      Get.dialog(
-        const Center(child: CircularProgressIndicator()),
+      showDialog(
+        context: context,
         barrierDismissible: false,
+        builder: (context) => const Center(child: CircularProgressIndicator()),
       ),
     );
 
-    final result = await controller.claimTodayPoints();
-    logger.t(result);
+    Result<int> result;
+    try {
+      result = await controller.claimTodayPoints();
+      logger.t(result);
+    } catch (e) {
+      logger.e('Error claiming points: $e');
+      result = Result.error(Exception(e.toString()));
+    } finally {
+      if (navigator.canPop()) {
+        navigator.pop();
+      }
+    }
 
     if (!context.mounted) return;
-    Get.back();
 
     if (result is Ok<int>) {
       await Get.defaultDialog(
