@@ -394,8 +394,7 @@ class HomePage extends GetView<HomeController> {
                                                       child: SubmitButton(
                                                         title: l10n.claim,
                                                         onPressed: () =>
-                                                            _claimPoints(
-                                                                context, l10n),
+                                                            _claimPoints(context, l10n),
                                                       ),
                                                     ),
                                                     const SizedBox(height: 12),
@@ -1024,12 +1023,14 @@ class HomePage extends GetView<HomeController> {
 
   // Claim Points
   Future<void> _claimPoints(BuildContext context, AppLocalizations l10n) async {
-    final navigator = Navigator.of(context);
+    // Show full screen loading
     unawaited(
-      showDialog(
-        context: context,
+      Get.dialog(
+        const PopScope(
+          canPop: false,
+          child: Center(child: CircularProgressIndicator()),
+        ),
         barrierDismissible: false,
-        builder: (context) => const Center(child: CircularProgressIndicator()),
       ),
     );
 
@@ -1041,8 +1042,8 @@ class HomePage extends GetView<HomeController> {
       logger.e('Error claiming points: $e');
       result = Result.error(Exception(e.toString()));
     } finally {
-      if (navigator.canPop()) {
-        navigator.pop();
+      if (Get.isDialogOpen == true) {
+        Navigator.of(context, rootNavigator: true).pop();
       }
     }
 
@@ -1080,10 +1081,19 @@ class HomePage extends GetView<HomeController> {
         ),
       );
     } else if (result is Error<int>) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(result.error.toString()),
-          backgroundColor: Theme.of(context).colorScheme.error,
+      await Get.defaultDialog(
+        title: l10n.error,
+        barrierDismissible: false,
+        backgroundColor: Theme.of(context).colorScheme.surface,
+        contentPadding: const EdgeInsets.all(16),
+        content: Text(
+          result.error.toString().replaceFirst('Exception: ', ''),
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontSize: 16),
+        ),
+        confirm: SubmitButton(
+          title: l10n.close,
+          onPressed: () => Get.back(),
         ),
       );
     }
