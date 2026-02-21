@@ -1401,4 +1401,16 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get expired => 'สิ้นสุดแล้ว';
+
+  @override
+  String get totalWalkWingCoins => 'เหรียญ WalkWing สะสม';
+
+  @override
+  String get totalCarbonCoins => 'เหรียญ Carbon สะสม';
+
+  @override
+  String get todayCaloriesBurned => 'เผาผลาญแคลอรี่วันนี้';
+
+  @override
+  String get todayCarbonReduction => 'ลดคาร์บอนวันนี้';
 }

@@ -1377,4 +1377,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get expired => '已结束';
+
+  @override
+  String get totalWalkWingCoins => '累计 WalkWing 硬币';
+
+  @override
+  String get totalCarbonCoins => '累计 Carbon 硬币';
+
+  @override
+  String get todayCaloriesBurned => '今日燃烧卡路里';
+
+  @override
+  String get todayCarbonReduction => '今日减少碳排放';
 }

@@ -1518,5 +1518,9 @@
   "backToLogin": "กลับไปที่การเข้าสู่ระบบ",
   "upcoming": "เร็วๆ นี้",
   "inProgress": "กำลังดำเนินการ",
-  "expired": "สิ้นสุดแล้ว"
+  "expired": "สิ้นสุดแล้ว",
+  "totalWalkWingCoins": "เหรียญ WalkWing สะสม",
+  "totalCarbonCoins": "เหรียญ Carbon สะสม",
+  "todayCaloriesBurned": "เผาผลาญแคลอรี่วันนี้",
+  "todayCarbonReduction": "ลดคาร์บอนวันนี้"
 }
