@@ -330,6 +330,9 @@ class CoinHistoryPage extends GetView<CoinHistoryController> {
       ),
     );
 
+    // Save values before claim resets them
+    final claimedSteps = day.unclaimedSteps;
+
     Result<void> result;
     try {
       // Claim the points
@@ -373,6 +376,12 @@ class CoinHistoryPage extends GetView<CoinHistoryController> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(l10n.congratulations, style: const TextStyle(fontSize: 16)),
+          const SizedBox(height: 4),
+          Text(
+            '${l10n.claim} ${NumberFormat('#,###').format(claimedSteps)} ${l10n.steps}',
+            style: const TextStyle(fontSize: 16),
+          ),
+          const SizedBox(height: 4),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
