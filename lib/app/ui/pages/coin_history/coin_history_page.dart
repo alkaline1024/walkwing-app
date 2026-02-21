@@ -340,7 +340,7 @@ class CoinHistoryPage extends GetView<CoinHistoryController> {
     } finally {
       // Always close the loading dialog
       if (Get.isDialogOpen == true) {
-        Navigator.of(context, rootNavigator: true).pop();
+        Get.back();
       }
     }
 
