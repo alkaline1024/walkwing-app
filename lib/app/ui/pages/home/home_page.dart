@@ -101,25 +101,6 @@ class HomePage extends GetView<HomeController> {
                       );
                     }),
                     actions: [
-                      // Backpack Button
-                      GestureDetector(
-                        onTap: () {
-                          Get.toNamed(AppRoutes.BACKPACK);
-                        },
-                        child: Container(
-                          width: 44,
-                          height: 44,
-                          margin: const EdgeInsets.only(right: 12),
-                          clipBehavior: Clip.none,
-                          decoration: BoxDecoration(
-                            color: colorScheme.surfaceContainer,
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: Colors.white12),
-                          ),
-                          child: Icon(LucideIcons.backpack,
-                              size: 22, color: colorScheme.primary),
-                        ),
-                      ),
                       // Ticket Button
                       GestureDetector(
                         onTap: () {
@@ -165,6 +146,25 @@ class HomePage extends GetView<HomeController> {
                               ),
                             ],
                           ),
+                        ),
+                      ),
+                      // Backpack Button
+                      GestureDetector(
+                        onTap: () {
+                          Get.toNamed(AppRoutes.BACKPACK);
+                        },
+                        child: Container(
+                          width: 44,
+                          height: 44,
+                          margin: const EdgeInsets.only(right: 12),
+                          clipBehavior: Clip.none,
+                          decoration: BoxDecoration(
+                            color: colorScheme.surfaceContainer,
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(color: Colors.white12),
+                          ),
+                          child: Icon(LucideIcons.backpack,
+                              size: 22, color: colorScheme.primary),
                         ),
                       ),
                       // Notification Button
