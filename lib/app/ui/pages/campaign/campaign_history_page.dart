@@ -19,7 +19,7 @@ class CampaignHistoryPage extends GetView<CampaignController> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return MainLayout(
-      title: l10n.campaigns,
+      title: "My Activities",
       child: Column(
         children: [
           Expanded(

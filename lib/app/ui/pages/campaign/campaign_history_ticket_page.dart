@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/campaigns/campaign_history_ticket_controller.dart';
 import 'package:walkwing/app/data/models/campaign_models.dart';
+import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/utils/date_utils.dart';
 
 class CampaignHistoryTicketPage
@@ -13,11 +14,9 @@ class CampaignHistoryTicketPage
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Ticket Detail'),
-      ),
-      body: Obx(
+    return MainLayout(
+      title: 'Ticket Details',
+      child: Obx(
         () {
           if (controller.isLoading.value &&
               controller.ticketStatus.value == null) {
@@ -78,24 +77,24 @@ class CampaignHistoryTicketPage
                           Expanded(
                             child: _StatusChip(
                               label: 'Payment: ${controller.paymentStatusText}',
-                              color: theme.colorScheme.tertiary,
+                              color: theme.colorScheme.primary,
                             ),
                           ),
                         ],
                       ),
-                      if (controller.errorMessage.value != null) ...[
-                        const SizedBox(height: 10),
-                        Text(
-                          '${controller.errorMessage.value}',
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: theme.colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-                      ],
                     ],
                   ),
                 ),
+                if (controller.errorMessage.value != null) ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    '${controller.errorMessage.value}',
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 20),
               ],
             ),
