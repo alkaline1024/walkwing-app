@@ -12,6 +12,7 @@ import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 import 'package:walkwing/app/ui/widgets/campaigns/campaign_type_label.dart';
 import 'package:walkwing/app/ui/widgets/carousel.dart';
+import 'package:walkwing/app/ui/widgets/searchable_dropdown_form_field.dart';
 import 'package:walkwing/app/utils/api_url_helper.dart';
 import 'package:walkwing/app/utils/date_utils.dart';
 import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
@@ -355,35 +356,21 @@ class _RenderProvinceSelector extends StatelessWidget {
           );
     return Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: DropdownButtonFormField<ProvinceOption>(
+        child: SearchableDropdownFormField<ProvinceOption>(
           value: selectedProvince,
-          hint: Text(l10n.selectLocation),
-          items: provinces
-              .map((p) => DropdownMenuItem(value: p, child: Text(p.label)))
-              .toList(),
+          hintText: l10n.selectLocation,
+          searchHintText: l10n.selectLocation,
+          title: l10n.selectLocation,
+          items: provinces,
+          itemLabelBuilder: (p) => p.label,
           onChanged: (v) => onSelectProvince(v),
+          filterFn: (item, query) =>
+              item.label.toLowerCase().contains(query.toLowerCase()),
+          prefixIcon: Icon(
+            LucideIcons.mapPin,
+            color: theme.colorScheme.primary,
+          ),
           decoration: InputDecoration(
-            prefixIcon: Icon(
-              LucideIcons.mapPin,
-              color: theme.colorScheme.primary,
-            ),
-            suffixIcon: selectedProvince != null
-                ? GestureDetector(
-                    onTap: () => onSelectProvince(null),
-                    child: Container(
-                      margin: const EdgeInsets.only(right: 8),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: theme.colorScheme.primary.withAlpha(50),
-                      ),
-                      child: Icon(
-                        LucideIcons.x,
-                        color: theme.colorScheme.primary,
-                        size: 18,
-                      ),
-                    ),
-                  )
-                : null,
             filled: true,
             fillColor: theme.colorScheme.surfaceBright,
             border: border,
