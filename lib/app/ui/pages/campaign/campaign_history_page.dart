@@ -468,8 +468,13 @@ class _CampaignHistoryCard extends StatelessWidget {
                             height: 42,
                             child: FilledButton.icon(
                               onPressed: () => Get.toNamed(
-                                AppRoutes.CAMPAIGN_TICKETS,
-                                arguments: campaign,
+                                AppRoutes.CAMPAIGN_HISTORY_TICKET,
+                                arguments: {
+                                  'campaign': campaign,
+                                  'userCampaignTicketId':
+                                      mock.userCampaignTicketId,
+                                  'purchaseDate': campaign.campaignStartedDate,
+                                },
                               ),
                               icon: const Icon(LucideIcons.ticket, size: 16),
                               label: const Text(
@@ -600,6 +605,7 @@ class _MockCampaignCardData {
     required this.completedMissions,
     required this.totalMissions,
     required this.ticketType,
+    required this.userCampaignTicketId,
     required this.statusLabel,
     required this.statusColor,
     required this.locationFallback,
@@ -609,6 +615,7 @@ class _MockCampaignCardData {
   final int completedMissions;
   final int totalMissions;
   final String ticketType;
+  final String userCampaignTicketId;
   final String statusLabel;
   final Color statusColor;
   final String locationFallback;
@@ -624,6 +631,7 @@ class _MockCampaignCardData {
       completedMissions: (seed % 3) + 1,
       totalMissions: 3,
       ticketType: (seed % 3 == 0) ? 'Premium' : 'Regular',
+      userCampaignTicketId: 'mock-uct-${campaign.id}',
       statusLabel: isProgressCard ? 'In Progress' : 'Paid',
       statusColor:
           isProgressCard ? const Color(0xFF60A5FA) : const Color(0xFF22C55E),

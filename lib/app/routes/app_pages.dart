@@ -35,6 +35,7 @@ import 'package:walkwing/app/ui/pages/backpack/backpack_page.dart';
 import 'package:walkwing/app/ui/pages/backpack/backpack_reward_detail_page.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_detail_page.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_history_page.dart';
+import 'package:walkwing/app/ui/pages/campaign/campaign_history_ticket_page.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_missions/campaign_missions_page.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_missions/question_mission_page.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_missions/scan_qr_mission_page.dart';
@@ -279,6 +280,13 @@ class AppPages {
     GetPage(
       name: AppRoutes.CAMPAIGN_HISTORY,
       page: () => const CampaignHistoryPage(),
+      binding: CampaignBinding(),
+      middlewares: [AuthGuard()],
+      transition: _defaultTransition,
+    ),
+    GetPage(
+      name: AppRoutes.CAMPAIGN_HISTORY_TICKET,
+      page: () => const CampaignHistoryTicketPage(),
       binding: CampaignBinding(),
       middlewares: [AuthGuard()],
       transition: _defaultTransition,

@@ -31,6 +31,7 @@ class AppRoutes {
   static const SELECT_TEAM = '/challenge/select-team';
   static const PDF_FROM_URL = '/pdf/from-url';
   static const CAMPAIGN_HISTORY = '/campaign/history';
+  static const CAMPAIGN_HISTORY_TICKET = '/campaign/history/ticket';
   static const CAMPAIGN = '/campaign';
   static const CAMPAIGN_DETAIL = '/campaign/detail';
   static const CAMPAIGN_TICKETS = '/campaign/tickets';
