@@ -8,6 +8,7 @@ class WalkWingTheme {
   static const Color _accent = Color(0xFF3B82F6); // blue-500
 
   static const BoxDecoration appBackgroundDecoration = BoxDecoration(
+    color: Color(0xFF000000),
     gradient: LinearGradient(
       begin: Alignment.topCenter,
       end: Alignment.bottomCenter,
@@ -41,9 +42,14 @@ class WalkWingTheme {
         onSecondary: _textSecondary,
         tertiary: Color(0xFFFF6B35),
         tertiaryContainer: _darkerBg,
-        surface: Colors.black,
         onSurface: Colors.white,
+        surface: _deepBlueBg,
+        surfaceBright: Color(0xFF1E2939),
         surfaceContainer: _deepBlueBg,
+        surfaceContainerHigh: Color(0xFF2A2E35),
+        surfaceContainerHighest: Color(0xFF2A2E35),
+        surfaceContainerLow: Color(0xFF1E2939),
+        surfaceContainerLowest: Color(0xFF1E2939),
         onSurfaceVariant: _textSecondary,
         outline: Color(0xFF2A2E35), // Inactive Border
         error: Colors.red,

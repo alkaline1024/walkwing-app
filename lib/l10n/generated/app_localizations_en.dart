@@ -1406,4 +1406,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backToLogin => 'Back to Login';
+
+  @override
+  String get upcoming => 'Upcoming';
+
+  @override
+  String get inProgress => 'In Progress';
+
+  @override
+  String get expired => 'Expired';
 }

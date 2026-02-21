@@ -1392,4 +1392,13 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get backToLogin => 'กลับไปที่การเข้าสู่ระบบ';
+
+  @override
+  String get upcoming => 'เร็วๆ นี้';
+
+  @override
+  String get inProgress => 'กำลังดำเนินการ';
+
+  @override
+  String get expired => 'สิ้นสุดแล้ว';
 }

@@ -1543,5 +1543,8 @@
   "forgotPasswordDescription": "请输入您的电子邮件地址，我们将向您发送重置密码的说明。",
   "sendResetLink": "发送重置链接",
   "sendResetLinkSuccess": "如果该电子邮件有对应的账户，重置密码的链接已发送。",
-  "backToLogin": "返回登录"
+  "backToLogin": "返回登录",
+  "upcoming": "即将开始",
+  "inProgress": "进行中",
+  "expired": "已结束"
 }

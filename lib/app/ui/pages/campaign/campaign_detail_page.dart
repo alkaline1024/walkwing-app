@@ -159,7 +159,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
       return Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: isDark ? Colors.grey.shade900 : Colors.white,
+          color: Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.circular(12),
         ),
         child: Column(
@@ -373,7 +373,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
             margin: const EdgeInsets.only(bottom: 8),
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: isDark ? Colors.grey.shade900 : Colors.white,
+              color: Theme.of(context).colorScheme.surface,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Row(
@@ -535,7 +535,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: isDark ? Colors.grey.shade900 : Colors.white,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
@@ -569,8 +569,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: isDark ? Colors.black : Colors.white,
-          boxShadow: const [BoxShadow(blurRadius: 8)],
+          color: Colors.black.withOpacity(0.85),
         ),
         child: SafeArea(
           top: false,

@@ -1368,4 +1368,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get backToLogin => '返回登录';
+
+  @override
+  String get upcoming => '即将开始';
+
+  @override
+  String get inProgress => '进行中';
+
+  @override
+  String get expired => '已结束';
 }

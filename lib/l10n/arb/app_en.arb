@@ -1495,5 +1495,8 @@
   "forgotPasswordDescription": "Enter your email address below and we'll send you instructions to reset your password.",
   "sendResetLink": "Send Reset Link",
   "sendResetLinkSuccess": "If an account with that email exists, a password reset link has been sent.",
-  "backToLogin": "Back to Login"
+  "backToLogin": "Back to Login",
+    "upcoming": "Upcoming",
+  "inProgress": "In Progress",
+  "expired": "Expired"
 }
