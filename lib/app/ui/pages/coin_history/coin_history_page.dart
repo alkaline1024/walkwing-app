@@ -315,17 +315,23 @@ class CoinHistoryPage extends GetView<CoinHistoryController> {
     AppLocalizations l10n,
     StepTransactions day,
   ) async {
-    // Capture navigator before async gap to safely pop the dialog later
-    final navigator = Navigator.of(context);
+    final theme = Theme.of(context);
+    final surfaceColor = theme.colorScheme.surface;
+    final primaryColor = theme.colorScheme.primary;
 
     // Show loading dialog
     unawaited(
-      showDialog(
-        context: context,
+      Get.dialog(
+        const PopScope(
+          canPop: false,
+          child: Center(child: CircularProgressIndicator()),
+        ),
         barrierDismissible: false,
-        builder: (context) => const Center(child: CircularProgressIndicator()),
       ),
     );
+
+    // Save values before claim resets them
+    final claimedSteps = day.unclaimedSteps;
 
     Result<void> result;
     try {
@@ -336,34 +342,46 @@ class CoinHistoryPage extends GetView<CoinHistoryController> {
       result = Result.error(Exception('$e'));
     } finally {
       // Always close the loading dialog
-      if (navigator.canPop()) {
-        navigator.pop();
+      if (Get.isDialogOpen == true) {
+        Get.back();
       }
     }
 
-    if (!context.mounted) return;
-
-    // Show error snackbar if claim failed
+    // Show error dialog if claim failed
     if (result is Error<void>) {
-      Get.snackbar(
-        l10n.error,
-        result.error.toString(),
-        snackPosition: SnackPosition.BOTTOM,
+      await Get.defaultDialog(
+        title: l10n.error,
+        barrierDismissible: false,
+        backgroundColor: surfaceColor,
+        contentPadding: const EdgeInsets.all(16),
+        content: Text(
+          result.error.toString().replaceFirst('Exception: ', ''),
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontSize: 16),
+        ),
+        confirm: SubmitButton(
+          title: l10n.close,
+          onPressed: () => Get.back(),
+        ),
       );
       return;
     }
 
-    if (!day.claimed) return;
-
     await Get.defaultDialog(
       title: l10n.pointsClaimed,
       barrierDismissible: false,
-      backgroundColor: Theme.of(context).colorScheme.surface,
+      backgroundColor: surfaceColor,
       contentPadding: const EdgeInsets.all(16),
       content: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(l10n.congratulations, style: const TextStyle(fontSize: 16)),
+          const SizedBox(height: 4),
+          Text(
+            '${l10n.claim} ${NumberFormat('#,###').format(claimedSteps)} ${l10n.steps}',
+            style: const TextStyle(fontSize: 16),
+          ),
+          const SizedBox(height: 4),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -373,7 +391,7 @@ class CoinHistoryPage extends GetView<CoinHistoryController> {
               Text(
                 '${formatWalkWingPoint(day.points)} ${l10n.wwCoins}',
                 style: TextStyle(
-                  color: Theme.of(context).colorScheme.primary,
+                  color: primaryColor,
                   fontSize: 16,
                 ),
               ),

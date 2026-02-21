@@ -77,7 +77,6 @@ class HomePage extends GetView<HomeController> {
                     ),
                     leadingWidth: 76,
                     title: Obx(() {
-                      final name = controller.username.value;
                       final userId = controller.currentUserId.value;
                       return Row(
                         children: [
@@ -98,22 +97,29 @@ class HomePage extends GetView<HomeController> {
                               ),
                             ),
                           const SizedBox(width: 12),
-                          Expanded(
-                            child: Text(
-                              name,
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 18,
-                              ),
-                              overflow: TextOverflow.ellipsis,
-                              maxLines: 1,
-                            ),
-                          ),
                         ],
                       );
                     }),
                     actions: [
+                      // Backpack Button
+                      GestureDetector(
+                        onTap: () {
+                          Get.toNamed(AppRoutes.BACKPACK);
+                        },
+                        child: Container(
+                          width: 44,
+                          height: 44,
+                          margin: const EdgeInsets.only(right: 12),
+                          clipBehavior: Clip.none,
+                          decoration: BoxDecoration(
+                            color: colorScheme.surfaceContainer,
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(color: Colors.white12),
+                          ),
+                          child: Icon(LucideIcons.backpack,
+                              size: 22, color: colorScheme.primary),
+                        ),
+                      ),
                       // Ticket Button
                       GestureDetector(
                         onTap: () {
@@ -388,8 +394,7 @@ class HomePage extends GetView<HomeController> {
                                                       child: SubmitButton(
                                                         title: l10n.claim,
                                                         onPressed: () =>
-                                                            _claimPoints(
-                                                                context, l10n),
+                                                            _claimPoints(context, l10n),
                                                       ),
                                                     ),
                                                     const SizedBox(height: 12),
@@ -1018,18 +1023,31 @@ class HomePage extends GetView<HomeController> {
 
   // Claim Points
   Future<void> _claimPoints(BuildContext context, AppLocalizations l10n) async {
+    // Show full screen loading
     unawaited(
       Get.dialog(
-        const Center(child: CircularProgressIndicator()),
+        const PopScope(
+          canPop: false,
+          child: Center(child: CircularProgressIndicator()),
+        ),
         barrierDismissible: false,
       ),
     );
 
-    final result = await controller.claimTodayPoints();
-    logger.t(result);
+    Result<int> result;
+    try {
+      result = await controller.claimTodayPoints();
+      logger.t(result);
+    } catch (e) {
+      logger.e('Error claiming points: $e');
+      result = Result.error(Exception(e.toString()));
+    } finally {
+      if (Get.isDialogOpen == true) {
+        Navigator.of(context, rootNavigator: true).pop();
+      }
+    }
 
     if (!context.mounted) return;
-    Get.back();
 
     if (result is Ok<int>) {
       await Get.defaultDialog(
@@ -1063,10 +1081,19 @@ class HomePage extends GetView<HomeController> {
         ),
       );
     } else if (result is Error<int>) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(result.error.toString()),
-          backgroundColor: Theme.of(context).colorScheme.error,
+      await Get.defaultDialog(
+        title: l10n.error,
+        barrierDismissible: false,
+        backgroundColor: Theme.of(context).colorScheme.surface,
+        contentPadding: const EdgeInsets.all(16),
+        content: Text(
+          result.error.toString().replaceFirst('Exception: ', ''),
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontSize: 16),
+        ),
+        confirm: SubmitButton(
+          title: l10n.close,
+          onPressed: () => Get.back(),
         ),
       );
     }
