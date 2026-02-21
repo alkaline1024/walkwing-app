@@ -6,6 +6,7 @@ import 'package:walkwing/app/data/models/shop_models.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/banner_carousel.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
+import 'package:walkwing/app/ui/widgets/searchable_dropdown_form_field.dart';
 import 'package:walkwing/app/ui/widgets/shop_filter_bar.dart';
 import 'package:walkwing/l10n/l10n.dart';
 
@@ -98,12 +99,39 @@ class _ShopLocationSelector extends GetView<ShopController> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final theme = Theme.of(context);
     return Obx(() {
-      return ShopLocationSelector(
-        selectedProvince: controller.selectedProvince,
-        provinces: controller.availableProvinces,
-        allLabel: l10n.backpackFilterAll,
-        onChanged: (value) => controller.selectedProvince = value,
+      return SearchableDropdownFormField<String>(
+        value: controller.selectedProvince.isEmpty
+            ? null
+            : controller.selectedProvince,
+        hintText: l10n.backpackFilterAll,
+        searchHintText: l10n.backpackFilterAll,
+        items: controller.availableProvinces,
+        itemLabelBuilder: (p) => p,
+        onChanged: (value) => controller.selectedProvince = value ?? '',
+        prefixIcon: Icon(
+          LucideIcons.mapPin,
+          color: theme.colorScheme.onSurfaceVariant,
+        ),
+        decoration: InputDecoration(
+          filled: true,
+          fillColor: theme.colorScheme.surfaceContainer,
+          contentPadding:
+              const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(16),
+            borderSide: BorderSide.none,
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(16),
+            borderSide: BorderSide.none,
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(16),
+            borderSide: BorderSide(color: theme.colorScheme.primary),
+          ),
+        ),
       );
     });
   }
