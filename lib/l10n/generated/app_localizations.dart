@@ -2757,6 +2757,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Expired'**
   String get expired;
+
+  /// No description provided for @totalWalkWingCoins.
+  ///
+  /// In en, this message translates to:
+  /// **'Total WalkWing Coins'**
+  String get totalWalkWingCoins;
+
+  /// No description provided for @totalCarbonCoins.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Carbon Coins'**
+  String get totalCarbonCoins;
+
+  /// No description provided for @todayCaloriesBurned.
+  ///
+  /// In en, this message translates to:
+  /// **'Today Calories Burned'**
+  String get todayCaloriesBurned;
+
+  /// No description provided for @todayCarbonReduction.
+  ///
+  /// In en, this message translates to:
+  /// **'Today Carbon Reduction'**
+  String get todayCarbonReduction;
 }
 
 class _AppLocalizationsDelegate

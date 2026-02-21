@@ -424,47 +424,65 @@ class HomePage extends GetView<HomeController> {
 
                                   // Stats Grid
                                   Obx(
-                                    () => Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
+                                    () => Column(
                                       children: [
-                                        _StatItem(
-                                          label: l10n.wwCoins,
-                                          value: formatWalkWingPoint(
-                                              controller.wwPoints.value),
-                                          onTap: () => Get.toNamed(
-                                            AppRoutes.HISTORY,
-                                            arguments: 1, // WW points index
-                                          ),
+                                        Row(
+                                          children: [
+                                            Expanded(
+                                              child: _StatItem(
+                                                label: l10n.totalWalkWingCoins,
+                                                value: formatNumberCompact(
+                                                    controller.wwPoints.value),
+                                                unit: 'ww',
+                                                onTap: () => Get.toNamed(
+                                                  AppRoutes.HISTORY,
+                                                  arguments: 1, // WW points index
+                                                ),
+                                              ),
+                                            ),
+                                            Expanded(
+                                              child: _StatItem(
+                                                label: l10n.totalCarbonCoins,
+                                                value: formatNumberCompact(
+                                                    controller.carbonPoints.value),
+                                                unit: 'cc',
+                                                onTap: () => Get.toNamed(
+                                                  AppRoutes.HISTORY,
+                                                  arguments: 0, // Carbon points index
+                                                ),
+                                              ),
+                                            ),
+                                          ],
                                         ),
-                                        _StatItem(
-                                          label: l10n.ccCoins,
-                                          value: formatCarbonPoint(
-                                              controller.carbonPoints.value),
-                                          onTap: () => Get.toNamed(
-                                            AppRoutes.HISTORY,
-                                            arguments: 0, // Carbon points index
-                                          ),
-                                        ),
-                                        _StatItem(
-                                          label: l10n.caloriesLabel,
-                                          value: formatNumber(
-                                              controller.calories.value,
-                                              maxDecimal: 0),
-                                          onTap: () => Get.toNamed(
-                                            AppRoutes.HISTORY,
-                                            arguments: 3, // Calories index
-                                          ),
-                                        ),
-                                        _StatItem(
-                                          label: l10n.co2eLabel,
-                                          value: formatCarbonPoint(
-                                              controller.carbonReduction.value),
-                                          onTap: () => Get.toNamed(
-                                            AppRoutes.HISTORY,
-                                            arguments:
-                                                2, // Carbon reduction index
-                                          ),
+                                        const SizedBox(height: 24),
+                                        Row(
+                                          children: [
+                                            Expanded(
+                                              child: _StatItem(
+                                                label: l10n.todayCaloriesBurned,
+                                                value: formatNumberCompact(
+                                                    controller.calories.value),
+                                                unit: 'kcal',
+                                                onTap: () => Get.toNamed(
+                                                  AppRoutes.HISTORY,
+                                                  arguments: 3, // Calories index
+                                                ),
+                                              ),
+                                            ),
+                                            Expanded(
+                                              child: _StatItem(
+                                                label: l10n.todayCarbonReduction,
+                                                value: formatNumberCompact(
+                                                    controller.carbonReduction.value),
+                                                unit: 'g (est.)',
+                                                onTap: () => Get.toNamed(
+                                                  AppRoutes.HISTORY,
+                                                  arguments:
+                                                      2, // Carbon reduction index
+                                                ),
+                                              ),
+                                            ),
+                                          ],
                                         ),
                                       ],
                                     ),
@@ -1140,11 +1158,13 @@ class _StatItem extends StatelessWidget {
   const _StatItem({
     required this.label,
     required this.value,
+    this.unit,
     required this.onTap,
   });
 
   final String label;
   final String value;
+  final String? unit;
   final VoidCallback onTap;
 
   @override
@@ -1156,19 +1176,42 @@ class _StatItem extends StatelessWidget {
         children: [
           Text(
             label,
+            textAlign: TextAlign.center,
             style: const TextStyle(
               color: Colors.white54,
               fontSize: 12,
             ),
           ),
-          const SizedBox(height: 4),
-          Text(
-            value,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-            ),
+          const SizedBox(height: 8),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(
+                value,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                  height: 1,
+                ),
+              ),
+              if (unit != null) ...[
+                const SizedBox(width: 4),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 2),
+                  child: Text(
+                    unit!,
+                    style: const TextStyle(
+                      color: Colors.white54,
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      height: 1,
+                    ),
+                  ),
+                ),
+              ],
+            ],
           ),
         ],
       ),

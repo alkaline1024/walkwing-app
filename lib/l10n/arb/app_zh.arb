@@ -1546,5 +1546,9 @@
   "backToLogin": "返回登录",
   "upcoming": "即将开始",
   "inProgress": "进行中",
-  "expired": "已结束"
+  "expired": "已结束",
+  "totalWalkWingCoins": "累计 WalkWing 硬币",
+  "totalCarbonCoins": "累计 Carbon 硬币",
+  "todayCaloriesBurned": "今日燃烧卡路里",
+  "todayCarbonReduction": "今日减少碳排放"
 }
