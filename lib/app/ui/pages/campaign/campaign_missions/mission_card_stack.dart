@@ -14,6 +14,7 @@ import 'package:walkwing/app/ui/theme/colors.dart';
 import 'package:walkwing/app/ui/widgets/buttons/mission_button.dart';
 import 'package:walkwing/app/ui/widgets/buttons/primary_button.dart';
 import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
+import 'package:walkwing/app/utils/social_media_utils.dart';
 import 'package:walkwing/l10n/l10n.dart';
 
 class MissionCardStack extends StatefulWidget {
@@ -519,48 +520,53 @@ class _LocationPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final address = location.address;
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(18),
-        color: const Color(0xFF0A0F1C).withOpacity(0.32),
-        border: Border.all(
-          color: Colors.white.withOpacity(0.06),
-          width: 1,
-        ),
-      ),
-      padding: const EdgeInsets.all(16),
-      child: Row(
-        children: [
-          Container(
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: Theme.of(context).colorScheme.primary.withOpacity(0.10),
-            ),
-            child: Icon(
-              Icons.location_on_rounded,
-              size: 18,
-              color: Theme.of(context).colorScheme.primary,
-            ),
+    return InkWell(
+      onTap: () {
+        openMap(lat: location.latitude, lng: location.longitude, label: address);
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(18),
+          color: const Color(0xFF0A0F1C).withOpacity(0.32),
+          border: Border.all(
+            color: Colors.white.withOpacity(0.06),
+            width: 1,
           ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (address != null && address.isNotEmpty)
-                  Text(
-                    address,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white,
-                    ),
-                  ),
-              ],
+        ),
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          children: [
+            Container(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Theme.of(context).colorScheme.primary.withOpacity(0.10),
+              ),
+              child: Icon(
+                Icons.location_on_rounded,
+                size: 18,
+                color: Theme.of(context).colorScheme.primary,
+              ),
             ),
-          )
-        ],
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (address != null && address.isNotEmpty)
+                    Text(
+                      address,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
+                      ),
+                    ),
+                ],
+              ),
+            )
+          ],
+        ),
       ),
     );
   }

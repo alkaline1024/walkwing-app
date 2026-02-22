@@ -13,6 +13,7 @@ import 'package:walkwing/app/ui/widgets/campaigns/mission_badge.dart';
 import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:get/get.dart';
+import 'package:walkwing/app/utils/social_media_utils.dart';
 import 'package:walkwing/l10n/l10n.dart';
 
 class MissionListView extends StatelessWidget {
@@ -254,41 +255,30 @@ class _MissionContent extends StatelessWidget {
           ),
         ),
 
-        // TODO: mission location
-        // ===== Location =====
-        // if (mission.location != null) ...[
-        //   const SizedBox(height: 12),
-        //   Row(
-        //     children: [
-        //       Icon(Icons.location_pin, size: 16, color: primary),
-        //       const SizedBox(width: 4),
-        //       Expanded(
-        //         child: Text(
-        //           mission.location!.name,
-        //           style: TextStyle(
-        //             fontSize: 14,
-        //             color: isDark ? Colors.grey[400] : Colors.grey[600],
-        //           ),
-        //         ),
-        //       ),
-        //     ],
-        //   ),
-        // ],
-
         if (mission.qrLocation?.location != null) ...[
           const SizedBox(height: 12),
-          Row(
-            children: [
-              Icon(LucideIcons.mapPin, size: 16, color: primary),
-              const SizedBox(width: 8),
-              Text(
-                mission.qrLocation!.location.address ?? context.l10n.unknownLocation,
-                style: TextStyle(
-                  fontSize: 14,
-                  color: isDark ? Colors.grey[400] : Colors.grey[600],
+          InkWell(
+            onTap: () {
+              openMap(
+                lat: mission.qrLocation!.location!.latitude,
+                lng: mission.qrLocation!.location.longitude!,
+                label: mission.qrLocation!.location.address,
+              );
+            },
+            child: Row(
+              children: [
+                Icon(LucideIcons.mapPin, size: 16, color: primary),
+                const SizedBox(width: 8),
+                Text(
+                  mission.qrLocation!.location.address ??
+                      context.l10n.unknownLocation,
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: isDark ? Colors.grey[400] : Colors.grey[600],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ],
 
