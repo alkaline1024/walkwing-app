@@ -125,27 +125,36 @@ class HomePage extends GetView<HomeController> {
                             children: [
                               Icon(LucideIcons.ticket,
                                   size: 22, color: colorScheme.primary),
-                              Positioned(
-                                top: -4,
-                                right: -4,
-                                child: Container(
-                                  width: 20,
-                                  height: 20,
-                                  decoration: BoxDecoration(
-                                    color: colorScheme.primary,
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: const Center(
-                                    child: Text(
-                                      '3',
-                                      style: TextStyle(
-                                        color: Colors.black,
-                                        fontSize: 10,
-                                        fontWeight: FontWeight.bold,
+                              Obx(
+                                () => controller
+                                            .activityNotificationCount.value ==
+                                        0
+                                    ? const SizedBox.shrink()
+                                    : Positioned(
+                                        top: -4,
+                                        right: -4,
+                                        child: Container(
+                                          width: 20,
+                                          height: 20,
+                                          decoration: BoxDecoration(
+                                            color: colorScheme.primary,
+                                            shape: BoxShape.circle,
+                                          ),
+                                          child: Center(
+                                            child: Text(
+                                              controller
+                                                  .activityNotificationCount
+                                                  .value
+                                                  .toString(),
+                                              style: TextStyle(
+                                                color: Colors.black,
+                                                fontSize: 10,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
                                       ),
-                                    ),
-                                  ),
-                                ),
                               ),
                             ],
                           ),

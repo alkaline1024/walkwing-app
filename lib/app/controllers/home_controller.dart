@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/missed_points_controller.dart';
+import 'package:walkwing/app/data/repositories/activity_repository.dart';
 import 'package:walkwing/app/data/repositories/banner_repository.dart';
 import 'package:walkwing/app/data/repositories/health_repository.dart'
     show HealthPermissionState, HealthRepository;
@@ -18,12 +19,14 @@ class HomeController extends GetxController {
     required HealthRepository healthRepository,
     required BannerRepository bannerRepository,
     required HighlightRepository highlightRepository,
+    required ActivityRepository activityRepository,
     required MissedPointsController missedPointsController,
   })  : _userRepository = userRepository,
         _walletRepository = walletRepository,
         _healthRepository = healthRepository,
         _bannerRepository = bannerRepository,
         _highlightRepository = highlightRepository,
+        _activityRepository = activityRepository,
         _missedPointsController = missedPointsController;
 
   final UserRepository _userRepository;
@@ -31,6 +34,7 @@ class HomeController extends GetxController {
   final HealthRepository _healthRepository;
   final BannerRepository _bannerRepository;
   final HighlightRepository _highlightRepository;
+  final ActivityRepository _activityRepository;
   final MissedPointsController _missedPointsController;
 
   final healthPermissionState = HealthPermissionState.idle.obs;
@@ -58,6 +62,9 @@ class HomeController extends GetxController {
   final RxList<HighlightPublicView> challengeHighlights =
       <HighlightPublicView>[].obs;
   final RxBool highlightsLoading = false.obs;
+
+  // Activity notification count
+  final RxInt activityNotificationCount = 0.obs;
 
   // Getters
   MissedPointsController get missedPointsController => _missedPointsController;
@@ -112,15 +119,13 @@ class HomeController extends GetxController {
 
   Future<void> requestHealthPermission(HealthPermissionState state) async {
     try {
-      final granted = await _healthRepository
-          .requestHealthPermission(state);
+      final granted = await _healthRepository.requestHealthPermission(state);
       logger.d('Health permissions granted: $granted');
     } catch (e) {
       logger.e('Error requesting health permissions: $e');
     }
   }
 
-  
   Future<void> checkHealthPermission() async {
     try {
       final newState = await _healthRepository.fetchHealthPermission();
@@ -152,9 +157,9 @@ class HomeController extends GetxController {
       _fetchBanners(),
       _fetchHighlights(),
       _fetchMissedDays(),
+      _fetchActivityNotificationCount()
     ]);
   }
-
 
   Future<void> _fetchMissedDays() async {
     try {
@@ -300,5 +305,17 @@ class HomeController extends GetxController {
       'Loaded ${campaignHighlights.length} campaign highlights, ${challengeHighlights.length} challenge highlights',
     );
     highlightsLoading.value = false;
+  }
+
+  Future<void> _fetchActivityNotificationCount() async {
+    final result = await _activityRepository.fetchActivityNotificationCount();
+    switch (result) {
+      case Ok<int>():
+        activityNotificationCount.value = result.value;
+      case Error<int>():
+        logger.e('Failed to fetch activity notification count',
+            error: result.error);
+        activityNotificationCount.value = 0;
+    }
   }
 }

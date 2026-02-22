@@ -367,6 +367,17 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
+  Future<Response<int>> _apiV1ActivitiesActiveCountGet() {
+    final Uri $url = Uri.parse('/api/v1/activities/active-count');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<int, int>($request);
+  }
+
+  @override
   Future<Response<List<HighlightPublicView>>> _apiV1HighlightsGet(
       {String? highlightType}) {
     final Uri $url = Uri.parse('/api/v1/highlights');

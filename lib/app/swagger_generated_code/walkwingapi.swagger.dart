@@ -521,6 +521,15 @@ abstract class Walkwingapi extends ChopperService {
     @Query('is_ended') bool? isEnded,
   });
 
+  ///Get My Active Activities Count
+  Future<chopper.Response<int>> apiV1ActivitiesActiveCountGet() {
+    return _apiV1ActivitiesActiveCountGet();
+  }
+
+  ///Get My Active Activities Count
+  @GET(path: '/api/v1/activities/active-count')
+  Future<chopper.Response<int>> _apiV1ActivitiesActiveCountGet();
+
   ///Get Highlight
   ///@param highlight_type
   Future<chopper.Response<List<HighlightPublicView>>> apiV1HighlightsGet({

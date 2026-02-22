@@ -15,7 +15,25 @@ class ActivityRepository {
     if (res.isSuccessful && res.body != null) {
       return Result.ok(res.body!);
     } else {
-      return Result.error(Exception('Failed to fetch activities: ${res.error}'));
+      return Result.error(
+          Exception('Failed to fetch activities: ${res.error}'));
+    }
+  }
+
+  Future<Result<int>> fetchActivityNotificationCount() async {
+    try {
+      final res = await _api.apiV1ActivitiesActiveCountGet();
+      if (res.isSuccessful && res.body != null) {
+        return Result.ok(res.body!);
+      } else {
+        return Result.error(
+          Exception(
+              'Failed to fetch activity notification count: ${res.error}'),
+        );
+      }
+    } catch (e) {
+      return Result.error(
+          Exception('Error fetching activity notification count: $e'));
     }
   }
 }

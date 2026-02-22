@@ -3,6 +3,7 @@ import 'package:walkwing/app/controllers/auth_controller.dart';
 import 'package:walkwing/app/controllers/home_controller.dart';
 import 'package:walkwing/app/controllers/missed_points_controller.dart';
 import 'package:walkwing/app/controllers/user_profile_controller.dart';
+import 'package:walkwing/app/data/repositories/activity_repository.dart';
 import 'package:walkwing/app/data/repositories/banner_repository.dart';
 import 'package:walkwing/app/data/repositories/health_repository.dart';
 import 'package:walkwing/app/data/repositories/highlight_repository.dart';
@@ -22,6 +23,9 @@ class HomeBinding implements Bindings {
           getStorageService: Get.find<GetStorageService>(),
         ),
       )
+      ..lazyPut<ActivityRepository>(
+        () => ActivityRepository(apiClient: Get.find()),
+      )
       ..put<HomeController>(
         HomeController(
           userRepository: Get.find<UserRepository>(),
@@ -29,6 +33,7 @@ class HomeBinding implements Bindings {
           healthRepository: Get.find<HealthRepository>(),
           bannerRepository: Get.find<BannerRepository>(),
           highlightRepository: Get.find<HighlightRepository>(),
+          activityRepository: Get.find<ActivityRepository>(),
           missedPointsController: Get.find<MissedPointsController>(),
         ),
       )
