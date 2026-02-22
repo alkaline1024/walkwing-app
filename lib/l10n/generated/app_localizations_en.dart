@@ -1415,4 +1415,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get expired => 'Expired';
+
+  @override
+  String get totalWalkWingCoins => 'Total WalkWing Coins';
+
+  @override
+  String get totalCarbonCoins => 'Total Carbon Coins';
+
+  @override
+  String get todayCaloriesBurned => 'Today Calories Burned';
+
+  @override
+  String get todayCarbonReduction => 'Today Carbon Reduction';
 }

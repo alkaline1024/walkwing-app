@@ -49,3 +49,22 @@ String formatWalkWingPoint(dynamic value, {String fallback = '-'}) {
 String formatCarbonPoint(dynamic value, {String fallback = '-'}) {
   return formatNumber(value, maxDecimal: 1, fallback: fallback);
 }
+
+String formatNumberCompact(dynamic value, {String fallback = '-'}) {
+  if (value == null) return fallback;
+
+  num? n;
+  if (value is num) {
+    n = value;
+  } else if (value is String) {
+    n = num.tryParse(value.replaceAll(',', '').trim());
+  }
+  if (n == null) return fallback;
+
+  if (n >= 1000) {
+    final formatter = NumberFormat.compact(locale: 'en_US');
+    return formatter.format(n).replaceAll('K', 'k');
+  }
+
+  return formatNumber(n, maxDecimal: 2, fallback: fallback);
+}

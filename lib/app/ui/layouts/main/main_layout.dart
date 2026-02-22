@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/main_controller.dart';
-import 'package:walkwing/app/routes/app_routes.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:walkwing/app/ui/theme/theme.dart';
 import 'package:walkwing/app/ui/widgets/app_header.dart';
 
 export 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -45,11 +44,14 @@ class MainLayout extends GetView<MainController> {
       //   ),
       // ],
       // ),
-      body: Column(
-        children: [
-          AppHeader(title: title),
-          Expanded(child: child),
-        ],
+      body: DecoratedBox(
+        decoration: WalkWingTheme.appBackgroundDecoration,
+        child: Column(
+          children: [
+            AppHeader(title: title),
+            Expanded(child: child),
+          ],
+        ),
       ),
     );
   }
