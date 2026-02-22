@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:walkwing/app/controllers/campaigns/campaign_history_ticket_controller.dart';
+import 'package:walkwing/app/controllers/campaigns/user_campaign_ticket_controller.dart';
 import 'package:walkwing/app/data/models/campaign_models.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/utils/date_utils.dart';
 
-class CampaignHistoryTicketPage
-    extends GetView<CampaignHistoryTicketController> {
-  const CampaignHistoryTicketPage({super.key});
+class UserCampaignTicketPage
+    extends GetView<UserCampaignTicketController> {
+  const UserCampaignTicketPage({super.key});
 
   @override
   Widget build(BuildContext context) {

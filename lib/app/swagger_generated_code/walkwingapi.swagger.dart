@@ -506,6 +506,21 @@ abstract class Walkwingapi extends ChopperService {
     @Path('user_id') required String? userId,
   });
 
+  ///Get My Activities
+  ///@param is_ended
+  Future<chopper.Response<List<Activity>>> apiV1ActivitiesGet({bool? isEnded}) {
+    generatedMapping.putIfAbsent(Activity, () => Activity.fromJsonFactory);
+
+    return _apiV1ActivitiesGet(isEnded: isEnded);
+  }
+
+  ///Get My Activities
+  ///@param is_ended
+  @GET(path: '/api/v1/activities')
+  Future<chopper.Response<List<Activity>>> _apiV1ActivitiesGet({
+    @Query('is_ended') bool? isEnded,
+  });
+
   ///Get Highlight
   ///@param highlight_type
   Future<chopper.Response<List<HighlightPublicView>>> apiV1HighlightsGet({
@@ -4872,6 +4887,156 @@ abstract class Walkwingapi extends ChopperService {
     @Path('campaign_ticket_id') required String? campaignTicketId,
   });
 
+  ///Get Users List
+  ///@param campaign_id
+  Future<chopper.Response> apiV1BackOfficeCampaignsCampaignIdUsersListGet({
+    required String? campaignId,
+  }) {
+    return _apiV1BackOfficeCampaignsCampaignIdUsersListGet(
+      campaignId: campaignId,
+    );
+  }
+
+  ///Get Users List
+  ///@param campaign_id
+  @GET(path: '/api/v1/back-office/campaigns/{campaign_id}/users/list')
+  Future<chopper.Response> _apiV1BackOfficeCampaignsCampaignIdUsersListGet({
+    @Path('campaign_id') required String? campaignId,
+  });
+
+  ///Get Campaign Tickets List
+  ///@param campaign_id
+  Future<chopper.Response<List<CampaignTicketListItem>>>
+  apiV1BackOfficeCampaignsCampaignIdCampaignTicketsListGet({
+    required String? campaignId,
+  }) {
+    generatedMapping.putIfAbsent(
+      CampaignTicketListItem,
+      () => CampaignTicketListItem.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeCampaignsCampaignIdCampaignTicketsListGet(
+      campaignId: campaignId,
+    );
+  }
+
+  ///Get Campaign Tickets List
+  ///@param campaign_id
+  @GET(
+    path: '/api/v1/back-office/campaigns/{campaign_id}/campaign-tickets/list',
+  )
+  Future<chopper.Response<List<CampaignTicketListItem>>>
+  _apiV1BackOfficeCampaignsCampaignIdCampaignTicketsListGet({
+    @Path('campaign_id') required String? campaignId,
+  });
+
+  ///Get User Campaign Tickets
+  ///@param campaign_id
+  ///@param campaign_ticket
+  ///@param status
+  ///@param order_by
+  Future<chopper.Response<List<UserCampaignTicket>>>
+  apiV1BackOfficeCampaignsCampaignIdUserCampaignTicketsGet({
+    required String? campaignId,
+    String? campaignTicket,
+    String? status,
+    String? orderBy,
+  }) {
+    generatedMapping.putIfAbsent(
+      UserCampaignTicket,
+      () => UserCampaignTicket.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeCampaignsCampaignIdUserCampaignTicketsGet(
+      campaignId: campaignId,
+      campaignTicket: campaignTicket,
+      status: status,
+      orderBy: orderBy,
+    );
+  }
+
+  ///Get User Campaign Tickets
+  ///@param campaign_id
+  ///@param campaign_ticket
+  ///@param status
+  ///@param order_by
+  @GET(
+    path: '/api/v1/back-office/campaigns/{campaign_id}/user-campaign-tickets',
+  )
+  Future<chopper.Response<List<UserCampaignTicket>>>
+  _apiV1BackOfficeCampaignsCampaignIdUserCampaignTicketsGet({
+    @Path('campaign_id') required String? campaignId,
+    @Query('campaign_ticket') String? campaignTicket,
+    @Query('status') String? status,
+    @Query('order_by') String? orderBy,
+  });
+
+  ///Create User Campaign Ticket
+  ///@param campaign_id
+  Future<chopper.Response<UserCampaignTicket>>
+  apiV1BackOfficeCampaignsCampaignIdUserCampaignTicketsPost({
+    required String? campaignId,
+    required CreateOrUpdateUserCampaignTicket? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      UserCampaignTicket,
+      () => UserCampaignTicket.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeCampaignsCampaignIdUserCampaignTicketsPost(
+      campaignId: campaignId,
+      body: body,
+    );
+  }
+
+  ///Create User Campaign Ticket
+  ///@param campaign_id
+  @POST(
+    path: '/api/v1/back-office/campaigns/{campaign_id}/user-campaign-tickets',
+    optionalBody: true,
+  )
+  Future<chopper.Response<UserCampaignTicket>>
+  _apiV1BackOfficeCampaignsCampaignIdUserCampaignTicketsPost({
+    @Path('campaign_id') required String? campaignId,
+    @Body() required CreateOrUpdateUserCampaignTicket? body,
+  });
+
+  ///Update User Campaign Ticket
+  ///@param campaign_id
+  ///@param user_campaign_ticket_id
+  Future<chopper.Response<UserCampaignTicket>>
+  apiV1BackOfficeCampaignsCampaignIdUserCampaignTicketsUserCampaignTicketIdPut({
+    required String? campaignId,
+    required String? userCampaignTicketId,
+    required CreateOrUpdateUserCampaignTicket? body,
+  }) {
+    generatedMapping.putIfAbsent(
+      UserCampaignTicket,
+      () => UserCampaignTicket.fromJsonFactory,
+    );
+
+    return _apiV1BackOfficeCampaignsCampaignIdUserCampaignTicketsUserCampaignTicketIdPut(
+      campaignId: campaignId,
+      userCampaignTicketId: userCampaignTicketId,
+      body: body,
+    );
+  }
+
+  ///Update User Campaign Ticket
+  ///@param campaign_id
+  ///@param user_campaign_ticket_id
+  @PUT(
+    path:
+        '/api/v1/back-office/campaigns/{campaign_id}/user-campaign-tickets/{user_campaign_ticket_id}',
+    optionalBody: true,
+  )
+  Future<chopper.Response<UserCampaignTicket>>
+  _apiV1BackOfficeCampaignsCampaignIdUserCampaignTicketsUserCampaignTicketIdPut({
+    @Path('campaign_id') required String? campaignId,
+    @Path('user_campaign_ticket_id') required String? userCampaignTicketId,
+    @Body() required CreateOrUpdateUserCampaignTicket? body,
+  });
+
   ///Get Campaign Dashboard
   ///@param campaign_id
   Future<chopper.Response> apiV1BackOfficeCampaignsCampaignIdDashboardGet({
@@ -5280,6 +5445,7 @@ abstract class Walkwingapi extends ChopperService {
     required String? campaignId,
     required String? campaignTicketId,
     String? xIdempotencyKey,
+    required CreatePurchaseBody? body,
   }) {
     generatedMapping.putIfAbsent(
       CreatePurchaseResponse,
@@ -5290,6 +5456,7 @@ abstract class Walkwingapi extends ChopperService {
       campaignId: campaignId,
       campaignTicketId: campaignTicketId,
       xIdempotencyKey: xIdempotencyKey?.toString(),
+      body: body,
     );
   }
 
@@ -5307,6 +5474,7 @@ abstract class Walkwingapi extends ChopperService {
     @Path('campaign_id') required String? campaignId,
     @Path('campaign_ticket_id') required String? campaignTicketId,
     @Header('X-Idempotency-Key') String? xIdempotencyKey,
+    @Body() required CreatePurchaseBody? body,
   });
 
   ///Api Create Stripe Payment Intent
@@ -5852,6 +6020,323 @@ extension $AccessTokenResponseExtension on AccessTokenResponse {
           : this.refreshTokenExpires),
     );
   }
+}
+
+@JsonSerializable(explicitToJson: true)
+class Activity {
+  const Activity({
+    required this.name,
+    required this.description,
+    required this.id,
+    required this.type,
+    required this.location,
+    required this.startedDate,
+    required this.endedDate,
+    required this.activityStatus,
+    this.campaignMeta,
+    this.challengeMeta,
+  });
+
+  factory Activity.fromJson(Map<String, dynamic> json) =>
+      _$ActivityFromJson(json);
+
+  static const toJsonFactory = _$ActivityToJson;
+  Map<String, dynamic> toJson() => _$ActivityToJson(this);
+
+  @JsonKey(name: 'name')
+  final Object name;
+  @JsonKey(name: 'description')
+  final Object description;
+  @JsonKey(name: 'id')
+  final String id;
+  @JsonKey(
+    name: 'type',
+    toJson: activityTypeToJson,
+    fromJson: activityTypeFromJson,
+  )
+  final enums.ActivityType type;
+  @JsonKey(name: 'location')
+  final Location location;
+  @JsonKey(name: 'started_date')
+  final DateTime startedDate;
+  @JsonKey(name: 'ended_date')
+  final DateTime endedDate;
+  @JsonKey(
+    name: 'activity_status',
+    toJson: activityActivityStatusToJson,
+    fromJson: activityActivityStatusFromJson,
+  )
+  final enums.ActivityActivityStatus activityStatus;
+  @JsonKey(name: 'campaign_meta')
+  final dynamic campaignMeta;
+  @JsonKey(name: 'challenge_meta')
+  final dynamic challengeMeta;
+  static const fromJsonFactory = _$ActivityFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is Activity &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.description, description) ||
+                const DeepCollectionEquality().equals(
+                  other.description,
+                  description,
+                )) &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.type, type) ||
+                const DeepCollectionEquality().equals(other.type, type)) &&
+            (identical(other.location, location) ||
+                const DeepCollectionEquality().equals(
+                  other.location,
+                  location,
+                )) &&
+            (identical(other.startedDate, startedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.startedDate,
+                  startedDate,
+                )) &&
+            (identical(other.endedDate, endedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.endedDate,
+                  endedDate,
+                )) &&
+            (identical(other.activityStatus, activityStatus) ||
+                const DeepCollectionEquality().equals(
+                  other.activityStatus,
+                  activityStatus,
+                )) &&
+            (identical(other.campaignMeta, campaignMeta) ||
+                const DeepCollectionEquality().equals(
+                  other.campaignMeta,
+                  campaignMeta,
+                )) &&
+            (identical(other.challengeMeta, challengeMeta) ||
+                const DeepCollectionEquality().equals(
+                  other.challengeMeta,
+                  challengeMeta,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(name) ^
+      const DeepCollectionEquality().hash(description) ^
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(type) ^
+      const DeepCollectionEquality().hash(location) ^
+      const DeepCollectionEquality().hash(startedDate) ^
+      const DeepCollectionEquality().hash(endedDate) ^
+      const DeepCollectionEquality().hash(activityStatus) ^
+      const DeepCollectionEquality().hash(campaignMeta) ^
+      const DeepCollectionEquality().hash(challengeMeta) ^
+      runtimeType.hashCode;
+}
+
+extension $ActivityExtension on Activity {
+  Activity copyWith({
+    Object? name,
+    Object? description,
+    String? id,
+    enums.ActivityType? type,
+    Location? location,
+    DateTime? startedDate,
+    DateTime? endedDate,
+    enums.ActivityActivityStatus? activityStatus,
+    dynamic campaignMeta,
+    dynamic challengeMeta,
+  }) {
+    return Activity(
+      name: name ?? this.name,
+      description: description ?? this.description,
+      id: id ?? this.id,
+      type: type ?? this.type,
+      location: location ?? this.location,
+      startedDate: startedDate ?? this.startedDate,
+      endedDate: endedDate ?? this.endedDate,
+      activityStatus: activityStatus ?? this.activityStatus,
+      campaignMeta: campaignMeta ?? this.campaignMeta,
+      challengeMeta: challengeMeta ?? this.challengeMeta,
+    );
+  }
+
+  Activity copyWithWrapped({
+    Wrapped<Object>? name,
+    Wrapped<Object>? description,
+    Wrapped<String>? id,
+    Wrapped<enums.ActivityType>? type,
+    Wrapped<Location>? location,
+    Wrapped<DateTime>? startedDate,
+    Wrapped<DateTime>? endedDate,
+    Wrapped<enums.ActivityActivityStatus>? activityStatus,
+    Wrapped<dynamic>? campaignMeta,
+    Wrapped<dynamic>? challengeMeta,
+  }) {
+    return Activity(
+      name: (name != null ? name.value : this.name),
+      description: (description != null ? description.value : this.description),
+      id: (id != null ? id.value : this.id),
+      type: (type != null ? type.value : this.type),
+      location: (location != null ? location.value : this.location),
+      startedDate: (startedDate != null ? startedDate.value : this.startedDate),
+      endedDate: (endedDate != null ? endedDate.value : this.endedDate),
+      activityStatus: (activityStatus != null
+          ? activityStatus.value
+          : this.activityStatus),
+      campaignMeta: (campaignMeta != null
+          ? campaignMeta.value
+          : this.campaignMeta),
+      challengeMeta: (challengeMeta != null
+          ? challengeMeta.value
+          : this.challengeMeta),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class ActivityCampaignMeta {
+  const ActivityCampaignMeta({
+    required this.campaignType,
+    this.userCampaignTicketId,
+    this.ticketTag,
+    required this.completedMission,
+    required this.totalRequiredToCompleteMission,
+  });
+
+  factory ActivityCampaignMeta.fromJson(Map<String, dynamic> json) =>
+      _$ActivityCampaignMetaFromJson(json);
+
+  static const toJsonFactory = _$ActivityCampaignMetaToJson;
+  Map<String, dynamic> toJson() => _$ActivityCampaignMetaToJson(this);
+
+  @JsonKey(
+    name: 'campaign_type',
+    toJson: activityCampaignMetaCampaignTypeToJson,
+    fromJson: activityCampaignMetaCampaignTypeFromJson,
+  )
+  final enums.ActivityCampaignMetaCampaignType campaignType;
+  @JsonKey(name: 'user_campaign_ticket_id')
+  final dynamic userCampaignTicketId;
+  @JsonKey(name: 'ticket_tag')
+  final dynamic ticketTag;
+  @JsonKey(name: 'completed_mission')
+  final int completedMission;
+  @JsonKey(name: 'total_required_to_complete_mission')
+  final int totalRequiredToCompleteMission;
+  static const fromJsonFactory = _$ActivityCampaignMetaFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is ActivityCampaignMeta &&
+            (identical(other.campaignType, campaignType) ||
+                const DeepCollectionEquality().equals(
+                  other.campaignType,
+                  campaignType,
+                )) &&
+            (identical(other.userCampaignTicketId, userCampaignTicketId) ||
+                const DeepCollectionEquality().equals(
+                  other.userCampaignTicketId,
+                  userCampaignTicketId,
+                )) &&
+            (identical(other.ticketTag, ticketTag) ||
+                const DeepCollectionEquality().equals(
+                  other.ticketTag,
+                  ticketTag,
+                )) &&
+            (identical(other.completedMission, completedMission) ||
+                const DeepCollectionEquality().equals(
+                  other.completedMission,
+                  completedMission,
+                )) &&
+            (identical(
+                  other.totalRequiredToCompleteMission,
+                  totalRequiredToCompleteMission,
+                ) ||
+                const DeepCollectionEquality().equals(
+                  other.totalRequiredToCompleteMission,
+                  totalRequiredToCompleteMission,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(campaignType) ^
+      const DeepCollectionEquality().hash(userCampaignTicketId) ^
+      const DeepCollectionEquality().hash(ticketTag) ^
+      const DeepCollectionEquality().hash(completedMission) ^
+      const DeepCollectionEquality().hash(totalRequiredToCompleteMission) ^
+      runtimeType.hashCode;
+}
+
+extension $ActivityCampaignMetaExtension on ActivityCampaignMeta {
+  ActivityCampaignMeta copyWith({
+    enums.ActivityCampaignMetaCampaignType? campaignType,
+    dynamic userCampaignTicketId,
+    dynamic ticketTag,
+    int? completedMission,
+    int? totalRequiredToCompleteMission,
+  }) {
+    return ActivityCampaignMeta(
+      campaignType: campaignType ?? this.campaignType,
+      userCampaignTicketId: userCampaignTicketId ?? this.userCampaignTicketId,
+      ticketTag: ticketTag ?? this.ticketTag,
+      completedMission: completedMission ?? this.completedMission,
+      totalRequiredToCompleteMission:
+          totalRequiredToCompleteMission ?? this.totalRequiredToCompleteMission,
+    );
+  }
+
+  ActivityCampaignMeta copyWithWrapped({
+    Wrapped<enums.ActivityCampaignMetaCampaignType>? campaignType,
+    Wrapped<dynamic>? userCampaignTicketId,
+    Wrapped<dynamic>? ticketTag,
+    Wrapped<int>? completedMission,
+    Wrapped<int>? totalRequiredToCompleteMission,
+  }) {
+    return ActivityCampaignMeta(
+      campaignType: (campaignType != null
+          ? campaignType.value
+          : this.campaignType),
+      userCampaignTicketId: (userCampaignTicketId != null
+          ? userCampaignTicketId.value
+          : this.userCampaignTicketId),
+      ticketTag: (ticketTag != null ? ticketTag.value : this.ticketTag),
+      completedMission: (completedMission != null
+          ? completedMission.value
+          : this.completedMission),
+      totalRequiredToCompleteMission: (totalRequiredToCompleteMission != null
+          ? totalRequiredToCompleteMission.value
+          : this.totalRequiredToCompleteMission),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class ActivityChallengeMeta {
+  const ActivityChallengeMeta();
+
+  factory ActivityChallengeMeta.fromJson(Map<String, dynamic> json) =>
+      _$ActivityChallengeMetaFromJson(json);
+
+  static const toJsonFactory = _$ActivityChallengeMetaToJson;
+  Map<String, dynamic> toJson() => _$ActivityChallengeMetaToJson(this);
+
+  static const fromJsonFactory = _$ActivityChallengeMetaFromJson;
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode => runtimeType.hashCode;
 }
 
 @JsonSerializable(explicitToJson: true)
@@ -8648,6 +9133,7 @@ class Campaign {
     required this.description,
     required this.campaignType,
     required this.location,
+    required this.organizer,
     required this.registrationStartedDate,
     required this.registrationEndedDate,
     required this.campaignStartedDate,
@@ -8682,6 +9168,8 @@ class Campaign {
   final enums.CampaignCampaignType campaignType;
   @JsonKey(name: 'location')
   final Location location;
+  @JsonKey(name: 'organizer')
+  final Object organizer;
   @JsonKey(name: 'registration_started_date')
   final DateTime registrationStartedDate;
   @JsonKey(name: 'registration_ended_date')
@@ -8740,6 +9228,11 @@ class Campaign {
                 const DeepCollectionEquality().equals(
                   other.location,
                   location,
+                )) &&
+            (identical(other.organizer, organizer) ||
+                const DeepCollectionEquality().equals(
+                  other.organizer,
+                  organizer,
                 )) &&
             (identical(
                   other.registrationStartedDate,
@@ -8822,6 +9315,7 @@ class Campaign {
       const DeepCollectionEquality().hash(description) ^
       const DeepCollectionEquality().hash(campaignType) ^
       const DeepCollectionEquality().hash(location) ^
+      const DeepCollectionEquality().hash(organizer) ^
       const DeepCollectionEquality().hash(registrationStartedDate) ^
       const DeepCollectionEquality().hash(registrationEndedDate) ^
       const DeepCollectionEquality().hash(campaignStartedDate) ^
@@ -8845,6 +9339,7 @@ extension $CampaignExtension on Campaign {
     Object? description,
     enums.CampaignCampaignType? campaignType,
     Location? location,
+    Object? organizer,
     DateTime? registrationStartedDate,
     DateTime? registrationEndedDate,
     DateTime? campaignStartedDate,
@@ -8865,6 +9360,7 @@ extension $CampaignExtension on Campaign {
       description: description ?? this.description,
       campaignType: campaignType ?? this.campaignType,
       location: location ?? this.location,
+      organizer: organizer ?? this.organizer,
       registrationStartedDate:
           registrationStartedDate ?? this.registrationStartedDate,
       registrationEndedDate:
@@ -8890,6 +9386,7 @@ extension $CampaignExtension on Campaign {
     Wrapped<Object>? description,
     Wrapped<enums.CampaignCampaignType>? campaignType,
     Wrapped<Location>? location,
+    Wrapped<Object>? organizer,
     Wrapped<DateTime>? registrationStartedDate,
     Wrapped<DateTime>? registrationEndedDate,
     Wrapped<DateTime>? campaignStartedDate,
@@ -8912,6 +9409,7 @@ extension $CampaignExtension on Campaign {
           ? campaignType.value
           : this.campaignType),
       location: (location != null ? location.value : this.location),
+      organizer: (organizer != null ? organizer.value : this.organizer),
       registrationStartedDate: (registrationStartedDate != null
           ? registrationStartedDate.value
           : this.registrationStartedDate),
@@ -9343,6 +9841,7 @@ class CampaignPublicViewWithMeta {
     required this.description,
     required this.campaignType,
     required this.location,
+    required this.organizer,
     required this.registrationStartedDate,
     required this.registrationEndedDate,
     required this.campaignStartedDate,
@@ -9378,6 +9877,8 @@ class CampaignPublicViewWithMeta {
   final enums.CampaignPublicViewWithMetaCampaignType campaignType;
   @JsonKey(name: 'location')
   final Location location;
+  @JsonKey(name: 'organizer')
+  final Object organizer;
   @JsonKey(name: 'registration_started_date')
   final DateTime registrationStartedDate;
   @JsonKey(name: 'registration_ended_date')
@@ -9438,6 +9939,11 @@ class CampaignPublicViewWithMeta {
                 const DeepCollectionEquality().equals(
                   other.location,
                   location,
+                )) &&
+            (identical(other.organizer, organizer) ||
+                const DeepCollectionEquality().equals(
+                  other.organizer,
+                  organizer,
                 )) &&
             (identical(
                   other.registrationStartedDate,
@@ -9525,6 +10031,7 @@ class CampaignPublicViewWithMeta {
       const DeepCollectionEquality().hash(description) ^
       const DeepCollectionEquality().hash(campaignType) ^
       const DeepCollectionEquality().hash(location) ^
+      const DeepCollectionEquality().hash(organizer) ^
       const DeepCollectionEquality().hash(registrationStartedDate) ^
       const DeepCollectionEquality().hash(registrationEndedDate) ^
       const DeepCollectionEquality().hash(campaignStartedDate) ^
@@ -9549,6 +10056,7 @@ extension $CampaignPublicViewWithMetaExtension on CampaignPublicViewWithMeta {
     Object? description,
     enums.CampaignPublicViewWithMetaCampaignType? campaignType,
     Location? location,
+    Object? organizer,
     DateTime? registrationStartedDate,
     DateTime? registrationEndedDate,
     DateTime? campaignStartedDate,
@@ -9570,6 +10078,7 @@ extension $CampaignPublicViewWithMetaExtension on CampaignPublicViewWithMeta {
       description: description ?? this.description,
       campaignType: campaignType ?? this.campaignType,
       location: location ?? this.location,
+      organizer: organizer ?? this.organizer,
       registrationStartedDate:
           registrationStartedDate ?? this.registrationStartedDate,
       registrationEndedDate:
@@ -9596,6 +10105,7 @@ extension $CampaignPublicViewWithMetaExtension on CampaignPublicViewWithMeta {
     Wrapped<Object>? description,
     Wrapped<enums.CampaignPublicViewWithMetaCampaignType>? campaignType,
     Wrapped<Location>? location,
+    Wrapped<Object>? organizer,
     Wrapped<DateTime>? registrationStartedDate,
     Wrapped<DateTime>? registrationEndedDate,
     Wrapped<DateTime>? campaignStartedDate,
@@ -9620,6 +10130,7 @@ extension $CampaignPublicViewWithMetaExtension on CampaignPublicViewWithMeta {
           ? campaignType.value
           : this.campaignType),
       location: (location != null ? location.value : this.location),
+      organizer: (organizer != null ? organizer.value : this.organizer),
       registrationStartedDate: (registrationStartedDate != null
           ? registrationStartedDate.value
           : this.registrationStartedDate),
@@ -9808,11 +10319,13 @@ class CampaignTicket {
   const CampaignTicket({
     required this.name,
     required this.description,
+    this.tag,
     required this.saleStartedDate,
     required this.saleEndedDate,
     required this.salePrice,
     this.pointDiscount,
     this.carbonPointDiscount,
+    this.souvenir,
     required this.status,
     required this.id,
     required this.createdDate,
@@ -9829,6 +10342,8 @@ class CampaignTicket {
   final Object name;
   @JsonKey(name: 'description')
   final Object description;
+  @JsonKey(name: 'tag')
+  final dynamic tag;
   @JsonKey(name: 'sale_started_date')
   final DateTime saleStartedDate;
   @JsonKey(name: 'sale_ended_date')
@@ -9839,6 +10354,8 @@ class CampaignTicket {
   final CampaignTicketPointDiscount? pointDiscount;
   @JsonKey(name: 'carbon_point_discount')
   final CampaignTicketCarbonPointDiscount? carbonPointDiscount;
+  @JsonKey(name: 'souvenir')
+  final CampaignTicketSouvenir? souvenir;
   @JsonKey(
     name: 'status',
     toJson: campaignTicketStatusToJson,
@@ -9864,6 +10381,8 @@ class CampaignTicket {
                   other.description,
                   description,
                 )) &&
+            (identical(other.tag, tag) ||
+                const DeepCollectionEquality().equals(other.tag, tag)) &&
             (identical(other.saleStartedDate, saleStartedDate) ||
                 const DeepCollectionEquality().equals(
                   other.saleStartedDate,
@@ -9889,6 +10408,11 @@ class CampaignTicket {
                   other.carbonPointDiscount,
                   carbonPointDiscount,
                 )) &&
+            (identical(other.souvenir, souvenir) ||
+                const DeepCollectionEquality().equals(
+                  other.souvenir,
+                  souvenir,
+                )) &&
             (identical(other.status, status) ||
                 const DeepCollectionEquality().equals(other.status, status)) &&
             (identical(other.id, id) ||
@@ -9912,11 +10436,13 @@ class CampaignTicket {
   int get hashCode =>
       const DeepCollectionEquality().hash(name) ^
       const DeepCollectionEquality().hash(description) ^
+      const DeepCollectionEquality().hash(tag) ^
       const DeepCollectionEquality().hash(saleStartedDate) ^
       const DeepCollectionEquality().hash(saleEndedDate) ^
       const DeepCollectionEquality().hash(salePrice) ^
       const DeepCollectionEquality().hash(pointDiscount) ^
       const DeepCollectionEquality().hash(carbonPointDiscount) ^
+      const DeepCollectionEquality().hash(souvenir) ^
       const DeepCollectionEquality().hash(status) ^
       const DeepCollectionEquality().hash(id) ^
       const DeepCollectionEquality().hash(createdDate) ^
@@ -9928,11 +10454,13 @@ extension $CampaignTicketExtension on CampaignTicket {
   CampaignTicket copyWith({
     Object? name,
     Object? description,
+    dynamic tag,
     DateTime? saleStartedDate,
     DateTime? saleEndedDate,
     int? salePrice,
     CampaignTicketPointDiscount? pointDiscount,
     CampaignTicketCarbonPointDiscount? carbonPointDiscount,
+    CampaignTicketSouvenir? souvenir,
     enums.CampaignTicketStatus? status,
     String? id,
     DateTime? createdDate,
@@ -9941,11 +10469,13 @@ extension $CampaignTicketExtension on CampaignTicket {
     return CampaignTicket(
       name: name ?? this.name,
       description: description ?? this.description,
+      tag: tag ?? this.tag,
       saleStartedDate: saleStartedDate ?? this.saleStartedDate,
       saleEndedDate: saleEndedDate ?? this.saleEndedDate,
       salePrice: salePrice ?? this.salePrice,
       pointDiscount: pointDiscount ?? this.pointDiscount,
       carbonPointDiscount: carbonPointDiscount ?? this.carbonPointDiscount,
+      souvenir: souvenir ?? this.souvenir,
       status: status ?? this.status,
       id: id ?? this.id,
       createdDate: createdDate ?? this.createdDate,
@@ -9956,11 +10486,13 @@ extension $CampaignTicketExtension on CampaignTicket {
   CampaignTicket copyWithWrapped({
     Wrapped<Object>? name,
     Wrapped<Object>? description,
+    Wrapped<dynamic>? tag,
     Wrapped<DateTime>? saleStartedDate,
     Wrapped<DateTime>? saleEndedDate,
     Wrapped<int>? salePrice,
     Wrapped<CampaignTicketPointDiscount?>? pointDiscount,
     Wrapped<CampaignTicketCarbonPointDiscount?>? carbonPointDiscount,
+    Wrapped<CampaignTicketSouvenir?>? souvenir,
     Wrapped<enums.CampaignTicketStatus>? status,
     Wrapped<String>? id,
     Wrapped<DateTime>? createdDate,
@@ -9969,6 +10501,7 @@ extension $CampaignTicketExtension on CampaignTicket {
     return CampaignTicket(
       name: (name != null ? name.value : this.name),
       description: (description != null ? description.value : this.description),
+      tag: (tag != null ? tag.value : this.tag),
       saleStartedDate: (saleStartedDate != null
           ? saleStartedDate.value
           : this.saleStartedDate),
@@ -9982,6 +10515,7 @@ extension $CampaignTicketExtension on CampaignTicket {
       carbonPointDiscount: (carbonPointDiscount != null
           ? carbonPointDiscount.value
           : this.carbonPointDiscount),
+      souvenir: (souvenir != null ? souvenir.value : this.souvenir),
       status: (status != null ? status.value : this.status),
       id: (id != null ? id.value : this.id),
       createdDate: (createdDate != null ? createdDate.value : this.createdDate),
@@ -10078,6 +10612,80 @@ extension $CampaignTicketCarbonPointDiscountExtension
 }
 
 @JsonSerializable(explicitToJson: true)
+class CampaignTicketListItem {
+  const CampaignTicketListItem({
+    required this.id,
+    required this.name,
+    required this.souvenir,
+  });
+
+  factory CampaignTicketListItem.fromJson(Map<String, dynamic> json) =>
+      _$CampaignTicketListItemFromJson(json);
+
+  static const toJsonFactory = _$CampaignTicketListItemToJson;
+  Map<String, dynamic> toJson() => _$CampaignTicketListItemToJson(this);
+
+  @JsonKey(name: 'id')
+  final String id;
+  @JsonKey(name: 'name')
+  final Object name;
+  @JsonKey(name: 'souvenir')
+  final CampaignTicketSouvenir souvenir;
+  static const fromJsonFactory = _$CampaignTicketListItemFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is CampaignTicketListItem &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.name, name) ||
+                const DeepCollectionEquality().equals(other.name, name)) &&
+            (identical(other.souvenir, souvenir) ||
+                const DeepCollectionEquality().equals(
+                  other.souvenir,
+                  souvenir,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(name) ^
+      const DeepCollectionEquality().hash(souvenir) ^
+      runtimeType.hashCode;
+}
+
+extension $CampaignTicketListItemExtension on CampaignTicketListItem {
+  CampaignTicketListItem copyWith({
+    String? id,
+    Object? name,
+    CampaignTicketSouvenir? souvenir,
+  }) {
+    return CampaignTicketListItem(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      souvenir: souvenir ?? this.souvenir,
+    );
+  }
+
+  CampaignTicketListItem copyWithWrapped({
+    Wrapped<String>? id,
+    Wrapped<Object>? name,
+    Wrapped<CampaignTicketSouvenir>? souvenir,
+  }) {
+    return CampaignTicketListItem(
+      id: (id != null ? id.value : this.id),
+      name: (name != null ? name.value : this.name),
+      souvenir: (souvenir != null ? souvenir.value : this.souvenir),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class CampaignTicketPointDiscount {
   const CampaignTicketPointDiscount({
     this.enabled,
@@ -10166,11 +10774,13 @@ class CampaignTicketPublicView {
   const CampaignTicketPublicView({
     required this.name,
     required this.description,
+    this.tag,
     required this.saleStartedDate,
     required this.saleEndedDate,
     required this.salePrice,
     this.pointDiscount,
     this.carbonPointDiscount,
+    this.souvenir,
     required this.status,
     required this.id,
     required this.createdDate,
@@ -10187,6 +10797,8 @@ class CampaignTicketPublicView {
   final Object name;
   @JsonKey(name: 'description')
   final Object description;
+  @JsonKey(name: 'tag')
+  final dynamic tag;
   @JsonKey(name: 'sale_started_date')
   final DateTime saleStartedDate;
   @JsonKey(name: 'sale_ended_date')
@@ -10197,6 +10809,8 @@ class CampaignTicketPublicView {
   final CampaignTicketPointDiscount? pointDiscount;
   @JsonKey(name: 'carbon_point_discount')
   final CampaignTicketCarbonPointDiscount? carbonPointDiscount;
+  @JsonKey(name: 'souvenir')
+  final CampaignTicketSouvenir? souvenir;
   @JsonKey(
     name: 'status',
     toJson: campaignTicketPublicViewStatusToJson,
@@ -10222,6 +10836,8 @@ class CampaignTicketPublicView {
                   other.description,
                   description,
                 )) &&
+            (identical(other.tag, tag) ||
+                const DeepCollectionEquality().equals(other.tag, tag)) &&
             (identical(other.saleStartedDate, saleStartedDate) ||
                 const DeepCollectionEquality().equals(
                   other.saleStartedDate,
@@ -10247,6 +10863,11 @@ class CampaignTicketPublicView {
                   other.carbonPointDiscount,
                   carbonPointDiscount,
                 )) &&
+            (identical(other.souvenir, souvenir) ||
+                const DeepCollectionEquality().equals(
+                  other.souvenir,
+                  souvenir,
+                )) &&
             (identical(other.status, status) ||
                 const DeepCollectionEquality().equals(other.status, status)) &&
             (identical(other.id, id) ||
@@ -10270,11 +10891,13 @@ class CampaignTicketPublicView {
   int get hashCode =>
       const DeepCollectionEquality().hash(name) ^
       const DeepCollectionEquality().hash(description) ^
+      const DeepCollectionEquality().hash(tag) ^
       const DeepCollectionEquality().hash(saleStartedDate) ^
       const DeepCollectionEquality().hash(saleEndedDate) ^
       const DeepCollectionEquality().hash(salePrice) ^
       const DeepCollectionEquality().hash(pointDiscount) ^
       const DeepCollectionEquality().hash(carbonPointDiscount) ^
+      const DeepCollectionEquality().hash(souvenir) ^
       const DeepCollectionEquality().hash(status) ^
       const DeepCollectionEquality().hash(id) ^
       const DeepCollectionEquality().hash(createdDate) ^
@@ -10286,11 +10909,13 @@ extension $CampaignTicketPublicViewExtension on CampaignTicketPublicView {
   CampaignTicketPublicView copyWith({
     Object? name,
     Object? description,
+    dynamic tag,
     DateTime? saleStartedDate,
     DateTime? saleEndedDate,
     int? salePrice,
     CampaignTicketPointDiscount? pointDiscount,
     CampaignTicketCarbonPointDiscount? carbonPointDiscount,
+    CampaignTicketSouvenir? souvenir,
     enums.CampaignTicketPublicViewStatus? status,
     String? id,
     DateTime? createdDate,
@@ -10299,11 +10924,13 @@ extension $CampaignTicketPublicViewExtension on CampaignTicketPublicView {
     return CampaignTicketPublicView(
       name: name ?? this.name,
       description: description ?? this.description,
+      tag: tag ?? this.tag,
       saleStartedDate: saleStartedDate ?? this.saleStartedDate,
       saleEndedDate: saleEndedDate ?? this.saleEndedDate,
       salePrice: salePrice ?? this.salePrice,
       pointDiscount: pointDiscount ?? this.pointDiscount,
       carbonPointDiscount: carbonPointDiscount ?? this.carbonPointDiscount,
+      souvenir: souvenir ?? this.souvenir,
       status: status ?? this.status,
       id: id ?? this.id,
       createdDate: createdDate ?? this.createdDate,
@@ -10314,11 +10941,13 @@ extension $CampaignTicketPublicViewExtension on CampaignTicketPublicView {
   CampaignTicketPublicView copyWithWrapped({
     Wrapped<Object>? name,
     Wrapped<Object>? description,
+    Wrapped<dynamic>? tag,
     Wrapped<DateTime>? saleStartedDate,
     Wrapped<DateTime>? saleEndedDate,
     Wrapped<int>? salePrice,
     Wrapped<CampaignTicketPointDiscount?>? pointDiscount,
     Wrapped<CampaignTicketCarbonPointDiscount?>? carbonPointDiscount,
+    Wrapped<CampaignTicketSouvenir?>? souvenir,
     Wrapped<enums.CampaignTicketPublicViewStatus>? status,
     Wrapped<String>? id,
     Wrapped<DateTime>? createdDate,
@@ -10327,6 +10956,7 @@ extension $CampaignTicketPublicViewExtension on CampaignTicketPublicView {
     return CampaignTicketPublicView(
       name: (name != null ? name.value : this.name),
       description: (description != null ? description.value : this.description),
+      tag: (tag != null ? tag.value : this.tag),
       saleStartedDate: (saleStartedDate != null
           ? saleStartedDate.value
           : this.saleStartedDate),
@@ -10340,10 +10970,69 @@ extension $CampaignTicketPublicViewExtension on CampaignTicketPublicView {
       carbonPointDiscount: (carbonPointDiscount != null
           ? carbonPointDiscount.value
           : this.carbonPointDiscount),
+      souvenir: (souvenir != null ? souvenir.value : this.souvenir),
       status: (status != null ? status.value : this.status),
       id: (id != null ? id.value : this.id),
       createdDate: (createdDate != null ? createdDate.value : this.createdDate),
       updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class CampaignTicketSouvenir {
+  const CampaignTicketSouvenir({this.enabled, this.note});
+
+  factory CampaignTicketSouvenir.fromJson(Map<String, dynamic> json) =>
+      _$CampaignTicketSouvenirFromJson(json);
+
+  static const toJsonFactory = _$CampaignTicketSouvenirToJson;
+  Map<String, dynamic> toJson() => _$CampaignTicketSouvenirToJson(this);
+
+  @JsonKey(name: 'enabled', defaultValue: false)
+  final bool? enabled;
+  @JsonKey(name: 'note')
+  final Object? note;
+  static const fromJsonFactory = _$CampaignTicketSouvenirFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is CampaignTicketSouvenir &&
+            (identical(other.enabled, enabled) ||
+                const DeepCollectionEquality().equals(
+                  other.enabled,
+                  enabled,
+                )) &&
+            (identical(other.note, note) ||
+                const DeepCollectionEquality().equals(other.note, note)));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(enabled) ^
+      const DeepCollectionEquality().hash(note) ^
+      runtimeType.hashCode;
+}
+
+extension $CampaignTicketSouvenirExtension on CampaignTicketSouvenir {
+  CampaignTicketSouvenir copyWith({bool? enabled, Object? note}) {
+    return CampaignTicketSouvenir(
+      enabled: enabled ?? this.enabled,
+      note: note ?? this.note,
+    );
+  }
+
+  CampaignTicketSouvenir copyWithWrapped({
+    Wrapped<bool?>? enabled,
+    Wrapped<Object?>? note,
+  }) {
+    return CampaignTicketSouvenir(
+      enabled: (enabled != null ? enabled.value : this.enabled),
+      note: (note != null ? note.value : this.note),
     );
   }
 }
@@ -12256,11 +12945,13 @@ class CreateOrUpdateCampaignTicket {
   const CreateOrUpdateCampaignTicket({
     required this.name,
     required this.description,
+    this.tag,
     required this.saleStartedDate,
     required this.saleEndedDate,
     required this.salePrice,
     this.pointDiscount,
     this.carbonPointDiscount,
+    this.souvenir,
     required this.status,
   });
 
@@ -12274,6 +12965,8 @@ class CreateOrUpdateCampaignTicket {
   final Object name;
   @JsonKey(name: 'description')
   final Object description;
+  @JsonKey(name: 'tag')
+  final dynamic tag;
   @JsonKey(name: 'sale_started_date')
   final DateTime saleStartedDate;
   @JsonKey(name: 'sale_ended_date')
@@ -12284,6 +12977,8 @@ class CreateOrUpdateCampaignTicket {
   final CampaignTicketPointDiscount? pointDiscount;
   @JsonKey(name: 'carbon_point_discount')
   final CampaignTicketCarbonPointDiscount? carbonPointDiscount;
+  @JsonKey(name: 'souvenir')
+  final CampaignTicketSouvenir? souvenir;
   @JsonKey(
     name: 'status',
     toJson: createOrUpdateCampaignTicketStatusToJson,
@@ -12303,6 +12998,8 @@ class CreateOrUpdateCampaignTicket {
                   other.description,
                   description,
                 )) &&
+            (identical(other.tag, tag) ||
+                const DeepCollectionEquality().equals(other.tag, tag)) &&
             (identical(other.saleStartedDate, saleStartedDate) ||
                 const DeepCollectionEquality().equals(
                   other.saleStartedDate,
@@ -12328,6 +13025,11 @@ class CreateOrUpdateCampaignTicket {
                   other.carbonPointDiscount,
                   carbonPointDiscount,
                 )) &&
+            (identical(other.souvenir, souvenir) ||
+                const DeepCollectionEquality().equals(
+                  other.souvenir,
+                  souvenir,
+                )) &&
             (identical(other.status, status) ||
                 const DeepCollectionEquality().equals(other.status, status)));
   }
@@ -12339,11 +13041,13 @@ class CreateOrUpdateCampaignTicket {
   int get hashCode =>
       const DeepCollectionEquality().hash(name) ^
       const DeepCollectionEquality().hash(description) ^
+      const DeepCollectionEquality().hash(tag) ^
       const DeepCollectionEquality().hash(saleStartedDate) ^
       const DeepCollectionEquality().hash(saleEndedDate) ^
       const DeepCollectionEquality().hash(salePrice) ^
       const DeepCollectionEquality().hash(pointDiscount) ^
       const DeepCollectionEquality().hash(carbonPointDiscount) ^
+      const DeepCollectionEquality().hash(souvenir) ^
       const DeepCollectionEquality().hash(status) ^
       runtimeType.hashCode;
 }
@@ -12353,21 +13057,25 @@ extension $CreateOrUpdateCampaignTicketExtension
   CreateOrUpdateCampaignTicket copyWith({
     Object? name,
     Object? description,
+    dynamic tag,
     DateTime? saleStartedDate,
     DateTime? saleEndedDate,
     int? salePrice,
     CampaignTicketPointDiscount? pointDiscount,
     CampaignTicketCarbonPointDiscount? carbonPointDiscount,
+    CampaignTicketSouvenir? souvenir,
     enums.CreateOrUpdateCampaignTicketStatus? status,
   }) {
     return CreateOrUpdateCampaignTicket(
       name: name ?? this.name,
       description: description ?? this.description,
+      tag: tag ?? this.tag,
       saleStartedDate: saleStartedDate ?? this.saleStartedDate,
       saleEndedDate: saleEndedDate ?? this.saleEndedDate,
       salePrice: salePrice ?? this.salePrice,
       pointDiscount: pointDiscount ?? this.pointDiscount,
       carbonPointDiscount: carbonPointDiscount ?? this.carbonPointDiscount,
+      souvenir: souvenir ?? this.souvenir,
       status: status ?? this.status,
     );
   }
@@ -12375,16 +13083,19 @@ extension $CreateOrUpdateCampaignTicketExtension
   CreateOrUpdateCampaignTicket copyWithWrapped({
     Wrapped<Object>? name,
     Wrapped<Object>? description,
+    Wrapped<dynamic>? tag,
     Wrapped<DateTime>? saleStartedDate,
     Wrapped<DateTime>? saleEndedDate,
     Wrapped<int>? salePrice,
     Wrapped<CampaignTicketPointDiscount?>? pointDiscount,
     Wrapped<CampaignTicketCarbonPointDiscount?>? carbonPointDiscount,
+    Wrapped<CampaignTicketSouvenir?>? souvenir,
     Wrapped<enums.CreateOrUpdateCampaignTicketStatus>? status,
   }) {
     return CreateOrUpdateCampaignTicket(
       name: (name != null ? name.value : this.name),
       description: (description != null ? description.value : this.description),
+      tag: (tag != null ? tag.value : this.tag),
       saleStartedDate: (saleStartedDate != null
           ? saleStartedDate.value
           : this.saleStartedDate),
@@ -12398,6 +13109,7 @@ extension $CreateOrUpdateCampaignTicketExtension
       carbonPointDiscount: (carbonPointDiscount != null
           ? carbonPointDiscount.value
           : this.carbonPointDiscount),
+      souvenir: (souvenir != null ? souvenir.value : this.souvenir),
       status: (status != null ? status.value : this.status),
     );
   }
@@ -12746,6 +13458,119 @@ extension $CreateOrUpdateTermAndConditionExtension
 }
 
 @JsonSerializable(explicitToJson: true)
+class CreateOrUpdateUserCampaignTicket {
+  const CreateOrUpdateUserCampaignTicket({
+    required this.user,
+    required this.campaignTicket,
+    this.souvenirNote,
+    required this.purchaseDate,
+    required this.status,
+  });
+
+  factory CreateOrUpdateUserCampaignTicket.fromJson(
+    Map<String, dynamic> json,
+  ) => _$CreateOrUpdateUserCampaignTicketFromJson(json);
+
+  static const toJsonFactory = _$CreateOrUpdateUserCampaignTicketToJson;
+  Map<String, dynamic> toJson() =>
+      _$CreateOrUpdateUserCampaignTicketToJson(this);
+
+  @JsonKey(name: 'user')
+  final String user;
+  @JsonKey(name: 'campaign_ticket')
+  final String campaignTicket;
+  @JsonKey(name: 'souvenir_note')
+  final dynamic souvenirNote;
+  @JsonKey(name: 'purchase_date')
+  final String purchaseDate;
+  @JsonKey(
+    name: 'status',
+    toJson: createOrUpdateUserCampaignTicketStatusToJson,
+    fromJson: createOrUpdateUserCampaignTicketStatusFromJson,
+  )
+  final enums.CreateOrUpdateUserCampaignTicketStatus status;
+  static const fromJsonFactory = _$CreateOrUpdateUserCampaignTicketFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is CreateOrUpdateUserCampaignTicket &&
+            (identical(other.user, user) ||
+                const DeepCollectionEquality().equals(other.user, user)) &&
+            (identical(other.campaignTicket, campaignTicket) ||
+                const DeepCollectionEquality().equals(
+                  other.campaignTicket,
+                  campaignTicket,
+                )) &&
+            (identical(other.souvenirNote, souvenirNote) ||
+                const DeepCollectionEquality().equals(
+                  other.souvenirNote,
+                  souvenirNote,
+                )) &&
+            (identical(other.purchaseDate, purchaseDate) ||
+                const DeepCollectionEquality().equals(
+                  other.purchaseDate,
+                  purchaseDate,
+                )) &&
+            (identical(other.status, status) ||
+                const DeepCollectionEquality().equals(other.status, status)));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(user) ^
+      const DeepCollectionEquality().hash(campaignTicket) ^
+      const DeepCollectionEquality().hash(souvenirNote) ^
+      const DeepCollectionEquality().hash(purchaseDate) ^
+      const DeepCollectionEquality().hash(status) ^
+      runtimeType.hashCode;
+}
+
+extension $CreateOrUpdateUserCampaignTicketExtension
+    on CreateOrUpdateUserCampaignTicket {
+  CreateOrUpdateUserCampaignTicket copyWith({
+    String? user,
+    String? campaignTicket,
+    dynamic souvenirNote,
+    String? purchaseDate,
+    enums.CreateOrUpdateUserCampaignTicketStatus? status,
+  }) {
+    return CreateOrUpdateUserCampaignTicket(
+      user: user ?? this.user,
+      campaignTicket: campaignTicket ?? this.campaignTicket,
+      souvenirNote: souvenirNote ?? this.souvenirNote,
+      purchaseDate: purchaseDate ?? this.purchaseDate,
+      status: status ?? this.status,
+    );
+  }
+
+  CreateOrUpdateUserCampaignTicket copyWithWrapped({
+    Wrapped<String>? user,
+    Wrapped<String>? campaignTicket,
+    Wrapped<dynamic>? souvenirNote,
+    Wrapped<String>? purchaseDate,
+    Wrapped<enums.CreateOrUpdateUserCampaignTicketStatus>? status,
+  }) {
+    return CreateOrUpdateUserCampaignTicket(
+      user: (user != null ? user.value : this.user),
+      campaignTicket: (campaignTicket != null
+          ? campaignTicket.value
+          : this.campaignTicket),
+      souvenirNote: (souvenirNote != null
+          ? souvenirNote.value
+          : this.souvenirNote),
+      purchaseDate: (purchaseDate != null
+          ? purchaseDate.value
+          : this.purchaseDate),
+      status: (status != null ? status.value : this.status),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
 class CreatePopup {
   const CreatePopup({
     required this.name,
@@ -12842,6 +13667,53 @@ extension $CreatePopupExtension on CreatePopup {
       status: (status != null ? status.value : this.status),
       startedDate: (startedDate != null ? startedDate.value : this.startedDate),
       endedDate: (endedDate != null ? endedDate.value : this.endedDate),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class CreatePurchaseBody {
+  const CreatePurchaseBody({this.souvenirNote});
+
+  factory CreatePurchaseBody.fromJson(Map<String, dynamic> json) =>
+      _$CreatePurchaseBodyFromJson(json);
+
+  static const toJsonFactory = _$CreatePurchaseBodyToJson;
+  Map<String, dynamic> toJson() => _$CreatePurchaseBodyToJson(this);
+
+  @JsonKey(name: 'souvenir_note')
+  final dynamic souvenirNote;
+  static const fromJsonFactory = _$CreatePurchaseBodyFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is CreatePurchaseBody &&
+            (identical(other.souvenirNote, souvenirNote) ||
+                const DeepCollectionEquality().equals(
+                  other.souvenirNote,
+                  souvenirNote,
+                )));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(souvenirNote) ^ runtimeType.hashCode;
+}
+
+extension $CreatePurchaseBodyExtension on CreatePurchaseBody {
+  CreatePurchaseBody copyWith({dynamic souvenirNote}) {
+    return CreatePurchaseBody(souvenirNote: souvenirNote ?? this.souvenirNote);
+  }
+
+  CreatePurchaseBody copyWithWrapped({Wrapped<dynamic>? souvenirNote}) {
+    return CreatePurchaseBody(
+      souvenirNote: (souvenirNote != null
+          ? souvenirNote.value
+          : this.souvenirNote),
     );
   }
 }
@@ -22409,8 +23281,14 @@ class UserCampaignTicket {
     required this.id,
     required this.createdDate,
     required this.updatedDate,
+    required this.user,
+    required this.campaign,
     required this.campaignTicket,
+    this.souvenirNote,
     required this.purchaseDate,
+    required this.status,
+    this.createdBy,
+    this.updatedBy,
   });
 
   factory UserCampaignTicket.fromJson(Map<String, dynamic> json) =>
@@ -22425,10 +23303,26 @@ class UserCampaignTicket {
   final DateTime createdDate;
   @JsonKey(name: 'updated_date')
   final DateTime updatedDate;
+  @JsonKey(name: 'user')
+  final User user;
+  @JsonKey(name: 'campaign')
+  final Campaign campaign;
   @JsonKey(name: 'campaign_ticket')
-  final CampaignTicketPublicView campaignTicket;
+  final CampaignTicket campaignTicket;
+  @JsonKey(name: 'souvenir_note')
+  final dynamic souvenirNote;
   @JsonKey(name: 'purchase_date')
   final DateTime purchaseDate;
+  @JsonKey(
+    name: 'status',
+    toJson: userCampaignTicketStatusToJson,
+    fromJson: userCampaignTicketStatusFromJson,
+  )
+  final enums.UserCampaignTicketStatus status;
+  @JsonKey(name: 'created_by')
+  final dynamic createdBy;
+  @JsonKey(name: 'updated_by')
+  final dynamic updatedBy;
   static const fromJsonFactory = _$UserCampaignTicketFromJson;
 
   @override
@@ -22447,15 +23341,39 @@ class UserCampaignTicket {
                   other.updatedDate,
                   updatedDate,
                 )) &&
+            (identical(other.user, user) ||
+                const DeepCollectionEquality().equals(other.user, user)) &&
+            (identical(other.campaign, campaign) ||
+                const DeepCollectionEquality().equals(
+                  other.campaign,
+                  campaign,
+                )) &&
             (identical(other.campaignTicket, campaignTicket) ||
                 const DeepCollectionEquality().equals(
                   other.campaignTicket,
                   campaignTicket,
                 )) &&
+            (identical(other.souvenirNote, souvenirNote) ||
+                const DeepCollectionEquality().equals(
+                  other.souvenirNote,
+                  souvenirNote,
+                )) &&
             (identical(other.purchaseDate, purchaseDate) ||
                 const DeepCollectionEquality().equals(
                   other.purchaseDate,
                   purchaseDate,
+                )) &&
+            (identical(other.status, status) ||
+                const DeepCollectionEquality().equals(other.status, status)) &&
+            (identical(other.createdBy, createdBy) ||
+                const DeepCollectionEquality().equals(
+                  other.createdBy,
+                  createdBy,
+                )) &&
+            (identical(other.updatedBy, updatedBy) ||
+                const DeepCollectionEquality().equals(
+                  other.updatedBy,
+                  updatedBy,
                 )));
   }
 
@@ -22467,8 +23385,14 @@ class UserCampaignTicket {
       const DeepCollectionEquality().hash(id) ^
       const DeepCollectionEquality().hash(createdDate) ^
       const DeepCollectionEquality().hash(updatedDate) ^
+      const DeepCollectionEquality().hash(user) ^
+      const DeepCollectionEquality().hash(campaign) ^
       const DeepCollectionEquality().hash(campaignTicket) ^
+      const DeepCollectionEquality().hash(souvenirNote) ^
       const DeepCollectionEquality().hash(purchaseDate) ^
+      const DeepCollectionEquality().hash(status) ^
+      const DeepCollectionEquality().hash(createdBy) ^
+      const DeepCollectionEquality().hash(updatedBy) ^
       runtimeType.hashCode;
 }
 
@@ -22477,15 +23401,27 @@ extension $UserCampaignTicketExtension on UserCampaignTicket {
     String? id,
     DateTime? createdDate,
     DateTime? updatedDate,
-    CampaignTicketPublicView? campaignTicket,
+    User? user,
+    Campaign? campaign,
+    CampaignTicket? campaignTicket,
+    dynamic souvenirNote,
     DateTime? purchaseDate,
+    enums.UserCampaignTicketStatus? status,
+    dynamic createdBy,
+    dynamic updatedBy,
   }) {
     return UserCampaignTicket(
       id: id ?? this.id,
       createdDate: createdDate ?? this.createdDate,
       updatedDate: updatedDate ?? this.updatedDate,
+      user: user ?? this.user,
+      campaign: campaign ?? this.campaign,
       campaignTicket: campaignTicket ?? this.campaignTicket,
+      souvenirNote: souvenirNote ?? this.souvenirNote,
       purchaseDate: purchaseDate ?? this.purchaseDate,
+      status: status ?? this.status,
+      createdBy: createdBy ?? this.createdBy,
+      updatedBy: updatedBy ?? this.updatedBy,
     );
   }
 
@@ -22493,19 +23429,170 @@ extension $UserCampaignTicketExtension on UserCampaignTicket {
     Wrapped<String>? id,
     Wrapped<DateTime>? createdDate,
     Wrapped<DateTime>? updatedDate,
-    Wrapped<CampaignTicketPublicView>? campaignTicket,
+    Wrapped<User>? user,
+    Wrapped<Campaign>? campaign,
+    Wrapped<CampaignTicket>? campaignTicket,
+    Wrapped<dynamic>? souvenirNote,
     Wrapped<DateTime>? purchaseDate,
+    Wrapped<enums.UserCampaignTicketStatus>? status,
+    Wrapped<dynamic>? createdBy,
+    Wrapped<dynamic>? updatedBy,
   }) {
     return UserCampaignTicket(
+      id: (id != null ? id.value : this.id),
+      createdDate: (createdDate != null ? createdDate.value : this.createdDate),
+      updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
+      user: (user != null ? user.value : this.user),
+      campaign: (campaign != null ? campaign.value : this.campaign),
+      campaignTicket: (campaignTicket != null
+          ? campaignTicket.value
+          : this.campaignTicket),
+      souvenirNote: (souvenirNote != null
+          ? souvenirNote.value
+          : this.souvenirNote),
+      purchaseDate: (purchaseDate != null
+          ? purchaseDate.value
+          : this.purchaseDate),
+      status: (status != null ? status.value : this.status),
+      createdBy: (createdBy != null ? createdBy.value : this.createdBy),
+      updatedBy: (updatedBy != null ? updatedBy.value : this.updatedBy),
+    );
+  }
+}
+
+@JsonSerializable(explicitToJson: true)
+class UserCampaignTicketPublicView {
+  const UserCampaignTicketPublicView({
+    required this.id,
+    required this.createdDate,
+    required this.updatedDate,
+    required this.campaignTicket,
+    this.souvenirNote,
+    required this.purchaseDate,
+    required this.status,
+  });
+
+  factory UserCampaignTicketPublicView.fromJson(Map<String, dynamic> json) =>
+      _$UserCampaignTicketPublicViewFromJson(json);
+
+  static const toJsonFactory = _$UserCampaignTicketPublicViewToJson;
+  Map<String, dynamic> toJson() => _$UserCampaignTicketPublicViewToJson(this);
+
+  @JsonKey(name: 'id')
+  final String id;
+  @JsonKey(name: 'created_date')
+  final DateTime createdDate;
+  @JsonKey(name: 'updated_date')
+  final DateTime updatedDate;
+  @JsonKey(name: 'campaign_ticket')
+  final CampaignTicketPublicView campaignTicket;
+  @JsonKey(name: 'souvenir_note')
+  final dynamic souvenirNote;
+  @JsonKey(name: 'purchase_date')
+  final DateTime purchaseDate;
+  @JsonKey(
+    name: 'status',
+    toJson: userCampaignTicketPublicViewStatusToJson,
+    fromJson: userCampaignTicketPublicViewStatusFromJson,
+  )
+  final enums.UserCampaignTicketPublicViewStatus status;
+  static const fromJsonFactory = _$UserCampaignTicketPublicViewFromJson;
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is UserCampaignTicketPublicView &&
+            (identical(other.id, id) ||
+                const DeepCollectionEquality().equals(other.id, id)) &&
+            (identical(other.createdDate, createdDate) ||
+                const DeepCollectionEquality().equals(
+                  other.createdDate,
+                  createdDate,
+                )) &&
+            (identical(other.updatedDate, updatedDate) ||
+                const DeepCollectionEquality().equals(
+                  other.updatedDate,
+                  updatedDate,
+                )) &&
+            (identical(other.campaignTicket, campaignTicket) ||
+                const DeepCollectionEquality().equals(
+                  other.campaignTicket,
+                  campaignTicket,
+                )) &&
+            (identical(other.souvenirNote, souvenirNote) ||
+                const DeepCollectionEquality().equals(
+                  other.souvenirNote,
+                  souvenirNote,
+                )) &&
+            (identical(other.purchaseDate, purchaseDate) ||
+                const DeepCollectionEquality().equals(
+                  other.purchaseDate,
+                  purchaseDate,
+                )) &&
+            (identical(other.status, status) ||
+                const DeepCollectionEquality().equals(other.status, status)));
+  }
+
+  @override
+  String toString() => jsonEncode(this);
+
+  @override
+  int get hashCode =>
+      const DeepCollectionEquality().hash(id) ^
+      const DeepCollectionEquality().hash(createdDate) ^
+      const DeepCollectionEquality().hash(updatedDate) ^
+      const DeepCollectionEquality().hash(campaignTicket) ^
+      const DeepCollectionEquality().hash(souvenirNote) ^
+      const DeepCollectionEquality().hash(purchaseDate) ^
+      const DeepCollectionEquality().hash(status) ^
+      runtimeType.hashCode;
+}
+
+extension $UserCampaignTicketPublicViewExtension
+    on UserCampaignTicketPublicView {
+  UserCampaignTicketPublicView copyWith({
+    String? id,
+    DateTime? createdDate,
+    DateTime? updatedDate,
+    CampaignTicketPublicView? campaignTicket,
+    dynamic souvenirNote,
+    DateTime? purchaseDate,
+    enums.UserCampaignTicketPublicViewStatus? status,
+  }) {
+    return UserCampaignTicketPublicView(
+      id: id ?? this.id,
+      createdDate: createdDate ?? this.createdDate,
+      updatedDate: updatedDate ?? this.updatedDate,
+      campaignTicket: campaignTicket ?? this.campaignTicket,
+      souvenirNote: souvenirNote ?? this.souvenirNote,
+      purchaseDate: purchaseDate ?? this.purchaseDate,
+      status: status ?? this.status,
+    );
+  }
+
+  UserCampaignTicketPublicView copyWithWrapped({
+    Wrapped<String>? id,
+    Wrapped<DateTime>? createdDate,
+    Wrapped<DateTime>? updatedDate,
+    Wrapped<CampaignTicketPublicView>? campaignTicket,
+    Wrapped<dynamic>? souvenirNote,
+    Wrapped<DateTime>? purchaseDate,
+    Wrapped<enums.UserCampaignTicketPublicViewStatus>? status,
+  }) {
+    return UserCampaignTicketPublicView(
       id: (id != null ? id.value : this.id),
       createdDate: (createdDate != null ? createdDate.value : this.createdDate),
       updatedDate: (updatedDate != null ? updatedDate.value : this.updatedDate),
       campaignTicket: (campaignTicket != null
           ? campaignTicket.value
           : this.campaignTicket),
+      souvenirNote: (souvenirNote != null
+          ? souvenirNote.value
+          : this.souvenirNote),
       purchaseDate: (purchaseDate != null
           ? purchaseDate.value
           : this.purchaseDate),
+      status: (status != null ? status.value : this.status),
     );
   }
 }
@@ -24493,6 +25580,233 @@ extension $WalletTransactionExtension on WalletTransaction {
       createdDate: (createdDate != null ? createdDate.value : this.createdDate),
     );
   }
+}
+
+String? activityTypeNullableToJson(enums.ActivityType? activityType) {
+  return activityType?.value;
+}
+
+String? activityTypeToJson(enums.ActivityType activityType) {
+  return activityType.value;
+}
+
+enums.ActivityType activityTypeFromJson(
+  Object? activityType, [
+  enums.ActivityType? defaultValue,
+]) {
+  return enums.ActivityType.values.firstWhereOrNull(
+        (e) => e.value == activityType,
+      ) ??
+      defaultValue ??
+      enums.ActivityType.swaggerGeneratedUnknown;
+}
+
+enums.ActivityType? activityTypeNullableFromJson(
+  Object? activityType, [
+  enums.ActivityType? defaultValue,
+]) {
+  if (activityType == null) {
+    return null;
+  }
+  return enums.ActivityType.values.firstWhereOrNull(
+        (e) => e.value == activityType,
+      ) ??
+      defaultValue;
+}
+
+String activityTypeExplodedListToJson(List<enums.ActivityType>? activityType) {
+  return activityType?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> activityTypeListToJson(List<enums.ActivityType>? activityType) {
+  if (activityType == null) {
+    return [];
+  }
+
+  return activityType.map((e) => e.value!).toList();
+}
+
+List<enums.ActivityType> activityTypeListFromJson(
+  List? activityType, [
+  List<enums.ActivityType>? defaultValue,
+]) {
+  if (activityType == null) {
+    return defaultValue ?? [];
+  }
+
+  return activityType.map((e) => activityTypeFromJson(e.toString())).toList();
+}
+
+List<enums.ActivityType>? activityTypeNullableListFromJson(
+  List? activityType, [
+  List<enums.ActivityType>? defaultValue,
+]) {
+  if (activityType == null) {
+    return defaultValue;
+  }
+
+  return activityType.map((e) => activityTypeFromJson(e.toString())).toList();
+}
+
+String? activityActivityStatusNullableToJson(
+  enums.ActivityActivityStatus? activityActivityStatus,
+) {
+  return activityActivityStatus?.value;
+}
+
+String? activityActivityStatusToJson(
+  enums.ActivityActivityStatus activityActivityStatus,
+) {
+  return activityActivityStatus.value;
+}
+
+enums.ActivityActivityStatus activityActivityStatusFromJson(
+  Object? activityActivityStatus, [
+  enums.ActivityActivityStatus? defaultValue,
+]) {
+  return enums.ActivityActivityStatus.values.firstWhereOrNull(
+        (e) => e.value == activityActivityStatus,
+      ) ??
+      defaultValue ??
+      enums.ActivityActivityStatus.swaggerGeneratedUnknown;
+}
+
+enums.ActivityActivityStatus? activityActivityStatusNullableFromJson(
+  Object? activityActivityStatus, [
+  enums.ActivityActivityStatus? defaultValue,
+]) {
+  if (activityActivityStatus == null) {
+    return null;
+  }
+  return enums.ActivityActivityStatus.values.firstWhereOrNull(
+        (e) => e.value == activityActivityStatus,
+      ) ??
+      defaultValue;
+}
+
+String activityActivityStatusExplodedListToJson(
+  List<enums.ActivityActivityStatus>? activityActivityStatus,
+) {
+  return activityActivityStatus?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> activityActivityStatusListToJson(
+  List<enums.ActivityActivityStatus>? activityActivityStatus,
+) {
+  if (activityActivityStatus == null) {
+    return [];
+  }
+
+  return activityActivityStatus.map((e) => e.value!).toList();
+}
+
+List<enums.ActivityActivityStatus> activityActivityStatusListFromJson(
+  List? activityActivityStatus, [
+  List<enums.ActivityActivityStatus>? defaultValue,
+]) {
+  if (activityActivityStatus == null) {
+    return defaultValue ?? [];
+  }
+
+  return activityActivityStatus
+      .map((e) => activityActivityStatusFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.ActivityActivityStatus>? activityActivityStatusNullableListFromJson(
+  List? activityActivityStatus, [
+  List<enums.ActivityActivityStatus>? defaultValue,
+]) {
+  if (activityActivityStatus == null) {
+    return defaultValue;
+  }
+
+  return activityActivityStatus
+      .map((e) => activityActivityStatusFromJson(e.toString()))
+      .toList();
+}
+
+String? activityCampaignMetaCampaignTypeNullableToJson(
+  enums.ActivityCampaignMetaCampaignType? activityCampaignMetaCampaignType,
+) {
+  return activityCampaignMetaCampaignType?.value;
+}
+
+String? activityCampaignMetaCampaignTypeToJson(
+  enums.ActivityCampaignMetaCampaignType activityCampaignMetaCampaignType,
+) {
+  return activityCampaignMetaCampaignType.value;
+}
+
+enums.ActivityCampaignMetaCampaignType activityCampaignMetaCampaignTypeFromJson(
+  Object? activityCampaignMetaCampaignType, [
+  enums.ActivityCampaignMetaCampaignType? defaultValue,
+]) {
+  return enums.ActivityCampaignMetaCampaignType.values.firstWhereOrNull(
+        (e) => e.value == activityCampaignMetaCampaignType,
+      ) ??
+      defaultValue ??
+      enums.ActivityCampaignMetaCampaignType.swaggerGeneratedUnknown;
+}
+
+enums.ActivityCampaignMetaCampaignType?
+activityCampaignMetaCampaignTypeNullableFromJson(
+  Object? activityCampaignMetaCampaignType, [
+  enums.ActivityCampaignMetaCampaignType? defaultValue,
+]) {
+  if (activityCampaignMetaCampaignType == null) {
+    return null;
+  }
+  return enums.ActivityCampaignMetaCampaignType.values.firstWhereOrNull(
+        (e) => e.value == activityCampaignMetaCampaignType,
+      ) ??
+      defaultValue;
+}
+
+String activityCampaignMetaCampaignTypeExplodedListToJson(
+  List<enums.ActivityCampaignMetaCampaignType>?
+  activityCampaignMetaCampaignType,
+) {
+  return activityCampaignMetaCampaignType?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> activityCampaignMetaCampaignTypeListToJson(
+  List<enums.ActivityCampaignMetaCampaignType>?
+  activityCampaignMetaCampaignType,
+) {
+  if (activityCampaignMetaCampaignType == null) {
+    return [];
+  }
+
+  return activityCampaignMetaCampaignType.map((e) => e.value!).toList();
+}
+
+List<enums.ActivityCampaignMetaCampaignType>
+activityCampaignMetaCampaignTypeListFromJson(
+  List? activityCampaignMetaCampaignType, [
+  List<enums.ActivityCampaignMetaCampaignType>? defaultValue,
+]) {
+  if (activityCampaignMetaCampaignType == null) {
+    return defaultValue ?? [];
+  }
+
+  return activityCampaignMetaCampaignType
+      .map((e) => activityCampaignMetaCampaignTypeFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.ActivityCampaignMetaCampaignType>?
+activityCampaignMetaCampaignTypeNullableListFromJson(
+  List? activityCampaignMetaCampaignType, [
+  List<enums.ActivityCampaignMetaCampaignType>? defaultValue,
+]) {
+  if (activityCampaignMetaCampaignType == null) {
+    return defaultValue;
+  }
+
+  return activityCampaignMetaCampaignType
+      .map((e) => activityCampaignMetaCampaignTypeFromJson(e.toString()))
+      .toList();
 }
 
 String? backOfficeUserRolesNullableToJson(
@@ -26799,6 +28113,95 @@ createOrUpdateTagStatusNullableListFromJson(
 
   return createOrUpdateTagStatus
       .map((e) => createOrUpdateTagStatusFromJson(e.toString()))
+      .toList();
+}
+
+String? createOrUpdateUserCampaignTicketStatusNullableToJson(
+  enums.CreateOrUpdateUserCampaignTicketStatus?
+  createOrUpdateUserCampaignTicketStatus,
+) {
+  return createOrUpdateUserCampaignTicketStatus?.value;
+}
+
+String? createOrUpdateUserCampaignTicketStatusToJson(
+  enums.CreateOrUpdateUserCampaignTicketStatus
+  createOrUpdateUserCampaignTicketStatus,
+) {
+  return createOrUpdateUserCampaignTicketStatus.value;
+}
+
+enums.CreateOrUpdateUserCampaignTicketStatus
+createOrUpdateUserCampaignTicketStatusFromJson(
+  Object? createOrUpdateUserCampaignTicketStatus, [
+  enums.CreateOrUpdateUserCampaignTicketStatus? defaultValue,
+]) {
+  return enums.CreateOrUpdateUserCampaignTicketStatus.values.firstWhereOrNull(
+        (e) => e.value == createOrUpdateUserCampaignTicketStatus,
+      ) ??
+      defaultValue ??
+      enums.CreateOrUpdateUserCampaignTicketStatus.swaggerGeneratedUnknown;
+}
+
+enums.CreateOrUpdateUserCampaignTicketStatus?
+createOrUpdateUserCampaignTicketStatusNullableFromJson(
+  Object? createOrUpdateUserCampaignTicketStatus, [
+  enums.CreateOrUpdateUserCampaignTicketStatus? defaultValue,
+]) {
+  if (createOrUpdateUserCampaignTicketStatus == null) {
+    return null;
+  }
+  return enums.CreateOrUpdateUserCampaignTicketStatus.values.firstWhereOrNull(
+        (e) => e.value == createOrUpdateUserCampaignTicketStatus,
+      ) ??
+      defaultValue;
+}
+
+String createOrUpdateUserCampaignTicketStatusExplodedListToJson(
+  List<enums.CreateOrUpdateUserCampaignTicketStatus>?
+  createOrUpdateUserCampaignTicketStatus,
+) {
+  return createOrUpdateUserCampaignTicketStatus
+          ?.map((e) => e.value!)
+          .join(',') ??
+      '';
+}
+
+List<String> createOrUpdateUserCampaignTicketStatusListToJson(
+  List<enums.CreateOrUpdateUserCampaignTicketStatus>?
+  createOrUpdateUserCampaignTicketStatus,
+) {
+  if (createOrUpdateUserCampaignTicketStatus == null) {
+    return [];
+  }
+
+  return createOrUpdateUserCampaignTicketStatus.map((e) => e.value!).toList();
+}
+
+List<enums.CreateOrUpdateUserCampaignTicketStatus>
+createOrUpdateUserCampaignTicketStatusListFromJson(
+  List? createOrUpdateUserCampaignTicketStatus, [
+  List<enums.CreateOrUpdateUserCampaignTicketStatus>? defaultValue,
+]) {
+  if (createOrUpdateUserCampaignTicketStatus == null) {
+    return defaultValue ?? [];
+  }
+
+  return createOrUpdateUserCampaignTicketStatus
+      .map((e) => createOrUpdateUserCampaignTicketStatusFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.CreateOrUpdateUserCampaignTicketStatus>?
+createOrUpdateUserCampaignTicketStatusNullableListFromJson(
+  List? createOrUpdateUserCampaignTicketStatus, [
+  List<enums.CreateOrUpdateUserCampaignTicketStatus>? defaultValue,
+]) {
+  if (createOrUpdateUserCampaignTicketStatus == null) {
+    return defaultValue;
+  }
+
+  return createOrUpdateUserCampaignTicketStatus
+      .map((e) => createOrUpdateUserCampaignTicketStatusFromJson(e.toString()))
       .toList();
 }
 
@@ -29825,6 +31228,170 @@ userCampaignProgressPublicViewJoinedTypeNullableListFromJson(
       .map(
         (e) => userCampaignProgressPublicViewJoinedTypeFromJson(e.toString()),
       )
+      .toList();
+}
+
+String? userCampaignTicketStatusNullableToJson(
+  enums.UserCampaignTicketStatus? userCampaignTicketStatus,
+) {
+  return userCampaignTicketStatus?.value;
+}
+
+String? userCampaignTicketStatusToJson(
+  enums.UserCampaignTicketStatus userCampaignTicketStatus,
+) {
+  return userCampaignTicketStatus.value;
+}
+
+enums.UserCampaignTicketStatus userCampaignTicketStatusFromJson(
+  Object? userCampaignTicketStatus, [
+  enums.UserCampaignTicketStatus? defaultValue,
+]) {
+  return enums.UserCampaignTicketStatus.values.firstWhereOrNull(
+        (e) => e.value == userCampaignTicketStatus,
+      ) ??
+      defaultValue ??
+      enums.UserCampaignTicketStatus.swaggerGeneratedUnknown;
+}
+
+enums.UserCampaignTicketStatus? userCampaignTicketStatusNullableFromJson(
+  Object? userCampaignTicketStatus, [
+  enums.UserCampaignTicketStatus? defaultValue,
+]) {
+  if (userCampaignTicketStatus == null) {
+    return null;
+  }
+  return enums.UserCampaignTicketStatus.values.firstWhereOrNull(
+        (e) => e.value == userCampaignTicketStatus,
+      ) ??
+      defaultValue;
+}
+
+String userCampaignTicketStatusExplodedListToJson(
+  List<enums.UserCampaignTicketStatus>? userCampaignTicketStatus,
+) {
+  return userCampaignTicketStatus?.map((e) => e.value!).join(',') ?? '';
+}
+
+List<String> userCampaignTicketStatusListToJson(
+  List<enums.UserCampaignTicketStatus>? userCampaignTicketStatus,
+) {
+  if (userCampaignTicketStatus == null) {
+    return [];
+  }
+
+  return userCampaignTicketStatus.map((e) => e.value!).toList();
+}
+
+List<enums.UserCampaignTicketStatus> userCampaignTicketStatusListFromJson(
+  List? userCampaignTicketStatus, [
+  List<enums.UserCampaignTicketStatus>? defaultValue,
+]) {
+  if (userCampaignTicketStatus == null) {
+    return defaultValue ?? [];
+  }
+
+  return userCampaignTicketStatus
+      .map((e) => userCampaignTicketStatusFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.UserCampaignTicketStatus>?
+userCampaignTicketStatusNullableListFromJson(
+  List? userCampaignTicketStatus, [
+  List<enums.UserCampaignTicketStatus>? defaultValue,
+]) {
+  if (userCampaignTicketStatus == null) {
+    return defaultValue;
+  }
+
+  return userCampaignTicketStatus
+      .map((e) => userCampaignTicketStatusFromJson(e.toString()))
+      .toList();
+}
+
+String? userCampaignTicketPublicViewStatusNullableToJson(
+  enums.UserCampaignTicketPublicViewStatus? userCampaignTicketPublicViewStatus,
+) {
+  return userCampaignTicketPublicViewStatus?.value;
+}
+
+String? userCampaignTicketPublicViewStatusToJson(
+  enums.UserCampaignTicketPublicViewStatus userCampaignTicketPublicViewStatus,
+) {
+  return userCampaignTicketPublicViewStatus.value;
+}
+
+enums.UserCampaignTicketPublicViewStatus
+userCampaignTicketPublicViewStatusFromJson(
+  Object? userCampaignTicketPublicViewStatus, [
+  enums.UserCampaignTicketPublicViewStatus? defaultValue,
+]) {
+  return enums.UserCampaignTicketPublicViewStatus.values.firstWhereOrNull(
+        (e) => e.value == userCampaignTicketPublicViewStatus,
+      ) ??
+      defaultValue ??
+      enums.UserCampaignTicketPublicViewStatus.swaggerGeneratedUnknown;
+}
+
+enums.UserCampaignTicketPublicViewStatus?
+userCampaignTicketPublicViewStatusNullableFromJson(
+  Object? userCampaignTicketPublicViewStatus, [
+  enums.UserCampaignTicketPublicViewStatus? defaultValue,
+]) {
+  if (userCampaignTicketPublicViewStatus == null) {
+    return null;
+  }
+  return enums.UserCampaignTicketPublicViewStatus.values.firstWhereOrNull(
+        (e) => e.value == userCampaignTicketPublicViewStatus,
+      ) ??
+      defaultValue;
+}
+
+String userCampaignTicketPublicViewStatusExplodedListToJson(
+  List<enums.UserCampaignTicketPublicViewStatus>?
+  userCampaignTicketPublicViewStatus,
+) {
+  return userCampaignTicketPublicViewStatus?.map((e) => e.value!).join(',') ??
+      '';
+}
+
+List<String> userCampaignTicketPublicViewStatusListToJson(
+  List<enums.UserCampaignTicketPublicViewStatus>?
+  userCampaignTicketPublicViewStatus,
+) {
+  if (userCampaignTicketPublicViewStatus == null) {
+    return [];
+  }
+
+  return userCampaignTicketPublicViewStatus.map((e) => e.value!).toList();
+}
+
+List<enums.UserCampaignTicketPublicViewStatus>
+userCampaignTicketPublicViewStatusListFromJson(
+  List? userCampaignTicketPublicViewStatus, [
+  List<enums.UserCampaignTicketPublicViewStatus>? defaultValue,
+]) {
+  if (userCampaignTicketPublicViewStatus == null) {
+    return defaultValue ?? [];
+  }
+
+  return userCampaignTicketPublicViewStatus
+      .map((e) => userCampaignTicketPublicViewStatusFromJson(e.toString()))
+      .toList();
+}
+
+List<enums.UserCampaignTicketPublicViewStatus>?
+userCampaignTicketPublicViewStatusNullableListFromJson(
+  List? userCampaignTicketPublicViewStatus, [
+  List<enums.UserCampaignTicketPublicViewStatus>? defaultValue,
+]) {
+  if (userCampaignTicketPublicViewStatus == null) {
+    return defaultValue;
+  }
+
+  return userCampaignTicketPublicViewStatus
+      .map((e) => userCampaignTicketPublicViewStatusFromJson(e.toString()))
       .toList();
 }
 

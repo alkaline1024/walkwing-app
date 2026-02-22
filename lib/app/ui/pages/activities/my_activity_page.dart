@@ -1,19 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:walkwing/app/controllers/campaigns/campaign_controller.dart';
+import 'package:walkwing/app/controllers/my_activity_controller.dart';
+import 'package:walkwing/app/data/models/activity_model.dart';
 import 'package:walkwing/app/data/models/campaign_models.dart';
 import 'package:walkwing/app/data/models/location_models.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
+import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/layouts/main/main_layout.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
 import 'package:walkwing/app/ui/widgets/campaigns/campaign_time_label.dart';
 import 'package:walkwing/app/ui/widgets/campaigns/campaign_type_label.dart';
+import 'package:walkwing/app/utils/api_url_helper.dart';
 import 'package:walkwing/app/utils/date_utils.dart';
+import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 import 'package:walkwing/l10n/l10n.dart';
 
-class CampaignHistoryPage extends GetView<CampaignController> {
-  const CampaignHistoryPage({super.key});
+class MyActivityPage extends GetView<MyActivityController> {
+  const MyActivityPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +27,7 @@ class CampaignHistoryPage extends GetView<CampaignController> {
       child: Column(
         children: [
           Expanded(
-            child: _RenderCampaignPage(),
+            child: _RenderMyActiviyPage(),
           ),
           BottomNavBar(currentIndex: 1),
         ],
@@ -32,9 +36,7 @@ class CampaignHistoryPage extends GetView<CampaignController> {
   }
 }
 
-class _RenderCampaignPage extends GetView<CampaignController> {
-  final selectedFilter = _CampaignHistoryFilter.activeUpcoming.obs;
-
+class _RenderMyActiviyPage extends GetView<MyActivityController> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -44,28 +46,28 @@ class _RenderCampaignPage extends GetView<CampaignController> {
     return Obx(
       () {
         final now = DateTime.now();
-        final activeUpcomingCampaigns = controller.campaigns.where(
-          (campaign) =>
-              _getCampaignTimingStatus(campaign, now) !=
-              _CampaignTimingStatus.expired,
-        );
-        final historyCampaigns = controller.campaigns.where(
-          (campaign) =>
-              _getCampaignTimingStatus(campaign, now) ==
-              _CampaignTimingStatus.expired,
-        );
+        final activities = controller.activities;
 
-        final filteredCampaigns =
-            selectedFilter.value == _CampaignHistoryFilter.activeUpcoming
-                ? activeUpcomingCampaigns.toList()
-                : historyCampaigns.toList();
+        final filteredActivities = controller.activeTab.value ==
+                ActivityTab.activeUpcoming
+            ? activities
+                .where((activity) => activity.status != ActivityStatus.ended)
+                .toList()
+            : activities
+                .where((activity) => activity.status == ActivityStatus.ended)
+                .toList();
+
+        final totalActiveUpcoming = activities
+            .where((activity) => activity.status != ActivityStatus.ended)
+            .length;
+
+        final totalHistory = activities
+            .where((activity) => activity.status == ActivityStatus.ended)
+            .length;
 
         return RefreshIndicator(
           onRefresh: () async {
-            await controller.fetchCampaigns(
-              province: controller.selectedProvince.value,
-              type: controller.selectedCampaignType.value?.value,
-            );
+            await controller.fetchMyActivities();
           },
           child: CustomScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
@@ -77,25 +79,23 @@ class _RenderCampaignPage extends GetView<CampaignController> {
                     children: [
                       Expanded(
                         child: _HistoryFilterButton(
-                          label:
-                              'Active/Upcoming (${activeUpcomingCampaigns.length})',
-                          isSelected: selectedFilter.value ==
-                              _CampaignHistoryFilter.activeUpcoming,
+                          label: 'Active/Upcoming (${totalActiveUpcoming})',
+                          isSelected: controller.activeTab.value ==
+                              ActivityTab.activeUpcoming,
                           onTap: () {
-                            selectedFilter.value =
-                                _CampaignHistoryFilter.activeUpcoming;
+                            controller.activeTab.value =
+                                ActivityTab.activeUpcoming;
                           },
                         ),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: _HistoryFilterButton(
-                          label: 'History (${historyCampaigns.length})',
-                          isSelected: selectedFilter.value ==
-                              _CampaignHistoryFilter.history,
+                          label: 'History (${totalHistory})',
+                          isSelected:
+                              controller.activeTab.value == ActivityTab.history,
                           onTap: () {
-                            selectedFilter.value =
-                                _CampaignHistoryFilter.history;
+                            controller.activeTab.value = ActivityTab.history;
                           },
                         ),
                       ),
@@ -105,8 +105,8 @@ class _RenderCampaignPage extends GetView<CampaignController> {
               ),
 
               // Campaign Grid: Loading
-              if (controller.isLoadingCampaigns.value &&
-                  controller.campaigns.isEmpty)
+              if (controller.isLoadingActivities.value &&
+                  controller.activities.isEmpty)
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.all(64),
@@ -122,14 +122,14 @@ class _RenderCampaignPage extends GetView<CampaignController> {
                     ),
                   ),
                 )
-              // Campaign Grid: Error Message
-              else if (controller.campaignsError.value != null)
+              // Activity Grid: Error Message
+              else if (controller.activitiesError.value != null)
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.all(32),
                     child: Center(
                       child: Text(
-                        controller.campaignsError.value!,
+                        controller.activitiesError.value!,
                         style: TextStyle(
                           color: theme.colorScheme.error,
                           fontSize: 16,
@@ -138,8 +138,8 @@ class _RenderCampaignPage extends GetView<CampaignController> {
                     ),
                   ),
                 )
-              // Campaign Grid: No Campaigns Available
-              else if (controller.campaigns.isEmpty)
+              // Activity Grid: No Activities Available
+              else if (controller.activities.isEmpty)
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.all(32),
@@ -154,16 +154,15 @@ class _RenderCampaignPage extends GetView<CampaignController> {
                     ),
                   ),
                 )
-              else if (filteredCampaigns.isEmpty)
+              else if (filteredActivities.isEmpty)
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.all(32),
                     child: Center(
                       child: Text(
-                        selectedFilter.value ==
-                                _CampaignHistoryFilter.activeUpcoming
-                            ? 'No active/upcoming campaigns'
-                            : 'No campaign history',
+                        controller.activeTab.value == ActivityTab.activeUpcoming
+                            ? 'No active/upcoming activities'
+                            : 'No activity history',
                         style: TextStyle(
                           color: theme.colorScheme.onSurfaceVariant,
                           fontSize: 16,
@@ -172,20 +171,30 @@ class _RenderCampaignPage extends GetView<CampaignController> {
                     ),
                   ),
                 )
-              // Campaign Grid: Campaigns Loaded
+              // Activity Grid: Activities Loaded
               else
                 SliverPadding(
                   padding: const EdgeInsets.all(16),
                   sliver: SliverList(
                     delegate: SliverChildBuilderDelegate(
                       (context, index) {
-                        final campaign = filteredCampaigns[index];
-                        return Container(
-                          margin: const EdgeInsets.only(bottom: 16),
-                          child: _CampaignHistoryCard(campaign: campaign),
+                        final activity = filteredActivities[index];
+                        return Obx(
+                          () => Container(
+                            margin: const EdgeInsets.only(bottom: 16),
+                            child: _ActivityHistoryCard(
+                              activity: activity,
+                              onCardTap: () =>
+                                  controller.goToActivityDetails(activity),
+                              onStart: () => controller.handleStart(activity),
+                              loadingStart:
+                                  controller.loadingStartActivityId.value ==
+                                      activity.id,
+                            ),
+                          ),
                         );
                       },
-                      childCount: filteredCampaigns.length,
+                      childCount: filteredActivities.length,
                     ),
                   ),
                 ),
@@ -197,27 +206,40 @@ class _RenderCampaignPage extends GetView<CampaignController> {
   }
 }
 
-class _CampaignHistoryCard extends StatelessWidget {
-  const _CampaignHistoryCard({
-    required this.campaign,
+class _ActivityHistoryCard extends StatelessWidget {
+  const _ActivityHistoryCard({
+    required this.activity,
+    this.onStart,
+    this.onCardTap,
+    this.loadingStart = false,
   });
 
-  final CampaignModel campaign;
+  final ActivityModel activity;
+  final VoidCallback? onStart;
+  final VoidCallback? onCardTap;
+  final bool loadingStart;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final timingStatus = _getCampaignTimingStatus(campaign, DateTime.now());
-    final mock = _MockCampaignCardData.fromCampaign(campaign);
-    final campaignDate =
-        DateFormatter.formatShortDate(campaign.campaignStartedDate);
-    final location = campaign.location.address ?? mock.locationFallback;
-    final startButtonText = switch (timingStatus) {
-      _CampaignTimingStatus.upcoming => 'Upcoming',
-      _CampaignTimingStatus.expired => 'Expired',
-      _CampaignTimingStatus.active => 'Start',
+
+    final activityDate = DateFormatter.formatShortDate(activity.startedDate);
+    final location = activity.location.address;
+
+    final startButtonText = switch (activity.status) {
+      ActivityStatus.upcoming => 'Upcoming',
+      ActivityStatus.ended => 'Expired',
+      ActivityStatus.ongoing => 'Start',
+      _ => 'View',
     };
-    final isStartEnabled = timingStatus == _CampaignTimingStatus.active;
+
+    final isStartEnabled = activity.status == ActivityStatus.ongoing;
+
+    final imageUrl = switch (activity.type) {
+      ActivityType.campaign => ApiUrlHelper.getCampaignImageUrl(activity.id),
+      ActivityType.challenge => ApiUrlHelper.getChallengeImageUrl(activity.id),
+      _ => null,
+    };
 
     return Material(
       borderRadius: BorderRadius.circular(16),
@@ -225,10 +247,7 @@ class _CampaignHistoryCard extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
-        onTap: () => Get.toNamed(
-          AppRoutes.CAMPAIGN_DETAIL,
-          arguments: campaign.id,
-        ),
+        onTap: onCardTap,
         child: Ink(
           decoration: BoxDecoration(
             color: theme.colorScheme.surface,
@@ -248,9 +267,9 @@ class _CampaignHistoryCard extends StatelessWidget {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    if (campaign.imageUrl.isNotEmpty)
+                    if (imageUrl != null)
                       Image.network(
-                        campaign.imageUrl,
+                        imageUrl,
                         fit: BoxFit.cover,
                         errorBuilder: (_, __, ___) => _CardImageFallback(),
                       )
@@ -268,17 +287,18 @@ class _CampaignHistoryCard extends StatelessWidget {
                         ),
                       ),
                     ),
-                    Positioned(
-                      top: 12,
-                      left: 12,
-                      child: CampaignTypeLabel(type: campaign.campaignType),
-                    ),
+                    if (activity.campaignType != null)
+                      Positioned(
+                        top: 12,
+                        left: 12,
+                        child: CampaignTypeLabel(type: activity.campaignType!),
+                      ),
                     Positioned(
                       top: 12,
                       right: 12,
                       child: CampaignTimeLabel(
-                        startedDate: campaign.campaignStartedDate,
-                        endedDate: campaign.campaignEndedDate,
+                        startedDate: activity.startedDate,
+                        endedDate: activity.endedDate,
                       ),
                     ),
                     Positioned(
@@ -286,7 +306,7 @@ class _CampaignHistoryCard extends StatelessWidget {
                       right: 12,
                       bottom: 12,
                       child: Text(
-                        campaign.name,
+                        activity.name,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
@@ -318,7 +338,8 @@ class _CampaignHistoryCard extends StatelessWidget {
                               const SizedBox(width: 6),
                               Flexible(
                                 child: Text(
-                                  campaignDate,
+                                  DateFormatter.formatDateWithTime(
+                                      activity.startedDate),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
@@ -330,65 +351,68 @@ class _CampaignHistoryCard extends StatelessWidget {
                             ],
                           ),
                         ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              Icon(
-                                LucideIcons.mapPin,
-                                size: 16,
-                                color: theme.colorScheme.onSurfaceVariant,
-                              ),
-                              const SizedBox(width: 6),
-                              Flexible(
-                                child: Text(
-                                  location,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  textAlign: TextAlign.end,
-                                  style: TextStyle(
-                                    color: theme.colorScheme.onSurfaceVariant,
-                                    fontSize: 14,
+                        if (activity.location.address != null &&
+                            activity.location.address!.isNotEmpty) ...[
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                Icon(
+                                  LucideIcons.mapPin,
+                                  size: 16,
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                ),
+                                const SizedBox(width: 6),
+                                Flexible(
+                                  child: Text(
+                                    activity.location.address!,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    textAlign: TextAlign.end,
+                                    style: TextStyle(
+                                      color: theme.colorScheme.onSurfaceVariant,
+                                      fontSize: 14,
+                                    ),
                                   ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
-                        ),
+                        ],
                       ],
                     ),
                     const SizedBox(height: 8),
-                    // TODO: Add real ticket type when available from API
-                    // Container(
-                    //   height: 36,
-                    //   padding: const EdgeInsets.symmetric(horizontal: 12),
-                    //   decoration: BoxDecoration(
-                    //     color: theme.colorScheme.surfaceBright,
-                    //     borderRadius: BorderRadius.circular(10),
-                    //   ),
-                    //   child: Row(
-                    //     children: [
-                    //       Text(
-                    //         'Ticket Type',
-                    //         style: TextStyle(
-                    //           color: theme.colorScheme.onSurfaceVariant,
-                    //           fontSize: 14,
-                    //         ),
-                    //       ),
-                    //       const Spacer(),
-                    //       Text(
-                    //         mock.ticketType,
-                    //         style: TextStyle(
-                    //           color: theme.colorScheme.onSurface,
-                    //           fontSize: 16,
-                    //           fontWeight: FontWeight.w700,
-                    //         ),
-                    //       ),
-                    //     ],
-                    //   ),
-                    // ),
-                    if (mock.showProgress) ...[
+                    if (activity.campaignTicketTag != null)
+                      Container(
+                        height: 36,
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        decoration: BoxDecoration(
+                          color: theme.colorScheme.surfaceBright,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Row(
+                          children: [
+                            Text(
+                              'Ticket Type',
+                              style: TextStyle(
+                                color: theme.colorScheme.onSurfaceVariant,
+                                fontSize: 14,
+                              ),
+                            ),
+                            const Spacer(),
+                            Text(
+                              activity.campaignTicketTag.toString()!,
+                              style: TextStyle(
+                                color: theme.colorScheme.onSurface,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    if (activity.progress != null) ...[
                       const SizedBox(height: 8),
                       Row(
                         children: [
@@ -401,7 +425,7 @@ class _CampaignHistoryCard extends StatelessWidget {
                           ),
                           const Spacer(),
                           Text(
-                            '${mock.completedMissions}/${mock.totalMissions} Missions',
+                            '${activity.progress!.completedSteps}/${activity.progress!.totalSteps} Missions',
                             style: TextStyle(
                               color: theme.colorScheme.onSurface,
                               fontSize: 14,
@@ -415,7 +439,7 @@ class _CampaignHistoryCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(999),
                         child: LinearProgressIndicator(
                           minHeight: 8,
-                          value: mock.progress,
+                          value: activity.progress!.progressPercentage / 100,
                           backgroundColor: theme.colorScheme.surfaceBright,
                           color: theme.colorScheme.primary,
                         ),
@@ -423,23 +447,31 @@ class _CampaignHistoryCard extends StatelessWidget {
                     ],
                     const SizedBox(height: 12),
                     Row(
+                      spacing: 8,
                       children: [
                         Expanded(
                           child: SizedBox(
                             height: 42,
                             child: ElevatedButton.icon(
-                              onPressed: isStartEnabled
-                                  ? () => Get.toNamed(
-                                        AppRoutes.CAMPAIGN_MISSIONS,
-                                        arguments: campaign,
-                                      )
+                              onPressed: isStartEnabled &&
+                                      onStart != null &&
+                                      !loadingStart
+                                  ? () => onStart!()
                                   : null,
-                              icon: Icon(
-                                isStartEnabled
-                                    ? LucideIcons.play
-                                    : LucideIcons.clock3,
-                                size: 16,
-                              ),
+                              icon: loadingStart
+                                  ? Container(
+                                      width: 16,
+                                      height: 16,
+                                      child: const CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                        color: Colors.white,
+                                      ))
+                                  : Icon(
+                                      isStartEnabled
+                                          ? LucideIcons.play
+                                          : LucideIcons.clock3,
+                                      size: 16,
+                                    ),
                               label: Text(
                                 startButtonText,
                                 style: const TextStyle(
@@ -462,39 +494,36 @@ class _CampaignHistoryCard extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: SizedBox(
-                            height: 42,
-                            child: FilledButton.icon(
-                              onPressed: () => Get.toNamed(
-                                AppRoutes.CAMPAIGN_HISTORY_TICKET,
-                                arguments: {
-                                  'campaign': campaign,
-                                  'userCampaignTicketId':
-                                      mock.userCampaignTicketId,
-                                  'purchaseDate': campaign.campaignStartedDate,
-                                },
-                              ),
-                              icon: const Icon(LucideIcons.ticket, size: 16),
-                              label: const Text(
-                                'View Ticket',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
+                        if (activity.campaignMeta != null &&
+                            activity.campaignMeta!.userCampaignTicketId != null)
+                          Expanded(
+                            child: SizedBox(
+                              height: 42,
+                              child: FilledButton.icon(
+                                onPressed: () => Get.toNamed(
+                                  AppRoutes.USER_CAMPAIGN_TICKET,
+                                  arguments: activity
+                                      .campaignMeta!.userCampaignTicketId,
                                 ),
-                              ),
-                              style: FilledButton.styleFrom(
-                                backgroundColor:
-                                    theme.colorScheme.surfaceBright,
-                                foregroundColor: theme.colorScheme.onSurface,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(10),
+                                icon: const Icon(LucideIcons.ticket, size: 16),
+                                label: const Text(
+                                  'View Ticket',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                style: FilledButton.styleFrom(
+                                  backgroundColor:
+                                      theme.colorScheme.surfaceBright,
+                                  foregroundColor: theme.colorScheme.onSurface,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
                                 ),
                               ),
                             ),
                           ),
-                        ),
                       ],
                     ),
                   ],
@@ -552,35 +581,6 @@ class _HistoryFilterButton extends StatelessWidget {
       ),
     );
   }
-}
-
-enum _CampaignHistoryFilter {
-  activeUpcoming,
-  history,
-}
-
-enum _CampaignTimingStatus {
-  upcoming,
-  active,
-  expired,
-}
-
-_CampaignTimingStatus _getCampaignTimingStatus(
-  CampaignModel campaign,
-  DateTime now,
-) {
-  final startedDate = campaign.campaignStartedDate;
-  final endedDate = campaign.campaignEndedDate;
-
-  if (now.isBefore(startedDate)) {
-    return _CampaignTimingStatus.upcoming;
-  }
-
-  if (now.isAfter(endedDate)) {
-    return _CampaignTimingStatus.expired;
-  }
-
-  return _CampaignTimingStatus.active;
 }
 
 class _CardImageFallback extends StatelessWidget {

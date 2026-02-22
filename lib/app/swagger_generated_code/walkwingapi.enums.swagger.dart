@@ -1,6 +1,52 @@
 import 'package:json_annotation/json_annotation.dart';
 import 'package:collection/collection.dart';
 
+enum ActivityType {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('challenge')
+  challenge('challenge'),
+  @JsonValue('campaign')
+  campaign('campaign');
+
+  final String? value;
+
+  const ActivityType(this.value);
+}
+
+enum ActivityActivityStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('upcoming')
+  upcoming('upcoming'),
+  @JsonValue('ongoing')
+  ongoing('ongoing'),
+  @JsonValue('ended')
+  ended('ended');
+
+  final String? value;
+
+  const ActivityActivityStatus(this.value);
+}
+
+enum ActivityCampaignMetaCampaignType {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('mission_walk')
+  missionWalk('mission_walk'),
+  @JsonValue('trip_walk')
+  tripWalk('trip_walk'),
+  @JsonValue('city_walk')
+  cityWalk('city_walk');
+
+  final String? value;
+
+  const ActivityCampaignMetaCampaignType(this.value);
+}
+
 enum BackOfficeUserRoles {
   @JsonValue(null)
   swaggerGeneratedUnknown(null),
@@ -439,6 +485,22 @@ enum CreateOrUpdateTagStatus {
   final String? value;
 
   const CreateOrUpdateTagStatus(this.value);
+}
+
+enum CreateOrUpdateUserCampaignTicketStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('pending')
+  pending('pending'),
+  @JsonValue('active')
+  active('active'),
+  @JsonValue('cancelled')
+  cancelled('cancelled');
+
+  final String? value;
+
+  const CreateOrUpdateUserCampaignTicketStatus(this.value);
 }
 
 enum CreatePopupStatus {
@@ -1059,6 +1121,38 @@ enum UserCampaignProgressPublicViewJoinedType {
   final String? value;
 
   const UserCampaignProgressPublicViewJoinedType(this.value);
+}
+
+enum UserCampaignTicketStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('pending')
+  pending('pending'),
+  @JsonValue('active')
+  active('active'),
+  @JsonValue('cancelled')
+  cancelled('cancelled');
+
+  final String? value;
+
+  const UserCampaignTicketStatus(this.value);
+}
+
+enum UserCampaignTicketPublicViewStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('pending')
+  pending('pending'),
+  @JsonValue('active')
+  active('active'),
+  @JsonValue('cancelled')
+  cancelled('cancelled');
+
+  final String? value;
+
+  const UserCampaignTicketPublicViewStatus(this.value);
 }
 
 enum WalletTransactionTransactionType {

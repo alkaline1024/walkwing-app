@@ -123,7 +123,7 @@ class HomePage extends GetView<HomeController> {
                       // Ticket Button
                       GestureDetector(
                         onTap: () {
-                          Get.toNamed(AppRoutes.CAMPAIGN_HISTORY);
+                          Get.toNamed(AppRoutes.MY_ACTIVITIES);
                         },
                         child: Container(
                           width: 44,
@@ -394,7 +394,8 @@ class HomePage extends GetView<HomeController> {
                                                       child: SubmitButton(
                                                         title: l10n.claim,
                                                         onPressed: () =>
-                                                            _claimPoints(context, l10n),
+                                                            _claimPoints(
+                                                                context, l10n),
                                                       ),
                                                     ),
                                                     const SizedBox(height: 12),

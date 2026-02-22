@@ -1,17 +1,15 @@
 import 'package:get/get.dart';
 import 'package:walkwing/app/controllers/campaigns/campaign_controller.dart';
 import 'package:walkwing/app/controllers/campaigns/campaign_detail_controller.dart';
-import 'package:walkwing/app/controllers/campaigns/campaign_history_ticket_controller.dart';
 import 'package:walkwing/app/controllers/campaigns/campaign_missions_controller.dart';
 import 'package:walkwing/app/controllers/campaigns/campaign_tickets_controller.dart';
 import 'package:walkwing/app/controllers/campaigns/question_mission_controller.dart';
 import 'package:walkwing/app/controllers/campaigns/scan_qr_mission_controller.dart';
-import 'package:walkwing/app/data/models/campaign_models.dart';
+import 'package:walkwing/app/controllers/campaigns/user_campaign_ticket_controller.dart';
 import 'package:walkwing/app/data/repositories/campaign_purchase_repository.dart';
 import 'package:walkwing/app/data/repositories/campaign_repository.dart';
 import 'package:walkwing/app/data/services/api/api_client.dart';
 import 'package:walkwing/app/data/services/location_service.dart';
-import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 
 class CampaignBinding implements Bindings {
   @override
@@ -52,14 +50,14 @@ class CampaignBinding implements Bindings {
           purchaseRepository: Get.find<CampaignPurchaseRepository>(),
         ),
       )
-      ..lazyPut<CampaignHistoryTicketController>(
-        () => CampaignHistoryTicketController(
-          purchaseRepository: Get.find<CampaignPurchaseRepository>(),
-        ),
-      )
       ..lazyPut<CampaignPurchaseRepository>(
         () => CampaignPurchaseRepository(
           apiClient: Get.find<ApiClient>(),
+        ),
+      )
+      ..lazyPut<UserCampaignTicketController>(
+        () => UserCampaignTicketController(
+          purchaseRepository: Get.find<CampaignPurchaseRepository>(),
         ),
       );
   }

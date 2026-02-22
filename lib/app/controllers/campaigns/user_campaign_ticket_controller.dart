@@ -4,8 +4,8 @@ import 'package:walkwing/app/data/repositories/campaign_purchase_repository.dart
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/utils/result.dart';
 
-class CampaignHistoryTicketController extends GetxController {
-  CampaignHistoryTicketController({
+class UserCampaignTicketController extends GetxController {
+  UserCampaignTicketController({
     required CampaignPurchaseRepository purchaseRepository,
   }) : _purchaseRepository = purchaseRepository;
 

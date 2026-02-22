@@ -1,5 +1,6 @@
 import 'package:flutter/animation.dart';
 import 'package:get/get.dart';
+import 'package:walkwing/app/bindings/activity_binding.dart';
 import 'package:walkwing/app/bindings/auth_binding.dart';
 import 'package:walkwing/app/bindings/backpack_binding.dart';
 import 'package:walkwing/app/bindings/campaign_binding.dart';
@@ -34,8 +35,8 @@ import 'package:walkwing/app/ui/pages/backpack/backpack_item_detail_page.dart';
 import 'package:walkwing/app/ui/pages/backpack/backpack_page.dart';
 import 'package:walkwing/app/ui/pages/backpack/backpack_reward_detail_page.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_detail_page.dart';
-import 'package:walkwing/app/ui/pages/campaign/campaign_history_page.dart';
-import 'package:walkwing/app/ui/pages/campaign/campaign_history_ticket_page.dart';
+import 'package:walkwing/app/ui/pages/activities/my_activity_page.dart';
+import 'package:walkwing/app/ui/pages/campaign/user_campaign_ticket_page.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_missions/campaign_missions_page.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_missions/question_mission_page.dart';
 import 'package:walkwing/app/ui/pages/campaign/campaign_missions/scan_qr_mission_page.dart';
@@ -278,15 +279,15 @@ class AppPages {
       transition: _defaultTransition,
     ),
     GetPage(
-      name: AppRoutes.CAMPAIGN_HISTORY,
-      page: () => const CampaignHistoryPage(),
-      binding: CampaignBinding(),
+      name: AppRoutes.MY_ACTIVITIES,
+      page: () => const MyActivityPage(),
+      binding: ActivityBinding(),
       middlewares: [AuthGuard()],
       transition: _defaultTransition,
     ),
     GetPage(
-      name: AppRoutes.CAMPAIGN_HISTORY_TICKET,
-      page: () => const CampaignHistoryTicketPage(),
+      name: AppRoutes.USER_CAMPAIGN_TICKET,
+      page: () => const UserCampaignTicketPage(),
       binding: CampaignBinding(),
       middlewares: [AuthGuard()],
       transition: _defaultTransition,

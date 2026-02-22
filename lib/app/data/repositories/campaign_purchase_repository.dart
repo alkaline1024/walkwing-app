@@ -18,7 +18,11 @@ class CampaignPurchaseRepository {
         await _api.apiV1CampaignsCampaignIdTicketsCampaignTicketIdPurchasePost(
             campaignId: campaignId,
             campaignTicketId: campaignTicketId,
-            xIdempotencyKey: idempotencyKey);
+            xIdempotencyKey: idempotencyKey,
+            body: CreatePurchaseBody(
+              // TODO: Add souvenir note input in the UI and pass it here
+              souvenirNote: '',
+            ));
     if (res.isSuccessful && res.body != null) {
       return Result.ok(res.body!);
     } else {

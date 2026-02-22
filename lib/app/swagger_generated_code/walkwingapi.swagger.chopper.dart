@@ -354,6 +354,19 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
+  Future<Response<List<Activity>>> _apiV1ActivitiesGet({bool? isEnded}) {
+    final Uri $url = Uri.parse('/api/v1/activities');
+    final Map<String, dynamic> $params = <String, dynamic>{'is_ended': isEnded};
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      parameters: $params,
+    );
+    return client.send<List<Activity>, Activity>($request);
+  }
+
+  @override
   Future<Response<List<HighlightPublicView>>> _apiV1HighlightsGet(
       {String? highlightType}) {
     final Uri $url = Uri.parse('/api/v1/highlights');
@@ -3421,6 +3434,95 @@ final class _$Walkwingapi extends Walkwingapi {
   }
 
   @override
+  Future<Response<dynamic>> _apiV1BackOfficeCampaignsCampaignIdUsersListGet(
+      {required String? campaignId}) {
+    final Uri $url =
+        Uri.parse('/api/v1/back-office/campaigns/${campaignId}/users/list');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+    );
+    return client.send<dynamic, dynamic>($request);
+  }
+
+  @override
+  Future<Response<List<CampaignTicketListItem>>>
+      _apiV1BackOfficeCampaignsCampaignIdCampaignTicketsListGet(
+          {required String? campaignId}) {
+    final Uri $url = Uri.parse(
+        '/api/v1/back-office/campaigns/${campaignId}/campaign-tickets/list');
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+    );
+    return client
+        .send<List<CampaignTicketListItem>, CampaignTicketListItem>($request);
+  }
+
+  @override
+  Future<Response<List<UserCampaignTicket>>>
+      _apiV1BackOfficeCampaignsCampaignIdUserCampaignTicketsGet({
+    required String? campaignId,
+    String? campaignTicket,
+    String? status,
+    String? orderBy,
+  }) {
+    final Uri $url = Uri.parse(
+        '/api/v1/back-office/campaigns/${campaignId}/user-campaign-tickets');
+    final Map<String, dynamic> $params = <String, dynamic>{
+      'campaign_ticket': campaignTicket,
+      'status': status,
+      'order_by': orderBy,
+    };
+    final Request $request = Request(
+      'GET',
+      $url,
+      client.baseUrl,
+      parameters: $params,
+    );
+    return client.send<List<UserCampaignTicket>, UserCampaignTicket>($request);
+  }
+
+  @override
+  Future<Response<UserCampaignTicket>>
+      _apiV1BackOfficeCampaignsCampaignIdUserCampaignTicketsPost({
+    required String? campaignId,
+    required CreateOrUpdateUserCampaignTicket? body,
+  }) {
+    final Uri $url = Uri.parse(
+        '/api/v1/back-office/campaigns/${campaignId}/user-campaign-tickets');
+    final $body = body;
+    final Request $request = Request(
+      'POST',
+      $url,
+      client.baseUrl,
+      body: $body,
+    );
+    return client.send<UserCampaignTicket, UserCampaignTicket>($request);
+  }
+
+  @override
+  Future<Response<UserCampaignTicket>>
+      _apiV1BackOfficeCampaignsCampaignIdUserCampaignTicketsUserCampaignTicketIdPut({
+    required String? campaignId,
+    required String? userCampaignTicketId,
+    required CreateOrUpdateUserCampaignTicket? body,
+  }) {
+    final Uri $url = Uri.parse(
+        '/api/v1/back-office/campaigns/${campaignId}/user-campaign-tickets/${userCampaignTicketId}');
+    final $body = body;
+    final Request $request = Request(
+      'PUT',
+      $url,
+      client.baseUrl,
+      body: $body,
+    );
+    return client.send<UserCampaignTicket, UserCampaignTicket>($request);
+  }
+
+  @override
   Future<Response<dynamic>> _apiV1BackOfficeCampaignsCampaignIdDashboardGet(
       {required String? campaignId}) {
     final Uri $url =
@@ -3680,16 +3782,19 @@ final class _$Walkwingapi extends Walkwingapi {
     required String? campaignId,
     required String? campaignTicketId,
     String? xIdempotencyKey,
+    required CreatePurchaseBody? body,
   }) {
     final Uri $url = Uri.parse(
         '/api/v1/campaigns/${campaignId}/tickets/${campaignTicketId}/purchase');
     final Map<String, String> $headers = {
       if (xIdempotencyKey != null) 'X-Idempotency-Key': xIdempotencyKey,
     };
+    final $body = body;
     final Request $request = Request(
       'POST',
       $url,
       client.baseUrl,
+      body: $body,
       headers: $headers,
     );
     return client
