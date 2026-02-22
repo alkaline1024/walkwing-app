@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -6,11 +7,13 @@ import 'package:get/get.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:walkwing/app/controllers/home_controller.dart';
 import 'package:walkwing/app/data/models/campaign_models.dart';
+import 'package:walkwing/app/data/models/location_models.dart';
 import 'package:walkwing/app/routes/app_routes.dart';
 import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/theme/theme.dart';
 import 'package:walkwing/app/ui/widgets/banner_carousel.dart';
 import 'package:walkwing/app/ui/widgets/bottom_nav_bar.dart';
+import 'package:walkwing/app/ui/widgets/campaigns/campaign_type_label.dart';
 import 'package:walkwing/app/ui/widgets/carousel.dart';
 import 'package:walkwing/app/ui/widgets/hover_border_card.dart';
 import 'package:walkwing/app/ui/widgets/hover_zoom_card.dart';
@@ -437,7 +440,8 @@ class HomePage extends GetView<HomeController> {
                                                 unit: 'ww',
                                                 onTap: () => Get.toNamed(
                                                   AppRoutes.HISTORY,
-                                                  arguments: 1, // WW points index
+                                                  arguments:
+                                                      1, // WW points index
                                                 ),
                                               ),
                                             ),
@@ -445,11 +449,13 @@ class HomePage extends GetView<HomeController> {
                                               child: _StatItem(
                                                 label: l10n.totalCarbonCoins,
                                                 value: formatNumberCompact(
-                                                    controller.carbonPoints.value),
+                                                    controller
+                                                        .carbonPoints.value),
                                                 unit: 'cc',
                                                 onTap: () => Get.toNamed(
                                                   AppRoutes.HISTORY,
-                                                  arguments: 0, // Carbon points index
+                                                  arguments:
+                                                      0, // Carbon points index
                                                 ),
                                               ),
                                             ),
@@ -466,15 +472,18 @@ class HomePage extends GetView<HomeController> {
                                                 unit: 'kcal',
                                                 onTap: () => Get.toNamed(
                                                   AppRoutes.HISTORY,
-                                                  arguments: 3, // Calories index
+                                                  arguments:
+                                                      3, // Calories index
                                                 ),
                                               ),
                                             ),
                                             Expanded(
                                               child: _StatItem(
-                                                label: l10n.todayCarbonReduction,
+                                                label:
+                                                    l10n.todayCarbonReduction,
                                                 value: formatNumberCompact(
-                                                    controller.carbonReduction.value),
+                                                    controller
+                                                        .carbonReduction.value),
                                                 unit: 'g (est.)',
                                                 onTap: () => Get.toNamed(
                                                   AppRoutes.HISTORY,
@@ -568,26 +577,11 @@ class HomePage extends GetView<HomeController> {
                                       items: controller.campaignHighlights
                                           .map((h) {
                                         final campaign =
-                                            CampaignPublicViewWithMeta.fromJson(
-                                          Map<String, dynamic>.from(
-                                              h.campaign as Map),
+                                            CampaignModel.fromApiModel(
+                                          CampaignPublicViewWithMeta.fromJson(
+                                            h.campaign as Map<String, dynamic>,
+                                          ),
                                         );
-
-                                        // Localize Name & Address
-                                        final locale =
-                                            Localizations.localeOf(context)
-                                                .languageCode;
-                                        final nameMap = campaign.name as Map;
-                                        final campaignName =
-                                            nameMap[locale]?.toString() ??
-                                                nameMap['en']?.toString() ??
-                                                h.name;
-
-                                        final addrMap =
-                                            campaign.location.address as Map;
-                                        final campaignAddress =
-                                            addrMap[locale]?.toString() ??
-                                                addrMap['en']?.toString();
 
                                         return HoverZoomCard(
                                           onTap: () =>
@@ -617,59 +611,9 @@ class HomePage extends GetView<HomeController> {
                                               Positioned(
                                                 top: 12,
                                                 right: 12,
-                                                child: Builder(
-                                                  builder: (context) {
-                                                    Color badgeColor;
-                                                    switch (
-                                                        campaign.campaignType) {
-                                                      case CampaignPublicViewWithMetaCampaignType
-                                                            .tripWalk:
-                                                        badgeColor =
-                                                            const Color(
-                                                                0xFFA855F7);
-                                                        break;
-                                                      case CampaignPublicViewWithMetaCampaignType
-                                                            .cityWalk:
-                                                        badgeColor = colorScheme
-                                                            .surfaceTint;
-                                                        break;
-                                                      case CampaignPublicViewWithMetaCampaignType
-                                                            .missionWalk:
-                                                      default:
-                                                        badgeColor =
-                                                            colorScheme.primary;
-                                                        break;
-                                                    }
-
-                                                    return Container(
-                                                      padding: const EdgeInsets
-                                                          .symmetric(
-                                                        horizontal: 12,
-                                                        vertical: 4,
-                                                      ),
-                                                      decoration: BoxDecoration(
-                                                        color: badgeColor,
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(16),
-                                                      ),
-                                                      child: Text(
-                                                        campaign.campaignType
-                                                                .value
-                                                                ?.split('_')
-                                                                .first
-                                                                .capitalizeFirst ??
-                                                            'Trip',
-                                                        style: const TextStyle(
-                                                          color: Colors.white,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          fontSize: 12,
-                                                        ),
-                                                      ),
-                                                    );
-                                                  },
-                                                ),
+                                                child: CampaignTypeLabel(
+                                                    type:
+                                                        campaign.campaignType),
                                               ),
 
                                               // Price Badge
@@ -694,7 +638,7 @@ class HomePage extends GetView<HomeController> {
                                                             campaign.startingPrice ==
                                                                 0
                                                         ? 'Free'
-                                                        : '฿${formatInt(campaign.startingPrice!)}',
+                                                        : '฿${formatStangToBaht(campaign.startingPrice!)}',
                                                     style: const TextStyle(
                                                       color: Colors.black,
                                                       fontWeight:
@@ -715,7 +659,7 @@ class HomePage extends GetView<HomeController> {
                                                       CrossAxisAlignment.start,
                                                   children: [
                                                     Text(
-                                                      campaignName,
+                                                      campaign.name,
                                                       maxLines: 1,
                                                       overflow:
                                                           TextOverflow.ellipsis,
@@ -727,7 +671,9 @@ class HomePage extends GetView<HomeController> {
                                                       ),
                                                     ),
                                                     const SizedBox(height: 4),
-                                                    if (campaignAddress != null)
+                                                    if (campaign
+                                                            .location.address !=
+                                                        null)
                                                       Row(
                                                         children: [
                                                           const Icon(
@@ -739,7 +685,8 @@ class HomePage extends GetView<HomeController> {
                                                               width: 4),
                                                           Expanded(
                                                             child: Text(
-                                                              campaignAddress,
+                                                              campaign.location
+                                                                  .address!,
                                                               maxLines: 1,
                                                               overflow:
                                                                   TextOverflow
