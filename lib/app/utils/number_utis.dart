@@ -68,3 +68,20 @@ String formatNumberCompact(dynamic value, {String fallback = '-'}) {
 
   return formatNumber(n, maxDecimal: 2, fallback: fallback);
 }
+
+String formatStangToBaht(dynamic value, {String fallback = '-'}) {
+  if (value == null) return fallback;
+
+  num? n;
+  if (value is num) {
+    n = value;
+  } else if (value is String) {
+    n = num.tryParse(value.replaceAll(',', '').trim());
+  }
+  if (n == null) return fallback;
+
+  final formatter = NumberFormat.decimalPattern('th-TH');
+  formatter.maximumFractionDigits = 2;
+
+  return formatter.format(n / 100);
+}

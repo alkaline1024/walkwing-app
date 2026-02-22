@@ -16,6 +16,7 @@ import 'package:walkwing/app/ui/widgets/searchable_dropdown_form_field.dart';
 import 'package:walkwing/app/utils/api_url_helper.dart';
 import 'package:walkwing/app/utils/date_utils.dart';
 import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
+import 'package:walkwing/app/utils/number_utis.dart';
 import 'package:walkwing/l10n/l10n.dart';
 
 class CampaignPage extends GetView<CampaignController> {
@@ -486,7 +487,7 @@ class _CampaignCard extends GetView<CampaignController> {
                       const SizedBox(height: 8),
                       Text(
                         campaign.startingPrice != null
-                            ? '฿${campaign.startingPrice}'
+                            ? '฿${formatStangToBaht(campaign.startingPrice!)}'
                             : context.l10n.free,
                         style: TextStyle(
                             color: Theme.of(context).colorScheme.primary,

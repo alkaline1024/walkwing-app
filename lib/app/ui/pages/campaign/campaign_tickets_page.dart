@@ -9,6 +9,7 @@ import 'package:walkwing/app/swagger_generated_code/walkwingapi.swagger.dart';
 import 'package:walkwing/app/ui/widgets/app_header.dart';
 import 'package:walkwing/app/utils/date_utils.dart';
 import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
+import 'package:walkwing/app/utils/number_utis.dart';
 
 class CampaignTicketsPage extends GetView<CampaignTicketsController> {
   const CampaignTicketsPage({super.key});
@@ -171,7 +172,7 @@ class TicketCard extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      '฿${ticket.salePrice}',
+                      '฿${formatStangToBaht(ticket.salePrice)}',
                       style: TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.bold,
@@ -321,7 +322,7 @@ class CoinDiscountSection extends StatelessWidget {
               checked: useWWCoins,
               onChanged: onToggleWW,
               description:
-                  'ใช้ ${campaignTicket.pointDiscount!.requiredPoint} Coins → ลด ฿${campaignTicket.pointDiscount!.discountAmount}',
+                  'ใช้ ${campaignTicket.pointDiscount!.requiredPoint} Coins → ลด ฿${formatStangToBaht(campaignTicket.pointDiscount!.discountAmount)}',
               balance: 'คุณมี ${userCoins['ww']!} Coins',
             ),
 
@@ -337,7 +338,7 @@ class CoinDiscountSection extends StatelessWidget {
               checked: useCarbonCoins,
               onChanged: onToggleCarbon,
               description:
-                  'ใช้ ${campaignTicket.carbonPointDiscount!.requiredCarbonPoint} Coins → ลด ฿${campaignTicket.carbonPointDiscount!.discountAmount}',
+                  'ใช้ ${campaignTicket.carbonPointDiscount!.requiredCarbonPoint} Coins → ลด ฿${formatStangToBaht(campaignTicket.carbonPointDiscount!.discountAmount)}',
               balance: 'คุณมี ${userCoins['carbon']!} Coins',
             ),
 
@@ -357,7 +358,7 @@ class CoinDiscountSection extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    '-฿$totalDiscount',
+                    '-฿${formatStangToBaht(totalDiscount)}',
                     style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
@@ -472,24 +473,24 @@ class OrderSummary extends StatelessWidget {
           const SizedBox(height: 12),
           _row(
             '${selectedTicket.name}',
-            '฿${(selectedTicket.salePrice)}',
+            '฿${formatStangToBaht(selectedTicket.salePrice!)}',
             labelStyle: const TextStyle(color: Colors.grey),
             valueStyle: const TextStyle(fontWeight: FontWeight.bold),
           ),
           Divider(color: theme.dividerColor),
           _row(
             'Subtotal',
-            '฿${subtotal}',
+            '฿${formatStangToBaht(subtotal)}',
             labelStyle: const TextStyle(color: Colors.grey),
             valueStyle: const TextStyle(fontWeight: FontWeight.bold),
           ),
           if (discount > 0)
-            _row('Discount (Coins)', '-฿${discount}',
+            _row('Discount (Coins)', '-฿${formatStangToBaht(discount)}',
                 labelStyle: TextStyle(color: primary),
                 valueStyle:
                     TextStyle(color: primary, fontWeight: FontWeight.bold)),
           Divider(color: theme.dividerColor),
-          _row('Total', '฿${total}',
+          _row('Total', '฿${formatStangToBaht(total)}',
               labelStyle: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
@@ -575,7 +576,7 @@ class TicketBottomBar extends StatelessWidget {
                                 color: theme.textTheme.bodySmall!.color),
                           ),
                           Text(
-                            '฿${total}',
+                            '฿${formatStangToBaht(total)}',
                             style: TextStyle(
                               fontSize: 24,
                               fontWeight: FontWeight.bold,
@@ -584,7 +585,7 @@ class TicketBottomBar extends StatelessWidget {
                           ),
                           if (discount > 0)
                             Text(
-                              'You saved ฿$discount',
+                              'You saved ฿${formatStangToBaht(discount)}',
                               style: const TextStyle(
                                   fontSize: 11, color: Colors.grey),
                             ),

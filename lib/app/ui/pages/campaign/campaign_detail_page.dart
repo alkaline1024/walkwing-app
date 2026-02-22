@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:walkwing/app/controllers/campaigns/campaign_controller.dart';
 import 'package:walkwing/app/controllers/campaigns/campaign_detail_controller.dart';
 import 'package:walkwing/app/data/models/campaign_models.dart';
@@ -14,6 +15,7 @@ import 'package:walkwing/app/ui/widgets/campaigns/campaign_type_label.dart';
 import 'package:walkwing/app/utils/date_utils.dart';
 import 'package:walkwing/app/utils/extensions/localized_name_extension.dart';
 import 'package:walkwing/app/ui/widgets/campaigns/mission_badge.dart';
+import 'package:walkwing/app/utils/number_utis.dart';
 import 'package:walkwing/l10n/l10n.dart';
 
 enum CampaignButtonState {
@@ -587,7 +589,7 @@ class CampaignDetailPage extends GetView<CampaignDetailController> {
                           Text(l10n.startingFrom,
                               style: TextStyle(fontSize: 12)),
                           Text(
-                            '฿$startingPrice',
+                            '฿${formatStangToBaht(startingPrice)}',
                             style: TextStyle(
                               fontSize: 24,
                               fontWeight: FontWeight.bold,
