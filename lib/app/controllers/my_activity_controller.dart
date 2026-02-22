@@ -34,7 +34,7 @@ class MyActivityController extends GetxController {
   final activities = <ActivityModel>[].obs;
   final activeTab = Rxn<ActivityTab>(ActivityTab.activeUpcoming);
 
-  goToActivityDetails(ActivityModel activity) {
+  void goToActivityDetails(ActivityModel activity) {
     if (activity.type == ActivityType.campaign) {
       Get.toNamed(
         AppRoutes.CAMPAIGN_DETAIL,
@@ -72,7 +72,7 @@ class MyActivityController extends GetxController {
     switch (result) {
       case Ok():
         final campaign = result.value;
-        Get.toNamed(
+        await Get.toNamed(
           AppRoutes.CAMPAIGN_MISSIONS,
           arguments: CampaignModel(
             apiModel: campaign,
@@ -118,14 +118,6 @@ class MyActivityController extends GetxController {
   void onInit() {
     super.onInit();
     fetchMyActivities();
-
-    // Automatically refresh campaigns when the active tab changes
-    everAll(
-      [activeTab],
-      (_) {
-        fetchMyActivities();
-      },
-    );
   }
 
   Future<void> fetchMyActivities() async {
@@ -137,7 +129,7 @@ class MyActivityController extends GetxController {
         case Ok():
           activities.value =
               result.value.map(ActivityModel.fromApiModel).toList();
-          logger.d('Loaded ${activities.length} activities');
+          print('Loaded ${activities.length} activities');
         case Error():
           logger.e('Failed to load activities: ${result.error}');
           activitiesError.value = result.error.toString();

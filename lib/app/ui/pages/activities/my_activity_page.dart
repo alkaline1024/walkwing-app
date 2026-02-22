@@ -78,7 +78,7 @@ class _RenderMyActiviyPage extends GetView<MyActivityController> {
                   child: Row(
                     children: [
                       Expanded(
-                        child: _HistoryFilterButton(
+                        child: _ActivityTabSelector(
                           label: 'Active/Upcoming (${totalActiveUpcoming})',
                           isSelected: controller.activeTab.value ==
                               ActivityTab.activeUpcoming,
@@ -90,7 +90,7 @@ class _RenderMyActiviyPage extends GetView<MyActivityController> {
                       ),
                       const SizedBox(width: 12),
                       Expanded(
-                        child: _HistoryFilterButton(
+                        child: _ActivityTabSelector(
                           label: 'History (${totalHistory})',
                           isSelected:
                               controller.activeTab.value == ActivityTab.history,
@@ -537,8 +537,8 @@ class _ActivityHistoryCard extends StatelessWidget {
   }
 }
 
-class _HistoryFilterButton extends StatelessWidget {
-  const _HistoryFilterButton({
+class _ActivityTabSelector extends StatelessWidget {
+  const _ActivityTabSelector({
     required this.label,
     required this.isSelected,
     required this.onTap,
