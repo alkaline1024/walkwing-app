@@ -60,7 +60,7 @@ dev_dependencies:
   json_serializable: ^6.9.5
   mocktail: ^1.0.4
   swagger_dart_code_generator: ^3.0.3
-  very_good_analysis: ^8.0.0
+  very_good_analysis: ^10.2.0
 
 # #to make native splash screen
 # # 1) change path image_path
